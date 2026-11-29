@@ -96,7 +96,7 @@ requireProject=function(){if(projectReady())return true;if(PF_OK&&String(state.p
 
 /* 5. Alanlar: görünüm anahtarı, Neden önemli?, seçenek araç çubuğu, yan panel */
 const PT_GROUPS={tanitim:["Tanıtım",["Corporate Website","Personal Website","Portfolio","Landing Page","Event","Nonprofit"]],icerik:["İçerik",["Blog","News Media","Knowledge Base","Directory"]],uygulama:["Uygulama",["SaaS","Web App","Portal","Community","LMS","Intranet"]],ticaret:["Ticaret & işlem",["E-commerce","Marketplace","B2B Platform","Booking","Classifieds"]],diger:["Kamu & diğer",["Government","Other"]]};
-const OPT_GROUPS={project_type:PT_GROUPS};
+const OPT_GROUPS=window.OPT_GROUPS={project_type:PT_GROUPS};
 function optFilter(fid){let fe=fieldBox.querySelector(`.field[data-field-id="${fid}"]`);if(!fe)return;let f=FI[fid],q=norm(OPT_Q[fid]||""),g=OPT_G[fid]||"",G=OPT_GROUPS[fid],L=opts(f),els=[...fe.querySelectorAll(":scope .options > .option")],vis=0;
  els.forEach((el,k)=>{let o=L[k],okG=!g||!G||!o||(G[g]&&G[g][1].includes(o.value)),okQ=!q||hit(norm(el.textContent),q),show=okG&&okQ||el.classList.contains("selected");el.classList.toggle("v26Off",!show);if(show)vis++});
  let none=fe.querySelector(".v26None");if(none)none.hidden=vis>0;

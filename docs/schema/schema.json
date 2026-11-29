@@ -1,0 +1,919 @@
+{
+ "version": "2026-11-29",
+ "types": [
+  {
+   "value": "Organization",
+   "ruleDetail": "Organization site genelinde tek bir @id ile (ör. https://alanadi/#organization) ana sayfada ya da Hakkımızda sayfasında bir kez tanımlanır: name, legalName, url, logo, contactPoint, address, sameAs (sosyal hesaplar); diğer türlerdeki publisher, seller, provider ve hiringOrganization bu @id'ye bağlanır. Mağazanın iade politikası varsa MerchantReturnPolicy Organization altında tanımlanır."
+  },
+  {
+   "value": "WebSite",
+   "ruleDetail": "WebSite ana sayfada name, alternateName ve url ile tanımlanır (Google site adını buradan okur). Site içi arama kutusu için SearchAction eklenmez; Google bu görünümü Kasım 2024'te kaldırdı."
+  },
+  {
+   "value": "WebPage",
+   "ruleDetail": "WebPage ve alt türleri (AboutPage, ContactPage, CollectionPage, SearchResultsPage) sayfanın türünü, inLanguage, datePublished / dateModified ve breadcrumb bağlantısını verir; Google'da ayrı bir zengin sonucu yoktur."
+  },
+  {
+   "value": "BreadcrumbList",
+   "ruleDetail": "BreadcrumbList ana sayfa dışındaki her sayfada, sayfada görünen sayfa yoluyla aynı sırada üretilir (ListItem: position, name, item); ürün ve ilan sayfalarında kategori yolu yazılır (ör. Emlak › Satılık › Daire › Kadıköy)."
+  },
+  {
+   "value": "ImageObject",
+   "label": "ImageObject",
+   "rule": "ImageObject kullanılacaktır.",
+   "scenario": "Fotoğrafçı, ajans, illüstratör ya da özgün ürün / ilan fotoğrafları üreten siteler; görsellerin izinsiz kullanımını azaltmak isteyenler.",
+   "example": "Bir fotoğrafçının portfolyosundaki her görselde fotoğrafçının adı, \"© 2026 Ad Soyad\" telif notu ve lisans sayfasının bağlantısı yapısal veride yer alır.",
+   "explanation": "Sitenin hak sahibi olduğu görsellerin yaratıcısını, telif ve lisans bilgisini tanımlar. Google Görseller bu bilgiyi görselin yanında gösterebilir (Image metadata).",
+   "ruleDetail": "ImageObject yalnız sitenin hak sahibi olduğu görsellerde creator, creditText, copyrightNotice, license ve acquireLicensePage ile kullanılır; başkasına ait görsel için lisans bilgisi yazılmaz."
+  },
+  {
+   "value": "Article",
+   "ruleDetail": "Article / BlogPosting / NewsArticle: headline, image (farklı en-boy oranlarında en az bir görsel), datePublished, dateModified, author (Person ya da Organization, url'si ile) ve publisher (Organization @id) yazılır; metin sayfada görünür."
+  },
+  {
+   "value": "NewsArticle",
+   "ruleDetail": "NewsArticle yalnız haber ve basın bülteni sayfalarında kullanılır; yayın tarihi ve yer bilgisi sayfada görünür, Article kuralları geçerlidir."
+  },
+  {
+   "value": "BlogPosting",
+   "ruleDetail": "BlogPosting blog yazılarında kullanılır; Article kuralları geçerlidir, yazar Person @id'si yazar profil sayfasına (ProfilePage) bağlanır."
+  },
+  {
+   "value": "Person",
+   "ruleDetail": "Person yazar, uzman ya da ekip üyesini name, jobTitle, image, url ve sameAs ile tanımlar; yalnız kişinin sitede görünmesine izin verdiği bilgiler yazılır (KVKK)."
+  },
+  {
+   "value": "ProfilePage",
+   "label": "ProfilePage",
+   "rule": "ProfilePage kullanılacaktır.",
+   "scenario": "Blogda yazar sayfaları, forum ve toplulukta üye profilleri, ilan ve pazar yeri platformunda satıcı / ilan veren profilleri varsa.",
+   "example": "Bir ilan platformunda galerinin profil sayfası ProfilePage olarak işaretlenir; ana varlık galeri (Organization), sayfada yayındaki ilanları ve üyelik tarihi görünür.",
+   "explanation": "Tek bir kişi ya da kurumun (yazar, üye, satıcı, ilan veren, emlak ofisi) profil sayfasını tanımlar; kişi ya da kurum sayfanın ana varlığıdır. Google geçerli kullanım olarak forum / sosyal sitedeki kullanıcı profilini, yazar sayfasını ve çalışan sayfasını sayar.",
+   "ruleDetail": "ProfilePage profil sayfasında mainEntity olarak Person ya da Organization ile kullanılır; mağazanın ana sayfasında ya da başka kurumlar hakkındaki değerlendirme sayfalarında kullanılmaz. Bireysel üye ve ilan verenin profilinde yalnız sitede görünen ad / takma ad ve üyelik bilgisi yazılır; telefon ve e-posta yapısal veriye girmez."
+  },
+  {
+   "value": "LocalBusiness",
+   "ruleDetail": "LocalBusiness uygun alt türüyle (Restaurant, Dentist, RealEstateAgent, AutoDealer …) her şube için ayrı sayfada kullanılır: name, address (PostalAddress), telephone, openingHoursSpecification, geo, url, image; bilgiler Google İşletme Profili'ndeki ve sitede yazanla aynıdır. İşletmenin kendisi hakkındaki değerlendirmeler AggregateRating olarak işaretlenmez; Google kendi hakkındaki (self-serving) değerlendirmeleri yıldız olarak göstermez."
+  },
+  {
+   "value": "Service",
+   "ruleDetail": "Service hizmet sayfalarında name, description, provider (Organization @id), areaServed, serviceType ve varsa Offer (fiyat ya da fiyat aralığı) ile kullanılır; Google'da ayrı zengin sonucu yoktur. Hizmet ilanı platformunda ilan sayfasının ana varlığıdır."
+  },
+  {
+   "value": "Product",
+   "ruleDetail": "Product iki biçimde kullanılır: satın alınabilen sayfada satıcı listesi (merchant listing) — Offer ile price, priceCurrency (TRY), availability, itemCondition, shippingDetails, hasMerchantReturnPolicy; satın alınamayan sayfada (inceleme, katalog, ilan) ürün snippet'i — name, image, description, review / aggregateRating. İkinci el ilanlarda itemCondition UsedCondition, RefurbishedCondition ya da DamagedCondition yazılır."
+  },
+  {
+   "value": "ItemList",
+   "label": "ItemList",
+   "rule": "ItemList kullanılacaktır.",
+   "scenario": "İlan platformu, e-ticaret, rehber (directory) ve kurs kataloğu gibi kategori ve liste sayfası olan siteler.",
+   "example": "\"Kadıköy satılık daire\" kategori sayfasında görünen 20 ilan ItemList içinde sırasıyla ve her biri kendi ilan sayfasının adresiyle yer alır.",
+   "explanation": "Kategori, arama sonucu ve vitrin sayfalarında listelenen öğeleri (ilan, ürün, kurs, mekân) sırasıyla tanımlar. Google'ın liste carousel'i yalnız tarif, kurs listesi, restoran ve film için çalışır; ilan ve ürün listelerinde zengin sonuç vermez ama listenin makinelerce anlaşılmasını sağlar.",
+   "ruleDetail": "ItemList kategori ve arama sonucu sayfalarında yalnız o sayfada görünen öğelerle üretilir (ListItem: position ve öğenin kendi sayfa adresi); sayfalamada her sayfa kendi öğelerini listeler. İlan ve ürün listeleri için zengin sonuç beklenmez."
+  },
+  {
+   "value": "AggregateRating",
+   "label": "AggregateRating",
+   "rule": "AggregateRating kullanılacaktır.",
+   "scenario": "Sitede gerçek kullanıcı değerlendirmeleri toplanıyorsa: ürün yorumları, pazar yerinde satıcı puanı, rehberde mekân puanı.",
+   "example": "Bir pazar yerinde satıcı profilinde \"4,7 / 5 · 312 değerlendirme\" görünür ve yapısal veride aynı değerlerle yer alır.",
+   "explanation": "Sayfadaki ürün, hizmet, satıcı ya da mekân için toplanan değerlendirmelerin ortalamasını ve sayısını tanımlar (Review ile birlikte). Google yıldızı ürün, yerel işletme, etkinlik, yazılım, tarif, kitap ve film gibi türlerde gösterir.",
+   "ruleDetail": "AggregateRating yalnız sitede toplanan ve sayfada görünen gerçek değerlendirmelerle kullanılır: ratingValue, ratingCount ya da reviewCount, bestRating. İşletmenin ya da platformun kendisi hakkındaki değerlendirmeler işaretlenmez (self-serving); başka satıcılar ya da işletmeler hakkında toplanan puanlar (pazar yeri, ilan platformu, rehber) onların sayfasında kullanılabilir."
+  },
+  {
+   "value": "MerchantReturnPolicy",
+   "label": "MerchantReturnPolicy",
+   "rule": "MerchantReturnPolicy kullanılacaktır.",
+   "scenario": "Sitede doğrudan satış yapılıyorsa (e-ticaret, pazar yeri).",
+   "example": "Organization verisinde \"Türkiye, 14 gün, kargo ile iade, iade ücretsiz\" bilgisi hasMerchantReturnPolicy olarak yer alır; ürün sayfalarındaki teklifler buna bağlanır.",
+   "explanation": "Mağazanın iade koşullarını (iade süresi, yöntemi, ücreti, geçerli ülke) tanımlar. Google satıcı düzeyindeki iade politikasının Organization altında tanımlanmasını ister; teklif düzeyindeki politika bunun yalnız bir alt kümesini destekler.",
+   "ruleDetail": "MerchantReturnPolicy Organization altında hasMerchantReturnPolicy olarak tanımlanır: applicableCountry TR, returnPolicyCategory, merchantReturnDays, returnMethod, returnFees; değerler mesafeli satış sözleşmesi ve iade sayfasıyla aynıdır."
+  },
+  {
+   "value": "VideoObject",
+   "ruleDetail": "VideoObject videonun bulunduğu sayfada name, description, thumbnailUrl, uploadDate, duration ve contentUrl ya da embedUrl ile kullanılır; video sayfanın ana içeriğidir."
+  },
+  {
+   "value": "FAQPage",
+   "explanation": "Sayfadaki sık sorulan soruları ve yanıtlarını soru-cevap çiftleri olarak tanımlar. Google SSS (FAQ) zengin sonucunu 7 Mayıs 2026'dan beri göstermiyor; işaretleme yine de soru ve yanıtların makinelerce net okunmasına yardım eder.",
+   "ruleDetail": "FAQPage yalnız sayfada görünen soru ve yanıtlar için kullanılır; Google SSS zengin sonucunu 7 Mayıs 2026'dan beri göstermediği için zengin sonuç beklentisiyle eklenmez. Kullanıcıların yanıt yazabildiği sayfalarda QAPage kullanılır."
+  },
+  {
+   "value": "QAPage",
+   "label": "QAPage",
+   "rule": "QAPage kullanılacaktır.",
+   "scenario": "Destek topluluğu, forum ya da kullanıcıların soru sorup yanıtladığı bilgi platformu varsa.",
+   "example": "Bir yazılım firmasının destek topluluğunda \"Faturayı nasıl indiririm?\" sorusunun sayfasında soru, kabul edilen yanıt ve diğer yanıtlar işaretlenir.",
+   "explanation": "Tek bir soruyu ve kullanıcıların yazdığı yanıtları tanımlar. Google yalnız kullanıcıların yanıt ekleyebildiği sayfalarda kabul eder; sitenin kendi yazdığı SSS sayfaları için değildir.",
+   "ruleDetail": "QAPage yalnız kullanıcıların yanıt yazabildiği soru sayfalarında kullanılır: mainEntity Question, acceptedAnswer ve suggestedAnswer, answerCount, author, dateCreated; sitenin kendi yazdığı tek yanıtlı SSS sayfasında kullanılmaz."
+  },
+  {
+   "value": "DiscussionForumPosting",
+   "label": "DiscussionForumPosting",
+   "rule": "DiscussionForumPosting kullanılacaktır.",
+   "scenario": "Sitede forum, topluluk ya da üyelerin içerik paylaştığı alan varsa.",
+   "example": "Bir hobi forumundaki konu sayfasında ilk gönderi, yazarın profil sayfası bağlantısı, tarih ve yanıtlar comment olarak işaretlenir.",
+   "explanation": "Forum ve topluluk konularını (bir gönderi ve altındaki yorumlar) tanımlar. Google bu içeriği Forumlar görünümünde ve tartışma sonuçlarında kullanır.",
+   "ruleDetail": "DiscussionForumPosting konu sayfası başına bir ana gönderiyle kullanılır: headline ya da text, author (yazarın ProfilePage'ine bağlı), datePublished, yanıtlar comment olarak."
+  },
+  {
+   "value": "Dataset",
+   "label": "Dataset",
+   "rule": "Dataset kullanılacaktır.",
+   "scenario": "Kamu kurumu, araştırma kuruluşu, üniversite ya da istatistik yayımlayan siteler.",
+   "example": "Bir belediyenin \"2026 hava kalitesi ölçümleri\" sayfasında veri setinin açıklaması, lisansı ve CSV indirme bağlantısı işaretlenir.",
+   "explanation": "Açık veri ya da indirilebilir veri setlerini tanımlar; Google Dataset Search'te görünmelerini sağlar.",
+   "ruleDetail": "Dataset veri setinin sayfasında name, description, license, creator ve distribution (DataDownload: contentUrl, encodingFormat) ile kullanılır."
+  },
+  {
+   "value": "SoftwareApplication",
+   "label": "SoftwareApplication",
+   "rule": "SoftwareApplication kullanılacaktır.",
+   "scenario": "SaaS ürünleri, web uygulamaları ve mobil uygulama tanıtım sayfaları.",
+   "example": "Bir muhasebe yazılımının ürün sayfasında \"Web, iOS, Android · aylık 499 TL · 4,6 / 5\" bilgisi yapısal veride yer alır.",
+   "explanation": "Yazılım, web uygulaması ya da mobil uygulamayı fiyatı, kategorisi, çalıştığı ortam ve puanıyla tanımlar (Google Software app).",
+   "ruleDetail": "SoftwareApplication (WebApplication, MobileApplication) uygulama sayfasında name, operatingSystem, applicationCategory, offers (price; ücretsizse 0) ve aggregateRating ya da review ile kullanılır."
+  },
+  {
+   "value": "RealEstateListing",
+   "label": "RealEstateListing",
+   "rule": "RealEstateListing kullanılacaktır.",
+   "scenario": "Emlak ilan sitesi, emlak ofisi sitesi ya da satılık / kiralık taşınmaz ilanı yayınlayan ilan platformu.",
+   "example": "\"Kadıköy'de 3+1 satılık daire\" ilan sayfasında yayın tarihi, 120 m² ve 3 oda bilgisi (Accommodation) ve 8.500.000 TL satış fiyatı (Offer) yapısal veride yer alır.",
+   "explanation": "Emlak ilanı sayfasının kendisini tanımlar (yayın tarihi, kiralık ilanda kira süresi); ilanın konusu olan taşınmaz Accommodation, fiyat Offer ile verilir. Google'da emlak ilanı için ayrı zengin sonuç yoktur; işaretleme ilanın makinelerce doğru anlaşılması içindir.",
+   "ruleDetail": "RealEstateListing emlak ilanı sayfasında datePosted, kiralıkta leaseLength, name ve url ile kullanılır; taşınmaz about / mainEntity olarak Accommodation alt türüyle, fiyat Offer ile (businessFunction satış ya da kiralama, price, priceCurrency TRY) verilir. Taşınmaz Ticareti Hakkında Yönetmelik'in ilanda istediği bilgiler sayfada görünür; yapısal veriye yalnız görünen bilgiler girer."
+  },
+  {
+   "value": "Accommodation",
+   "label": "Accommodation",
+   "rule": "Accommodation kullanılacaktır.",
+   "scenario": "Emlak ve konaklama ilanları; satılık / kiralık daire, ev, villa ya da günlük kiralık ev sayfaları.",
+   "example": "Bir daire ilanında Apartment türüyle 120 m², 3 yatak odası, 2 banyo, 2015 yapım ve \"otopark, asansör\" özellikleri işaretlenir.",
+   "explanation": "Taşınmazın kendisini (daire, ev, oda, villa) metrekare, oda ve banyo sayısı, yapım yılı ve özellikleriyle tanımlar. Emlak ve günlük kiralık ilanlarında ilanın konusudur.",
+   "ruleDetail": "Accommodation uygun alt türüyle (Apartment, House, SingleFamilyResidence, Room …) floorSize (MTK — metrekare), numberOfRooms, numberOfBedrooms, numberOfBathroomsTotal, yearBuilt, amenityFeature ve address ile kullanılır; bireysel ilanlarda adres il, ilçe ve mahalle düzeyinde kalır."
+  },
+  {
+   "value": "Car",
+   "label": "Car",
+   "rule": "Car kullanılacaktır.",
+   "scenario": "Galeri, bayi, ikinci el taşıt ilan sitesi ya da taşıt kategorisi olan ilan platformu.",
+   "example": "\"2019 model, 85.000 km, dizel, otomatik\" bir araç ilanında bu bilgiler ve 1.250.000 TL fiyat (Offer, UsedCondition) yapısal veride yer alır.",
+   "explanation": "Taşıt ilanındaki aracı marka, model, model yılı, kilometre, yakıt, vites ve durumuyla tanımlar. Google taşıt ilanı (vehicle listing) zengin sonucunu 2025'te kaldırdı; işaretleme makinelerin ilanı doğru anlaması içindir.",
+   "ruleDetail": "Car (Vehicle) taşıt ilanında name, brand, model, vehicleModelDate ya da productionDate, mileageFromOdometer (KMT), fuelType, vehicleTransmission, bodyType, color, itemCondition ve Offer (price, priceCurrency TRY) ile kullanılır; şasi numarası (vehicleIdentificationNumber) yalnız ilanda görünüyorsa yazılır. Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik'in ilanda istediği bilgiler sayfada görünür."
+  },
+  {
+   "value": "JobPosting",
+   "label": "JobPosting",
+   "rule": "JobPosting kullanılacaktır.",
+   "scenario": "Kariyer sayfası olan şirketler, iş ilanı portalları ya da iş kategorisi olan ilan platformları.",
+   "example": "\"Kıdemli Muhasebe Uzmanı — İstanbul, tam zamanlı\" ilanında işveren, yayın tarihi, son başvuru tarihi ve hibrit çalışma bilgisi yapısal veride yer alır.",
+   "explanation": "İş ilanını pozisyon, işveren, konum, çalışma biçimi, ücret ve son başvuru tarihiyle tanımlar. Google'ın iş arama deneyimi Kasım 2026 itibarıyla Türkiye'de açık değil; işaretleme yine de ilanın makinelerce doğru anlaşılmasını sağlar.",
+   "ruleDetail": "JobPosting iş ilanı sayfasında title, description, datePosted, validThrough, hiringOrganization (Organization), jobLocation (Place + PostalAddress) ya da uzaktan işte jobLocationType TELECOMMUTE ve applicantLocationRequirements, employmentType ve varsa baseSalary ile kullanılır; ilan kapanınca işaretleme ya da sayfa kaldırılır. Google iş arama deneyimi Türkiye'de açık olmadığı için zengin sonuç sözü verilmez."
+  },
+  {
+   "value": "VacationRental",
+   "label": "VacationRental",
+   "rule": "VacationRental kullanılacaktır.",
+   "scenario": "Google ile çalışan büyük tatil kiralama platformları.",
+   "example": "Programa kabul edilmiş bir platformda villa sayfası kapasite, yatak odası sayısı, konum ve puanla işaretlenir.",
+   "explanation": "Günlük / tatil kiralık konutu tanımlar. Google bu görünümü yalnız Hotel Center erişimi olan ve Erken Erişim Programı'na kabul edilmiş sitelere açar; kabul yoksa günlük kiralık ilanlar Accommodation ve Offer ile işaretlenir.",
+   "ruleDetail": "VacationRental yalnız Google Hotel Center erişimi ve Erken Erişim Programı kabulü varsa kullanılır: containsPlace Accommodation (occupancy, numberOfBedrooms …), address, geo, image, aggregateRating; kabul yoksa Accommodation ve Offer kullanılır."
+  },
+  {
+   "value": "Event",
+   "label": "Event",
+   "rule": "Event kullanılacaktır.",
+   "scenario": "Konferans, webinar, konser, eğitim ya da fuar duyurusu yapan siteler.",
+   "example": "\"Dijital Pazarlama Zirvesi, 12 Mart 2027 10:00, İstanbul\" sayfasında tarih, yer, bilet fiyatı ve düzenleyici işaretlenir; erteleme olursa durum güncellenir.",
+   "explanation": "Etkinliği tarih, saat, yer ya da çevrim içi bağlantı, durum, bilet ve düzenleyiciyle tanımlar. Google'ın etkinlik arama deneyimi Türkiye'de açık değil; işaretleme etkinliğin makinelerce doğru anlaşılmasını sağlar.",
+   "ruleDetail": "Event etkinlik sayfasında name, startDate (saat dilimiyle), endDate, location (Place + PostalAddress ya da VirtualLocation), eventAttendanceMode, eventStatus (iptal / erteleme), offers, organizer ve image ile kullanılır; geçmiş etkinliklerin işaretlemesi güncel tutulur."
+  },
+  {
+   "value": "Course",
+   "label": "Course",
+   "rule": "Course kullanılacaktır.",
+   "scenario": "Online eğitim, akademi ya da kurs kataloğu olan siteler.",
+   "example": "Bir akademinin kurs kataloğu sayfasında ItemList içinde her kurs adı, kısa açıklaması ve sağlayıcı kurumla işaretlenir.",
+   "explanation": "Eğitim ve kursları adı, açıklaması ve veren kurumla tanımlar. Google'ın kurs listesi carousel'i yalnız İngilizce sonuçlarda çalışır; kurs bilgisi (Course info) zengin sonucu 2025'te kaldırıldı.",
+   "ruleDetail": "Course kurs sayfasında name, description ve provider (Organization) ile, kurs listesi sayfasında ItemList ile kullanılır; Google kurs listesi görünümü yalnız İngilizce sonuçlarda olduğu için Türkçe sayfalarda zengin sonuç beklenmez."
+  }
+ ],
+ "typesField": {
+  "explanation": "Sayfalardaki bilgilerin (kurum, sayfa yolu, makale, ürün, hizmet, ilan, iş ilanı, etkinlik, video …) arama motorlarına ve yapay zekâ sistemlerine hangi schema.org türleriyle tanıtılacağını belirler. Öneriler Proje Türü, Ek Modüller, yerel SEO, blog, video ve ilan mevzuatı kararlarından gelir; liste gruplara ayrılmıştır ve \"Kararlarınıza uygun\" süzgeci yalnız önerilen türleri gösterir.",
+  "scenario": "Sitede ürün, blog, şube ya da ilan sayfası gibi farklı sayfa şablonları varsa; her şablonun makinelere doğru türle tanıtılması gerektiğinde. İlan platformunda ilan sayfası, kategori sayfası ve satıcı profili ayrı türler ister.",
+  "example": "Bir emlak ilan sitesinde RealEstateListing ve Accommodation ilan sayfasında metrekareyi, oda sayısını ve fiyatı; ItemList kategori sayfasındaki ilanları; ProfilePage emlak ofisinin profilini; BreadcrumbList \"Emlak › Satılık › Daire › Kadıköy\" yolunu işaretler.",
+  "rule": "Yapısal veride şu schema.org türleri kullanılacaktır: {labels}. Her tür yalnız ilgili sayfa şablonunda, sayfada görünen bilgiyle birebir aynı içerikle üretilir; Google'ın zengin sonuç göstermediği ya da Türkiye'de sunmadığı türler makinelerin içeriği doğru anlaması için kullanılır, zengin sonuç sözü verilmez.",
+  "recommend": [
+   {
+    "field": "project_type",
+    "map": {
+     "Corporate Website": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+     ],
+     "Personal Website": [
+      "Person",
+      "ProfilePage",
+      "WebSite"
+     ],
+     "Portfolio": [
+      "Person",
+      "WebSite",
+      "ImageObject",
+      "BreadcrumbList"
+     ],
+     "Blog": [
+      "Organization",
+      "WebSite",
+      "BlogPosting",
+      "Person",
+      "BreadcrumbList"
+     ],
+     "News Media": [
+      "Organization",
+      "WebSite",
+      "NewsArticle",
+      "Person",
+      "BreadcrumbList",
+      "VideoObject"
+     ],
+     "Landing Page": [
+      "Organization",
+      "WebPage"
+     ],
+     "SaaS": [
+      "Organization",
+      "WebSite",
+      "SoftwareApplication",
+      "BreadcrumbList"
+     ],
+     "Web App": [
+      "Organization",
+      "WebSite",
+      "SoftwareApplication"
+     ],
+     "Portal": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList",
+      "ProfilePage"
+     ],
+     "Community": [
+      "WebSite",
+      "DiscussionForumPosting",
+      "QAPage",
+      "ProfilePage"
+     ],
+     "Marketplace": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList",
+      "Product",
+      "ItemList",
+      "ProfilePage",
+      "AggregateRating"
+     ],
+     "E-commerce": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList",
+      "Product",
+      "ItemList",
+      "MerchantReturnPolicy"
+     ],
+     "B2B Platform": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList",
+      "Product",
+      "Service"
+     ],
+     "Booking": [
+      "Organization",
+      "WebSite",
+      "LocalBusiness",
+      "Service"
+     ],
+     "Classifieds": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList",
+      "ItemList",
+      "Product",
+      "ProfilePage"
+     ],
+     "LMS": [
+      "Organization",
+      "WebSite",
+      "Course",
+      "VideoObject",
+      "BreadcrumbList"
+     ],
+     "Knowledge Base": [
+      "WebSite",
+      "Article",
+      "BreadcrumbList"
+     ],
+     "Directory": [
+      "WebSite",
+      "BreadcrumbList",
+      "ItemList",
+      "LocalBusiness",
+      "AggregateRating"
+     ],
+     "Event": [
+      "Organization",
+      "WebSite",
+      "Event"
+     ],
+     "Nonprofit": [
+      "Organization",
+      "WebSite",
+      "Article",
+      "Event"
+     ],
+     "Government": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList",
+      "Article",
+      "Dataset"
+     ],
+     "Other": [
+      "Organization",
+      "WebSite",
+      "BreadcrumbList"
+     ]
+    }
+   },
+   {
+    "field": "modules_extra",
+    "map": {
+     "ecommerce": [
+      "Product",
+      "ItemList",
+      "MerchantReturnPolicy",
+      "AggregateRating"
+     ],
+     "marketplace": [
+      "Product",
+      "ItemList",
+      "ProfilePage",
+      "AggregateRating"
+     ],
+     "booking": [
+      "LocalBusiness",
+      "Service"
+     ],
+     "lms": [
+      "Course",
+      "VideoObject"
+     ],
+     "community": [
+      "DiscussionForumPosting",
+      "ProfilePage"
+     ],
+     "forum": [
+      "DiscussionForumPosting",
+      "QAPage",
+      "ProfilePage"
+     ],
+     "events": [
+      "Event"
+     ],
+     "listings": [
+      "ItemList",
+      "Product",
+      "ProfilePage"
+     ],
+     "career": [
+      "JobPosting"
+     ],
+     "consulting": [
+      "Service",
+      "Person"
+     ],
+     "subscription": [
+      "Service"
+     ]
+    }
+   },
+   {
+    "field": "mk_listing_law",
+    "map": {
+     "realestate": [
+      "RealEstateListing",
+      "Accommodation"
+     ],
+     "vehicle": [
+      "Car"
+     ]
+    }
+   },
+   {
+    "field": "local_seo",
+    "map": {
+     "true": [
+      "LocalBusiness"
+     ]
+    }
+   },
+   {
+    "field": "location_pages",
+    "map": {
+     "true": [
+      "LocalBusiness"
+     ]
+    }
+   },
+   {
+    "field": "gbp",
+    "map": {
+     "true": [
+      "LocalBusiness"
+     ]
+    }
+   },
+   {
+    "field": "mk_blog_cadence",
+    "map": {
+     "w2_3": [
+      "BlogPosting",
+      "Person"
+     ],
+     "w1": [
+      "BlogPosting",
+      "Person"
+     ],
+     "m2": [
+      "BlogPosting",
+      "Person"
+     ],
+     "m1": [
+      "BlogPosting",
+      "Person"
+     ]
+    }
+   },
+   {
+    "field": "mk_video_on",
+    "map": {
+     "true": [
+      "VideoObject"
+     ]
+    }
+   }
+  ]
+ },
+ "groups": {
+  "schema_types": {
+   "temel": [
+    "Site geneli",
+    [
+     "Organization",
+     "WebSite",
+     "WebPage",
+     "BreadcrumbList",
+     "ImageObject"
+    ]
+   ],
+   "icerik": [
+    "İçerik ve topluluk",
+    [
+     "Article",
+     "NewsArticle",
+     "BlogPosting",
+     "Person",
+     "ProfilePage",
+     "VideoObject",
+     "FAQPage",
+     "QAPage",
+     "DiscussionForumPosting",
+     "Dataset"
+    ]
+   ],
+   "ticaret": [
+    "Ürün, hizmet ve mağaza",
+    [
+     "Product",
+     "Service",
+     "ItemList",
+     "AggregateRating",
+     "MerchantReturnPolicy",
+     "SoftwareApplication"
+    ]
+   ],
+   "ilan": [
+    "İlan platformu",
+    [
+     "ItemList",
+     "Product",
+     "Service",
+     "RealEstateListing",
+     "Accommodation",
+     "Car",
+     "JobPosting",
+     "ProfilePage",
+     "AggregateRating"
+    ]
+   ],
+   "yerel": [
+    "Yerel işletme ve konaklama",
+    [
+     "LocalBusiness",
+     "Accommodation",
+     "VacationRental"
+    ]
+   ],
+   "egitim": [
+    "Eğitim ve etkinlik",
+    [
+     "Course",
+     "Event",
+     "VideoObject"
+    ]
+   ]
+  }
+ },
+ "fields": [
+  {
+   "id": "schema_listing",
+   "section": "schema",
+   "after": "schema_types",
+   "type": "multiselect",
+   "label": "İlan ve Liste Sayfalarında Yapısal Veri",
+   "en": "Listing & List Page Structured Data",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi",
+    "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+   ],
+   "showIf": [
+    {
+     "field": "schema_types",
+     "in": [
+      "ItemList",
+      "RealEstateListing",
+      "Accommodation",
+      "Car",
+      "JobPosting",
+      "VacationRental"
+     ]
+    }
+   ],
+   "explanation": "İlan, kategori ve satıcı profili sayfalarında yapısal verinin nasıl üretileceğini belirler: ilan başına ana varlık, fiyat ve teklif alanları, bireysel satıcının kişisel verisinin korunması, konumun hangi düzeyde verileceği, satılan ya da süresi dolan ilanın nasıl işleneceği, liste sayfaları ve satıcı puanı.",
+   "scenario": "İlan platformu, emlak / taşıt / iş ilanı sitesi, pazar yeri ya da rehber (directory) gibi çok sayıda kayıt ve kategori sayfası olan projelerde.",
+   "example": "Bireysel bir satıcının ikinci el bisiklet ilanında yapısal veride fiyat, \"Kullanılmış\" durumu ve ilçe yer alır; satıcının telefonu ve açık adı yer almaz. İlan satılınca aynı gün stok durumu \"Satıldı\" yapılır.",
+   "rule": "İlan ve liste sayfalarında yapısal veri şu kurallarla üretilir: {labels}.",
+   "recommend": [
+    {
+     "field": "project_type",
+     "map": {
+      "Classifieds": [
+       "main_entity",
+       "offer",
+       "seller_privacy",
+       "location_privacy",
+       "expiry",
+       "list_pages",
+       "autogen"
+      ],
+      "Marketplace": [
+       "main_entity",
+       "offer",
+       "expiry",
+       "list_pages",
+       "seller_rating",
+       "autogen"
+      ],
+      "Directory": [
+       "main_entity",
+       "list_pages",
+       "autogen"
+      ],
+      "E-commerce": [
+       "list_pages",
+       "autogen"
+      ]
+     }
+    },
+    {
+     "field": "mk_listing_law",
+     "map": {
+      "realestate": [
+       "legal_visible"
+      ],
+      "vehicle": [
+       "legal_visible"
+      ]
+     }
+    },
+    {
+     "field": "modules_extra",
+     "map": {
+      "listings": [
+       "main_entity",
+       "offer",
+       "seller_privacy",
+       "location_privacy",
+       "expiry",
+       "list_pages"
+      ],
+      "career": [
+       "expiry"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "main_entity",
+     "label": "İlan başına tek ana varlık",
+     "rule": "İlan başına tek ana varlık kullanılacaktır.",
+     "scenario": "Bütün ilan platformları; özellikle ilan sayfasında \"benzer ilanlar\" bölümü olanlar.",
+     "example": "Daire ilanında ana varlık RealEstateListing + Accommodation; sayfanın altındaki 6 benzer ilan yalnız bağlantı olarak durur, işaretlenmez.",
+     "explanation": "Her ilan sayfasında yalnız ilanın konusu (ürün, hizmet, taşınmaz, taşıt ya da iş) ana varlık olarak işaretlenir; benzer ilan önerileri ana varlık sayılmaz.",
+     "ruleDetail": "Her ilan sayfasında tek ana varlık işaretlenir (Product, Service, RealEstateListing + Accommodation, Car ya da JobPosting); ilan numarası identifier ya da sku, yayın tarihi datePosted, başlık, açıklama ve en az bir görsel sayfada görünenle aynıdır."
+    },
+    {
+     "value": "offer",
+     "label": "Fiyat ve teklif alanları",
+     "rule": "Fiyat ve teklif alanları kullanılacaktır.",
+     "scenario": "Fiyatı yazılan ilanlar; ikinci el ürün, taşıt, emlak ve hizmet ilanları.",
+     "example": "İkinci el bir telefon ilanında price 18500, priceCurrency TRY, itemCondition UsedCondition, availability InStock ve validThrough ilan bitiş tarihi yazılır.",
+     "explanation": "Fiyatlı ilanlarda fiyat, para birimi, durum (yeni / kullanılmış), stok ve ilanın geçerlilik tarihi teklif (Offer) olarak verilir.",
+     "ruleDetail": "Fiyatlı ilanda Offer: price (ondalık ayırıcı nokta, binlik ayırıcı yok), priceCurrency TRY, availability (InStock, SoldOut …), itemCondition (NewCondition, UsedCondition, RefurbishedCondition, DamagedCondition), businessFunction (satış ya da kiralama) ve validThrough (ilan bitiş tarihi); \"fiyat sorunuz\" ilanlarında price yazılmaz."
+    },
+    {
+     "value": "seller_privacy",
+     "label": "Bireysel satıcının kişisel verisi yazılmaz",
+     "rule": "Bireysel satıcının kişisel verisi yazılmaz kullanılacaktır.",
+     "scenario": "Bireysel kullanıcıların ilan verebildiği platformlar (KVKK: veri, işlendiği amaçla sınırlı ve ölçülü tutulur).",
+     "example": "Galerinin ilanında satıcı \"Örnek Otomotiv\" (Organization, profil sayfası bağlantısıyla); bireysel ilanda yalnız sitede görünen \"Ahmet Y.\" takma adı.",
+     "explanation": "Kurumsal satıcı (mağaza, emlak ofisi, galeri) kurum olarak işaretlenir; bireysel ilan verenin açık adı, telefonu ve e-postası yapısal veriye yazılmaz.",
+     "ruleDetail": "Offer.seller kurumsal satıcıda Organization (mağaza / ofis / galeri adı ve ProfilePage @id); bireysel ilan verende yalnız sitede görünen ad ya da takma ad yazılır; telefon, e-posta, açık ad ve kimlik bilgisi yapısal veriye girmez."
+    },
+    {
+     "value": "location_privacy",
+     "label": "Konum il / ilçe / mahalle düzeyinde",
+     "rule": "Konum il / ilçe / mahalle düzeyinde kullanılacaktır.",
+     "scenario": "Ev, araç ve eşya ilanları gibi bireyin yaşadığı yeri açığa çıkarabilecek ilanlar.",
+     "example": "Bireysel daire ilanında address yalnız \"Kadıköy, İstanbul, Moda Mahallesi\"; emlak ofisinin kendi adresi ise açık adres ve haritayla.",
+     "explanation": "Bireysel ilanlarda adres yalnız il, ilçe ve mahalle düzeyinde verilir; açık adres ve koordinat, ilan sahibi sitede açıkça gösterdiyse (ofis, galeri) yazılır.",
+     "ruleDetail": "Bireysel ilanlarda address yalnız addressRegion (il), addressLocality (ilçe) ve mahalle düzeyinde verilir; açık adres ve geo koordinat yalnız ilan sahibi sitede açıkça gösterdiyse yazılır."
+    },
+    {
+     "value": "expiry",
+     "label": "Satılan ve süresi dolan ilan",
+     "rule": "Satılan ve süresi dolan ilan kullanılacaktır.",
+     "scenario": "Bütün ilan ve iş ilanı siteleri.",
+     "example": "Araç satılınca ilan sayfasında \"Bu ilan yayında değil\" yazar, availability SoldOut olur; ilan kalıcı silinince sayfa 410 döner ve site haritasından çıkar.",
+     "explanation": "İlan satılınca ya da süresi dolunca yapısal veri aynı gün güncellenir ya da kaldırılır; Google süresi geçmiş içerik için zengin sonuç göstermez ve yanlış fiyat / stok bilgisi güven kaybettirir.",
+     "ruleDetail": "İlan satılınca ya da süresi dolunca aynı gün availability SoldOut yapılır ya da ilan yayından kalkınca yapısal veri de kaldırılır; kalıcı kaldırılan ilanın sayfası 404 ya da 410 döner veya \"ilan yayında değil\" bilgisiyle kalır ve site haritasından çıkarılır; iş ilanında validThrough geçince JobPosting kaldırılır."
+    },
+    {
+     "value": "list_pages",
+     "label": "Kategori ve arama sonuç sayfaları",
+     "rule": "Kategori ve arama sonuç sayfaları kullanılacaktır.",
+     "scenario": "Çok sayıda kategori, filtre ve sayfalanmış liste sayfası olan siteler.",
+     "example": "\"İstanbul satılık daire\" sayfasının 2. sayfasında yalnız o sayfadaki 20 ilan listelenir; \"fiyata göre sırala\" sayfası kanonik sayfayı gösterir.",
+     "explanation": "Kategori ve arama sonuç sayfalarında yalnız o sayfada görünen ilanlar ItemList ile işaretlenir; filtre ve sıralama kombinasyonlarının sınırsız sayfa üretmesi engellenir.",
+     "ruleDetail": "Kategori ve arama sonuç sayfalarında ItemList yalnız o sayfada görünen ilanlarla üretilir (ListItem position ve ilan adresi); filtre ve sıralama kombinasyonları kanonik adres ya da noindex ile sınırlanır, sonucu boş sayfalar dizinlenmez."
+    },
+    {
+     "value": "seller_rating",
+     "label": "Satıcı / ilan veren puanı",
+     "rule": "Satıcı / ilan veren puanı kullanılacaktır.",
+     "scenario": "Satıcı değerlendirmesi olan pazar yeri ve ilan platformları.",
+     "example": "Satıcı profilinde \"4,8 / 5 · 126 değerlendirme\" görünür ve yapısal veride aynı değerlerle yer alır.",
+     "explanation": "Platformda alışveriş ya da görüşme sonrası toplanan değerlendirmeler satıcının profil sayfasında puan olarak işaretlenir; platformun kendisi için puan işaretlenmez.",
+     "ruleDetail": "Satıcı puanı yalnız platformda toplanan ve profilde görünen değerlendirmelerden AggregateRating olarak satıcının ProfilePage'inde (Organization ya da Person) verilir; puanı satıcının kendisi giremez, platformun kendisi için puan eklenmez (self-serving)."
+    },
+    {
+     "value": "legal_visible",
+     "label": "Mevzuatın istediği bilgiler sayfada görünür",
+     "rule": "Mevzuatın istediği bilgiler sayfada görünür kullanılacaktır.",
+     "scenario": "Emlak ya da taşıt ilanı yayınlanan projeler (Pazarlama › Emlak ve Taşıt İlanı Mevzuatı kararı).",
+     "example": "Emlak ofisinin ilanında yetki belgesi numarası sayfada yazar; yapısal veride ofis Organization olarak, ilan RealEstateListing olarak yer alır.",
+     "explanation": "Emlak ve taşıt ilanlarında yönetmeliklerin ilanda istediği bilgiler (yetki belgesi numarası, işletme adı, ilan doğrulaması) sayfada görünür; yapısal veriye yalnız görünen ve doğrulanmış bilgiler girer.",
+     "ruleDetail": "Emlak ve taşıt ilanlarında Taşınmaz Ticareti Hakkında Yönetmelik ve Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik'in ilanda istediği bilgiler sayfada görünür; yapısal veriye yalnız sayfada görünen ve doğrulanmış bilgiler girer (hukuk biriminin teyidiyle)."
+    },
+    {
+     "value": "autogen",
+     "label": "İlan alanlarından otomatik üretim ve test",
+     "rule": "İlan alanlarından otomatik üretim ve test kullanılacaktır.",
+     "scenario": "Binlerce ilanı olan ve ilanları kullanıcıların kendisinin girdiği platformlar.",
+     "example": "İlan sahibi fiyatı düşürünce sayfadaki fiyat ve yapısal verideki price aynı anda değişir; yeni \"taşıt\" şablonu yayından önce Zengin Sonuç Testi'nden geçer.",
+     "explanation": "Yapısal veri elle yazılmaz, ilan formundaki alanlardan üretilir ve ilan değişince aynı anda güncellenir; her ilan türünün şablonu yayından önce test edilir.",
+     "ruleDetail": "Yapısal veri ilan formundaki alanlardan sunucu tarafında üretilir ve ilan güncellenince aynı anda güncellenir; her ilan türünün şablonu yayından önce Zengin Sonuç Testi ve Schema Markup Validator ile, yayından sonra Search Console raporlarıyla denetlenir."
+    }
+   ]
+  },
+  {
+   "id": "schema_ops",
+   "section": "schema",
+   "after": "schema_listing",
+   "type": "multiselect",
+   "label": "Yapısal Verinin Üretimi ve Denetimi",
+   "en": "Structured Data Generation & Validation",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru"
+   ],
+   "showIf": [
+    {
+     "field": "schema_format",
+     "in": [
+      "JSON-LD",
+      "Microdata",
+      "RDFa"
+     ]
+    }
+   ],
+   "explanation": "Yapısal verinin nasıl üretileceğini, birbirine nasıl bağlanacağını ve nasıl denetleneceğini belirler: tek bir veri grafiği ve @id bağlantıları, sayfa başına ana tür, CMS'ten otomatik üretim, yalnız görünen içeriğin işaretlenmesi, yayından önce test, Search Console izleme ve Google'ın kaldırdığı görünümlere zengin sonuç sözü verilmemesi.",
+   "scenario": "Yapısal veri birden çok sayfa şablonunda kullanılacaksa ve zamanla bozulmadan güncel kalması gerekiyorsa.",
+   "example": "Ana sayfadaki Organization @id'si blog yazılarında publisher, ürün sayfalarında seller olarak kullanılır; yeni şablon yayına çıkmadan otomatik testten geçer, Search Console'daki hatalar her ay kontrol edilir.",
+   "rule": "Yapısal verinin üretimi ve denetimi: {labels}.",
+   "recommend": [
+    {
+     "field": "seo_level",
+     "map": {
+      "Advanced": [
+       "graph_ids",
+       "one_main",
+       "cms_auto",
+       "visible_only",
+       "test_ci",
+       "gsc_monitor",
+       "deprecated"
+      ],
+      "Standard": [
+       "cms_auto",
+       "visible_only",
+       "test_ci",
+       "gsc_monitor"
+      ]
+     }
+    },
+    {
+     "field": "locales",
+     "map": {
+      "Multi Language": [
+       "multilingual"
+      ],
+      "Locale Ready": [
+       "multilingual"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "graph_ids",
+     "label": "Tek veri grafiği ve @id bağlantıları",
+     "rule": "Tek veri grafiği ve @id bağlantıları kullanılacaktır.",
+     "scenario": "Birden çok türün aynı sayfada kullanıldığı her site.",
+     "example": "Ürün sayfasında Product.offers.seller, ana sayfadaki \"https://alanadi/#organization\" @id'sini gösterir; kurum bilgisi her sayfada yeniden yazılmaz.",
+     "explanation": "JSON-LD verisi tek bir @graph içinde üretilir; kurum, site, sayfa ve sayfanın ana varlığı @id ile birbirine bağlanır.",
+     "ruleDetail": "JSON-LD @graph içinde Organization, WebSite, WebPage ve sayfanın ana varlığı @id ile bağlanır (publisher, seller, provider, author …); aynı varlık farklı sayfalarda farklı bilgiyle tanımlanmaz."
+    },
+    {
+     "value": "one_main",
+     "label": "Sayfa başına tek ana tür",
+     "rule": "Sayfa başına tek ana tür kullanılacaktır.",
+     "scenario": "Çok sayıda sayfa şablonu olan siteler.",
+     "example": "Blog yazısı şablonunun ana türü BlogPosting; sayfaya ayrıca Product ya da Event eklenmez.",
+     "explanation": "Her sayfa şablonunun tek bir ana türü (mainEntity) belirlenir; site geneli türler dışında ilgisiz tür eklenmez.",
+     "ruleDetail": "Her sayfa şablonunun tek ana türü (mainEntity) belirlenir ve şablon listesi teknik dokümanda tutulur; site geneli türler (Organization, WebSite, BreadcrumbList) dışında sayfanın konusu olmayan tür eklenmez."
+    },
+    {
+     "value": "cms_auto",
+     "label": "CMS alanlarından otomatik üretim",
+     "rule": "CMS alanlarından otomatik üretim kullanılacaktır.",
+     "scenario": "İçeriği editörlerin ya da kullanıcıların güncellediği her site.",
+     "example": "Şube çalışma saati panelde değişince LocalBusiness verisindeki openingHoursSpecification aynı anda değişir.",
+     "explanation": "Yapısal veri elle yazılmaz; fiyat, saat, yazar, stok gibi bilgiler CMS alanlarından okunur ve değişince kendiliğinden güncellenir.",
+     "ruleDetail": "Yapısal veri sunucu tarafında CMS ve veritabanı alanlarından üretilir; elle yazılmış sabit JSON-LD bloğu kullanılmaz; kaynak alan değişince yapısal veri aynı anda güncellenir."
+    },
+    {
+     "value": "visible_only",
+     "label": "Yalnız sayfada görünen içerik",
+     "rule": "Yalnız sayfada görünen içerik kullanılacaktır.",
+     "scenario": "Her site.",
+     "example": "Yorum bölümü olmayan sayfaya yıldız puanı eklenmez; gizli sekmedeki fiyat değil, görünen fiyat işaretlenir.",
+     "explanation": "Sayfada ziyaretçiye görünmeyen bilgi, sahte ya da ilgisiz değerlendirme işaretlenmez; Google bunu kural ihlali sayar ve manuel işlem uygulayabilir.",
+     "ruleDetail": "Yalnız sayfada ziyaretçiye görünen bilgi işaretlenir; görünmeyen, yanıltıcı ya da sayfanın konusu olmayan içerik ve sahte değerlendirme yapısal veriye girmez (Google yapısal veri politikaları)."
+    },
+    {
+     "value": "test_ci",
+     "label": "Yayından önce otomatik test",
+     "rule": "Yayından önce otomatik test kullanılacaktır.",
+     "scenario": "Şablonları sık değişen ya da birden çok geliştiricinin çalıştığı projeler.",
+     "example": "Ürün şablonunda price alanı boş kalırsa yayın hattındaki test başarısız olur ve şablon yayına çıkmaz.",
+     "explanation": "Her sayfa şablonunun örnek sayfası yayından önce Google Zengin Sonuç Testi ve Schema Markup Validator ile denetlenir; geliştirme hattında JSON-LD sözdizimi ve zorunlu alanlar otomatik kontrol edilir.",
+     "ruleDetail": "Her sayfa şablonu için örnek sayfa yayından önce Zengin Sonuç Testi ve Schema Markup Validator ile denetlenir; CI'da JSON-LD sözdizimi ve şablonun zorunlu alanları otomatik test edilir, hata varsa yayın durur."
+    },
+    {
+     "value": "gsc_monitor",
+     "label": "Search Console ile aylık izleme",
+     "rule": "Search Console ile aylık izleme kullanılacaktır.",
+     "scenario": "Yayında olan bütün siteler.",
+     "example": "Aylık kontrolde \"Ürün snippet'leri: 34 sayfada eksik alan\" uyarısı görülür ve şablon düzeltilir.",
+     "explanation": "Search Console'daki yapısal veri ve geliştirme raporları her ay kontrol edilir; yeni hata yayından sonra hızla düzeltilir.",
+     "ruleDetail": "Search Console'daki yapısal veri ve geliştirme raporları en az ayda bir kontrol edilir; yeni yayından sonra çıkan hata bir hafta içinde düzeltilir ve doğrulama başlatılır."
+    },
+    {
+     "value": "deprecated",
+     "label": "Kaldırılan Google görünümleri için zengin sonuç sözü verilmez",
+     "rule": "Kaldırılan Google görünümleri için zengin sonuç sözü verilmez kullanılacaktır.",
+     "scenario": "Eski bir SEO planında bu görünümler hedeflenmişse ya da müşteriye zengin sonuç sözü verilmek isteniyorsa.",
+     "example": "SSS işaretlemesi sayfada kalır ama raporda \"Google SSS zengin sonucunu 7 Mayıs 2026'dan beri göstermiyor\" notu yer alır; bu iş için yeni bütçe ayrılmaz.",
+     "explanation": "Google'ın kaldırdığı görünümler (SSS, site içi arama kutusu, HowTo, taşıt ilanı, kurs bilgisi, tahmini maaş, öğrenme videosu, Book Actions, ClaimReview, özel duyuru) için zengin sonuç beklentisi oluşturulmaz.",
+     "ruleDetail": "Google'ın kaldırdığı görünümler (SSS — 7 Mayıs 2026; site içi arama kutusu — Kasım 2024; HowTo — 2023; taşıt ilanı, kurs bilgisi, tahmini maaş, öğrenme videosu, Book Actions, ClaimReview, özel duyuru — 2025) için zengin sonuç sözü verilmez; var olan işaretleme doğruysa kalabilir, yeni iş planlanmaz. Google'ın Türkiye'de sunmadığı görünümler (iş ilanı ve etkinlik arama deneyimi) de aynı şekilde raporlanır."
+    },
+    {
+     "value": "multilingual",
+     "label": "Çok dilli sayfalarda dil bilgisi",
+     "rule": "Çok dilli sayfalarda dil bilgisi kullanılacaktır.",
+     "scenario": "Birden çok dilde yayın yapan siteler.",
+     "example": "Ürünün İngilizce sayfasında name ve description İngilizce, inLanguage \"en\"; Türkçe sayfada Türkçe ve \"tr\".",
+     "explanation": "Her dil sürümünün yapısal verisi o dildeki metni ve dil kodunu taşır; hreflang ile tutarlıdır.",
+     "ruleDetail": "Her dil sürümünde yapısal veri o dilin metniyle ve inLanguage değeriyle üretilir; url o dil sürümünün adresidir ve hreflang ile tutarlıdır."
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "criteriaAdd": [
+   "İlan, emlak, taşıt ya da iş ilanı sitesi misiniz? İlan sayfasının ana varlığını (Product, Service, RealEstateListing + Accommodation, Car, JobPosting), kategori sayfalarındaki ItemList'i ve satıcı profilleri için ProfilePage'i birlikte seçin; \"İlan ve Liste Sayfalarında Yapısal Veri\" kararında fiyat, kişisel veri ve süresi dolan ilan kurallarını belirleyin.",
+   "Hangi türler Türkiye'de görünüm kazandırır? Google'ın iş ilanı ve etkinlik arama deneyimleri Türkiye'de açık değil; taşıt ilanı ve kurs bilgisi görünümleri 2025'te, SSS 2026'da kaldırıldı. Bu türler makinelerin içeriği anlaması için yine işe yarar ama zengin sonuç sözü vermeyin.",
+   "Türleri seçerken \"Kararlarınıza uygun\" süzgecini kullanın: öneriler Proje Türü, Ek Modüller, yerel SEO, blog, video ve ilan mevzuatı kararlarından gelir; \"Öneriyi uygula\" yalnız eksik türleri ekler."
+  ],
+  "pitfallsAdd": [
+   "Satılmış ya da süresi dolmuş ilanın yapısal verisini güncel bırakmak; Google süresi geçmiş içerik için zengin sonuç göstermez ve yanlış fiyat / stok bilgisi güven kaybettirir.",
+   "Bireysel ilan verenin açık adını, telefonunu ya da açık adresini yapısal veriye yazmak; bu bilgi makinelerce toplanıp başka yerlerde kullanılabilir (KVKK: veri, amacıyla sınırlı ve ölçülü tutulur).",
+   "Platformun ya da kendi işletmenizin kendisi için yorum puanı işaretlemek; Google kendi hakkındaki (self-serving) değerlendirmeleri yıldız olarak göstermez."
+  ],
+  "resourcesAdd": [
+   {
+    "title": "Google: Ürün yapısal verisi (ürün snippet'i ve satıcı listesi)",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/product?hl=tr",
+    "note": "Satın alınamayan sayfalar için ürün snippet'i, satın alınabilen sayfalar için satıcı listesi; ilan ve ikinci el ürünlerde itemCondition."
+   },
+   {
+    "title": "Google: Yapısal veri genel kuralları",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies?hl=tr",
+    "note": "Görünmeyen içerik işaretlenmez, süresi geçmiş içerik için zengin sonuç gösterilmez, yanıltıcı işaretleme manuel işleme yol açar."
+   },
+   {
+    "title": "Google: Arama sonuç sayfasının sadeleştirilmesi (12 Haziran 2025)",
+    "url": "https://developers.google.com/search/blog/2025/06/simplifying-search-results?hl=tr",
+    "note": "Taşıt ilanı, kurs bilgisi, tahmini maaş, öğrenme videosu, Book Actions, ClaimReview ve özel duyuru görünümlerinin kaldırılması."
+   },
+   {
+    "title": "Google: Profil sayfası (ProfilePage)",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/profile-page?hl=tr",
+    "note": "Üye, yazar ve satıcı profilleri için geçerli ve geçersiz kullanım örnekleri."
+   },
+   {
+    "title": "Google: Değerlendirme snippet'i",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet?hl=tr",
+    "note": "Yıldızın gösterildiği türler ve kendi hakkındaki (self-serving) değerlendirmeler kuralı."
+   },
+   {
+    "title": "Google: İş ilanı (JobPosting)",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/job-posting?hl=tr",
+    "note": "Zorunlu alanlar ve iş arama deneyiminin açık olduğu bölgeler (Türkiye listede yok — Kasım 2026)."
+   },
+   {
+    "title": "Google: Etkinlik (Event)",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/event?hl=tr",
+    "note": "Etkinlik işaretlemesi ve etkinlik arama deneyiminin açık olduğu bölge ve diller (Türkiye listede yok — Kasım 2026)."
+   },
+   {
+    "title": "schema.org: RealEstateListing",
+    "url": "https://schema.org/RealEstateListing",
+    "note": "Emlak ilanı sayfası türü: datePosted, leaseLength; taşınmaz Accommodation, fiyat Offer ile verilir."
+   },
+   {
+    "title": "schema.org: Accommodation",
+    "url": "https://schema.org/Accommodation",
+    "note": "Taşınmazın özellikleri: floorSize, numberOfRooms, numberOfBedrooms, numberOfBathroomsTotal, yearBuilt, amenityFeature."
+   },
+   {
+    "title": "schema.org: Car",
+    "url": "https://schema.org/Car",
+    "note": "Taşıt ilanı özellikleri: vehicleModelDate, mileageFromOdometer, fuelType, vehicleTransmission, bodyType, vehicleIdentificationNumber."
+   },
+   {
+    "title": "schema.org: OfferItemCondition",
+    "url": "https://schema.org/OfferItemCondition",
+    "note": "Ürün durumu değerleri: NewCondition, UsedCondition, RefurbishedCondition, DamagedCondition."
+   }
+  ]
+ }
+}

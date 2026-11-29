@@ -9681,6 +9681,384 @@
      "ruleDetail": "Anahtar yedeklemesi ve kurtarma prosedürü yazılıdır; acil erişim en az iki yetkilinin onayıyla yapılır ve kayda geçer; kurtarma yılda en az bir kez test edilir."
     }
    ]
+  },
+  {
+   "id": "backup_frequency",
+   "section": "backup_recovery",
+   "after": "dr_measures",
+   "type": "select",
+   "label": "Veritabanı Yedek Sıklığı",
+   "en": "Database Backup Frequency",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.02/yedekleme-depolama-ve-felaket-kurtarma/kidemli-depolama-ve-yedekleme-uzmani",
+    "poz:bilgi-teknolojileri:15.02/veritabani-yonetimi/kidemli-veritabani-yoneticisi"
+   ],
+   "showIf": [
+    {
+     "field": "backup_strategy",
+     "in": [
+      "Managed Daily",
+      "Daily PITR",
+      "Custom"
+     ]
+    }
+   ],
+   "explanation": "Veritabanı yedeğinin ne sıklıkla alınacağını belirler. Sıklık, kabul edilen en büyük veri kaybını (RPO) doğrudan belirler: günlük yedekte en çok bir günlük, sürekli arşivde birkaç dakikalık veri kaybolur.",
+   "scenario": "Yedekleme stratejisi seçildikten sonra; özellikle sipariş, üyelik, form ya da ödeme kaydı tutan projelerde sıklık RPO hedefiyle birlikte belirlenmelidir.",
+   "example": "Sürekli arşiv seçilirse veritabanı 10:42'de bozulduğunda 10:40 durumuna dönülür; günlük yedekte ise gece 03:00'ten sonraki bütün kayıtlar yeniden girilir.",
+   "rule": "Veritabanı yedek sıklığı: {label}. Son başarılı yedeğin zamanı izlenir; sıklık Felaket Kurtarma Hedefleri'ndeki RPO'yu karşılamıyorsa uyumsuzluk kullanıcıya raporlanır.",
+   "recommend": [
+    {
+     "field": "dr_targets",
+     "map": {
+      "rto24": [
+       "daily"
+      ],
+      "rto4": [
+       "continuous",
+       "hourly"
+      ],
+      "rto1": [
+       "continuous"
+      ],
+      "rto_min": [
+       "continuous"
+      ]
+     }
+    },
+    {
+     "field": "backup_strategy",
+     "map": {
+      "Managed Daily": [
+       "daily"
+      ],
+      "Daily PITR": [
+       "continuous"
+      ],
+      "Custom": [
+       "continuous",
+       "hourly"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "continuous",
+     "label": "Sürekli: değişiklik günlüğü arşivi + günlük tam yedek (PITR)",
+     "explanation": "Günde bir tam yedek alınır, aradaki her değişiklik veritabanının değişiklik günlüğüyle (PostgreSQL WAL, MySQL binlog) sürekli arşivlenir; istenen dakikaya geri dönülebilir.",
+     "scenario": "Sipariş, ödeme, üyelik ya da rezervasyon gibi her kaydın önemli olduğu projeler; RPO 1 saat ve altı.",
+     "example": "Hatalı bir toplu silme 15:07'de fark edilir; veritabanı 15:05 durumuna döndürülür.",
+     "ruleDetail": "Tam yedek en az günde bir alınır; değişiklik günlükleri sürekli ve RPO hedefinden kısa aralıkla ikinci bir konuma arşivlenir; belirli bir zamana geri dönüş (PITR) adımları runbook'ta yazılıdır ve geri yükleme testinde denenir."
+    },
+    {
+     "value": "hourly",
+     "label": "Saatlik",
+     "explanation": "Her saat başı yedek alınır; en çok bir saatlik veri kaybı kabul edilir.",
+     "scenario": "Sürekli arşiv desteklemeyen ya da maliyetli olan barındırmada, veri yine de gün içinde sık değişiyorsa.",
+     "example": "Saat 13:00 yedeği alınır; 13:40'ta arıza olursa 13:00–13:40 arasındaki kayıtlar kaybolur.",
+     "ruleDetail": "Yedek her saat alınır ve en az 24 saatlik saatlik yedek tutulur; yedek işi canlı trafiği yavaşlatmayacak biçimde (yedek kopyadan ya da düşük öncelikle) çalışır."
+    },
+    {
+     "value": "daily",
+     "label": "Günlük (gece, düşük trafik saatinde)",
+     "explanation": "Günde bir kez, trafiğin en düşük olduğu saatte yedek alınır; en çok bir günlük veri kaybı kabul edilir.",
+     "scenario": "İçeriği seyrek değişen kurumsal site, blog, tanıtım sitesi.",
+     "example": "Her gece 03:00'te yedek alınır; gün içinde girilen içerik arızada yeniden girilir.",
+     "ruleDetail": "Yedek her gün aynı saatte, trafiğin en düşük olduğu zaman diliminde alınır; yedek saati Türkiye saatiyle belgelenir."
+    },
+    {
+     "value": "weekly_full",
+     "label": "Haftalık tam + günlük artımlı yedek",
+     "explanation": "Haftada bir tam yedek, diğer günlerde yalnız değişen veri yedeklenir; büyük veritabanlarında depolama ve süre tasarrufu sağlar.",
+     "scenario": "Veritabanı çok büyük olduğu için her gün tam yedek almanın uzun sürdüğü ya da pahalı olduğu durumlar.",
+     "example": "Pazar gecesi tam yedek, diğer geceler artımlı yedek; çarşamba günü geri yüklemede pazar tam yedeği + pazartesi, salı artımlıları uygulanır.",
+     "ruleDetail": "Haftalık tam yedek ve günlük artımlı yedek alınır; artımlı zincirin bir halkası bozulursa sonraki geri yüklemeler etkileneceği için zincir bütünlüğü otomatik denetlenir."
+    }
+   ]
+  },
+  {
+   "id": "backup_method",
+   "section": "backup_recovery",
+   "after": "backup_frequency",
+   "type": "multiselect",
+   "label": "Veritabanı Yedek Yöntemi",
+   "en": "Database Backup Method",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.02/yedekleme-depolama-ve-felaket-kurtarma/kidemli-depolama-ve-yedekleme-uzmani",
+    "poz:bilgi-teknolojileri:15.02/veritabani-yonetimi/kidemli-veritabani-yoneticisi"
+   ],
+   "showIf": [
+    {
+     "field": "backup_strategy",
+     "in": [
+      "Managed Daily",
+      "Daily PITR",
+      "Custom"
+     ]
+    }
+   ],
+   "explanation": "Yedeğin nasıl alınacağını belirler: barındırma sağlayıcısının otomatik yedeği, mantıksal döküm (SQL dosyası), fiziksel yedek ya da disk anlık görüntüsü. Yöntemler birlikte kullanılabilir; her birinin geri yükleme hızı ve taşınabilirliği farklıdır.",
+   "scenario": "Yönetilen veritabanı mı yoksa kendi sunucunuzda mı çalışılacağı belli olduğunda; tek yönteme bağlı kalmamak için en az iki yöntem önerilir.",
+   "example": "Yönetilen veritabanının otomatik yedeği ve PITR açıktır; ayrıca her gece mantıksal döküm alınıp ayrı hesaptaki depoya kopyalanır, böylece sağlayıcı değiştirmek de mümkün olur.",
+   "rule": "Veritabanı yedek yöntemleri: {labels}. Her yedek veritabanının tutarlı bir anını yansıtır; yedek dosyaları veritabanı adı, tarih-saat ve veritabanı sürümüyle adlandırılır.",
+   "recommend": {
+    "field": "backup_strategy",
+    "map": {
+     "Managed Daily": [
+      "managed",
+      "logical",
+      "pre_change"
+     ],
+     "Daily PITR": [
+      "managed",
+      "pre_change"
+     ],
+     "Custom": [
+      "physical",
+      "logical",
+      "pre_change"
+     ]
+    }
+   },
+   "options": [
+    {
+     "value": "managed",
+     "label": "Barındırma sağlayıcısının otomatik yedeği",
+     "explanation": "Yönetilen veritabanı hizmetinin (ör. Amazon RDS, Google Cloud SQL, Azure Database, Supabase, Neon) kendi otomatik yedek ve geri dönüş özelliği açılır.",
+     "scenario": "Yönetilen veritabanı kullanılıyorsa; en az bakım gerektiren yöntemdir.",
+     "example": "Panelde otomatik yedek açık, saklama süresi ayarlı; geri yükleme yeni bir veritabanı örneğine yapılır.",
+     "ruleDetail": "Sağlayıcının otomatik yedeği ve (varsa) zamana göre geri dönüşü açılır; saklama süresi ve yedek penceresi altyapı kodunda (IaC) tanımlanır; sağlayıcı hesabı kapanırsa bu yedeklerin de silineceği hesaba katılarak en az bir kopya sağlayıcı dışına alınır."
+    },
+    {
+     "value": "logical",
+     "label": "Mantıksal döküm (pg_dump, mysqldump)",
+     "explanation": "Veritabanının tablo yapısı ve verisi SQL ya da arşiv dosyası olarak dışa aktarılır; başka sunucuya, başka sürüme hatta başka sağlayıcıya taşınabilir.",
+     "scenario": "Küçük ve orta boy veritabanları; sağlayıcıya bağımlı kalmamak; tek bir tabloyu geri getirmek.",
+     "example": "Her gece pg_dump ile sıkıştırılmış döküm alınır ve ayrı hesaptaki nesne deposuna yüklenir.",
+     "ruleDetail": "Mantıksal döküm tutarlı anlık görüntüyle alınır (PostgreSQL pg_dump, MySQL'de InnoDB için --single-transaction); döküm sıkıştırılır ve şifrelenir; büyük veritabanında döküm süresi ölçülür, yedek penceresini aşıyorsa fiziksel yedeğe geçilir."
+    },
+    {
+     "value": "physical",
+     "label": "Fiziksel yedek + değişiklik günlüğü arşivi (pg_basebackup, Percona XtraBackup)",
+     "explanation": "Veritabanı dosyalarının bütünüyle kopyalanması ve değişiklik günlüğünün sürekli arşivlenmesidir; büyük veritabanlarında en hızlı geri yükleme ve zamana göre geri dönüş sağlar.",
+     "scenario": "Kendi sunucusunda çalışan büyük veritabanları; RPO'nun dakikalarla ölçüldüğü projeler.",
+     "example": "Haftalık pg_basebackup + sürekli WAL arşivi; geri yüklemede taban yedek açılır, WAL istenen dakikaya kadar uygulanır.",
+     "ruleDetail": "Fiziksel taban yedek ve değişiklik günlüğü arşivi birlikte tutulur; geri yükleme aynı ana veritabanı sürümüne yapılır; arşivdeki boşluk (eksik günlük dosyası) otomatik denetlenir ve uyarı üretir."
+    },
+    {
+     "value": "snapshot",
+     "label": "Disk anlık görüntüsü (snapshot)",
+     "explanation": "Veritabanının bulunduğu diskin belirli bir andaki kopyası; hızlı alınır ve hızlı geri yüklenir.",
+     "scenario": "Sanal sunucuda çalışan veritabanları; tam sistem geri dönüşü gerektiğinde.",
+     "example": "Gece 02:00'de disk anlık görüntüsü alınır; sunucu bozulursa disk bu görüntüden yeniden oluşturulur.",
+     "ruleDetail": "Disk anlık görüntüsü yalnız veritabanı tutarlı durumdayken (yazma durdurulmuş ya da veritabanının desteklediği yöntemle) alınır; tek başına yeterli sayılmaz, mantıksal ya da fiziksel yedekle birlikte kullanılır."
+    },
+    {
+     "value": "pre_change",
+     "label": "Yayın ve migration öncesi ek yedek",
+     "explanation": "Şema değiştiren migration, toplu veri güncellemesi ya da büyük sürüm yayınından hemen önce ayrıca yedek alınmasıdır.",
+     "scenario": "Her projede; geri alınamayan şema değişikliği en sık veri kaybı sebeplerindendir.",
+     "example": "Sürüm 2.4 yayınından önce otomatik \"pre-deploy-2.4\" yedeği alınır; migration hata verirse bu yedekten geri dönülür.",
+     "ruleDetail": "Şema değiştiren her migration, toplu UPDATE / DELETE ve büyük sürüm yayınından önce yedek alınır ve yayın kaydına yedek adı yazılır; yedek alınamazsa işlem başlatılmaz."
+    }
+   ]
+  },
+  {
+   "id": "backup_retention_plan",
+   "section": "backup_recovery",
+   "after": "backup_method",
+   "type": "select",
+   "label": "Yedek Saklama Planı",
+   "en": "Backup Retention Plan",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.02/yedekleme-depolama-ve-felaket-kurtarma/kidemli-depolama-ve-yedekleme-uzmani",
+    "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+   ],
+   "showIf": [
+    {
+     "field": "backup_strategy",
+     "in": [
+      "Managed Daily",
+      "Daily PITR",
+      "Custom"
+     ]
+    }
+   ],
+   "explanation": "Yedeklerin ne kadar süre tutulacağını belirler. Katmanlı planda yeni yedekler sık, eski yedekler seyrek tutulur. Süre uzadıkça eski bir hatadan dönme şansı artar; ama silinen kişisel veri de yedeklerde o kadar uzun kalır.",
+   "scenario": "Kişisel veri işleyen ve saklama-imha politikası olan bütün projelerde; ayrıca hatanın geç fark edilebileceği (ör. aylık raporda görülen veri bozulması) durumlarda.",
+   "example": "Katmanlı plan: son 7 günün her günü, son 4 haftanın haftalık ve son 12 ayın aylık yedeği tutulur; üç ay önce bozulan bir kayıt o ayın yedeğinden geri getirilir.",
+   "rule": "Yedek saklama planı: {label}. Süresi dolan yedekler otomatik silinir; silinen ya da imha edilen kişisel verinin yedeklerde kalabileceği en uzun süre bu plana göre saklama-imha politikasına yazılır ve geri yüklemeden sonra imha edilmiş kayıtlar yeniden silinir.",
+   "options": [
+    {
+     "value": "short",
+     "label": "Kısa: 7–14 gün",
+     "explanation": "Yalnız son bir iki haftanın yedekleri tutulur.",
+     "scenario": "Verisi kolay yeniden oluşturulan, kişisel veri az ya da hiç olmayan siteler.",
+     "example": "Her gece yedek alınır, 14 günden eski yedek silinir.",
+     "ruleDetail": "Yedekler en çok 14 gün tutulur; hatanın bu süreden geç fark edilmesi durumunda geri dönüş mümkün olmadığı kullanıcıya bildirilmiştir."
+    },
+    {
+     "value": "standard",
+     "label": "Katmanlı: 7 günlük, 4 haftalık, 12 aylık (önerilen)",
+     "explanation": "Son 7 günün günlük, son 4 haftanın haftalık ve son 12 ayın aylık yedeği tutulur (dede-baba-oğul / GFS düzeni).",
+     "scenario": "Çoğu proje için denge noktası: geç fark edilen hatalara karşı koruma sağlar, depolama maliyeti makul kalır.",
+     "example": "Mart ayında, ocak ayında yapılan hatalı bir toplu güncelleme fark edilir; ocak sonu aylık yedeğinden etkilenen kayıtlar geri getirilir.",
+     "ruleDetail": "Günlük yedekler 7 gün, haftalık yedekler 4 hafta, aylık yedekler 12 ay tutulur; silinen kişisel veri en geç 12 ay sonra bütün yedeklerden çıkar."
+    },
+    {
+     "value": "long",
+     "label": "Uzun: katmanlı + yıllık yedekler",
+     "explanation": "Katmanlı plana ek olarak her yılın bir yedeği birkaç yıl tutulur.",
+     "scenario": "Yedeğin uzun süre tutulması için sözleşme ya da sektörel bir gerekçe varsa.",
+     "example": "Her yıl 31 Aralık yedeği 5 yıl saklanır; ayrı ve erişimi kısıtlı arşiv deposunda durur.",
+     "ruleDetail": "Yıllık yedekler gerekçesiyle belirlenen süre boyunca, erişimi kısıtlı ayrı bir depoda tutulur; yasal saklama yükümlülüğü (ör. ticari defter ve belgeler) yedekle değil ayrı arşivle karşılanır, uzun saklamanın gerekçesi saklama-imha politikasına yazılır (hukuk biriminin teyidiyle)."
+    },
+    {
+     "value": "custom",
+     "label": "Özel plan",
+     "explanation": "Proje ihtiyacına göre ayrıca belirlenen saklama süreleri.",
+     "scenario": "Sözleşme, müşteri ya da denetim şartı farklı süreler istiyorsa.",
+     "example": "Müşteri sözleşmesi gereği günlük yedekler 35 gün, aylık yedekler 24 ay tutulur.",
+     "ruleDetail": "Saklama süreleri gerekçesiyle yazılı olarak belirlenir, altyapı kodunda tanımlanır ve saklama-imha politikasıyla tutarlı tutulur."
+    }
+   ]
+  },
+  {
+   "id": "backup_location",
+   "section": "backup_recovery",
+   "after": "backup_retention_plan",
+   "type": "select",
+   "label": "Yedeklerin Tutulduğu Ülke",
+   "en": "Backup Location (Country)",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.02/yedekleme-depolama-ve-felaket-kurtarma/kidemli-depolama-ve-yedekleme-uzmani",
+    "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+   ],
+   "showIf": [
+    {
+     "field": "backup_strategy",
+     "in": [
+      "Managed Daily",
+      "Daily PITR",
+      "Custom"
+     ]
+    }
+   ],
+   "explanation": "Yedeklerin hangi ülkedeki veri merkezinde duracağını belirler. Kişisel veri içeren yedeğin yurt dışındaki bir bölgede tutulması, KVKK m. 9 kapsamında kişisel verinin yurt dışına aktarılması sayılır.",
+   "scenario": "Bulut sağlayıcısı ve bölgesi seçilirken; varsayılan yedek bölgesi çoğu sağlayıcıda Avrupa ya da ABD olabilir.",
+   "example": "Üretim veritabanı İstanbul'daki bir veri merkezinde, ikinci kopya ise Frankfurt bölgesinde tutulacaksa yurt dışı aktarım şartları ve aydınlatma metni buna göre hazırlanır.",
+   "rule": "Yedeklerin tutulduğu ülke: {label}. Bütün yedek kopyalarının (ikinci bölge ve sağlayıcı dışı kopyalar dahil) bulunduğu ülke ve bölge altyapı belgesinde yazılıdır.",
+   "options": [
+    {
+     "value": "tr",
+     "label": "Yalnız Türkiye'deki veri merkezlerinde",
+     "explanation": "Bütün yedek kopyaları Türkiye'deki veri merkezlerinde tutulur; yurt dışı aktarım gündeme gelmez.",
+     "scenario": "Kişisel veri, özellikle özel nitelikli veri işleyen projeler; sektörel düzenlemenin yurt içinde tutmayı gerektirebildiği alanlar (ör. bankacılık).",
+     "example": "Üretim veritabanı İstanbul'da, ikinci yedek kopyası Ankara'daki başka bir veri merkezinde.",
+     "ruleDetail": "Bütün yedek kopyaları Türkiye'deki veri merkezlerinde tutulur; farklı bölgedeki kopya (3-2-1) da yurt içindeki ikinci bir veri merkezinde olur; sağlayıcının yedek bölgesi yurt dışına ayarlanmaz."
+    },
+    {
+     "value": "abroad",
+     "label": "Yurt dışındaki bölgede (KVKK m. 9 şartlarıyla)",
+     "explanation": "Yedeklerin bir kısmı ya da tamamı yurt dışındaki bir bulut bölgesinde tutulur. KVKK m. 9'a göre aktarım için yeterlilik kararı ya da uygun güvencelerden biri (ör. Kurul'un ilan ettiği standart sözleşme — imzadan itibaren beş iş günü içinde Kurum'a bildirilir) gerekir.",
+     "scenario": "Yurt içinde uygun bulut bölgesi olmayan ya da sağlayıcının yalnız yurt dışı bölge sunduğu durumlar.",
+     "example": "Yedekler Frankfurt bölgesinde; sağlayıcıyla standart sözleşme imzalanmış ve Kurum'a bildirilmiş, aydınlatma metninde yurt dışı aktarım yazılı.",
+     "ruleDetail": "Yurt dışı yedek bölgesi kullanılmadan önce KVKK m. 9'daki dayanak (yeterlilik kararı ya da uygun güvence; standart sözleşme imzadan itibaren beş iş günü içinde Kurum'a bildirilir) hukuk birimiyle belirlenir, aydınlatma metnine yurt dışı aktarım yazılır; yedekler şifreli tutulur ve anahtar yurt içinde ya da ayrı bir anahtar yönetim hizmetinde saklanır."
+    },
+    {
+     "value": "undecided",
+     "label": "Sağlayıcı seçilince belirlenecek",
+     "explanation": "Bulut sağlayıcısı ve bölgesi henüz belli değil; karar kurulum aşamasına bırakılır.",
+     "scenario": "Barındırma sağlayıcısı seçimi sürüyorsa.",
+     "example": "Kurulumda sağlayıcının yedek bölgesi okunur ve \"yedekler: AB (Frankfurt)\" diye kullanıcıya raporlanır.",
+     "ruleDetail": "Kurulumda sağlayıcının yedek bölgesi belirlenip kullanıcıya raporlanır; bölge yurt dışındaysa kişisel veri yedeklenmeden önce kullanıcı onayı ve KVKK m. 9 değerlendirmesi beklenir."
+    }
+   ]
+  },
+  {
+   "id": "backup_access",
+   "section": "backup_recovery",
+   "after": "backup_location",
+   "type": "multiselect",
+   "label": "Yedeğe Erişim ve Geri Yükleme Yetkisi",
+   "en": "Backup Access & Restore Permissions",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.02/yedekleme-depolama-ve-felaket-kurtarma/kidemli-depolama-ve-yedekleme-uzmani",
+    "poz:siber-guvenlik:16.07/veri-guvenligi-ve-kayip-onleme/kidemli-veri-guvenligi-uzmani"
+   ],
+   "showIf": [
+    {
+     "field": "backup_strategy",
+     "in": [
+      "Managed Daily",
+      "Daily PITR",
+      "Custom"
+     ]
+    }
+   ],
+   "explanation": "Yedekleri kimin görebileceğini, indirebileceğini, geri yükleyebileceğini ve silebileceğini belirler. Yedek, veritabanının tam bir kopyasıdır; yedeğe erişen kişi bütün veriye erişmiş olur.",
+   "scenario": "Yedeklerin aynı yönetici hesabıyla yönetildiği, ekipte herkesin döküm indirebildiği ya da yedeklerin geliştirici bilgisayarlarında durduğu durumlarda risk yüksektir.",
+   "example": "Yedekler ayrı bir hesapta; geri yükleme iki kişinin onayıyla yapılır, her indirme kayda geçer ve güvenlik ekibine bildirim gider.",
+   "rule": "Yedeğe erişim ve geri yükleme yetkisi: {labels}. Yedeğe erişim, üretim veritabanına erişimle aynı gizlilik seviyesinde değerlendirilir.",
+   "options": [
+    {
+     "value": "separate_account",
+     "label": "Yedekler ayrı hesapta / projede",
+     "explanation": "Yedekler üretim ortamından ayrı bir bulut hesabında ya da projesinde tutulur; üretim kimlik bilgileri yedekleri silemez.",
+     "scenario": "Hesabın ele geçirilmesi ya da fidye yazılımı riskine karşı.",
+     "example": "Üretim hesabı ele geçirilse bile saldırgan yedek hesabındaki kopyalara ulaşamaz.",
+     "ruleDetail": "Yedekler üretimden ayrı bir hesap ya da projede tutulur; üretim ortamının kimlik bilgilerinin yedekleri silme ya da değiştirme yetkisi yoktur."
+    },
+    {
+     "value": "mfa",
+     "label": "Yedek yönetimine iki aşamalı doğrulama",
+     "explanation": "Yedek konsoluna ve yedek deposuna erişen bütün insan hesaplarında iki aşamalı doğrulama zorunludur.",
+     "scenario": "Bütün projeler.",
+     "example": "Yedek deposuna giriş parola + doğrulama uygulaması kodu ister.",
+     "ruleDetail": "Yedek konsoluna ve deposuna erişen bütün insan hesaplarında iki aşamalı doğrulama zorunludur; paylaşılan hesap kullanılmaz."
+    },
+    {
+     "value": "two_person",
+     "label": "Geri yükleme ve silmede iki kişi onayı",
+     "explanation": "Üretime geri yükleme ve yedek silme işlemleri tek kişinin kararıyla yapılmaz.",
+     "scenario": "Yanlış yedeğin üretime yüklenmesi ya da yedeklerin kötü niyetle silinmesi riski varsa.",
+     "example": "Geri yükleme talebi açılır, ikinci yetkili onaylayınca işlem başlar; ikisi de kayda geçer.",
+     "ruleDetail": "Üretim veritabanına geri yükleme ve yedek silme en az iki yetkilinin onayıyla yapılır; talep, onay ve işlem kaydedilir."
+    },
+    {
+     "value": "least_priv",
+     "label": "Ayrılmış roller (yalnız yazan servis, ayrı geri yükleme rolü)",
+     "explanation": "Yedeği alan otomatik servis yalnız yazabilir, okuyamaz ve silemez; geri yükleme ve indirme ayrı bir role verilir.",
+     "scenario": "Otomatik yedek alınan bütün projeler.",
+     "example": "Gece yedek işi kovaya dosya ekleyebilir ama var olan yedekleri listeleyemez ya da silemez.",
+     "ruleDetail": "Yedek alma servisi yalnız yeni yedek yazabilir; okuma, indirme, geri yükleme ve silme ayrı rollere verilir ve bu roller adı belli kişilerle sınırlıdır."
+    },
+    {
+     "value": "access_log",
+     "label": "Yedek erişim kaydı ve uyarı",
+     "explanation": "Yedeklerin her listelenmesi, indirilmesi, geri yüklenmesi ve silinmesi kayda geçer; olağan dışı erişimde uyarı verilir.",
+     "scenario": "Kişisel veri içeren yedekler.",
+     "example": "Gece yarısı bir yedek indirildiğinde güvenlik ekibine \"yedek indirildi: orders-db, kişi: …\" bildirimi gider.",
+     "ruleDetail": "Yedek deposundaki okuma, indirme, geri yükleme ve silme işlemleri kim, ne zaman, hangi yedek bilgisiyle kaydedilir; mesai dışı ya da toplu indirmede uyarı üretilir."
+    },
+    {
+     "value": "no_local",
+     "label": "Yedek kişisel cihaza indirilmez",
+     "explanation": "Üretim yedekleri geliştirici bilgisayarına, e-postaya ya da paylaşımlı klasöre indirilmez; test ortamına yalnız maskelenmiş kopya verilir.",
+     "scenario": "Geliştiricilerin hata ayıklamak için gerçek veriyle çalışma alışkanlığı varsa.",
+     "example": "Hata ayıklama için üretim verisi gerekince kişisel alanları maskelenmiş kopya test ortamına yüklenir.",
+     "ruleDetail": "Üretim yedekleri kişisel cihazlara, e-postaya ve paylaşımlı klasörlere indirilmez; test ve geliştirme ortamlarında yalnız kişisel verisi maskelenmiş ya da anonimleştirilmiş kopyalar kullanılır."
+    },
+    {
+     "value": "review",
+     "label": "Yedek erişim yetkilerinin 3 ayda bir gözden geçirilmesi",
+     "explanation": "Yedeklere erişebilen kişi ve servislerin listesi düzenli olarak kontrol edilir; ayrılan ya da görevi değişen kişilerin yetkisi kaldırılır.",
+     "scenario": "Ekibi değişen ya da dış hizmet sağlayıcıyla çalışan projeler.",
+     "example": "Her çeyrek başında yedek rolleri listelenir; işten ayrılan bir çalışanın kalan erişimi kaldırılır.",
+     "ruleDetail": "Yedek erişim yetkileri en az 3 ayda bir gözden geçirilir; ayrılan ya da görevi değişen kişilerin yetkisi aynı gün kaldırılır ve gözden geçirme kaydedilir."
+    }
+   ]
   }
  ],
  "option_add": [
@@ -9979,6 +10357,16 @@
     "title": "NIST SP 800-209 — Security Guidelines for Storage Infrastructure",
     "url": "https://csrc.nist.gov/pubs/sp/800/209/final",
     "note": "Yedek ve depolama altyapısının güvenliği: değiştirilemez kopya, şifreleme, erişim ayrımı, fidye yazılımına karşı koruma."
+   },
+   {
+    "title": "CISA – #StopRansomware Guide",
+    "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+    "note": "Kritik verinin çevrim dışı ve şifreli yedeğinin tutulması, yedeklerin kullanılabilirliğinin ve bütünlüğünün düzenli test edilmesi."
+   },
+   {
+    "title": "6698 sayılı Kişisel Verilerin Korunması Kanunu (m. 9 — yurt dışına aktarım)",
+    "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf",
+    "note": "7499 sayılı Kanun'la değişen m. 9: yeterlilik kararı, uygun güvenceler ve standart sözleşmenin beş iş günü içinde Kurum'a bildirilmesi; yurt dışındaki yedek bölgesi bu kapsamdadır."
    }
   ],
   "privacy": [
