@@ -153,6 +153,76 @@
    "after": "i18n"
   },
   {
+   "id": "biz_listings",
+   "group": "İş Modülleri",
+   "icon": "⌂",
+   "name": "İlan Portalı ve EİDS Doğrulaması",
+   "en": "Listings Portal and EİDS Verification",
+   "desc": "Başkalarının ilanlarına yer veren ilan portalı: ilan kategorileri, emlak ve taşıt ilanlarında Elektronik İlan Doğrulama Sistemi (EİDS) ile kimlik ve yetki doğrulaması, doğrulama başarısızlığı, entegrasyon, ilanda zorunlu bilgiler, yayından kaldırma ve şikâyet.",
+   "guide": {
+    "purpose": "Bu bölüm sitenin başkalarının ilanlarına yer veren bir ilan portalı olarak nasıl işleyeceğini belirler: hangi ilan kategorilerinin yayımlanacağı, emlak ve taşıt ilanlarında Ticaret Bakanlığı'nın Elektronik İlan Doğrulama Sistemi (EİDS) ile kimlik ve yetki doğrulaması, doğrulama başarısız olunca ne olacağı, entegrasyon yöntemi, ilanda gösterilmesi zorunlu bilgiler, ilanın yayından kaldırılması ve şikâyet kanalı. Taşınmaz Ticareti Hakkında Yönetmelik m. 12 ve Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik m. 22, başkalarına ait taşınmaz ve taşıtların ilanlarına elektronik ortam sağlayan platformlara üye kimliğini ve ilan verenin yetkisini ilan yayımlanmadan önce doğrulama yükümlülüğü getirir; Bakanlık bu doğrulamaları EİDS ile yaptırır. Emlakta yetki doğrulaması 1 Ocak 2025'ten, taşıtta 16 Haziran 2025'ten beri zorunludur: doğrulanmayan ilan yayımlanamaz. Mevzuat ve Bakanlık uygulaması değişebilir; canlıya çıkmadan önce hukuk biriminin teyidi alınır.",
+    "criteria": [
+     "Portalda hangi kategorilerde ilan yayımlanacak? Emlak (satılık ve kiralık) ve motorlu taşıt ilanları EİDS doğrulamasına tabidir; ikinci el eşya, hizmet ve iş ilanları değildir.",
+     "Üye kimliği (gerçek kişide ad, soyad, TC / yabancı kimlik numarası ve telefon; tüzel kişide unvan ve telefon) üyelikten ya da ilk ilandan önce EİDS üzerinden doğrulanıyor mu, her yıl en az bir kez yeniden kontrol ediliyor mu?",
+     "Emlak ilanında ilan formu taşınmaz numarasını istiyor mu? Sistem malik, eş ve birinci / ikinci derece kan hısmı kontrolünü, işletme ilanında ise malikin e-Devlet'ten verdiği yetkiyi ilan yayımlanmadan önce sorgular.",
+     "Emlak ofisi ve galeri gibi işletmeler kurumsal üye yapılmadan önce yetki belgesi Bakanlık sisteminden kontrol ediliyor mu; belge numarası ve işletme adı ilanlarda görünüyor mu?",
+     "Doğrulama olumsuz ya da EİDS'e ulaşılamazsa ilan yayımlanmıyor, taslakta kalıp yeniden deneniyor mu? Yayın süresi biten ilan yenilenirken doğrulama yeniden yapılıyor mu?",
+     "Satılan, kiralanan ya da yetkisi biten ilan zamanında kaldırılıyor mu (emlakta en geç üç gün, taşıtta gecikmeksizin) ve ilanlarla ilgili şikâyetler hem internet tabanlı bir kanaldan hem telefonla alınabiliyor mu?"
+    ],
+    "pitfalls": [
+     "Doğrulamayı yalnız ilan girişinde yapıp ilan yenilemede atlamak: Bakanlık yayındaki ilanların yenilenmesinde EİDS sorgusu yapılmasını bekler; malik yetkiyi iptal ettiyse yenileme engellenmelidir.",
+     "\"Tapum yok\" ya da \"e-Devlet erişimi olmayan yabancı malik\" işaretini doğrulamayı atlamanın kolay yolu olarak bırakmak: bu ilanlar Bakanlıkça izlenir, yanıltıcı beyan işletmenin yetki belgesinin iptaline kadar varan yaptırım doğurur; işaret ayrı denetim kuyruğuna düşmeli.",
+     "EİDS yetkisini emlak ofisiyle yapılan yetkilendirme sözleşmesinin yerine geçen bir onay gibi sunmak: EİDS yetkisi yalnız ilan verme yetkisidir, tapu işlemi ya da başka tasarruf kapsamaz.",
+     "Doğrulanmış kimlik bilgilerini (TC kimlik numarası, telefon) ilan sayfasında, yapısal veride ya da diğer üyelere göstermek: bu bilgiler yalnız doğrulama ve yasal saklama için tutulur (KVKK).",
+     "Bireysel ilan verenin adını kural dışı göstermek: taşıt ilanlarında gerçek kişi tam ad soyadı ya da adı ve soyadının baş harfleriyle gösterilir; görünen adın biçimi üyeye seçtirilmeli ama boş bırakılmamalıdır.",
+     "Entegrasyonu Bakanlıkla görüşmeden kurgulamak: EİDS'in teknik entegrasyon koşulları kamuya açık değildir; başvuru ve teknik belge Ticaret Bakanlığı'ndan alınmadan geliştirme planı kesinleştirilmemelidir."
+    ],
+    "resources": [
+     {
+      "title": "Ticaret Bakanlığı — EİDS yetki doğrulama uygulaması hayata geçirildi",
+      "url": "https://ticaret.gov.tr/kurumsal-haberler/elektronik-ilan-dogrulama-sistemi-eids-yetki-dogrulama-uygulamasi-hayata-gecirildi",
+      "note": "Emlak ilanlarında kimlik (1 Kasım 2023) ve yetki doğrulaması (zorunlu 1 Ocak 2025), bireysel ve kurumsal ilan akışı, e-Devlet yetkilendirmesi."
+     },
+     {
+      "title": "Ticaret Bakanlığı (Afyonkarahisar İl Müdürlüğü) — EİDS nedir, nasıl kullanılır?",
+      "url": "https://afyon.ticaret.gov.tr/haberler/elektronik-ilan-dogrulama-sistemi-eids-nedir-nasil-kullanilir",
+      "note": "Tapum Yok, yabancı malik, yetki iptali ve süre uzatma, hisseli ve tüzel kişi taşınmazları, ilan yenileme ve EİDS logosu soru-cevapları."
+     },
+     {
+      "title": "Ticaret Bakanlığı — Tüm taşıt ilanlarında EİDS yetki doğrulaması (18 Haziran 2025)",
+      "url": "https://ticaret.gov.tr/haberler/ticaret-bakanligindan-yeni-ve-zorunlu-uygulama-tum-tasit-ilanlarinda-eids-yetki-dogrulama-uygulamasi-basladi",
+      "note": "Taşıt ilanlarında yetki doğrulamasının 16 Haziran 2025'ten beri bütün ilanlarda zorunlu olması."
+     },
+     {
+      "title": "Ticaret Bakanlığı — Yetkisiz işletme ihbar modülü ve EİDS yetki doğrulaması (4 Şubat 2025)",
+      "url": "https://ticaret.gov.tr/haberler/yetkisiz-isletme-ihbar-modulu-ve-eids-yetki-dogrulamasina-iliskin-basin-aciklamasi",
+      "note": "Taşıt ilanlarında yetki doğrulamasının başlangıcı ve e-Devlet üzerinden galeri yetkilendirmesi."
+     },
+     {
+      "title": "Taşınmaz Ticareti Hakkında Yönetmelik (mevzuat.gov.tr)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24645&MevzuatTur=7&MevzuatTertip=5",
+      "note": "m. 12 ilan platformlarının yükümlülükleri, m. 14/2 ilanda zorunlu bilgiler ve ilanın üç gün içinde kaldırılması."
+     },
+     {
+      "title": "Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik (mevzuat.gov.tr)",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+      "note": "m. 21 işletmelerin ilan yükümlülükleri, m. 22 ilan platformlarının kimlik ve yetki doğrulama, ad gösterimi ve şikâyet yükümlülükleri."
+     },
+     {
+      "title": "Ticaret Bakanlığı — Taşınmaz ticareti yetki belgesi sorgulama",
+      "url": "https://ttbs.gtb.gov.tr/Home/BelgeSorgula",
+      "note": "Emlak işletmesinin yetki belgesi numarasının sorgulandığı Bakanlık ekranı."
+     },
+     {
+      "title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf",
+      "note": "Doğrulama için işlenen kimlik ve telefon bilgisinin amaçla sınırlı tutulması, aydınlatma ve saklama."
+     }
+    ]
+   },
+   "after": "biz_marketplace"
+  },
+  {
    "id": "biz_crm",
    "group": "İş Modülleri",
    "icon": "◎",
@@ -225,7 +295,7 @@
      }
     ]
    },
-   "after": "biz_marketplace"
+   "after": "biz_listings"
   },
   {
    "id": "biz_ticket",
@@ -1490,6 +1560,508 @@
      "scenario": "Mağaza üzerinden kullanıcı kazanan uygulamalar.",
      "example": "Aylık raporda \"Yükleme 1.240, kaldırma 180, ortalama puan 4,6; aktif kullanıcıların %92'si son iki sürümde\".",
      "ruleDetail": "Mağaza metrikleri App Store Connect ve Play Console'dan okunur; sürüm dağılımı zorunlu güncelleme kararlarında kullanılır."
+    }
+   ]
+  },
+  {
+   "id": "il_categories",
+   "section": "biz_listings",
+   "type": "multiselect",
+   "label": "İlan Kategorileri",
+   "en": "Listing Categories",
+   "showIf": [
+    {
+     "field": "modules_extra",
+     "in": [
+      "listings"
+     ]
+    }
+   ],
+   "explanation": "Portalda hangi tür ilanların yayımlanacağı. Emlak ve motorlu taşıt ilanları Ticaret Bakanlığı'nın EİDS kimlik ve yetki doğrulamasına tabidir; diğer kategoriler değildir.",
+   "scenario": "İlan portalının ilk kararı; EİDS, ilan formu ve zorunlu ilan bilgileri kararları buna göre açılır.",
+   "example": "Emlak ve taşıt seçilirse ilan formunda emlak için taşınmaz numarası, taşıt için araç bilgileri alanı çıkar; ikinci el eşya ilanında bu adımlar olmaz.",
+   "rule": "Portalda şu kategorilerde ilan yayımlanır: {labels}.",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi",
+    "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/kidemli-mevzuat-uyum-uzmani"
+   ],
+   "recommend": [
+    {
+     "field": "mk_listing_law",
+     "map": {
+      "realestate": [
+       "realestate"
+      ],
+      "vehicle": [
+       "vehicle"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "realestate",
+     "label": "Emlak (satılık ve kiralık taşınmaz)",
+     "explanation": "Konut, iş yeri, arsa ve diğer taşınmazların satılık ve kiralık ilanları. İlan veren kimliği ve ilan verme yetkisi EİDS ile doğrulanmadan ilan yayımlanamaz.",
+     "scenario": "Emlak ilan portalı ya da emlak kategorisi olan genel ilan sitesi.",
+     "example": "Kadıköy'de satılık daire ilanı; ilan formunda taşınmaz numarası istenir, yetki EİDS'ten sorgulanır.",
+     "ruleDetail": "Emlak ilanları Taşınmaz Ticareti Hakkında Yönetmelik m. 12 ve 14'e göre yayımlanır; satılık ve kiralık ilanların ikisi de EİDS kimlik ve yetki doğrulamasına tabidir."
+    },
+    {
+     "value": "vehicle",
+     "label": "Motorlu taşıt",
+     "explanation": "Otomobil, motosiklet, ticari araç gibi motorlu kara taşıtlarının ilanları. Taşıt ilanlarında da EİDS kimlik ve yetki doğrulaması zorunludur.",
+     "scenario": "Taşıt ilan sitesi, galeri platformu ya da taşıt kategorisi olan genel ilan sitesi.",
+     "example": "2019 model bir otomobil ilanı; ilanı veren aracın sahibi değilse sahibinin e-Devlet'ten yetkilendirdiği yetki belgeli galeri olmalıdır.",
+     "ruleDetail": "Taşıt ilanları Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik m. 21 ve 22'ye göre yayımlanır; EİDS kimlik ve yetki doğrulaması bütün taşıt ilanlarında uygulanır."
+    },
+    {
+     "value": "secondhand",
+     "label": "İkinci el eşya",
+     "explanation": "Telefon, mobilya, giyim gibi ikinci el eşya ilanları. EİDS kapsamında değildir; kimlik doğrulaması ve yasaklı ürün denetimi portalın kendi kurallarıyla yapılır.",
+     "scenario": "Genel ilan siteleri ve ikinci el platformları.",
+     "example": "İkinci el bisiklet ilanı fotoğraf, durum ve fiyatla yayımlanır; yasaklı ürün listesine göre denetlenir.",
+     "ruleDetail": "İkinci el eşya ilanları portalın ilan kurallarına ve yasaklı ürün listesine göre denetlenir; ilan durum bilgisi (sıfır, az kullanılmış, kullanılmış) zorunludur."
+    },
+    {
+     "value": "services",
+     "label": "Hizmet",
+     "explanation": "Usta, nakliye, ders, temizlik gibi hizmet ilanları. EİDS kapsamında değildir.",
+     "scenario": "Hizmet verenlerin ilan açtığı platformlar.",
+     "example": "Nakliye firması bölge, araç tipi ve fiyat aralığıyla hizmet ilanı açar.",
+     "ruleDetail": "Hizmet ilanlarında hizmet verenin hizmet bölgesi ve iletişim yöntemi zorunludur; mesleki belge gerektiren hizmetlerde belge kontrolü portal kuralıyla yapılır."
+    },
+    {
+     "value": "jobs",
+     "label": "İş ilanı",
+     "explanation": "İşverenlerin açık pozisyon ilanları. EİDS kapsamında değildir; ayrımcı ölçüt içeren ilan yayımlanmaz.",
+     "scenario": "İş ilanı kategorisi olan genel ilan siteleri.",
+     "example": "Bir kafe garson ilanı açar; ilan formunda yaş ya da cinsiyet koşulu alanı bulunmaz.",
+     "ruleDetail": "İş ilanlarında işveren doğrulanır; ilan metni ayrımcı ölçüt (cinsiyet, yaş, medeni durum vb.) içeremez, ilan dolunca kaldırılır (hukuk biriminin teyidiyle)."
+    }
+   ]
+  },
+  {
+   "id": "il_eids",
+   "section": "biz_listings",
+   "type": "multiselect",
+   "label": "EİDS Kimlik ve Yetki Doğrulaması",
+   "en": "EİDS Identity and Authority Verification",
+   "showIf": [
+    {
+     "field": "modules_extra",
+     "in": [
+      "listings"
+     ]
+    },
+    {
+     "field": "il_categories",
+     "in": [
+      "realestate",
+      "vehicle"
+     ]
+    }
+   ],
+   "explanation": "Ticaret Bakanlığı'nın Elektronik İlan Doğrulama Sistemi (EİDS) ile hangi doğrulamaların ne zaman yapılacağı. Emlak ve taşıt ilanlarında üye kimliği ve ilan verme yetkisi ilan yayımlanmadan önce doğrulanmak zorundadır; işletme üyeliğinde yetki belgesi kontrol edilir.",
+   "scenario": "Emlak ya da taşıt ilanı yayımlayan her portal; bu doğrulamalar olmadan ilan yayımlanamaz.",
+   "example": "Bireysel kullanıcı ilan formuna taşınmaz numarasını girer; EİDS malik olduğunu doğrular, ilan yayına geçer ve ilanda EİDS logosu görünür. Emlak ofisi aynı taşınmaz için ilan girmek isterse malikin e-Devlet'ten verdiği yetki sorgulanır.",
+   "rule": "Emlak ve taşıt ilanlarında EİDS ile şu doğrulamalar yapılır: {labels}. Doğrulanmayan ilan yayımlanmaz.",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/entegrasyon-ve-api-yonetimi/kidemli-entegrasyon-muhendisi",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi",
+    "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/kidemli-mevzuat-uyum-uzmani"
+   ],
+   "recommend": [
+    {
+     "field": "il_categories",
+     "map": {
+      "realestate": [
+       "identity",
+       "authority",
+       "license",
+       "renewal",
+       "log"
+      ],
+      "vehicle": [
+       "identity",
+       "authority",
+       "license",
+       "renewal",
+       "log"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "identity",
+     "label": "Üye kimlik doğrulaması (zorunlu)",
+     "explanation": "Gerçek kişide ad, soyad, TC ya da yabancı kimlik numarası ve telefon; tüzel kişide unvan ve telefon, üyelikten ya da ilk ilandan önce EİDS üzerinden doğrulanır.",
+     "scenario": "Emlak ya da taşıt ilanı veren bütün üyeler (zorunlu).",
+     "example": "Üye ilk ilanını vermeden önce kimlik bilgilerini girer; doğrulanana kadar \"İlan ver\" düğmesi kapalıdır.",
+     "ruleDetail": "Üyenin kimlik ve telefon bilgisi üyelikten ya da ilan yayımlanmadan önce EİDS üzerinden doğrulanır; her takvim yılında en az bir kez yeniden kontrol edilir ve güncellenir, doğrulanmış bilgiler en az beş yıl saklanır (taşıtta yönetmelik süresi; emlakta saklama süresi hukuk birimiyle belirlenir)."
+    },
+    {
+     "value": "authority",
+     "label": "İlan verme yetkisi doğrulaması (zorunlu)",
+     "explanation": "İlan yayımlanmadan önce ilan verenin malik, malikin eşi ya da birinci / ikinci derece kan hısmı olduğu ya da malikin e-Devlet'ten yetkilendirdiği yetki belgeli işletme olduğu EİDS'ten sorgulanır.",
+     "scenario": "Emlak ve taşıt ilanlarının hepsi (emlakta 1 Ocak 2025'ten, taşıtta 16 Haziran 2025'ten beri zorunlu).",
+     "example": "Emlak ofisi ilan girişinde taşınmaz numarasını yazar; malik ofisi e-Devlet'ten yetkilendirmediyse ilan yayımlanamaz ve ofise malikten yetki istemesi söylenir.",
+     "ruleDetail": "Emlak ilan formunda taşınmaz numarası, taşıt ilan formunda taşıtın kimlik bilgileri zorunludur; ilan yayımlanmadan önce EİDS'ten malik / hısımlık ya da işletme yetkisi sorgulanır, sonuç ve sorgu zamanı ilan kaydına yazılır."
+    },
+    {
+     "value": "license",
+     "label": "İşletme üyeliğinde yetki belgesi kontrolü (zorunlu)",
+     "explanation": "Emlak ofisi ya da galeri kurumsal üye yapılmadan (ve üyeliği yenilenmeden) önce yetki belgesi Bakanlık sisteminden kontrol edilir; belgesi olmayan işletme kurumsal üye yapılmaz.",
+     "scenario": "Kurumsal (işletme) üyeliği olan emlak ve taşıt portalları.",
+     "example": "Galeri kurumsal hesap açarken yetki belgesi numarasını girer; Bakanlık kaydı doğrulanınca mağaza açılır.",
+     "ruleDetail": "Kurumsal üyelikten ve üyelik yenilemesinden önce yetki belgesi Bakanlık sisteminden kontrol edilir; belgesi olmayan ya da belgesi iptal edilen işletme kurumsal üye yapılmaz, ilan giremez; belge numarası ve işletme adı işletmenin ilanlarında gösterilir."
+    },
+    {
+     "value": "renewal",
+     "label": "İlan yenilemede yeniden doğrulama",
+     "explanation": "Yayın süresi biten ilan yenilenirken EİDS sorgusu yeniden yapılır; malik yetkiyi iptal ettiyse ya da yetki süresi bittiyse ilan yenilenemez (yayındaki ilan iptalle kendiliğinden kalkmaz).",
+     "scenario": "Yayın süresi olan ve yenilenebilen bütün emlak ve taşıt ilanları.",
+     "example": "30 günlük ilan süresi bitince \"Yenile\" düğmesine basılır; yetki iptal edilmişse \"Malik yetkiyi iptal etti\" mesajı çıkar.",
+     "ruleDetail": "Yayın süresi biten ilan yenilenmeden önce EİDS yetki sorgusu yeniden yapılır; olumsuz sonuçta ilan yenilenmez ve ilan verene nedeni bildirilir."
+    },
+    {
+     "value": "exceptions",
+     "label": "\"Tapum yok\" ve yabancı malik işaretleri",
+     "explanation": "Tapusu olmayan taşınmazlar (kat irtifakı kurulmamış projeler, TOKİ ve Emlak Konut projeleri, gecekondu) ve e-Devlet erişimi olmayan yabancı malike ait taşınmazlar için Bakanlığın tanımladığı işaretlerle ilan verilir; bu ilanlar yetki doğrulamasına girmez ama Bakanlıkça izlenir.",
+     "scenario": "Proje satışı yapan ya da yabancı maliklerle çalışan emlak işletmeleri olan portallar.",
+     "example": "İlan formunda \"Tapum yok\" işaretlenince taşınmaz numarası alanı kapanır, beyan onay kutusu çıkar ve ilan denetim kuyruğuna düşer.",
+     "ruleDetail": "\"Tapum yok\" ve \"e-Devlet erişimi olmayan yabancı malik\" işaretleri ilan formunda ayrı seçenek olarak sunulur; işaretlenen ilan için ilan veren beyanı ve gerekçesi kaydedilir, ilan moderasyon denetim kuyruğuna düşer, işaretin kötüye kullanımı izlenir."
+    },
+    {
+     "value": "badge",
+     "label": "EİDS doğrulandı logosu",
+     "explanation": "Yetki doğrulaması yapılmış ilanda Bakanlığın EİDS logosu gösterilir; kullanıcı ilanın doğrulandığını buradan anlar.",
+     "scenario": "Güvenilirliği öne çıkarmak isteyen bütün emlak ve taşıt portalları.",
+     "example": "İlan başlığının yanında EİDS logosu ve \"Bu ilan EİDS ile doğrulandı\" ipucu görünür.",
+     "ruleDetail": "Yetki doğrulaması olumlu olan ilanda EİDS logosu Bakanlığın verdiği biçimde gösterilir; doğrulamaya girmeyen (tapum yok, yabancı malik) ilanlarda logo gösterilmez."
+    },
+    {
+     "value": "help",
+     "label": "Taşınmaz numarası ve e-Devlet yetkilendirme yardımı",
+     "explanation": "İlan formunda taşınmaz numarasının e-Devlet \"Tapu Bilgileri Sorgulama\" hizmetinden ya da yeni tip tapu senedinden nasıl bulunacağı; malikin emlak ofisini e-Devlet \"EİDS Taşınmaz İlanı Yetkilendirme İşlemleri\" ekranından nasıl yetkilendireceği anlatılır.",
+     "scenario": "Bireysel kullanıcı ve emlak ofisi ilanı olan bütün emlak portalları.",
+     "example": "Taşınmaz numarası alanının yanında \"Nereden bulurum?\" bağlantısı; emlak ofisinin panelinde malike gönderilecek yetkilendirme adımları metni.",
+     "ruleDetail": "İlan formunda ve işletme panelinde taşınmaz numarası ve e-Devlet yetkilendirme adımları anlatılır: yetki en az üç ay verilir, e-Devlet'ten iptal edilir ya da uzatılır, vekâletle verilemez, hisseli taşınmazda bir hissedarın yetkisi yeterlidir, tüzel kişi malikte yetkili temsilci verir."
+    },
+    {
+     "value": "log",
+     "label": "Doğrulama kayıtları ve Bakanlığa bilgi",
+     "explanation": "Her EİDS sorgusunun zamanı, sonucu ve ilgili ilan / üye kaydı tutulur; Bakanlık talep ettiğinde ilan, şikâyet ve üyelik bilgileri iletilir.",
+     "scenario": "Bütün emlak ve taşıt portalları; denetimde doğrulamanın yapıldığını göstermek için.",
+     "example": "Yönetim panelinde ilan kaydında \"EİDS: olumlu · 12.03.2026 14:05\" satırı görünür.",
+     "ruleDetail": "Her EİDS sorgusunun zamanı, sonucu ve ilan / üye kimliği değiştirilemez kayıt olarak tutulur; Bakanlığın talebine uygun biçimde ilan, şikâyet ve üyelik bilgileri iletilebilecek dışa aktarım hazırlanır; kayıtlarda yalnız doğrulama için gereken kişisel veri tutulur."
+    }
+   ]
+  },
+  {
+   "id": "il_eids_fail",
+   "section": "biz_listings",
+   "type": "select",
+   "label": "EİDS Doğrulaması Olumsuz ya da Erişilemezse",
+   "en": "When EİDS Verification Fails",
+   "showIf": [
+    {
+     "field": "modules_extra",
+     "in": [
+      "listings"
+     ]
+    },
+    {
+     "field": "il_categories",
+     "in": [
+      "realestate",
+      "vehicle"
+     ]
+    }
+   ],
+   "explanation": "Doğrulama olumsuz döndüğünde ya da EİDS'e geçici olarak ulaşılamadığında ilanın ne olacağı. Doğrulanmamış emlak ve taşıt ilanı hiçbir durumda yayımlanamaz.",
+   "scenario": "Her EİDS entegrasyonunda; servis kesintisinde ilanların kaybolmaması ve kural dışı yayın olmaması için.",
+   "example": "EİDS yanıt vermeyince ilan \"Doğrulama bekleniyor\" durumunda taslakta kalır, sistem birkaç dakikada bir yeniden dener, sonuç olumluysa ilan yayına geçer ve ilan verene bildirim gider.",
+   "rule": "EİDS doğrulaması olumsuz ya da erişilemezse: {label}. Doğrulanmamış emlak ve taşıt ilanı hiçbir durumda yayımlanmaz.",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/entegrasyon-ve-api-yonetimi/kidemli-entegrasyon-muhendisi",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi"
+   ],
+   "options": [
+    {
+     "value": "draft_retry",
+     "label": "Taslakta beklet, yeniden dene (önerilen)",
+     "explanation": "Olumsuz sonuçta ilan taslakta kalır ve ilan verene nedeni ile yapılacak işlem söylenir; EİDS'e ulaşılamazsa ilan \"Doğrulama bekleniyor\" durumunda kuyruğa alınır ve otomatik yeniden denenir.",
+     "scenario": "Çoğu portal; kullanıcının girdiği ilan kaybolmaz, kural dışı yayın da olmaz.",
+     "example": "İlan veren \"Malikten yetki alınmadı\" mesajını görür; yetki gelince \"Tekrar doğrula\" ile ilanı yayına alır.",
+     "ruleDetail": "Olumsuz sonuçta ilan taslakta kalır ve ilan verene nedeni ile çözüm adımı gösterilir; EİDS'e ulaşılamazsa ilan doğrulama kuyruğuna alınır, artan aralıklarla yeniden denenir, sonuç gelince ilan verene bildirim gider; bekleme süresi aşılırsa ilan verene ve operasyon ekibine uyarı düşer."
+    },
+    {
+     "value": "block",
+     "label": "Yalnız engelle",
+     "explanation": "Doğrulama olumsuz ya da erişilemezse ilan kaydedilmez; ilan veren daha sonra yeniden dener.",
+     "scenario": "Az sayıda ilan alan ve kuyruk altyapısı kurmak istemeyen küçük portallar.",
+     "example": "\"Doğrulama şu anda yapılamıyor, lütfen daha sonra tekrar deneyin\" mesajı çıkar, form verisi tarayıcıda saklanır.",
+     "ruleDetail": "Doğrulama olumsuz ya da erişilemezse ilan kaydedilmez; ilan verene nedeni gösterilir, formdaki bilgiler kaybolmasın diye taslak tarayıcıda tutulur."
+    },
+    {
+     "value": "manual_queue",
+     "label": "Taslak + moderasyon kuyruğu",
+     "explanation": "Olumsuz sonuç ve istisna işaretli ilanlar moderasyon kuyruğuna düşer; moderatör ilan vereni yönlendirir. Moderatör doğrulamayı atlayıp ilanı yayımlayamaz.",
+     "scenario": "Çok sayıda kurumsal üyesi olan ve destek ekibiyle çalışan portallar.",
+     "example": "Moderatör kuyruğunda \"Yetki yok · 3. deneme\" satırı; moderatör emlak ofisine malikten yetki alma adımlarını gönderir.",
+     "ruleDetail": "Olumsuz sonuçlu ve istisna işaretli ilanlar moderasyon kuyruğuna düşer; moderatör ilan vereni yönlendirir ve kayıt tutar, ancak doğrulanmamış emlak / taşıt ilanını yayımlama yetkisi yoktur; EİDS erişilemezse ilan kuyrukta otomatik yeniden denenir."
+    }
+   ]
+  },
+  {
+   "id": "il_eids_method",
+   "section": "biz_listings",
+   "type": "select",
+   "label": "EİDS Entegrasyon Yöntemi",
+   "en": "EİDS Integration Method",
+   "showIf": [
+    {
+     "field": "modules_extra",
+     "in": [
+      "listings"
+     ]
+    },
+    {
+     "field": "il_categories",
+     "in": [
+      "realestate",
+      "vehicle"
+     ]
+    }
+   ],
+   "explanation": "Portalın EİDS'e nasıl bağlanacağı. Bakanlık doğrulamaları ilan platformlarının EİDS'e entegrasyonu ile yaptırır; entegrasyonun teknik koşulları kamuya açık değildir, başvuru ve teknik belge Ticaret Bakanlığı'ndan alınır.",
+   "scenario": "Geliştirme planı yapılmadan önce; entegrasyon başvurusu ve test süreci takvimi belirler.",
+   "example": "Portal Bakanlığa başvurur, test ortamı erişimi ve teknik belge alır; doğrulama servisi portalın sunucusunda ayrı bir modül olarak yazılır ve canlıya çıkmadan önce test edilir.",
+   "rule": "EİDS entegrasyon yöntemi: {label}.",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/entegrasyon-ve-api-yonetimi/kidemli-entegrasyon-muhendisi",
+    "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/kidemli-mevzuat-uyum-uzmani"
+   ],
+   "options": [
+    {
+     "value": "direct",
+     "label": "Portalın kendi entegrasyonu (önerilen)",
+     "explanation": "Portal Ticaret Bakanlığı'na başvurarak EİDS entegrasyonunu kendi sunucusunda kurar.",
+     "scenario": "Kendi yazılımıyla çalışan ilan portalları.",
+     "example": "Doğrulama servisi ilan servisinden ayrı bir modüldür; sorgular sunucu tarafında yapılır, tarayıcı EİDS'e doğrudan bağlanmaz.",
+     "ruleDetail": "EİDS entegrasyon başvurusu ve teknik belgesi Ticaret Bakanlığı'ndan alınır; doğrulama sunucu tarafında ayrı bir servis olarak yazılır, erişim bilgileri gizli değer olarak saklanır, istekler zaman aşımı ve yeniden deneme ile yapılır, test ortamında doğrulanmadan canlıya çıkılmaz."
+    },
+    {
+     "value": "vendor",
+     "label": "Hazır ilan yazılımı ya da hizmet sağlayıcının entegrasyonu",
+     "explanation": "Portal, EİDS entegrasyonu olan hazır bir ilan yazılımı ya da hizmet sağlayıcı kullanır.",
+     "scenario": "Hazır ilan platformu yazılımıyla kurulan portallar.",
+     "example": "Hizmet sağlayıcının panelinde EİDS ayarları ve doğrulama raporu bulunur.",
+     "ruleDetail": "Kullanılacak yazılımın EİDS entegrasyonunun güncel ve Bakanlıkça kabul edilmiş olduğu sözleşme öncesi yazılı olarak teyit edilir; doğrulama kayıtlarının portala aktarılması ve kişisel verinin işlenmesi veri işleyen sözleşmesiyle düzenlenir."
+    },
+    {
+     "value": "legal_check",
+     "label": "Önce hukuki değerlendirme (portalın kapsamı belirsiz)",
+     "explanation": "Portalın başkalarına ait taşınmaz / taşıt ilanlarına ortam sağlayıp sağlamadığı belirsizse (ör. yalnız kendi portföyünü yayımlayan emlak ofisi sitesi) yükümlülüğün kapsamı önce hukuk birimiyle netleştirilir.",
+     "scenario": "Tek bir emlak ofisinin ya da galerinin kendi ilanlarını yayımladığı siteler.",
+     "example": "Emlak ofisinin sitesinde yalnız ofisin yetkilendirildiği taşınmazlar listelenir; hukuk birimi EİDS gerekliliğini değerlendirir.",
+     "ruleDetail": "Portalın Taşınmaz Ticareti Yönetmeliği m. 12/2 ve Motorlu Kara Taşıtlarının Ticareti Yönetmeliği m. 22 kapsamında \"ilan platformu\" sayılıp sayılmadığı hukuk birimiyle değerlendirilir; karar yazılı alınana kadar ilan yayımlama özelliği EİDS'e hazır tasarlanır."
+    }
+   ]
+  },
+  {
+   "id": "il_rules",
+   "section": "biz_listings",
+   "type": "multiselect",
+   "label": "Emlak ve Taşıt İlanında Zorunlu Bilgiler ve Yayın Kuralları",
+   "en": "Mandatory Listing Information and Publishing Rules",
+   "showIf": [
+    {
+     "field": "modules_extra",
+     "in": [
+      "listings"
+     ]
+    },
+    {
+     "field": "il_categories",
+     "in": [
+      "realestate",
+      "vehicle"
+     ]
+    }
+   ],
+   "explanation": "İlanda gösterilmesi zorunlu bilgiler, ilan verenin adının nasıl gösterileceği, ilanın ne zaman kaldırılacağı, fiyat artışı kuralı ve şikâyet kanalı.",
+   "scenario": "Emlak ve taşıt ilanı yayımlayan bütün portallar.",
+   "example": "Emlak ofisinin ilanında yetki belgesi numarası, ofis adı, il / ilçe / mahalle, ada / parsel ve enerji sınıfı görünür; taşınmaz satılınca ofis ilanı \"Satıldı\" olarak işaretler ve ilan üç gün içinde kalkar.",
+   "rule": "Emlak ve taşıt ilanlarında şu kurallar uygulanır: {labels}.",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi",
+    "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/kidemli-mevzuat-uyum-uzmani",
+    "poz:pazarlama:social_media_marketing/topluluk-buyutme-yoneticisi/moderasyon-uzmani"
+   ],
+   "recommend": [
+    {
+     "field": "il_categories",
+     "map": {
+      "realestate": [
+       "business_info",
+       "location_info",
+       "removal",
+       "price_history",
+       "complaints",
+       "misleading"
+      ],
+      "vehicle": [
+       "business_info",
+       "name_display",
+       "removal",
+       "complaints",
+       "misleading"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "business_info",
+     "label": "İşletme ilanında yetki belgesi ve işletme bilgisi",
+     "explanation": "Emlak ofisi ve galeri ilanlarında yetki belgesi numarası, belgedeki işletme adı / unvanı ve iletişim bilgisi kolay okunur biçimde gösterilir.",
+     "scenario": "Kurumsal üyesi olan bütün emlak ve taşıt portalları.",
+     "example": "İlanın satıcı kutusunda \"Yetki belgesi no: 3400000 · Örnek Emlak\" yazar.",
+     "ruleDetail": "İşletme ilanlarında yetki belgesi numarası, belgedeki işletme adı ya da unvanı ve iletişim bilgisi ilan formunda zorunlu alandır ve ilanda kolay okunur biçimde gösterilir."
+    },
+    {
+     "value": "location_info",
+     "label": "Emlakta konum ve taşınmaz bilgileri",
+     "explanation": "Emlak ilanında açık adres yerine il, ilçe, mahalle, ada ve parsel bilgisi ile varsa enerji kimlik bilgisi gösterilir.",
+     "scenario": "Emlak ilan portalları.",
+     "example": "İlan detayında \"İstanbul / Kadıköy / Moda Mah. · Ada 123 Parsel 45 · Enerji sınıfı C\" satırı görünür.",
+     "ruleDetail": "Emlak ilan formunda il, ilçe, mahalle, ada ve parsel bilgisi ile varsa enerji kimlik bilgisi alanları bulunur; açık adres ilanda gösterilmez."
+    },
+    {
+     "value": "name_display",
+     "label": "İlan verenin adının gösterimi",
+     "explanation": "Gerçek kişi ilan veren tam ad soyadıyla ya da adı ve soyadının baş harfleriyle (ve varsa tescilli işletme adıyla), tüzel kişi tescilli unvanıyla gösterilir.",
+     "scenario": "Taşıt ilanlarında zorunlu; emlak ilanlarında da aynı biçim önerilir.",
+     "example": "Bireysel ilanda \"Ahmet Y.\", galeri ilanında \"Örnek Otomotiv Ltd. Şti.\" yazar.",
+     "ruleDetail": "İlan veren gerçek kişi tam ad soyadı ya da tam adı ve soyadının baş harfleriyle (varsa tescilli işletme adıyla), tüzel kişi tescilli unvanı ve varsa işletme adıyla gösterilir; gösterim biçimini üye seçer, boş bırakılamaz."
+    },
+    {
+     "value": "removal",
+     "label": "Satış, kiralama ya da yetki bitiminde ilanı kaldırma",
+     "explanation": "Taşınmaz satılınca / kiralanınca, satıştan vazgeçilince ya da yetki bitince ilan emlakta en geç üç gün içinde, taşıtta gecikmeksizin yayından kalkar.",
+     "scenario": "Bütün emlak ve taşıt portalları.",
+     "example": "Galeri aracı \"Satıldı\" işaretler; ilan aynı gün yayından kalkar. Emlak ofisinin EİDS yetki süresi bitince ilan yenilenemez.",
+     "ruleDetail": "İlan verene \"Satıldı / Kiralandı / Yayından kaldır\" işlemi sunulur; işletme ilanlarında yetkilendirme süresi izlenir ve süre bitince ilan yenilenmez; emlak ilanı en geç üç gün, taşıt ilanı gecikmeksizin yayından kalkar."
+    },
+    {
+     "value": "price_history",
+     "label": "Fiyat değişikliği kaydı ve haklı sebepsiz artış denetimi",
+     "explanation": "Emlak ilanlarında genel ekonomik verilerle uyumlu olmayan ve haklı sebebe dayanmayan fiyat artışı yapılamaz; portal fiyat değişikliklerini kaydeder ve olağan dışı artışları denetime düşürür.",
+     "scenario": "Emlak ilan portalları.",
+     "example": "Bir ilanın fiyatı bir hafta içinde %40 artırılınca ilan moderasyon kuyruğuna düşer, ilan verenden gerekçe istenir.",
+     "ruleDetail": "Emlak ilanlarında fiyat değişiklikleri tarih ve tutarla kaydedilir; eşiği hukuk birimiyle belirlenen olağan dışı artışlar moderasyon kuyruğuna düşer ve gerekçe istenir (Taşınmaz Ticareti Yönetmeliği m. 12/3)."
+    },
+    {
+     "value": "complaints",
+     "label": "Şikâyet kanalı: internet + telefon",
+     "explanation": "İlanlarla ilgili talep ve şikâyetler en az bir internet tabanlı kanal ve telefonla alınır ve sonuçlandırılır.",
+     "scenario": "Bütün emlak ve taşıt portalları (zorunlu).",
+     "example": "Her ilanda \"İlanı şikâyet et\" düğmesi ve müşteri hizmetleri telefonu bulunur; şikâyet numarası verilir.",
+     "ruleDetail": "Her ilanda şikâyet düğmesi ve müşteri hizmetleri telefonu bulunur; şikâyetler kayıt numarasıyla izlenir, sonuçlandırılır ve şikâyet edene bildirilir; yanıltıcı ilan tespitinde ilan kaldırılır."
+    },
+    {
+     "value": "misleading",
+     "label": "Yanıltıcı ve sahte ilan önleme",
+     "explanation": "Aynı taşınmaz / taşıt için mükerrer ilan, gerçeğe aykırı fotoğraf ya da fiyat ve yetkisiz ilan girişimleri tespit edilip engellenir.",
+     "scenario": "Bütün emlak ve taşıt portalları.",
+     "example": "Aynı taşınmaz numarasıyla ikinci bir ilan girilmeye çalışılınca uyarı çıkar; çok sayıda olumsuz doğrulama deneyen hesap incelemeye alınır.",
+     "ruleDetail": "Aynı taşınmaz / taşıt için mükerrer ilan, çok sayıda olumsuz doğrulama denemesi ve şüpheli hesaplar otomatik olarak işaretlenip incelemeye alınır; yanıltıcı ilan kaldırılır ve kayıt tutulur."
+    }
+   ]
+  },
+  {
+   "id": "il_privacy",
+   "section": "biz_listings",
+   "type": "multiselect",
+   "label": "Doğrulama Verisinin Korunması",
+   "en": "Verification Data Protection",
+   "showIf": [
+    {
+     "field": "modules_extra",
+     "in": [
+      "listings"
+     ]
+    },
+    {
+     "field": "il_categories",
+     "in": [
+      "realestate",
+      "vehicle"
+     ]
+    }
+   ],
+   "explanation": "EİDS doğrulaması için işlenen TC kimlik numarası, telefon ve taşınmaz / taşıt bilgisinin nasıl korunacağı.",
+   "scenario": "Kimlik doğrulaması yapan bütün portallar (KVKK).",
+   "example": "TC kimlik numarası yalnız doğrulama servisinde şifreli tutulur; ilan sayfasında, yapısal veride ve diğer üyelerin gördüğü hiçbir yerde görünmez.",
+   "rule": "EİDS doğrulama verisi şöyle korunur: {labels}.",
+   "agents": [
+    "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi"
+   ],
+   "recommend": [
+    {
+     "field": "il_categories",
+     "map": {
+      "realestate": [
+       "minimize",
+       "encrypt",
+       "notice",
+       "retention"
+      ],
+      "vehicle": [
+       "minimize",
+       "encrypt",
+       "notice",
+       "retention"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "minimize",
+     "label": "Yalnız doğrulama ve yasal saklama için",
+     "explanation": "Kimlik ve telefon bilgisi yalnız doğrulama ve yasal saklama amacıyla işlenir; ilan sayfasında, yapısal veride ve diğer üyelere gösterilmez.",
+     "scenario": "Bütün portallar.",
+     "example": "İlanda yalnız \"Ahmet Y.\" görünür; TC kimlik numarası hiçbir ekranda gösterilmez.",
+     "ruleDetail": "TC / yabancı kimlik numarası ve doğrulanmış telefon yalnız doğrulama ve yasal saklama için işlenir; ilan sayfasında, yapısal veride, arama sonuçlarında ve diğer üyelere gösterilmez, analitik ve pazarlama amacıyla kullanılmaz."
+    },
+    {
+     "value": "encrypt",
+     "label": "Kimlik numarası şifreli saklanır",
+     "explanation": "Kimlik numarası veritabanında uygulama düzeyinde şifrelenir; panelde maskeli görünür.",
+     "scenario": "Bütün portallar.",
+     "example": "Yönetim panelinde kimlik numarası \"123******01\" olarak görünür, açmak gerekçeli işlem ister.",
+     "ruleDetail": "Kimlik numarası veritabanında uygulama düzeyinde şifrelenir (anahtar veriden ayrı ortamda); panelde maskeli gösterilir, açılması gerekçe ve kayıt ister."
+    },
+    {
+     "value": "notice",
+     "label": "Aydınlatma metni",
+     "explanation": "Üyelik ve ilan formunda kimlik doğrulamasının yasal dayanağı, Bakanlık sistemine aktarım ve saklama süresi anlatılır.",
+     "scenario": "Bütün portallar.",
+     "example": "Kimlik bilgisi alanının yanında \"Bu bilgi Ticaret Bakanlığı EİDS ile doğrulanır\" notu ve aydınlatma metni bağlantısı bulunur.",
+     "ruleDetail": "Üyelik ve ilan formunda doğrulamanın yasal dayanağı (yönetmelik yükümlülüğü), Bakanlık sistemiyle paylaşım ve saklama süresi aydınlatma metninde anlatılır."
+    },
+    {
+     "value": "retention",
+     "label": "Saklama ve imha",
+     "explanation": "Doğrulanmış bilgiler yasal süre boyunca saklanır, süre dolunca imha edilir.",
+     "scenario": "Bütün portallar.",
+     "example": "Üyelik kapandıktan sonra doğrulama kaydı yasal süre boyunca erişimi kısıtlı arşivde durur, süre dolunca silinir.",
+     "ruleDetail": "Doğrulanmış kimlik bilgileri ve doğrulama kayıtları yasal süre boyunca (taşıtta beş yıl; emlakta süre hukuk birimiyle belirlenir) erişimi kısıtlı tutulur, süre dolunca saklama-imha politikasına göre imha edilir."
     }
    ]
   },
@@ -10491,6 +11063,7 @@
  "parts": [
   "parca_cms_mobil.py",
   "parca_guvenlik.py",
+  "parca_ilan.py",
   "parca_is_0.py",
   "parca_is_1.py",
   "parca_is_2.py",

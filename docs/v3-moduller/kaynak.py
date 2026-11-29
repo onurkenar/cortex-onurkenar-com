@@ -15,7 +15,8 @@ GROUP = 'İş Modülleri'
 ORDER = [
     ('mobile_app', 'frontend_arch'),          # C1 Teknik Mimari
     ('biz_marketplace', 'i18n'),              # Pazar yeri (2026-11-26, kullanıcı isteği) — İş Modülleri grubu buradan başlar
-    ('biz_crm', 'biz_marketplace'),           # B20
+    ('biz_listings', 'biz_marketplace'),      # İlan portalı ve EİDS (2026-11-29, kullanıcı isteği)
+    ('biz_crm', 'biz_listings'),              # B20
     ('biz_ticket', 'biz_crm'),                # B2
     ('biz_survey', 'biz_ticket'),             # B3
     ('biz_subscription', 'biz_survey'),       # B4
