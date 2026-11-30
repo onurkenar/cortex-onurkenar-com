@@ -770,7 +770,7 @@
      {
       "title": "Taşınmaz Ticareti Hakkında Yönetmelik",
       "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24645&MevzuatTur=7&MevzuatTertip=5",
-      "note": "İnternet ilanlarında yetki belgesi numarası ve zorunlu bilgiler (m. 14/2-i), ilanın üç gün içinde kaldırılması (m. 14/2-h), platform yükümlülükleri (m. 12)."
+      "note": "Yetki belgesi (m. 5), mesleki yeterlilik (m. 10), ilanda yetki belgesi numarası ve zorunlu bilgiler (m. 14/2-i), ilanın üç gün içinde kaldırılması (m. 14/2-h), yetkilendirme sözleşmesi (m. 15), hizmet bedeli sınırı (m. 20), platform yükümlülükleri (m. 12), güvenli ödeme sistemi (ek m. 1)."
      },
      {
       "title": "Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik",
@@ -806,6 +806,21 @@
       "title": "Emlakjet — Reklam Çözümleri (iLab Connect)",
       "url": "https://www.emlakjet.com/reklam-cozumleri",
       "note": "Emlakjet ve Endeksa'da display, native, performans bazlı (CPC, CPM, CPA) reklam ve entegre projeler."
+     },
+     {
+      "title": "Hepsiemlak — Üyelik Sözleşmesi",
+      "url": "https://www.hepsiemlak.com/uyelik-sozlesmesi",
+      "note": "Kurumsal üye tanımı, hizmet paketleri, Kontör, ödeme ve üyelik dondurma, iki yıldan eski fotoğraf ve videolar. Site otomatik erişime kapalı; tarayıcıda açılır."
+     },
+     {
+      "title": "Hepsiemlak — Kullanım Koşulları",
+      "url": "https://www.hepsiemlak.com/kullanim-kosullari",
+      "note": "Turbo ürünlerinin listesi, HepsiAI Akıllı Arama'nın bilgilendirme amaçlı olduğu."
+     },
+     {
+      "title": "Hepsiemlak — Reklam",
+      "url": "https://www.hepsiemlak.com/kurumsal/reklam",
+      "note": "Kategori bazlı marka reklam alanları."
      }
     ]
    }
@@ -12091,26 +12106,26 @@
      ]
     }
    ],
-   "explanation": "Hepsiemlak'ta emlak ofisi hesabının, danışmanların, ilanların, öne çıkarmanın ve gelen taleplerin nasıl yönetileceğini belirler. Ofis sayfası adresi Ortak Bilgiler › İlan Portalı Mağazaları'ndaki Hepsiemlak satırına yazılır. hepsiemlak.com otomatik erişime kapalı olduğu için ofis paketlerinin, danışman hesaplarının ve öne çıkarma ürünlerinin adları ve fiyatları doğrulanamadı (2026-11-26); panelden kontrol edilir. İlanların yasal zorunlulukları (yetki belgesi numarası, yetkilendirme sözleşmesi, ilanın üç gün içinde kaldırılması) Emlak ve Taşıt İlanı Mevzuatı kararındadır.",
+   "explanation": "Hepsiemlak'ta emlak ofisi hesabının, danışmanların, ilanların, öne çıkarmanın ve gelen taleplerin nasıl yönetileceğini belirler. Ofis sayfası adresi Ortak Bilgiler › İlan Portalı Mağazaları'ndaki Hepsiemlak satırına yazılır. Hepsiemlak'ın Üyelik Sözleşmesi'ne ve Kullanım Koşulları'na göre (2026-12-01'de okundu): kurumsal üyeler emlak ofisleri, bankalar, inşaat firmaları ve yurtlardır; ilanlar üyelik paketleri ve Turbo ürünleriyle yayımlanır; Turbo ürünleri Öncelikli Listeleme, Ana Sayfa Vitrin, Kategori Vitrin, Renkli Arka Plan Kalın Başlık, Listeleme Vitrini, Emlak Haber Detay Vitrini ile Acil, Fırsat, Fiyatı Düşen ve Yatırımlık etiketleridir; ödemeler Kontör, kart ya da havale ile yapılır. Paket içerikleri ve fiyatlar sitede yayımlanmıyor, satış temsilcisinden ya da panelden öğrenilir; danışman hesaplarının nasıl açıldığı da herkese açık sayfalarda yazmıyor. İlanların yasal zorunlulukları (yetki belgesi numarası, yetkilendirme sözleşmesi, ilanın üç gün içinde kaldırılması) Emlak ve Taşıt İlanı Mevzuatı kararındadır.",
    "rule": "Hepsiemlak'ta yapılacaklar: {labels}.",
    "scenario": "Reklam Kanalları'nda ilan portalları seçildiyse ve Hepsiemlak kullanılıyorsa seçilir.",
-   "example": "Bir emlak ofisi Hepsiemlak'ta ofis hesabı açar, her danışmana ayrı hesap tanımlar, yeni portföyü bir hafta öne çıkarır ve gelen talepleri CRM'e “Hepsiemlak” kaynağıyla kaydeder.",
+   "example": "Bir emlak ofisi Kurumsal Üyelik sayfasından başvurup paket alır, her danışmanı ofis profiline bağlar, yeni portföyü bir hafta Kategori Vitrin ile öne çıkarır ve gelen talepleri CRM'e “Hepsiemlak” kaynağıyla kaydeder.",
    "options": [
     {
      "value": "office",
      "label": "Emlak ofisi hesabı ve paket",
-     "explanation": "İlanlar kişisel hesap yerine emlak ofisi adına kurumsal hesaptan verilir; paket ve ilan hakkı panelden seçilir. Portal, ofis üyeliğinden önce yetki belgesini Ticaret Bakanlığı sisteminden kontrol eder.",
+     "explanation": "İlanlar kişisel hesap yerine emlak ofisi adına kurumsal üyelikle verilir; başvuru Hepsiemlak'ın Kurumsal Üyelik sayfasından yapılır, üyelik paketi ve Kontör satın alınır. Portal, ofis üyeliğinden önce yetki belgesini Ticaret Bakanlığı sisteminden kontrol eder.",
      "scenario": "İlan veren emlak ofisleri ve gayrimenkul şirketleri.",
      "example": "Ofis, yetki belgesiyle Hepsiemlak'ta kurumsal hesap açar.",
-     "ruleDetail": "Hepsiemlak'ta ilanlar emlak ofisi adına kurumsal hesaptan verilir; hesap ve erişimler kurum adına tutulur, paket ve ilan hakkı panelden kontrol edilir, yetki belgesi güncel tutulur."
+     "ruleDetail": "Hepsiemlak'ta ilanlar emlak ofisi adına kurumsal üyelikten verilir; hesap ve erişimler kurum adına tutulur; paket, ilan hakkı ve Kontör bakiyesi panelden izlenir; ödemeler vadesinde yapılır (Üyelik Sözleşmesi'ne göre tahsil edilemeyen ücrette üyelik dondurulabilir ya da iptal edilebilir); yetki belgesi güncel tutulur."
     },
     {
      "value": "agents",
      "label": "Danışman hesapları",
-     "explanation": "Ofisin her danışmanı için ayrı kullanıcı ya da profil tanımlanır; ilanlar ilgili danışmanla eşleşir.",
+     "explanation": "Ofisin danışmanları Hepsiemlak'ın “Gayrimenkul Danışmanları” listesinde ofis adıyla profil olarak görünür; ilanlar ilgili danışmanla eşleşir. Danışman ekleme adımları panelden kontrol edilir.",
      "scenario": "Birden çok danışmanı olan ofisler.",
      "example": "Beş danışmanın her biri kendi portföyünü yönetir, ofis yöneticisi hepsini görür.",
-     "ruleDetail": "Hepsiemlak'ta her danışman kendi hesabıyla çalışır; ayrılan danışmanın erişimi aynı gün kapatılır, portföyü başka danışmana devredilir; danışman bilgileri ilanlarda doğru ve güncel tutulur."
+     "ruleDetail": "Hepsiemlak'ta her danışman ofis profiline bağlı kendi profiliyle çalışır; profilde ad, fotoğraf ve unvan doğru ve mesleki yeterlilik seviyesine uygun yazılır; ayrılan danışmanın erişimi aynı gün kapatılır, profili kaldırılır ve portföyü başka danışmana devredilir."
     },
     {
      "value": "verify",
@@ -12118,15 +12133,47 @@
      "explanation": "Portal ilanı yayımlamadan önce ilan verenin kimliğini ve taşınmazın sahibi ya da yetkilisi olduğunu doğrular; yazılı yetkilendirme sözleşmesi önceden hazırlanır.",
      "scenario": "Başkasına ait taşınmaz için ilan veren her ofis.",
      "example": "Daire sahibiyle yetkilendirme sözleşmesi imzalanır, ilan doğrulamadan sonra yayına girer.",
-     "ruleDetail": "Hepsiemlak'ta ilan vermeden önce taşınmaz sahibiyle yazılı yetkilendirme sözleşmesi yapılır; portalın doğrulaması tamamlanmadan ilan yayında sayılmaz ve müşteriye yayında olduğu söylenmez."
+     "ruleDetail": "Hepsiemlak'ta ilan vermeden önce taşınmaz sahibiyle yazılı yetkilendirme sözleşmesi yapılır (Üyelik Sözleşmesi de ilan için gerekli yetkinin alınmış olmasını şart koşar); portalın doğrulaması tamamlanmadan ilan yayında sayılmaz ve müşteriye yayında olduğu söylenmez; mevzuata aykırı bulunup değiştirilmesi istenen ilan aynı gün düzeltilir."
     },
     {
      "value": "boost",
      "label": "İlan öne çıkarma",
-     "explanation": "Seçilmiş ilanlar Hepsiemlak'ın öne çıkarma seçenekleriyle daha görünür yapılır; ürün adları, süreler ve fiyatlar panelde görülür.",
+     "explanation": "Seçilmiş ilanlar Hepsiemlak'ın Turbo ürünleriyle daha görünür yapılır: Öncelikli Listeleme, Ana Sayfa Vitrin, Kategori Vitrin, Listeleme Vitrini, Emlak Haber Detay Vitrini, Renkli Arka Plan Kalın Başlık ve Acil / Fırsat / Fiyatı Düşen / Yatırımlık etiketleri. Süre ve fiyatlar panelde ya da satış temsilcisinden öğrenilir.",
      "scenario": "Yeni portföy ya da hızlı satılması / kiralanması gereken ilanlar.",
-     "example": "Yeni portföydeki üç daire bir hafta öne çıkarılır.",
-     "ruleDetail": "Öne çıkarma yalnız seçilmiş ilanlarda ve belirli süreyle kullanılır; ürün, süre ve fiyat panelden kontrol edilir, öncesi ve sonrası görüntülenme, mesaj ve arama sayısı karşılaştırılır."
+     "example": "Yeni portföydeki üç daire bir hafta Kategori Vitrin'e alınır; fiyatı gerçekten düşen ilana “Fiyatı Düşen” etiketi eklenir.",
+     "ruleDetail": "Turbo ürünleri (Öncelikli Listeleme, Ana Sayfa Vitrin, Kategori Vitrin, Listeleme Vitrini, Emlak Haber Detay Vitrini, Renkli Arka Plan Kalın Başlık ve etiketler) yalnız seçilmiş ilanlarda ve belirli süreyle kullanılır; “Acil”, “Fırsat”, “Fiyatı Düşen” ve “Yatırımlık” etiketleri yalnız gerçeğe uygunsa eklenir (fiyatı düşmeyen ilana “Fiyatı Düşen” konmaz); ürün, süre ve Kontör tutarı panelden kontrol edilir; öncesi ve sonrası görüntülenme, mesaj ve arama sayısı karşılaştırılır."
+    },
+    {
+     "value": "brand_ads",
+     "label": "Marka reklamı (reklam alanları)",
+     "explanation": "Hepsiemlak, ilan ürünlerinden ayrı olarak satılık / kiralık konut, satılık / kiralık işyeri, satılık / kiralık arsa ve konut projeleri kategorilerindeki reklam alanlarında marka reklamı satar; teklif reklam ekibinden alınır.",
+     "scenario": "Ofis ya da inşaat firması markasını ya da bir konut projesini belirli bir kategoride duyurmak istiyorsa.",
+     "example": "Bir inşaat firması yeni projesini “Konut Projeleri” kategorisindeki reklam alanında bir ay yayımlar.",
+     "ruleDetail": "Hepsiemlak marka reklamları ayrı bütçe kalemi olarak planlanır; kategori, süre ve görsel ölçüleri reklam ekibinden yazılı alınır; reklamdaki fiyat, teslim ve kampanya bilgileri ilanlarla ve proje belgeleriyle aynıdır; tıklamalar UTM'li bağlantıyla ölçülür."
+    },
+    {
+     "value": "media",
+     "label": "Fotoğraf ve video arşivi",
+     "explanation": "Üyelik Sözleşmesi'ne göre iki yıldan eski ilan fotoğrafları ve videoları Hepsiemlak'ın arşivinde saklanmayabilir ve silinebilir.",
+     "scenario": "Portföy görselleri yeniden kullanılan ya da uzun süre yayında kalan ilanları olan ofisler.",
+     "example": "Ofis her portföyün fotoğraf ve videolarını kendi bulut klasöründe ilan numarasıyla saklar.",
+     "ruleDetail": "Hepsiemlak'a yüklenen fotoğraf ve videoların özgün dosyaları ofisin kendi arşivinde ilan numarasıyla saklanır; portal arşivi yedek sayılmaz; görsellerde kişisel veri (yüz, plaka, belge) bulunmaz."
+    },
+    {
+     "value": "ai_summary",
+     "label": "İlan metnini yapay zekâ özetine uygun yazma",
+     "explanation": "Hepsiemlak ilanları HepsiAI İlan Özeti ile kısaltıp sesli dinletir; HepsiAI Akıllı Arama da ilan bilgilerinden öneri üretir. Özet ilandaki bilgilerden çıkarıldığı için eksik ya da çelişkili ilan yanlış özetlenir.",
+     "scenario": "İlan açıklamalarını kendisi yazan ofisler.",
+     "example": "İlan açıklamasında oda sayısı, metrekare, aidat ve kat bilgisi ilan alanlarıyla aynı yazılır; özet bu bilgileri doğru verir.",
+     "ruleDetail": "Hepsiemlak ilan açıklamaları ilan alanlarıyla (fiyat, metrekare, oda sayısı, aidat, kat, kredi uygunluğu) çelişmeyecek, kısa ve maddeli yazılır; ilan yayımlandıktan sonra HepsiAI İlan Özeti açılıp kontrol edilir, yanlış özet görülürse ilan metni düzeltilir."
+    },
+    {
+     "value": "valuation",
+     "label": "Konut Değerleme aracını doğru kullanma",
+     "explanation": "Hepsiemlak'ın Konut Değerleme aracı mülkün piyasa değerini yapay zekâyla tahmin eder; resmî değerleme raporu değildir.",
+     "scenario": "Fiyat görüşmelerinde ya da portföy alırken portalın değerleme sonucunu gösteren ofisler.",
+     "example": "Danışman mal sahibine Hepsiemlak'ın tahmini değerini “portal tahmini” diye gösterir, kredi ve resmî işlemler için lisanslı değerleme raporu ister.",
+     "ruleDetail": "Hepsiemlak Konut Değerleme sonucu müşteriye yalnız “tahmini değer” olarak sunulur; resmî değerleme raporu gibi gösterilmez, sitede ve ilanlarda “ekspertiz” ya da “değerleme raporu” denmez; kredi ve resmî işlemlerde lisanslı değerleme uzmanının raporu kullanılır."
     },
     {
      "value": "response",
@@ -13286,6 +13333,20 @@
      "scenario": "Görseller blog ve hizmet sayfalarında yeniden kullanılacaksa ya da medya kütüphanesi büyükse.",
      "example": "Blog kapağının açıklama kutusunda “Isı yalıtımıyla yıllık enerji tasarrufunu adım adım gösteren bilgi grafiği” yazar.",
      "ruleDetail": "Açıklama metni görselin konusunu ve bağlamını 1–3 cümleyle anlatır; anahtar kelimeyi doğal biçimde içerebilir. Uzun ve anahtar kelimeli açıklama alt metne değil bu alana yazılır."
+    }
+   ]
+  },
+  {
+   "field": "sector_regulations",
+   "after": "public",
+   "options": [
+    {
+     "value": "realestate",
+     "label": "Gayrimenkul (emlak alım-satım, kiralama ve aracılık)",
+     "explanation": "Taşınmaz alım-satımına ve kiralamasına aracılık Taşınmaz Ticareti Hakkında Yönetmelik'e tabidir: yetki belgesi, yazılı yetkilendirme sözleşmesi, hizmet bedeli sınırı, ilan kuralları, danışmanlarda mesleki yeterlilik belgesi ve 2026'da eklenen güvenli ödeme sistemi. Maddeler 2026-12-01'de mevzuat.gov.tr'deki güncel metinden doğrulandı.",
+     "scenario": "Emlak ofisi, gayrimenkul danışmanlığı, inşaat firmasının satış ofisi, ilan portalı ya da satılık / kiralık taşınmaz tanıtan bir site kuruluyorsa.",
+     "example": "Ofis sitesinin altbilgisinde yetki belgesi numarası yazar; her ilanda il, ilçe, mahalle, ada / parsel ve yetki belgesi numarası görünür; satılan dairenin ilanı üç gün içinde kalkar; danışman profillerinde mesleki yeterlilik seviyesine uygun unvan kullanılır.",
+     "ruleDetail": "Taşınmaz Ticareti Hakkında Yönetmelik'e uyulur: taşınmaz ticareti yalnız yetki belgeli işletme tarafından yapılır (m. 5) ve yetki belgesi numarası ile işletme adı sitede ve ilanlarda görünür; hizmet, iş sahibiyle yazılı yetkilendirme sözleşmesine dayanır (m. 15); hizmet bedeli satışta satış bedelinin KDV hariç %4'ünü, kiralamada KDV hariç bir aylık kirayı aşamaz, sitede bedel bilgisi verilirse bu sınırı aşmaz (m. 20); ilanlarda yetkilendirme sözleşmesine aykırı bilgi yer almaz, taşınmaz satılınca, kiralanınca, satıştan vazgeçilince ya da sözleşme bitince ilan üç gün içinde kaldırılır ve sözleşmeler en az beş yıl saklanır (m. 14); sorumlu emlak danışmanında Seviye 5, emlak danışmanında Seviye 4 mesleki yeterlilik belgesi aranır (m. 10), danışman profillerindeki unvanlar buna göre yazılır; taşınmaz satış bedelinin bir kısmı ya da tamamı nakit, havale veya EFT ile ödeniyorsa Bakanlığın güvenli ödeme sistemi kullanılır (ek m. 1; 1/12/2026'ya kadarki satışlarda zorunlu değildir, Bakanlık bu tarihi üç aya kadar uzatabilir — güncel durum Bakanlıktan kontrol edilir) ve sitede bu sisteme aykırı ödeme yönlendirmesi yapılmaz; internet ilanlarındaki EİDS doğrulaması ve ilan kuralları için İlan Portalı ve EİDS Doğrulaması ile Emlak ve Taşıt İlanı Mevzuatı kararları uygulanır; tapu ve kimlik bilgileri KVKK'ya uygun ve en az veriyle işlenir; mevzuat yılda bir hukuk birimiyle gözden geçirilir."
     }
    ]
   }
