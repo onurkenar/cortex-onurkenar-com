@@ -781,6 +781,21 @@
       "title": "Elektronik İlan Doğrulama Sistemi (EİDS)",
       "url": "https://eids.ticaret.gov.tr/",
       "note": "Ticaret Bakanlığı'nın taşınmaz ve ikinci el taşıt ilanlarında pazarlama yetkisini doğrulayan sistemi."
+     },
+     {
+      "title": "arabam.com — Kurumsal üye ol / giriş yap",
+      "url": "https://www.arabam.com/yardim/uye-ol-ve-giris-yap-kurumsal",
+      "note": "Kurumsal üyelikte yetki belgesi zorunluluğu, yetki belgesi ve vergi levhası doğrulaması, paket seçimi."
+     },
+     {
+      "title": "arabam.com — EİDS süreci (kurumsal)",
+      "url": "https://www.arabam.com/yardim/eids-kurumsal",
+      "note": "Galeriye ait olmayan araçlarda taşıt sahibinin e-Devlet EİDS yetkisi, plaka zorunluluğu, otomatik yetki sorgusu."
+     },
+     {
+      "title": "arabam.com — Turbolar (kurumsal)",
+      "url": "https://www.arabam.com/yardim/turbolar-kurumsal",
+      "note": "Tarih Güncelleme, Öncelikli Listeleme, Ana Sayfa Vitrin, Kalın Yazı Renkli Çerçeve ve Acil turboları."
      }
     ]
    }
@@ -12126,6 +12141,112 @@
      "scenario": "Her ilan veren ofis.",
      "example": "Daire kiralanınca ilan aynı gün kapatılır.",
      "ruleDetail": "Satılan, kiralanan, satıştan vazgeçilen ya da yetkilendirme sözleşmesi biten taşınmazın Hepsiemlak ilanı en geç üç gün içinde kaldırılır; ilan listesi haftalık kontrol edilir."
+    }
+   ]
+  },
+  {
+   "id": "mk_arabam",
+   "section": "mk_mpads",
+   "after": "mk_hepsiemlak",
+   "label": "arabam.com Kurumsal Kullanım",
+   "en": "arabam.com Business Use",
+   "type": "multiselect",
+   "agents": [
+    "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi",
+    "poz:satis:08.03/hizli-satis-ve-donusum/dijital-satis-temsilcisi"
+   ],
+   "showIf": [
+    {
+     "field": "mk_ads_channels",
+     "in": [
+      "classifieds"
+     ]
+    }
+   ],
+   "explanation": "arabam.com'da galeri (kurumsal) hesabının, kullanıcıların, taşıt sahibinden alınacak EİDS yetkisinin, ilan içeriğinin, Turbo ürünlerinin, gelen aramaların ve kurumsal hizmetlerin nasıl yönetileceğini belirler. Galeri sayfası adresi Ortak Bilgiler › İlan Portalı Mağazaları'ndaki arabam.com satırına yazılır. Bilgiler arabam.com'un kurumsal yardım sayfalarından alındı (2026-11-29); paket içerikleri ve ücretler değişebilir, Kokpit'ten kontrol edilir. İlanın yasal zorunlulukları (yetki belgesi, tanıtım kartı, ekspertiz, satılınca kaldırma) Emlak ve Taşıt İlanı Mevzuatı kararındadır.",
+   "rule": "arabam.com'da yapılacaklar: {labels}.",
+   "scenario": "Reklam Kanalları'nda ilan portalları seçildiyse ve galeri / bayi araç ilanlarını arabam.com'da yayınlıyorsa seçilir.",
+   "example": "Bir galeri arabam.com'da yetki belgesiyle kurumsal hesap açar, satış danışmanlarını alt kullanıcı olarak ekler, müşterisinin aracını ilana koymadan önce e-Devlet'ten EİDS yetkisi alınmasını sağlar, yeni gelen araçlara bir hafta Öncelikli Listeleme uygular ve Turbo Hat'ten gelen aramaları CRM'e “arabam.com” kaynağıyla kaydeder.",
+   "options": [
+    {
+     "value": "corporate",
+     "label": "Galeri kurumsal hesabı ve paket",
+     "explanation": "İlanlar galeri adına kurumsal hesaptan verilir. arabam.com kurumsal üyelikte yetki belgesini zorunlu tutar; başvuruda yetki belgesi ve vergi levhası doğrulanır, Standart, Gold ve Platinum paketlerinden biri seçilir (paketlere göre ilan adedi ve ücretsiz hizmetler değişir).",
+     "scenario": "İkinci el araç satan galeriler ve bayiler.",
+     "example": "Galeri başvuru formunda firma adı, il / ilçe, şirket türü ve vergi numarasını girer; yetki belgesi ve vergi levhası doğrulanınca Gold paketi alır.",
+     "ruleDetail": "arabam.com'da ilanlar galeri adına kurumsal hesaptan verilir; yetki belgesi ve vergi levhası güncel tutulur, paket ve ilan hakkı Kokpit'ten izlenir, kurumsal üyelik sözleşmesi saklanır."
+    },
+    {
+     "value": "users",
+     "label": "Alt kullanıcılar ve erişim",
+     "explanation": "Satış danışmanları galeri hesabına alt kullanıcı olarak eklenir; alt kullanıcıyı yalnız firma yetkilisi ekleyebilir. Hesabın giriş hareketleri Kokpit'ten izlenebilir.",
+     "scenario": "Birden çok satış danışmanı olan galeriler.",
+     "example": "Firma yetkilisi yeni danışmanı ad, e-posta ve telefonla ekler; danışman işten ayrılınca kullanıcısı aynı gün kaldırılır.",
+     "ruleDetail": "Her satış danışmanı ayrı alt kullanıcıyla çalışır, ortak şifre kullanılmaz; alt kullanıcıları firma yetkilisi ekler ve kaldırır, işten ayrılanın erişimi aynı gün kapatılır, giriş hareketleri ayda bir kontrol edilir."
+    },
+    {
+     "value": "eids",
+     "label": "Taşıt sahibinin EİDS yetkisi ve plaka",
+     "explanation": "Galeriye ait olmayan (konsinye) aracı ilana koymak için taşıt sahibi e-Devlet'te “EİDS Taşıt / Araç İlanı Yetkilendirme İşlemleri” ekranından galerinin yetki belgesi numarasıyla yetki verir; arabam.com ilan girişinde plakayı zorunlu ister ve yetkiyi kendisi sorgular. Galeriye ait araçta EİDS yetkisi gerekmez. İlan verebilmek için firma yetkilisinin e-Devlet ile kimlik doğrulaması da gerekir.",
+     "scenario": "Müşteri adına (konsinye) araç satan bütün galeriler (bütün taşıt ilanlarında zorunlu).",
+     "example": "Galeri müşterisine yetki belgesi numarasını gönderir; müşteri e-Devlet'ten yetkiyi verince galeri ilanı plakayla girer, sistem yetkiyi otomatik doğrular.",
+     "ruleDetail": "Galeriye ait olmayan her araç için ilan girilmeden önce taşıt sahibinden e-Devlet EİDS yetkisi alınır; müşteriye galerinin yetki belgesi numarası ve e-Devlet adımları yazılı olarak gönderilir; ilan girişinde plaka doğru girilir, yetki olmadan ilan girilmez."
+    },
+    {
+     "value": "listing_quality",
+     "label": "İlan içeriği ve doğru fiyat",
+     "explanation": "İlanda yatay çekilmiş fotoğraflar (ilan başına en çok 60), boya / değişen / tramer bilgisi, takas durumu ve piyasa fiyatıyla tutarlı fiyat yer alır; kurumsal üyelere ücretsiz Arabam Kaç Para Premium piyasa fiyatı sorgusu sunulur. İlan yayın süresi 60 gündür.",
+     "scenario": "Bütün galeriler.",
+     "example": "Danışman ilanı girmeden önce Arabam Kaç Para Premium ile aracın piyasa aralığını sorgular, fiyatı buna göre belirler ve tramer kaydını açıklamaya yazar.",
+     "ruleDetail": "İlanlar yatay fotoğraflarla, boya / değişen / tramer ve takas bilgisiyle girilir; fiyat Arabam Kaç Para Premium sorgusundaki piyasa aralığıyla karşılaştırılarak belirlenir; ilan bilgileri aracın tanıtım kartı ve ekspertiz raporuyla tutarlıdır."
+    },
+    {
+     "value": "turbo",
+     "label": "Turbo ürünleri (öne çıkarma)",
+     "explanation": "Turbo ürünleri: Tarih Güncelleme (her ilanda 2 ücretsiz), Öncelikli Listeleme (1 hafta), Ana Sayfa Vitrin (1 hafta; dik çekilmiş fotoğraflı ilan alınmaz), Kalın Yazı Renkli Çerçeve ve Acil. Turbolar Kokpit'ten satın alınır ve ilanlara uygulanır.",
+     "scenario": "Stoku hızlı döndürmek isteyen galeriler.",
+     "example": "Yeni gelen araçlara bir hafta Öncelikli Listeleme, 30 günü geçen ilanlara Tarih Güncelleme uygulanır; Ana Sayfa Vitrin yalnız kampanya araçlarında kullanılır.",
+     "ruleDetail": "Turbo kullanımı yazılı kurala bağlanır (hangi ilana, ne zaman, aylık bütçe); her ilanın 2 ücretsiz Tarih Güncelleme hakkı kullanılır, ücretli turbolar ilan başına mesaj ve arama sayısıyla değerlendirilir ve geçmiş turbolar ayda bir incelenir."
+    },
+    {
+     "value": "turbo_hat",
+     "label": "Turbo Hat ve mesajlara yanıt",
+     "explanation": "Kurumsal üyeye ücretsiz Turbo Hat numarası tanımlanır; gelen aramalar ve karşılanma oranı Kokpit'ten izlenir. İlan sayfasındaki mesajlar da aynı panelden yanıtlanır.",
+     "scenario": "Telefonla çok talep alan galeriler.",
+     "example": "Kaçırılan aramalar her sabah listelenir ve geri aranır; mesajlar mesai içinde iki saat içinde yanıtlanır.",
+     "ruleDetail": "Turbo Hat aramaları ve ilan mesajları için yanıt süresi belirlenir (ör. mesai içinde iki saat); kaçırılan aramalar aynı gün geri aranır, karşılanma oranı haftalık izlenir."
+    },
+    {
+     "value": "crm",
+     "label": "Talepleri CRM'e kaydetme",
+     "explanation": "arabam.com'dan gelen arama, mesaj ve randevu talepleri CRM'e “arabam.com” kaynağıyla ve ilan numarasıyla kaydedilir.",
+     "scenario": "CRM kullanan galeriler.",
+     "example": "Turbo Hat'ten gelen arama CRM'de “arabam.com · ilan 45983096” kaynağıyla yeni fırsat olur.",
+     "ruleDetail": "Her talep CRM'e kaynak “arabam.com” ve ilan numarasıyla kaydedilir; satışa dönüşen talepler aylık raporda portal bazında gösterilir."
+    },
+    {
+     "value": "services",
+     "label": "Hasar sorgulama ve ekspertiz",
+     "explanation": "Kurumsal üyeler Kokpit'ten plaka ya da şasi numarasıyla hasar ve detay sorgusu yapabilir (ücretli, bakiye ile) ve arabam.com oto ekspertiz paketlerinden randevu alabilir.",
+     "scenario": "Araç alırken ve ilana koyarken hasar geçmişini belgelemek isteyen galeriler.",
+     "example": "Galeri aldığı aracı ekspertize gönderir, hasar sorgusunu Kokpit'ten yapar; rapordaki bilgiler ilanda aynen yazar.",
+     "ruleDetail": "Her araç için hasar sorgusu ve ekspertiz sonucu araç dosyasında saklanır, ilandaki boya / değişen / tramer bilgisi bunlarla aynıdır; yasal ekspertiz zorunluluğu Emlak ve Taşıt İlanı Mevzuatı kararına göre uygulanır."
+    },
+    {
+     "value": "myb",
+     "label": "Çalışanların mesleki yeterlilik belgesi",
+     "explanation": "arabam.com yardım sayfasına göre ikinci el araç satışında mesleki yeterlilik belgesi zorunludur ve her çalışan için gerekir; belge başvurusu Kokpit'ten yapılabilir. Kapsam hukuk birimiyle teyit edilir.",
+     "scenario": "Satış ekibi olan galeriler.",
+     "example": "Galeri satış danışmanlarının mesleki yeterlilik belgelerini listeler, eksik olanlar için başvuru yapar.",
+     "ruleDetail": "Satış yapan her çalışanın mesleki yeterlilik belgesi olup olmadığı listelenir ve belge süreleri izlenir; kapsam ve zorunluluk hukuk birimiyle teyit edilir."
+    },
+    {
+     "value": "close",
+     "label": "Satılan aracın ilanını kaldırma",
+     "explanation": "Araç satılınca, taşıt teslim belgesinin süresi ya da ilan verme yetkisi bitince ilan gecikmeksizin yayından kaldırılır (Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik m. 21).",
+     "scenario": "Bütün galeriler.",
+     "example": "Araç satılınca danışman aynı gün ilanı “Yayından kaldır” ile kapatır; ilan yayında olmayanlar alanına düşer.",
+     "ruleDetail": "Satılan araç, süresi biten teslim belgesi ya da yetkisi biten ilan aynı gün yayından kaldırılır; haftalık kontrolde stokta olmayan araçların ilanı kalmadığı doğrulanır."
     }
    ]
   }
