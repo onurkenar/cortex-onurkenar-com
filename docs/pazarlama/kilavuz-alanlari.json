@@ -796,6 +796,16 @@
       "title": "arabam.com — Turbolar (kurumsal)",
       "url": "https://www.arabam.com/yardim/turbolar-kurumsal",
       "note": "Tarih Güncelleme, Öncelikli Listeleme, Ana Sayfa Vitrin, Kalın Yazı Renkli Çerçeve ve Acil turboları."
+     },
+     {
+      "title": "Emlakjet — Yardım Merkezi",
+      "url": "https://www.emlakjet.com/yardim",
+      "note": "Yetki belgesi (TTYB) kaydı, EİDS doğrulaması ve taşınmaz numarası, ilan düzenleme, vitrin, ilan transferi, portföy paylaşımı ve raporlar."
+     },
+     {
+      "title": "Emlakjet — Reklam Çözümleri (iLab Connect)",
+      "url": "https://www.emlakjet.com/reklam-cozumleri",
+      "note": "Emlakjet ve Endeksa'da display, native, performans bazlı (CPC, CPM, CPA) reklam ve entegre projeler."
      }
     ]
    }
@@ -12247,6 +12257,120 @@
      "scenario": "Bütün galeriler.",
      "example": "Araç satılınca danışman aynı gün ilanı “Yayından kaldır” ile kapatır; ilan yayında olmayanlar alanına düşer.",
      "ruleDetail": "Satılan araç, süresi biten teslim belgesi ya da yetkisi biten ilan aynı gün yayından kaldırılır; haftalık kontrolde stokta olmayan araçların ilanı kalmadığı doğrulanır."
+    }
+   ]
+  },
+  {
+   "id": "mk_emlakjet",
+   "section": "mk_mpads",
+   "after": "mk_arabam",
+   "label": "Emlakjet Kurumsal Kullanım",
+   "en": "Emlakjet Business Use",
+   "type": "multiselect",
+   "agents": [
+    "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi",
+    "poz:satis:08.03/hizli-satis-ve-donusum/dijital-satis-temsilcisi"
+   ],
+   "showIf": [
+    {
+     "field": "mk_ads_channels",
+     "in": [
+      "classifieds"
+     ]
+    }
+   ],
+   "explanation": "Emlakjet'te danışman ya da emlak ofisi hesabının, paketin, danışmanların, EİDS ve yetki belgesi kaydının, ilanların, vitrin ürünlerinin, Endeksa değer raporlarının, portföy paylaşımının ve gelen taleplerin nasıl yönetileceğini belirler. Ofis ya da danışman sayfası adresi Ortak Bilgiler › İlan Portalı Mağazaları'ndaki Emlakjet satırına yazılır. Bilgiler Emlakjet'in üyelik paketleri, yardım ve reklam çözümleri sayfalarından alındı (2026-11-30); paket fiyatları başvurudan sonra paylaşılır, içerikler değişebilir. İlanların yasal zorunlulukları (yetki belgesi numarası, yetkilendirme sözleşmesi, ilanın üç gün içinde kaldırılması) Emlak ve Taşıt İlanı Mevzuatı kararındadır.",
+   "rule": "Emlakjet'te yapılacaklar: {labels}.",
+   "scenario": "Reklam Kanalları'nda ilan portalları seçildiyse ve emlak ofisi ya da danışmanlar ilanlarını Emlakjet'te yayınlıyorsa seçilir.",
+   "example": "Bir emlak ofisi Emlakjet'te Flex Ofis paketiyle hesap açar, üç danışmanını ofise ekler, yetki belgesi numarasını Belgeler sayfasına kaydeder, sahibinden.com'daki ilanlarını İlan Transferi ile aktarır, yeni portföye bir hafta Listeleme Vitrini uygular ve gelen aramaları CRM'e “Emlakjet” kaynağıyla kaydeder.",
+   "options": [
+    {
+     "value": "package",
+     "label": "Danışman ya da ofis paketi",
+     "explanation": "Emlakjet'te danışmanlar için Flex, Pro ve Premium; ofisler için Flex Ofis ve Premium Ofis paketleri var. Paketler danışman başına ücretlendirilir; Flex'te çağrı başına ücret, diğerlerinde sabit aylık ücret ve sınırsız çağrı vardır. Aktif ilan hakkı Flex ve Pro'da danışman başına 30, Premium'da 40, ofis paketlerinde 40 + danışman başına 10'dur. Bütün paketler için taşınmaz ticareti yetki belgesi gerekir; fiyat başvurudan sonra paylaşılır.",
+     "scenario": "Emlakjet'te ilan veren emlak danışmanları ve ofisleri.",
+     "example": "İki danışmanlı bir ofis Flex Ofis ile başlar; portföy büyüyünce ek ilan hakkı alır, ardından Premium Ofis'e geçer.",
+     "ruleDetail": "Paket portföy büyüklüğüne ve çağrı hacmine göre seçilir (çağrı başına ücretli Flex / sabit ücretli diğerleri); aktif ilan hakkı ve ek ilan / rapor ihtiyacı ayda bir kontrol edilir; paket yükseltmede kalan sürenin oranlanarak aktarıldığı, iptalde dönem sonuna kadar hakların sürdüğü dikkate alınır."
+    },
+    {
+     "value": "agents",
+     "label": "Ofise danışman ekleme ve yetkiler",
+     "explanation": "Ofis yöneticisi Yönetim Paneli'nden danışman ekler, yetkilerini ve firma ilan haklarını yönetir. Danışman profiline MYK ve TTY sertifikaları, diller ve fotoğraf eklenebilir.",
+     "scenario": "Birden çok danışmanı olan emlak ofisleri.",
+     "example": "Ofis yöneticisi yeni danışmanı ekler, ilan hakkını tanımlar; danışman ayrılınca hesabı aynı gün kaldırılır.",
+     "ruleDetail": "Danışmanlar ofis hesabına ayrı kullanıcılarla eklenir, ortak şifre kullanılmaz; ilan hakları ofis yöneticisince dağıtılır, ayrılan danışmanın erişimi aynı gün kapatılır; profillerde yalnız gerçekten sahip olunan sertifikalar gösterilir (Ortak Bilgiler › Sertifikalar ve Belgeler)."
+    },
+    {
+     "value": "eids",
+     "label": "Yetki belgesi (TTYB) kaydı ve EİDS doğrulaması",
+     "explanation": "Taşınmaz Ticareti Yetki Belgesi (TTYB) numarası Yönetim Paneli › Belgeler'e kaydedilmeden ilan girilemez. İlan girişinde Taşınmaz Numarası (GKN) zorunludur; malikin e-Devlet'ten verdiği yetki EİDS ile doğrulanır, doğrulanan ilan EİDS rozetiyle gösterilir ve ilan yayından önce içerik ve mevzuat kontrolünden geçer.",
+     "scenario": "Emlakjet'te ilan veren bütün emlak işletmeleri (zorunlu).",
+     "example": "Danışman portföy ilanını girerken taşınmaz numarasını yazar; malik ofisi e-Devlet'ten yetkilendirmediyse ilan yayınlanamaz.",
+     "ruleDetail": "TTYB numarası Emlakjet'e kayıtlı ve güncel tutulur; her ilan için malikten e-Devlet EİDS yetkisi ilan girilmeden önce alınır ve taşınmaz numarası doğru girilir; yetki olmadan ilan girilmez, yetkilendirme sözleşmesi ayrıca yapılır."
+    },
+    {
+     "value": "listing",
+     "label": "İlan oluşturma, düzenleme ve içerik",
+     "explanation": "Danışman ve kurumsal üyeler ilanı Yönetim Paneli'ndeki adımlı sihirbazla (konum, fotoğraf / video, ilan detayları, fiyat, önizleme, yayınla) girer ve taslak kaydedebilir. Yayındaki ilan doğrudan düzenlenemez; önce pasife alınır, güncellenip yeniden yayınlanır. Emlakjet en az 5–10 yatay ve güncel fotoğraf önerir; açıklama EmlakZeka ile oluşturulabilir.",
+     "scenario": "Bütün danışman ve ofisler.",
+     "example": "Fiyat değişince ilan pasife alınır, fiyat güncellenip yeniden yayınlanır; EmlakZeka'nın yazdığı açıklama yayından önce danışmanca kontrol edilir.",
+     "ruleDetail": "İlanlar yatay ve güncel fotoğraflarla, yetkilendirme sözleşmesine uygun bilgilerle girilir; yapay zekâyla üretilen açıklama yayından önce bir kişi tarafından gerçeğe uygunluk açısından kontrol edilir; fiyat değişiklikleri kayda geçer ve haklı sebebe dayanmayan fiyat artışı yapılmaz (Taşınmaz Ticareti Hakkında Yönetmelik m. 12/3)."
+    },
+    {
+     "value": "transfer",
+     "label": "Başka platformlardan ilan transferi",
+     "explanation": "Yönetim Paneli'ndeki İlan Transferi ile başka emlak platformlarındaki ilanlar ZIP dışa aktarım dosyasıyla ya da API anahtarıyla Emlakjet'e aktarılır; fotoğraflar dahil gelir, boş ilan kotası yoksa ilanlar pasif eklenir.",
+     "scenario": "İlanlarını birden çok portalda yayınlayan ofisler.",
+     "example": "Ofis sahibinden.com'daki portföyünü ZIP dosyasıyla aktarır; kota yetmeyen ilanlar pasif gelir, öncelikli olanlar yayına alınır.",
+     "ruleDetail": "Aktarılan her ilanın taşınmaz numarası, EİDS yetkisi ve güncelliği yayına almadan önce kontrol edilir; satılmış ya da yetkisi bitmiş ilan aktarılmaz; API anahtarı gizli değer olarak saklanır ve yalnız yetkili kişide durur."
+    },
+    {
+     "value": "showcase",
+     "label": "Vitrin ürünleri",
+     "explanation": "Ana Sayfa Vitrini (Satılık Konut ve Arsa kategorilerinde), Listeleme Vitrini (üst sıralar ve “Öne Çıkan” rozeti), Sosyal Medya Vitrini (Emlakjet'in sosyal medya hesaplarında paylaşım) ve Premium Vitrin (Premium paket rozeti). Her vitrin hakkının süresi 1 haftadır.",
+     "scenario": "Portföyünü öne çıkarmak isteyen danışman ve ofisler.",
+     "example": "Yeni gelen satılık daireye bir hafta Listeleme Vitrini, kampanyalı projeye Ana Sayfa Vitrini uygulanır.",
+     "ruleDetail": "Vitrin kullanımı yazılı kurala bağlanır (hangi ilana, ne zaman, aylık bütçe); vitrin uygulanan ilanların görüntülenme, arama ve WhatsApp sonuçları vitrin öncesiyle karşılaştırılarak değerlendirilir."
+    },
+    {
+     "value": "endeksa",
+     "label": "Endeksa değer raporu ve satıcı yönlendirmesi",
+     "explanation": "Paketlerde Endeksa değer raporu hakkı ve Emlakjet üzerinden evini satmak isteyenlerden çağrı alma vardır. Emlakjet, değer hesabının yapay zekâ destekli bir tahmin olduğunu, SPK lisanslı resmî değerleme raporu olmadığını belirtir.",
+     "scenario": "Portföy kazanmak ve fiyat görüşmesini veriyle yapmak isteyen danışmanlar.",
+     "example": "Danışman satıcıya Endeksa raporunu bölge emsalleriyle sunar ve raporun resmî değerleme olmadığını söyler.",
+     "ruleDetail": "Endeksa raporu müşteriye resmî değerleme ya da ekspertiz gibi sunulmaz, “tahmini piyasa değeri” olarak anılır; resmî değer tespiti gerektiğinde SPK lisanslı değerleme uzmanına yönlendirilir; satıcı yönlendirmesiyle gelen talepler CRM'e kaydedilir."
+    },
+    {
+     "value": "portfolio_share",
+     "label": "Portföy paylaşımı",
+     "explanation": "Danışmanlar Emlakjet'in ilan havuzu üzerinden birbirleriyle portföy paylaşabilir ve paylaşım talebi gönderebilir; gelen ve giden talepler Yönetim Paneli'nden yönetilir.",
+     "scenario": "Başka ofislerle iş birliği yapan danışmanlar.",
+     "example": "Ofis kendi portföyündeki bir daire için başka ofisten gelen paylaşım talebini kabul eder; ortak satışın komisyon paylaşımı yazılı sözleşmeyle belirlenir.",
+     "ruleDetail": "Portföy paylaşımı yazılı hizmet ortaklığı / iş birliği sözleşmesine bağlanır; EİDS ilan yetkisi malikin yetkilendirdiği işletmeye özgü olduğu için paylaşılan taşınmazın ilanını yalnız yetkili işletme yayınlar."
+    },
+    {
+     "value": "reports_crm",
+     "label": "Raporlar, yanıt süresi ve CRM",
+     "explanation": "Yönetim Paneli › Raporlar'da ilan görüntülenme, WhatsApp ve arama istatistikleri danışman bazında izlenir; paketlerde CRM entegrasyonu bulunur.",
+     "scenario": "CRM kullanan ve danışman performansını izleyen ofisler.",
+     "example": "Her hafta danışman bazında arama ve WhatsApp sayıları incelenir; gelen her talep CRM'de “Emlakjet · ilan no” kaynağıyla fırsat olur.",
+     "ruleDetail": "Gelen arama, WhatsApp ve mesajlar için yanıt süresi belirlenir (ör. mesai içinde iki saat); her talep CRM'e kaynak “Emlakjet” ve ilan numarasıyla kaydedilir; danışman bazında raporlar haftalık incelenir."
+    },
+    {
+     "value": "display_ads",
+     "label": "iLab Connect reklam çözümleri (proje ve marka reklamı)",
+     "explanation": "Emlakjet ve Endeksa'da iLab Connect üzerinden display (banner, interstitial, rich media), native, performans bazlı (CPC, CPM, CPA) reklam ve entegre projeler / sponsorluklar satın alınabilir.",
+     "scenario": "Konut projesi, inşaat firması ya da gayrimenkul markası duyurmak isteyenler.",
+     "example": "Bir konut projesi Emlakjet'te iki hafta native reklam ve banner kampanyası yürütür; performans CPC modeliyle ölçülür.",
+     "ruleDetail": "Reklam kampanyası brief, hedefleme, bütçe ve ölçüm planıyla (UTM, dönüşüm olayı) yürütülür; reklamdaki proje bilgileri (fiyat, teslim tarihi, iskân) doğrulanmış ve güncel olur."
+    },
+    {
+     "value": "close",
+     "label": "Satılan ya da kiralanan taşınmazın ilanını kaldırma",
+     "explanation": "Taşınmaz satılınca ya da kiralanınca, satıştan vazgeçilince ya da yetkilendirme sözleşmesi bitince ilan üç gün içinde yayından kaldırılır (Taşınmaz Ticareti Hakkında Yönetmelik m. 14/2-h). Emlakjet'te yayından kaldırılan ilan hesapta pasif olarak saklanır.",
+     "scenario": "Bütün danışman ve ofisler.",
+     "example": "Daire satılınca danışman aynı gün ilanı “Yayından Kaldır” ile pasife alır.",
+     "ruleDetail": "Satılan, kiralanan ya da yetkisi biten taşınmazın ilanı en geç üç gün içinde yayından kaldırılır; haftalık kontrolde portföyde olmayan taşınmazların ilanı kalmadığı doğrulanır."
     }
    ]
   }
