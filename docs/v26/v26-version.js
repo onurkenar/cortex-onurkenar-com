@@ -4,7 +4,8 @@
    Türkiye saatiyle gösterilir. Yalnız görünüm; state, kurallar, prompt ve dışa aktarma değişmez. */
 (function(){
  var top=document.querySelector("header .top");if(!top||document.getElementById("verInfo"))return;
- var V=(document.title.match(/v(\d+(?:\.\d+)*)/i)||[])[1]||"";
+ /* Sürüm vXX.YY (2026-12-01, kullanıcı isteği): küçük sürüm iki haneye tamamlanır; başlıkta yoksa .00. */
+ var V=(function(m){if(!m)return "";var p=m[1].split(".");return p[0]+"."+String(+(p[1]||0)).padStart(2,"0")})(document.title.match(/v(\d+(?:\.\d+)?)/i));
  function when(){
   var m=document.querySelector('meta[name="cortex-build"]'),c=m&&String(m.content||"").trim(),d=null;
   if(c)d=new Date(/^\d+$/.test(c)?+c*1000:c);

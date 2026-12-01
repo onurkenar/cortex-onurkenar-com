@@ -9,6 +9,8 @@ LIMIT=26214400  # Cloudflare statik dosya sınırı: 25 MiB
 # 2026-11-11: büyük veriler (skillDirectory, skillCatalog, mcpCatalog) yayın kopyasında gzip + base64 olarak gömülür,
 # tarayıcı açılışta açar (sikistir.py). Kaynak dosya değişmez; sınır yalnız yayın kopyasına uygulanır.
 PREV_ETAG=$(sed -n 's/.*"\([0-9a-f]*\)".*/\1/p' src/etag.js 2>/dev/null || true)
+# 2026-12-01: sürüm vXX.YY — kaynak içeriği son yayından beri değiştiyse YY bir artar (surum.py, kayıt surum.json).
+python3 -I surum.py "$SRC" surum.json
 python3 -I sikistir.py "$SRC" public/index.html.tmp
 # 2026-12-01: üst şeritteki "Son güncelleme" — kaynak dosyanın değişme zamanı (epoch sn) <meta name="cortex-build">'e yazılır.
 # Şimdiki zaman değil: içerik değişmediyse ETag de değişmez (IndexNow gereksiz bildirim göndermez).
