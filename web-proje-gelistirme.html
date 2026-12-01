@@ -4639,7 +4639,23 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 .naMenu .naGrp{padding:12px 14px 0;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5a616b)}
 [data-theme="dark"] .naBtn{background:#2b2210!important;border-color:#8a6a1f!important;color:#f3d58c!important}
 [data-theme="dark"] .naMenu .grCfK.naK{background:#3d2f10;color:#f3d58c}
-@media (max-width:1200px){.naBtn .naTxt{display:none}}</style><style id="v26-mobile">
+@media (max-width:1200px){.naBtn .naTxt{display:none}}</style><style id="v26-header">/* Üst şerit iki sıra (2026-12-01, kullanıcı isteği: "header alanını biraz genişlet, ilerleme çubuğunu Çelişkiler, proje dosyası,
+   JSON İçe Aktar, Dışa Aktar düğmelerinin alt sırasına al"). Yalnız > 900 px; mobil (≤ 900 px) düzen değişmez.
+   Üst sıra: düğmeler (sağa yaslı); alt sıra: ilerleme çubuğu tam genişlik. Başlık 76 → 112 px; --hdH, gövde boşluğu,
+   sol menü başlığı (.sideBrand, çizgiler hizalı kalsın) ve Dışa Aktar'ın yapışkan paket listesi buna göre. */
+@media (min-width:901px){
+ :root{--hdH:112px}
+ body{padding-top:112px}
+ header{height:112px}
+ header .head{height:100%;box-sizing:border-box;padding-top:14px;padding-bottom:14px}
+ header .top{flex:1 1 auto;flex-wrap:wrap;align-content:space-between;row-gap:14px;width:100%;height:100%}
+ header .top>.actions{margin-left:auto}
+ header .top>.progress{order:10;flex:1 1 100%;max-width:none;min-width:0;margin:0;gap:14px}
+ header .top>.progress .bar{flex:1 1 auto}
+ header .top>.progress span{display:inline;white-space:nowrap}
+ .sideBrand{height:112px}
+ .dlxList{top:calc(var(--hdH) + 16px)}
+}</style><style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

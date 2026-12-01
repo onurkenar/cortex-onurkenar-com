@@ -1,0 +1,17 @@
+/* Üst şerit iki sıra (2026-12-01, kullanıcı isteği: "header alanını biraz genişlet, ilerleme çubuğunu Çelişkiler, proje dosyası,
+   JSON İçe Aktar, Dışa Aktar düğmelerinin alt sırasına al"). Yalnız > 900 px; mobil (≤ 900 px) düzen değişmez.
+   Üst sıra: düğmeler (sağa yaslı); alt sıra: ilerleme çubuğu tam genişlik. Başlık 76 → 112 px; --hdH, gövde boşluğu,
+   sol menü başlığı (.sideBrand, çizgiler hizalı kalsın) ve Dışa Aktar'ın yapışkan paket listesi buna göre. */
+@media (min-width:901px){
+ :root{--hdH:112px}
+ body{padding-top:112px}
+ header{height:112px}
+ header .head{height:100%;box-sizing:border-box;padding-top:14px;padding-bottom:14px}
+ header .top{flex:1 1 auto;flex-wrap:wrap;align-content:space-between;row-gap:14px;width:100%;height:100%}
+ header .top>.actions{margin-left:auto}
+ header .top>.progress{order:10;flex:1 1 100%;max-width:none;min-width:0;margin:0;gap:14px}
+ header .top>.progress .bar{flex:1 1 auto}
+ header .top>.progress span{display:inline;white-space:nowrap}
+ .sideBrand{height:112px}
+ .dlxList{top:calc(var(--hdH) + 16px)}
+}
