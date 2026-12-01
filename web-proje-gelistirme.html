@@ -4661,7 +4661,23 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 .naMenu .naGrp{padding:12px 14px 0;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5a616b)}
 [data-theme="dark"] .naBtn{background:#2b2210!important;border-color:#8a6a1f!important;color:#f3d58c!important}
 [data-theme="dark"] .naMenu .grCfK.naK{background:#3d2f10;color:#f3d58c}
-@media (max-width:1200px){.naBtn .naTxt{display:none}}</style><style id="v26-mobile">
+@media (max-width:1200px){.naBtn .naTxt{display:none}}</style><style id="v26-phase-agents">/* Dışa Aktar kartında ajan tablosu (2026-12-01) */
+.dlxAg{margin:14px 0 4px;border:1px solid #e3e6ea;border-radius:14px;background:#fafbfc;padding:0 16px}
+.dlxAg>summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14.5px;list-style:revert}
+.dlxAgN{display:inline-block;min-width:22px;margin-left:4px;padding:0 7px;border-radius:999px;background:#2f6d4a;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.dlxAgU{margin-left:8px;padding:1px 8px;border-radius:999px;background:#fff1cc;color:#7a5300;font-size:12px;font-weight:650}
+.dlxAgP{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--muted,#4a5059)}
+.dlxAgW{overflow:auto;max-height:380px;margin:0 0 12px;border:1px solid #e6e9ed;border-radius:10px;background:#fff}
+.dlxAgT{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+.dlxAgT th{position:sticky;top:0;background:#f3f5f7;text-align:left;font-weight:700;padding:8px 10px;white-space:nowrap}
+.dlxAgT td{padding:8px 10px;border-top:1px solid #eef0f2;vertical-align:top}
+.dlxAgT td:nth-child(3){text-align:center;font-variant-numeric:tabular-nums}
+[data-theme="dark"] .dlxAg{background:var(--surface,#16191d);border-color:var(--border,#2a2f36)}
+[data-theme="dark"] .dlxAgW{background:var(--bg,#0f1114);border-color:var(--border,#2a2f36)}
+[data-theme="dark"] .dlxAgT th{background:#1c2026}
+[data-theme="dark"] .dlxAgT td{border-color:#262b31}
+[data-theme="dark"] .dlxAgU{background:#3d2f10;color:#f3d58c}
+.dlxAgT .linkBtn{text-align:left}</style><style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -11943,10 +11959,12 @@ function agMcps(a){return mcList().filter(x=>(x.depts||[]).includes(a.dept))}
 function skNames(a){return (a.skills||[]).map(k=>{let x=typeof skGet==="function"&&skGet(k);return x&&x.on?x.name:""}).filter(Boolean)}
 function place(a){let p=typeof agPlace==="function"?agPlace(a):"",t=" › "+a.name;return p.endsWith(t)?p.slice(0,-t.length):p}
 function short(L,n){return L.length>n?L.slice(0,n).join(", ")+" +"+(L.length-n):L.join(", ")}
-function block(secIds,title){let F=DATA.fields.filter(f=>secIds.includes(f.section)&&okF(f)),M=new Map(),none=[];
+function agData(secIds){let F=DATA.fields.filter(f=>secIds.includes(f.section)&&okF(f)),M=new Map(),none=[];
  F.forEach(f=>{let A=on(f);if(!A.length){none.push(f);return}A.forEach(a=>{let r=M.get(a.id)||{a,n:0};r.n++;M.set(a.id,r)})});
+ return {rows:[...M.values()].sort((x,y)=>y.n-x.n),none}}
+function block(secIds,title){let D=agData(secIds),none=D.none,M={size:D.rows.length};
  let hasMc=mcList().length>0,out="";
- if(M.size){let rows=[...M.values()].sort((x,y)=>y.n-x.n);
+ if(M.size){let rows=D.rows;
   out+=`**${title} (${rows.length})** — kuralları bu alt ajanlara devret; ajan başlarken skill'leri yüklenir${hasMc?", MCP bağlantılarını kullanır":""}.\n\n| Ajan | Yeri | Ajan dosyası | Karar | Skill'ler${hasMc?" | MCP":""} |\n|---|---|---|---|---|${hasMc?"---|":""}\n`+
    rows.map(({a,n})=>{let sk=skNames(a),mc=agMcps(a).map(x=>x.name);return `| ${cell(a.name)} | ${cell(place(a))} | \`.claude/agents/${cell(agSlug(a))}.md\` | ${n} | ${cell(sk.length?short(sk,6):"—")}${hasMc?" | "+cell(mc.length?mc.join(", "):"—"):""} |`}).join("\n")+"\n"}
  if(none.length)out+=(out?"\n":"")+`**Sorumlusu belirsiz kararlar (${none.length})** — bu kararların kuralında sorumlu ajan yok (karara ajan atanmamış ya da atanan ajan projede değil). Bunları ana asistan kendisi uygular; uzmanlık gerektiren ya da emin olunamayan kararda kullanıcıya sorar ve raporda “sorumlusu belirsiz” diye belirtir.\n\n`+none.map(f=>"- "+pth(f)).join("\n")+"\n";
@@ -11973,7 +11991,22 @@ if(typeof agMd==="function"){const _am=agMd;agMd=function(a,slug){let md=_am.app
  let body="\n\n## MCP bağlantıları\nBu ajanın departmanıyla ilgili, projede seçilmiş bağlantılar. Bağlantıyı yalnız işin gerektirdiği yerde ve yalnız okuma / öneri için kullan; veri değiştiren ya da dışarıya gönderen işlemde önce ana asistan aracılığıyla kullanıcı onayı al.\n"+
   F.map(x=>`- ${x.name} — proje kökündeki \`.mcp.json\`'da \`${x.id}\` (araçlar \`mcp__${mcKey(x.id)}__…\`)`).concat(C.map(x=>`- ${x.name} — Claude hesabına bağlayıcı olarak eklenir; araç adları hesaptaki bağlayıcıya göre değişir`)).join("\n");
  let k=md.indexOf("\n## Skill'ler");return k>0?md.slice(0,k)+body+md.slice(k):md.replace(/\s*$/,"")+body+"\n"}catch(e){return md}};window.agMd=agMd}
-window.phaseAgents={decorate,block,agMcps};
+/* Google / Meta / Yapay Zekâ kurulum talimatları (2026-12-01, kullanıcı isteği: "yapay zekâ ve dışa aktara da ajan tablosunu ekle" — kararlar: üç talimata da; Dışa Aktar'da sayfada görünür tablo) */
+const secOf=areas=>DATA.sections.filter(s=>areas.includes(AREA(s))).map(s=>s.id);
+[["ggSetupMd",["google"]],["mtSetupMd",["meta"]],["yzSetupMd",["ai"]]].forEach(([n,ar])=>{let o=window[n];if(typeof o!=="function")return;
+ window[n]=function(){let md=o.apply(this,arguments);try{let b=block(secOf(ar),"Bu talimattaki işleri yapacak ajanlar");if(!b)return md;let k=md.indexOf("\n## ");let ins="\n## Sorumlu ajanlar\nClaude Code'da bu talimatın işleri aşağıdaki alt ajanlara devredilir (ajan dosyaları Claude Code paketindeki `.claude/agents/` klasöründedir); claude.ai'da tablo yalnız hangi uzmanlığın gerektiğini gösterir.\n\n"+b;return k<0?md.replace(/\s*$/,"")+"\n"+ins:md.slice(0,k)+"\n"+ins+md.slice(k)}catch(e){return md}}});
+/* Dışa Aktar sayfası: seçili paketin kartında ajan tablosu (yalnız görünüm) */
+const DLX_AR={claude:["project","common","marketing"],prompts:["project","common","marketing","plan","google","meta","ai"],marketing:["marketing","plan"],google:["google"],meta:["meta"],ai:["ai"]};
+function dlxSecs(k){if(k==="design")return DATA.sections.filter(s=>AREA(s)==="project"&&s.group==="Tasarım & Arayüz").map(s=>s.id);let a=DLX_AR[k];return a?secOf(a):null}
+function dlxAgH(k){let ids=dlxSecs(k);if(!ids)return "";let D=agData(ids),hasMc=mcList().length>0;if(!D.rows.length&&!D.none.length)return "";
+ return `<details class="dlxAg" open><summary>Bu paketteki işleri yapacak ajanlar <span class="dlxAgN">${D.rows.length}</span>${D.none.length?` <span class="dlxAgU">${D.none.length} karar sorumlusu belirsiz</span>`:""}</summary>
+<p class="dlxAgP">Claude Code'da kararların kuralları bu alt ajanlara devredilir; ajan başlarken skill'leri yüklenir${hasMc?", ilgili MCP bağlantılarını kullanır":""}. Ajan ve skill dosyaları Claude Code paketindedir.</p>
+${D.rows.length?`<div class="dlxAgW"><table class="dlxAgT"><thead><tr><th>Ajan</th><th>Yeri</th><th>Karar</th><th>Skill'ler</th>${hasMc?"<th>MCP</th>":""}</tr></thead><tbody>${D.rows.map(({a,n})=>{let sk=skNames(a),mc=agMcps(a).map(x=>x.name);return `<tr><td><button type="button" class="linkBtn" onclick="amOpen(${E(JSON.stringify(a.id))})">${E(a.name)}</button></td><td>${E(place(a))}</td><td>${n}</td><td>${sk.length?E(short(sk,4)):"—"}</td>${hasMc?`<td>${mc.length?E(mc.join(", ")):"—"}</td>`:""}</tr>`}).join("")}</tbody></table></div>`:""}
+${D.none.length?`<p class="dlxAgP">Sorumlusu belirsiz ${D.none.length} karar var; Claude bunları kendisi uygular ya da size sorar. <button type="button" class="linkBtn" onclick="typeof naToggle==='function'&&naToggle()">Listeyi aç</button></p>`:""}</details>`}
+(function(){let pg=document.getElementById("dlxPage");if(!pg)return;let busy=false;const put=()=>{if(busy)return;let c=pg.querySelector(".dlxCard"),sel=pg.querySelector(".dlxPk.on");if(!c||!sel)return;let k=sel.dataset.p,old=c.querySelector(".dlxAg");
+ if(old&&old.dataset.k===k)return;busy=true;try{if(old)old.remove();let h=dlxAgH(k);if(h){let at=c.querySelector(".dlxPkMiss")||c.querySelector(".dlxCardH");at.insertAdjacentHTML("afterend",h);let d=c.querySelector(".dlxAg");if(d)d.dataset.k=k}}finally{busy=false}};
+ new MutationObserver(put).observe(pg,{childList:true,subtree:true});put()})();
+window.phaseAgents={decorate,block,agMcps,agData,dlxAgH};
 })();</script>
 <script id="v26-depends">
 /* v26-depends — bağımlı seçimleri koruma (2026-11-23, YOL-HARITASI Faz 4 §34: "db_engine değişince
