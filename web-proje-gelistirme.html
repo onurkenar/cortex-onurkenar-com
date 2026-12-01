@@ -4569,7 +4569,88 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
  header .top>.progress #progressText{font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:.01em;color:var(--text,#1c2024);font-variant-numeric:tabular-nums}
  .sideBrand{height:112px}
  .dlxList{top:calc(var(--hdH) + 16px)}
-}</style><style id="v26-ids">/* Dijital kimlikler: çok satırlı kimlik kutuları, eksik kimlik listesi, yazılımcı e-postası (2026-12-01) */
+}</style><style id="v26-version">/* Sürüm ve son güncelleme (2026-12-01): üst şeridin sol üstü; yalnız > 900 px (mobil şerit dar). */
+.verInfo{display:none}
+@media (min-width:901px){
+ header .top>.verInfo{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;flex:0 1 auto;line-height:1.2;font-variant-numeric:tabular-nums;cursor:default}
+ header .top>.verInfo b{font-size:13.5px;font-weight:700;color:var(--text,#1c2024);white-space:nowrap}
+ header .top>.verInfo span{font-size:12px;font-weight:500;color:var(--muted,#666);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ⋯ menüsünün altındaki sürüm satırı (2026-12-01); width:0 + min-width:100% → menünün genişliğini büyütmez. */
+.moreMenu .mmVer{width:0;min-width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px 6px;border-top:1px solid var(--border-2,#e1e4e9);display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:500;line-height:1.3;color:var(--muted,#666);font-variant-numeric:tabular-nums;cursor:default}
+.moreMenu .mmVer b{font-size:13px;font-weight:700;color:var(--text,#1c2024)}</style><style id="v26-mcp-rec">/* Kararlara göre MCP önerisi (2026-12-01) — karar notu (.mrNote) ve MCP Bağlantıları şeridi (.mrBox) */
+.mrNote{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid #cfd9f2;border-radius:12px;background:#f4f7ff;font-size:13.5px;line-height:1.45}
+.mrNote .mrIco{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#e1e8fb;color:#2f4fa6;display:grid;place-items:center;font-weight:700}
+.mrNote .mrBody{min-width:0;flex:1}
+.mrNote b{color:#1f3470}
+.mrSub{color:#5b6478;font-size:12px;margin-left:4px}
+.mrChips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.mrChips li{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mrName{font-weight:650}
+.mrTy{font-size:11.5px;color:#5b6478;border:1px solid #d8deeb;border-radius:999px;padding:0 7px;line-height:19px;background:#fff}
+.mrAddBtn{font:inherit;font-size:12.5px;font-weight:650;padding:3px 10px;border-radius:8px;border:1px solid #9fb3e6;background:#fff;color:#1f3a8a;cursor:pointer}
+.mrAddBtn:hover{background:#e9effd}
+.mrAddBtn:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
+.mrOn{font-size:12.5px;font-weight:650;color:#1a7f37}
+.mrBox{margin:14px 0 18px;padding:14px 16px;border:1px solid #cfd9f2;border-radius:14px;background:#f6f8ff;container-type:inline-size}
+.mrHead h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.mrHead h3 span{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:21px;text-align:center}
+.mrHead p{margin:0 0 10px;font-size:13px;line-height:1.5;color:#4a5160;max-width:1200px}
+.mrList{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.mrItem{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #dce3f2;border-radius:12px;background:#fff}
+.mrItem.on{border-color:#a7d8b5;background:#f3fbf5}
+.mrMain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.mrMain .mcName{font-size:15px}
+.mrVend{font-size:12px;color:#5b6478}
+.mrWhy{margin:0;font-size:12.5px;line-height:1.45;color:#3d4452}
+.mrMore{color:#5b6478}
+.mrActs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:auto}
+.mrActs .btn{min-height:32px;padding:4px 12px;font-size:13px}
+.mrFoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:13px;color:#4a5160}
+.mrFoot:empty{display:none}
+[data-theme="dark"] .mrNote,[data-theme="dark"] .mrBox{background:#141b2b;border-color:#2c3a5e}
+[data-theme="dark"] .mrNote .mrIco{background:#22305a;color:#b9c8f5}
+[data-theme="dark"] .mrNote b{color:#c9d5fb}
+[data-theme="dark"] .mrSub,[data-theme="dark"] .mrVend,[data-theme="dark"] .mrMore,[data-theme="dark"] .mrHead p,[data-theme="dark"] .mrFoot{color:#a2a8b0}
+[data-theme="dark"] .mrTy{background:#1b2232;border-color:#33405f;color:#b4bccb}
+[data-theme="dark"] .mrAddBtn{background:#1b2440;border-color:#3d5394;color:#c9d5fb}
+[data-theme="dark"] .mrAddBtn:hover{background:#243058}
+[data-theme="dark"] .mrOn{color:#6fd08a}
+[data-theme="dark"] .mrItem{background:#15181c;border-color:#2a3550}
+[data-theme="dark"] .mrItem.on{background:#132119;border-color:#2f6b40}
+[data-theme="dark"] .mrWhy{color:#c7ccd4}
+[data-theme="dark"] .mrHead h3 span{background:#3d5bbd}
+/* Dışa Aktar kartında MCP önerisi (2026-12-01) */
+.dlxMr{margin:14px 0 4px;padding:0 16px 14px}
+.dlxMr>summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14.5px}
+.dlxMrN{display:inline-block;min-width:22px;margin-left:4px;padding:0 7px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.dlxMrT{margin-left:8px;padding:1px 8px;border-radius:999px;background:#e1e8fb;color:#1f3a8a;font-size:12px;font-weight:650}
+.dlxMrP{margin:0 0 10px;font-size:13px;line-height:1.5;color:#4a5160}
+.dlxMrP code{font-family:inherit;font-weight:650}
+[data-theme="dark"] .dlxMrT{background:#22305a;color:#c9d5fb}
+[data-theme="dark"] .dlxMrP{color:#a2a8b0}
+/* Üst şeritte MCP önerileri düğmesi ve listesi (2026-12-01) — Çelişkiler menüsünün grCf* sınıflarını kullanır */
+.mrHBtn{background:#eef2ff!important;border-color:#b9c6f0!important;color:#1f3a8a!important;font-weight:650;white-space:nowrap}
+.mrHBtn .mrHN{display:inline-block;min-width:20px;margin-left:2px;padding:0 6px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.mrHBtn.done{background:#eefaf1!important;border-color:#a7d8b5!important;color:#1a6b35!important}
+.mrHBtn .mrHOk{margin-left:2px;font-weight:800}
+.mrMIntro{margin:0;padding:10px 14px 4px;font-size:13px;line-height:1.45;color:var(--muted,#4a5059)}
+.mrMIntro code{font-family:inherit;font-weight:650}
+.mrMenu .grCfK.mrK{background:#e1e8fb;color:#1f3a8a}
+.mrMenu .grCfK.mrK.on{background:#e3f5e8;color:#1a6b35}
+.mrMenu .mrMName{font-weight:700;font-size:14px}
+.mrMenu .mrMVend{font-weight:500;font-size:12.5px;color:var(--muted,#5a616b)}
+.mrMFoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:10px 14px 14px;border-top:1px solid var(--border,#eceef1);font-size:13px;color:var(--muted,#4a5059)}
+[data-theme="dark"] .mrHBtn{background:#18213a!important;border-color:#3d5394!important;color:#c9d5fb!important}
+[data-theme="dark"] .mrHBtn.done{background:#132119!important;border-color:#2f6b40!important;color:#8fe0a6!important}
+[data-theme="dark"] .mrMenu .grCfK.mrK{background:#22305a;color:#c9d5fb}
+[data-theme="dark"] .mrMenu .grCfK.mrK.on{background:#163322;color:#8fe0a6}
+/* 1400 px altında ve 1501–1699 px arasında (orada üst şeritte uygulama adı da görünür) yalnız simge + sayı; düğme görünürken sürüm bilgisi (v26-version) kalan alana sığar — üst şerit iki satıra kırılmasın diye
+   (kırılma daralmadan önce olduğu için flex-basis 0; uzun tarih satırı “…” ile kısalır, tamamı ipucunda). */
+@media (max-width:1399px),(min-width:1501px) and (max-width:1699px){.mrHBtn .mrHTxt{display:none}}
+@media (min-width:901px){header .top:has(#mrBtn:not([hidden]))>.verInfo{flex:1 1 0;overflow:hidden}}
+@media (min-width:1501px) and (max-width:1699px){header .top:has(#mrBtn:not([hidden]))>.brand{flex-basis:160px}}</style><style id="v26-ids">/* Dijital kimlikler: çok satırlı kimlik kutuları, eksik kimlik listesi, yazılımcı e-postası (2026-12-01) */
 .accGrid>.idMulti{grid-column:1/-1}
 .idMulti{display:flex;flex-direction:column;gap:6px;container-type:inline-size}
 .idMulti>span{font-weight:600}
@@ -4677,88 +4758,7 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 [data-theme="dark"] .dlxAgT th{background:#1c2026}
 [data-theme="dark"] .dlxAgT td{border-color:#262b31}
 [data-theme="dark"] .dlxAgU{background:#3d2f10;color:#f3d58c}
-.dlxAgT .linkBtn{text-align:left}</style><style id="v26-version">/* Sürüm ve son güncelleme (2026-12-01): üst şeridin sol üstü; yalnız > 900 px (mobil şerit dar). */
-.verInfo{display:none}
-@media (min-width:901px){
- header .top>.verInfo{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;flex:0 1 auto;line-height:1.2;font-variant-numeric:tabular-nums;cursor:default}
- header .top>.verInfo b{font-size:13.5px;font-weight:700;color:var(--text,#1c2024);white-space:nowrap}
- header .top>.verInfo span{font-size:12px;font-weight:500;color:var(--muted,#666);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-}
-
-/* ⋯ menüsünün altındaki sürüm satırı (2026-12-01); width:0 + min-width:100% → menünün genişliğini büyütmez. */
-.moreMenu .mmVer{width:0;min-width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px 6px;border-top:1px solid var(--border-2,#e1e4e9);display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:500;line-height:1.3;color:var(--muted,#666);font-variant-numeric:tabular-nums;cursor:default}
-.moreMenu .mmVer b{font-size:13px;font-weight:700;color:var(--text,#1c2024)}</style><style id="v26-mcp-rec">/* Kararlara göre MCP önerisi (2026-12-01) — karar notu (.mrNote) ve MCP Bağlantıları şeridi (.mrBox) */
-.mrNote{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid #cfd9f2;border-radius:12px;background:#f4f7ff;font-size:13.5px;line-height:1.45}
-.mrNote .mrIco{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#e1e8fb;color:#2f4fa6;display:grid;place-items:center;font-weight:700}
-.mrNote .mrBody{min-width:0;flex:1}
-.mrNote b{color:#1f3470}
-.mrSub{color:#5b6478;font-size:12px;margin-left:4px}
-.mrChips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
-.mrChips li{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mrName{font-weight:650}
-.mrTy{font-size:11.5px;color:#5b6478;border:1px solid #d8deeb;border-radius:999px;padding:0 7px;line-height:19px;background:#fff}
-.mrAddBtn{font:inherit;font-size:12.5px;font-weight:650;padding:3px 10px;border-radius:8px;border:1px solid #9fb3e6;background:#fff;color:#1f3a8a;cursor:pointer}
-.mrAddBtn:hover{background:#e9effd}
-.mrAddBtn:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
-.mrOn{font-size:12.5px;font-weight:650;color:#1a7f37}
-.mrBox{margin:14px 0 18px;padding:14px 16px;border:1px solid #cfd9f2;border-radius:14px;background:#f6f8ff;container-type:inline-size}
-.mrHead h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
-.mrHead h3 span{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:21px;text-align:center}
-.mrHead p{margin:0 0 10px;font-size:13px;line-height:1.5;color:#4a5160;max-width:1200px}
-.mrList{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
-.mrItem{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #dce3f2;border-radius:12px;background:#fff}
-.mrItem.on{border-color:#a7d8b5;background:#f3fbf5}
-.mrMain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.mrMain .mcName{font-size:15px}
-.mrVend{font-size:12px;color:#5b6478}
-.mrWhy{margin:0;font-size:12.5px;line-height:1.45;color:#3d4452}
-.mrMore{color:#5b6478}
-.mrActs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:auto}
-.mrActs .btn{min-height:32px;padding:4px 12px;font-size:13px}
-.mrFoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:13px;color:#4a5160}
-.mrFoot:empty{display:none}
-[data-theme="dark"] .mrNote,[data-theme="dark"] .mrBox{background:#141b2b;border-color:#2c3a5e}
-[data-theme="dark"] .mrNote .mrIco{background:#22305a;color:#b9c8f5}
-[data-theme="dark"] .mrNote b{color:#c9d5fb}
-[data-theme="dark"] .mrSub,[data-theme="dark"] .mrVend,[data-theme="dark"] .mrMore,[data-theme="dark"] .mrHead p,[data-theme="dark"] .mrFoot{color:#a2a8b0}
-[data-theme="dark"] .mrTy{background:#1b2232;border-color:#33405f;color:#b4bccb}
-[data-theme="dark"] .mrAddBtn{background:#1b2440;border-color:#3d5394;color:#c9d5fb}
-[data-theme="dark"] .mrAddBtn:hover{background:#243058}
-[data-theme="dark"] .mrOn{color:#6fd08a}
-[data-theme="dark"] .mrItem{background:#15181c;border-color:#2a3550}
-[data-theme="dark"] .mrItem.on{background:#132119;border-color:#2f6b40}
-[data-theme="dark"] .mrWhy{color:#c7ccd4}
-[data-theme="dark"] .mrHead h3 span{background:#3d5bbd}
-/* Dışa Aktar kartında MCP önerisi (2026-12-01) */
-.dlxMr{margin:14px 0 4px;padding:0 16px 14px}
-.dlxMr>summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14.5px}
-.dlxMrN{display:inline-block;min-width:22px;margin-left:4px;padding:0 7px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:20px;text-align:center}
-.dlxMrT{margin-left:8px;padding:1px 8px;border-radius:999px;background:#e1e8fb;color:#1f3a8a;font-size:12px;font-weight:650}
-.dlxMrP{margin:0 0 10px;font-size:13px;line-height:1.5;color:#4a5160}
-.dlxMrP code{font-family:inherit;font-weight:650}
-[data-theme="dark"] .dlxMrT{background:#22305a;color:#c9d5fb}
-[data-theme="dark"] .dlxMrP{color:#a2a8b0}
-/* Üst şeritte MCP önerileri düğmesi ve listesi (2026-12-01) — Çelişkiler menüsünün grCf* sınıflarını kullanır */
-.mrHBtn{background:#eef2ff!important;border-color:#b9c6f0!important;color:#1f3a8a!important;font-weight:650;white-space:nowrap}
-.mrHBtn .mrHN{display:inline-block;min-width:20px;margin-left:2px;padding:0 6px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:20px;text-align:center}
-.mrHBtn.done{background:#eefaf1!important;border-color:#a7d8b5!important;color:#1a6b35!important}
-.mrHBtn .mrHOk{margin-left:2px;font-weight:800}
-.mrMIntro{margin:0;padding:10px 14px 4px;font-size:13px;line-height:1.45;color:var(--muted,#4a5059)}
-.mrMIntro code{font-family:inherit;font-weight:650}
-.mrMenu .grCfK.mrK{background:#e1e8fb;color:#1f3a8a}
-.mrMenu .grCfK.mrK.on{background:#e3f5e8;color:#1a6b35}
-.mrMenu .mrMName{font-weight:700;font-size:14px}
-.mrMenu .mrMVend{font-weight:500;font-size:12.5px;color:var(--muted,#5a616b)}
-.mrMFoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:10px 14px 14px;border-top:1px solid var(--border,#eceef1);font-size:13px;color:var(--muted,#4a5059)}
-[data-theme="dark"] .mrHBtn{background:#18213a!important;border-color:#3d5394!important;color:#c9d5fb!important}
-[data-theme="dark"] .mrHBtn.done{background:#132119!important;border-color:#2f6b40!important;color:#8fe0a6!important}
-[data-theme="dark"] .mrMenu .grCfK.mrK{background:#22305a;color:#c9d5fb}
-[data-theme="dark"] .mrMenu .grCfK.mrK.on{background:#163322;color:#8fe0a6}
-/* 1400 px altında ve 1501–1699 px arasında (orada üst şeritte uygulama adı da görünür) yalnız simge + sayı; düğme görünürken sürüm bilgisi (v26-version) kalan alana sığar — üst şerit iki satıra kırılmasın diye
-   (kırılma daralmadan önce olduğu için flex-basis 0; uzun tarih satırı “…” ile kısalır, tamamı ipucunda). */
-@media (max-width:1399px),(min-width:1501px) and (max-width:1699px){.mrHBtn .mrHTxt{display:none}}
-@media (min-width:901px){header .top:has(#mrBtn:not([hidden]))>.verInfo{flex:1 1 0;overflow:hidden}}
-@media (min-width:1501px) and (max-width:1699px){header .top:has(#mrBtn:not([hidden]))>.brand{flex-basis:160px}}</style><style id="v26-mobile">
+.dlxAgT .linkBtn{text-align:left}</style><style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -11707,7 +11707,7 @@ const _ruleD=rule;rule=function(f){let r=_ruleD.apply(this,arguments);if(!r||!f|
    (taslak olarak açılır; Google / Meta / Yapay Zekâ kurulum talimatları ek; düğme 1.6.2, 5.11, 6.9, 7.9 ve Dışa Aktar sayfasında), e-posta uygulamasında aç (gövde uzunsa panoya kopyalanır).
    Kodlardaki betik etiketleri parçalanarak yazılır (DATA / betik bloğunda kapanış etiketi bulunmamalı). --- */
 const SC="<"+"script",SCE="<"+"/script>",CMT=t=>"<"+"!-- "+t+" -->";
-const DM_PARTS=[["ids","Kimlikler"],["code","Kurulum kodu"],["consent","Onay modu"],["events","Olaylar ve dönüşümler"],["social","Sosyal medya etiketleri"],["rules","Proje kuralları"],["test","Doğrulama adımları"],["prompt","Claude Code promptu"]];
+const DM_PARTS=[["ids","Kimlikler"],["code","Kurulum kodu"],["consent","Onay modu"],["events","Olaylar ve dönüşümler"],["social","Sosyal medya etiketleri"],["mcp","MCP bağlantıları"],["rules","Proje kuralları"],["test","Doğrulama adımları"],["prompt","Claude Code promptu"]];
 const DM_SEL={};DM_PARTS.forEach(([k])=>DM_SEL[k]=true);
 const lbl=(k,v)=>{let f=FI[k],o=f&&(f.options||[]).find(x=>x.value===v);return o?String(o.label).replace(/\s*\(önerilen\)/,""):String(v)};
 function dmIds(){let f=FI.mk_ids;if(!f||!shown(f))return{has:[],miss:[]};let v=accVal(f),has=[],miss=[];f.accounts.forEach(a=>{let x=String(v[a.k]||"").trim();if(x)has.push([a.label,x,a.k]);else if(accWhen(a)&&!a.opt&&!(a.k==="gads_conv_labels"&&typeof ggSkip==="function"&&ggSkip(a.k,v)))miss.push(a.label)});return{has,miss}}
@@ -11762,6 +11762,11 @@ function devMail(){let U=dmUse(),I=dmIds(),site=dmSite(),br=dmBrand(),dm=state.d
   if(U.clarity)L.push("Microsoft Clarity"+(id("clarity")?" ("+id("clarity")+")":"")+": yalnız analitik izni verilince yüklenir.");
   if(U.hotjar)L.push("Hotjar"+(id("hotjar")?" ("+id("hotjar")+")":"")+": yalnız analitik izni verilince yüklenir.");
   if(L.length){H("Sosyal medya ve reklam etiketleri");S.push(L.map(x=>"- "+x).join("\n")+"\n\nBütün etiketler yalnız ilgili izin (pazarlama / analitik) verildikten sonra tetiklenir.")}}
+ /* MCP bağlantıları (2026-12-01): projede seçili MCP'ler + .mcp.json, kararlardan gelen ama eklenmemiş öneriler */
+ if(DM_SEL.mcp&&typeof mcOn==="function"){let O=mcOn(),R=typeof mrList==="function"?mrList().filter(r=>!r.hidden&&!r.x.on):[];if(O.length||R.length){H("MCP bağlantıları");
+  if(O.length){let F=O.filter(x=>typeof mcCfg==="function"&&mcCfg(x)),C=O.filter(x=>!(typeof mcCfg==="function"&&mcCfg(x)));
+   S.push("Projede seçili bağlantılar: "+O.map(x=>x.name).join(", ")+"."+(F.length?" Claude Code için proje köküne aşağıdaki `.mcp.json` dosyası konur; ${…} ile gösterilen gizli değerler ortam değişkeninden okunur, e-postayla gönderilmez:\n\n"+mcJson():"")+(C.length?"\n\nClaude hesabına bağlayıcı olarak eklenecekler: "+C.map(x=>x.name).join(", ")+".":""))}
+  if(R.length)S.push((O.length?"\n":"")+"Kararlara göre önerilen ama henüz projeye eklenmemiş bağlantılar (kullanıcı karar verecek): "+R.map(r=>r.x.name).join(", ")+".")}}
  if(DM_SEL.rules){let R=["gg_ga4_settings","mt_px_method","mt_px_settings","security_controls"].map(dmRule).filter(Boolean);if(R.length){H("Uyulacak proje kuralları");S.push(R.map(r=>"- "+r).join("\n")+"\nİçerik Güvenliği Politikası (CSP) kullanılıyorsa etiketlerin alan adları izin listesine eklenir.")}}
  if(DM_SEL.test){H("Doğrulama adımları");S.push(["Tag Assistant (tagassistant.google.com) ile GTM / Google etiketinin her sayfada bir kez yüklendiği ve onay durumunun doğru geçtiği kontrol edilir.",U.ga4?"GA4 › Yönetici › DebugView'da olayların ve parametrelerin geldiği görülür.":"",U.ads?"Google Ads › Dönüşümler'de her dönüşümün durumu “Kaydediliyor” olur; test dönüşümü yapılır.":"",U.meta?"Meta Olay Yöneticisi › Test Olayları'nda tarayıcı ve sunucu olaylarının tekilleştirildiği görülür.":"",U.tiktok?"TikTok Olay Yöneticisi'nde test olayları görülür.":"",U.linkedin?"LinkedIn Campaign Manager › Insight Tag durumu “Etkin” olur.":"","İzin verilmeden önce ağ sekmesinde reklam / analitik isteği gitmediği, izinden sonra gittiği kontrol edilir.","Sonuçlar ekran görüntüleriyle bize iletilir."].filter(Boolean).map((x,i)=>(i+1)+") "+x).join("\n"))}
  if(DM_SEL.prompt){H("Claude Code ile yapılacaksa hazır prompt");S.push("Aşağıdaki metni Claude Code'a verebilirsiniz:\n\n---\nBu projede ölçüm ve reklam etiketlerini kur. Önce kod tabanını incele: mevcut etiketleri, çerez izni aracını ve <head> şablonunu bul; değişiklik planını göster ve onay al. Sonra: (1) "+(U.gtm?"Google Tag Manager kodunu (yukarıdaki tek parça kod) bütün sayfalarda <head>'in en üstüne ekle":"Google etiketini <head>'e ekle")+"; (2) Onay Modu varsayılan komutunu bu koddan önce çalıştır, çerez aracının izin güncellemesini bağla; (3) olayları dataLayer.push ile gönder, her olaya benzersiz event_id ekle ve kişisel veriyi açık metin gönderme; (4) kimlikleri koda sabit yazma, yapılandırmadan oku; (5) CSP varsa gerekli alan adlarını ekle; (6) test ortamında Tag Assistant ve platformların test araçlarıyla doğrula, sonuçları rapor et. Kimlikler ve olaylar bu e-postadadır.\n---")}
@@ -12557,7 +12562,11 @@ const MR=[
  ["nt_channels",["team_chat"],["slack"]],["approval_channels",["chat"],["slack"]],
  ["yz_cg_verify",["shopify"],["shopify"]],["yz_shop_channels",["shopify"],["shopify"]],
  ["yz_services",["monitoring"],["peec-ai","profound","ahrefs"]],["yz_monitor_set",["prompt_tests","quarterly"],["peec-ai","profound","ahrefs"]],
- ["gg_ds_sources",["ga4"],["google-analytics"]],["gg_ds_sources",["ads"],["google-ads"]],["gg_verify",["tag_assistant","ga4_realtime","cross_browser"],["chrome-devtools"]],["mt_verify",["consent_test","test_events","pixel_helper","devices"],["chrome-devtools"]]
+ ["gg_ds_sources",["ga4"],["google-analytics"]],["gg_ds_sources",["ads"],["google-ads"]],["gg_verify",["tag_assistant","ga4_realtime","cross_browser"],["chrome-devtools"]],["mt_verify",["consent_test","test_events","pixel_helper","devices"],["chrome-devtools"]],
+ ["mk_st_primary",["ahrefs"],["ahrefs"]],["mk_st_primary",["semrush"],["semrush"]],["mk_st_integrations",["ga4"],["google-analytics"]],["mk_st_ai_vis",["brandradar"],["ahrefs"]],["mk_st_ai_vis",["semrushai"],["semrush"]],
+ ["mk_comp_method",["tool"],["semrush","similarweb"]],["mk_measure_scope",["gads"],["google-ads"]],
+ ["auth_provider",["Clerk"],["clerk"]],["auth_provider",["WorkOS"],["workos"]],["pooling",["Cloudflare Hyperdrive"],["cloudflare"]],["cf_next_adapter",["vinext","opennext"],["cloudflare"]],["av_scan_engine",["clamav_containers"],["cloudflare"]],
+ ["au_perf_checks",["cwv_field","lab","weight","third","a11y"],["chrome-devtools"]],["au_crawl_checks",["js"],["chrome-devtools"]],["au_off_checks",["backlinks","link_risk","lost","competitors","gap"],["ahrefs","semrush"]],["au_data_checks",["analytics","conversions"],["google-analytics"]]
 ];
 const BY_F={};MR.forEach(r=>(BY_F[r[0]]=BY_F[r[0]]||[]).push(r));
 const has=id=>typeof MC_BY==="object"&&!!MC_BY[id];
@@ -12632,6 +12641,17 @@ ${S.length?`<ul class="mrList">${S.map(o=>{let x=o.x,more=o.src.length-3;return 
 <div class="mrActs">${x.on?`<span class="mrOn">✓ Projede</span>`:`<button type="button" class="btn mrAddBtn" onclick="mrAdd(${q([x.id])})">Projeye ekle</button>`}${o.fids[0]&&FI[o.fids[0]]?` <button type="button" class="linkBtn" onclick="goToField(${q(FI[o.fids[0]].section)},${q(o.fids[0])})">Karara git →</button>`:""}${x.on?"":` <button type="button" class="linkBtn mrHideBtn" onclick="mrHide(${q(x.id)})">Gizle</button>`}</div></li>`}).join("")}</ul>`:""}
 <div class="mrFoot">${todo.length>1?`<button type="button" class="btn" onclick="mrAdd(${q(todo)})">Önerilenlerin hepsini projeye ekle (${todo.length})</button>`:""}${H?`<span class="mrHid">Gizlenen öneriler: ${H} <button type="button" class="linkBtn" onclick="mrUnhide()">Geri getir</button></span>`:""}</div></section>`}
 window.mrStripHtml=stripHtml;
+/* SEO Denetimi ve pazarlama promptlarında MCP (2026-12-01, kullanıcı isteği: MCP'nin geçmediği çıktılara eklenmesi — "ikisini de yap"):
+   auPrompt'ta "BAŞLAMADAN ÖNCE"den, mkMarketingPrompt'ta "TALİMAT"tan önce "MCP BAĞLANTILARI": o alanın kararlarından gelen gizlenmemiş
+   öneriler (SEO Denetimi: denetim kararları + SEO Araçları (mk_st_) + SEO araçlarının MCP'leri; pazarlama: pazarlama + içerik planlama),
+   durum (projede seçili / önerildi) ve kural: yalnız okuma ve rapor; projede olmayan bağlantı kullanıcıya sorulmadan kurulmaz. Öneri yoksa prompt değişmez. */
+const PR_SEO_IDS=["ahrefs","semrush","similarweb","ubersuggest-by-neil-patel","google-analytics","chrome-devtools"];
+function prSec(L,intro){if(!L.length)return "";return "MCP BAĞLANTILARI\n"+intro+" Yalnız okuma ve rapor için kullanılır; hesap bağlama, ücretli plan ve veri paylaşımı kullanıcı onayıyla yapılır. Projeye eklenmemiş bağlantıyı kendiliğinden kurma, önce kullanıcıya sor; bağlantı yoksa veriyi kullanıcıdan iste.\n"+
+ L.map(r=>{let x=r.x;return "- "+x.name+" — "+(x.desc||"")+" Öneren karar: "+r.src.slice(0,3).join("; ")+". Durum: "+(x.on?"projede seçili":"önerildi, projeye eklenmedi")+"."}).join("\n")+"\n\n"}
+function areaOf(fid){let f=FI[fid],s=f&&SI[f.section];return s?AREA(s):""}
+[["auPrompt","\nBAŞLAMADAN ÖNCE",r=>r.fids.some(f=>areaOf(f)==="audit"||/^mk_st_/.test(f))||PR_SEO_IDS.includes(r.id),"Denetimde veriyi doğrudan okumak için kararlarınıza uygun bağlantılar."],
+ ["mkMarketingPrompt","\nTALİMAT",r=>r.fids.some(f=>{let a=areaOf(f);return a==="marketing"||a==="plan"}),"Pazarlama ve içerik işlerinde kullanılabilecek, kararlarınıza uygun bağlantılar."]].forEach(([fn,anchor,flt,intro])=>{
+ let o=window[fn];if(typeof o!=="function")return;window[fn]=function(){let t=o.apply(this,arguments);try{let b=prSec(mrList().filter(r=>!r.hidden&&flt(r)),intro);if(!b)return t;let k=t.indexOf(anchor);return k<0?t.replace(/\s*$/,"")+"\n\n"+b.replace(/\n+$/,""):t.slice(0,k)+"\n"+b.replace(/\n+$/,"")+t.slice(k)}catch(e){return t}}});
 /* Dışa Aktar sayfası (2026-12-01, kullanıcı isteği: "dışa aktar sayfasına da MCP önerisi ekle"): seçili paketin kartında
    "Bu paket için önerilen MCP bağlantıları" — paketin kapsamındaki kararlardan gelen öneriler (Claude Code ve Promptlar: hepsi,
    Pazarlama: pazarlama + içerik planlama, SEO Denetimi, Google (+ google-analytics / google-ads / bigquery), Meta, Yapay Zekâ kendi alanı,

@@ -46,7 +46,11 @@ const MR=[
  ["nt_channels",["team_chat"],["slack"]],["approval_channels",["chat"],["slack"]],
  ["yz_cg_verify",["shopify"],["shopify"]],["yz_shop_channels",["shopify"],["shopify"]],
  ["yz_services",["monitoring"],["peec-ai","profound","ahrefs"]],["yz_monitor_set",["prompt_tests","quarterly"],["peec-ai","profound","ahrefs"]],
- ["gg_ds_sources",["ga4"],["google-analytics"]],["gg_ds_sources",["ads"],["google-ads"]],["gg_verify",["tag_assistant","ga4_realtime","cross_browser"],["chrome-devtools"]],["mt_verify",["consent_test","test_events","pixel_helper","devices"],["chrome-devtools"]]
+ ["gg_ds_sources",["ga4"],["google-analytics"]],["gg_ds_sources",["ads"],["google-ads"]],["gg_verify",["tag_assistant","ga4_realtime","cross_browser"],["chrome-devtools"]],["mt_verify",["consent_test","test_events","pixel_helper","devices"],["chrome-devtools"]],
+ ["mk_st_primary",["ahrefs"],["ahrefs"]],["mk_st_primary",["semrush"],["semrush"]],["mk_st_integrations",["ga4"],["google-analytics"]],["mk_st_ai_vis",["brandradar"],["ahrefs"]],["mk_st_ai_vis",["semrushai"],["semrush"]],
+ ["mk_comp_method",["tool"],["semrush","similarweb"]],["mk_measure_scope",["gads"],["google-ads"]],
+ ["auth_provider",["Clerk"],["clerk"]],["auth_provider",["WorkOS"],["workos"]],["pooling",["Cloudflare Hyperdrive"],["cloudflare"]],["cf_next_adapter",["vinext","opennext"],["cloudflare"]],["av_scan_engine",["clamav_containers"],["cloudflare"]],
+ ["au_perf_checks",["cwv_field","lab","weight","third","a11y"],["chrome-devtools"]],["au_crawl_checks",["js"],["chrome-devtools"]],["au_off_checks",["backlinks","link_risk","lost","competitors","gap"],["ahrefs","semrush"]],["au_data_checks",["analytics","conversions"],["google-analytics"]]
 ];
 const BY_F={};MR.forEach(r=>(BY_F[r[0]]=BY_F[r[0]]||[]).push(r));
 const has=id=>typeof MC_BY==="object"&&!!MC_BY[id];
@@ -121,6 +125,17 @@ ${S.length?`<ul class="mrList">${S.map(o=>{let x=o.x,more=o.src.length-3;return 
 <div class="mrActs">${x.on?`<span class="mrOn">✓ Projede</span>`:`<button type="button" class="btn mrAddBtn" onclick="mrAdd(${q([x.id])})">Projeye ekle</button>`}${o.fids[0]&&FI[o.fids[0]]?` <button type="button" class="linkBtn" onclick="goToField(${q(FI[o.fids[0]].section)},${q(o.fids[0])})">Karara git →</button>`:""}${x.on?"":` <button type="button" class="linkBtn mrHideBtn" onclick="mrHide(${q(x.id)})">Gizle</button>`}</div></li>`}).join("")}</ul>`:""}
 <div class="mrFoot">${todo.length>1?`<button type="button" class="btn" onclick="mrAdd(${q(todo)})">Önerilenlerin hepsini projeye ekle (${todo.length})</button>`:""}${H?`<span class="mrHid">Gizlenen öneriler: ${H} <button type="button" class="linkBtn" onclick="mrUnhide()">Geri getir</button></span>`:""}</div></section>`}
 window.mrStripHtml=stripHtml;
+/* SEO Denetimi ve pazarlama promptlarında MCP (2026-12-01, kullanıcı isteği: MCP'nin geçmediği çıktılara eklenmesi — "ikisini de yap"):
+   auPrompt'ta "BAŞLAMADAN ÖNCE"den, mkMarketingPrompt'ta "TALİMAT"tan önce "MCP BAĞLANTILARI": o alanın kararlarından gelen gizlenmemiş
+   öneriler (SEO Denetimi: denetim kararları + SEO Araçları (mk_st_) + SEO araçlarının MCP'leri; pazarlama: pazarlama + içerik planlama),
+   durum (projede seçili / önerildi) ve kural: yalnız okuma ve rapor; projede olmayan bağlantı kullanıcıya sorulmadan kurulmaz. Öneri yoksa prompt değişmez. */
+const PR_SEO_IDS=["ahrefs","semrush","similarweb","ubersuggest-by-neil-patel","google-analytics","chrome-devtools"];
+function prSec(L,intro){if(!L.length)return "";return "MCP BAĞLANTILARI\n"+intro+" Yalnız okuma ve rapor için kullanılır; hesap bağlama, ücretli plan ve veri paylaşımı kullanıcı onayıyla yapılır. Projeye eklenmemiş bağlantıyı kendiliğinden kurma, önce kullanıcıya sor; bağlantı yoksa veriyi kullanıcıdan iste.\n"+
+ L.map(r=>{let x=r.x;return "- "+x.name+" — "+(x.desc||"")+" Öneren karar: "+r.src.slice(0,3).join("; ")+". Durum: "+(x.on?"projede seçili":"önerildi, projeye eklenmedi")+"."}).join("\n")+"\n\n"}
+function areaOf(fid){let f=FI[fid],s=f&&SI[f.section];return s?AREA(s):""}
+[["auPrompt","\nBAŞLAMADAN ÖNCE",r=>r.fids.some(f=>areaOf(f)==="audit"||/^mk_st_/.test(f))||PR_SEO_IDS.includes(r.id),"Denetimde veriyi doğrudan okumak için kararlarınıza uygun bağlantılar."],
+ ["mkMarketingPrompt","\nTALİMAT",r=>r.fids.some(f=>{let a=areaOf(f);return a==="marketing"||a==="plan"}),"Pazarlama ve içerik işlerinde kullanılabilecek, kararlarınıza uygun bağlantılar."]].forEach(([fn,anchor,flt,intro])=>{
+ let o=window[fn];if(typeof o!=="function")return;window[fn]=function(){let t=o.apply(this,arguments);try{let b=prSec(mrList().filter(r=>!r.hidden&&flt(r)),intro);if(!b)return t;let k=t.indexOf(anchor);return k<0?t.replace(/\s*$/,"")+"\n\n"+b.replace(/\n+$/,""):t.slice(0,k)+"\n"+b.replace(/\n+$/,"")+t.slice(k)}catch(e){return t}}});
 /* Dışa Aktar sayfası (2026-12-01, kullanıcı isteği: "dışa aktar sayfasına da MCP önerisi ekle"): seçili paketin kartında
    "Bu paket için önerilen MCP bağlantıları" — paketin kapsamındaki kararlardan gelen öneriler (Claude Code ve Promptlar: hepsi,
    Pazarlama: pazarlama + içerik planlama, SEO Denetimi, Google (+ google-analytics / google-ads / bigquery), Meta, Yapay Zekâ kendi alanı,
