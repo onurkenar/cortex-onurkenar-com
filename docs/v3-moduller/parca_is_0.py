@@ -487,6 +487,51 @@ FIELDS = [
            "Üç ayda bir \"Pazar yeri mevzuat kontrolü\" görevi.",
            "Elektronik ticaret, tüketici, vergi ve ödeme mevzuatı en az üç ayda bir gözden geçirilecek, değişiklikler aracılık sözleşmesine ve sisteme işlenecektir."),
      ]},
+    # ---- B14 (2026-12-01, Cortex Geliştirme Talimatı): hizmet pazar yeri. Kargo ve İade Sorumluluğu (mp_fulfillment) ürün modellerinde
+    # kalır; hizmet modelinde ifa ayrı karardır (mp_service_delivery). Hizmet modelinde "Listeleme ücreti" Komisyon kararında gizlenir
+    # (v26-global-rules HIDE); oda / alan kiralama varsa Rezervasyon modülü istenir (v26-p1.js uyarısı).
+    {'id': 'mp_service_categories', 'section': S, 'type': 'multiselect', 'label': "Hizmet Kategorileri", 'en': 'Service Categories',
+     'showIf': GATE + [{'field': 'mp_model', 'in': ['services', 'hybrid']}],
+     'explanation': "Pazar yerinde satılan hizmet türlerini belirler.", 'scenario': "Pazar yeri hizmet satıyorsa.",
+     'example': "Nakliye, temizlik ve toplantı odası kiralama satılıyor; oda kiralama rezervasyonla.",
+     'rule': "Pazar yerinde satılan hizmetler: {labels}.", 'agents': [A_CH, A_REG],
+     'options': [
+         o('moving', 'Nakliye ve taşıma', "Ev / ofis taşıma hizmetleri.", "Taşınma hizmeti satılıyorsa.", "Ofis taşıma teklifi.", None),
+         o('cleaning', 'Temizlik', "Ev / ofis temizliği.", "Temizlik hizmeti satılıyorsa.", "Haftalık ofis temizliği.", None),
+         o('space_rental', 'Alan kiralama (rezervasyonla)', "Toplantı odası, etkinlik alanı, ortak çalışma masası saatlik / günlük kiralama.", "Alan kiralanıyorsa.", "Toplantı odası 2 saatlik rezervasyon.",
+           "Alan kiralama Rezervasyon modülüyle saat / gün bazında yapılır; çakışan rezervasyon sunucuda engellenir."),
+         o('internet_subscription', 'İnternet / abonelik hizmeti', "Sağlayıcıların abonelik paketleri.", "Abonelik satılıyorsa.", "Ofis interneti aboneliği.", None),
+         o('maintenance', 'Bakım ve onarım', "Teknik bakım hizmetleri.", "Bakım hizmeti satılıyorsa.", "Klima bakımı.", None),
+         o('installation', 'Kurulum', "Cihaz / sistem kurulumu.", "Kurulum hizmeti satılıyorsa.", "Güvenlik kamerası kurulumu.", None),
+         o('other', 'Diğer', "Listede olmayan hizmet.", "Başka hizmetler varsa.", "Not alanında yazılır.", None),
+     ]},
+    {'id': 'mp_service_delivery', 'section': S, 'type': 'select', 'label': "Hizmetin İfası", 'en': 'Service Delivery',
+     'showIf': GATE + [{'field': 'mp_model', 'in': ['services', 'hybrid']}],
+     'explanation': "Satılan hizmeti kimin yerine getireceğini belirler (hizmet modelinde kargo yoktur).", 'scenario': "Pazar yeri hizmet satıyorsa.",
+     'example': "Hizmeti satıcı ifa eder: temizlik firması işi yapıyor, platform yalnız aracı.",
+     'rule': "Hizmetin ifası: {label}.", 'agents': [A_CH, A_CON],
+     'options': [
+         o('seller_performs', 'Satıcı ifa eder', "Hizmeti satıcı yerine getirir, platform aracıdır.", "Çoğu hizmet pazar yeri.", "Nakliyeyi nakliye firması yapıyor.",
+           "Hizmeti satıcı yerine getirir; platform aracı hizmet sağlayıcıdır, hizmetin ifası ve kusurundan doğan talepler önce satıcıya yönlendirilir, şikâyet süreci platformda kayıtlıdır."),
+         o('platform_performs', 'Platform ifa eder', "Hizmeti platform kendisi verir.", "Platform kendi hizmetini de satıyorsa.", "Platformun kendi temizlik ekibi.",
+           "Platformun kendi sattığı hizmetlerde platform satıcı sıfatıyla sorumludur; bu ilanlar “platform tarafından sunulur” diye gösterilir."),
+         o('mixed', 'Karma', "Bazı hizmetleri satıcı, bazılarını platform verir.", "Karma modelde.", "İlanda ifa eden açıkça yazıyor.",
+           "Her ilanda hizmeti kimin ifa ettiği açıkça gösterilir."),
+         o('slot_based_booking', 'Saat / gün bazlı rezervasyon', "Hizmet takvimden seçilen saatte verilir.", "Alan kiralama, randevulu hizmet.", "Oda 14:00–16:00 rezerve edildi.",
+           "Hizmet takvimden seçilen zaman aralığında verilir; rezervasyon Rezervasyon modülüyle yönetilir."),
+     ]},
+    {'id': 'mp_recurring_billing', 'section': S, 'type': 'select', 'label': "Yinelenen Ödemeyi Kim Alır", 'en': 'Recurring Billing',
+     'showIf': GATE,
+     'explanation': "Abonelik ya da düzenli hizmet satışında yinelenen tahsilatın platformda mı, sağlayıcıda mı yapılacağını belirler.",
+     'scenario': "Abonelik ya da düzenli hizmet satılıyorsa.", 'example': "Sağlayıcı: internet aboneliği sağlayıcının kendi sisteminden tahsil ediliyor, platform yalnız yönlendiriyor.",
+     'rule': "Yinelenen ödeme: {label}.", 'agents': [A_TRE, A_REG],
+     'options': [
+         o('platform', 'Platform tahsil eder', "Yinelenen ödeme platformun ödeme altyapısıyla.", "Platform abonelik yönetiyorsa.", "Aylık temizlik paketi platformdan çekiliyor.",
+           "Yinelenen ödeme platformun ödeme kuruluşu üzerinden tahsil edilir; abonelik iptali ve iade kuralları platformda yönetilir."),
+         o('provider', 'Sağlayıcı tahsil eder', "Abonelik sağlayıcının kendi sisteminde.", "Sağlayıcıların kendi abonelik altyapısı varsa.", "İnternet aboneliği sağlayıcıda.",
+           "Yinelenen ödemeyi sağlayıcı kendi sisteminde tahsil eder; platform yalnız yönlendirir ve bunu açıkça bildirir."),
+         o('none', 'Yinelenen ödeme yok', "Yalnız tek seferlik satış.", "Abonelik yoksa.", "Her hizmet tek ödeme.", "Yinelenen ödeme yoktur."),
+     ]},
 ]
 
 PART = {

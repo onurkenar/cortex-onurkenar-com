@@ -13,6 +13,8 @@ GROUP = 'İş Modülleri'
 
 # (bölüm, bağlandığı var olan bölüm) — aynı zincirde sırayla
 ORDER = [
+    ('global_rules', 'project'),            # G2 Proje Geneli Kurallar (2026-12-01, Cortex Geliştirme Talimatı) — Başlangıç grubu
+    ('service_registry', 'jobs'),             # G3 Hizmet ve Veri İşleyen Kaydı (2026-12-01) — Sunucu & Altyapı grubunun sonu
     ('mobile_app', 'frontend_arch'),          # C1 Teknik Mimari
     ('biz_marketplace', 'i18n'),              # Pazar yeri (2026-11-26, kullanıcı isteği) — İş Modülleri grubu buradan başlar
     ('biz_listings', 'biz_marketplace'),      # İlan portalı ve EİDS (2026-11-29, kullanıcı isteği)
@@ -58,6 +60,7 @@ def main():
         out['fields'] += P.get('fields') or []
         out['fields_into'] += P.get('fields_into') or []
         out['option_add'] += P.get('option_add') or []
+        out.setdefault('field_set', []).extend(P.get('field_set') or [])
         for k, v in (P.get('guide_add') or {}).items():
             out['guide_add'].setdefault(k, []).extend(v)
     known = {a for a, _ in ORDER}

@@ -477,6 +477,32 @@ MOBILE_FIELDS = [
            'Yayından önce ve büyük sürümlerde MASVS kontrol grupları (STORAGE, CRYPTO, AUTH, NETWORK, PLATFORM, CODE, RESILIENCE, PRIVACY) OWASP MASTG yöntemleriyle test edilir; kritik bulgu kapanmadan yayın yapılmaz (bkz. Penetrasyon Testi).'),
      ]},
 
+    # ---- B31 (2026-12-01, Cortex Geliştirme Talimatı): beyaz etiket (kurum adına uygulama) ve uygulama bütünlüğü doğrulaması.
+    # Kullanıcının Turnstile notundaki doğrulama bilgisi notta kalır (nota dokunulmaz); karar artık burada.
+    {'id': 'mobile_white_label', 'section': 'mobile_app', 'type': 'select', 'label': 'Kurum Adına Uygulama (Beyaz Etiket)', 'en': 'White-Label Mobile App', 'agents': [PM, REL], 'showIf': MOB_STORE,
+     'explanation': 'Kurumların kendi adı ve logosuyla mağazada yayımlanan ayrı uygulama sürümü olup olmayacağını belirler. Her beyaz etiket uygulama ayrı mağaza kaydı, paket kimliği ve imza anahtarı ister.',
+     'scenario': 'Çok kurumlu platformlarda kurumlar kendi uygulamasını isteyebiliyorsa.', 'example': 'Sonraki aşamada: ilk sürümde tek uygulama; kurum uygulamaları aynı kod tabanından yapılandırmayla üretilecek biçimde hazırlanır.',
+     'rule': 'Kurum adına uygulama: {label}.',
+     'options': [
+         o('no', 'Yok — tek uygulama', 'Bütün kurumlar aynı uygulamayı kullanır.', 'Kurum markası uygulama içinde gösterilecekse.', 'Kurum logosu uygulama içinde.',
+           'Tek uygulama yayımlanır; kurum markası yalnız uygulama içinde gösterilir.'),
+         o('later', 'Sonraki aşamada', 'İlk sürüm tek uygulama, beyaz etiket sonra.', 'Talep bekleniyor ama ilk sürüm kapsamında değilse.', 'Marka ayarları yapılandırma dosyasından okunur.',
+           'İlk sürüm tek uygulamadır; ad, simge, renk ve paket kimliği koddan değil yapılandırmadan okunur, böylece kurum uygulaması sonradan aynı kod tabanından üretilebilir.'),
+         o('yes', 'Var — kurum başına uygulama', 'Her kurum için ayrı mağaza uygulaması.', 'Kurumlar kendi mağaza uygulamasını şart koşuyorsa.', 'abcemlak uygulaması mağazada kendi adıyla.',
+           'Her kurum uygulaması aynı kod tabanından yapılandırmayla üretilir; paket kimliği, imza anahtarı ve mağaza hesabı kurum başına ayrı tutulur, mağaza hesabının sahibi sözleşmede yazılıdır.'),
+     ]},
+    {'id': 'mobile_attestation', 'section': 'mobile_app', 'type': 'multiselect', 'label': 'Uygulama Bütünlüğü Doğrulaması', 'en': 'App Attestation', 'agents': [APPSEC, CIAM], 'showIf': MOB_STORE,
+     'explanation': 'API isteklerinin gerçek ve değiştirilmemiş uygulamadan geldiğini platformun doğrulama servisiyle kanıtlar: iOS\'ta App Attest (DeviceCheck), Android\'de Play Integrity API. Kod gönderimi, kayıt ve ödeme gibi kötüye kullanılan uçları korur.',
+     'scenario': 'Mağaza uygulaması kod gönderimi, kayıt ya da ödeme yapıyorsa.', 'example': 'Kod isteği yalnız geçerli doğrulama belirteciyle kabul edilir; belirteç sunucuda doğrulanır.',
+     'rule': 'Uygulama bütünlüğü doğrulaması: {labels}.',
+     'options': [
+         o('app_attest', 'iOS — App Attest', 'Apple DeviceCheck çerçevesindeki App Attest servisi.', 'iOS uygulaması varsa.', 'Kayıt isteğine doğrulama belirteci eklenir.',
+           'iOS istekleri App Attest ile doğrulanır; doğrulama sunucuda yapılır, başarısız doğrulama tek başına engel değil risk sinyalidir (kod gönderiminde ek doğrulama ister).'),
+         o('play_integrity', 'Android — Play Integrity API', 'Google Play Integrity API ile uygulama ve cihaz bütünlüğü.', 'Android uygulaması varsa.', 'Kod isteğinde bütünlük belirteci istenir.',
+           'Android istekleri Play Integrity API ile doğrulanır; belirteç sunucuda çözülür, kullanım kotası izlenir, başarısız doğrulama risk sinyali olarak kullanılır.'),
+         o('none', 'Kullanılmayacak', 'Platform doğrulaması yok.', 'Uygulama kötüye kullanılabilecek uç içermiyorsa.', 'Yalnız içerik okuma uygulaması.',
+           'Uygulama bütünlüğü doğrulaması kullanılmaz; kötüye kullanıma açık uçlar sunucu tarafı hız sınırı ve bot korumasıyla korunur.', exclusive=True),
+     ]},
     {'id': 'mobile_release', 'section': 'mobile_app', 'type': 'multiselect', 'label': 'Mağaza Yayını ve Sürüm Yönetimi', 'en': 'App Store Release & Version Management', 'agents': [REL, APPDEV], 'showIf': MOB_STORE,
      'explanation': 'Uygulamanın App Store ve Google Play\'e nasıl yayınlanacağını, test dağıtımını, sürüm güncellemelerini, hata izlemesini ve mağaza gizlilik beyanlarını belirler. PWA mağazadan dağıtılmadığı için bu karar PWA\'da görünmez; PWA web yayın akışıyla güncellenir.',
      'scenario': 'Mağazada yayınlanacak her uygulama; özellikle API değişikliklerinin eski sürümleri bozmaması gerekiyorsa.',

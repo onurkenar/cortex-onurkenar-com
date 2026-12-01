@@ -197,6 +197,60 @@
    "example": "Bir akademinin kurs kataloğu sayfasında ItemList içinde her kurs adı, kısa açıklaması ve sağlayıcı kurumla işaretlenir.",
    "explanation": "Eğitim ve kursları adı, açıklaması ve veren kurumla tanımlar. Google'ın kurs listesi carousel'i yalnız İngilizce sonuçlarda çalışır; kurs bilgisi (Course info) zengin sonucu 2025'te kaldırıldı.",
    "ruleDetail": "Course kurs sayfasında name, description ve provider (Organization) ile, kurs listesi sayfasında ItemList ile kullanılır; Google kurs listesi görünümü yalnız İngilizce sonuçlarda olduğu için Türkçe sayfalarda zengin sonuç beklenmez."
+  },
+  {
+   "value": "CollectionPage",
+   "label": "CollectionPage",
+   "rule": "CollectionPage kullanılacaktır.",
+   "scenario": "Kategori ve lokasyon sayfaları olan ilan, blog ve katalog siteleri.",
+   "example": "\"İzmir Kiralık Ofisler\" sayfası CollectionPage; içindeki ilanlar ItemList ile listelenir.",
+   "explanation": "Birden çok içeriği listeleyen sayfanın (kategori, lokasyon, etiket sayfası) türünü belirtir; Google'da ayrı zengin sonucu yoktur.",
+   "ruleDetail": "CollectionPage kategori / lokasyon / etiket sayfalarında WebPage yerine kullanılır; listelenen kayıtlar mainEntity olarak ItemList ile verilir."
+  },
+  {
+   "value": "Place",
+   "label": "Place",
+   "rule": "Place kullanılacaktır.",
+   "scenario": "İlanların bir binaya / iş merkezine bağlandığı ya da yer sayfaları olan siteler.",
+   "example": "Bir iş merkezi sayfası Place olarak adres (PostalAddress) ve koordinatla (GeoCoordinates) işaretlenir; o binadaki ilanlar containedInPlace ile buna bağlanır.",
+   "explanation": "Fiziksel bir yeri (bina, iş merkezi, semt) adresi ve koordinatıyla tanımlar; ilan ve etkinliklerde konum olarak bağlanır.",
+   "ruleDetail": "Place yer sayfasında name, address (PostalAddress), geo (GeoCoordinates) ile kullanılır; kişisel adres yazılmaz, ilanlar containedInPlace ile bağlanır."
+  },
+  {
+   "value": "ShoppingCenter",
+   "label": "ShoppingCenter",
+   "rule": "ShoppingCenter kullanılacaktır.",
+   "scenario": "AVM sayfaları ya da AVM içindeki mağaza / ofis ilanları olan siteler.",
+   "example": "Bir AVM sayfası ShoppingCenter olarak adres, çalışma saatleri ve iletişimle işaretlenir.",
+   "explanation": "Alışveriş merkezini (AVM) yerel işletme alt türü olarak tanımlar.",
+   "ruleDetail": "ShoppingCenter AVM sayfasında name, address, geo, openingHoursSpecification ile kullanılır; içindeki birimler containedInPlace ile bağlanır."
+  },
+  {
+   "value": "RealEstateAgent",
+   "label": "RealEstateAgent",
+   "rule": "RealEstateAgent kullanılacaktır.",
+   "scenario": "Emlak ofislerinin profil sayfaları olan ilan platformları ve emlak ofisi siteleri.",
+   "example": "Emlak ofisinin profil sayfası RealEstateAgent olarak adres, telefon ve yetki belgesi numarasıyla işaretlenir; ofisin ilanları offeredBy ile bağlanır.",
+   "explanation": "Emlak ofisini / danışmanını yerel işletme alt türü olarak tanımlar.",
+   "ruleDetail": "RealEstateAgent emlak ofisi profilinde name, address, telephone, url ile kullanılır; yetki belgesi numarası sayfada görünür ve identifier olarak yazılır, bireysel danışmanın kişisel verisi izinsiz yazılmaz."
+  },
+  {
+   "value": "CourseInstance",
+   "label": "CourseInstance",
+   "rule": "CourseInstance kullanılacaktır.",
+   "scenario": "Kursları belirli tarihlerde açılan eğitim siteleri.",
+   "example": "\"Excel İleri Düzey — 3 Mart 2027, online\" oturumu CourseInstance olarak courseMode ve courseSchedule ile işaretlenir.",
+   "explanation": "Bir kursun belirli bir dönemini / oturumunu (tarih, biçim, eğitmen) tanımlar; Course içinde hasCourseInstance olarak verilir.",
+   "ruleDetail": "CourseInstance Course içinde hasCourseInstance olarak courseMode (online / yüz yüze), courseSchedule ya da startDate / endDate ve instructor ile kullanılır."
+  },
+  {
+   "value": "Review",
+   "label": "Review",
+   "rule": "Review kullanılacaktır.",
+   "scenario": "Ürün, kurs ya da ilan sayfalarında kullanıcı yorumları olan siteler.",
+   "example": "Bir kurs sayfasındaki öğrenci yorumu Review olarak author, reviewRating ve reviewBody ile işaretlenir.",
+   "explanation": "Tek bir değerlendirmeyi (yazar, puan, metin) tanımlar. Google, işletmenin kendi sitesinde kendisi hakkında topladığı değerlendirmeleri (self-serving) yıldızlı sonuç olarak göstermez.",
+   "ruleDetail": "Review yalnız sayfada görünen gerçek değerlendirmelerde author, reviewRating, reviewBody ve datePublished ile kullanılır; işletmenin kendisi hakkındaki değerlendirmeler zengin sonuç için işaretlenmez, sahte ya da teşvikli yorum yazılmaz."
   }
  ],
  "typesField": {
@@ -477,6 +531,7 @@
      "Organization",
      "WebSite",
      "WebPage",
+     "CollectionPage",
      "BreadcrumbList",
      "ImageObject"
     ]
@@ -493,7 +548,8 @@
      "FAQPage",
      "QAPage",
      "DiscussionForumPosting",
-     "Dataset"
+     "Dataset",
+     "Review"
     ]
    ],
    "ticaret": [
@@ -518,13 +574,19 @@
      "Car",
      "JobPosting",
      "ProfilePage",
-     "AggregateRating"
+     "AggregateRating",
+     "RealEstateAgent",
+     "Place",
+     "CollectionPage"
     ]
    ],
    "yerel": [
     "Yerel işletme ve konaklama",
     [
      "LocalBusiness",
+     "RealEstateAgent",
+     "ShoppingCenter",
+     "Place",
      "Accommodation",
      "VacationRental"
     ]
@@ -533,6 +595,7 @@
     "Eğitim ve etkinlik",
     [
      "Course",
+     "CourseInstance",
      "Event",
      "VideoObject"
     ]

@@ -1,0 +1,102 @@
+/* Genel alan tipleri (2026-12-01, G6 + G5): sayı kutusu, matris ve genel tablo. Matris / tablo kapsayıcısı 640 px'ten darsa
+   satırlar karta döner (container query). Kaynak docs/v26/v26-field-types.css → docs/v26/alan_tipleri_ekle.py */
+.ftNumWrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ftNum{display:inline-flex;align-items:center;gap:8px;max-width:100%}
+.ftNum .ftNumIn{width:160px;max-width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.ftUnit{font-size:14px;font-weight:600;color:#5f6670;white-space:nowrap}
+.ftDef{padding:7px 12px;border:1px dashed #9aa3ad;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.ftDef:hover,.ftDef:focus-visible{border-color:#1f6feb;color:#1f6feb}
+.ftHint{display:block;margin-top:6px;font-size:12.5px;color:#6b727c}
+.ftHint.bad{color:#b3261e;font-weight:600}
+.ftNumIn[aria-invalid="true"]{border-color:#d93025}
+.mxBox,.rxBox{container-type:inline-size;display:grid;gap:10px;max-width:1100px}
+.mxScroll{overflow-x:auto}
+.mxT{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dde0e4;border-radius:12px;overflow:hidden;background:#fff;font-size:14px}
+.mxT th,.mxT td{padding:9px 10px;border-bottom:1px solid #eceef1;text-align:left;vertical-align:middle}
+.mxT thead th{background:#f6f7f9;font-size:12.5px;font-weight:700;color:#5f6670}
+.mxT tbody tr:last-child>*{border-bottom:0}
+.mxT tbody th{min-width:180px;font-weight:400}
+.mxT tbody th b{display:block;font-weight:700}
+.mxT tbody th small{display:block;margin-top:2px;font-size:12px;color:#6b727c;line-height:1.35}
+.mxT tbody tr.on th b{color:#1f6feb}
+.mxCell{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
+.mxCell input{width:18px;height:18px;margin:0;accent-color:#1f6feb;flex:0 0 auto}
+.mxCell span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mxT td .control{min-width:0;width:100%;max-width:none;box-sizing:border-box}
+.mxT td .ftNumIn{width:100%;min-width:72px}
+.mxC{width:44px}
+.mxClr{width:32px;height:32px;border:1px solid #dde0e4;border-radius:9px;background:#fff;color:#6b727c;font-size:18px;line-height:1;cursor:pointer}
+.mxClr:hover:not(:disabled),.mxClr:focus-visible{border-color:#d93025;color:#d93025}
+.mxClr:disabled{opacity:.35;cursor:default}
+.mxSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mxLegend{font-size:13.5px}
+.mxLegend summary{cursor:pointer;font-weight:600}
+.mxLegend dl{display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:6px 14px;margin:8px 0 0}
+.mxLegend dt{font-weight:700}.mxLegend dd{margin:0;color:#4b525b}
+.mxNote{margin:0;font-size:12.5px;color:#6b727c}
+.rxN{width:34px;color:#6b727c;font-variant-numeric:tabular-nums}
+.rxAdd{justify-self:start;padding:8px 14px;border:1px dashed #9aa3ad;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.rxAdd:hover,.rxAdd:focus-visible{border-color:#1f6feb;color:#1f6feb}
+@container (max-width:640px){
+ .mxT,.mxT tbody,.mxT tr,.mxT td,.mxT tbody th{display:block;width:auto}
+ .mxT{border:0;background:transparent;overflow:visible}
+ .mxT thead{display:none}
+ .mxT tbody tr{border:1px solid #dde0e4;border-radius:12px;background:#fff;margin-bottom:10px;padding:6px 4px}
+ .mxT tbody th,.mxT td{border-bottom:0;padding:6px 10px}
+ .mxBox:not(.cols) .mxT td:not(.mxC){display:inline-block;padding:4px 6px}
+ .mxBox:not(.cols) .mxCell{border:1px solid #dde0e4;border-radius:999px;padding:4px 12px 4px 8px}
+ .mxBox:not(.cols) .mxCell span{position:static;width:auto;height:auto;clip:auto;font-size:13px}
+ .mxBox:not(.cols) .mxCell:has(input:checked){border-color:#1f6feb;background:#eef4ff}
+ .mxBox.cols .mxT td::before,.rxT td[data-l]::before{content:attr(data-l);display:block;margin-bottom:4px;font-size:12px;font-weight:700;color:#6b727c}
+ .mxT td.mxC{display:inline-block;width:auto}
+ .rxN{display:none!important}
+}
+[data-theme="dark"] .ftUnit,[data-theme="dark"] .ftHint,[data-theme="dark"] .mxNote,[data-theme="dark"] .rxN,[data-theme="dark"] .mxT tbody th small{color:var(--muted)}
+[data-theme="dark"] .ftHint.bad{color:#f28b82}
+[data-theme="dark"] .mxT,[data-theme="dark"] .mxClr{background:var(--surface);border-color:var(--border)}
+[data-theme="dark"] .mxT th,[data-theme="dark"] .mxT td{border-color:var(--border)}
+[data-theme="dark"] .mxT thead th{background:var(--bg);color:var(--muted)}
+[data-theme="dark"] .mxLegend dd{color:var(--muted)}
+[data-theme="dark"] .mxT tbody tr.on th b{color:#8ab4f8}
+[data-theme="dark"] .mxCell input{accent-color:#8ab4f8}
+[data-theme="dark"] .mxClr{color:var(--muted)}
+[data-theme="dark"] .mxClr:hover:not(:disabled),[data-theme="dark"] .mxClr:focus-visible{border-color:#f28b82;color:#f28b82}
+[data-theme="dark"] .ftDef,[data-theme="dark"] .rxAdd{border-color:var(--border)}
+[data-theme="dark"] .ftDef:hover,[data-theme="dark"] .ftDef:focus-visible,[data-theme="dark"] .rxAdd:hover,[data-theme="dark"] .rxAdd:focus-visible{border-color:#8ab4f8;color:#8ab4f8}
+@container (max-width:640px){
+ [data-theme="dark"] .mxT tbody tr{background:var(--surface);border-color:var(--border)}
+ [data-theme="dark"] .mxBox:not(.cols) .mxCell{border-color:var(--border)}
+ [data-theme="dark"] .mxBox:not(.cols) .mxCell:has(input:checked){border-color:#8ab4f8;background:rgba(138,180,248,.12)}
+}
+/* kart düzenli tablo (layout:"cards"), çoklu seçim ve tarih hücresi */
+.rxBox.cards{gap:8px}
+.rxCard{border:1px solid #dde0e4;border-radius:12px;background:#fff}
+.rxCard[open]{border-color:#b9c6d8}
+.rxCard>summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;list-style:none}
+.rxCard>summary::-webkit-details-marker{display:none}
+.rxCard>summary::after{content:"▾";margin-left:auto;color:#6b727c}
+.rxCard[open]>summary::after{content:"▴"}
+.rxCN{min-width:24px;height:24px;border-radius:999px;background:#eef1f5;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#5f6670}
+.rxCT{font-weight:700}
+.rxChip{padding:2px 9px;border-radius:999px;background:#f1f3f6;font-size:12.5px;color:#4b525b}
+.rxChip[data-c="status"][data-v="proposed"]{background:#fff4d6;color:#7a5200}
+.rxChip[data-c="status"][data-v="removed"]{text-decoration:line-through}
+.rxGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px 14px;padding:4px 14px 12px}
+.rxF{display:grid;gap:4px;min-width:0}
+.rxF.wide{grid-column:1/-1}
+.rxL{font-size:12px;font-weight:700;color:#6b727c}
+.rxF .control{max-width:none;width:100%;min-width:0;box-sizing:border-box}
+.rxMs{display:flex;flex-wrap:wrap;gap:6px}
+.rxChk{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid #dde0e4;border-radius:999px;font-size:13px;cursor:pointer}
+.rxChk input{margin:0;accent-color:#1f6feb}
+.rxChk:has(input:checked){border-color:#1f6feb;background:#eef4ff}
+.rxDel{margin:0 14px 12px;padding:6px 12px;border:1px solid #dde0e4;border-radius:9px;background:#fff;color:#6b727c;font:inherit;font-size:13px;cursor:pointer}
+.rxDel:hover,.rxDel:focus-visible{border-color:#d93025;color:#d93025}
+.rxTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[data-theme="dark"] .rxCard,[data-theme="dark"] .rxDel{background:var(--surface);border-color:var(--border)}
+[data-theme="dark"] .rxCN,[data-theme="dark"] .rxChip{background:var(--bg);color:var(--muted)}
+[data-theme="dark"] .rxChip[data-c="status"][data-v="proposed"]{background:rgba(255,196,0,.15);color:#f6c453}
+[data-theme="dark"] .rxL{color:var(--muted)}
+[data-theme="dark"] .rxChk{border-color:var(--border)}
+[data-theme="dark"] .rxChk:has(input:checked){border-color:#8ab4f8;background:rgba(138,180,248,.12)}
+[data-theme="dark"] .rxDel{color:var(--muted)}

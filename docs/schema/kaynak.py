@@ -144,6 +144,40 @@ TYPES = [
       'Online eğitim, akademi ya da kurs kataloğu olan siteler.',
       'Bir akademinin kurs kataloğu sayfasında ItemList içinde her kurs adı, kısa açıklaması ve sağlayıcı kurumla işaretlenir.',
       'Course kurs sayfasında name, description ve provider (Organization) ile, kurs listesi sayfasında ItemList ile kullanılır; Google kurs listesi görünümü yalnız İngilizce sonuçlarda olduğu için Türkçe sayfalarda zengin sonuç beklenmez.'),
+    # ---- 2026-12-01 (Cortex Geliştirme Talimatı B22): schema.org'da var olduğu doğrulanan türler. OfficeBuilding schema.org'da yok,
+    # ProfessionalService kullanımdan kalktı (schema.org: "deprecated due to confusion with Service"), SearchAction Google'da kaldırıldı
+    # (WebSite kuralı), Offer / GeoCoordinates / PostalAddress alt nesnedir (ilgili türlerin kurallarında) — bunlar eklenmedi.
+    o('CollectionPage', 'CollectionPage',
+      'Birden çok içeriği listeleyen sayfanın (kategori, lokasyon, etiket sayfası) türünü belirtir; Google\'da ayrı zengin sonucu yoktur.',
+      'Kategori ve lokasyon sayfaları olan ilan, blog ve katalog siteleri.',
+      '"İzmir Kiralık Ofisler" sayfası CollectionPage; içindeki ilanlar ItemList ile listelenir.',
+      'CollectionPage kategori / lokasyon / etiket sayfalarında WebPage yerine kullanılır; listelenen kayıtlar mainEntity olarak ItemList ile verilir.'),
+    o('Place', 'Place',
+      'Fiziksel bir yeri (bina, iş merkezi, semt) adresi ve koordinatıyla tanımlar; ilan ve etkinliklerde konum olarak bağlanır.',
+      'İlanların bir binaya / iş merkezine bağlandığı ya da yer sayfaları olan siteler.',
+      'Bir iş merkezi sayfası Place olarak adres (PostalAddress) ve koordinatla (GeoCoordinates) işaretlenir; o binadaki ilanlar containedInPlace ile buna bağlanır.',
+      'Place yer sayfasında name, address (PostalAddress), geo (GeoCoordinates) ile kullanılır; kişisel adres yazılmaz, ilanlar containedInPlace ile bağlanır.'),
+    o('ShoppingCenter', 'ShoppingCenter',
+      'Alışveriş merkezini (AVM) yerel işletme alt türü olarak tanımlar.',
+      'AVM sayfaları ya da AVM içindeki mağaza / ofis ilanları olan siteler.',
+      'Bir AVM sayfası ShoppingCenter olarak adres, çalışma saatleri ve iletişimle işaretlenir.',
+      'ShoppingCenter AVM sayfasında name, address, geo, openingHoursSpecification ile kullanılır; içindeki birimler containedInPlace ile bağlanır.'),
+    o('RealEstateAgent', 'RealEstateAgent',
+      'Emlak ofisini / danışmanını yerel işletme alt türü olarak tanımlar.',
+      'Emlak ofislerinin profil sayfaları olan ilan platformları ve emlak ofisi siteleri.',
+      'Emlak ofisinin profil sayfası RealEstateAgent olarak adres, telefon ve yetki belgesi numarasıyla işaretlenir; ofisin ilanları offeredBy ile bağlanır.',
+      'RealEstateAgent emlak ofisi profilinde name, address, telephone, url ile kullanılır; yetki belgesi numarası sayfada görünür ve identifier olarak yazılır, bireysel danışmanın kişisel verisi izinsiz yazılmaz.'),
+    o('CourseInstance', 'CourseInstance',
+      'Bir kursun belirli bir dönemini / oturumunu (tarih, biçim, eğitmen) tanımlar; Course içinde hasCourseInstance olarak verilir.',
+      'Kursları belirli tarihlerde açılan eğitim siteleri.',
+      '"Excel İleri Düzey — 3 Mart 2027, online" oturumu CourseInstance olarak courseMode ve courseSchedule ile işaretlenir.',
+      'CourseInstance Course içinde hasCourseInstance olarak courseMode (online / yüz yüze), courseSchedule ya da startDate / endDate ve instructor ile kullanılır.'),
+    o('Review', 'Review',
+      'Tek bir değerlendirmeyi (yazar, puan, metin) tanımlar. Google, işletmenin kendi sitesinde kendisi hakkında topladığı değerlendirmeleri (self-serving) yıldızlı sonuç olarak göstermez.',
+      'Ürün, kurs ya da ilan sayfalarında kullanıcı yorumları olan siteler.',
+      'Bir kurs sayfasındaki öğrenci yorumu Review olarak author, reviewRating ve reviewBody ile işaretlenir.',
+      'Review yalnız sayfada görünen gerçek değerlendirmelerde author, reviewRating, reviewBody ve datePublished ile kullanılır; işletmenin kendisi hakkındaki değerlendirmeler zengin sonuç için işaretlenmez, sahte ya da teşvikli yorum yazılmaz.'),
+
 ]
 
 TYPES_FIELD = {
@@ -200,12 +234,12 @@ TYPES_FIELD = {
 
 # Seçenek listesinde grup süzgeçleri (arayüz: DATA.optGroups; "Kararlarınıza uygun" süzgecini arayüz kendisi ekler).
 GROUPS = {
-    'temel': ['Site geneli', ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'ImageObject']],
-    'icerik': ['İçerik ve topluluk', ['Article', 'NewsArticle', 'BlogPosting', 'Person', 'ProfilePage', 'VideoObject', 'FAQPage', 'QAPage', 'DiscussionForumPosting', 'Dataset']],
+    'temel': ['Site geneli', ['Organization', 'WebSite', 'WebPage', 'CollectionPage', 'BreadcrumbList', 'ImageObject']],
+    'icerik': ['İçerik ve topluluk', ['Article', 'NewsArticle', 'BlogPosting', 'Person', 'ProfilePage', 'VideoObject', 'FAQPage', 'QAPage', 'DiscussionForumPosting', 'Dataset', 'Review']],
     'ticaret': ['Ürün, hizmet ve mağaza', ['Product', 'Service', 'ItemList', 'AggregateRating', 'MerchantReturnPolicy', 'SoftwareApplication']],
-    'ilan': ['İlan platformu', ['ItemList', 'Product', 'Service', 'RealEstateListing', 'Accommodation', 'Car', 'JobPosting', 'ProfilePage', 'AggregateRating']],
-    'yerel': ['Yerel işletme ve konaklama', ['LocalBusiness', 'Accommodation', 'VacationRental']],
-    'egitim': ['Eğitim ve etkinlik', ['Course', 'Event', 'VideoObject']],
+    'ilan': ['İlan platformu', ['ItemList', 'Product', 'Service', 'RealEstateListing', 'Accommodation', 'Car', 'JobPosting', 'ProfilePage', 'AggregateRating', 'RealEstateAgent', 'Place', 'CollectionPage']],
+    'yerel': ['Yerel işletme ve konaklama', ['LocalBusiness', 'RealEstateAgent', 'ShoppingCenter', 'Place', 'Accommodation', 'VacationRental']],
+    'egitim': ['Eğitim ve etkinlik', ['Course', 'CourseInstance', 'Event', 'VideoObject']],
 }
 
 LISTING_ON = ['ItemList', 'RealEstateListing', 'Accommodation', 'Car', 'JobPosting', 'VacationRental']

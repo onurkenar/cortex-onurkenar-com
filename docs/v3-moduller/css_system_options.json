@@ -1,0 +1,58 @@
+[
+ {
+  "value": "Tailwind CSS",
+  "label": "Tailwind CSS",
+  "rule": "Tailwind CSS kullanılacaktır.",
+  "scenario": "Tasarımı sık güncellenen ve yeni ekranları hızlı üretmesi gereken bir SaaS girişimi veya dijital ajans için verimli bir yöntemdir.",
+  "example": "Bir e-ticaret sitesindeki ürün kartlarında boşluk ve yazı boyutları aynı ölçü cetvelinden gelir; yeni kampanya kartı mevcutlarla birebir uyumlu çıkar.",
+  "explanation": "Stilleri hazır küçük sınıflarla doğrudan HTML üzerinde yazmayı sağlayan bir CSS (stil) çatısıdır. Hızlı geliştirme ve tutarlı boşluk, renk ölçüleri sağlar; ilk bakışta HTML kodu kalabalık görünebilir."
+ },
+ {
+  "value": "CSS Modules",
+  "label": "CSS Modules",
+  "rule": "CSS Modules kullanılacaktır.",
+  "scenario": "Farklı geliştiricilerin aynı anda farklı ekranlarda çalıştığı ve stillerin birbirini ezmesinden şikayet edilen orta büyüklükte projelerde işe yarar.",
+  "example": "Bir otel rezervasyon sitesinde oda kartının başlık stili değiştirildiğinde, ödeme sayfasındaki aynı adlı başlık etkilenmez.",
+  "explanation": "Her bileşenin stil dosyasını yalnız o bileşene ait kılan bir yöntemdir. Bir ekrandaki stil değişikliği başka ekranı bozmaz; ortak renk ve ölçü kurallarının ayrıca düzenlenmesi gerekir."
+ },
+ {
+  "value": "Vanilla CSS",
+  "label": "Vanilla CSS",
+  "rule": "Vanilla CSS kullanılacaktır.",
+  "scenario": "Az sayfalı bir tanıtım sitesi, uzun ömürlü olması istenen bir kurum sitesi veya ek araç kurulmak istenmeyen küçük projelerde sade bir tercihtir.",
+  "example": "Bir veteriner kliniğinin beş sayfalık sitesinde tüm görünüm tek bir stil dosyasında durur; yıllar sonra bile herhangi bir geliştirici kolayca düzenler.",
+  "explanation": "Ek araç kullanmadan tarayıcının standart CSS diliyle stil yazmaktır. Bağımlılık yoktur ve her geliştirici bilir; büyük projelerde düzeni korumak için isimlendirme kurallarına sıkı uyulması gerekir."
+ },
+ {
+  "value": "Styled Components",
+  "label": "Styled Components",
+  "rule": "Styled Components kullanılacaktır.",
+  "scenario": "Temaya veya kullanıcı seçimine göre renkleri değişen, React ile bileşen bazlı geliştirilen bir ürün ekibine yakın gelir.",
+  "example": "Bir kreş yönetim uygulamasında sınıf rengine göre kartların arka planı otomatik değişir; renk kuralı kartın kendi kodunda tanımlıdır.",
+  "explanation": "Stilleri JavaScript içinde, ilgili React bileşeninin yanında yazmayı sağlayan bir yöntemdir. Bileşenin durumuna göre değişen stiller kolaylaşır; sayfa açılışında ek çalışma maliyeti getirebilir ve sunucuda oluşturulan sayfalarda ek ayar isteyebilir."
+ },
+ {
+  "value": "MUI",
+  "label": "MUI",
+  "rule": "MUI kullanılacaktır.",
+  "scenario": "Görsel özgünlükten çok hızlı ve düzenli çalışması önemli olan bir muhasebe bürosu paneli veya stok yönetim ekranında mantıklı bir seçimdir.",
+  "example": "Bir muhasebe bürosunun müşteri panelinde sıralanabilir tablo, tarih seçici ve bildirim kutuları hazır bileşenlerle birkaç günde kurulur.",
+  "explanation": "Google'ın Material Design kurallarına dayanan; buton, tablo, tarih seçici gibi hazır React bileşenleri sunan bir kütüphanedir. Hızlı ve tutarlı panel geliştirmeyi sağlar; markaya özel bir görünüm için ek özelleştirme emeği gerekir."
+ },
+ {
+  "value": "shadcn/ui",
+  "label": "shadcn/ui",
+  "rule": "shadcn/ui kullanılacaktır.",
+  "scenario": "Hazır bileşenlerle hızlı başlamak ama markaya özel görünümden vazgeçmemek isteyen bir girişim veya butik marka için dengeli bir yoldur.",
+  "example": "Bir butik mobilya markasının sitesindeki açılır menü ve pencere bileşenleri projenin kendi klasöründe durur; geliştirici köşe ve renkleri doğrudan değiştirir.",
+  "explanation": "Hazır React bileşenlerinin kodunu projenin içine kopyalayıp serbestçe değiştirmeyi sağlayan bir yaklaşımdır. Tasarım tamamen size ait olur; güncellemeler bir paket gibi otomatik gelmez, gerektiğinde elle uygulanır."
+ },
+ {
+  "value": "Other",
+  "label": "Diğer",
+  "rule": "Diğer kullanılacaktır.",
+  "explanation": "Listede olmayan bir seçenek kullanılacaksa seçilir (CSS / UI Sistemi). Hangi çözümün kullanılacağını Claude'a ayrıca bildirmeniz gerekir; bildirilmedikçe Claude bu alanda kendi başına bir seçim yapmamalıdır.",
+  "scenario": "Ekibiniz listede olmayan bir stil aracı kullanıyorsa, örneğin Bootstrap, Sass veya Chakra UI tercih ediliyorsa seçilir.",
+  "example": "Claude'a Stil katmanında Bootstrap kullanılacak, ayrıca başka bir stil çatısı eklenmeyecek diye yazılır; Claude bu bilgi olmadan araç seçmez."
+ }
+]

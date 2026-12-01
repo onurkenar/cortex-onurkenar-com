@@ -42,7 +42,11 @@ def o(v, l, ex, sc, eg, rd=None, exclusive=False):
 
 
 GATE = [{'field': 'modules_extra', 'in': ['listings']}]
-EIDS = GATE + [{'field': 'il_categories', 'in': ['realestate', 'vehicle']}]
+# B4 (2026-12-01, Cortex Geliştirme Talimatı): bölüm, Ek Modüller'de İlan / Listeleme YA DA Sektöre Özel Düzenlemeler'de Gayrimenkul
+# seçiliyken açılır (showIfAny); diğer kararlar İlan Kategorileri'ne bağlı olduğu için zincirle izler.
+ANY = [GATE, [{'field': 'sector_regulations', 'in': ['realestate']}]]
+EIDS = [{'field': 'il_categories', 'in': ['realestate', 'vehicle']}]
+LISTED = [{'field': 'il_categories', 'in': ['realestate', 'vehicle', 'secondhand', 'services', 'jobs']}]
 S = 'biz_listings'
 A_SWE = 'poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi'
 A_INT = 'poz:bilgi-teknolojileri:15.05/entegrasyon-ve-api-yonetimi/kidemli-entegrasyon-muhendisi'
@@ -92,7 +96,7 @@ SECTIONS = [
 FIELDS = [
     # 1 ------------------------------------------------------------------ kategoriler
     {'id': 'il_categories', 'section': S, 'type': 'multiselect', 'label': "İlan Kategorileri", 'en': 'Listing Categories',
-     'showIf': GATE,
+     'showIfAny': ANY,
      'explanation': "Portalda hangi tür ilanların yayımlanacağı. Emlak ve motorlu taşıt ilanları Ticaret Bakanlığı'nın EİDS kimlik ve yetki doğrulamasına tabidir; diğer kategoriler değildir.",
      'scenario': "İlan portalının ilk kararı; EİDS, ilan formu ve zorunlu ilan bilgileri kararları buna göre açılır.",
      'example': "Emlak ve taşıt seçilirse ilan formunda emlak için taşınmaz numarası, taşıt için araç bilgileri alanı çıkar; ikinci el eşya ilanında bu adımlar olmaz.",
@@ -303,6 +307,61 @@ FIELDS = [
            "Bütün portallar.",
            "Üyelik kapandıktan sonra doğrulama kaydı yasal süre boyunca erişimi kısıtlı arşivde durur, süre dolunca silinir.",
            "Doğrulanmış kimlik bilgileri ve doğrulama kayıtları yasal süre boyunca (taşıtta beş yıl; emlakta süre hukuk birimiyle belirlenir) erişimi kısıtlı tutulur, süre dolunca saklama-imha politikasına göre imha edilir."),
+     ]},
+
+    # ---- B13 (2026-12-01): EİDS kapsamı, istisna türleri ve ilan kaldırma politikası (tek kaynak) ----
+    {'id': 'eids_scope', 'section': S, 'type': 'multiselect', 'label': "EİDS Doğrulamasının Kapsamı", 'en': 'EİDS Scope',
+     'showIf': [{'field': 'il_categories', 'in': ['realestate']}],
+     'explanation': "Hangi emlak ilanlarında EİDS yetki doğrulaması yapılacağını belirler.",
+     'scenario': "Emlak ilanı verilen platformlar.", 'example': "Satılık ve kiralık ilanlarda doğrulama var; proje (konut projesi) birimleri ayrıca doğrulanıyor.",
+     'rule': "EİDS yetki doğrulaması şu ilanlarda yapılır: {labels}.", 'agents': [A_INT, A_REG],
+     'options': [
+         o('sale', 'Satılık', "Satılık taşınmaz ilanları.", "Satılık ilan veriliyorsa.", "Satılık daire ilanı yayından önce doğrulanıyor.",
+           "Satılık taşınmaz ilanları EİDS yetki doğrulamasından geçmeden yayımlanmaz."),
+         o('rent', 'Kiralık', "Kiralık taşınmaz ilanları.", "Kiralık ilan veriliyorsa.", "Kiralık ofis ilanı doğrulanıyor.",
+           "Kiralık taşınmaz ilanları EİDS yetki doğrulamasından geçmeden yayımlanmaz."),
+         o('project_units', 'Proje birimleri', "Konut / ofis projesindeki bağımsız bölümler.", "Proje satışı yapan firmalar ilan veriyorsa.", "Projedeki 40 daire ayrı ayrı doğrulanıyor.",
+           "Projedeki her bağımsız bölüm ayrı ilan olarak ve kendi taşınmaz numarasıyla doğrulanır."),
+     ]},
+    {'id': 'eids_exceptions', 'section': S, 'type': 'multiselect', 'label': "EİDS İstisna Türleri", 'en': 'EİDS Exception Types',
+     'showIf': [{'field': 'il_eids', 'in': ['exceptions']}],
+     'explanation': "Doğrulamanın yapılamadığı hangi durumların işaretlenip denetim kuyruğuna alınacağını belirler.",
+     'scenario': "EİDS Kimlik ve Yetki Doğrulaması'nda istisna işaretleri seçiliyse.", 'example': "“Tapum yok” işaretli ilan yayına girmeden denetim kuyruğuna düşüyor.",
+     'rule': "EİDS istisna türleri: {labels}; istisna işaretli ilan denetim kuyruğunda incelenmeden yayımlanmaz.", 'agents': [A_REG, A_MOD],
+     'options': [
+         o('title_deed_pending', '“Tapum yok” (tapu henüz çıkmadı)', "Taşınmaz numarası henüz olmayan ilanlar.", "Yeni projeler, kat irtifakı süreci.", "Yeni projedeki daire “tapum yok” olarak işaretlendi.",
+           "“Tapum yok” işaretli ilanda tapu belgesi yerine istenen belge yüklenir ve ilan denetimden sonra yayımlanır."),
+         o('foreign_owner', 'Yabancı malik (e-Devlet erişimi yok)', "e-Devlet'e erişimi olmayan yabancı malikin ilanı.", "Yabancı malik ilanları kabul ediliyorsa.", "Yabancı malik vekâletnameyle ilan veriyor.",
+           "Yabancı malik ilanında yetki belgesi ve kimlik denetimden geçer; doğrulanmadan yayımlanmaz."),
+     ]},
+    {'id': 'listing_removal_policy', 'section': S, 'type': 'select', 'label': "Satılan / Kiralanan İlanın Yayından Kalkışı", 'en': 'Listing Removal Policy',
+     'showIf': LISTED,
+     'explanation': "Satılan, kiralanan ya da süresi dolan ilanın sitede ne olacağını tek yerde belirler. Site haritası, robots.txt, yapısal veri ve önbellek kuralları bundan türer; başka kararlarda farklı bir ifade varsa uyarı çıkar.",
+     'scenario': "İlan yayımlanan bütün platformlar.", 'example': "Hemen kaldır: ilan satılınca sayfası yayından kalkar, site haritasından çıkar, önbellek temizlenir ve aşağıdaki yönlendirme uygulanır.",
+     'rule': "Satılan, kiralanan ya da süresi dolan ilan: {label}.", 'agents': [A_SWE, A_REG],
+     'options': [
+         o('immediate_remove', 'Hemen kaldır', "İlan sayfası yayından kalkar, Yayından Kaldırılan İlanın Adresi kararındaki yanıtı verir.", "Emlak ve taşıt ilanında mevzuat kaldırmayı istiyorsa (emlakta üç gün, taşıtta gecikmeksizin).",
+           "Satılan daire ilanı aynı gün yayından kalktı.",
+           "İlan satıldığında / kiralandığında ya da süresi dolduğunda sayfa yayından kalkar; site haritasından çıkar, CDN önbelleği temizlenir, yapısal verisi kaldırılır ve adres Yayından Kaldırılan İlanın Adresi kararındaki yanıtı verir."),
+         o('keep_with_label', 'Etiketle tut', "İlan “Satıldı” etiketiyle görünür kalır, iletişim kapatılır.", "Mevzuatın kaldırmayı istemediği ilan türleri (ör. ikinci el eşya).",
+           "Satılan ürün “Satıldı” etiketiyle duruyor, mesaj düğmesi yok.",
+           "İlan “Satıldı / Kiralandı” etiketiyle görünür kalır; iletişim ve teklif kapanır, yapısal verideki teklif kaldırılır."),
+         o('noindex_keep', 'Dizin dışı tut', "Sayfa kalır ama arama motorlarına kapatılır.", "Kullanıcının eski ilanına erişmesi gerekiyorsa.", "Eski ilan noindex, yalnız ilan sahibinin panelinden erişiliyor.",
+           "İlan sayfası kalır ama noindex olur ve site haritasından çıkar; herkese açık listelerde gösterilmez."),
+     ]},
+    {'id': 'removed_listing_redirect', 'section': S, 'type': 'select', 'label': "Yayından Kaldırılan İlanın Adresi", 'en': 'Removed Listing Redirect',
+     'showIf': [{'field': 'listing_removal_policy', 'in': ['immediate_remove']}],
+     'explanation': "Kaldırılan ilanın adresine gelen ziyaretçiye ne döneceğini belirler.", 'scenario': "İlanlar hemen kaldırılıyorsa.",
+     'example': "Projeye ya da kategoriye 301: eski ilan adresi aynı projenin sayfasına, proje yoksa kategoriye yönleniyor.",
+     'rule': "Yayından kaldırılan ilanın adresi: {label}.", 'agents': [A_SWE],
+     'options': [
+         o('301_project_else_category', 'Projeye, yoksa kategoriye kalıcı yönlendirme (301)', "İlan bir projeye bağlıysa projeye, değilse kategori / lokasyon sayfasına.", "Projeli emlak ilanları.", "Daire ilanı proje sayfasına yönleniyor.",
+           "Kaldırılan ilanın adresi kalıcı olarak (301) bağlı olduğu projeye, proje yoksa kategori / lokasyon sayfasına yönlendirilir."),
+         o('301_category', 'Kategoriye kalıcı yönlendirme (301)', "Kategori / lokasyon sayfasına yönlendirme.", "Projesiz ilanlar.", "Araba ilanı “İzmir Sedan” listesine yönleniyor.",
+           "Kaldırılan ilanın adresi kalıcı olarak (301) kategori / lokasyon sayfasına yönlendirilir."),
+         o('410', '410 Kalıcı olarak kaldırıldı', "Sayfanın kalıcı olarak kaldırıldığını bildirir.", "Benzer ilan sayfası yoksa.", "Adres 410 ve benzer ilanlar listesi gösteriyor.",
+           "Kaldırılan ilanın adresi 410 (kalıcı olarak kaldırıldı) yanıtı verir ve benzer ilanları listeler."),
+         o('404', '404 Bulunamadı', "Standart bulunamadı yanıtı.", "Basit çözüm.", "Adres 404 sayfası açıyor.", "Kaldırılan ilanın adresi 404 yanıtı verir ve benzer ilanları listeler."),
      ]},
 ]
 

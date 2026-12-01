@@ -2,15 +2,57 @@
    Her karara (serbest metin alanları hariç) isteğe bağlı açıklama: state.fieldNotes = {alan id: metin}; boşalınca silinir.
    Açıklama karar verilmişse kuralın sonuna "Ek açıklama: …" olarak eklenir (rule → fnAdd); böylece Proje Kuralları,
    Claude promptu, talimat dosyası, JSON, Yapılacaklar ve SEO denetim promptu aynı metni alır. Kaynak docs/v26/v26-notes.js
-   → docs/v26/ek_aciklama_ekle.py */
+   → docs/v26/ek_aciklama_ekle.py
+   2026-12-01 (Cortex geliştirme talimatı G11 + G1): not bütün alan tiplerinde (text / textarea dahil) çalışır;
+   notta [[alan_id]] ya da [[sec:bölüm_id]] yazılabilir — ekranda, kuralda, promptta ve JSON kurallarında o anki
+   menü numarası + adla gösterilir (xrefText; state'te kimlik olarak kalır); "[[" yazınca arama listesi açılır;
+   notlardaki elle yazılmış menü numaraları (ör. 2.6.3.7) kullanıcı onayıyla [[kimlik]]'e çevrilir (xrefScan /
+   xrefOpen; eşleşmeyenler raporda, değiştirilmez; state.xrefMig = uygulama tarihi). */
 const FN_OPEN={};
-function fnOk(f){return !!f&&f.type!=="text"&&f.type!=="textarea"}
+function fnOk(f){return !!f}
 function fnGet(id){let n=state.fieldNotes;return n&&typeof n==="object"&&typeof n[id]==="string"?n[id]:""}
-function fnClean(t){let x=String(t||"").replace(/\s+/g," ").trim();return !x||/[.!?…)\]"”]$/.test(x)?x:x+"."}
+function fnClean(t){let x=xrefText(String(t||"")).replace(/\s+/g," ").trim();return !x||/[.!?…)\]"”]$/.test(x)?x:x+"."}
 function fnAdd(f,r){if(!r||!fnOk(f))return r;let t=fnClean(fnGet(f.id));return t?r.replace(/\s+$/,"")+" Ek açıklama: "+t:r}
 function fnHint(f){return isset(f)?"Kuralın sonuna “Ek açıklama:” olarak eklenir; Proje Kuralları’na, Claude promptuna, talimat dosyasına ve JSON’a girer.":"Karar verildiğinde kuralın sonuna “Ek açıklama:” olarak eklenir."}
 function fnBox(f){if(!fnOk(f))return "";let v=fnGet(f.id),has=!!v.trim(),q=E(JSON.stringify(f.id)),open=FN_OPEN[f.id]!==undefined?FN_OPEN[f.id]:has;
- return `<details class="fnBox${has?" has":""}"${open?" open":""} ontoggle="fnTog(${q},this.open)"><summary data-v26="fn">Ek açıklama <span class="fnSt">${has?"eklendi":"isteğe bağlı"}</span></summary><div class="fnIn"><textarea class="control fnText" rows="3" aria-label="${E(f.label)} için ek açıklama" placeholder="Bu seçimle ilgili ayrıntı, istisna ya da gerekçe yazın…" oninput="fnSet(${q},this.value)">${E(v)}</textarea><small class="fnHint">${fnHint(f)}</small></div></details>`}
+ return `<details class="fnBox${has?" has":""}"${open?" open":""} ontoggle="fnTog(${q},this.open)"><summary data-v26="fn">Ek açıklama <span class="fnSt">${has?"eklendi":"isteğe bağlı"}</span></summary><div class="fnIn"><textarea class="control fnText" rows="3" aria-label="${E(f.label)} için ek açıklama" placeholder="Bu seçimle ilgili ayrıntı, istisna ya da gerekçe yazın…" oninput="fnSet(${q},this.value)">${E(v)}</textarea><small class="fnHint">${fnHint(f)} Başka bir karara bağlantı için <b>[[</b> yazın.</small><div class="fnPrev"${/\[\[/.test(v)?"":" hidden"}>${xrefPrev(v)}</div>${xrefMigBtn(f.id)}</div></details>`}
 function fnTog(id,o){FN_OPEN[id]=o}
 function fnSet(id,v){if(!requireProject())return;let n=state.fieldNotes&&typeof state.fieldNotes==="object"&&!Array.isArray(state.fieldNotes)?state.fieldNotes:(state.fieldNotes={});if(String(v).trim())n[id]=String(v);else delete n[id];if(!Object.keys(n).length)delete state.fieldNotes;save();fnSync(id);renderRules()}
-function fnSync(id){let f=FI[id],el=document.querySelector('.field[data-field-id="'+id+'"]');if(!f||!el)return;let has=!!fnGet(id).trim(),b=el.querySelector(".fnBox");if(b){b.classList.toggle("has",has);let s=b.querySelector(".fnSt");if(s)s.textContent=has?"eklendi":"isteğe bağlı"}let rb=el.querySelector(".rule"),r=rule(f);if(rb&&r)rb.innerHTML="<b>BU SEÇİMDEN OLUŞAN KURAL</b>"+ruleAgText(f,r)}
+function fnSync(id){let f=FI[id],el=document.querySelector('.field[data-field-id="'+id+'"]');if(!f||!el)return;let has=!!fnGet(id).trim(),b=el.querySelector(".fnBox");if(b){b.classList.toggle("has",has);let s=b.querySelector(".fnSt");if(s)s.textContent=has?"eklendi":"isteğe bağlı"}let pv=el.querySelector(".fnPrev");if(pv){let t=fnGet(id);pv.hidden=!/\[\[/.test(t);pv.innerHTML=xrefPrev(t)}let rb=el.querySelector(".rule"),r=rule(f);if(rb&&r)rb.innerHTML="<b>BU SEÇİMDEN OLUŞAN KURAL</b>"+ruleAgText(f,r)}
+/* --- G1: kimlikle çapraz referans --- */
+const XREF_RE=/\[\[(sec:)?([A-Za-z0-9_]+)\]\]/g;
+function xrefNum(){let N=window.NAV_NUM||{};return{sec:N.sec||{},fld:N.fld||{}}}
+function xrefOne(sec,id){let N=xrefNum();if(!sec&&FI[id]){let n=N.fld[id];return(n?n+" ":"")+FI[id].label}let s=SI[id];if(s){let n=N.sec[id];return(n?n+" ":"")+s.name}return null}
+function xrefText(t){return String(t||"").replace(XREF_RE,(m,sec,id)=>xrefOne(sec,id)||m)}
+function xrefPrev(t){let bad=[];let h=E(String(t||"")).replace(/\[\[(sec:)?([A-Za-z0-9_]+)\]\]/g,(m,sec,id)=>{let x=xrefOne(sec,id);if(!x){bad.push(id);return `<span class="xrBad" title="Bu kimlik bulunamadı">${m}</span>`}return `<button type="button" class="xrLink" data-v26="xr" onclick="xrefGo(${E(JSON.stringify((sec||"")+id))})">${E(x)}</button>`});return `<b>Görünüm:</b> ${h}${bad.length?` <span class="xrBadNote">· bulunamayan referans: ${bad.length}</span>`:""}`}
+function xrefGo(k){let sec=k.startsWith("sec:"),id=sec?k.slice(4):k;if(!sec&&FI[id])goToField(FI[id].section,id);else if(SI[id])goStep(id)}
+/* "[[" arama listesi */
+let XR={el:null,ta:null,start:0,items:[],i:0};
+function xrefCands(q){let N=xrefNum(),out=[],nq=norm(q);const ok=(h)=>!nq||hit(h,nq);
+ S.forEach(s=>{let n=N.sec[s.id];if(!n)return;let h=norm(n+" "+s.name+" "+s.id);if(ok(h)||(q&&n.startsWith(q)))out.push({k:"sec:"+s.id,n,l:s.name,t:"Bölüm"})});
+ F.forEach(f=>{let n=N.fld[f.id];if(!n)return;let h=norm(n+" "+f.label+" "+f.id+" "+(f.en||""));if(ok(h)||(q&&n.startsWith(q)))out.push({k:f.id,n,l:f.label,t:"Karar"})});
+ const key=n=>n.replace(/\.$/,"").split(".").map(x=>x.padStart(3,"0")).join(".");out.sort((a,b)=>key(a.n)<key(b.n)?-1:1);return out.slice(0,10)}
+function xrefClose(){if(XR.el)XR.el.remove();XR.el=null;XR.ta=null}
+function xrefDraw(){let L=XR.el;if(!L)return;L.innerHTML=XR.items.length?XR.items.map((x,j)=>`<li role="option" aria-selected="${j===XR.i}" class="${j===XR.i?"on":""}" data-j="${j}"><span class="xrN">${E(x.n)}</span> ${E(x.l)} <small>${x.t}</small></li>`).join(""):`<li class="xrNone">Eşleşen karar ya da bölüm yok</li>`}
+function xrefPick(j){let x=XR.items[j],ta=XR.ta;if(!x||!ta)return;let v=ta.value,c=ta.selectionStart,ins="[["+x.k+"]]";ta.value=v.slice(0,XR.start)+ins+v.slice(c);let p=XR.start+ins.length;ta.setSelectionRange(p,p);xrefClose();ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus()}
+document.addEventListener("input",e=>{let ta=e.target;if(!ta.classList||!ta.classList.contains("fnText"))return;let c=ta.selectionStart,b=ta.value.slice(0,c),m=b.match(/\[\[([^\[\]\n]{0,40})$/);if(!m){xrefClose();return}
+ XR.ta=ta;XR.start=c-m[0].length;XR.items=xrefCands(m[1].trim());XR.i=0;if(!XR.el){XR.el=document.createElement("ul");XR.el.className="xrList";XR.el.setAttribute("role","listbox");XR.el.setAttribute("aria-label","Bağlanacak karar ya da bölüm");XR.el.addEventListener("mousedown",ev=>{let li=ev.target.closest("li[data-j]");if(li){ev.preventDefault();xrefPick(+li.dataset.j)}});ta.parentElement.appendChild(XR.el)}xrefDraw()});
+document.addEventListener("keydown",e=>{if(!XR.el||e.target!==XR.ta)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();let n=XR.items.length;if(n){XR.i=(XR.i+(e.key==="ArrowDown"?1:n-1))%n;xrefDraw()}}else if((e.key==="Enter"||e.key==="Tab")&&XR.items.length){e.preventDefault();xrefPick(XR.i)}else if(e.key==="Escape"){e.preventDefault();xrefClose()}},true);
+document.addEventListener("focusout",e=>{if(XR.ta&&e.target===XR.ta)setTimeout(()=>{if(document.activeElement!==XR.ta)xrefClose()},120)});
+/* notlardaki elle yazılmış numaralar → [[kimlik]] (kullanıcı onayıyla) */
+const XR_NUM=/(^|[^\d.,])([1-8](?:\.\d{1,2}){2,3})(?![.,]?\d)/g;
+function xrefInv(){let N=xrefNum(),m={};Object.entries(N.fld).forEach(([id,n])=>m[n]={k:id,l:FI[id]&&FI[id].label});Object.entries(N.sec).forEach(([id,n])=>{let k=n.replace(/\.$/,"");if(!m[k])m[k]={k:"sec:"+id,l:SI[id]&&SI[id].name}});return m}
+function xrefConv(t,inv){let done=[],miss=[];let out=String(t).replace(XR_NUM,(all,pre,num,off,str)=>{let x=inv[num];if(!x){miss.push(num);return all}done.push({num,k:x.k,l:x.l});return pre+"[["+x.k+"]]"});
+ /* numaradan sonra aynı ad yazılmışsa tekrar etmesin */
+ out=out.replace(/\[\[(sec:)?([A-Za-z0-9_]+)\]\](\s*[›:–-]?\s*)(["“']?)([^\n]{1,120})/g,(m,sec,id,sp,q,rest)=>{let l=sec?(SI[id]&&SI[id].name):(FI[id]&&FI[id].label);if(!l)return m;let nl=norm(l),nr=norm(rest);if(nr.startsWith(nl)){let cut=0,acc="";for(;cut<rest.length&&norm(acc).length<nl.length;cut++)acc+=rest[cut];if(norm(acc)===nl){let after=rest.slice(cut).replace(/^["”']/,"");return "[["+(sec||"")+id+"]]"+after}}return m});
+ return{out,done,miss}}
+function xrefScan(){let n=state.fieldNotes;if(!n||typeof n!=="object")return[];let inv=xrefInv();if(!Object.keys(inv).length)return[];return Object.keys(n).map(id=>{let r=xrefConv(n[id],inv);return r.done.length||r.miss.length?{id,old:n[id],...r}:null}).filter(Boolean)}
+function xrefMigBtn(id){let t=fnGet(id);if(!t||!new RegExp(XR_NUM.source).test(t))return "";return `<button type="button" class="linkBtn xrMig" data-v26="xr" onclick="xrefOpen()">Nottaki menü numaralarını referansa çevir →</button>`}
+function xrefMd(L){let d=new Date().toISOString().slice(0,10);return `# Not referansı taşıma raporu\n\n- Tarih: ${d}\n- Proje: ${state.project_name||"—"}\n\n`+L.map(r=>`## ${xrefOne("",r.id)||r.id}\n\n`+(r.done.length?r.done.map(x=>`- ${x.num} → [[${x.k}]] (${x.l||""})`).join("\n")+"\n":"")+(r.miss.length?r.miss.map(x=>`- ${x} → eşleşmedi, değiştirilmedi`).join("\n")+"\n":"")).join("\n")}
+function xrefOpen(){let L=xrefScan(),dl=document.getElementById("xrDlg");if(dl)dl.remove();dl=document.createElement("dialog");dl.id="xrDlg";dl.className="xrDlg";
+ let nd=L.reduce((a,r)=>a+r.done.length,0),nm=L.reduce((a,r)=>a+r.miss.length,0);
+ dl.innerHTML=`<h2>Notlardaki menü numaraları</h2><p>Notlarda elle yazılmış ${nd+nm} numara bulundu: <b>${nd}</b> tanesi bugünkü menüdeki bir karar ya da bölümle eşleşiyor ve <code>[[kimlik]]</code> referansına çevrilebilir; <b>${nm}</b> tanesi eşleşmedi ve değiştirilmeyecek. Referansa çevrilen numaralar bundan sonra menü değişse de doğru numarayı gösterir. Numaralar bugünkü menüye göre eşlenir; not yazıldıktan sonra menü kaydıysa eşleşme yanlış olabilir — uygulamadan önce listeyi kontrol edin.</p>${L.length?`<div class="xrRows">${L.map(r=>`<section><h3>${E(xrefOne("",r.id)||r.id)}</h3><ul>${r.done.map(x=>`<li>${E(x.num)} → <b>${E(xrefOne(x.k.startsWith("sec:")?"sec:":"",x.k.replace(/^sec:/,""))||x.k)}</b></li>`).join("")}${r.miss.map(x=>`<li class="xrMiss">${E(x)} → eşleşmedi</li>`).join("")}</ul></section>`).join("")}</div>`:"<p>Çevrilecek numara yok.</p>"}<div class="xrAct"><button type="button" class="btn primary" ${nd?"":"disabled"} onclick="xrefApply()">Eşleşenleri çevir</button><button type="button" class="btn" ${L.length?"":"disabled"} onclick="xrefDl()">Raporu indir (.md)</button><button type="button" class="btn" onclick="this.closest('dialog').close()">Kapat</button></div>`;
+ dl.addEventListener("close",()=>dl.remove());document.body.appendChild(dl);dl.showModal();window.__xrL=L}
+function xrefDl(){let b=new Blob([xrefMd(window.__xrL||xrefScan())],{type:"text/markdown"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="not-referans-raporu.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function xrefApply(){if(!requireProject())return;let L=xrefScan();L.forEach(r=>{if(r.done.length)state.fieldNotes[r.id]=r.out});state.xrefMig=new Date().toISOString().slice(0,10);save();renderRules();if(typeof refreshField==="function")L.forEach(r=>{try{refreshField(r.id)}catch(e){}});let d=document.getElementById("xrDlg");if(d)d.close()}
+window.xrefText=xrefText;window.xrefScan=xrefScan;window.xrefOpen=xrefOpen;window.xrefConv=xrefConv;window.xrefInv=xrefInv;

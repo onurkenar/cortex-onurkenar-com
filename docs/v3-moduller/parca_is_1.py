@@ -146,6 +146,25 @@ F_CRM = [
            "Elle eklenen lead'de kaynak seçimi zorunludur ve ekleyen kullanıcı kaydedilir."),
      ]},
 
+    # ---- B20 (2026-12-01, Cortex Geliştirme Talimatı): toplu içe aktarma kuralları. İYS / izin kuralları Proje Geneli Kurallar'dadır.
+    {'id': 'import_rules', 'section': 'biz_crm', 'type': 'multiselect', 'label': 'Toplu İçe Aktarma Kuralları', 'en': 'Bulk Import Rules', 'agents': [CRM_DQ, KVKK, APP],
+     'showIf': G_CRM + [{'field': 'crm_lead_sources', 'in': ['import']}],
+     'explanation': 'CSV / Excel ile toplu kişi içe aktarmanın hangi koşullarla yapılacağını belirler: kimin yapabileceği, izin kontrolü, kaynak beyanı, kayıt ve dışa aktarma yasağı.',
+     'scenario': 'Lead kaynaklarında toplu içe aktarma seçiliyse.', 'example': 'İçe aktaran kişi listenin kaynağını beyan eder; her satırın İYS izni kontrol edilir, izni olmayan pazarlama listesine girmez.',
+     'rule': 'Toplu içe aktarma kuralları: {labels}.',
+     'options': [
+         o('paid_tier_only', 'Yalnız ücretli katmanda', 'İçe aktarma yalnız ücretli CRM katmanında açılır.', 'CRM ücretsiz + ücretli katmanlıysa.', 'Ücretsiz katmanda “İçe aktar” düğmesi yok.',
+           'Toplu içe aktarma yalnız ücretli katmandaki kurumlara açıktır; yetki sunucuda denetlenir.'),
+         o('iys_check_each', 'Her satırda İYS / izin kontrolü', 'Pazarlama izni satır satır kontrol edilir.', 'İçe aktarılan kişilere ticari ileti gidecekse.', 'İzni olmayan satır “yalnız işlemsel” işaretlenir.',
+           'İçe aktarılan her satırın ticari ileti izni İYS\'den ve izin kaydından kontrol edilir; izni olmayan kişi pazarlama listesine eklenmez.'),
+         o('source_declaration', 'Kaynak beyanı zorunlu', 'İçe aktaran kişi listenin nereden geldiğini ve hukuki dayanağını beyan eder.', 'Her toplu içe aktarmada.', '“Fuarda toplanan kartvizitler, aydınlatma yapıldı.”',
+           'İçe aktarmadan önce listenin kaynağı ve hukuki dayanağı beyan edilir; beyan içe aktarma kaydıyla saklanır.'),
+         o('audit_log', 'İçe aktarma kaydı', 'Kim, ne zaman, kaç satır, hangi dosya.', 'Her toplu içe aktarmada.', 'İçe aktarma geçmişi panelde listelenir.',
+           'Her içe aktarma kim, ne zaman, kaç satır ve sonuç bilgisiyle yalnız eklenebilir kayda yazılır; dosyanın kendisi işlendikten sonra silinir.'),
+         o('one_way_no_export', 'Tek yönlü — içe aktarılanlar dışa aktarılamaz', 'İçe aktarılan kişiler toplu olarak dışarı indirilemez.', 'Veri dışa aktarma kısıtlıysa.', '“Dışa aktar” düğmesi içe aktarılan kayıtlarda yok.',
+           'İçe aktarılan kayıtlar toplu dışa aktarılamaz; dışa aktarma Proje Geneli Kurallar\'daki veri dışa aktarma kuralına tabidir.'),
+     ]},
+
     {'id': 'crm_pipeline', 'section': 'biz_crm', 'type': 'select', 'label': 'Satış Hunisi (Pipeline) Modeli', 'en': 'Sales Pipeline Model', 'agents': [PIPE, REVOPS, APP], 'showIf': G_CRM,
      'explanation': "Lead'in ve satış fırsatının (opportunity / deal) hangi aşamalardan geçerek kazanılacağını ya da kaybedileceğini belirler. Satış süreç diyagramı ve dönüşüm KPI'ları bu aşamalardan türetilir.",
      'scenario': "Basit hizmet satışında kısa bir huni yeter; kurumsal satışta pazarlama ve satışın devir noktası (MQL / SQL), teklif, sözleşme ve ödeme aşamaları ayrı izlenmelidir; farklı ürün hatları farklı süreçle satılıyorsa birden çok huni gerekir.",

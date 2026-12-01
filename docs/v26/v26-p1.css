@@ -1,0 +1,63 @@
+/* P1 öneri kutusu (2026-12-01). Kaynak docs/v26/v26-p1.css → docs/v26/p1_ekle.py */
+.cfWarn.p1Sug{border-color:#b9c9e6;background:#f1f5fc;color:#24324a}
+.cfWarn.p1Sug b{color:#1f4fa3}
+[data-theme="dark"] .cfWarn.p1Sug{border-color:#3a4d6e;background:rgba(138,180,248,.10);color:var(--text)}
+[data-theme="dark"] .cfWarn.p1Sug b{color:#8ab4f8}
+/* 2. parti: GA4 anahtar etkinlik yıldızı, palet rol çipleri, sabit skalada ton önerisi gizli */
+.p1Star{margin-top:8px;padding:4px 10px;border:1px solid #dde0e4;border-radius:999px;background:#fff;color:#5f6670;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.p1Star.on{border-color:#c98a00;background:#fff6dc;color:#7a5200}
+.p1Roles{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:12.5px}
+.p1Roles>span{font-weight:700;color:#6b727c}
+.field.p1Fixed .palFixB{display:none}
+[data-theme="dark"] .p1Star{background:var(--surface);border-color:var(--border);color:var(--muted)}
+[data-theme="dark"] .p1Star.on{border-color:#f6c453;background:rgba(246,196,83,.12);color:#f6c453}
+[data-theme="dark"] .p1Roles>span{color:var(--muted)}
+/* G4 — sayfa türüne göre kapsam / istisna (2026-12-01) */
+.g4Box{margin:12px 0 4px;border:1px solid #dfe3e8;border-radius:10px;background:#fafbfc;padding:0}
+.g4Box>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.g4Box>summary small{font-weight:500;color:#6b727c}
+.g4Box[open]>summary{border-bottom:1px solid #e7eaee}
+.g4Hint{margin:10px 14px;font-size:13px;color:#5b626b}
+.g4Row{padding:8px 14px 10px;border-top:1px dashed #e7eaee}
+.g4Row:first-of-type{border-top:0}
+.g4Row>b{display:block;font-size:13.5px;margin-bottom:6px}
+.g4Chips{display:flex;flex-wrap:wrap;gap:6px}
+.g4Chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #dfe3e8;border-radius:999px;padding:4px 10px;font-size:13px;background:#fff;cursor:pointer;min-height:32px}
+.g4Chip:has(input:checked){border-color:#2f6fed;background:#eef4ff}
+.g4Chip.stale{border-style:dashed;border-color:#d9822b;background:#fff7ed}
+.g4Ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px 14px;padding:4px 14px 14px}
+.g4ExR{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.g4ExR select{font-weight:400}
+[data-theme="dark"] .g4Box{background:var(--surface);border-color:var(--border)}
+[data-theme="dark"] .g4Box[open]>summary,[data-theme="dark"] .g4Row{border-color:var(--border)}
+[data-theme="dark"] .g4Box>summary small,[data-theme="dark"] .g4Hint{color:var(--muted)}
+[data-theme="dark"] .g4Chip{background:transparent;border-color:var(--border);color:var(--text)}
+[data-theme="dark"] .g4Chip:has(input:checked){border-color:#6b9bff;background:rgba(107,155,255,.14)}
+[data-theme="dark"] .g4Chip.stale{border-color:#d9822b;background:rgba(217,130,43,.12)}
+/* G8 + G9 — aşama ve uygulama durumu (2026-12-01) */
+.g8Box{margin:10px 0 4px;border:1px solid #dfe3e8;border-radius:10px;background:#fafbfc}
+.g8Box>summary{cursor:pointer;padding:9px 14px;font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.g8Box>summary small{font-weight:500;color:#6b727c}
+.g8In{padding:4px 14px 12px;border-top:1px solid #e7eaee}
+.g8F{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-top:10px}
+.g8F select,.g8F input{font-weight:400}
+.g8Row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:0 12px}
+.g8Row .g8U{grid-column:1/-1}
+.g8Opts{margin-top:10px}
+.g8L{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.g8O{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:8px;align-items:center;font-size:13px;padding:4px 0;border-top:1px dashed #e7eaee}
+.g8Hint{margin:10px 0 0;font-size:12.5px;color:#6b727c}
+.g8Sug{margin:10px 0 0;padding:8px 12px;border:1px solid #f0d58a;background:#fffbea;border-radius:8px;font-size:13px}
+.g10Rec{margin:-4px 0 8px;text-align:right;font-size:12.5px}
+.g9Card{margin:22px 0;padding:18px 20px;border:1px solid #dfe3e8;border-radius:14px;background:#fff}
+.g9Card h2{margin:0 0 8px;font-size:18px}
+.g9Card h3{margin:14px 0 6px;font-size:14px}
+.g9Card ul{margin:0;padding-left:20px}
+.g9Card li{margin:3px 0}
+.g9Cnt{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0;font-size:13.5px}
+@container (max-width:520px){.g8O{grid-template-columns:1fr}}
+[data-theme="dark"] .g8Box{background:var(--surface);border-color:var(--border)}
+[data-theme="dark"] .g8In,[data-theme="dark"] .g8O{border-color:var(--border)}
+[data-theme="dark"] .g8Box>summary small,[data-theme="dark"] .g8Hint{color:var(--muted)}
+[data-theme="dark"] .g8Sug{background:rgba(246,196,83,.1);border-color:#8a6d1f;color:var(--text)}
+[data-theme="dark"] .g9Card{background:var(--surface);border-color:var(--border)}

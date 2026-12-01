@@ -14351,6 +14351,32 @@
      ]
     }
    ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "ga4_property",
+   "rows": [
+    {
+     "k": "ga_account",
+     "label": "Google Analytics — hesap kimliği",
+     "ph": "123456789",
+     "re": "^\\d{3,15}$",
+     "when": [
+      {
+       "field": "analytics_tool",
+       "in": [
+        "GA4"
+       ]
+      },
+      {
+       "field": "gg_services",
+       "in": [
+        "ga4"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "templateFormats": {
