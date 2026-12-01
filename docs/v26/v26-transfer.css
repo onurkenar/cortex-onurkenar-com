@@ -1,0 +1,21 @@
+/* Yurt dışı aktarım sözleşmeleri (2026-12-01) */
+.trBox{margin:12px 0;border:1px solid #c7d7f0;border-radius:12px;background:#f5f9ff;font-size:13.5px;container-type:inline-size}
+.trBox>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:#1e3a6b}
+.trBox>summary small{font-weight:600;color:#5a6b85;margin-left:6px}
+.trBox>p,.trBox>.trTbl{margin:0 14px 10px}
+.trTbl{display:flex;flex-direction:column;border:1px solid #d7e2f3;border-radius:10px;overflow:hidden;background:#fff}
+.trRow{display:grid;grid-template-columns:minmax(0,1.1fr) 92px minmax(0,2.6fr) minmax(0,.9fr);gap:10px;padding:8px 10px;border-top:1px solid #e6edf7;align-items:start}
+.trRow.trH{border-top:0;background:#eef4fc;font-size:12px;font-weight:700;color:#5a6b85}
+.trRow a{font-size:12px;white-space:nowrap}
+.trTr{font-weight:700;font-size:12.5px}
+.tr-var{color:#1a7f37}.tr-yok{color:#b42318}.tr-bilinmiyor{color:#9a6a12}
+.trLinks{line-height:1.7}
+.trNote{color:#5a6b85;font-size:12.5px}
+@container (max-width:700px){.trRow{grid-template-columns:1fr 1fr}.trRow.trH{display:none}.trRow>span:nth-child(3){grid-column:1/-1}}
+[data-theme="dark"] .trBox{background:#13202f;border-color:#2b4366}
+[data-theme="dark"] .trBox>summary{color:#a9c6f5}
+[data-theme="dark"] .trTbl{background:#0f1824;border-color:#2b4366}
+[data-theme="dark"] .trRow{border-color:#22344f}
+[data-theme="dark"] .trRow.trH{background:#172638;color:#93a7c4}
+[data-theme="dark"] .tr-var{color:#5fd38a}[data-theme="dark"] .tr-yok{color:#ff9b8f}[data-theme="dark"] .tr-bilinmiyor{color:#e5b85c}
+[data-theme="dark"] .trNote,[data-theme="dark"] .trBox>summary small{color:#93a7c4}

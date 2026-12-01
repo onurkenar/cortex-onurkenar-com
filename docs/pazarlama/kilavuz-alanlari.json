@@ -14377,6 +14377,137 @@
      ]
     }
    ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "meta_wa_phone",
+   "rows": [
+    {
+     "k": "meta_domain_verify",
+     "label": "Meta — alan adı doğrulama kodu",
+     "ph": "abcd1234efgh5678ijkl9012mnop",
+     "re": "^[A-Za-z0-9_-]{10,64}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mt_services",
+       "in": [
+        "pixel",
+        "ads",
+        "catalog"
+       ]
+      },
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "meta"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "youtube_channel",
+     "label": "YouTube — kanal kimliği (Channel ID)",
+     "ph": "UCBR8-60-B28hp2BmDPdntcQ",
+     "re": "^UC[A-Za-z0-9_-]{22}$",
+     "when": [
+      {
+       "field": "mk_platforms",
+       "in": [
+        "youtube"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "linkedin_conv",
+   "rows": [
+    {
+     "k": "linkedin_page",
+     "label": "LinkedIn — şirket sayfası (kuruluş) kimliği",
+     "ph": "2414183",
+     "re": "^\\d{3,15}$",
+     "when": [
+      {
+       "field": "mk_platforms",
+       "in": [
+        "linkedin"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "linkedin_ad_account",
+     "label": "LinkedIn Ads — reklam hesabı kimliği",
+     "ph": "507404993",
+     "re": "^\\d{6,15}$",
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "linkedin"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "x_pixel",
+   "rows": [
+    {
+     "k": "x_ad_account",
+     "label": "X Ads — reklam hesabı kimliği",
+     "ph": "18ce552mlaq",
+     "re": "^[A-Za-z0-9]{5,20}$",
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "x"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "x_events",
+     "label": "X Ads — olay (dönüşüm) kimlikleri",
+     "ph": "Form gönderimi: ol288; Satın alma: ol289",
+     "re": "^\\s*(?:[^:;]+:\\s*)?[A-Za-z0-9_-]{3,40}\\s*(?:;\\s*(?:[^:;]+:\\s*)?[A-Za-z0-9_-]{3,40}\\s*)*;?\\s*$",
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "x"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "pinterest_tag",
+   "rows": [
+    {
+     "k": "pinterest_ad_account",
+     "label": "Pinterest Ads — reklam hesabı kimliği",
+     "ph": "549755885175",
+     "re": "^\\d{6,18}$",
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "pinterest"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "templateFormats": {

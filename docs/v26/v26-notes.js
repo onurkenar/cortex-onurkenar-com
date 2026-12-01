@@ -11,14 +11,61 @@
 const FN_OPEN={};
 function fnOk(f){return !!f}
 function fnGet(id){let n=state.fieldNotes;return n&&typeof n==="object"&&typeof n[id]==="string"?n[id]:""}
-function fnClean(t){let x=xrefText(String(t||"")).replace(/\s+/g," ").trim();return !x||/[.!?…)\]"”]$/.test(x)?x:x+"."}
-function fnAdd(f,r){if(!r||!fnOk(f))return r;let t=fnClean(fnGet(f.id));return t?r.replace(/\s+$/,"")+" Ek açıklama: "+t:r}
+/* 2026-12-01 (kullanıcı isteği: "Ek açıklama alanında n adet not girilebilmeli ve ek açıklama alanları zengin metin editörü olmalı"):
+   bir karara birden çok not; her not biçimli metin (kalın, italik, madde ve numaralı liste, bağlantı) — ekranda biçimli düzenleyici,
+   kayıtta Markdown alt kümesi (**kalın**, *italik*, "- " / "1. " satırları, [metin](https://…)). Kayıt biçimi metin olarak kalır:
+   notlar FN_SEP ile tek metinde birleşir (state.fieldNotes[id] yine metin — eski kayıt, içe aktarma, JSON parçaları ve [[referans]]
+   taşıması değişmez). Kurala tek notta "Ek açıklama: …", birden çok notta "Ek açıklamalar: (1) … (2) …" olarak düz metin girer
+   (fnPlain: biçim işaretleri atılır, bağlantı "metin (adres)" olur; eski düz notlar aynen kalır). Yapıştırılan içerik düz metne çevrilir. */
+const FN_SEP="\n\n⸻\n\n";
+function fnList(id){return fnGet(id).split(FN_SEP).map(x=>x.replace(/^\s+|\s+$/g,"")).filter(Boolean)}
+function fnPlain(md){return String(md||"").replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g,"$1 ($2)").replace(/\*\*([^*\n]+?)\*\*/g,"$1").replace(/(^|[\s(])\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?=$|[\s.,;:!?)])/g,"$1$2")}
+function fnOne(t){let x=xrefText(fnPlain(t)).replace(/\s+/g," ").trim();return !x||/[.!?…)\]"”]$/.test(x)?x:x+"."}
+function fnClean(t){let L=String(t||"").split(FN_SEP).map(fnOne).filter(Boolean);return L.length>1?L.map((x,i)=>"("+(i+1)+") "+x).join(" "):(L[0]||"")}
+function fnAdd(f,r){if(!r||!fnOk(f))return r;let t=fnClean(fnGet(f.id));return t?r.replace(/\s+$/,"")+(fnList(f.id).length>1?" Ek açıklamalar: ":" Ek açıklama: ")+t:r}
 function fnHint(f){return isset(f)?"Kuralın sonuna “Ek açıklama:” olarak eklenir; Proje Kuralları’na, Claude promptuna, talimat dosyasına ve JSON’a girer.":"Karar verildiğinde kuralın sonuna “Ek açıklama:” olarak eklenir."}
-function fnBox(f){if(!fnOk(f))return "";let v=fnGet(f.id),has=!!v.trim(),q=E(JSON.stringify(f.id)),open=FN_OPEN[f.id]!==undefined?FN_OPEN[f.id]:has;
- return `<details class="fnBox${has?" has":""}"${open?" open":""} ontoggle="fnTog(${q},this.open)"><summary data-v26="fn">Ek açıklama <span class="fnSt">${has?"eklendi":"isteğe bağlı"}</span></summary><div class="fnIn"><textarea class="control fnText" rows="3" aria-label="${E(f.label)} için ek açıklama" placeholder="Bu seçimle ilgili ayrıntı, istisna ya da gerekçe yazın…" oninput="fnSet(${q},this.value)">${E(v)}</textarea><small class="fnHint">${fnHint(f)} Başka bir karara bağlantı için <b>[[</b> yazın.</small><div class="fnPrev"${/\[\[/.test(v)?"":" hidden"}>${xrefPrev(v)}</div>${xrefMigBtn(f.id)}</div></details>`}
+/* Markdown alt kümesi → düzenleyici HTML'i (her şey E() ile kaçırılır; bağlantı yalnız http(s) / mailto) */
+function fnInl(s){return E(s).replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`).replace(/\*\*([^*\n]+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?=$|[\s.,;:!?)])/g,"$1<i>$2</i>")}
+function fnMdHtml(md){let out="",ls=String(md||"").split("\n"),i=0;while(i<ls.length){let l=ls[i];
+  if(/^\s*-\s+/.test(l)){out+="<ul>";while(i<ls.length&&/^\s*-\s+/.test(ls[i])){out+="<li>"+fnInl(ls[i].replace(/^\s*-\s+/,""))+"</li>";i++}out+="</ul>";continue}
+  if(/^\s*\d+[.)]\s+/.test(l)){out+="<ol>";while(i<ls.length&&/^\s*\d+[.)]\s+/.test(ls[i])){out+="<li>"+fnInl(ls[i].replace(/^\s*\d+[.)]\s+/,""))+"</li>";i++}out+="</ol>";continue}
+  out+=l.trim()?"<div>"+fnInl(l)+"</div>":"<div><br></div>";i++}return out}
+/* düzenleyici DOM'u → Markdown */
+function fnSer(n){let md="";n.childNodes.forEach(c=>{if(c.nodeType===3){md+=c.nodeValue.replace(/ /g," ");return}if(c.nodeType!==1)return;let t=c.tagName,inn=()=>fnSer(c);
+  if(t==="BR"){md+="\n";return}
+  if(t==="B"||t==="STRONG"){let x=inn();md+=x.trim()?"**"+x.trim()+"**"+(/\s$/.test(x)?" ":""):x;return}
+  if(t==="I"||t==="EM"){let x=inn();md+=x.trim()?"*"+x.trim()+"*"+(/\s$/.test(x)?" ":""):x;return}
+  if(t==="A"){let h=c.getAttribute("href")||"",x=inn().trim();md+=/^(https?:\/\/|mailto:)\S+$/.test(h)&&x?"["+x.replace(/[\[\]]/g,"")+"]("+h+")":x;return}
+  if(t==="UL"||t==="OL"){if(md&&!md.endsWith("\n"))md+="\n";let k=0;c.childNodes.forEach(li=>{if(li.nodeType!==1)return;let x=fnSer(li).replace(/\n+/g," ").trim();if(x)md+=(t==="OL"?(++k)+". ":"- ")+x+"\n"});return}
+  if(t==="DIV"||t==="P"||t==="LI"){if(md&&!md.endsWith("\n"))md+="\n";if(c.childNodes.length===1&&c.firstChild.nodeName==="BR"){md+="\n";return}md+=inn().replace(/\n$/,"")+"\n";return}
+  md+=inn()});return md}
+function fnMd(el){return fnSer(el).replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").replace(/^\s+|\s+$/g,"")}
+const FN_EXTRA={};
+function fnNote(f,md,i,n){let q=E(JSON.stringify(f.id));return `<div class="fnNote" data-i="${i}"><div class="fnBar" role="toolbar" aria-label="${i+1}. not için biçim">
+ <button type="button" data-fc="bold" aria-label="Kalın" title="Kalın (⌘B)"><b>K</b></button><button type="button" data-fc="italic" aria-label="İtalik" title="İtalik (⌘I)"><i>İ</i></button>
+ <button type="button" data-fc="insertUnorderedList" aria-label="Madde listesi" title="Madde listesi">• Liste</button><button type="button" data-fc="insertOrderedList" aria-label="Numaralı liste" title="Numaralı liste">1. Liste</button>
+ <button type="button" data-fc="link" aria-label="Bağlantı ekle" title="Bağlantı ekle">Bağlantı</button><button type="button" data-fc="removeFormat" aria-label="Biçimi temizle" title="Biçimi temizle">Temizle</button>
+ <span class="fnNo">${n>1?(i+1)+". not":""}</span><button type="button" class="fnDel" data-fd="1" aria-label="${i+1}. notu sil" title="Notu sil">Notu sil</button></div>
+ <div class="control fnRich" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${E(f.label)} için ${i+1}. ek açıklama" data-fid="${E(f.id)}" data-ph="Bu seçimle ilgili ayrıntı, istisna ya da gerekçe yazın…">${fnMdHtml(md)}</div>
+ <div class="fnPrev"${/\[\[/.test(md)?"":" hidden"}>${xrefPrev(md)}</div></div>`}
+function fnBox(f){if(!fnOk(f))return "";let L=fnList(f.id),has=L.length>0,q=E(JSON.stringify(f.id)),open=FN_OPEN[f.id]!==undefined?FN_OPEN[f.id]:has,ex=FN_EXTRA[f.id]||0,N=L.concat(Array(Math.max(ex,L.length?0:1)).fill(""));
+ return `<details class="fnBox${has?" has":""}"${open?" open":""} ontoggle="fnTog(${q},this.open)"><summary data-v26="fn">Ek açıklama <span class="fnSt">${has?(L.length>1?L.length+" not":"eklendi"):"isteğe bağlı"}</span></summary><div class="fnIn" data-fid="${E(f.id)}">${N.map((md,i)=>fnNote(f,md,i,N.length)).join("")}<div class="fnFoot"><button type="button" class="linkBtn fnAddN" onclick="fnNew(${q})">+ Not ekle</button></div><small class="fnHint">${fnHint(f)} Kalın, italik, liste ve bağlantı kullanılabilir; başka bir karara bağlantı için <b>[[</b> yazın.</small>${xrefMigBtn(f.id)}</div></details>`}
 function fnTog(id,o){FN_OPEN[id]=o}
 function fnSet(id,v){if(!requireProject())return;let n=state.fieldNotes&&typeof state.fieldNotes==="object"&&!Array.isArray(state.fieldNotes)?state.fieldNotes:(state.fieldNotes={});if(String(v).trim())n[id]=String(v);else delete n[id];if(!Object.keys(n).length)delete state.fieldNotes;save();fnSync(id);renderRules()}
-function fnSync(id){let f=FI[id],el=document.querySelector('.field[data-field-id="'+id+'"]');if(!f||!el)return;let has=!!fnGet(id).trim(),b=el.querySelector(".fnBox");if(b){b.classList.toggle("has",has);let s=b.querySelector(".fnSt");if(s)s.textContent=has?"eklendi":"isteğe bağlı"}let pv=el.querySelector(".fnPrev");if(pv){let t=fnGet(id);pv.hidden=!/\[\[/.test(t);pv.innerHTML=xrefPrev(t)}let rb=el.querySelector(".rule"),r=rule(f);if(rb&&r)rb.innerHTML="<b>BU SEÇİMDEN OLUŞAN KURAL</b>"+ruleAgText(f,r)}
+function fnCollect(id){let box=document.querySelector('.fnIn[data-fid="'+id+'"]');if(!box)return;let L=[...box.querySelectorAll(".fnRich")].map(fnMd).filter(Boolean);FN_EXTRA[id]=[...box.querySelectorAll(".fnRich")].filter(x=>!fnMd(x)).length;fnSet(id,L.join(FN_SEP))}
+function fnNew(id){if(!requireProject())return;FN_EXTRA[id]=(FN_EXTRA[id]||0)+1;FN_OPEN[id]=true;refreshField(id);setTimeout(()=>{let r=document.querySelectorAll('.fnIn[data-fid="'+id+'"] .fnRich');let x=r[r.length-1];if(x)x.focus()},0)}
+function fnDelN(id,i){if(!requireProject())return;let box=document.querySelector('.fnIn[data-fid="'+id+'"]');if(!box)return;let R=[...box.querySelectorAll(".fnRich")];let md=R[i]?fnMd(R[i]):"";if(md&&!confirm("Bu not silinsin mi?"))return;if(R[i])R[i].closest(".fnNote").remove();fnCollect(id);FN_EXTRA[id]=0;refreshField(id)}
+document.addEventListener("mousedown",e=>{let b=e.target.closest&&e.target.closest(".fnBar button");if(b)e.preventDefault()},true);
+document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".fnBar button");if(!b)return;let note=b.closest(".fnNote"),ed=note&&note.querySelector(".fnRich"),id=ed&&ed.dataset.fid;if(!ed)return;e.preventDefault();e.stopPropagation();
+ if(b.dataset.fd){fnDelN(id,+note.dataset.i);return}if(!requireProject())return;ed.focus();let c=b.dataset.fc;
+ if(c==="link"){let u=(prompt("Bağlantı adresi (https://… ya da mailto:…)","https://")||"").trim();if(!/^(https?:\/\/|mailto:)\S+$/.test(u))return;let s=getSelection();if(s&&s.isCollapsed)document.execCommand("insertText",false,u);else document.execCommand("createLink",false,u)}
+ else if(c==="removeFormat"){document.execCommand("removeFormat");document.execCommand("unlink")}else document.execCommand(c);fnCollect(id)},true);
+document.addEventListener("input",e=>{let ed=e.target;if(ed.classList&&ed.classList.contains("fnRich"))fnCollect(ed.dataset.fid)});
+document.addEventListener("paste",e=>{let ed=e.target.closest&&e.target.closest(".fnRich");if(!ed)return;e.preventDefault();let t=(e.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,t)});
+document.addEventListener("keydown",e=>{let ed=e.target;if(!ed.classList||!ed.classList.contains("fnRich")||!(e.metaKey||e.ctrlKey))return;let k=e.key.toLowerCase();if(k==="b"||k==="i"){e.preventDefault();if(!requireProject())return;document.execCommand(k==="b"?"bold":"italic");fnCollect(ed.dataset.fid)}});
+function fnSync(id){let f=FI[id],el=document.querySelector('.field[data-field-id="'+id+'"]');if(!f||!el)return;let L=fnList(id),has=L.length>0,b=el.querySelector(".fnBox");if(b){b.classList.toggle("has",has);let s=b.querySelector(".fnSt");if(s)s.textContent=has?(L.length>1?L.length+" not":"eklendi"):"isteğe bağlı"}
+ el.querySelectorAll(".fnNote").forEach(nt=>{let ed=nt.querySelector(".fnRich"),pv=nt.querySelector(".fnPrev");if(!ed||!pv)return;let t=fnMd(ed);pv.hidden=!/\[\[/.test(t);pv.innerHTML=xrefPrev(t)});
+ let rb=el.querySelector(".rule"),r=rule(f);if(rb&&r)rb.innerHTML="<b>BU SEÇİMDEN OLUŞAN KURAL</b>"+ruleAgText(f,r)}
 /* --- G1: kimlikle çapraz referans --- */
 const XREF_RE=/\[\[(sec:)?([A-Za-z0-9_]+)\]\]/g;
 function xrefNum(){let N=window.NAV_NUM||{};return{sec:N.sec||{},fld:N.fld||{}}}
@@ -34,7 +81,8 @@ function xrefCands(q){let N=xrefNum(),out=[],nq=norm(q);const ok=(h)=>!nq||hit(h
  const key=n=>n.replace(/\.$/,"").split(".").map(x=>x.padStart(3,"0")).join(".");out.sort((a,b)=>key(a.n)<key(b.n)?-1:1);return out.slice(0,10)}
 function xrefClose(){if(XR.el)XR.el.remove();XR.el=null;XR.ta=null}
 function xrefDraw(){let L=XR.el;if(!L)return;L.innerHTML=XR.items.length?XR.items.map((x,j)=>`<li role="option" aria-selected="${j===XR.i}" class="${j===XR.i?"on":""}" data-j="${j}"><span class="xrN">${E(x.n)}</span> ${E(x.l)} <small>${x.t}</small></li>`).join(""):`<li class="xrNone">Eşleşen karar ya da bölüm yok</li>`}
-function xrefPick(j){let x=XR.items[j],ta=XR.ta;if(!x||!ta)return;let v=ta.value,c=ta.selectionStart,ins="[["+x.k+"]]";ta.value=v.slice(0,XR.start)+ins+v.slice(c);let p=XR.start+ins.length;ta.setSelectionRange(p,p);xrefClose();ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus()}
+function xrefPick(j){let x=XR.items[j],ta=XR.ta;if(!x||!ta)return;if(ta.isContentEditable){let nd=XR.node,ins="[["+x.k+"]]";if(nd&&nd.nodeType===3){let v=nd.nodeValue;nd.nodeValue=v.slice(0,XR.start)+ins+v.slice(XR.end);let r=document.createRange();r.setStart(nd,XR.start+ins.length);r.collapse(true);let sl=getSelection();sl.removeAllRanges();sl.addRange(r)}xrefClose();ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus();return}let v=ta.value,c=ta.selectionStart,ins="[["+x.k+"]]";ta.value=v.slice(0,XR.start)+ins+v.slice(c);let p=XR.start+ins.length;ta.setSelectionRange(p,p);xrefClose();ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus()}
+document.addEventListener("input",e=>{let ed=e.target;if(!ed.classList||!ed.classList.contains("fnRich"))return;let sl=getSelection();if(!sl||!sl.rangeCount){xrefClose();return}let nd=sl.anchorNode,off=sl.anchorOffset;if(!nd||nd.nodeType!==3){xrefClose();return}let b=nd.nodeValue.slice(0,off),m=b.match(/\[\[([^\[\]\n]{0,40})$/);if(!m){xrefClose();return}XR.ta=ed;XR.node=nd;XR.start=off-m[0].length;XR.end=off;XR.items=xrefCands(m[1].trim());XR.i=0;if(!XR.el){XR.el=document.createElement("ul");XR.el.className="xrList";XR.el.setAttribute("role","listbox");XR.el.setAttribute("aria-label","Bağlanacak karar ya da bölüm");XR.el.addEventListener("mousedown",ev=>{let li=ev.target.closest("li[data-j]");if(li){ev.preventDefault();xrefPick(+li.dataset.j)}});ed.closest(".fnIn").appendChild(XR.el)}xrefDraw()});
 document.addEventListener("input",e=>{let ta=e.target;if(!ta.classList||!ta.classList.contains("fnText"))return;let c=ta.selectionStart,b=ta.value.slice(0,c),m=b.match(/\[\[([^\[\]\n]{0,40})$/);if(!m){xrefClose();return}
  XR.ta=ta;XR.start=c-m[0].length;XR.items=xrefCands(m[1].trim());XR.i=0;if(!XR.el){XR.el=document.createElement("ul");XR.el.className="xrList";XR.el.setAttribute("role","listbox");XR.el.setAttribute("aria-label","Bağlanacak karar ya da bölüm");XR.el.addEventListener("mousedown",ev=>{let li=ev.target.closest("li[data-j]");if(li){ev.preventDefault();xrefPick(+li.dataset.j)}});ta.parentElement.appendChild(XR.el)}xrefDraw()});
 document.addEventListener("keydown",e=>{if(!XR.el||e.target!==XR.ta)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();let n=XR.items.length;if(n){XR.i=(XR.i+(e.key==="ArrowDown"?1:n-1))%n;xrefDraw()}}else if((e.key==="Enter"||e.key==="Tab")&&XR.items.length){e.preventDefault();xrefPick(XR.i)}else if(e.key==="Escape"){e.preventDefault();xrefClose()}},true);

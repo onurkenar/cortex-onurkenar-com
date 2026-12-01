@@ -1,0 +1,37 @@
+/* Dijital kimlikler: çok satırlı kimlik kutuları, eksik kimlik listesi, yazılımcı e-postası (2026-12-01) */
+.accGrid>.idMulti{grid-column:1/-1}
+.idMulti{display:flex;flex-direction:column;gap:6px;container-type:inline-size}
+.idMulti>span{font-weight:600}
+.idmHead,.idmRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 32px;gap:8px;align-items:center}
+.idmHead span{font-size:12px;color:var(--muted);font-weight:600}
+.idmRows{display:flex;flex-direction:column;gap:6px}
+.idmX{width:32px;height:32px;border:1px solid var(--line,#d9dee7);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1}
+.idmX:hover{color:#b42318;border-color:#b42318}
+.idmFoot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.idmFoot small{flex:1 1 260px}
+@container (max-width:520px){.idmHead{display:none}.idmRow{grid-template-columns:1fr 32px}.idmRow>input:nth-child(2){grid-column:1}.idmRow>.idmX{grid-row:1/3;grid-column:2}}
+.idMiss{border:1px solid #f0c36d;background:#fff8e6;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:13.5px}
+.idMiss b{display:block;margin-bottom:2px}
+.idMiss p{margin:4px 0}
+.idMiss p>span{font-weight:600}
+.idMissN{color:var(--muted)}
+[data-theme="dark"] .idMiss{background:#2b2414;border-color:#7a5d1d}
+/* yazılımcı e-postası */
+.dmBtnRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.dmDlg{width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid var(--line,#d9dee7);border-radius:14px;padding:0;background:var(--surface,#fff);color:var(--text)}
+.dmDlg::backdrop{background:rgba(15,20,30,.45)}
+.dmDlg form{display:flex;flex-direction:column;max-height:calc(100dvh - 34px)}
+.dmHd{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line,#d9dee7)}
+.dmHd h2{margin:0;font-size:18px;flex:1}
+.dmBody{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.dmGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.dmGrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.dmParts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.dmParts label{display:inline-flex;gap:6px;align-items:center}
+.dmPre{font-family:inherit;white-space:pre-wrap;font-size:12.5px;line-height:1.5;background:var(--bg,#f6f7f9);border:1px solid var(--line,#d9dee7);border-radius:10px;padding:12px;max-height:46vh;overflow:auto;margin:0}
+.dmWarn{border:1px solid #f0c36d;background:#fff8e6;border-radius:10px;padding:8px 12px;font-size:13px}
+[data-theme="dark"] .dmWarn{background:#2b2414;border-color:#7a5d1d}
+.dmFt{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line,#d9dee7);align-items:center}
+.dmFt .dmSt{flex:1;font-size:13px;color:var(--muted)}
+.dmLeg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dmBtnRow small{color:var(--muted);font-size:12.5px}

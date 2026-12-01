@@ -20425,6 +20425,216 @@
      "placeholder": "ör. logo, görseller, metinler"
     }
    ]
+  },
+  {
+   "id": "dmarc_rua",
+   "section": "mail",
+   "after": "dmarc_rollout",
+   "type": "text",
+   "label": "DMARC Rapor Adresi",
+   "en": "DMARC Aggregate Report Address (rua)",
+   "placeholder": "Örn. dmarc-raporlari@ornek.com",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/devops-sre-ve-yayin-yonetimi/kidemli-devops-muhendisi",
+    "poz:siber-guvenlik:16.06/guvenli-yazilim-gelistirme-yasam-dongusu/kidemli-uygulama-guvenligi-uzmani"
+   ],
+   "explanation": "Alıcı sunucuların günlük DMARC toplu raporlarını (hangi sunucu sizin adınıza ne kadar e-posta gönderdi, SPF / DKIM sonucu) göndereceği adres — kayıttaki rua=mailto:… değeri. Rapor yoksa yetkisiz göndericiler görülemez ve politika güvenle sıkılaştırılamaz.",
+   "scenario": "Her alan adında; raporlar bir analiz aracına gidecekse aracın verdiği adresi yazın.",
+   "example": "dmarc@ornek.com — haftalık incelemede pazarlama aracının DKIM imzası eksik görülüp düzeltildi.",
+   "rule": "DMARC toplu raporları (rua) {value} adresine gider; raporlar en az haftada bir incelenir. Adres başka bir alan adındaysa o alan adında “<alan adınız>._report._dmarc.<rapor alan adı>” TXT kaydı (v=DMARC1) yayımlanır, yoksa raporlar gönderilmez (RFC 9990 §4)."
+  },
+  {
+   "id": "dmarc_sp",
+   "section": "mail",
+   "after": "dmarc_rua",
+   "type": "select",
+   "label": "Alt Alan Adı Politikası (sp)",
+   "en": "DMARC Subdomain Policy (sp)",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/devops-sre-ve-yayin-yonetimi/kidemli-devops-muhendisi",
+    "poz:siber-guvenlik:16.06/guvenli-yazilim-gelistirme-yasam-dongusu/kidemli-uygulama-guvenligi-uzmani"
+   ],
+   "explanation": "Kendi _dmarc kaydı olmayan, var olan alt alan adlarına (bildirim.ornek.com, panel.ornek.com …) hangi politikanın uygulanacağı. Yazılmazsa ana politika (p) geçerlidir. Gönderim yapan alt alan adı kendi kaydını yayımlarsa o kayıt geçerli olur.",
+   "scenario": "Alt alan adlarından e-posta gönderiliyorsa ya da sahte gönderim riskine karşı alt alan adları kilitlenecekse.",
+   "example": "p=none ile izlenirken sp=reject: ana alan adı raporlanır, gönderim yapmayan alt alan adları adına gelen sahte e-postalar reddedilir.",
+   "rule": "DMARC alt alan adı politikası: {label}.",
+   "options": [
+    {
+     "value": "inherit",
+     "label": "Ana politikayla aynı (sp yazılmaz)",
+     "explanation": "Alt alan adları ana alan adının p değerini alır.",
+     "scenario": "Bütün alt alan adları ana alan adıyla birlikte sıkılaştırılacaksa.",
+     "example": "p=quarantine iken alt alan adları da quarantine.",
+     "ruleDetail": "Kayıtta sp etiketi kullanılmaz; kendi _dmarc kaydı olmayan alt alan adlarına p uygulanır."
+    },
+    {
+     "value": "reject",
+     "label": "reject (önerilen)",
+     "explanation": "Kendi kaydı olmayan alt alan adları adına gelen doğrulanmamış e-posta reddedilir.",
+     "scenario": "Gönderim yapan her alt alan adına ayrı _dmarc kaydı verilecekse.",
+     "example": "sp=reject; bildirim.ornek.com kendi kaydıyla p=none'dan başlıyor.",
+     "ruleDetail": "Kayıtta sp=reject yazılır; e-posta gönderen her alt alan adı kendi _dmarc kaydını yayımlar (aksi hâlde o alt alan adının e-postaları reddedilir)."
+    },
+    {
+     "value": "quarantine",
+     "label": "quarantine",
+     "explanation": "Doğrulanmamış e-posta istenmeyen klasörüne gider.",
+     "scenario": "Alt alan adı envanteri henüz tamamlanmadıysa ara adım olarak.",
+     "example": "sp=quarantine.",
+     "ruleDetail": "Kayıtta sp=quarantine yazılır; alt alan adı envanteri tamamlanınca reject'e geçilir."
+    },
+    {
+     "value": "none",
+     "label": "none (yalnız izleme)",
+     "explanation": "Alt alan adları yalnız raporlanır.",
+     "scenario": "Alt alan adlarından çok sayıda bilinmeyen gönderici varsa, yalnız ilk haftalarda.",
+     "example": "sp=none.",
+     "ruleDetail": "Kayıtta sp=none yazılır; raporlar temizlenince sıkılaştırma tarihi planlanır."
+    }
+   ]
+  },
+  {
+   "id": "dmarc_np",
+   "section": "mail",
+   "after": "dmarc_sp",
+   "type": "select",
+   "label": "Var Olmayan Alt Alan Adı Politikası (np)",
+   "en": "DMARC Non-existent Subdomain Policy (np)",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/devops-sre-ve-yayin-yonetimi/kidemli-devops-muhendisi",
+    "poz:siber-guvenlik:16.06/guvenli-yazilim-gelistirme-yasam-dongusu/kidemli-uygulama-guvenligi-uzmani"
+   ],
+   "explanation": "DNS'te hiç bulunmayan alt alan adları (ör. fatura-odeme.ornek.com) adına gönderilen e-postalara uygulanacak politika. RFC 9989 (Mayıs 2026) ile standarda girdi; yazılmazsa sp, o da yoksa p uygulanır. Dolandırıcılar sık sık gerçek görünen ama var olmayan alt alan adları kullanır.",
+   "scenario": "Her alan adında önerilir; var olmayan alt alan adından meşru e-posta gönderilmez.",
+   "example": "np=reject: “guvenlik.ornek.com” diye bir kayıt yokken bu adla gelen sahte e-posta reddedilir.",
+   "rule": "DMARC var olmayan alt alan adı politikası: {label}.",
+   "options": [
+    {
+     "value": "reject",
+     "label": "reject (önerilen)",
+     "explanation": "Var olmayan alt alan adları adına gelen e-posta reddedilir.",
+     "scenario": "Çoğu alan adı.",
+     "example": "np=reject.",
+     "ruleDetail": "Kayıtta np=reject yazılır (RFC 9989); alıcı desteklemiyorsa sp ya da p uygulanır."
+    },
+    {
+     "value": "inherit",
+     "label": "Yazılmaz (sp / p uygulanır)",
+     "explanation": "Etiket kullanılmaz.",
+     "scenario": "Kaydın kısa kalması isteniyorsa ve sp zaten reject ise.",
+     "example": "sp=reject olduğu için np yazılmadı.",
+     "ruleDetail": "Kayıtta np etiketi kullanılmaz; var olmayan alt alan adlarına sp, o da yoksa p uygulanır."
+    }
+   ]
+  },
+  {
+   "id": "dmarc_align",
+   "section": "mail",
+   "after": "dmarc_np",
+   "type": "select",
+   "label": "DMARC Hizalama Modu",
+   "en": "DMARC Alignment (adkim / aspf)",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/devops-sre-ve-yayin-yonetimi/kidemli-devops-muhendisi",
+    "poz:siber-guvenlik:16.06/guvenli-yazilim-gelistirme-yasam-dongusu/kidemli-uygulama-guvenligi-uzmani"
+   ],
+   "explanation": "From adresindeki alan adının DKIM imzası ve SPF (Return-Path) alan adıyla nasıl eşleşeceği. Gevşek (r) modda aynı organizasyon alan adı yeterlidir (bildirim.ornek.com imzası ornek.com için geçer); sıkı (s) modda alan adları birebir aynı olmalıdır.",
+   "scenario": "Birden çok gönderim aracı ve alt alan adı varsa gevşek; tek gönderici ve yüksek sahtecilik riski varsa sıkı.",
+   "example": "adkim=s; aspf=r — DKIM imzası tam From alan adıyla atılıyor, SPF için alt alan adı yeterli.",
+   "rule": "DMARC hizalaması: {label}.",
+   "options": [
+    {
+     "value": "relaxed",
+     "label": "Gevşek (varsayılan, r)",
+     "explanation": "Aynı organizasyon alan adı yeterli.",
+     "scenario": "Çok sayıda gönderim aracı ve alt alan adı varsa.",
+     "example": "adkim ve aspf yazılmaz.",
+     "ruleDetail": "Kayıtta adkim / aspf yazılmaz (gevşek hizalama); her gönderim aracı organizasyon alan adıyla hizalı DKIM imzası atar."
+    },
+    {
+     "value": "strict_dkim",
+     "label": "DKIM sıkı, SPF gevşek",
+     "explanation": "DKIM imzası From alan adıyla birebir aynı olmalı.",
+     "scenario": "Gönderim araçları özel DKIM alan adını destekliyorsa.",
+     "example": "adkim=s.",
+     "ruleDetail": "Kayıtta adkim=s yazılır; her akış kendi alt alan adı için DKIM imzası atar."
+    },
+    {
+     "value": "strict",
+     "label": "İkisi de sıkı (s)",
+     "explanation": "DKIM ve SPF alan adları From ile birebir aynı olmalı.",
+     "scenario": "Tek gönderici, e-posta göndermeyen alan adları ya da yüksek sahtecilik riski.",
+     "example": "adkim=s; aspf=s.",
+     "ruleDetail": "Kayıtta adkim=s; aspf=s yazılır; sıkılaştırmadan önce raporlarda bütün meşru göndericilerin hizalı olduğu görülür."
+    }
+   ]
+  },
+  {
+   "id": "dmarc_subdomains",
+   "section": "mail",
+   "after": "dmarc_align",
+   "type": "multiselect",
+   "label": "Alt Alan Adları ve Gönderim Yapmayan Alan Adları",
+   "en": "DMARC: Subdomains & Non-sending Domains",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/devops-sre-ve-yayin-yonetimi/kidemli-devops-muhendisi",
+    "poz:siber-guvenlik:16.06/guvenli-yazilim-gelistirme-yasam-dongusu/kidemli-uygulama-guvenligi-uzmani",
+    "poz:bilgi-teknolojileri:15.05/devops-sre-ve-yayin-yonetimi/site-guvenilirlik-muhendisi"
+   ],
+   "explanation": "Alt alan adlarının ve e-posta göndermeyen alan adlarının (yedek alan adları, eski markalar, kampanya alan adları) sahte gönderime karşı nasıl korunacağı.",
+   "scenario": "Birden çok alt alan adı, gönderim aracı ya da e-posta göndermeyen alan adı varsa.",
+   "example": "kampanya-ornek.com e-posta göndermiyor: v=spf1 -all, Null MX, boş DKIM anahtarı ve p=reject ile kilitlendi.",
+   "rule": "DMARC alt alan adı ve gönderim yapmayan alan adı kuralları: {labels}.",
+   "options": [
+    {
+     "value": "sending_own",
+     "label": "Gönderim yapan her alt alan adında SPF, DKIM ve kendi DMARC kaydı (önerilen)",
+     "explanation": "E-posta gönderen her alt alan adı (gönderim akışları) kendi SPF ve DKIM kayıtlarını ve gerekirse kendi _dmarc kaydını yayımlar.",
+     "scenario": "İşlemsel ve pazarlama e-postaları ayrı alt alan adlarından gidiyorsa.",
+     "example": "_dmarc.bulten.ornek.com: v=DMARC1; p=none; rua=… — raporlar temizlenince quarantine.",
+     "ruleDetail": "E-posta gönderen her alt alan adında SPF ve DKIM kurulur ve kendi _dmarc kaydı yayımlanır; böylece bir akışın politikası diğerini etkilemeden sıkılaştırılır."
+    },
+    {
+     "value": "parked",
+     "label": "Gönderim yapmayan alan ve alt alan adları kilitlenir (önerilen)",
+     "explanation": "E-posta göndermeyen her alan adına SPF “v=spf1 -all”, Null MX (MX 0 .), boş DKIM anahtarı (*._domainkey “v=DKIM1; p=”) ve DMARC p=reject; sp=reject yazılır.",
+     "scenario": "Yedek, eski ya da kampanya alan adları varsa.",
+     "example": "eski-marka.com: dört kayıtla kilitlendi.",
+     "ruleDetail": "E-posta göndermeyen alan ve alt alan adlarında: SPF “v=spf1 -all”, Null MX “MX 0 .” (RFC 7505), boş DKIM anahtarı “*._domainkey TXT v=DKIM1; p=” ve “_dmarc TXT v=DMARC1; p=reject; sp=reject” yayımlanır (GOV.UK rehberi)."
+    },
+    {
+     "value": "inventory",
+     "label": "Alt alan adı envanteri ve yeni alt alan adı kontrolü",
+     "explanation": "Bütün alt alan adları ve e-posta gönderip göndermedikleri bir listede tutulur; yeni alt alan adı açılırken DMARC durumu kontrol edilir.",
+     "scenario": "Çok sayıda alt alan adı ya da kurum alt alan adı varsa.",
+     "example": "panel.ornek.com açılırken “e-posta gönderecek mi?” sorusu yanıtlandı.",
+     "ruleDetail": "Alt alan adı envanteri tutulur; yeni alt alan adı açılırken e-posta gönderip göndermeyeceği belirlenir, gönderecekse SPF / DKIM / DMARC, göndermeyecekse kilitleme kayıtları eklenir."
+    },
+    {
+     "value": "test_mode",
+     "label": "Sıkılaştırmada test modu (t=y)",
+     "explanation": "Politika değiştirilirken t=y ile bir alt seviyede uygulanır (reject → quarantine, quarantine → none); eski pct etiketi RFC 9989'da kaldırıldı.",
+     "scenario": "Kademeli geçişte ara adım isteniyorsa.",
+     "example": "p=reject; t=y iki hafta, sonra t kaldırıldı.",
+     "ruleDetail": "Politika sıkılaştırılırken önce t=y ile yayımlanır, raporlar temizse t kaldırılır; pct, rf ve ri etiketleri kullanılmaz (RFC 9989'da kaldırıldı)."
+    },
+    {
+     "value": "reports",
+     "label": "Rapor analizi ve izleme",
+     "explanation": "Toplu raporlar bir analiz aracında ya da haftalık incelemede okunur; yetkisiz gönderici ve hizalama hatası kayda geçer.",
+     "scenario": "Her alan adı.",
+     "example": "Haftalık rapor özeti: 3 kaynak, 1 hizalanmamış araç.",
+     "ruleDetail": "DMARC toplu raporları en az haftada bir incelenir; bilinmeyen gönderici ve hizalama hatası ayrı kayıt olarak takip edilir, politika ancak raporlar temizken sıkılaştırılır."
+    },
+    {
+     "value": "bulk_rules",
+     "label": "Büyük gönderici şartları (Gmail, Yahoo, Outlook.com)",
+     "explanation": "Günde 5.000'den çok e-posta gönderiliyorsa SPF ve DKIM, en az p=none DMARC, From hizalaması, tek tıkla abonelikten çıkma (RFC 8058) ve spam oranı < %0,3 şarttır; Outlook.com uymayan iletiyi 5 Mayıs 2025'ten beri reddeder.",
+     "scenario": "Bülten ya da toplu pazarlama e-postası gönderiliyorsa.",
+     "example": "Bülten List-Unsubscribe-Post başlığıyla gidiyor, abonelikten çıkma 48 saatte işleniyor.",
+     "ruleDetail": "Toplu gönderimde SPF ve DKIM birlikte, en az p=none DMARC ve From hizalaması sağlanır; pazarlama iletilerinde List-Unsubscribe ve List-Unsubscribe-Post (tek tık, RFC 8058) başlıkları ve görünür abonelikten çıkma bağlantısı bulunur, talepler 48 saat içinde işlenir, spam oranı %0,3'ün altında tutulur."
+    }
+   ]
   }
  ],
  "option_add": [
@@ -21215,6 +21425,38 @@
     "url": "https://www.postgresql.org/docs/current/datatype-numeric.html",
     "note": "Para tutarlarında neden numeric kullanılıp kayan noktalı sayı kullanılmadığı."
    }
+  ],
+  "mail": [
+   {
+    "title": "RFC 9989 – Domain-based Message Authentication, Reporting, and Conformance (DMARC)",
+    "url": "https://www.rfc-editor.org/rfc/rfc9989",
+    "note": "Mayıs 2026 DMARC standardı (RFC 7489 ve 9091'in yerine): np ve t etiketleri eklendi, pct / rf / ri kaldırıldı; sp ve np'nin alt alan adlarına uygulanışı."
+   },
+   {
+    "title": "RFC 9990 – DMARC Aggregate Reporting",
+    "url": "https://www.rfc-editor.org/rfc/rfc9990",
+    "note": "Toplu raporlar; başka alan adındaki rapor adresi için _report._dmarc yetki kaydı (§4)."
+   },
+   {
+    "title": "RFC 7505 – A \"Null MX\" No Service Resource Record",
+    "url": "https://www.rfc-editor.org/rfc/rfc7505",
+    "note": "E-posta almayan alan adı için “MX 0 .” kaydı."
+   },
+   {
+    "title": "GOV.UK – Protect domains that don't send email",
+    "url": "https://www.gov.uk/guidance/protect-domains-that-dont-send-email",
+    "note": "Gönderim yapmayan alan adları için SPF, DMARC, boş DKIM anahtarı ve Null MX kayıtları."
+   },
+   {
+    "title": "Google – Email sender guidelines",
+    "url": "https://support.google.com/mail/answer/81126",
+    "note": "Günde 5.000+ gönderen için SPF, DKIM, DMARC, hizalama, tek tıkla abonelikten çıkma ve spam oranı şartları."
+   },
+   {
+    "title": "Yahoo – Sender Best Practices",
+    "url": "https://senders.yahooinc.com/best-practices/",
+    "note": "Toplu gönderici şartları: SPF, DKIM, en az p=none DMARC, tek tıkla abonelikten çıkma."
+   }
   ]
  },
  "recommend_add": [
@@ -21286,7 +21528,8 @@
   "parca_z_q1.py",
   "parca_z_q2.py",
   "parca_z_q3.py",
-  "parca_z_q4.py"
+  "parca_z_q4.py",
+  "parca_z_q5.py"
  ],
  "field_set": [
   {

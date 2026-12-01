@@ -51,3 +51,28 @@
 [data-theme="dark"] .xrList .xrN{color:#f3c96b}
 [data-theme="dark"] .xrDlg{background:#1c1a15;color:#ece6d6;border-color:#6b5420}
 [data-theme="dark"] .xrRows{border-color:#4a3c1a}
+/* 2026-12-01: birden çok not ve biçimli metin düzenleyicisi */
+.fnNote{display:flex;flex-direction:column;gap:6px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed #ecd9a3}
+.fnNote:last-of-type{border-bottom:0;margin-bottom:4px}
+.fnBar{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fnBar button{min-height:30px;padding:3px 9px;border:1px solid #e6cf92;border-radius:7px;background:#fff;color:#5c3d00;font:inherit;font-size:12.5px;cursor:pointer}
+.fnBar button:hover{background:#fff3d1;border-color:#c48a12}
+.fnBar button:focus-visible{outline:2px solid #b7791f;outline-offset:1px}
+.fnBar .fnNo{margin-left:auto;font-size:12px;font-weight:700;color:#9a6a12}
+.fnBar .fnDel{color:#9b2c1f;border-color:#efc6bd}
+.fnBar .fnNo:empty+.fnDel{margin-left:auto}
+.fnRich{display:block;width:100%;max-width:none;min-height:76px;padding:9px 11px;background:#fff;border:1px solid #e6cf92;border-radius:9px;line-height:1.5;font-size:14px;overflow-wrap:anywhere;cursor:text}
+.fnRich:focus{border-color:#c48a12;outline:2px solid #f3d58a;outline-offset:0}
+.fnRich:empty::before{content:attr(data-ph);color:#a08a5a;pointer-events:none}
+.fnRich ul,.fnRich ol{margin:4px 0;padding-left:22px}
+.fnRich a{color:#1d4ed8;text-decoration:underline}
+.fnFoot{display:flex;gap:10px;align-items:center;margin:2px 0 0}
+.fnAddN{font-size:13px;font-weight:600}
+[data-theme="dark"] .fnNote{border-color:#5a4719}
+[data-theme="dark"] .fnBar button{background:#1f1a0e;border-color:#6b5420;color:#f3d59a}
+[data-theme="dark"] .fnBar button:hover{background:#342a14}
+[data-theme="dark"] .fnBar .fnDel{color:#ffb4a6;border-color:#6b3a30}
+[data-theme="dark"] .fnBar .fnNo{color:#c9a65a}
+[data-theme="dark"] .fnRich{background:#1f1a0e;border-color:#6b5420;color:var(--text)}
+[data-theme="dark"] .fnRich:empty::before{color:#8a7650}
+[data-theme="dark"] .fnRich a{color:#8ab4ff}
