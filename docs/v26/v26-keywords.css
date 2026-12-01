@@ -18,3 +18,10 @@
 .kwNote{font-size:12.5px;color:var(--muted);margin:0}
 @container (max-width:760px){.kwHead{display:none}.kwRow{grid-template-columns:repeat(3,minmax(0,1fr)) 32px;padding:8px 0;border-top:1px solid var(--line,#e6e9ef)}.kwRow>input:nth-child(1){grid-column:1/3;grid-row:1}.kwRow>input:nth-child(2){grid-column:3;grid-row:1}.kwRow>.idmX{grid-column:4;grid-row:1}.kwRow>select{grid-row:2}}
 @container (max-width:420px){.kwRow{grid-template-columns:1fr 1fr 32px}.kwRow>input:nth-child(1){grid-column:1/3}.kwRow>input:nth-child(2){grid-column:1/3;grid-row:2}.kwRow>.idmX{grid-column:3}.kwRow>select{grid-row:auto}.kwRow>select:last-of-type{grid-column:1/3}}
+/* Ürün / Hizmet Listesi'nde hedef anahtar kelimeler */
+.svcBox{max-width:1100px}
+.field[data-field-id="oc_services"] .svcHead,.field[data-field-id="oc_services"] .svcRow{grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) minmax(200px,1.5fr) 40px;grid-template-areas:"nm ur kw del" "wr wr wr wr"}
+.svcKw{grid-area:kw}
+.svcKwNote{margin:0;font-size:12.5px;color:var(--muted)}
+@container (max-width:799px){.field[data-field-id="oc_services"] .svcHead{display:none}.field[data-field-id="oc_services"] .svcL{display:block}.field[data-field-id="oc_services"] .svcRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"nm ur del" "kw kw del" "wr wr wr";padding:10px;border:1px solid var(--line,#e3e6ea);border-radius:12px}.field[data-field-id="oc_services"] .svcDel{margin-top:20px}}
+@container (max-width:479px){.field[data-field-id="oc_services"] .svcRow{grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"nm del" "ur del" "kw kw" "wr wr"}}

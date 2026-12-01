@@ -21737,6 +21737,36 @@
      }
     }
    }
+  },
+  {
+   "field": "member_password_min",
+   "set": {
+    "explanation": "Parolanın en az kaç karakter olacağını belirler. Güncel güvenlik önerilerinde uzunluk, karmaşık karakter kurallarından daha etkilidir; uzun ama akılda kalan parola cümleleri (ör. “mavi kedi sabah kahvesi”) desteklenmelidir. NIST SP 800-63B-4: parola tek giriş yöntemiyse en az 15, iki adımlı doğrulamanın parçasıysa en az 8 karakter.",
+    "example": "Kayıt formundaki parola alanının altında “En az 15 karakter. Akılda kalan bir cümle kullanabilirsiniz.” yazar.",
+    "options": [
+     {
+      "value": "8",
+      "label": "8 karakter",
+      "explanation": "Kabul edilebilir en düşük sınırdır. Yalnız iki adımlı doğrulama da kullanılıyorsa veya hesapta önemli veri yoksa yeterlidir.",
+      "scenario": "İkinci adım doğrulamanın da kullanıldığı veya hesapta önemli veri bulunmayan düşük riskli siteler için.",
+      "example": "Bir mahalle kütüphanesi sitesinde 8 karakterden kısa parola girilince alanın altında “En az 8 karakter” uyarısı çıkar."
+     },
+     {
+      "value": "12",
+      "label": "12 karakter",
+      "explanation": "8 ile 15 arasında bir ara sınırdır; iki adımlı doğrulama da kullanılıyorsa yeterlidir, parola tek koruma ise NIST'in en az 15 karakter önerisinin altında kalır.",
+      "scenario": "İki adımlı doğrulamanın zorunlu olduğu ve kullanıcının uzun parolaya alışık olmadığı üyelik siteleri için.",
+      "example": "Bir e-ticaret sitesinde “Yazlık-Ev-Bodrum” gibi 12 karakterden uzun parolalar kabul edilir, “Parola123” reddedilir."
+     },
+     {
+      "value": "15",
+      "label": "15 karakter (önerilen)",
+      "explanation": "Parola tek giriş yöntemiyse güncel NIST önerisi bu sınırdır (SP 800-63B-4); uzun parola cümleleriyle kullanıcıyı zorlamadan deneme-yanılma saldırılarına karşı güçlü koruma sağlar.",
+      "scenario": "Müşteri bilgisi, sipariş geçmişi, ödeme, sağlık veya hassas kişisel veri barındıran üyelik siteleri ve parolanın tek koruma olduğu portallar için.",
+      "example": "Bir sağlık danışmanlığı portalında hasta “mavi kedi sabah kahvesi” gibi uzun bir parola cümlesi belirler."
+     }
+    ]
+   }
   }
  ]
 }

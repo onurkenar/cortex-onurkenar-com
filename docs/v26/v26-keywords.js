@@ -66,5 +66,31 @@ function summary(){let L=parse(state[FID]);if(!L.some(r=>r.g))return "";return "
 const _rule=rule;rule=function(f){let r=_rule.apply(this,arguments);if(!r||!f||f.id!==FID)return r;let s=summary();return s?r.replace(/\s*$/,"")+" "+s:r};
 const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);try{mount()}catch(e){}return r};
 const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);if(id===FID)try{mount()}catch(e){}return r};
-window.KW={parse,line,join,groups,summary,mount};
+/* --- Ürün / Hizmet Listesi'nde hedef anahtar kelimeler (2026-12-01, kullanıcı isteği: "1.3.5 Ürün / Hizmet Listesi'nde de hedef anahtar
+   kelimeler olmalı"). Her kalem satırına "Hedef anahtar kelimeler" hücresi (virgülle); tek kaynak yine Hedef Sorgular: yazılanlar o kalemin
+   ürün / hizmet grubuna yazılır (yeni kelimenin hedef sayfası kalemin adresi; var olan kelimenin niyet / önceliği korunur, başka gruptaki aynı
+   kelime bu gruba taşınır, listeden çıkan silinir). Kalem adı değişince grup da yeni adı alır. Ürün / hizmet değerinin biçimi değişmez. --- */
+function prodKws(name){return parse(state[FID]).filter(r=>r.g==="product"&&r.p===name).map(r=>r.k)}
+function setProd(name,list,url){let L=parse(state[FID]),seen=new Set(),keep=[];list=list.map(x=>x.replace(/\|/g,"/").replace(/\s+/g," ").trim()).filter(x=>{let n=norm(x);if(!x||seen.has(n))return false;seen.add(n);return true});
+ let mine=L.filter(r=>r.g==="product"&&r.p===name),rest=L.filter(r=>!(r.g==="product"&&r.p===name));
+ let rows=list.map(k=>{let n=norm(k),m=mine.find(r=>norm(r.k)===n);if(m)return m;let o=rest.find(r=>norm(r.k)===n);if(o){rest.splice(rest.indexOf(o),1);o.g="product";o.p=name;if(!o.u&&url)o.u=url;return o}return {k,u:url||"",n:"",o:"",g:"product",p:name}});
+ let firstIdx=L.findIndex(r=>r.g==="product"&&r.p===name),out=rest.slice();if(firstIdx<0)out=out.concat(rows);else{let pos=L.slice(0,firstIdx).filter(r=>rest.includes(r)).length;out.splice(pos,0,...rows)}
+ let t=join(out);if(t)state[FID]=t;else delete state[FID];KW_DRAFT=null}
+function svcDeco(){let el=document.querySelector('.field[data-field-id="oc_services"] .svcBox');if(!el)return;let hd=el.querySelector(".svcHead");if(hd&&!hd.querySelector(".svcKwH"))hd.insertAdjacentHTML("beforeend",'<span class="svcKwH">Hedef anahtar kelimeler</span>');
+ el.querySelectorAll(".svcRow").forEach((r,i)=>{if(r.querySelector(".svcKw"))return;let nm=r.querySelector(".svcName").value.trim();
+  r.querySelector(".svcCU").insertAdjacentHTML("afterend",`<label class="svcCell svcKw"><span class="svcL" aria-hidden="true">Hedef anahtar kelimeler</span><input class="control svcKwIn" type="text" autocomplete="off" aria-label="Kalem ${i+1}: hedef anahtar kelimeler (virgülle ayırın)" placeholder="${i?"virgülle ayırın":"Örn. implant tedavisi, implant fiyatları"}" value="${E2(nm?prodKws(nm).join(", "):"")}"></label>`)});
+ if(!el.querySelector(".svcKwNote"))el.querySelector(".svcAdd").insertAdjacentHTML("afterend",`<p class="svcKwNote">Hedef anahtar kelimeler Ortak Bilgiler › <button type="button" class="linkBtn" onclick="goToField('oc_search','oc_keywords')">Hedef Sorgular</button>'daki o ürün / hizmetin grubuna yazılır; niyet, öncelik ve hedef sayfayı orada düzenleyebilirsiniz.</p>`)}
+let KT=null;
+document.addEventListener("input",e=>{let x=e.target;if(!x.classList||!x.classList.contains("svcKwIn"))return;if(!requireProject()){x.value="";return}let row=x.closest(".svcRow"),nm=row.querySelector(".svcName").value.replace(/\|/g,"/").trim(),url=row.querySelector(".svcUrl").value.trim();
+ clearTimeout(KT);KT=setTimeout(()=>{if(!nm)return;setProd(nm,x.value.split(/[,;\n]+/),url);save();renderRules();renderProgress();let f=FI.oc_services;if(f)refreshRule(f)},450)});
+/* kalem adı değişince grubun adı da değişir */
+const _svcSave=svcSave;svcSave=function(id,b){let old=id==="oc_services"?svcParse(state.oc_services).map(w=>w.name.trim()):null,r=_svcSave.apply(this,arguments);
+ if(old){let nw=svcRead(b).map(w=>svcClean(w.name));if(nw.length===old.length){let d=nw.map((n,i)=>[old[i],n]).filter(([o,n])=>o&&n&&o!==n);if(d.length===1){let [o,n]=d[0],L=parse(state[FID]),ch=0;L.forEach(r=>{if(r.g==="product"&&r.p===o){r.p=n;ch++}});if(ch){state[FID]=join(L);KW_DRAFT=null;save();renderRules()}}}}return r};
+const _svcAdd=svcAdd;svcAdd=function(){let r=_svcAdd.apply(this,arguments);try{svcDeco()}catch(e){}return r};
+const _rf3=renderFields;renderFields=function(){let r=_rf3.apply(this,arguments);try{svcDeco()}catch(e){}return r};
+const _rfd3=refreshField;refreshField=function(id){let r=_rfd3.apply(this,arguments);if(id==="oc_services")try{svcDeco()}catch(e){}return r};
+/* Ürün / Hizmet Listesi kuralına kalemlerin hedef anahtar kelimeleri */
+const _rule2=rule;rule=function(f){let r=_rule2.apply(this,arguments);if(!r||!f||f.id!=="oc_services")return r;let P=svcParse(state.oc_services).map(w=>w.name.trim()).filter(Boolean),T=P.map(p=>[p,prodKws(p)]).filter(x=>x[1].length);
+ return T.length?r.replace(/\s*$/,"")+" Kalemlerin hedef anahtar kelimeleri: "+T.map(([p,k])=>p+" — "+k.join(", ")).join("; ")+".":r};
+window.KW={parse,line,join,groups,summary,mount,prodKws,setProd,svcDeco};
 })();
