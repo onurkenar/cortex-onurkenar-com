@@ -40,3 +40,33 @@
 [data-theme="dark"] .mrItem.on{background:#132119;border-color:#2f6b40}
 [data-theme="dark"] .mrWhy{color:#c7ccd4}
 [data-theme="dark"] .mrHead h3 span{background:#3d5bbd}
+/* Dışa Aktar kartında MCP önerisi (2026-12-01) */
+.dlxMr{margin:14px 0 4px;padding:0 16px 14px}
+.dlxMr>summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14.5px}
+.dlxMrN{display:inline-block;min-width:22px;margin-left:4px;padding:0 7px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.dlxMrT{margin-left:8px;padding:1px 8px;border-radius:999px;background:#e1e8fb;color:#1f3a8a;font-size:12px;font-weight:650}
+.dlxMrP{margin:0 0 10px;font-size:13px;line-height:1.5;color:#4a5160}
+.dlxMrP code{font-family:inherit;font-weight:650}
+[data-theme="dark"] .dlxMrT{background:#22305a;color:#c9d5fb}
+[data-theme="dark"] .dlxMrP{color:#a2a8b0}
+/* Üst şeritte MCP önerileri düğmesi ve listesi (2026-12-01) — Çelişkiler menüsünün grCf* sınıflarını kullanır */
+.mrHBtn{background:#eef2ff!important;border-color:#b9c6f0!important;color:#1f3a8a!important;font-weight:650;white-space:nowrap}
+.mrHBtn .mrHN{display:inline-block;min-width:20px;margin-left:2px;padding:0 6px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.mrHBtn.done{background:#eefaf1!important;border-color:#a7d8b5!important;color:#1a6b35!important}
+.mrHBtn .mrHOk{margin-left:2px;font-weight:800}
+.mrMIntro{margin:0;padding:10px 14px 4px;font-size:13px;line-height:1.45;color:var(--muted,#4a5059)}
+.mrMIntro code{font-family:inherit;font-weight:650}
+.mrMenu .grCfK.mrK{background:#e1e8fb;color:#1f3a8a}
+.mrMenu .grCfK.mrK.on{background:#e3f5e8;color:#1a6b35}
+.mrMenu .mrMName{font-weight:700;font-size:14px}
+.mrMenu .mrMVend{font-weight:500;font-size:12.5px;color:var(--muted,#5a616b)}
+.mrMFoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:10px 14px 14px;border-top:1px solid var(--border,#eceef1);font-size:13px;color:var(--muted,#4a5059)}
+[data-theme="dark"] .mrHBtn{background:#18213a!important;border-color:#3d5394!important;color:#c9d5fb!important}
+[data-theme="dark"] .mrHBtn.done{background:#132119!important;border-color:#2f6b40!important;color:#8fe0a6!important}
+[data-theme="dark"] .mrMenu .grCfK.mrK{background:#22305a;color:#c9d5fb}
+[data-theme="dark"] .mrMenu .grCfK.mrK.on{background:#163322;color:#8fe0a6}
+/* 1400 px altında ve 1501–1699 px arasında (orada üst şeritte uygulama adı da görünür) yalnız simge + sayı; düğme görünürken sürüm bilgisi (v26-version) kalan alana sığar — üst şerit iki satıra kırılmasın diye
+   (kırılma daralmadan önce olduğu için flex-basis 0; uzun tarih satırı “…” ile kısalır, tamamı ipucunda). */
+@media (max-width:1399px),(min-width:1501px) and (max-width:1699px){.mrHBtn .mrHTxt{display:none}}
+@media (min-width:901px){header .top:has(#mrBtn:not([hidden]))>.verInfo{flex:1 1 0;overflow:hidden}}
+@media (min-width:1501px) and (max-width:1699px){header .top:has(#mrBtn:not([hidden]))>.brand{flex-basis:160px}}

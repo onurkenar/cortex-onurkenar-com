@@ -121,5 +121,64 @@ ${S.length?`<ul class="mrList">${S.map(o=>{let x=o.x,more=o.src.length-3;return 
 <div class="mrActs">${x.on?`<span class="mrOn">✓ Projede</span>`:`<button type="button" class="btn mrAddBtn" onclick="mrAdd(${q([x.id])})">Projeye ekle</button>`}${o.fids[0]&&FI[o.fids[0]]?` <button type="button" class="linkBtn" onclick="goToField(${q(FI[o.fids[0]].section)},${q(o.fids[0])})">Karara git →</button>`:""}${x.on?"":` <button type="button" class="linkBtn mrHideBtn" onclick="mrHide(${q(x.id)})">Gizle</button>`}</div></li>`}).join("")}</ul>`:""}
 <div class="mrFoot">${todo.length>1?`<button type="button" class="btn" onclick="mrAdd(${q(todo)})">Önerilenlerin hepsini projeye ekle (${todo.length})</button>`:""}${H?`<span class="mrHid">Gizlenen öneriler: ${H} <button type="button" class="linkBtn" onclick="mrUnhide()">Geri getir</button></span>`:""}</div></section>`}
 window.mrStripHtml=stripHtml;
+/* Dışa Aktar sayfası (2026-12-01, kullanıcı isteği: "dışa aktar sayfasına da MCP önerisi ekle"): seçili paketin kartında
+   "Bu paket için önerilen MCP bağlantıları" — paketin kapsamındaki kararlardan gelen öneriler (Claude Code ve Promptlar: hepsi,
+   Pazarlama: pazarlama + içerik planlama, SEO Denetimi, Google (+ google-analytics / google-ads / bigquery), Meta, Yapay Zekâ kendi alanı,
+   Claude Design: Tasarım & Arayüz bölümleri; Tam yedekte yok). Projeye ekle / Gizle / Karara git; gizlenenler yazılmaz.
+   Ajan tablosundan (.dlxAg) sonra durur. Yalnız görünüm; ekleme kullanıcının tıklamasıyla (mrAdd). */
+const DX={claude:a=>a!=="audit",prompts:()=>true,marketing:a=>a==="marketing"||a==="plan",audit:a=>a==="audit",google:a=>a==="google",meta:a=>a==="meta",ai:a=>a==="ai"};
+const DX_IDS={google:["google-analytics","google-ads","bigquery"]};
+function dxList(k){let ok=DX[k],ds=k==="design";if(!ok&&!ds)return null;
+ return mrList().filter(o=>!o.hidden&&(o.fids.some(fid=>{let f=FI[fid],s=f&&SI[f.section];if(!s)return false;return ds?(AREA(s)==="project"&&s.group==="Tasarım & Arayüz"):ok(AREA(s))})||(DX_IDS[k]||[]).includes(o.id)))}
+function dxHtml(k){let L=dxList(k);if(!L||!L.length)return "";let todo=L.filter(o=>!o.x.on).map(o=>o.id);
+ return `<details class="dlxMr mrBox" open data-k="${E(k)}"><summary>Bu paket için önerilen MCP bağlantıları <span class="dlxMrN">${L.length}</span>${todo.length?` <span class="dlxMrT">${todo.length} projeye eklenmedi</span>`:""}</summary>
+<p class="dlxMrP">Kararlarınıza göre önerilir; kendiliğinden eklenmez. Projeye eklenenler Claude Code paketindeki <code>.mcp.json</code>'a, kurallara ve talimat dosyasına yazılır.</p>
+<ul class="mrList">${L.map(o=>{let x=o.x,f0=o.fids[0]&&FI[o.fids[0]];return `<li class="mrItem${x.on?" on":""}"><div class="mrMain"><button type="button" class="mcName" onclick="mrGo(${q(x.id)})">${E(x.name)}</button><span class="mrVend">${E(x.vendor||"")}${tyName(x)?" · "+E(tyName(x)):""}</span></div>
+<p class="mrWhy"><b>Neden:</b> ${o.src.slice(0,2).map(E).join("; ")}${o.src.length>2?` <span class="mrMore">+${o.src.length-2}</span>`:""}</p>
+<div class="mrActs">${x.on?`<span class="mrOn">✓ Projede</span>`:`<button type="button" class="btn mrAddBtn" onclick="mrAdd(${q([x.id])});mrDlx(1)">Projeye ekle</button>`}${f0?` <button type="button" class="linkBtn" onclick="goToField(${q(f0.section)},${q(f0.id)})">Karara git →</button>`:""}${x.on?"":` <button type="button" class="linkBtn mrHideBtn" onclick="mrHide(${q(x.id)});mrDlx(1)">Gizle</button>`}</div></li>`}).join("")}</ul>
+${todo.length>1?`<div class="mrFoot"><button type="button" class="btn" onclick="mrAdd(${q(todo)});mrDlx(1)">Hepsini projeye ekle (${todo.length})</button></div>`:""}</details>`}
+window.mrDlx=function(force){let pg=document.getElementById("dlxPage");if(!pg)return;let c=pg.querySelector(".dlxCard"),sel=pg.querySelector(".dlxPk.on");if(!c||!sel)return;let k=sel.dataset.p,old=c.querySelector(".dlxMr");
+ if(old&&old.dataset.k===k&&!force)return;if(old)old.remove();let h=dxHtml(k);if(!h)return;let at=c.querySelector(".dlxAg")||c.querySelector(".dlxPkMiss")||c.querySelector(".dlxCardH");if(at)at.insertAdjacentHTML("afterend",h)};
+(function(){let pg=document.getElementById("dlxPage");if(!pg)return;new MutationObserver(()=>{let c=pg.querySelector(".dlxCard"),m=c&&c.querySelector(".dlxMr"),ag=c&&c.querySelector(".dlxAg");
+ if(m&&ag&&ag.compareDocumentPosition(m)&Node.DOCUMENT_POSITION_PRECEDING)ag.after(m);window.mrDlx()}).observe(pg,{childList:true,subtree:true})})();
 const _rm=renderMcp;renderMcp=function(){let r=_rm.apply(this,arguments);try{if(AG.kind==="mcp"&&!AG.mcp){let b=document.getElementById("agentsBox")||window.agentsBox,p=b&&b.querySelector(".agLead"),h=stripHtml();if(p&&h)p.insertAdjacentHTML("afterend",h)}}catch(e){console.error(e)}return r};
+})();
+
+/* Üst şeritte "MCP önerileri" (2026-12-01, kullanıcı isteği: ekran görüntüsündeki işaretli alan — üst şerit, Çelişkiler'in solu —
+   "MCP önerileri alanı ekleyelim"). #mrBtn "⇄ MCP önerileri N" (N = projeye eklenmemiş, gizlenmemiş öneri; hepsi projedeyse yeşil ✓;
+   öneri yoksa ya da proje hazır değilken gizli) → #mrMenu (Çelişkiler menüsünün grCf* sınıfları): öneri listesi (durum, ad → ayrıntı,
+   firma · bağlantı türü, risk, neden, Projeye ekle / Karara git / Gizle), "Önerilenlerin hepsini projeye ekle", gizlenenleri geri getir,
+   "Bütün MCP bağlantılarını gör". Kendiliğinden ekleme yok; ekleme mrAdd → mcSet. Yalnız görünüm (gizleme state.mcpRecOff'a yazar). */
+(function(){
+if(window.MR_HB)return;window.MR_HB=1;
+const ok=()=>typeof projectReady!=="function"||projectReady();
+const q=v=>E(JSON.stringify(v));
+const tyName=x=>{try{return mcType(x.conn.type)[1]}catch(e){return ""}};
+function data(){let L=ok()?mrList():[],S=L.filter(o=>!o.hidden);S.sort((a,b)=>(a.x.on-b.x.on)||b.src.length-a.src.length||a.x.name.localeCompare(b.x.name,"tr"));
+ return {S,H:L.length-S.length,todo:S.filter(o=>!o.x.on).map(o=>o.id)}}
+function btn(){let bt=document.getElementById("mrBtn"),acts=document.querySelector("header .actions");if(!acts)return null;
+ if(!bt){acts.insertAdjacentHTML("afterbegin",`<button class="btn mrHBtn" id="mrBtn" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="mrMenu" onclick="mrToggle()"></button>`);bt=document.getElementById("mrBtn")}
+ let nx=document.getElementById("naBtn")||document.getElementById("grCfBtn");if(nx&&nx.parentNode===acts&&bt.nextElementSibling!==nx)acts.insertBefore(bt,nx);return bt}
+function menuHtml(D){let {S,H,todo}=D;
+ let h=`<div class="grCfHead"><b>MCP önerileri (${S.length})</b><button type="button" class="grCfX" aria-label="Kapat" onclick="mrClose()">✕</button></div>
+<p class="mrMIntro">Verdiğiniz kararlardan ve Hizmet Kaydı'ndan türetilir; hiçbir MCP kendiliğinden projeye eklenmez. Eklediğiniz MCP'ler Proje Kuralları'na, Claude promptuna ve <code>.mcp.json</code>'a girer. Eklemeden önce ayrıntıdaki risk ve bağlantı notlarını okuyun.${todo.length>1?` <button type="button" class="linkBtn" onclick="mrAdd(${q(todo)})">Önerilenlerin hepsini projeye ekle (${todo.length})</button>`:""}</p>`;
+ if(S.length)h+=`<ol class="grCfList mrMList">${S.map(o=>{let x=o.x,f0=o.fids[0]&&FI[o.fids[0]],r=x.guide&&x.guide.risk;
+  return `<li><span class="grCfK mrK${x.on?" on":""}">${x.on?"✓ Projede":"Önerildi"}</span><b><button type="button" class="linkBtn mrMName" onclick="mrClose();mrGo(${q(x.id)})">${E(x.name)}</button> <span class="mrMVend">${E(x.vendor||"")}${tyName(x)?" · "+E(tyName(x)):""}${r?` · Risk: ${E(MC_RISK[r]||r)}`:""}</span></b>
+<p>Neden: ${o.src.slice(0,2).map(E).join("; ")}${o.src.length>2?` <span class="mrMore">+${o.src.length-2} karar daha</span>`:""}</p>${x.on?"":`<button type="button" class="linkBtn" onclick="mrAdd(${q([x.id])})">Projeye ekle</button> `}${f0?`<button type="button" class="linkBtn" onclick="mrClose();goToField(${q(f0.section)},${q(f0.id)})">Karara git →</button> `:""}${x.on?"":`<button type="button" class="linkBtn mrMHide" onclick="mrHide(${q(x.id)})">Gizle</button>`}</li>`}).join("")}</ol>`;
+ h+=`<div class="mrMFoot">${H?`<span>Gizlenen öneriler: ${H} <button type="button" class="linkBtn" onclick="mrUnhide()">Geri getir</button></span>`:""}<button type="button" class="linkBtn" onclick="mrClose();mrAll()">Bütün MCP bağlantılarını gör →</button></div>`;
+ return h}
+let T=0;function sync(){T=0;let bt=btn();if(!bt)return;let D=data(),n=D.todo.length,all=D.S.length;bt.hidden=!all&&!D.H;bt.classList.toggle("done",!n&&all>0);
+ bt.innerHTML=`⇄ <span class="mrHTxt">MCP önerileri</span> ${n?`<span class="mrHN">${n}</span>`:all?`<span class="mrHOk">✓</span>`:""}`;
+ bt.title=n?n+" MCP önerisi projeye eklenmedi (toplam "+all+" öneri)":all?"Önerilen "+all+" MCP'nin hepsi projede":"Gizlenen MCP önerileri: "+D.H;
+ let m=document.getElementById("mrMenu");if(m&&!m.hidden){if(bt.hidden)mrClose();else m.innerHTML=menuHtml(D)}}
+const later=()=>{if(!T)T=requestAnimationFrame(sync)};window.mrSync=sync;
+window.mrAll=function(){if(typeof showPage==="function")showPage("agents");AG.kind="mcp";AG.mcp="";AG.edit=null;AG.dept="";renderAgents();window.scrollTo(0,0)};
+window.mrToggle=function(){let m=document.getElementById("mrMenu");if(m&&!m.hidden)return mrClose();
+ if(!m){document.body.insertAdjacentHTML("beforeend",`<div id="mrMenu" class="grCfMenu mrMenu" role="dialog" aria-label="MCP önerileri" hidden></div>`);m=document.getElementById("mrMenu")}
+ m.innerHTML=menuHtml(data());m.hidden=false;let bt=document.getElementById("mrBtn"),r=bt.getBoundingClientRect();m.style.top=(r.bottom+8)+"px";m.style.right=Math.max(8,innerWidth-r.right)+"px";bt.setAttribute("aria-expanded","true");m.querySelector("button")?.focus()};
+window.mrClose=function(){let m=document.getElementById("mrMenu");if(m)m.hidden=true;let bt=document.getElementById("mrBtn");if(bt)bt.setAttribute("aria-expanded","false")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){let m=document.getElementById("mrMenu");if(m&&!m.hidden){mrClose();document.getElementById("mrBtn")?.focus()}}});
+document.addEventListener("click",e=>{let m=document.getElementById("mrMenu");if(m&&!m.hidden&&!m.contains(e.target)&&!e.target.closest("#mrBtn"))mrClose()});
+["renderProgress","renderRules","renderAgents"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let r=o.apply(this,arguments);later();return r}});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",later);else later();
 })();
