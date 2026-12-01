@@ -389,6 +389,10 @@ Plan: [PAZARLAMA-PLANI.md](PAZARLAMA-PLANI.md) (kullanıcı kararları: A + B ·
 - [ ] Şablonun huni alanı yalnız F / D / K; AIDA / TOFU seçiminde eşleme yalnız uyarı olarak veriliyor.
 - [ ] Workland planı (ayrı proje) Google Ads'te günlük bütçeyi iş günü sayısına bölüyor (`ads.butceTakvim`); Google'ın 1 Haziran 2026 bütçe hızı değişikliğiyle aylık hedef ~%38 aşılabilir — o projede gözden geçirilmeli.
 
+### MCP önerileri
+- [x] **Kararlara göre MCP önerisi** (2026-12-01, kullanıcı kararı: otomatik ekleme değil, öneri): karar notu + MCP Bağlantıları şeridi, `docs/v26/v26-mcp-rec.js`. Ayrıntı CLAUDE.md › MCP Bağlantıları.
+- [ ] Eşlenemeyen kararlar: Meta / LinkedIn / Pinterest / X reklam ve sosyal kararlarının katalogda MCP karşılığı yok (TikTok for Business dışında); iyzico, PayTR, Netgsm gibi yerel sağlayıcıların da yok. Katalog güncellenince `MR` tablosu gözden geçirilmeli.
+
 ## Kullanıcı kararı bekleyenler
 
 1. **Yanlış stile bağlı kopya görseller.** Neobrutalism, Brutalism'in görsellerini; Y2K ve Pixel Art, Vintage'ın görsellerini (etiketler de aynı); Flat 2.0, Flat Design'ın görsellerini gösteriyor. Editorial'ın 3. görseli Swiss Style'ın 3.'süyle aynı. Seçenekler: (a) kopyaları şematiğe çevir, (b) görselleri koru ve kaynağı dürüstçe etiketle, (c) `Web_Tasarimi_Donusum_ve_Marka_Stratejileri_Guncel.pptx` sağlanırsa doğru görselleri yeniden çıkar.

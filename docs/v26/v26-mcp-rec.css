@@ -1,0 +1,42 @@
+/* Kararlara göre MCP önerisi (2026-12-01) — karar notu (.mrNote) ve MCP Bağlantıları şeridi (.mrBox) */
+.mrNote{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid #cfd9f2;border-radius:12px;background:#f4f7ff;font-size:13.5px;line-height:1.45}
+.mrNote .mrIco{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#e1e8fb;color:#2f4fa6;display:grid;place-items:center;font-weight:700}
+.mrNote .mrBody{min-width:0;flex:1}
+.mrNote b{color:#1f3470}
+.mrSub{color:#5b6478;font-size:12px;margin-left:4px}
+.mrChips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.mrChips li{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mrName{font-weight:650}
+.mrTy{font-size:11.5px;color:#5b6478;border:1px solid #d8deeb;border-radius:999px;padding:0 7px;line-height:19px;background:#fff}
+.mrAddBtn{font:inherit;font-size:12.5px;font-weight:650;padding:3px 10px;border-radius:8px;border:1px solid #9fb3e6;background:#fff;color:#1f3a8a;cursor:pointer}
+.mrAddBtn:hover{background:#e9effd}
+.mrAddBtn:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
+.mrOn{font-size:12.5px;font-weight:650;color:#1a7f37}
+.mrBox{margin:14px 0 18px;padding:14px 16px;border:1px solid #cfd9f2;border-radius:14px;background:#f6f8ff;container-type:inline-size}
+.mrHead h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.mrHead h3 span{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:#2f4fa6;color:#fff;font-size:12px;line-height:21px;text-align:center}
+.mrHead p{margin:0 0 10px;font-size:13px;line-height:1.5;color:#4a5160;max-width:1200px}
+.mrList{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.mrItem{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #dce3f2;border-radius:12px;background:#fff}
+.mrItem.on{border-color:#a7d8b5;background:#f3fbf5}
+.mrMain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.mrMain .mcName{font-size:15px}
+.mrVend{font-size:12px;color:#5b6478}
+.mrWhy{margin:0;font-size:12.5px;line-height:1.45;color:#3d4452}
+.mrMore{color:#5b6478}
+.mrActs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:auto}
+.mrActs .btn{min-height:32px;padding:4px 12px;font-size:13px}
+.mrFoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:13px;color:#4a5160}
+.mrFoot:empty{display:none}
+[data-theme="dark"] .mrNote,[data-theme="dark"] .mrBox{background:#141b2b;border-color:#2c3a5e}
+[data-theme="dark"] .mrNote .mrIco{background:#22305a;color:#b9c8f5}
+[data-theme="dark"] .mrNote b{color:#c9d5fb}
+[data-theme="dark"] .mrSub,[data-theme="dark"] .mrVend,[data-theme="dark"] .mrMore,[data-theme="dark"] .mrHead p,[data-theme="dark"] .mrFoot{color:#a2a8b0}
+[data-theme="dark"] .mrTy{background:#1b2232;border-color:#33405f;color:#b4bccb}
+[data-theme="dark"] .mrAddBtn{background:#1b2440;border-color:#3d5394;color:#c9d5fb}
+[data-theme="dark"] .mrAddBtn:hover{background:#243058}
+[data-theme="dark"] .mrOn{color:#6fd08a}
+[data-theme="dark"] .mrItem{background:#15181c;border-color:#2a3550}
+[data-theme="dark"] .mrItem.on{background:#132119;border-color:#2f6b40}
+[data-theme="dark"] .mrWhy{color:#c7ccd4}
+[data-theme="dark"] .mrHead h3 span{background:#3d5bbd}
