@@ -15,12 +15,13 @@ var MT_RULES=[
  "Kimlikleri (veri kümesi / piksel, reklam hesabı, işletme portföyü, Sayfa, katalog, WhatsApp hesap ve telefon numarası kimlikleri) koda gömmek yerine yapılandırma dosyasından ya da ortam değişkeninden oku.",
  "Her adımın sonunda durumu yaz: yapıldı (kanıt) / kullanıcıya bırakıldı (kontrol listesi) / engel (neden). Doğrulanmamış adımı yapıldı sayma."];
 var MT_SVC={portfolio:["meta_business"],page:["meta_page"],instagram:["meta_ig"],pixel:["meta_pixel"],ads:["meta_ad_account"],catalog:["meta_catalog"],whatsapp:["meta_waba","meta_wa_phone"]};
+var MT_OPT=["meta_domain_verify","meta_app"];
 function mtOn(k){let f=FI[k];return !!f&&shown(f)&&isset(f)}
 function mtHas(k,v){let x=state[k];return mtOn(k)&&(Array.isArray(x)?x.includes(v):x===v)}
 function mtLabs(k){let f=FI[k];if(!mtOn(k))return[];let v=state[k];return (Array.isArray(v)?v:[v]).map(x=>String(lab(f,x)).replace(/\s*\(önerilen\)/g,""))}
 function mtRuleGroups(){return areaS("meta").map(s=>({s,rs:F.filter(f=>f.section===s.id&&isset(f)&&shown(f)).map(ruleAg).filter(Boolean)})).filter(g=>g.rs.length)}
 function mtPrompt(mt){return mt.length?"\n\nMETA SERVİSLERİ KURULUMU\n"+MT_HEAD+"\n"+mkRuleText(mt):""}
-function mtIds(){let f=FI.mk_ids;if(!f)return[];let v=accVal(f),sv=mtOn("mt_services")?state.mt_services:[];return f.accounts.filter(a=>Object.entries(MT_SVC).some(([s,ks])=>ks.includes(a.k)&&(sv.includes(s)||String(v[a.k]||"").trim()))).map(a=>[a.label,String(v[a.k]||"").trim()])}
+function mtIds(){let f=FI.mk_ids;if(!f)return[];let v=accVal(f),sv=mtOn("mt_services")?state.mt_services:[];return f.accounts.filter(a=>Object.entries(MT_SVC).some(([s,ks])=>ks.includes(a.k)&&(sv.includes(s)||String(v[a.k]||"").trim()))||MT_OPT.includes(a.k)&&String(v[a.k]||"").trim()).map(a=>[a.label,String(v[a.k]||"").trim()])}
 function mtSite(){return String(state.domain_name||"").trim()}
 function mtAcc(k){let f=FI.mk_accounts;return f?String(accVal(f)[k]||"").trim():""}
 function mtIssues(){let I=[],sv=mtOn("mt_services")?state.mt_services:[],ids=FI.mk_ids?accVal(FI.mk_ids):{};

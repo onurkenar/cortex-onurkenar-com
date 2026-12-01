@@ -16,6 +16,8 @@ var GG_RULES=[
  "Kimlikleri (ölçüm kimliği, kapsayıcı kimliği, dönüşüm kimliği ve etiketi, Merchant Center kimliği) koda gömmek yerine yapılandırma dosyasından ya da ortam değişkeninden oku; test ortamı canlı mülke veri göndermez.",
  "Her adımın sonunda durumu yaz: yapıldı (kanıt) / kullanıcıya bırakıldı (kontrol listesi) / engel (neden). Doğrulanmamış adımı yapıldı sayma."];
 var GG_SVC={ga4:["ga4","ga4_property"],gtm:["gtm"],gsc:["search_console"],ads:["gads_customer","gads_conversion","gads_conv_labels"],merchant:["merchant"]};
+/* İsteğe bağlı Google kimlikleri (2026-12-01): eksik uyarısı vermez, doluysa talimattaki kimlik listesine girer. */
+var GG_OPT=["google_tag","sgtm_url","ga_account","ga4_stream","gsc_verify","gads_manager","gbp_place"];
 function ggOn(k){let f=FI[k];return !!f&&shown(f)&&isset(f)}
 function ggHas(k,v){let x=state[k];return ggOn(k)&&(Array.isArray(x)?x.includes(v):x===v)}
 function ggLabs(k){let f=FI[k];if(!ggOn(k))return[];let v=state[k];return (Array.isArray(v)?v:[v]).map(x=>String(lab(f,x)).replace(/\s*\(önerilen\)/g,""))}
@@ -23,7 +25,7 @@ function ggRuleGroups(){return areaS("google").map(s=>({s,rs:F.filter(f=>f.secti
 function ggPrompt(gg){return gg.length?"\n\nGOOGLE SERVİSLERİ KURULUMU\n"+GG_HEAD+"\n"+mkRuleText(gg):""}
 /* Dönüşüm etiketleri yalnız Google Ads dönüşüm etiketiyle ölçümde gerekir (2026-11-23) */
 function ggSkip(k,v){return k==="gads_conv_labels"&&ggOn("gg_ads_conv")&&["ga4","offline"].includes(state.gg_ads_conv)&&!String((v||{})[k]||"").trim()}
-function ggIds(){let f=FI.mk_ids;if(!f)return[];let v=accVal(f),sv=state.gg_services||[];return f.accounts.filter(a=>!ggSkip(a.k,v)&&Object.entries(GG_SVC).some(([s,ks])=>ks.includes(a.k)&&(sv.includes(s)||String(v[a.k]||"").trim()))).map(a=>[a.label,String(v[a.k]||"").trim()])}
+function ggIds(){let f=FI.mk_ids;if(!f)return[];let v=accVal(f),sv=state.gg_services||[];return f.accounts.filter(a=>!ggSkip(a.k,v)&&Object.entries(GG_SVC).some(([s,ks])=>ks.includes(a.k)&&(sv.includes(s)||String(v[a.k]||"").trim()))||GG_OPT.includes(a.k)&&String(v[a.k]||"").trim()).map(a=>[a.label,String(v[a.k]||"").trim()])}
 function ggSite(){return String(state.domain_name||"").trim()}
 function ggIssues(){let I=[],sv=ggOn("gg_services")?state.gg_services:[],ids=FI.mk_ids?accVal(FI.mk_ids):{};
  if(!sv.length){I.push(`Kurulacak servis seçilmedi — ${auLink("gg_services")}.`);return I}

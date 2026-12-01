@@ -14508,6 +14508,415 @@
      ]
     }
    ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "gads_customer",
+   "rows": [
+    {
+     "k": "gads_manager",
+     "label": "Google Ads — yönetici hesabı (MCC) kimliği",
+     "ph": "123-456-7890",
+     "re": "^\\d{3}-?\\d{3}-?\\d{4}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "google"
+       ]
+      },
+      {
+       "field": "gg_services",
+       "in": [
+        "ads"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "ga_account",
+   "rows": [
+    {
+     "k": "ga4_stream",
+     "label": "Google Analytics 4 — web veri akışı kimliği",
+     "ph": "1234567890",
+     "re": "^\\d{4,15}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "analytics_tool",
+       "in": [
+        "GA4"
+       ]
+      },
+      {
+       "field": "gg_services",
+       "in": [
+        "ga4"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "gtm",
+   "rows": [
+    {
+     "k": "google_tag",
+     "label": "Google etiketi kimliği (GT- ile başlayan)",
+     "ph": "GT-ABCD1234",
+     "re": "^GT-[A-Za-z0-9]{4,20}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "analytics_tool",
+       "in": [
+        "GTM",
+        "GA4"
+       ]
+      },
+      {
+       "field": "gg_services",
+       "in": [
+        "gtm",
+        "ga4",
+        "ads"
+       ]
+      },
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "google"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "sgtm_url",
+     "label": "Sunucu taraflı Tag Manager — etiketleme sunucusu adresi",
+     "ph": "https://metrics.example.com",
+     "opt": true,
+     "when": [
+      {
+       "field": "gg_gtm_method",
+       "in": [
+        "server"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "search_console",
+   "rows": [
+    {
+     "k": "gsc_verify",
+     "label": "Search Console — HTML etiketi doğrulama değeri (google-site-verification)",
+     "ph": "AbCdEf123_ghIJkl456-mnOPqr789stUVwx0yz12345",
+     "re": "^[A-Za-z0-9_-]{10,100}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "analytics_tool",
+       "in": [
+        "Search Console"
+       ]
+      },
+      {
+       "field": "gg_services",
+       "in": [
+        "gsc"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "merchant",
+   "rows": [
+    {
+     "k": "gbp_place",
+     "label": "Google İşletme Profili — Place ID",
+     "ph": "ChIJgUbEo8cfqokR5lP9_Wh_DaM",
+     "re": "^[A-Za-z0-9_-]{10,400}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "gg_services",
+       "in": [
+        "gbp"
+       ]
+      },
+      {
+       "field": "gbp",
+       "in": [
+        true
+       ]
+      },
+      {
+       "field": "local_seo",
+       "in": [
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "meta_domain_verify",
+   "rows": [
+    {
+     "k": "meta_app",
+     "label": "Meta uygulama kimliği (App ID)",
+     "ph": "1234567890123456",
+     "re": "^\\d{6,20}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mt_ig_api",
+       "in": [
+        "ig_login",
+        "fb_login"
+       ]
+      },
+      {
+       "field": "mt_wa_platform",
+       "in": [
+        "cloud_direct"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "ms_uet",
+   "rows": [
+    {
+     "k": "ms_ads_account",
+     "label": "Microsoft Ads — hesap kimliği ya da hesap numarası",
+     "ph": "123456789 ya da F1234567",
+     "re": "^(?:\\d{4,20}|[A-Za-z0-9]{8})$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "microsoft"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "ms_ads_customer",
+     "label": "Microsoft Ads — müşteri kimliği ya da müşteri numarası",
+     "ph": "123456789 ya da AB12345678",
+     "re": "^(?:\\d{4,20}|[A-Za-z0-9]{10})$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "microsoft"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "ms_merchant",
+     "label": "Microsoft Merchant Center — mağaza kimliği",
+     "ph": "123456",
+     "re": "^\\d{3,20}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "yz_microsoft",
+       "in": [
+        "mmc"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "bing_verify",
+     "label": "Bing Webmaster Tools — doğrulama değeri (msvalidate.01)",
+     "ph": "0123456789ABCDEF0123456789ABCDEF",
+     "re": "^[A-Fa-f0-9]{32}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "yz_microsoft",
+       "in": [
+        "bwt"
+       ]
+      },
+      {
+       "field": "yz_services",
+       "in": [
+        "microsoft"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "indexnow_key",
+     "label": "IndexNow — anahtar (sitenin kökündeki <anahtar>.txt dosyası)",
+     "ph": "132a8a1aeadf57aae677f8f0770b1f59",
+     "re": "^[A-Za-z0-9-]{8,128}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "yz_microsoft",
+       "in": [
+        "indexnow",
+        "indexnow_key"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "pinterest_ad_account",
+   "rows": [
+    {
+     "k": "pinterest_verify",
+     "label": "Pinterest — alan adı doğrulama değeri (p:domain_verify)",
+     "ph": "0123456789abcdef0123456789abcdef",
+     "re": "^[A-Za-z0-9_-]{10,64}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mk_platforms",
+       "in": [
+        "pinterest"
+       ]
+      },
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "pinterest"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "field": "mk_ids",
+   "after": "cf_beacon",
+   "rows": [
+    {
+     "k": "yandex_metrica",
+     "label": "Yandex Metrica — sayaç kimliği",
+     "ph": "12345678",
+     "re": "^\\d{4,12}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "analytics_tool",
+       "in": [
+        "Other"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "yandex_verify",
+     "label": "Yandex Webmaster — doğrulama değeri (yandex-verification)",
+     "ph": "a1b2c3d4e5f6a7b8",
+     "re": "^[A-Za-z0-9_-]{8,64}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "analytics_tool",
+       "in": [
+        "Other"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "amazon_seller",
+     "label": "Amazon — satıcı kimliği (Merchant Token)",
+     "ph": "A1B2C3D4E5F6G7",
+     "re": "^[A-Za-z0-9]{8,20}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mk_amz_sell",
+       "in": [
+        "yes"
+       ]
+      },
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "amazon"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "amazon_ads_profile",
+     "label": "Amazon Ads — reklam profili kimliği (Profile ID)",
+     "ph": "1234567890123456",
+     "re": "^\\d{4,20}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "amazon"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "trendyol_seller",
+     "label": "Trendyol — satıcı kimliği (Seller ID)",
+     "ph": "123456",
+     "re": "^\\d{2,15}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "trendyol"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "hepsiburada_merchant",
+     "label": "Hepsiburada — mağaza kimliği (Merchant ID)",
+     "ph": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+     "re": "^[A-Za-z0-9-]{4,40}$",
+     "opt": true,
+     "when": [
+      {
+       "field": "mk_ads_channels",
+       "in": [
+        "hepsiburada"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "templateFormats": {

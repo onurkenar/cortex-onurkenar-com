@@ -105,6 +105,9 @@ function dmUse(){let ch=sv("mk_ads_channels")||[],an=sv("analytics_tool")||[],gs
 function dmGtmCode(id){return [CMT("Google Tag Manager"),SC+' async src="https://www.googletagmanager.com/gtm.js?id='+id+'">'+SCE,SC+">","window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());",SCE,CMT("End Google Tag Manager")].join("\n")}
 function dmTagCode(id){return [CMT("Google tag"),SC+' async src="https://www.googletagmanager.com/gtm.js?id='+id+'">'+SCE,SC+">","  window.dataLayer = window.dataLayer || [];","  function gtag(){dataLayer.push(arguments);}","  gtag('js', new Date());",SCE].join("\n")}
 function dmConsentCode(){return [SC+">","window.dataLayer = window.dataLayer || [];","function gtag(){dataLayer.push(arguments);}","gtag('consent', 'default', {","  'ad_storage': 'denied',","  'ad_user_data': 'denied',","  'ad_personalization': 'denied',","  'analytics_storage': 'denied',","  'wait_for_update': 500","});",SCE].join("\n")}
+/* Alan adı doğrulama meta etiketleri (2026-12-01): yalnız girilmiş değerler. */
+const DM_VER=[["gsc_verify","google-site-verification"],["bing_verify","msvalidate.01"],["yandex_verify","yandex-verification"],["pinterest_verify","p:domain_verify"],["meta_domain_verify","facebook-domain-verification"]];
+function dmVerify(){return DM_VER.map(([k,n])=>{let v=mkId(k);return v?'<meta name="'+n+'" content="'+v.replace(/["<>&]/g,"")+'">':""}).filter(Boolean)}
 function dmRule(k){let f=FI[k];return f&&shown(f)&&isset(f)?rule(f):""}
 function devMail(){let U=dmUse(),I=dmIds(),site=dmSite(),br=dmBrand(),dm=state.devMail||{},S=[],n=0,id=k=>mkId(k),H=t=>{n++;S.push("\n"+n+". "+t.toLocaleUpperCase("tr")+"\n")};
  let subj=br+" — Google ve sosyal medya etiketlerinin kurulumu";
@@ -116,7 +119,11 @@ function devMail(){let U=dmUse(),I=dmIds(),site=dmSite(),br=dmBrand(),dm=state.d
    S.push("\nGA4, Google Ads ve sosyal medya etiketleri koda ayrı ayrı eklenmez; Tag Manager içinde etiket olarak kurulur.")}
   else if(t)S.push("Google etiketi (gtag.js) her sayfada <head> içine eklenir:\n\n"+dmTagCode(t)+"\n\nKaynak: https://developers.google.com/tag-platform/gtagjs (gtag('config') komutu yeni kurulum kodunda yok.)");
   else S.push("Google etiketi kullanılmıyor.");
-  let m=dmRule("gg_gtm_method");if(m)S.push("\nKurulum yöntemi kuralı: "+m)}
+  let m=dmRule("gg_gtm_method");if(m)S.push("\nKurulum yöntemi kuralı: "+m);
+  let sg=id("sgtm_url");if(sg)S.push("\nSunucu taraflı Tag Manager etiketleme sunucusu: "+sg+" — Tag Manager web kapsayıcısındaki Google etiketinin sunucu adresi (server_container_url) bu adres olur.");
+  let vt=dmVerify();if(vt.length)S.push("\nAlan adı doğrulama etiketleri (her sayfada <head> içine, değer aynen):\n\n"+vt.join("\n"));
+  let ix=id("indexnow_key");if(ix)S.push("\nIndexNow: sitenin kökünde "+ix+".txt dosyası olur, içinde yalnız "+ix+" yazar (UTF-8). Yeni ya da değişen sayfa adresleri https://api.indexnow.org/indexnow adresine bu anahtarla bildirilir. Kaynak: https://www.indexnow.org/documentation");
+  let ym=id("yandex_metrica");if(ym)S.push("\nYandex Metrica sayacı "+ym+": resmî sayaç kodu Metrica panelinden alınır, çerez izni verilmeden çalışmaz (Tag Manager kullanılıyorsa özel HTML etiketi, izin tetikleyicisiyle).")}
  if(DM_SEL.consent){H("Onay (çerez izni) modu");let cm=sv("gg_cm_mode"),cmp=sv("cookie_manager");
   S.push("Çerez izni alınmadan analitik ve reklam çerezi yazılmaz, piksel çalışmaz. "+(cmp&&cmp!=="None"?"Çerez yönetimi: "+lbl("cookie_manager",cmp)+". ":"")+(cm&&cm!=="none"?"Google Onay Modu: "+lbl("gg_cm_mode",cm)+".":""));
   if(U.gtm||U.ga4||U.ads)S.push("\nVarsayılan izin komutu Tag Manager / Google etiketi kodundan ÖNCE çalışır; kullanıcı izin verince çerez aracı gtag('consent','update', …) gönderir:\n\n"+dmConsentCode()+"\n\nKaynak: https://developers.google.com/tag-platform/security/guides/consent");
