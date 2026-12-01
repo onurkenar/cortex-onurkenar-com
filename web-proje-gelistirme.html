@@ -4724,7 +4724,11 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
  header .top>.verInfo{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;flex:0 1 auto;line-height:1.2;font-variant-numeric:tabular-nums;cursor:default}
  header .top>.verInfo b{font-size:13.5px;font-weight:700;color:var(--text,#1c2024);white-space:nowrap}
  header .top>.verInfo span{font-size:12px;font-weight:500;color:var(--muted,#666);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-}</style><style id="v26-mobile">
+}
+
+/* ⋯ menüsünün altındaki sürüm satırı (2026-12-01); width:0 + min-width:100% → menünün genişliğini büyütmez. */
+.moreMenu .mmVer{width:0;min-width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px 6px;border-top:1px solid var(--border-2,#e1e4e9);display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:500;line-height:1.3;color:var(--muted,#666);font-variant-numeric:tabular-nums;cursor:default}
+.moreMenu .mmVer b{font-size:13px;font-weight:700;color:var(--text,#1c2024)}</style><style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -12496,7 +12500,8 @@ const MR=[
  ["mo_engine",["hubspot"],["hubspot"]],["mo_engine",["brevo"],["brevo"]],["mo_engine",["klaviyo"],["klaviyo"]],["mo_engine",["customerio"],["customer-io"]],["mo_engine",["n8n"],["n8n"]],
  ["nt_channels",["team_chat"],["slack"]],["approval_channels",["chat"],["slack"]],
  ["yz_cg_verify",["shopify"],["shopify"]],["yz_shop_channels",["shopify"],["shopify"]],
- ["yz_services",["monitoring"],["peec-ai","profound","ahrefs"]],["yz_monitor_set",["prompt_tests","quarterly"],["peec-ai","profound","ahrefs"]]
+ ["yz_services",["monitoring"],["peec-ai","profound","ahrefs"]],["yz_monitor_set",["prompt_tests","quarterly"],["peec-ai","profound","ahrefs"]],
+ ["gg_ds_sources",["ga4"],["google-analytics"]],["gg_ds_sources",["ads"],["google-ads"]],["gg_verify",["tag_assistant","ga4_realtime","cross_browser"],["chrome-devtools"]],["mt_verify",["consent_test","test_events","pixel_helper","devices"],["chrome-devtools"]]
 ];
 const BY_F={};MR.forEach(r=>(BY_F[r[0]]=BY_F[r[0]]||[]).push(r));
 const has=id=>typeof MC_BY==="object"&&!!MC_BY[id];
@@ -12525,15 +12530,23 @@ function mrList(){let m=new Map(),add=(id,src,fid)=>{let o=m.get(id)||{id,src:[]
  svcHits().forEach(h=>add(h.id,h.src,"svc_registry"));
  let O=off();return [...m.values()].map(o=>Object.assign(o,{x:mcGet(o.id),hidden:!!O[o.id]})).filter(o=>o.x)}
 window.mrList=mrList;
-/* 7.9 Yapay Zekâ kurulum talimatı (2026-12-01, kullanıcı isteği: "yapay zekâ kurulum talimatını da MCP önerisine ekle" — karar: ikisi de):
-   Yapay Zekâ kararlarının (yz_) önerdiği MCP'ler ve projede seçili olanlar talimata "## Önerilen MCP bağlantıları" olarak yazılır
-   ("## Bağlam"dan önce). Gizlenen öneri yazılmaz. Öneri yoksa talimat değişmez. */
-if(typeof window.yzSetupMd==="function"){const _yz=window.yzSetupMd;window.yzSetupMd=function(){let md=_yz.apply(this,arguments);try{
- let L=mrList().filter(o=>!o.hidden&&o.fids.some(f=>/^yz_/.test(f)));if(!L.length)return md;
- let ln=L.map(o=>{let x=o.x,c=(x.conn||{}).type,cfg=typeof mcCfg==="function"&&mcCfg(x);
-  return "- **"+x.name+"** — "+(x.desc||"")+" Öneren karar: "+o.src.filter(t=>/^\d|›/.test(t)).join("; ")+". Durum: "+(x.on?(cfg?"projede seçili; proje kökündeki `.mcp.json`'da `"+x.id+"`":"projede seçili; Claude hesabına bağlayıcı olarak eklenir"):"önerildi, projeye eklenmedi — kullanıcı onaylarsa MCP Bağlantıları'ndan eklenir")+"."}).join("\n");
- let b="## Önerilen MCP bağlantıları\nYapay zekâ görünürlüğünü ölçmek için kararlarınıza uygun bağlantılar. Yalnız okuma ve rapor için kullanılır; hesap bağlama, ücretli plan ve veri paylaşımı kullanıcı onayıyla yapılır. Projeye eklenmemiş bağlantıyı kendiliğinden kurma, önce kullanıcıya sor.\n\n"+ln+"\n";
- let k=md.indexOf("\n## Bağlam");if(k<0)k=md.indexOf("\n## ");return k<0?md.replace(/\s*$/,"")+"\n\n"+b:md.slice(0,k)+"\n"+b+md.slice(k)}catch(e){return md}}}
+/* Kurulum talimatlarında MCP önerisi: 7.9 Yapay Zekâ (2026-12-01, kullanıcı isteği: "yapay zekâ kurulum talimatını da MCP önerisine ekle")
+   ve 5.11 Google, 6.9 Meta (aynı gün: "google ve meta talimatlarında mcp önerisi ekle"). "## Bağlam"dan önce "## Önerilen MCP bağlantıları":
+   o menünün kararlarından (yz_ / gg_ / mt_) gelen ya da o servise ait (Google: google-analytics, google-ads, bigquery) gizlenmemiş öneriler —
+   açıklama, öneren karar, durum (projede seçili / önerildi); kural: yalnız okuma ve rapor, projede olmayan bağlantı sorulmadan kurulmaz.
+   Katalogda karşılığı olmayan servisler için not (Google: Tag Manager, Search Console, Merchant Center, İşletme Profili; Meta: hiçbiri).
+   Öneri ve not yoksa talimat değişmez. */
+const TM={yzSetupMd:{re:/^yz_/,ids:[],intro:"Yapay zekâ görünürlüğünü ölçmek için kararlarınıza uygun bağlantılar."},
+ ggSetupMd:{re:/^gg_/,ids:["google-analytics","google-ads","bigquery"],intro:"Google servislerinin verisini okumak ve etiket kurulumunu doğrulamak için kararlarınıza uygun bağlantılar.",
+  none:()=>{let sv=state.gg_services||[],N={gtm:"Tag Manager",gsc:"Search Console",merchant:"Merchant Center",gbp:"İşletme Profili"},L=Object.keys(N).filter(k=>sv.includes(k)).map(k=>N[k]);return L.length?"Cortex'in MCP kataloğunda (Anthropic bağlayıcı dizini) "+L.join(", ")+" için bağlantı yok; bu servislerin ayarları panelden yapılır ve doğrulama adımlarıyla kontrol edilir.":""}},
+ mtSetupMd:{re:/^mt_/,ids:[],intro:"Meta kurulumunu doğrulamak için kararlarınıza uygun bağlantılar.",
+  none:()=>(state.mt_services||[]).length?"Cortex'in MCP kataloğunda (Anthropic bağlayıcı dizini) Meta servisleri (Facebook Sayfası, Instagram, WhatsApp, Meta Pikseli, reklam hesabı, katalog) için bağlantı yok; bu ayarlar Meta panellerinden yapılır.":""}};
+Object.entries(TM).forEach(([fn,C])=>{let o=window[fn];if(typeof o!=="function")return;window[fn]=function(){let md=o.apply(this,arguments);try{
+ let L=mrList().filter(r=>!r.hidden&&(r.fids.some(f=>C.re.test(f))||C.ids.includes(r.id)));let nn=C.none?C.none():"";if(!L.length&&!nn)return md;
+ let ln=L.map(r=>{let x=r.x,cfg=typeof mcCfg==="function"&&mcCfg(x);
+  return "- **"+x.name+"** — "+(x.desc||"")+" Öneren karar: "+r.src.join("; ")+". Durum: "+(x.on?(cfg?"projede seçili; proje kökündeki `.mcp.json`'da `"+x.id+"`":"projede seçili; Claude hesabına bağlayıcı olarak eklenir"):"önerildi, projeye eklenmedi — kullanıcı onaylarsa MCP Bağlantıları'ndan eklenir")+"."}).join("\n");
+ let b="## Önerilen MCP bağlantıları\n"+(L.length?C.intro+" Yalnız okuma ve rapor için kullanılır; hesap bağlama, ücretli plan ve veri paylaşımı kullanıcı onayıyla yapılır. Projeye eklenmemiş bağlantıyı kendiliğinden kurma, önce kullanıcıya sor.\n\n"+ln+"\n":"")+(nn?(L.length?"\n":"")+nn+"\n":"");
+ let k=md.indexOf("\n## Bağlam");if(k<0)k=md.indexOf("\n## ");return k<0?md.replace(/\s*$/,"")+"\n\n"+b:md.slice(0,k)+"\n"+b+md.slice(k)}catch(e){return md}}});
 const q=v=>E(JSON.stringify(v));
 const tyName=x=>{try{return mcType(x.conn.type)[1]}catch(e){return ""}};
 const risk=x=>x.guide&&x.guide.risk?`<span class="mcRisk ${E(x.guide.risk)}">Risk: ${E(MC_RISK[x.guide.risk]||x.guide.risk)}</span>`:"";
@@ -12584,6 +12597,11 @@ const _rm=renderMcp;renderMcp=function(){let r=_rm.apply(this,arguments);try{if(
  el.innerHTML='<b>Sürüm '+(V?"v"+V:"—")+'</b><span>Son güncelleme: '+(d?fmt(d):"bilinmiyor")+'</span>';
  el.title=(V?"Sürüm v"+V:"Sürüm bilinmiyor")+(d?" · Son güncelleme: "+fmt(d,{second:"2-digit"})+" (Türkiye saati)":"");
  var a=top.querySelector(".actions");top.insertBefore(el,a||null);
+ /* ⋯ menüsü (2026-12-01, kullanıcı isteği: "mobilde ⋯ menüsüne de sürüm bilgisi ekle"): menü her açılışta yeniden
+    yazıldığı için altına sürüm satırı gözlemciyle eklenir; tıklanmaz, menünün genişliğini değiştirmez. */
+ var mm=document.getElementById("moreMenu");
+ function mmVer(){if(!mm||mm.hidden||mm.querySelector(".mmVer"))return;var f=document.createElement("div");f.className="mmVer";f.setAttribute("role","none");f.title=el.title;f.innerHTML=el.innerHTML;mm.appendChild(f)}
+ if(mm)new MutationObserver(mmVer).observe(mm,{childList:true,attributes:true,attributeFilter:["hidden"]});
  window.cortexVersion=function(){return {version:V?"v"+V:"",updated:d?d.toISOString():null,text:el.textContent}};
 })();</script><script id="v26-area-dash">
 /* Ana menü dashboard'ları (2026-11-15, kullanıcı isteği: "her ana menünün kendi dashboardı olsun").
