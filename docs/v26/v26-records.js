@@ -11,7 +11,10 @@ const H=f=>f&&window.REC[f.id];
 const _sh=shown;shown=function(f){let h=H(f);if(h&&h.hide&&h.hide())return false;return _sh.apply(this,arguments)};
 const _is=isset;isset=function(f){let h=H(f);return h?!!h.isset():_is.apply(this,arguments)};
 const _rb=ruleBase;ruleBase=function(f){let h=H(f);return h?(h.isset()?h.rule():""):_rb.apply(this,arguments)};
-const _one=one;one=function(f){let h=H(f);return h?h.box(f):_one.apply(this,arguments)};
+/* 2026-12-01 (kullanıcı isteği: "Ek açıklama notu olmayan bir madde olmamalı"): kayıt alanının kendi düzenleyicisine de "Ek açıklama" kutusu
+   (fnBox) eklenir — kural kutusunun hemen önüne, kural yoksa alanın sonuna; not kurala "Ek açıklama:" olarak girer (rule → fnAdd). */
+const _one=one;one=function(f){let h=H(f);if(!h)return _one.apply(this,arguments);let x=h.box(f);
+ if(typeof fnBox==="function"&&!/class="fnBox/.test(x)){let fb=fnBox(f),i=x.lastIndexOf('<div class="rule">');if(i<0)i=x.lastIndexOf("</div>");if(i>=0)x=x.slice(0,i)+fb+x.slice(i)}return x};
 window.recSum=f=>{let h=H(f);return h?h.sum():""};
 const _rsn=renderSideNav;renderSideNav=function(){let r=_rsn.apply(this,arguments),ch=0;
  Object.keys(window.REC).forEach(id=>{let f=FI[id];if(!f||shown(f))return;if(F.some(x=>x.section===f.section&&shown(x)&&navF(x)))return;let s=sideNav.querySelector(`.menuSection[data-section="${f.section}"]`);if(s){s.remove();ch=1}});
