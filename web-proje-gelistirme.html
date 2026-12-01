@@ -11585,7 +11585,7 @@ const _ruleD=rule;rule=function(f){let r=_ruleD.apply(this,arguments);if(!r||!f|
    etiketlerinin GTM şablonları (Google'ın desteklenen etiketler listesi, Meta / TikTok'un resmî GitHub şablonları, LinkedIn yardım a65628,
    Pinterest node/1261; X web şablonu doğrulanamadı), tekilleştirme (Meta / TikTok event_id, 48 saat), bağlayıcı proje kuralları, doğrulama
    adımları ve Claude Code promptu. Pencere: alıcı (state.devMail {to,name}), bölüm seçimi (oturumluk), önizleme, Kopyala, .eml indir
-   (taslak olarak açılır; Google / Meta kurulum talimatları ek), e-posta uygulamasında aç (gövde uzunsa panoya kopyalanır).
+   (taslak olarak açılır; Google / Meta / Yapay Zekâ kurulum talimatları ek; düğme 1.6.2, 5.11, 6.9 ve 7.9'da), e-posta uygulamasında aç (gövde uzunsa panoya kopyalanır).
    Kodlardaki betik etiketleri parçalanarak yazılır (DATA / betik bloğunda kapanış etiketi bulunmamalı). --- */
 const SC="<"+"script",SCE="<"+"/script>",CMT=t=>"<"+"!-- "+t+" -->";
 const DM_PARTS=[["ids","Kimlikler"],["code","Kurulum kodu"],["consent","Onay modu"],["events","Olaylar ve dönüşümler"],["social","Sosyal medya etiketleri"],["rules","Proje kuralları"],["test","Doğrulama adımları"],["prompt","Claude Code promptu"]];
@@ -11650,7 +11650,7 @@ function devMail(){let U=dmUse(),I=dmIds(),site=dmSite(),br=dmBrand(),dm=state.d
  return{subj,body:S.join("\n").replace(/\n{3,}/g,"\n\n").trim()+"\n",miss:I.miss,to:String(dm.to||"").trim()}}
 window.devMail=devMail;
 function dmEml(m){let enc=s=>"=?UTF-8?B?"+btoa(unescape(encodeURIComponent(s)))+"?=",b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/.{76}/g,"$&\r\n"),bd="----=_cortex_"+Date.now(),att=[];
- if(DM_SEL.rules){try{if(typeof ggSetupMd==="function"&&(sv("gg_services")||[]).length)att.push(["google-kurulum.md",ggSetupMd()])}catch(e){}try{if(typeof mtSetupMd==="function"&&(sv("mt_services")||[]).length)att.push(["meta-kurulum.md",mtSetupMd()])}catch(e){}}
+ if(DM_SEL.rules){try{if(typeof ggSetupMd==="function"&&(sv("gg_services")||[]).length)att.push(["google-kurulum.md",ggSetupMd()])}catch(e){}try{if(typeof mtSetupMd==="function"&&(sv("mt_services")||[]).length)att.push(["meta-kurulum.md",mtSetupMd()])}catch(e){}try{if(typeof yzSetupMd==="function"&&(sv("yz_services")||[]).length)att.push(["yapay-zeka-kurulum.md",yzSetupMd()])}catch(e){}}
  let h=["X-Unsent: 1",m.to?"To: "+m.to:"","Subject: "+enc(m.subj),"MIME-Version: 1.0","Content-Type: multipart/mixed; boundary=\""+bd+"\"",""].filter((x,i)=>x||i===5).join("\r\n");
  let p=["--"+bd,"Content-Type: text/plain; charset=UTF-8","Content-Transfer-Encoding: base64","",b64(m.body)].concat(...att.map(([n,t])=>["--"+bd,"Content-Type: text/markdown; charset=UTF-8; name=\""+n+"\"","Content-Disposition: attachment; filename=\""+n+"\"","Content-Transfer-Encoding: base64","",b64(t)]),["--"+bd+"--",""]);
  return h+"\r\n"+p.join("\r\n")}
@@ -11673,7 +11673,7 @@ const DM_BTN=`<div class="dmBtnRow"><button type="button" class="btn primary" on
 function dmMount(){let el=document.querySelector('.field[data-field-id="mk_ids"]');if(el&&!el.querySelector(":scope>.dmBtnRow")){let at=el.querySelector(":scope>.accField");if(at)at.insertAdjacentHTML("afterend",DM_BTN)}}
 const _rf2=renderFields;renderFields=function(){let r=_rf2.apply(this,arguments);try{dmMount()}catch(e){}return r};
 const _rfd2=refreshField;refreshField=function(){let r=_rfd2.apply(this,arguments);try{dmMount()}catch(e){}return r};
-["ggExportBox","mtExportBox"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let h=o.apply(this,arguments);return h?h+DM_BTN:h}});
+["ggExportBox","mtExportBox","yzExportBox"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let h=o.apply(this,arguments);return h?h+DM_BTN:h}});
 /* --- 6) Çelişki denetimi (2026-12-01, kullanıcı isteği "Çelişkili kuralları kontrol et"): benzer kararların taramasında bulunan, aynı konuyu
    iki kararda farklı değerle yazabilen çiftler. Değer değiştirilmez; üst şeritteki sayaca ve iki karara uyarı gider. --- */
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],C="Çelişki",num=v=>{let n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)?n:null},cell=(k,c)=>{let v=sv(k);return v&&v.target?num(v.target[c]):null};
