@@ -8,7 +8,7 @@ import json, os, re, sys
 H = sys.argv[1]
 OB = sys.argv[2] if len(sys.argv) > 2 else None
 D = os.path.dirname(os.path.abspath(__file__))
-MODS = ["v26-ids", "v26-keywords", "v26-transfer", "v26-noagent"]  # v26-noagent: üst şeritte "Ajan seçilmemiş" sayacı (2026-12-01)
+MODS = ["v26-ids", "v26-keywords", "v26-transfer", "v26-noagent", "v26-phase-agents"]  # v26-noagent: üst şeritte "Ajan seçilmemiş" sayacı (2026-12-01)
 s = open(H, encoding="utf-8").read()
 assert '<script id="v26-p1">' in s, "önce p1_ekle.py"
 
@@ -34,6 +34,14 @@ for mid in MODS:
         css = open(cp, encoding="utf-8").read().strip()
         assert "</style" not in css
         put("style", mid, css, r'<style id="v26-mobile">', True)
+
+# v26-phase-agents (2026-12-01): eski Claude Promptu panelindeki iç prMd() çağrıları sarmalanmış window.prMd'yi kullansın
+m = re.search(r'<script id="v26-prompt-md">(.*?)</script>', s, re.S)
+assert m, "v26-prompt-md yok"
+b = m.group(1)
+b2 = b.replace("mkSave(prMd(),", "mkSave(window.prMd(),").replace("new Blob([prMd()])", "new Blob([window.prMd()])")
+if b2 != b:
+    s = s[:m.start(1)] + b2 + s[m.end(1):]
 
 # oc_keywords metinleri
 EXPL = ("Sitenin görünmek istediği aramalar, gruplara ayrılmış olarak: Marka, Ortak Bilgiler › Ürün / Hizmet Listesi'ndeki her kalem, "
