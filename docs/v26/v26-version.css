@@ -1,0 +1,7 @@
+/* Sürüm ve son güncelleme (2026-12-01): üst şeridin sol üstü; yalnız > 900 px (mobil şerit dar). */
+.verInfo{display:none}
+@media (min-width:901px){
+ header .top>.verInfo{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;flex:0 1 auto;line-height:1.2;font-variant-numeric:tabular-nums;cursor:default}
+ header .top>.verInfo b{font-size:13.5px;font-weight:700;color:var(--text,#1c2024);white-space:nowrap}
+ header .top>.verInfo span{font-size:12px;font-weight:500;color:var(--muted,#666);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

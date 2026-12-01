@@ -10,6 +10,15 @@ LIMIT=26214400  # Cloudflare statik dosya sınırı: 25 MiB
 # tarayıcı açılışta açar (sikistir.py). Kaynak dosya değişmez; sınır yalnız yayın kopyasına uygulanır.
 PREV_ETAG=$(sed -n 's/.*"\([0-9a-f]*\)".*/\1/p' src/etag.js 2>/dev/null || true)
 python3 -I sikistir.py "$SRC" public/index.html.tmp
+# 2026-12-01: üst şeritteki "Son güncelleme" — kaynak dosyanın değişme zamanı (epoch sn) <meta name="cortex-build">'e yazılır.
+# Şimdiki zaman değil: içerik değişmediyse ETag de değişmez (IndexNow gereksiz bildirim göndermez).
+python3 -I -c '
+import os,sys
+p,src=sys.argv[1],sys.argv[2]
+s=open(p,encoding="utf-8").read();m="<meta name=\"cortex-build\" content=\"\">"
+assert s.count(m)==1,"cortex-build meta etiketi bulunamadı"
+open(p,"w",encoding="utf-8").write(s.replace(m,m.replace("\"\"","\"%d\""%int(os.path.getmtime(src)))))
+' public/index.html.tmp "$SRC"
 SIZE=$(wc -c < public/index.html.tmp | tr -d ' ')
 if [ "$SIZE" -ge "$LIMIT" ]; then
   rm -f public/index.html.tmp

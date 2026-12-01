@@ -44,7 +44,8 @@ const MR=[
  ["mk_mail_tool",["mailchimp"],["intuit-mailchimp"]],["mk_mail_tool",["brevo"],["brevo"]],["mk_mail_tool",["hubspot"],["hubspot"]],["mk_mail_tool",["klaviyo"],["klaviyo"]],
  ["mo_engine",["hubspot"],["hubspot"]],["mo_engine",["brevo"],["brevo"]],["mo_engine",["klaviyo"],["klaviyo"]],["mo_engine",["customerio"],["customer-io"]],["mo_engine",["n8n"],["n8n"]],
  ["nt_channels",["team_chat"],["slack"]],["approval_channels",["chat"],["slack"]],
- ["yz_cg_verify",["shopify"],["shopify"]],["yz_shop_channels",["shopify"],["shopify"]]
+ ["yz_cg_verify",["shopify"],["shopify"]],["yz_shop_channels",["shopify"],["shopify"]],
+ ["yz_services",["monitoring"],["peec-ai","profound","ahrefs"]],["yz_monitor_set",["prompt_tests","quarterly"],["peec-ai","profound","ahrefs"]]
 ];
 const BY_F={};MR.forEach(r=>(BY_F[r[0]]=BY_F[r[0]]||[]).push(r));
 const has=id=>typeof MC_BY==="object"&&!!MC_BY[id];
@@ -73,6 +74,15 @@ function mrList(){let m=new Map(),add=(id,src,fid)=>{let o=m.get(id)||{id,src:[]
  svcHits().forEach(h=>add(h.id,h.src,"svc_registry"));
  let O=off();return [...m.values()].map(o=>Object.assign(o,{x:mcGet(o.id),hidden:!!O[o.id]})).filter(o=>o.x)}
 window.mrList=mrList;
+/* 7.9 Yapay Zekâ kurulum talimatı (2026-12-01, kullanıcı isteği: "yapay zekâ kurulum talimatını da MCP önerisine ekle" — karar: ikisi de):
+   Yapay Zekâ kararlarının (yz_) önerdiği MCP'ler ve projede seçili olanlar talimata "## Önerilen MCP bağlantıları" olarak yazılır
+   ("## Bağlam"dan önce). Gizlenen öneri yazılmaz. Öneri yoksa talimat değişmez. */
+if(typeof window.yzSetupMd==="function"){const _yz=window.yzSetupMd;window.yzSetupMd=function(){let md=_yz.apply(this,arguments);try{
+ let L=mrList().filter(o=>!o.hidden&&o.fids.some(f=>/^yz_/.test(f)));if(!L.length)return md;
+ let ln=L.map(o=>{let x=o.x,c=(x.conn||{}).type,cfg=typeof mcCfg==="function"&&mcCfg(x);
+  return "- **"+x.name+"** — "+(x.desc||"")+" Öneren karar: "+o.src.filter(t=>/^\d|›/.test(t)).join("; ")+". Durum: "+(x.on?(cfg?"projede seçili; proje kökündeki `.mcp.json`'da `"+x.id+"`":"projede seçili; Claude hesabına bağlayıcı olarak eklenir"):"önerildi, projeye eklenmedi — kullanıcı onaylarsa MCP Bağlantıları'ndan eklenir")+"."}).join("\n");
+ let b="## Önerilen MCP bağlantıları\nYapay zekâ görünürlüğünü ölçmek için kararlarınıza uygun bağlantılar. Yalnız okuma ve rapor için kullanılır; hesap bağlama, ücretli plan ve veri paylaşımı kullanıcı onayıyla yapılır. Projeye eklenmemiş bağlantıyı kendiliğinden kurma, önce kullanıcıya sor.\n\n"+ln+"\n";
+ let k=md.indexOf("\n## Bağlam");if(k<0)k=md.indexOf("\n## ");return k<0?md.replace(/\s*$/,"")+"\n\n"+b:md.slice(0,k)+"\n"+b+md.slice(k)}catch(e){return md}}}
 const q=v=>E(JSON.stringify(v));
 const tyName=x=>{try{return mcType(x.conn.type)[1]}catch(e){return ""}};
 const risk=x=>x.guide&&x.guide.risk?`<span class="mcRisk ${E(x.guide.risk)}">Risk: ${E(MC_RISK[x.guide.risk]||x.guide.risk)}</span>`:"";

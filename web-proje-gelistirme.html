@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Project Configurator v26</title>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="cortex-build" content=""><title>Web Project Configurator v26</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17191d;background:#fff}button,input,textarea{font:inherit}
 body{padding-left:310px;padding-top:76px}
@@ -4718,7 +4718,13 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 [data-theme="dark"] .mrItem{background:#15181c;border-color:#2a3550}
 [data-theme="dark"] .mrItem.on{background:#132119;border-color:#2f6b40}
 [data-theme="dark"] .mrWhy{color:#c7ccd4}
-[data-theme="dark"] .mrHead h3 span{background:#3d5bbd}</style><style id="v26-mobile">
+[data-theme="dark"] .mrHead h3 span{background:#3d5bbd}</style><style id="v26-version">/* Sürüm ve son güncelleme (2026-12-01): üst şeridin sol üstü; yalnız > 900 px (mobil şerit dar). */
+.verInfo{display:none}
+@media (min-width:901px){
+ header .top>.verInfo{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;flex:0 1 auto;line-height:1.2;font-variant-numeric:tabular-nums;cursor:default}
+ header .top>.verInfo b{font-size:13.5px;font-weight:700;color:var(--text,#1c2024);white-space:nowrap}
+ header .top>.verInfo span{font-size:12px;font-weight:500;color:var(--muted,#666);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}</style><style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -12489,7 +12495,8 @@ const MR=[
  ["mk_mail_tool",["mailchimp"],["intuit-mailchimp"]],["mk_mail_tool",["brevo"],["brevo"]],["mk_mail_tool",["hubspot"],["hubspot"]],["mk_mail_tool",["klaviyo"],["klaviyo"]],
  ["mo_engine",["hubspot"],["hubspot"]],["mo_engine",["brevo"],["brevo"]],["mo_engine",["klaviyo"],["klaviyo"]],["mo_engine",["customerio"],["customer-io"]],["mo_engine",["n8n"],["n8n"]],
  ["nt_channels",["team_chat"],["slack"]],["approval_channels",["chat"],["slack"]],
- ["yz_cg_verify",["shopify"],["shopify"]],["yz_shop_channels",["shopify"],["shopify"]]
+ ["yz_cg_verify",["shopify"],["shopify"]],["yz_shop_channels",["shopify"],["shopify"]],
+ ["yz_services",["monitoring"],["peec-ai","profound","ahrefs"]],["yz_monitor_set",["prompt_tests","quarterly"],["peec-ai","profound","ahrefs"]]
 ];
 const BY_F={};MR.forEach(r=>(BY_F[r[0]]=BY_F[r[0]]||[]).push(r));
 const has=id=>typeof MC_BY==="object"&&!!MC_BY[id];
@@ -12518,6 +12525,15 @@ function mrList(){let m=new Map(),add=(id,src,fid)=>{let o=m.get(id)||{id,src:[]
  svcHits().forEach(h=>add(h.id,h.src,"svc_registry"));
  let O=off();return [...m.values()].map(o=>Object.assign(o,{x:mcGet(o.id),hidden:!!O[o.id]})).filter(o=>o.x)}
 window.mrList=mrList;
+/* 7.9 Yapay Zekâ kurulum talimatı (2026-12-01, kullanıcı isteği: "yapay zekâ kurulum talimatını da MCP önerisine ekle" — karar: ikisi de):
+   Yapay Zekâ kararlarının (yz_) önerdiği MCP'ler ve projede seçili olanlar talimata "## Önerilen MCP bağlantıları" olarak yazılır
+   ("## Bağlam"dan önce). Gizlenen öneri yazılmaz. Öneri yoksa talimat değişmez. */
+if(typeof window.yzSetupMd==="function"){const _yz=window.yzSetupMd;window.yzSetupMd=function(){let md=_yz.apply(this,arguments);try{
+ let L=mrList().filter(o=>!o.hidden&&o.fids.some(f=>/^yz_/.test(f)));if(!L.length)return md;
+ let ln=L.map(o=>{let x=o.x,c=(x.conn||{}).type,cfg=typeof mcCfg==="function"&&mcCfg(x);
+  return "- **"+x.name+"** — "+(x.desc||"")+" Öneren karar: "+o.src.filter(t=>/^\d|›/.test(t)).join("; ")+". Durum: "+(x.on?(cfg?"projede seçili; proje kökündeki `.mcp.json`'da `"+x.id+"`":"projede seçili; Claude hesabına bağlayıcı olarak eklenir"):"önerildi, projeye eklenmedi — kullanıcı onaylarsa MCP Bağlantıları'ndan eklenir")+"."}).join("\n");
+ let b="## Önerilen MCP bağlantıları\nYapay zekâ görünürlüğünü ölçmek için kararlarınıza uygun bağlantılar. Yalnız okuma ve rapor için kullanılır; hesap bağlama, ücretli plan ve veri paylaşımı kullanıcı onayıyla yapılır. Projeye eklenmemiş bağlantıyı kendiliğinden kurma, önce kullanıcıya sor.\n\n"+ln+"\n";
+ let k=md.indexOf("\n## Bağlam");if(k<0)k=md.indexOf("\n## ");return k<0?md.replace(/\s*$/,"")+"\n\n"+b:md.slice(0,k)+"\n"+b+md.slice(k)}catch(e){return md}}}
 const q=v=>E(JSON.stringify(v));
 const tyName=x=>{try{return mcType(x.conn.type)[1]}catch(e){return ""}};
 const risk=x=>x.guide&&x.guide.risk?`<span class="mcRisk ${E(x.guide.risk)}">Risk: ${E(MC_RISK[x.guide.risk]||x.guide.risk)}</span>`:"";
@@ -12548,6 +12564,26 @@ ${S.length?`<ul class="mrList">${S.map(o=>{let x=o.x,more=o.src.length-3;return 
 <div class="mrFoot">${todo.length>1?`<button type="button" class="btn" onclick="mrAdd(${q(todo)})">Önerilenlerin hepsini projeye ekle (${todo.length})</button>`:""}${H?`<span class="mrHid">Gizlenen öneriler: ${H} <button type="button" class="linkBtn" onclick="mrUnhide()">Geri getir</button></span>`:""}</div></section>`}
 window.mrStripHtml=stripHtml;
 const _rm=renderMcp;renderMcp=function(){let r=_rm.apply(this,arguments);try{if(AG.kind==="mcp"&&!AG.mcp){let b=document.getElementById("agentsBox")||window.agentsBox,p=b&&b.querySelector(".agLead"),h=stripHtml();if(p&&h)p.insertAdjacentHTML("afterend",h)}}catch(e){console.error(e)}return r};
+})();</script><script id="v26-version">/* Sürüm ve son güncelleme (2026-12-01, kullanıcı isteği: üst şeritte "versiyon numarası, son güncelleme tarih saat dakikasını yaz").
+   Sürüm <title>'daki "vNN"den. Son güncelleme: yayın kopyasında <meta name="cortex-build"> (yayinla.sh kaynak dosyanın
+   değişme zamanını yazar, saniye cinsinden epoch), yoksa document.lastModified (yerelde file:// — dosyanın değişme zamanı).
+   Türkiye saatiyle gösterilir. Yalnız görünüm; state, kurallar, prompt ve dışa aktarma değişmez. */
+(function(){
+ var top=document.querySelector("header .top");if(!top||document.getElementById("verInfo"))return;
+ var V=(document.title.match(/v(\d+(?:\.\d+)*)/i)||[])[1]||"";
+ function when(){
+  var m=document.querySelector('meta[name="cortex-build"]'),c=m&&String(m.content||"").trim(),d=null;
+  if(c)d=new Date(/^\d+$/.test(c)?+c*1000:c);
+  if(!d||isNaN(d)){var l=document.lastModified;d=l?new Date(l):null}
+  return d&&!isNaN(d)?d:null;
+ }
+ function fmt(d,o){try{return d.toLocaleString("tr-TR",Object.assign({timeZone:"Europe/Istanbul",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"},o||{}))}catch(e){return d.toLocaleString("tr-TR")}}
+ var d=when(),el=document.createElement("div");
+ el.className="verInfo";el.id="verInfo";
+ el.innerHTML='<b>Sürüm '+(V?"v"+V:"—")+'</b><span>Son güncelleme: '+(d?fmt(d):"bilinmiyor")+'</span>';
+ el.title=(V?"Sürüm v"+V:"Sürüm bilinmiyor")+(d?" · Son güncelleme: "+fmt(d,{second:"2-digit"})+" (Türkiye saati)":"");
+ var a=top.querySelector(".actions");top.insertBefore(el,a||null);
+ window.cortexVersion=function(){return {version:V?"v"+V:"",updated:d?d.toISOString():null,text:el.textContent}};
 })();</script><script id="v26-area-dash">
 /* Ana menü dashboard'ları (2026-11-15, kullanıcı isteği: "her ana menünün kendi dashboardı olsun").
    Modül şeridinde ya da ≤ 900 px çekmecede bir ana menüye (1. Ortak Bilgiler … 8. İçerik Planlama) tıklanınca — yani goArea(a)
