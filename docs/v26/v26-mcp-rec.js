@@ -50,7 +50,9 @@ const MR=[
  ["mk_st_primary",["ahrefs"],["ahrefs"]],["mk_st_primary",["semrush"],["semrush"]],["mk_st_integrations",["ga4"],["google-analytics"]],["mk_st_ai_vis",["brandradar"],["ahrefs"]],["mk_st_ai_vis",["semrushai"],["semrush"]],
  ["mk_comp_method",["tool"],["semrush","similarweb"]],["mk_measure_scope",["gads"],["google-ads"]],
  ["auth_provider",["Clerk"],["clerk"]],["auth_provider",["WorkOS"],["workos"]],["pooling",["Cloudflare Hyperdrive"],["cloudflare"]],["cf_next_adapter",["vinext","opennext"],["cloudflare"]],["av_scan_engine",["clamav_containers"],["cloudflare"]],
- ["au_perf_checks",["cwv_field","lab","weight","third","a11y"],["chrome-devtools"]],["au_crawl_checks",["js"],["chrome-devtools"]],["au_off_checks",["backlinks","link_risk","lost","competitors","gap"],["ahrefs","semrush"]],["au_data_checks",["analytics","conversions"],["google-analytics"]]
+ ["au_perf_checks",["cwv_field","lab","weight","third","a11y"],["chrome-devtools"]],["au_crawl_checks",["js"],["chrome-devtools"]],["au_off_checks",["backlinks","link_risk","lost","competitors","gap"],["ahrefs","semrush"]],["au_data_checks",["analytics","conversions"],["google-analytics"]],
+ ["ip_gads_rec","*",["google-ads"]],["ip_meta_kr","*",["canva"]],["ip_posts","*",["canva"]],["ip_events_rec","*",["google-calendar"]],
+ ["ip_ms_goals","*",["google-analytics"]],["ip_ms_events","*",["google-analytics"]],["ip_ms_reports","*",["google-analytics"]]
 ];
 const BY_F={};MR.forEach(r=>(BY_F[r[0]]=BY_F[r[0]]||[]).push(r));
 const has=id=>typeof MC_BY==="object"&&!!MC_BY[id];
@@ -63,9 +65,11 @@ function live(f){if(!f||(typeof navF==="function"&&!navF(f)))return false;try{re
 function num(f){return (window.NAV_NUM&&NAV_NUM.fld&&NAV_NUM.fld[f.id])||""}
 function path(f){let s=SI[f.section],n=num(f);return (n?n+" ":"")+(s?s.name+" › ":"")+f.label}
 /* Bir kararın önerdiği MCP'ler: [{id, labs:[seçim etiketleri]}] */
-function fieldHits(f){let R=BY_F[f.id];if(!R||!live(f))return [];let V=vals(f),m=new Map();
- R.forEach(r=>{let M=V.filter(v=>r[1]==="*"||r[1].includes(v));if(!M.length)return;
-  r[2].forEach(id=>{if(!has(id))return;let a=m.get(id)||[];M.forEach(v=>{let l=v===true?"Evet":cl(lab(f,v));if(!a.includes(l))a.push(l)});m.set(id,a)})});
+/* Kayıt alanları (8. İçerik Planlama, 2026-12-02): değerleri başka state anahtarında tutulabildiği için "*" kuralı, alan verilmişse (isset) eşleşir; etiketi "kayıt girildi". */
+const RECV={};
+function fieldHits(f){let R=BY_F[f.id];if(!R||!live(f))return [];let V=f.type==="records"?[RECV]:vals(f),m=new Map();
+ R.forEach(r=>{let M=V.filter(v=>r[1]==="*"||(v!==RECV&&r[1].includes(v)));if(!M.length)return;
+  r[2].forEach(id=>{if(!has(id))return;let a=m.get(id)||[];M.forEach(v=>{let l=v===RECV?"kayıt girildi":v===true?"Evet":cl(lab(f,v));if(!a.includes(l))a.push(l)});m.set(id,a)})});
  return [...m].map(([id,labs])=>({id,labs}))}
 /* Hizmet Kaydı: ad bir MCP adıyla başlıyorsa */
 let NM=null;function names(){if(NM)return NM;let T=new Set(MR.flatMap(r=>r[2]));NM=(typeof MCI==="object"?MCI:[]).filter(x=>x.guide||T.has(x.id)).map(x=>[x.id,norm(String(x.name).replace(/\(.*?\)/g,"").trim())]).filter(x=>x[1].length>=4);return NM}
