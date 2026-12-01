@@ -12,6 +12,10 @@
  header .top>.progress{order:10;flex:1 1 100%;max-width:none;min-width:0;margin:0;gap:14px}
  header .top>.progress .bar{flex:1 1 auto}
  header .top>.progress span{display:inline;white-space:nowrap}
+ /* İnce çubuk ve okunaklı yazı (2026-12-01, kullanıcı isteği): 7 → 4 px; yazı 11 px / 800 / gri → 13,5 px / 600 / metin rengi, Urbanist, sabit genişlikli rakamlar */
+ header .top>.progress .bar{height:4px}
+ header .top>.progress .bar .fill{height:100%}
+ header .top>.progress #progressText{font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:.01em;color:var(--text,#1c2024);font-variant-numeric:tabular-nums}
  .sideBrand{height:112px}
  .dlxList{top:calc(var(--hdH) + 16px)}
 }

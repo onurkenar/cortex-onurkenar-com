@@ -89,7 +89,7 @@ const _ruleD=rule;rule=function(f){let r=_ruleD.apply(this,arguments);if(!r||!f|
    etiketlerinin GTM şablonları (Google'ın desteklenen etiketler listesi, Meta / TikTok'un resmî GitHub şablonları, LinkedIn yardım a65628,
    Pinterest node/1261; X web şablonu doğrulanamadı), tekilleştirme (Meta / TikTok event_id, 48 saat), bağlayıcı proje kuralları, doğrulama
    adımları ve Claude Code promptu. Pencere: alıcı (state.devMail {to,name}), bölüm seçimi (oturumluk), önizleme, Kopyala, .eml indir
-   (taslak olarak açılır; Google / Meta / Yapay Zekâ kurulum talimatları ek; düğme 1.6.2, 5.11, 6.9 ve 7.9'da), e-posta uygulamasında aç (gövde uzunsa panoya kopyalanır).
+   (taslak olarak açılır; Google / Meta / Yapay Zekâ kurulum talimatları ek; düğme 1.6.2, 5.11, 6.9, 7.9 ve Dışa Aktar sayfasında), e-posta uygulamasında aç (gövde uzunsa panoya kopyalanır).
    Kodlardaki betik etiketleri parçalanarak yazılır (DATA / betik bloğunda kapanış etiketi bulunmamalı). --- */
 const SC="<"+"script",SCE="<"+"/script>",CMT=t=>"<"+"!-- "+t+" -->";
 const DM_PARTS=[["ids","Kimlikler"],["code","Kurulum kodu"],["consent","Onay modu"],["events","Olaylar ve dönüşümler"],["social","Sosyal medya etiketleri"],["rules","Proje kuralları"],["test","Doğrulama adımları"],["prompt","Claude Code promptu"]];
@@ -177,6 +177,11 @@ const DM_BTN=`<div class="dmBtnRow"><button type="button" class="btn primary" on
 function dmMount(){let el=document.querySelector('.field[data-field-id="mk_ids"]');if(el&&!el.querySelector(":scope>.dmBtnRow")){let at=el.querySelector(":scope>.accField");if(at)at.insertAdjacentHTML("afterend",DM_BTN)}}
 const _rf2=renderFields;renderFields=function(){let r=_rf2.apply(this,arguments);try{dmMount()}catch(e){}return r};
 const _rfd2=refreshField;refreshField=function(){let r=_rfd2.apply(this,arguments);try{dmMount()}catch(e){}return r};
+/* Dışa Aktar sayfasında da (2026-12-01, kullanıcı isteği): başlıktaki "Tümünü zip olarak indir"in yanına. */
+function dmDlx(){let pg=document.getElementById("dlxPage");if(!pg)return;let put=()=>{let all=pg.querySelector('.dlxHead [data-a="all"]');if(!all||pg.querySelector(".dlxMail"))return;
+ let w=document.createElement("div");w.className="dlxHeadActs";all.before(w);w.insertAdjacentHTML("beforeend",`<button type="button" class="btn dlxMail" onclick="devMailOpen()" title="Kimlikler, kurulum kodu, olaylar, sosyal medya etiketleri ve Claude promptu tek e-postada">✉ Yazılımcıya e-posta hazırla</button>`);w.append(all)};
+ new MutationObserver(put).observe(pg,{childList:true});put()}
+dmDlx();
 ["ggExportBox","mtExportBox","yzExportBox"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let h=o.apply(this,arguments);return h?h+DM_BTN:h}});
 /* --- 6) Çelişki denetimi (2026-12-01, kullanıcı isteği "Çelişkili kuralları kontrol et"): benzer kararların taramasında bulunan, aynı konuyu
    iki kararda farklı değerle yazabilen çiftler. Değer değiştirilmez; üst şeritteki sayaca ve iki karara uyarı gider. --- */
