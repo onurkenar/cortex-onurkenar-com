@@ -21005,6 +21005,188 @@
      "exclusive": true
     }
    ]
+  },
+  {
+   "id": "hreflang_method",
+   "section": "i18n",
+   "after": "locale_rules",
+   "type": "select",
+   "label": "hreflang Yöntemi",
+   "en": "hreflang Method",
+   "showIf": [
+    {
+     "field": "locales",
+     "in": [
+      "Multi Language",
+      "Locale Ready"
+     ]
+    }
+   ],
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/uygulama-gelistirme-uzmani"
+   ],
+   "explanation": "Dil ve bölge sürümlerinin arama motorlarına hangi yolla bildirileceği. Google için üç yöntem eşdeğerdir; üçünü birden kullanmanın faydası yoktur, tek yöntem seçmek bakımı kolaylaştırır ve çelişkiyi önler.",
+   "scenario": "Birden çok dilde ya da aynı dilde birden çok ülke için sayfası olan her proje.",
+   "example": "Türkçe /hizmetler/ ve İngilizce /en/services/ sayfalarının <head>'inde ikisini de listeleyen <link rel=\"alternate\" hreflang=\"…\"> satırları.",
+   "rule": "hreflang yöntemi: {label}. Diğer iki yöntem kullanılmaz; seçilen yöntemle bütün dil sürümleri eksiksiz bildirilir.",
+   "options": [
+    {
+     "value": "html",
+     "label": "HTML <link> etiketleri (önerilen)",
+     "explanation": "Her sayfanın <head>'ine bütün dil sürümlerini listeleyen <link rel=\"alternate\" hreflang> satırları eklenir.",
+     "scenario": "Dil sürümü sayısı az ya da orta (yaklaşık 10'a kadar), sayfalar sunucu tarafında üretilen siteler.",
+     "example": "<link rel=\"alternate\" hreflang=\"tr\" href=\"https://www.ornek.com/hizmetler/\"> ve en karşılığı.",
+     "ruleDetail": "hreflang her sayfanın ilk HTML yanıtındaki <head>'de, sunucu tarafında üretilir; istemci tarafı JavaScript eklemez ya da değiştirmez. Site haritasına ve HTTP başlığına ayrıca hreflang yazılmaz."
+    },
+    {
+     "value": "sitemap",
+     "label": "XML site haritası",
+     "explanation": "Dil sürümleri site haritasında her adresin altında xhtml:link satırlarıyla listelenir; sayfa HTML'i değişmez.",
+     "scenario": "Çok sayıda dil / ülke sürümü olan ya da sayfa şablonuna dokunmanın zor olduğu büyük siteler.",
+     "example": "Site haritasında /hizmetler/ adresinin altında kendisi dahil üç xhtml:link satırı.",
+     "ruleDetail": "Site haritası xmlns:xhtml ad alanını tanımlar; her <url> öğesi kendisi dahil bütün dil sürümlerini xhtml:link rel=\"alternate\" hreflang ile listeler, sürüm sayısı kadar tekrar eden satırlar her sürümün kaydında aynıdır. Site haritası güncellemesi yeni dil sayfası yayımlandığında otomatik yapılır; sayfaların HTML'ine hreflang yazılmaz."
+    },
+    {
+     "value": "http_header",
+     "label": "HTTP Link başlığı",
+     "explanation": "hreflang sunucu yanıtındaki Link başlığıyla verilir; HTML olmayan dosyalar (PDF) için tek yoldur.",
+     "scenario": "Dil sürümleri ağırlıklı olarak PDF ya da başka dosya biçimleri olan siteler.",
+     "example": "katalog-tr.pdf yanıtında: Link: <https://www.ornek.com/katalog-en.pdf>; rel=\"alternate\"; hreflang=\"en\", …",
+     "ruleDetail": "Sunucu yanıtına kendisi dahil bütün dil sürümlerini listeleyen Link: <…>; rel=\"alternate\"; hreflang=\"…\" başlığı eklenir; HTML'e ve site haritasına ayrıca hreflang yazılmaz."
+    }
+   ]
+  },
+  {
+   "id": "hreflang_rules",
+   "section": "i18n",
+   "after": "hreflang_method",
+   "type": "multiselect",
+   "label": "hreflang Kuralları",
+   "en": "hreflang Rules",
+   "showIf": [
+    {
+     "field": "locales",
+     "in": [
+      "Multi Language",
+      "Locale Ready"
+     ]
+    }
+   ],
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/uygulama-gelistirme-uzmani",
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru"
+   ],
+   "explanation": "Dil ve bölge sürümlerinin birbirine nasıl bağlanacağı. Doğru kurulan hreflang, aramada ziyaretçiye kendi dilindeki sayfanın gösterilmesine yardım eder; karşılıksız ya da hatalı etiketler Google tarafından yok sayılır.",
+   "scenario": "Dil Yapısı \"Çok dilli\" ya da \"Dile hazır\" olan projeler; aynı dilde farklı ülkelere (tr-TR / tr-CY, de-DE / de-AT) sayfa yayımlayan siteler.",
+   "example": "Almanca arama yapan kullanıcı aramada /de/leistungen/ sayfasını görür; dil seçici sayfası x-default, Türkiye'den gelen ziyaretçi zorla Türkçeye yönlendirilmez.",
+   "rule": "hreflang şu kurallarla uygulanır: {labels}. hreflang'de kullanılan adresler Kanonik Adres (Canonical) Kuralları'ndaki kanonik adreslerdir; Site Haritası Standardı, Varsayılan Dilin Adresi ve Çeviri Yayın Politikası kararlarıyla tutarlıdır.",
+   "recommend": {
+    "field": "locales",
+    "map": {
+     "Multi Language": [
+      "self_bidirectional",
+      "canonical_urls",
+      "x_default",
+      "iso_codes",
+      "only_existing",
+      "no_auto_redirect",
+      "content_lang",
+      "from_cms",
+      "auto_check"
+     ],
+     "Locale Ready": [
+      "iso_codes",
+      "only_existing",
+      "no_auto_redirect",
+      "from_cms"
+     ]
+    }
+   },
+   "options": [
+    {
+     "value": "self_bidirectional",
+     "label": "Kendine referans ve karşılıklı bağlantı",
+     "explanation": "Her dil sürümü hem kendini hem bütün diğer sürümleri listeler; A sayfası B'yi gösteriyorsa B de A'yı gösterir.",
+     "scenario": "Bütün çok dilli siteler.",
+     "example": "/hizmetler/ ve /en/services/ sayfalarının ikisinde de aynı iki satır var.",
+     "ruleDetail": "Her dil sürümü kendisi dahil bütün sürümleri listeler ve bağlantılar karşılıklıdır; karşılığı olmayan (tek yönlü) etiket Google tarafından yok sayılır. Bütün sürümler aynı listeyi üretir; liste tek bir kaynaktan (çeviri grubu) hesaplanır."
+    },
+    {
+     "value": "canonical_urls",
+     "label": "Tam ve kanonik adresler",
+     "explanation": "hreflang'deki her adres https ile başlayan tam adrestir ve o dil sürümünün kanonik, 200 dönen, dizine eklenebilir adresidir.",
+     "scenario": "Bütün çok dilli siteler; özellikle parametreli ya da yönlendirilen adresleri olan sitelerde.",
+     "example": "hreflang=\"en\" → https://www.ornek.com/en/services/ (göreli “/en/services/” ya da ?lang=en değil).",
+     "ruleDetail": "hreflang adresleri mutlak (https://…), esas adres biçiminde, kanonik, 200 dönen ve noindex olmayan adreslerdir; yönlendirilen, parametreli ya da başka sayfaya canonical veren adres hreflang'e yazılmaz. Her sürümün canonical'ı kendini gösterir."
+    },
+    {
+     "value": "x_default",
+     "label": "x-default tanımlı",
+     "explanation": "Ziyaretçinin dili sitedeki hiçbir sürümle eşleşmezse gösterilecek sayfa x-default ile belirtilir.",
+     "scenario": "Dil seçici sayfası olan ya da dışarıdan gelen ziyaretçi için varsayılan bir dil sürümü seçilen siteler.",
+     "example": "hreflang=\"x-default\" → https://www.ornek.com/ (dil seçici ana sayfa).",
+     "ruleDetail": "Her sayfa grubunda bir x-default bulunur: dil seçici sayfası varsa o, yoksa Varsayılan Dilin Adresi kararındaki varsayılan dil sürümü. x-default'a dil kodu yazılmaz; aynı grupta tek x-default vardır."
+    },
+    {
+     "value": "iso_codes",
+     "label": "Geçerli dil ve bölge kodları",
+     "explanation": "Dil kodu ISO 639-1 (tr, en, de), bölge eklenecekse ISO 3166-1 Alpha 2 (tr-TR, en-GB); bölge kodu tek başına kullanılmaz.",
+     "scenario": "Bütün çok dilli siteler; özellikle aynı dilde farklı ülke sürümleri olanlar.",
+     "example": "en-GB (en-UK değil), de-AT, zh-Hant; yalnız “TR” değil “tr” ya da “tr-TR”.",
+     "ruleDetail": "hreflang değerleri ISO 639-1 dil kodu ve isteğe bağlı ISO 3166-1 Alpha 2 bölge kodudur (tr, tr-TR, en-GB); yalnız bölge kodu, es-419 gibi desteklenmeyen kodlar ve UK / EU / UN gibi ayrılmış kodlar kullanılmaz (Birleşik Krallık GB). Yazı sistemi gerekiyorsa ISO 15924 eklenir (zh-Hant). Aynı kod <html lang> özniteliğinde de kullanılır."
+    },
+    {
+     "value": "only_existing",
+     "label": "Yalnız var olan ve yayımlanmış sürümler",
+     "explanation": "Bir sayfanın karşılığı olmayan dil hreflang'e yazılmaz; ana sayfaya ya da başka sayfaya bağlanmaz.",
+     "scenario": "Her içeriğin her dilde olmadığı siteler (ör. blog yalnız Türkçe).",
+     "example": "Türkçe blog yazısının İngilizcesi yoksa sayfada yalnız tr ve x-default satırı var; /en/ ana sayfasına bağlanmamış.",
+     "ruleDetail": "Yalnız gerçekten var olan ve yayımlanmış çeviriler listelenir; karşılığı olmayan dil başka bir sayfaya (ör. o dilin ana sayfasına) bağlanmaz. Çeviri Yayın Politikası'na göre yayımlanmayan ya da onay bekleyen çeviri hreflang'e girmez; sürüm yayından kalkınca bütün sürümlerin listesinden de çıkar."
+    },
+    {
+     "value": "no_auto_redirect",
+     "label": "Dile göre otomatik yönlendirme yok",
+     "explanation": "Ziyaretçi tarayıcı diline ya da IP konumuna göre başka dil sürümüne zorla gönderilmez; dil seçici ve kapatılabilir öneri şeridi kullanılır.",
+     "scenario": "Yurt dışından ziyaretçi alan ya da birden çok ülkeye hizmet veren siteler.",
+     "example": "Almanya'dan /hizmetler/ adresine gelen ziyaretçi Türkçe sayfayı görür; üstte “Diese Seite auf Deutsch ansehen” şeridi var.",
+     "ruleDetail": "Dil sürümleri arasında tarayıcı dili (Accept-Language) ya da IP konumuna göre otomatik yönlendirme yapılmaz; içerik IP'ye göre değiştirilmez (Googlebot Accept-Language göndermez, çoğunlukla ABD IP'lerinden tarar). Ziyaretçiye her sayfada dil seçici ve isteğe bağlı, kapatılabilir bir dil önerisi şeridi gösterilir; seçimi çerezle hatırlamak yalnız kullanıcı seçtikten sonradır."
+    },
+    {
+     "value": "content_lang",
+     "label": "İçerik gerçekten çevrilir",
+     "explanation": "Dil sürümünde yalnız menü ve alt bilgi değil ana içerik de o dildedir; html lang özniteliği içeriğin diliyle aynıdır.",
+     "scenario": "Makine çevirisi ya da kısmi çeviri kullanılan siteler.",
+     "example": "/en/ sayfasında gövde metni de İngilizce; <html lang=\"en\">.",
+     "ruleDetail": "Her dil sürümünün ana içeriği o dildedir; yalnız menü ve alt bilgisi çevrilmiş sayfa ayrı sürüm sayılmaz ve hreflang'e yazılmaz (Google böyle sayfaları kopya sayabilir). <html lang> ve hreflang kodu aynıdır."
+    },
+    {
+     "value": "from_cms",
+     "label": "CMS'te çeviri grubundan otomatik üretim",
+     "explanation": "hreflang satırları elle yazılmaz; içerik yönetim panelindeki çeviri grubundan otomatik üretilir.",
+     "scenario": "İçerik yönetim paneli (CMS) olan ve editörlerin sayfa yayımladığı siteler.",
+     "example": "Editör İngilizce sürümü yayımlayınca Türkçe sayfanın hreflang listesi de kendiliğinden güncellenir.",
+     "ruleDetail": "hreflang listesi CMS'teki çeviri grubundan (İçerik Modeli ve URL Kuralları › Dil sürümlerinin birbirine bağlanması) sunucu tarafında üretilir; editör elle hreflang yazamaz. Bir sürümün adresi değişince ya da sürüm silinince grubun bütün sayfalarındaki liste aynı anda güncellenir."
+    },
+    {
+     "value": "auto_check",
+     "label": "Yayın öncesi otomatik hreflang denetimi",
+     "explanation": "Testlerde ve yayından önce hreflang listeleri otomatik denetlenir.",
+     "scenario": "CI / CD hattı ya da yayın öncesi kalite kapısı olan projeler.",
+     "example": "Pull request testinde “en sürümü tr'yi göstermiyor” hatası çıktı.",
+     "ruleDetail": "Otomatik testlerde her dil grubu için denetlenir: kendine referans, karşılıklılık, geçerli ISO kodu, tek x-default, adreslerin 200 dönmesi, kanonik ve dizine eklenebilir olması, html lang ile kodun aynı olması. Karşılıksız bağlantı ve 4xx / 3xx dönen adres yayını engeller."
+    },
+    {
+     "value": "none",
+     "label": "Ayrı hreflang kuralı uygulanmayacak",
+     "explanation": "hreflang için bu bölümde ayrı kural konmaz; yalnız Yerelleştirme Kuralları ve Site Haritası kararlarındaki kurallar geçerlidir.",
+     "scenario": "Dile hazır ama henüz tek dilde yayımlanan projeler.",
+     "example": "Site yalnız Türkçe yayında; hreflang henüz yok.",
+     "ruleDetail": "hreflang için ek kural uygulanmaz; ikinci dil yayımlanınca bu karar yeniden verilir.",
+     "exclusive": true
+    }
+   ]
   }
  ],
  "option_add": [
@@ -21948,7 +22130,8 @@
   "parca_z_q4.py",
   "parca_z_q5.py",
   "parca_z_q6.py",
-  "parca_z_q7.py"
+  "parca_z_q7.py",
+  "parca_z_q8.py"
  ],
  "field_set": [
   {
