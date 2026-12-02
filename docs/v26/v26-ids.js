@@ -92,7 +92,7 @@ const _ruleD=rule;rule=function(f){let r=_ruleD.apply(this,arguments);if(!r||!f|
    (taslak olarak açılır; Google / Meta / Yapay Zekâ kurulum talimatları ek; düğme 1.6.2, 5.11, 6.9, 7.9 ve Dışa Aktar sayfasında), e-posta uygulamasında aç (gövde uzunsa panoya kopyalanır).
    Kodlardaki betik etiketleri parçalanarak yazılır (DATA / betik bloğunda kapanış etiketi bulunmamalı). --- */
 const SC="<"+"script",SCE="<"+"/script>",CMT=t=>"<"+"!-- "+t+" -->";
-const DM_PARTS=[["ids","Kimlikler"],["code","Kurulum kodu"],["consent","Onay modu"],["events","Olaylar ve dönüşümler"],["social","Sosyal medya etiketleri"],["mcp","MCP bağlantıları"],["rules","Proje kuralları"],["test","Doğrulama adımları"],["prompt","Claude Code promptu"]];
+const DM_PARTS=[["ids","Kimlikler"],["code","Kurulum kodu"],["consent","Onay modu"],["events","Olaylar ve dönüşümler"],["social","Sosyal medya etiketleri"],["domains","Alan adları"],["mcp","MCP bağlantıları"],["rules","Proje kuralları"],["test","Doğrulama adımları"],["prompt","Claude Code promptu"]];
 const DM_SEL={};DM_PARTS.forEach(([k])=>DM_SEL[k]=true);
 const lbl=(k,v)=>{let f=FI[k],o=f&&(f.options||[]).find(x=>x.value===v);return o?String(o.label).replace(/\s*\(önerilen\)/,""):String(v)};
 function dmIds(){let f=FI.mk_ids;if(!f||!shown(f))return{has:[],miss:[]};let v=accVal(f),has=[],miss=[];f.accounts.forEach(a=>{let x=String(v[a.k]||"").trim();if(x)has.push([a.label,x,a.k]);else if(accWhen(a)&&!a.opt&&!(a.k==="gads_conv_labels"&&typeof ggSkip==="function"&&ggSkip(a.k,v)))miss.push(a.label)});return{has,miss}}
@@ -147,6 +147,9 @@ function devMail(){let U=dmUse(),I=dmIds(),site=dmSite(),br=dmBrand(),dm=state.d
   if(U.clarity)L.push("Microsoft Clarity"+(id("clarity")?" ("+id("clarity")+")":"")+": yalnız analitik izni verilince yüklenir.");
   if(U.hotjar)L.push("Hotjar"+(id("hotjar")?" ("+id("hotjar")+")":"")+": yalnız analitik izni verilince yüklenir.");
   if(L.length){H("Sosyal medya ve reklam etiketleri");S.push(L.map(x=>"- "+x).join("\n")+"\n\nBütün etiketler yalnız ilgili izin (pazarlama / analitik) verildikten sonra tetiklenir.")}}
+ /* Alan adları (2026-12-02): ana adres + ek alan adları ve rolleri (v26-domains.js window.domList) */
+ if(DM_SEL.domains&&typeof domList==="function"){let L=domList();if(L.length){H("Alan adları");let RL=Object.fromEntries((window.DOM&&DOM.ROLES)||[]),m=site||"";
+  S.push("Esas adres: "+(m||"—")+"\n"+L.map(o=>"- "+o.d+": "+(RL[o.r]||o.r)+(o.r==="redirect"?" → "+(o.t||m||"esas adres")+" (301, yol ve sorgu korunur)":o.r==="locale"&&o.t?" — hreflang "+o.t:"")+(o.n?" ("+o.n+")":"")).join("\n")+"\n\nHer alan adı için DNS, sertifika ve HSTS ayrı kontrol edilir; yönlendirmeler tek adımda (zincirsiz) yapılır; e-posta göndermeyen alan adlarına SPF -all, Null MX ve DMARC p=reject kaydı eklenir; Search Console'da her alan adı ayrı mülk olarak doğrulanır.")}}
  /* MCP bağlantıları (2026-12-01): projede seçili MCP'ler + .mcp.json, kararlardan gelen ama eklenmemiş öneriler */
  if(DM_SEL.mcp&&typeof mcOn==="function"){let O=mcOn(),R=typeof mrList==="function"?mrList().filter(r=>!r.hidden&&!r.x.on):[];if(O.length||R.length){H("MCP bağlantıları");
   if(O.length){let F=O.filter(x=>typeof mcCfg==="function"&&mcCfg(x)),C=O.filter(x=>!(typeof mcCfg==="function"&&mcCfg(x)));

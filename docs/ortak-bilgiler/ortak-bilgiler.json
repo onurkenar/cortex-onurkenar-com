@@ -201,6 +201,22 @@
      }
     },
     {
+     "id": "oc_domains",
+     "new": {
+      "label": "Ek Alan Adları",
+      "en": "Additional Domains / Redirect Domains",
+      "type": "textarea",
+      "placeholder": "Her satıra: alanadi.net | rol | hedef | not — örn. ornekfirma.net | redirect | https://www.ornekfirma.com",
+      "explanation": "Markanın Canlı Site Adresi dışındaki alan adları: ana adrese yönlendirilen alan adları (ör. .net, .com.tr, eski marka adı, yaygın yazım hataları), aynı markanın ayrı siteleri, ülke ya da dil siteleri, kampanya siteleri, yalnız e-posta için kullanılan ve savunma amaçlı kaydedilip kullanılmayan alan adları. Her satıra bir alan adı ve rolü yazılır; yönlendirme, site haritası, Search Console, DMARC, DNS, sertifika ve HSTS kuralları buna göre yazılır.",
+      "rule": "Markanın ek alan adları: {value}.",
+      "scenario": "Markanın birden çok alan adı varsa doldurulur: ör. ana adres ornekfirma.com, ornekfirma.net ve ornekfirma.com.tr ona yönlendirilir; ornekfirma.de Almanca sitedir; kampanya için ayrı bir alan adı kullanılır. Tek alan adı varsa boş bırakılır.",
+      "example": "ornekfirma.net ve ornekfirma.com.tr yazan ziyaretçi tek adımda https://www.ornekfirma.com'a gider; bu iki alan adından e-posta gönderilemez (DMARC p=reject); Search Console'da her biri ayrı mülk olarak izlenir.",
+      "agents": [
+       "poz:bilgi-teknolojileri:15.05/devops-sre-ve-yayin-yonetimi/kidemli-devops-muhendisi"
+      ]
+     }
+    },
+    {
      "id": "staging_url"
     },
     {
@@ -2131,6 +2147,7 @@
   ],
   "domain": [
    "domain_name",
+   "oc_domains",
    "staging_url"
   ],
   "schema": [
@@ -2165,10 +2182,12 @@
    "mk_brand_name",
    "mk_slogan",
    "domain_name",
+   "oc_domains",
    "mk_contact"
   ],
   "au_scope": [
    "domain_name",
+   "oc_domains",
    "operating_region",
    "mk_languages"
   ],

@@ -1,0 +1,19 @@
+/* Ek alan adları satır düzenleyicisi (2026-12-02) */
+.domEd{container-type:inline-size;margin-top:4px}
+.domMain{margin:0 0 10px;font-size:13.5px;color:var(--muted,#4a5059)}
+.domMain b{color:var(--text,#1c2024)}
+.domList{display:flex;flex-direction:column;gap:10px}
+.domRow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.3fr) 36px;gap:8px;align-items:end;padding:10px;border:1px solid var(--border,#e3e6ea);border-radius:12px;background:var(--surface,#fff)}
+.domRow:has(.domT[hidden]){grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1.6fr) 36px}
+.domC{display:flex;flex-direction:column;gap:4px;min-width:0}
+.domC[hidden]{display:none}
+.domL{font-size:12px;font-weight:650;color:var(--muted,#5a616b)}
+.domC .control{width:100%;min-width:0}
+.domDel{height:40px;border:1px solid var(--border,#e3e6ea);border-radius:10px;background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.domDel:hover{background:rgba(0,0,0,.05)}
+.domWarn{grid-column:1/-1;color:#a3451a;font-size:12.5px}
+.domAdd{margin-top:10px}
+@container (max-width:720px){.domRow,.domRow:has(.domT[hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}.domN,.domT{grid-column:1/3}.domDel{grid-column:3;grid-row:1}}
+@container (max-width:420px){.domRow,.domRow:has(.domT[hidden]){grid-template-columns:minmax(0,1fr) 36px}.domD,.domR,.domN,.domT{grid-column:1}}
+[data-theme="dark"] .domDel:hover{background:rgba(255,255,255,.07)}
+[data-theme="dark"] .domWarn{color:#f0a37a}
