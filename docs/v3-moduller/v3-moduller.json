@@ -20643,6 +20643,145 @@
      "ruleDetail": "Toplu gönderimde SPF ve DKIM birlikte, en az p=none DMARC ve From hizalaması sağlanır; pazarlama iletilerinde List-Unsubscribe ve List-Unsubscribe-Post (tek tık, RFC 8058) başlıkları ve görünür abonelikten çıkma bağlantısı bulunur, talepler 48 saat içinde işlenir, spam oranı %0,3'ün altında tutulur."
     }
    ]
+  },
+  {
+   "id": "heading_rules",
+   "section": "seo",
+   "after": "seo_level",
+   "type": "multiselect",
+   "label": "Başlık Etiketi (H1–H6) Kuralları",
+   "en": "Heading Tag (H1–H6) Rules",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/uygulama-gelistirme-uzmani"
+   ],
+   "explanation": "Sayfalardaki başlık etiketlerinin (H1–H6) nasıl kullanılacağı. Başlıklar arama motorlarına ve ekran okuyucu kullananlara sayfanın ana konusunu ve bölümlerini anlatır; Google sayfanın arama sonucundaki başlığını üretirken ana başlığa da bakar. Yazı boyutu ve görünüm başlık seviyesinden bağımsız olarak CSS ile ayarlanır.",
+   "scenario": "Herkese açık sayfası olan her projede; özellikle birden çok editörün içerik girdiği, hazır bileşen ya da tema kullanılan sitelerde.",
+   "example": "Hizmet sayfasında tek H1 “Kurumsal Web Tasarımı”, altında H2 “Süreç”, “Fiyatlandırma”, “Sık sorulan sorular”; logo ve alt bilgideki “Kurumsal” yazısı başlık etiketi değil.",
+   "rule": "Başlık etiketleri (H1–H6) şu kurallarla kullanılır: {labels}. Başlık seviyesi içeriğin yapısını gösterir, görünüm CSS sınıflarıyla verilir; kurallar Tipografi Kuralları'ndaki başlık ölçeğiyle ve SEO Standardı'ndaki başlık uzunluğu ve odak anahtar kelime kurallarıyla birlikte uygulanır.",
+   "recommend": {
+    "field": "seo_level",
+    "map": {
+     "Advanced": [
+      "single_h1",
+      "no_skip",
+      "semantic_not_style",
+      "no_chrome_headings",
+      "component_level",
+      "cms_h1",
+      "editor_levels",
+      "descriptive",
+      "panel_headings",
+      "auto_check"
+     ],
+     "Standard": [
+      "single_h1",
+      "no_skip",
+      "semantic_not_style",
+      "no_chrome_headings",
+      "cms_h1",
+      "descriptive",
+      "auto_check"
+     ],
+     "Basic": [
+      "single_h1",
+      "no_skip",
+      "semantic_not_style"
+     ]
+    }
+   },
+   "options": [
+    {
+     "value": "single_h1",
+     "label": "Her sayfada tek ve görünür H1",
+     "explanation": "Her sayfada sayfanın ana konusunu anlatan tek bir H1 bulunur ve ekranda görünür.",
+     "scenario": "Bütün herkese açık sayfalar.",
+     "example": "Blog yazısında H1 = yazının başlığı; site adı H1 değil.",
+     "ruleDetail": "Her herkese açık sayfa şablonunda tek bir görünür H1 bulunur ve sayfanın ana konusunu anlatır (ürün, hizmet, yazı ya da ilan adı); H1 gizlenmez, görsel içine gömülmez, meta başlıkla aynı konuyu anlatır ama birebir kopyası olmak zorunda değildir. HTML birden çok H1'e izin verse de tek H1 en iyi uygulamadır (MDN)."
+    },
+    {
+     "value": "no_skip",
+     "label": "Seviye atlanmaz (H2 → H3 → H4)",
+     "explanation": "Alt başlıklar bir önceki seviyenin hemen altından devam eder; H2'den doğrudan H4'e geçilmez.",
+     "scenario": "İçerik yoğun sayfalar, blog ve rehberler.",
+     "example": "“Süreç” (H2) altında “Keşif” ve “Tasarım” H3; ardından yeni bölüm “Fiyatlar” yine H2.",
+     "ruleDetail": "Başlıklar seviye atlamadan iç içe kurulur (H2'den H4'e geçilmez); bir alt bölüm kapanırken üst seviyeye dönmek serbesttir (H4'ten sonra yeni bölüm H2 olabilir). section / article içinde H1 yeniden başlatılmaz — HTML'de belge anahat algoritması yoktur."
+    },
+    {
+     "value": "semantic_not_style",
+     "label": "Başlık etiketi görünüm için kullanılmaz",
+     "explanation": "Bir metni büyük ya da kalın göstermek için başlık etiketi kullanılmaz; başlık görünümündeki her metin de başlık etiketi olmak zorunda değildir.",
+     "scenario": "Tasarımda çok sayıda büyük yazı, slogan ve vurgu kutusu varsa.",
+     "example": "Hero'daki “%30 indirim” vurgusu <p class=\"text-display\">, H2 değil.",
+     "ruleDetail": "Görünüm ile seviye ayrılır: başlık stilleri .h1–.h6 / .text-display gibi sınıflarla verilir, etiket seviyesi yalnız içerik yapısına göre seçilir; slogan, rakam, fiyat ve vurgu metinleri başlık etiketiyle işaretlenmez, boş başlık etiketi bırakılmaz."
+    },
+    {
+     "value": "no_chrome_headings",
+     "label": "Logo, menü ve alt bilgide başlık etiketi yok",
+     "explanation": "Site genelindeki sabit alanlarda (üst bilgi, menü, alt bilgi, çerez çubuğu) H etiketleri sayfanın içerik başlıklarıyla karışmaz.",
+     "scenario": "Hazır tema ya da şablon kullanılan sitelerde; temalar logoyu çoğu zaman H1 yapar.",
+     "example": "Alt bilgideki “Hızlı Bağlantılar” bir <p> ya da aria-labelledby ile bağlanmış görünmez etiket; logo <a><img alt=\"Marka\"></a>.",
+     "ruleDetail": "Logo ve site adı başlık etiketi değildir; menü, alt bilgi, çerez çubuğu ve kenar çubuğu başlıkları H1 olamaz — gerekirse bütün sayfalarda aynı seviyede (W3C: sabit bölgelerde seviye içerik alanına göre değişmez) ve içerik başlıklarından sonra gelecek biçimde kullanılır ya da nav / footer'a aria-label verilir."
+    },
+    {
+     "value": "component_level",
+     "label": "Bileşen başlıklarının seviyesi parametreyle",
+     "explanation": "Kart, sekme, SSS ve özellik kutusu gibi tekrar kullanılan bileşenlerin başlık seviyesi sabit yazılmaz; bileşenin konduğu yere göre seçilir.",
+     "scenario": "Bileşen kütüphanesi (React, Vue, Blade bileşenleri) kullanılan projeler.",
+     "example": "<Card headingLevel={3}> — aynı kart ana sayfada H3, kategori sayfasında H2.",
+     "ruleDetail": "Tekrar kullanılan bileşenler başlık seviyesini parametre olarak alır (ör. headingLevel / as=\"h3\"); varsayılan seviye bileşenin en sık kullanıldığı yere göre belgelenir, sayfada üst başlığın bir altından devam eder."
+    },
+    {
+     "value": "cms_h1",
+     "label": "CMS'te H1 başlık alanından otomatik",
+     "explanation": "Editör içerik gövdesine H1 ekleyemez; sayfanın H1'i içerik kaydının başlık alanından şablon tarafından üretilir.",
+     "scenario": "İçerik yönetim paneli (CMS) olan sitelerde.",
+     "example": "Blog editörünün başlık açılır listesinde yalnız “Başlık 2, 3, 4” var.",
+     "ruleDetail": "Sayfa H1'i içerik kaydının başlık alanından şablonda üretilir; zengin metin düzenleyicide H1 seçeneği kapatılır, gövdeye yapıştırılan H1 kaydedilirken H2'ye çevrilir. CMS Yok seçildiyse kural statik şablonlarda aynı biçimde uygulanır."
+    },
+    {
+     "value": "editor_levels",
+     "label": "Editörde yalnız H2–H4",
+     "explanation": "İçerik gövdesinde H5 ve H6 kullanılmaz; uzun içerik daha derin başlık yerine bölünür ya da liste olur.",
+     "scenario": "Çok editörlü blog, haber ve rehber siteleri.",
+     "example": "Rehberde en derin başlık H4; daha fazla ayrıntı numaralı listeyle anlatılıyor.",
+     "ruleDetail": "Zengin metin düzenleyicide yalnız H2, H3 ve H4 sunulur; daha derin yapı gerekiyorsa içerik ayrı sayfaya bölünür ya da liste ve tabloyla anlatılır. Blog İçindekiler listesi H2 başlıklarından üretilir."
+    },
+    {
+     "value": "descriptive",
+     "label": "Başlıklar açıklayıcı ve tekil",
+     "explanation": "Her başlık altındaki bölümü tek başına okununca anlatır; aynı sayfada aynı başlık tekrar etmez.",
+     "scenario": "Ekran okuyucuyla başlıktan başlığa atlayan kullanıcılar ve öne çıkan snippet hedeflenen içerikler.",
+     "example": "“Detaylar” yerine “Paket içeriği ve teslim süresi”.",
+     "ruleDetail": "Başlıklar bölümün konusunu açıkça anlatır (WCAG 2.4.6); “Detaylar”, “Devamı”, “Bölüm 1” gibi genel başlıklar ve aynı sayfada birebir tekrar eden başlıklar kullanılmaz; anahtar kelime doğal geçer, doldurulmaz. Soru biçimindeki başlığın hemen altında kısa ve doğrudan bir cevap paragrafı bulunur."
+    },
+    {
+     "value": "panel_headings",
+     "label": "Panel sayfalarında da başlık düzeni",
+     "explanation": "Yönetim ve kullanıcı panellerinde her ekranın bir H1'i ve bölüm başlıkları vardır; SEO değil erişilebilirlik içindir.",
+     "scenario": "Paneli olan projeler (Panel & Portal Mimarisi).",
+     "example": "“Siparişlerim” ekranında H1 “Siparişlerim”, filtre ve liste bölümleri H2.",
+     "ruleDetail": "Panel ve portal ekranları da tek H1 (ekran adı) ve bölüm başlıklarıyla kurulur; modal pencerede başlık aria-labelledby ile bağlanır, sekme ve akordeon başlıkları seviye atlamaz."
+    },
+    {
+     "value": "auto_check",
+     "label": "Yayın öncesi otomatik başlık denetimi",
+     "explanation": "Testlerde ve yayın öncesinde başlık yapısı otomatik denetlenir.",
+     "scenario": "CI / CD hattı ya da yayın öncesi kalite kapısı olan projeler.",
+     "example": "Pull request'te “heading-order” uyarısı çıktı, H4 H3'e çevrildi.",
+     "ruleDetail": "Otomatik testlerde (axe-core: page-has-heading-one, heading-order, empty-heading kuralları; Lighthouse erişilebilirlik) her sayfa şablonu denetlenir; H1 yokluğu ve boş başlık yayını engeller, seviye atlama uyarıdır. CMS yayın öncesi SEO kontrol listesinde de H1 ve başlık sırası denetlenir."
+    },
+    {
+     "value": "none",
+     "label": "Ayrı başlık kuralı uygulanmayacak",
+     "explanation": "Başlık etiketleri için bu bölümde ayrı kural konmaz; yalnız SEO Standardı'ndaki tek H1 kuralı geçerlidir.",
+     "scenario": "Tek sayfalık geçici kampanya ya da yalnız panelden oluşan, aramada görünmeyecek projeler.",
+     "example": "Kampanya sayfasında tek H1 var, başka kural yok.",
+     "ruleDetail": "Başlık etiketleri için ek kural uygulanmaz; SEO Standardı kararındaki tek H1 kuralı dışında başlık yapısı geliştiricinin takdirindedir.",
+     "exclusive": true
+    }
+   ]
   }
  ],
  "option_add": [
@@ -21465,6 +21604,28 @@
     "url": "https://senders.yahooinc.com/best-practices/",
     "note": "Toplu gönderici şartları: SPF, DKIM, en az p=none DMARC, tek tıkla abonelikten çıkma."
    }
+  ],
+  "seo": [
+   {
+    "title": "W3C WAI – Headings (Page Structure Tutorial)",
+    "url": "https://www.w3.org/WAI/tutorials/page-structure/headings/",
+    "note": "Başlık seviyelerinin iç içe kurulması, seviye atlamamak ve sabit bölgelerde (kenar çubuğu, alt bilgi) başlık kullanımı."
+   },
+   {
+    "title": "MDN – <h1>–<h6>: The HTML Section Heading elements",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements",
+    "note": "Tek H1 önerisi, seviye atlamama, başlığı yazı boyutu için kullanmama; belge anahat algoritmasının olmadığı."
+   },
+   {
+    "title": "WCAG 2.2 – Understanding 2.4.6 Headings and Labels",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+    "note": "Başlıkların konuyu ya da amacı açıkça anlatması (AA)."
+   },
+   {
+    "title": "Google Search Central – Title links",
+    "url": "https://developers.google.com/search/docs/appearance/title-link",
+    "note": "Google arama sonucundaki başlığı <title> ile birlikte H1 ve öne çıkan başlıklardan üretebilir; ana başlık açık ve tek olmalı."
+   }
   ]
  },
  "recommend_add": [
@@ -21537,7 +21698,8 @@
   "parca_z_q2.py",
   "parca_z_q3.py",
   "parca_z_q4.py",
-  "parca_z_q5.py"
+  "parca_z_q5.py",
+  "parca_z_q6.py"
  ],
  "field_set": [
   {
