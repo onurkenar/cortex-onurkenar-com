@@ -182,7 +182,7 @@ const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)};
 const RE=/((satıl|kiralan|kaldırıl|pasif|süresi dol)[^.]{0,80}noindex|noindex[^.]{0,80}(satıl|kiralan|kaldırıl|pasif)[^.]{0,40}ilan)/i;
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[];
  if(!(on("listing_removal_policy")&&state.listing_removal_policy==="immediate_remove"))return W;
- ["robots_policy","seo_level","sitemap_policy"].forEach(id=>{if(!on(id))return;let t=rule(FI[id])||"";if(RE.test(t))W.push({id,flag:"listing_removal_policy",k:"Uyumsuzluk",t:"İlan kaldırma politikasıyla çelişiyor",
+ ["robots_policy","seo_level","sitemap_policy","robots_meta_rules","noindex_page_types"].forEach(id=>{if(!on(id))return;let t=rule(FI[id])||"";if(RE.test(t))W.push({id,flag:"listing_removal_policy",k:"Uyumsuzluk",t:"İlan kaldırma politikasıyla çelişiyor",
   m:"Satılan / Kiralanan İlanın Yayından Kalkışı “Hemen kaldır”; bu kararda kaldırılan ilanın noindex tutulacağı yazıyor. İlan kaldırma kuralı tek kaynaktan (İlan Portalı) alınır."})});
  return W});
 })();
