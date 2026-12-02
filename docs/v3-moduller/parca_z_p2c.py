@@ -60,10 +60,11 @@ FIELDS_INTO = [
      'explanation': "Next.js uygulamasının Cloudflare Workers'ta hangi araçla çalıştırılacağını belirler.", 'scenario': "Yayın platformu Cloudflare ve ön yüz Next.js ise.",
      'example': "vinext: var olan Next.js uygulamasına vinext init eklendi, Workers'a yayınlanıyor.",
      'rule': "Next.js uygulaması Cloudflare'de {label} ile çalıştırılır.", 'agents': [A_DEVOPS, A_SWE], 'showIf': CF,
+     'recommend': {'field': 'deploy_platform', 'map': {'Cloudflare': ['opennext']}},
      'options': [
-         o('vinext', 'vinext (Cloudflare\'in varsayılan önerisi, beta)', "Next.js API'sini Vite üzerinde yeniden uygulayan eklenti; Cloudflare'in Next.js rehberinde varsayılan yol.", "Yeni proje ya da uyumluluk denetimini geçen uygulama.",
+         o('vinext', 'vinext (Cloudflare\'in varsayılan önerisi, beta)', "BETA — Next.js API'sini Vite üzerinde yeniden uygulayan eklenti; Cloudflare'in Next.js rehberinde varsayılan yol, ancak beta olduğu için canlı projede OpenNext önerilir.", "Yeni proje ya da uyumluluk denetimini geçen uygulama.",
            "npx vinext check uyumluluk raporu temiz çıktı.", "vinext beta olduğu için üretime geçmeden önce vinext check uyumluluk denetimi çalıştırılır ve uyumsuz özellik listesi kayda geçer."),
-         o('opennext', 'OpenNext', "Next.js çıktısını Workers'a uyarlayan açık kaynak adaptör.", "Var olan OpenNext kurulumu ya da vinext uyumsuzluğu.", "@opennextjs/cloudflare ile yayın.",
+         o('opennext', 'OpenNext (canlı proje için önerilen)', "Next.js çıktısını Workers'a uyarlayan, kararlı açık kaynak adaptör; canlı projede önerilen yol.", "Var olan OpenNext kurulumu ya da vinext uyumsuzluğu.", "@opennextjs/cloudflare ile yayın.",
            "Next.js uygulaması OpenNext Cloudflare adaptörüyle yayınlanır."),
          o('next_on_pages', 'next-on-pages (eski Pages yolu)', "Eski Cloudflare Pages adaptörü; güncel Next.js rehberinde yer almıyor.", "Yalnız var olan eski projeler.", "Eski proje taşınana kadar.",
            "next-on-pages yalnız var olan eski projede kullanılır; yeni geliştirme vinext ya da OpenNext'e taşınır."),

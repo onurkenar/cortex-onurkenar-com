@@ -167,7 +167,7 @@ FIELDS_INTO = [
      'rule': "Tasarım araçları: {labels}.", 'agents': [A_SWE],
      'options': [
          o('studio_mcp', 'shadcn/studio MCP', "shadcn/studio bileşenlerini yapay zekâ kodlama aracına bağlayan MCP sunucusu.", "Claude ile bileşen üretiliyorsa.", "Claude bileşeni shadcn/studio bloğundan alıyor.", None),
-         o('studio_ide', 'shadcn/studio IDE eklentisi', "Editörde shadcn/studio bileşenlerine erişim.", "Geliştirici editörden blok ekliyorsa.", "VS Code'dan blok ekleme.", None),
+         o('studio_ide', 'shadcn/studio IDE eklentisi (Pro lisans)', "Editörde shadcn/studio bileşenlerine erişim; ücretli Pro lisans gerektirir — shadcn/studio Lisansı \"Ücretsiz\" iken uyarı verir.", "Geliştirici editörden blok ekliyorsa ve Pro lisans alınmışsa.", "VS Code'dan Pro blok ekleme.", None),
          o('theme_generator', 'Tema oluşturucu (Theme Generator)', "shadcn teması (renk / köşe / yazı) üretme aracı.", "Tema token'ları görsel olarak hazırlanacaksa.", "Tema CSS değişkenleri araçtan.", None),
          o('figma', 'Figma', "Tasarım dosyaları Figma'da.", "Tasarımcı varsa.", "Ekranlar Figma'da.", None),
          o('v0', 'v0', "Vercel'in arayüz üretme aracı.", "Hızlı ilk taslak.", "Ekran taslağı v0'da.", None),
@@ -212,7 +212,7 @@ FIELDS_INTO = [
      'rule': "İlan verebilecekler: {labels}.", 'agents': [A_AUTH],
      'showIf': [{'field': 'modules_extra', 'in': ['listings', 'marketplace']}],
      'options': [o('individual_owner', 'Bireysel sahip', "Kendi mülkünü / ürününü ilan eden kişi.", "Sahibinden ilan kabul ediliyorsa.", "Ev sahibi kendi dairesini ilan ediyor.", None),
-                 o('owner_relative', 'Sahibin yakını', "Sahip adına ilan veren yakın (yetki belgesiyle).", "Yakınların ilan vermesine izin veriliyorsa.", "Annesinin evini ilan eden kişi.", None),
+                 o('owner_relative', 'Malikin yakını', "Malikin eşi veya 1.–2. derece kan hısımı; yakınlık EİDS ile doğrulanır, yetki belgesi gerekmez.", "Malik yakınlarının ilan vermesine izin veriliyorsa.", "Annesinin evini ilan eden kişi (EİDS yakınlık doğrulamasıyla).", None),
                  o('independent_agent_sole_prop', 'Bağımsız danışman (şahıs işletmesi)', "Şirkete bağlı olmayan yetki belgeli danışman.", "Bağımsız danışmanlar varsa.", "Tek kişilik emlak ofisi.", None),
                  o('company', 'Şirket', "Kurum hesabıyla ilan veren şirket.", "Kurumsal ilan verenler varsa.", "Emlak şirketi çalışanlarıyla ilan veriyor.", None)]},
     # ---------------- B40 ----------------

@@ -56,7 +56,8 @@ const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pa
  pname=()=>String(state.project_name||"").trim()||"Proje",
  clean=t=>String(t??"").replace(/\s*\(önerilen\)/g,"").trim(),
  cut=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1)+"…":t};
-function fp(v){let s=String(v??""),h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+/* 2026-12-02: kural metnindeki satır sonları (H4) boşluğa çevrilir — eski tek satırlık metinle aynı parmak izi */
+function fp(v){let s=String(v??"").replace(/\n\s*/g," "),h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 function T0(){let t=state.todo;return t&&typeof t==="object"?t:{}}
 function rec(){let t=T0();return t.done&&typeof t.done==="object"?t.done:{}}
 function fq(){let t=T0();return t.freq&&typeof t.freq==="object"?t.freq:{}}

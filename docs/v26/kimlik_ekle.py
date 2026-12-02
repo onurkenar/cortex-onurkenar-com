@@ -8,7 +8,7 @@ import json, os, re, sys
 H = sys.argv[1]
 OB = sys.argv[2] if len(sys.argv) > 2 else None
 D = os.path.dirname(os.path.abspath(__file__))
-MODS = ["v26-ids", "v26-keywords", "v26-transfer", "v26-noagent", "v26-phase-agents", "v26-domains"]  # v26-noagent: üst şeritte "Ajan seçilmemiş" sayacı (2026-12-01)
+MODS = ["v26-ids", "v26-keywords", "v26-transfer", "v26-noagent", "v26-phase-agents", "v26-domains", "v26-cortex-h"]  # v26-noagent: üst şeritte "Ajan seçilmemiş" sayacı (2026-12-01)
 s = open(H, encoding="utf-8").read()
 assert '<script id="v26-p1">' in s, "önce p1_ekle.py"
 

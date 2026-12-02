@@ -76,3 +76,16 @@
 [data-theme="dark"] .fnRich{background:#1f1a0e;border-color:#6b5420;color:var(--text)}
 [data-theme="dark"] .fnRich:empty::before{color:#8a7650}
 [data-theme="dark"] .fnRich a{color:#8ab4ff}
+/* 2026-12-02 — H3 tablo, H4 satır sonları, H5 onay bekliyor */
+.fnRich table.fnTbl,.fnPrev table.fnTbl{border-collapse:collapse;margin:6px 0;width:100%;font-size:13.5px}
+.fnRich table.fnTbl th,.fnRich table.fnTbl td{border:1px solid #e0cf9a;padding:5px 8px;text-align:left;vertical-align:top;min-width:60px}
+.fnRich table.fnTbl th{background:#fbf3dc;font-weight:700}
+.fnNote.pend .fnRich{border-color:#e0a200;box-shadow:0 0 0 2px rgba(224,162,0,.18)}
+.fnBar .fnPendB{margin-left:auto;font-size:12px}
+.fnBar .fnPendB[aria-pressed="true"]{background:#fff1c2;border-color:#e0a200;color:#6b4a00;font-weight:700}
+.fnPendN{color:#8a5a00}
+.rule,#ruleGroups li,#globalRules li{white-space:pre-line}
+[data-theme="dark"] .fnRich table.fnTbl th{background:#2b2410}
+[data-theme="dark"] .fnRich table.fnTbl th,[data-theme="dark"] .fnRich table.fnTbl td{border-color:#5a4a1e}
+[data-theme="dark"] .fnBar .fnPendB[aria-pressed="true"]{background:#3a2c08;border-color:#a87a10;color:#f3d58c}
+[data-theme="dark"] .fnPendN{color:#f3d58c}

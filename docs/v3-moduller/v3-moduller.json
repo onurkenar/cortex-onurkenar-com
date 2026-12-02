@@ -14342,10 +14342,10 @@
     },
     {
      "value": "studio_ide",
-     "label": "shadcn/studio IDE eklentisi",
-     "explanation": "Editörde shadcn/studio bileşenlerine erişim.",
-     "scenario": "Geliştirici editörden blok ekliyorsa.",
-     "example": "VS Code'dan blok ekleme."
+     "label": "shadcn/studio IDE eklentisi (Pro lisans)",
+     "explanation": "Editörde shadcn/studio bileşenlerine erişim; ücretli Pro lisans gerektirir — shadcn/studio Lisansı \"Ücretsiz\" iken uyarı verir.",
+     "scenario": "Geliştirici editörden blok ekliyorsa ve Pro lisans alınmışsa.",
+     "example": "VS Code'dan Pro blok ekleme."
     },
     {
      "value": "theme_generator",
@@ -14612,10 +14612,10 @@
     },
     {
      "value": "owner_relative",
-     "label": "Sahibin yakını",
-     "explanation": "Sahip adına ilan veren yakın (yetki belgesiyle).",
-     "scenario": "Yakınların ilan vermesine izin veriliyorsa.",
-     "example": "Annesinin evini ilan eden kişi."
+     "label": "Malikin yakını",
+     "explanation": "Malikin eşi veya 1.–2. derece kan hısımı; yakınlık EİDS ile doğrulanır, yetki belgesi gerekmez.",
+     "scenario": "Malik yakınlarının ilan vermesine izin veriliyorsa.",
+     "example": "Annesinin evini ilan eden kişi (EİDS yakınlık doğrulamasıyla)."
     },
     {
      "value": "independent_agent_sole_prop",
@@ -16530,8 +16530,8 @@
     {
      "value": "consultant_page",
      "label": "Danışman sayfası",
-     "explanation": "Bağımsız danışmanın kişisel sayfası.",
-     "scenario": "Danışmanlar varsa.",
+     "explanation": "Doğrulanmış gayrimenkul danışmanının kişisel sayfası (bağımsız ya da bir şirkete bağlı).",
+     "scenario": "Doğrulanmış danışmanlar varsa.",
      "example": "ahmet-yilmaz.ornek.com."
     }
    ]
@@ -17302,19 +17302,27 @@
      ]
     }
    ],
+   "recommend": {
+    "field": "deploy_platform",
+    "map": {
+     "Cloudflare": [
+      "opennext"
+     ]
+    }
+   },
    "options": [
     {
      "value": "vinext",
      "label": "vinext (Cloudflare'in varsayılan önerisi, beta)",
-     "explanation": "Next.js API'sini Vite üzerinde yeniden uygulayan eklenti; Cloudflare'in Next.js rehberinde varsayılan yol.",
+     "explanation": "BETA — Next.js API'sini Vite üzerinde yeniden uygulayan eklenti; Cloudflare'in Next.js rehberinde varsayılan yol, ancak beta olduğu için canlı projede OpenNext önerilir.",
      "scenario": "Yeni proje ya da uyumluluk denetimini geçen uygulama.",
      "example": "npx vinext check uyumluluk raporu temiz çıktı.",
      "ruleDetail": "vinext beta olduğu için üretime geçmeden önce vinext check uyumluluk denetimi çalıştırılır ve uyumsuz özellik listesi kayda geçer."
     },
     {
      "value": "opennext",
-     "label": "OpenNext",
-     "explanation": "Next.js çıktısını Workers'a uyarlayan açık kaynak adaptör.",
+     "label": "OpenNext (canlı proje için önerilen)",
+     "explanation": "Next.js çıktısını Workers'a uyarlayan, kararlı açık kaynak adaptör; canlı projede önerilen yol.",
      "scenario": "Var olan OpenNext kurulumu ya da vinext uyumsuzluğu.",
      "example": "@opennextjs/cloudflare ile yayın.",
      "ruleDetail": "Next.js uygulaması OpenNext Cloudflare adaptörüyle yayınlanır."

@@ -98,7 +98,7 @@ FIELDS_INTO = [
      'explanation': "Kurumlara ya da danışmanlara kendi alt alan adında sayfa verilip verilmeyeceğini belirler.", 'scenario': "Çok kurumlu / çok kiracılı panellerde.",
      'example': "Şirket mağazası: abcemlak.ornek.com.", 'rule': "Alt alan adı verilen sayfalar: {labels}.", 'agents': [A_SWE, A_SEO], 'showIf': MULTI,
      'options': [o('company_store', 'Şirket mağazası', "Şirketin ilanlarını gösteren mağaza sayfası.", "Kurumsal ilan verenler varsa.", "abcemlak.ornek.com.", None),
-                 o('consultant_page', 'Danışman sayfası', "Bağımsız danışmanın kişisel sayfası.", "Danışmanlar varsa.", "ahmet-yilmaz.ornek.com.", None)]},
+                 o('consultant_page', 'Danışman sayfası', "Doğrulanmış gayrimenkul danışmanının kişisel sayfası (bağımsız ya da bir şirkete bağlı).", "Doğrulanmış danışmanlar varsa.", "ahmet-yilmaz.ornek.com.", None)]},
     {'id': 'tenant_subdomain_namespace', 'section': 'panels', 'after': 'tenant_subdomain_types', 'type': 'select', 'label': 'Alt Alan Adı Ad Alanı', 'en': 'Subdomain Namespace',
      'explanation': "Şirket ve danışman alt alan adlarının aynı ad havuzunu mu paylaşacağını belirler.", 'scenario': "Alt alan adı verilen sayfalar seçiliyse.",
      'example': "Ortak: “abc” adını bir şirket aldıysa danışman alamaz.", 'rule': "Alt alan adı ad alanı: {label}.", 'agents': [A_SWE], 'showIf': SUBS,
