@@ -4758,7 +4758,14 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
    (kırılma daralmadan önce olduğu için flex-basis 0; uzun tarih satırı “…” ile kısalır, tamamı ipucunda). */
 @media (max-width:1399px),(min-width:1501px) and (max-width:1699px){.mrHBtn .mrHTxt{display:none}}
 @media (min-width:901px){header .top:has(#mrBtn:not([hidden]))>.verInfo{flex:1 1 0;overflow:hidden}}
-@media (min-width:1501px) and (max-width:1699px){header .top:has(#mrBtn:not([hidden]))>.brand{flex-basis:160px}}</style><style id="v26-mobile">
+@media (min-width:1501px) and (max-width:1699px){header .top:has(#mrBtn:not([hidden]))>.brand{flex-basis:160px}}
+/* Dashboard'larda MCP önerisi kutusu (2026-12-02) */
+.ovBox.mrDash .mrDashL{list-style:none;margin:8px 0 6px;padding:0;display:flex;flex-direction:column;gap:7px}
+.ovBox.mrDash .mrDashL li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13.5px}
+.ovBox.mrDash .mrDashN{font-weight:700;padding:0}
+.ovBox.mrDash .mrDashL small{flex:1 1 100%;order:3;color:var(--muted,#5a616b);font-size:12px;line-height:1.35}
+.ovBox.mrDash .mrAddBtn,.ovBox.mrDash .mrOn{margin-left:auto}
+.ovBox.mrDash .mrDashMore{display:block;font-size:12.5px;color:var(--muted,#5a616b);margin-bottom:4px}</style><style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -12716,6 +12723,30 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){let m=document.getE
 document.addEventListener("click",e=>{let m=document.getElementById("mrMenu");if(m&&!m.hidden&&!m.contains(e.target)&&!e.target.closest("#mrBtn"))mrClose()});
 ["renderProgress","renderRules","renderAgents"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let r=o.apply(this,arguments);later();return r}});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",later);else later();
+})();
+
+/* Dashboard'larda MCP önerisi (2026-12-02, kullanıcı isteği: "dashboard'a MCP önerisi ekle"): ana Dashboard (#overviewPage) ve
+   ana menü dashboard'ları (#areaDash) sağ sütununa (.ovSide) "MCP ÖNERİLERİ" kutusu. Ana Dashboard'da bütün öneriler, menü dashboard'unda
+   yalnız o menünün kararlarından gelenler (Google'da ayrıca Google'ın MCP'leri). İlk 4 öneri: ad, neden, Projeye ekle / projede;
+   "Tümünü gör" üst şeritteki listeyi açar. Öneri yoksa kutu yok. Yalnız görünüm; ekleme kullanıcının tıklamasıyla (mrAdd). */
+(function(){if(window.MR_DASH)return;window.MR_DASH=1;
+const E2=x=>typeof E==="function"?E(x):String(x==null?"":x);
+const q=v=>E2(JSON.stringify(v));
+const G_IDS=["google-analytics","google-ads","bigquery"];
+function areaOf(fid){let f=FI[fid],s=f&&SI[f.section];return s?AREA(s):""}
+function list(a){if(typeof mrList!=="function")return [];let L=mrList().filter(o=>!o.hidden);if(!a)return L;return L.filter(o=>o.fids.some(f=>areaOf(f)===a)||(a==="google"&&G_IDS.includes(o.id)))}
+function box(a){let L=list(a);if(!L.length)return "";let on=L.filter(o=>o.x.on).length,todo=L.filter(o=>!o.x.on),T=(todo.length?todo:L).slice(0,4);
+ return `<div class="ovBox mrDash"><b class="k">MCP ÖNERİLERİ</b><span>${L.length} öneri${on?` · ${on} projede`:""}${todo.length?` · ${todo.length} eklenmedi`:""}. Kararlarınıza göre; kendiliğinden eklenmez.</span>
+<ul class="mrDashL">${T.map(o=>`<li><button type="button" class="lk mrDashN" onclick="mrGo(${q(o.id)})">${E2(o.x.name)}</button><small>${E2(String(o.src[0]||"").replace(/:.*$/,""))}</small>${o.x.on?`<span class="mrOn">✓ Projede</span>`:`<button type="button" class="mrAddBtn" onclick="mrAdd(${q([o.id])});mrDashSync()">Projeye ekle</button>`}</li>`).join("")}</ul>
+${L.length>T.length||todo.length>T.length?`<span class="mrDashMore">+${L.length-T.length} öneri daha</span>`:""}<button type="button" class="lk" onclick="${typeof mrToggle==="function"?"event.stopPropagation();mrToggle()":"mrAll()"}">Bütün MCP önerilerini gör →</button></div>`}
+function put(root,a){if(!root)return;let side=root.querySelector(".ovSide");if(!side)return;let old=side.querySelector(".mrDash"),h=box(a);
+ if(old){if(old.dataset.sig===h.length+"|"+(a||""))return;old.remove()}if(!h)return;side.insertAdjacentHTML("beforeend",h);let n=side.querySelector(".mrDash");if(n)n.dataset.sig=h.length+"|"+(a||"")}
+window.mrDashSync=function(){let ov=document.getElementById("overviewPage");if(ov&&!ov.classList.contains("hidden")&&ov.offsetParent!==null)put(ov,"");
+ let ad=document.getElementById("areaDash"),st=typeof adState==="function"?adState():null;if(ad&&!ad.hidden&&st&&st.on)put(ad,st.area)};
+let busy=0;const obs=()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=0;try{mrDashSync()}catch(e){}})};
+/* #areaDash bu betikten sonra (v26-area-dash, en son betik) oluşur: izleyiciler sayfa yüklenince bağlanır */
+const W=new Set();function attach(){["overviewPage","areaDash"].forEach(id=>{let el=document.getElementById(id);if(el&&!W.has(id)){W.add(id);new MutationObserver(obs).observe(el,{childList:true})}});obs()}
+attach();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attach);else setTimeout(attach,0);
 })();</script><script id="v26-area-dash">
 /* Ana menü dashboard'ları (2026-11-15, kullanıcı isteği: "her ana menünün kendi dashboardı olsun").
    Modül şeridinde ya da ≤ 900 px çekmecede bir ana menüye (1. Ortak Bilgiler … 8. İçerik Planlama) tıklanınca — yani goArea(a)

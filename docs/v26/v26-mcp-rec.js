@@ -201,3 +201,27 @@ document.addEventListener("click",e=>{let m=document.getElementById("mrMenu");if
 ["renderProgress","renderRules","renderAgents"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let r=o.apply(this,arguments);later();return r}});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",later);else later();
 })();
+
+/* Dashboard'larda MCP önerisi (2026-12-02, kullanıcı isteği: "dashboard'a MCP önerisi ekle"): ana Dashboard (#overviewPage) ve
+   ana menü dashboard'ları (#areaDash) sağ sütununa (.ovSide) "MCP ÖNERİLERİ" kutusu. Ana Dashboard'da bütün öneriler, menü dashboard'unda
+   yalnız o menünün kararlarından gelenler (Google'da ayrıca Google'ın MCP'leri). İlk 4 öneri: ad, neden, Projeye ekle / projede;
+   "Tümünü gör" üst şeritteki listeyi açar. Öneri yoksa kutu yok. Yalnız görünüm; ekleme kullanıcının tıklamasıyla (mrAdd). */
+(function(){if(window.MR_DASH)return;window.MR_DASH=1;
+const E2=x=>typeof E==="function"?E(x):String(x==null?"":x);
+const q=v=>E2(JSON.stringify(v));
+const G_IDS=["google-analytics","google-ads","bigquery"];
+function areaOf(fid){let f=FI[fid],s=f&&SI[f.section];return s?AREA(s):""}
+function list(a){if(typeof mrList!=="function")return [];let L=mrList().filter(o=>!o.hidden);if(!a)return L;return L.filter(o=>o.fids.some(f=>areaOf(f)===a)||(a==="google"&&G_IDS.includes(o.id)))}
+function box(a){let L=list(a);if(!L.length)return "";let on=L.filter(o=>o.x.on).length,todo=L.filter(o=>!o.x.on),T=(todo.length?todo:L).slice(0,4);
+ return `<div class="ovBox mrDash"><b class="k">MCP ÖNERİLERİ</b><span>${L.length} öneri${on?` · ${on} projede`:""}${todo.length?` · ${todo.length} eklenmedi`:""}. Kararlarınıza göre; kendiliğinden eklenmez.</span>
+<ul class="mrDashL">${T.map(o=>`<li><button type="button" class="lk mrDashN" onclick="mrGo(${q(o.id)})">${E2(o.x.name)}</button><small>${E2(String(o.src[0]||"").replace(/:.*$/,""))}</small>${o.x.on?`<span class="mrOn">✓ Projede</span>`:`<button type="button" class="mrAddBtn" onclick="mrAdd(${q([o.id])});mrDashSync()">Projeye ekle</button>`}</li>`).join("")}</ul>
+${L.length>T.length||todo.length>T.length?`<span class="mrDashMore">+${L.length-T.length} öneri daha</span>`:""}<button type="button" class="lk" onclick="${typeof mrToggle==="function"?"event.stopPropagation();mrToggle()":"mrAll()"}">Bütün MCP önerilerini gör →</button></div>`}
+function put(root,a){if(!root)return;let side=root.querySelector(".ovSide");if(!side)return;let old=side.querySelector(".mrDash"),h=box(a);
+ if(old){if(old.dataset.sig===h.length+"|"+(a||""))return;old.remove()}if(!h)return;side.insertAdjacentHTML("beforeend",h);let n=side.querySelector(".mrDash");if(n)n.dataset.sig=h.length+"|"+(a||"")}
+window.mrDashSync=function(){let ov=document.getElementById("overviewPage");if(ov&&!ov.classList.contains("hidden")&&ov.offsetParent!==null)put(ov,"");
+ let ad=document.getElementById("areaDash"),st=typeof adState==="function"?adState():null;if(ad&&!ad.hidden&&st&&st.on)put(ad,st.area)};
+let busy=0;const obs=()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=0;try{mrDashSync()}catch(e){}})};
+/* #areaDash bu betikten sonra (v26-area-dash, en son betik) oluşur: izleyiciler sayfa yüklenince bağlanır */
+const W=new Set();function attach(){["overviewPage","areaDash"].forEach(id=>{let el=document.getElementById(id);if(el&&!W.has(id)){W.add(id);new MutationObserver(obs).observe(el,{childList:true})}});obs()}
+attach();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attach);else setTimeout(attach,0);
+})();
