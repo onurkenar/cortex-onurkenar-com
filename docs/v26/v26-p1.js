@@ -216,7 +216,7 @@ const rows=id=>FI[id]&&isset(FI[id])&&window.FT?FT.rxRows(FI[id]):[];
  let nr=T.filter(r=>(r.owner==="company_id"||r.owner==="owner_user_id")&&r.rls!==true);
  if(iso&&nr.length)W.push({id:"db_tables",flag:"gr_tenant_isolation",k:"Proje kuralı",t:"Proje kuralıyla çelişiyor",m:"Kiracı yalıtımı açık ama şu şirket / kullanıcı sahipli tablolarda satır düzeyi güvenlik (RLS) yok: "+nr.map(r=>r.name).join(", ")+"."});
  let pi=T.filter(r=>String(r.pii||"").trim());if(pi.length&&!on("privacy_inventory"))W.push({id:"db_tables",flag:"privacy_inventory",k:"Eksik bilgi",t:"Eksik bilgi",m:"Kişisel veri kolonu olan tablolar var ("+pi.map(r=>r.name).join(", ")+"); Kişisel Veri Envanteri ve Uyum Kayıtları kararı verilmeli."});
- if(state.cf_waf===true&&on("cf_zone_plan")&&state.cf_zone_plan==="free")W.push({id:"cf_waf",flag:"cf_zone_plan",k:"Plan gerektirir",t:"Cloudflare planı yetmiyor",m:"Free planda WAF'ta yalnız Free Managed Ruleset var; Cloudflare Managed Ruleset ve OWASP Core Ruleset Pro ve üstü planda."});
+ if(state.cf_waf===true&&on("cf_zone_plan")&&state.cf_zone_plan==="free"&&!(on("cf_products")&&(has("cf_products","WAF")||has("cf_products","Bot Management"))))W.push({id:"cf_waf",flag:"cf_zone_plan",k:"Plan gerektirir",t:"Cloudflare planı yetmiyor",m:"Free planda WAF'ta yalnız Free Managed Ruleset var; Cloudflare Managed Ruleset ve OWASP Core Ruleset Pro ve üstü planda."});
  if(on("upload_types")&&has("upload_types","svg")&&state.user_svg_upload===false)W.push({id:"upload_types",flag:"user_svg_upload",k:U,t:"Seçimlerle uyumsuz",m:"SVG izin verilen türlerde ama “Kullanıcılar SVG Yükleyebilir” Hayır."});
  if(on("av_scan_engine")&&state.av_scan_engine==="clamav_containers"&&!has("cf_products","Containers"))W.push({id:"av_scan_engine",flag:"cf_products",k:U,t:"Ürün eksik",m:"ClamAV Cloudflare Containers'ta çalışacak; Kullanılan Cloudflare Ürünleri'nde Containers seçilmeli."});
  let sl=state.slo_numbers&&state.slo_numbers.target&&state.slo_numbers.target.uptime_pct;
@@ -425,3 +425,92 @@ window.g9Card=cardPut;
 const _sp=showPage;showPage=function(p){let r=_sp.apply(this,arguments);if(p==="overview")try{cardPut()}catch(e){}return r};
 let ovp=document.getElementById("overviewPage");if(ovp)new MutationObserver(()=>{if(ovp.classList.contains("active")&&!document.getElementById("g9Card"))cardPut()}).observe(ovp,{childList:true,attributes:true,attributeFilter:["class"]});
 })();
+/* ---- Cloudflare ürünleri (2026-12-02, kullanıcı isteği: cf_products'a eksik ürünler — Turnstile, Web Analytics, Analytics Engine,
+   AI Gateway, WAF, Bot Management, Observability; seçenekler veride docs/v3-moduller/parca_z_p2c.py, cf_waf türetmesi ve Bot Koruması önerisi
+   aynı parçanın field_set'inde). Burada: uyarılar (Free plan + WAF / Bot, Turnstile ↔ Bot Koruması, AI Gateway + sağlayıcı yok,
+   Hizmet Kaydı'nda Cloudflare satırı ve kişisel veri), Panellerde Ölçüm kuralına Analytics Engine cümlesi, Hizmet Kaydı'nda Cloudflare
+   satırının alt ürünleri, karar notundaki "Listede olmayan, ayrıca kullanılanlar" paragrafından öneri (otomatik seçmez, notu değiştirmez). */
+(function(){
+if(window.CF_CORE)return;window.CF_CORE=1;
+const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=state[id];return Array.isArray(x)?x.includes(v):x===v};
+const ID="cf_products",PD=["Turnstile","Web Analytics","Logpush"];
+const lb=v=>String(lab(FI[ID],v)).replace(/\s*\(önerilen\)/g,"");
+const sel=()=>on(ID)?state[ID].slice():[];
+const regRows=()=>{let f=FI.svc_registry;return f&&shown(f)&&window.FT?FT.rxRows(f).filter(r=>r.status!=="removed"):[]};
+const cfRow=()=>regRows().find(r=>/cloudflare/i.test(String(r.name||"")));
+/* uyarılar */
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[];if(!on(ID))return W;let S=sel();
+ let waf=S.includes("WAF"),bot=S.includes("Bot Management");
+ if((waf||bot)&&on("cf_zone_plan")&&state.cf_zone_plan==="free")W.push({id:ID,flag:"cf_zone_plan",k:"Plan gerektirir",t:"Cloudflare planı yetmiyor",
+  m:"Managed Ruleset / Super Bot Fight Mode Pro plan gerektirir. Free planda WAF'ta yalnız Free Managed Ruleset, bot korumasında yalnız Bot Fight Mode (istisna tanımlanamaz) var; puan tabanlı Bot Management Enterprise ekidir."});
+ let ts=FI.turnstile_security&&shown(FI.turnstile_security)?state.turnstile_security:undefined;
+ if(!S.includes("Turnstile")&&ts==="Cloudflare Turnstile")W.push({id:"turnstile_security",flag:ID,k:"Ürün eksik",t:"Ürün listesinde yok",m:"Bot Koruması'nda Cloudflare Turnstile seçili ama Kullanılan Cloudflare Ürünleri'nde Turnstile yok; ürün listesine eklenmeli."});
+ if(S.includes("Turnstile")&&ts&&ts!=="Cloudflare Turnstile")W.push({id:ID,flag:"turnstile_security",k:"Uyumsuzluk",t:"Bot Koruması'yla uyumsuz",m:"Kullanılan Cloudflare Ürünleri'nde Turnstile seçili ama Bot Koruması “"+lab(FI.turnstile_security,ts)+"”; ikisinden biri düzeltilmeli."});
+ if(S.includes("AI Gateway")){let ap=FI.ai_provider,vis=ap&&shown(ap),v=vis?state.ai_provider:"";
+  if(!vis||!isset(ap)||v==="later")W.push({id:ID,flag:vis?"ai_provider":"modules_extra",k:"Eksik bilgi",t:"Yapay zekâ sağlayıcısı seçilmedi",
+   m:"AI Gateway seçili ama yapay zekâ sağlayıcısı seçilmedi"+(vis?(v==="later"?" (Yapay Zekâ Sağlayıcısı “Sonra karar verilecek”).":"."):" (Ek Modüller'de “Canlı destek ve AI sohbet” seçili değil).")+" AI Gateway hangi sağlayıcının önüne konacağı bilinmeden yapılandırılamaz."})}
+ let R=regRows();if(R.length){let c=cfRow(),p=S.filter(v=>PD.includes(v));
+  if(!c)W.push({id:"svc_registry",flag:ID,k:"Hizmet kaydı",t:"Hizmet Kaydı'nda yok",m:"Cloudflare ürünleri kullanılıyor ama Hizmet ve Veri İşleyen Kaydı'nda Cloudflare satırı yok; bölge, kişisel veri, aktarım dayanağı ve CSP bilgileriyle eklenmeli."});
+  else if(p.length&&c.personal_data!==true)W.push({id:"svc_registry",flag:ID,k:"Hizmet kaydı",t:"Kişisel veri işaretlenmeli",m:"Cloudflare satırında “Kişisel veri işler mi?” Evet değil; "+p.map(lb).join(", ")+" kişisel veri işler (IP adresi, tarayıcı ve istek bilgileri)."})}
+ return W});
+/* kurallar */
+const _rule=rule;rule=function(f){let r=_rule.apply(this,arguments);if(!r||!f)return r;
+ if(f.id==="analytics_panel_policy"&&state.analytics_panel_policy==="first_party_only"&&on(ID)&&has(ID,"Analytics Engine"))r=r.replace(/\s*$/,"")+" Panel ölçümü Workers Analytics Engine ile yapılır.";
+ return r};
+window.FT_RULE=window.FT_RULE||{};
+const _fr=window.FT_RULE.svc_registry;
+if(_fr)window.FT_RULE.svc_registry=function(f){let t=_fr.apply(this,arguments),S=sel();if(!S.length||!cfRow())return t;let p=S.filter(v=>PD.includes(v));
+ return t.replace(/\s*$/,"")+" Cloudflare satırının alt ürünleri (Kullanılan Cloudflare Ürünleri): "+S.map(lb).join(", ")+"."+(p.length?" Bunlardan kişisel veri işleyenler: "+p.map(lb).join(", ")+".":"")};
+/* Hizmet Kaydı kartında Cloudflare satırının alt ürünleri */
+function subs(){let S=sel();document.querySelectorAll('.rxBox[data-rx="svc_registry"] .rxCard').forEach(c=>{c.querySelectorAll(".cfSubs").forEach(x=>x.remove());
+ let t=c.querySelector(".rxCT");if(!S.length||!t||!/cloudflare/i.test(t.textContent))return;
+ let h=`<div class="cfSubs"><span class="rxL">Alt ürünler (Kullanılan Cloudflare Ürünleri)</span><div>${S.map(v=>`<span class="cfSub${PD.includes(v)?" pd":""}">${E(lb(v))}${PD.includes(v)?" · kişisel veri":""}</span>`).join("")}</div><button type="button" class="linkBtn" onclick="goToField('${FI[ID].section}','${ID}')">Ürünleri düzenle →</button></div>`;
+ let d=c.querySelector(".rxDel");if(d)d.insertAdjacentHTML("beforebegin",h);else c.insertAdjacentHTML("beforeend",h)})}
+/* karar notundaki "Listede olmayan, ayrıca kullanılanlar" → öneri */
+const AL={"Turnstile":["turnstile"],"Web Analytics":["web analytics","rum"],"Analytics Engine":["analytics engine"],"AI Gateway":["ai gateway"],"WAF":["waf"],"Bot Management":["bot management","bot fight"],"Observability":["observability","workers logs"]};
+const HIDE=new Set(),nm=x=>(typeof norm==="function"?norm(x):x.toLocaleLowerCase("tr"));
+function noteCands(){let n=String((state.fieldNotes||{})[ID]||"");if(!n)return[];let L=n.split("\n"),txt=[],inP=false;
+ L.forEach(l=>{let c=l.replace(/[*_`]/g,"");if(/listede olmayan|ayrica kullanilan/.test(nm(c))){inP=true;txt.push(c);return}
+  if(inP){if(!c.trim()||/^\s*⸻/.test(c)||/^\s*[A-ZÇĞİÖŞÜ ]{6,}:/.test(c)){inP=false;return}txt.push(c)}});
+ let T=" "+nm(txt.join(" ")).replace(/\[\[[^\]]*\]\]/g," ")+" ",S=Array.isArray(state[ID])?state[ID]:[];
+ return (FI[ID].options||[]).map(o=>o.value).filter(v=>!S.includes(v)&&!HIDE.has(v)&&(AL[v]||[String(v).toLowerCase()]).some(a=>new RegExp("(^|[^a-z0-9])"+a.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")+"([^a-z0-9]|$)").test(T)))}
+function sug(){let el=document.querySelector('.field[data-field-id="'+ID+'"]');if(!el)return;el.querySelectorAll(".cfNoteSug").forEach(x=>x.remove());
+ if(!FI[ID]||!shown(FI[ID]))return;let C=noteCands();if(!C.length)return;
+ let b=`<div class="cfWarn p1Sug cfNoteSug" role="note"><b>💡 Öneri</b> Notunuzdaki “Listede olmayan, ayrıca kullanılanlar” bölümünde geçen ürünler artık bu listede: ${C.map(v=>`<button type="button" class="linkBtn" onclick="cfSugPick(['${v}'])">${E(lb(v))} seç</button>`).join(" · ")}. ${C.length>1?`<button type="button" class="linkBtn" onclick="cfSugPick(${E(JSON.stringify(C))})">Hepsini seç →</button> `:""}<button type="button" class="linkBtn" onclick="cfSugHide()">Bu öneriyi şimdilik gizle</button> <small>Not değişmez; seçim yalnız sizin tıklamanızla yapılır.</small></div>`;
+ let o=el.querySelector(".options");if(o)o.insertAdjacentHTML("beforebegin",b);else{let ex=el.querySelector(":scope>.explain");if(ex)ex.insertAdjacentHTML("afterend",b);else el.insertAdjacentHTML("afterbegin",b)}}
+window.cfSugPick=function(V){recAdd(ID,V)};
+window.cfSugHide=function(){noteCands().forEach(v=>HIDE.add(v));sug()};
+function deco(){try{sug();subs()}catch(e){}}
+const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);deco();return r};
+if(typeof refreshField==="function"){const _rfi=refreshField;refreshField=function(){let r=_rfi.apply(this,arguments);deco();return r}}
+/* WAF / Bot seçimi cf_waf'ı türetir; koşullu WAF kararları (OWASP düzeyi, kademeli açılış) menüde hemen görünsün */
+const _sv=setv;setv=function(id){let b=state.cf_waf,r=_sv.apply(this,arguments);if(id===ID&&state.cf_waf!==b)renderConfig();return r};
+window.CF={noteCands,sel};
+})();
+/* ---- H10 (2026-12-02, Cortex Geliştirme Talimatı): PostgreSQL Eklentileri'ne unaccent ve pgvector (veri: docs/v3-moduller/parca_z_q2.py).
+   K57 öneri: pg_trgm var, unaccent yok, Diller'de Türkçe → "unaccent önerilir". K58 uyarı: pgvector var, yapay zekâ sağlayıcısı boş / gizli /
+   "Sonra karar verilecek". K59 hatırlatma: sağlayıcı seçildi (Sonra değil), pgvector yok → "pgvector kurulumu bekliyor"; çelişki sayacında ve
+   "Onay bekleyenler" menüsünde (v26-cortex-h.js, k === "Hatırlatma") görünür, G10 "Riski kabul et" / "Kapat" ile kapanana kadar kalır.
+   Göç: db_extensions notunda "(seçenek listesinde yok, eklendi — Cortex geliştirme talimatı H10)" ifadesi varsa bir kez: ifade notdan
+   silinir (notun geri kalanı aynı), not unaccent'ten söz ediyorsa unaccent seçime eklenir. pgvector otomatik seçilmez. */
+(function(){
+if(window.H10_CORE)return;window.H10_CORE=1;
+const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=state[id];return Array.isArray(x)&&x.includes(v)};
+const ID="db_extensions";
+const aiOk=()=>{let f=FI.ai_provider;return !!f&&shown(f)&&isset(f)&&state.ai_provider!=="later"};
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[];if(!on(ID))return W;
+ if(has(ID,"pg_trgm")&&!has(ID,"unaccent")&&on("mk_languages")&&has("mk_languages","tr"))
+  W.push({id:ID,flag:"mk_languages",k:"Öneri",t:"unaccent önerilir",m:"Türkçe karaktersiz aramalar için unaccent önerilir: pg_trgm tek başına “sisli” aramasıyla “Şişli”yi eşleştirmez."});
+ if(has(ID,"pgvector")&&!aiOk()){let f=FI.ai_provider,vis=f&&shown(f);
+  W.push({id:ID,flag:vis?"ai_provider":"modules_extra",k:"Eksik bilgi",t:"Yapay zekâ sağlayıcısı seçilmedi",m:"Vektör boyutu yapay zekâ sağlayıcısı seçilmeden belirlenemez"+(vis?(state.ai_provider==="later"?" (Yapay Zekâ Sağlayıcısı “Sonra karar verilecek”).":"."):" (Ek Modüller'de “Canlı destek ve AI sohbet” seçili değil).")})}
+ if(aiOk()&&!has(ID,"pgvector"))W.push({id:ID,flag:"ai_provider",k:"Hatırlatma",t:"pgvector bekliyor",m:"Anlamsal arama için pgvector kurulumu bekliyor: yapay zekâ sağlayıcısı seçildi ("+String(lab(FI.ai_provider,state.ai_provider))+"), PostgreSQL Eklentileri'nde pgvector yok. Gerekmiyorsa bu hatırlatmayı kapatın."});
+ return W});
+const MARK=/\s*\(seçenek listesinde yok, eklendi — Cortex geliştirme talimatı H10\)/;
+function mig(){let N=state.fieldNotes,n=N&&N[ID];if(typeof n!=="string"||!MARK.test(n))return false;
+ state.fieldNotes={...N,[ID]:n.replace(MARK,"")};
+ if(/unaccent/i.test(n)){let a=Array.isArray(state[ID])?state[ID].slice():[];if(!a.includes("unaccent")){a.push("unaccent");state[ID]=a}}
+ return true}
+const _os=ocSync;ocSync=function(){try{mig()}catch(e){}return _os.apply(this,arguments)};
+window.H10={mig};
+})();
+

@@ -17580,6 +17580,61 @@
      "explanation": "Cloudflare ürünü: Workers AI.",
      "scenario": "Projede Workers AI gerekiyorsa.",
      "example": "Workers AI projede kullanılıyor."
+    },
+    {
+     "value": "Turnstile",
+     "label": "Turnstile",
+     "explanation": "Form ve giriş için insan doğrulaması (CAPTCHA yerine).",
+     "scenario": "Kayıt, giriş, iletişim ve ilan formları botlardan korunacaksa.",
+     "example": "İletişim formunda görünmez Turnstile; sunucu siteverify ile doğruluyor.",
+     "ruleDetail": "Turnstile belirteci her form gönderiminde sunucuda siteverify ile doğrulanır; tarayıcıdaki sonuç tek başına kabul edilmez."
+    },
+    {
+     "value": "Web Analytics",
+     "label": "Web Analytics / RUM",
+     "explanation": "Çerezsiz ziyaret ve Core Web Vitals ölçümü.",
+     "scenario": "Çerez onayı gerektirmeyen ziyaret sayımı ve gerçek kullanıcı performans verisi isteniyorsa.",
+     "example": "Web Analytics panelinde sayfa görüntüleme ve LCP / INP / CLS dağılımı."
+    },
+    {
+     "value": "Analytics Engine",
+     "label": "Workers Analytics Engine",
+     "explanation": "Worker'dan yazılan sunucu tarafı olay / ölçüm verisi.",
+     "scenario": "Panel kullanımı ya da API sayaçları birinci taraf olarak ölçülecekse.",
+     "example": "Panel olayları writeDataPoint ile yazılıyor, SQL API ile raporlanıyor.",
+     "ruleDetail": "Analytics Engine'e kişisel veri (ad, e-posta, telefon, kimlik no) yazılmaz; kullanıcı yalnız takma kimlikle anılır."
+    },
+    {
+     "value": "AI Gateway",
+     "label": "AI Gateway",
+     "explanation": "Yapay zekâ sağlayıcı çağrıları için önbellek, hız sınırı, kayıt ve sağlayıcı değiştirme.",
+     "scenario": "Sitede yapay zekâ sağlayıcısına istek gidiyorsa.",
+     "example": "Sohbet modülünün istekleri AI Gateway üzerinden sağlayıcıya gidiyor.",
+     "ruleDetail": "Yapay zekâ çağrıları AI Gateway üzerinden yapılır; istek / yanıt kaydında kişisel veri saklanıyorsa saklama süresi ve maskeleme Yapay Zekâ Veri Kuralları'na göre ayarlanır."
+    },
+    {
+     "value": "WAF",
+     "label": "WAF (Managed / OWASP / özel kurallar)",
+     "explanation": "Web uygulama güvenlik duvarı kural setleri.",
+     "scenario": "Herkese açık site ve API saldırılara karşı korunacaksa.",
+     "example": "Cloudflare Managed Ruleset ve OWASP Core Ruleset açık, özel kurallarla panel yolu sınırlı.",
+     "ruleDetail": "Cloudflare Managed Ruleset ve OWASP Core Ruleset Pro ve üstü planda kullanılabilir; Free planda yalnız Free Managed Ruleset vardır."
+    },
+    {
+     "value": "Bot Management",
+     "label": "Bot Fight Mode / Bot Management",
+     "explanation": "Bot ve kazıma koruması (Super Bot Fight Mode dahil).",
+     "scenario": "Kazıma, kimlik bilgisi denemesi ya da sahte kayıt riski varsa.",
+     "example": "Super Bot Fight Mode'da “kesin otomatik” trafik engelleniyor, doğrulanmış botlara izin veriliyor.",
+     "ruleDetail": "Free planda yalnız Bot Fight Mode (istisna tanımlanamaz) vardır; Super Bot Fight Mode Pro ve üstü planda, puan tabanlı Bot Management ise Enterprise ekidir."
+    },
+    {
+     "value": "Observability",
+     "label": "Workers Observability",
+     "explanation": "Worker logları, izleme ve hata görünürlüğü.",
+     "scenario": "Worker'ların log ve hatalarının panelden izlenmesi isteniyorsa.",
+     "example": "wrangler yapılandırmasında observability açık; hatalar Workers Logs'ta.",
+     "ruleDetail": "Worker loglarına kişisel veri ve gizli değer yazılmaz."
     }
    ]
   },
@@ -18467,6 +18522,22 @@
      "scenario": "Performans izlenecekse.",
      "example": "En yavaş 10 sorgu haftalık incelenir.",
      "ruleDetail": "pg_stat_statements açılır; en yavaş ve en sık sorgular düzenli incelenir."
+    },
+    {
+     "value": "unaccent",
+     "label": "unaccent (aksan / karakter duyarsız arama)",
+     "explanation": "Aksanlı ve özel harfleri sadeleştirerek karaktersiz yazılan aramaları eşleştirir.",
+     "scenario": "Kullanıcılar Türkçe karakter kullanmadan arama yapıyorsa.",
+     "example": "“sisli” araması “Şişli”yi, “kadikoy” araması “Kadıköy”ü bulur.",
+     "ruleDetail": "Aramaya konu tablolarda sadeleştirilmiş bir arama sütunu, veritabanında üretilen sütun (generated column) olarak tutulur. Metin önce dile özgü kurala göre küçük harfe çevrilir (Türkçede İ→i, I→ı), sonra unaccent ile sadeleştirilir. unaccent, IMMUTABLE bir sarmalayıcı işlevle çağrılır. pg_trgm GIN indeksi bu sütun üzerindedir. Kullanıcının arama metni de aynı işlemden geçer."
+    },
+    {
+     "value": "pgvector",
+     "label": "pgvector (vektör / anlamsal arama)",
+     "explanation": "Yapay zekâ gömmeleriyle (embedding) anlam benzerliği araması yapar.",
+     "scenario": "Doğal dille anlamsal arama veya benzer kayıt önerisi yapılacaksa.",
+     "example": "“Sessiz, deniz manzaralı küçük ofis” araması anlamca benzer ilanları bulur.",
+     "ruleDetail": "Vektör boyutu seçilen yapay zekâ modeline göre belirlenir. HNSW indeksi kullanılır. Gömmeler arka plan işinde üretilir; mevcut kayıtlar kurulumdan sonra toplu işlenir."
     }
    ]
   },
@@ -20782,6 +20853,158 @@
      "exclusive": true
     }
    ]
+  },
+  {
+   "id": "canonical_rules",
+   "section": "seo",
+   "after": "heading_rules",
+   "type": "multiselect",
+   "label": "Kanonik Adres (Canonical) Kuralları",
+   "en": "Canonical URL Rules",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi"
+   ],
+   "explanation": "Aynı ya da çok benzer içeriğe birden çok adresten ulaşılabildiğinde arama motoruna hangi adresin asıl (kanonik) adres olduğunun nasıl bildirileceği. Kanonik adres arama sonucunda gösterilir, bağlantı değeri orada toplanır ve en sık o taranır. rel=\"canonical\" bir öneridir; Google yönlendirme, site haritası ve iç bağlantılar gibi diğer sinyallerle birlikte karar verir, bu yüzden bütün sinyaller aynı adresi göstermelidir.",
+   "scenario": "Herkese açık sayfası olan her projede; özellikle filtre, sıralama, kampanya parametresi, sayfalama, çok dil ya da birden çok alan adı olan sitelerde.",
+   "example": "https://www.ornek.com/hizmetler/web-tasarim/?utm_source=x sayfasının <head>'inde <link rel=\"canonical\" href=\"https://www.ornek.com/hizmetler/web-tasarim/\">; site haritasında ve menüde de aynı adres.",
+   "rule": "Kanonik adresler (rel=\"canonical\") şu kurallarla uygulanır: {labels}. Kanonik adres her zaman Esas Adres Biçimi kararındaki biçimle (https, www tercihi) yazılır; Filtre Parametreleri, robots.txt ve Site Haritası kararlarıyla aynı adresi gösterir — yönlendirme, canonical, site haritası, hreflang ve iç bağlantılar birbiriyle çelişmez.",
+   "recommend": [
+    {
+     "field": "seo_level",
+     "map": {
+      "Advanced": [
+       "self_absolute",
+       "one_signal",
+       "url_normalize",
+       "pagination",
+       "no_noindex_robots",
+       "languages",
+       "cms_field",
+       "non_html",
+       "syndication",
+       "auto_check"
+      ],
+      "Standard": [
+       "self_absolute",
+       "one_signal",
+       "url_normalize",
+       "pagination",
+       "no_noindex_robots",
+       "cms_field",
+       "auto_check"
+      ],
+      "Basic": [
+       "self_absolute",
+       "one_signal",
+       "url_normalize"
+      ]
+     }
+    },
+    {
+     "field": "locales",
+     "map": {
+      "Multi Language": [
+       "languages"
+      ],
+      "Locale Ready": [
+       "languages"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "self_absolute",
+     "label": "Her sayfada kendini gösteren mutlak canonical",
+     "explanation": "Dizine eklenebilir her sayfa kendi adresini, protokol ve alan adıyla birlikte tam adres olarak canonical'da gösterir.",
+     "scenario": "Bütün herkese açık sayfalar.",
+     "example": "Blog yazısında <link rel=\"canonical\" href=\"https://www.ornek.com/blog/seo-rehberi/\">; göreli “/blog/seo-rehberi/” değil.",
+     "ruleDetail": "Dizine eklenebilir her sayfa şablonunun <head>'inde tek bir rel=\"canonical\" bulunur; değer göreli değil mutlak adrestir (https://…), sayfanın kendi temiz adresini (parametresiz, esas adres biçiminde) gösterir ve sunucu tarafında üretilir."
+    },
+    {
+     "value": "one_signal",
+     "label": "Tek yöntem, tutarlı sinyaller",
+     "explanation": "Canonical yalnız bir yöntemle (HTML öğesi ya da HTTP başlığı) verilir; site haritası, iç bağlantılar ve hreflang da aynı adresi kullanır; JavaScript canonical'ı değiştirmez.",
+     "scenario": "Sunucu tarafı ve istemci tarafı işlemenin (SSR / CSR) birlikte kullanıldığı ya da hazır SEO eklentisi olan projeler.",
+     "example": "Sayfa HTML'inde canonical var, HTTP yanıtında ayrıca Link başlığı yok; menüdeki bağlantı da canonical'daki adres.",
+     "ruleDetail": "Bir sayfada canonical yalnız HTML <link> öğesiyle ya da yalnız HTTP Link başlığıyla verilir, ikisi birden kullanılmaz; sayfada birden çok canonical öğesi olamaz. Site haritası, iç bağlantılar, hreflang ve Open Graph adresi (og:url) aynı kanonik adresi kullanır. Canonical ilk HTML yanıtında bulunur; istemci tarafı JavaScript onu değiştirmez ya da sonradan eklemez."
+    },
+    {
+     "value": "url_normalize",
+     "label": "Adres biçimi tek: eğik çizgi, küçük harf, parametre",
+     "explanation": "Sondaki eğik çizgi, büyük / küçük harf ve izleme parametreleri için tek bir biçim seçilir; diğer biçimler bu biçime 301 ile yönlendirilir.",
+     "scenario": "Her proje; özellikle eski siteden taşınan ya da reklam / e-posta bağlantısı çok olan sitelerde.",
+     "example": "/Hizmetler ve /hizmetler 301 ile /hizmetler/ adresine gider; ?utm_… parametreli adresin canonical'ı parametresiz.",
+     "ruleDetail": "Adreslerde tek biçim kullanılır: küçük harf, sondaki eğik çizgi için tek kural (ya hep var ya hep yok), çift eğik çizgi yok. Farklı biçimler kalıcı (301) sunucu yönlendirmesiyle esas biçime gönderilir — yönlendirme canonical'dan güçlü sinyaldir. İzleme parametreli adresler (utm_*, gclid, fbclid …) yönlendirilmez, parametresiz adresi canonical olarak gösterir."
+    },
+    {
+     "value": "pagination",
+     "label": "Sayfalamada her sayfa kendi canonical'ı",
+     "explanation": "Liste ve kategori sayfalarının 2., 3. … sayfaları ilk sayfayı değil kendi adresini canonical olarak gösterir.",
+     "scenario": "Blog listesi, kategori, ilan ve ürün listeleri olan siteler (Liste Sayfalama Biçimi kararı).",
+     "example": "/blog/?sayfa=2 sayfasında canonical /blog/?sayfa=2; /blog/ değil.",
+     "ruleDetail": "Sayfalı listelerde her sayfa kendi adresini canonical olarak gösterir; ilk sayfa bütün dizinin canonical'ı yapılmaz (Google, Pagination and incremental page loading). 1. sayfa ?sayfa=1 ile de açılıyorsa parametresiz adrese yönlendirilir ya da onu canonical gösterir. Filtre ve sıralama parametreleri Filtre Parametreleri kararına göre ele alınır."
+    },
+    {
+     "value": "no_noindex_robots",
+     "label": "Canonical yerine noindex / robots.txt kullanılmaz",
+     "explanation": "Kopya sayfayı ana sayfaya bağlamak için noindex ya da robots.txt engeli kullanılmaz; noindex'li sayfa başka sayfaya canonical vermez.",
+     "scenario": "Filtre, baskı sürümü, oturum parametresi gibi kopya adresleri olan siteler.",
+     "example": "Baskı sürümü /yazi/?print=1 noindex değil, canonical ile asıl yazıyı gösteriyor.",
+     "ruleDetail": "Aynı site içindeki kopyalar canonical ya da 301 ile birleştirilir; noindex (sayfayı aramadan tamamen çıkarır) ve robots.txt engeli (Google sayfayı göremez, canonical'ı da okuyamaz) bu amaçla kullanılmaz. Bir sayfada noindex ile başka adrese işaret eden canonical birlikte bulunmaz; canonical hedefi 200 dönen, noindex olmayan, yönlendirilmeyen bir sayfadır."
+    },
+    {
+     "value": "languages",
+     "label": "Dil sürümleri kendini gösterir, hreflang ile bağlanır",
+     "explanation": "Her dil sürümü kendi adresini canonical olarak gösterir; dil sürümleri birbirine canonical vermez, hreflang ile birbirine bağlanır.",
+     "scenario": "Çok dilli ya da dile hazır projeler; aynı dilde farklı ülke sürümleri olan siteler.",
+     "example": "/en/services/ sayfasının canonical'ı /en/services/, /hizmetler/ değil; iki sayfa hreflang ile birbirini gösteriyor.",
+     "ruleDetail": "Her dil ve bölge sürümü kendi adresini canonical olarak gösterir; başka dildeki sayfaya canonical verilmez (Google, ana içeriği farklı dildeki sayfaları kopya saymaz). Sürümler karşılıklı hreflang ile bağlanır ve hreflang'deki adresler canonical adreslerdir. Aynı dilde bölgesel sürümlerde (ör. tr-TR / tr-CY) canonical ile hreflang birlikte kullanılır; yalnız menü ve alt bilgisi çevrilmiş sayfalar kopya sayılabileceği için ana içerik de çevrilir."
+    },
+    {
+     "value": "cms_field",
+     "label": "CMS'te canonical alanı: varsayılan otomatik, değişiklik yetkiyle",
+     "explanation": "İçerik panelinde canonical alanı vardır; boşsa sayfanın kendi adresi kullanılır, başka adres yazmak yalnız SEO yetkisi olan role açıktır.",
+     "scenario": "İçerik yönetim paneli (CMS) olan ve aynı içeriğin birden çok yerde yayımlanabildiği sitelerde.",
+     "example": "Kampanya sayfasında canonical alanına “/hizmetler/web-tasarim/” yazıldı; değişiklik kaydında kim ve ne zaman görünüyor.",
+     "ruleDetail": "CMS'teki canonical alanı boş bırakılınca canonical sayfanın kendi temiz adresidir. Başka adres girme yalnız SEO yetkili rolde açıktır, girilen adres kaydedilirken doğrulanır (mutlak, 200 dönen, noindex olmayan, aynı alan adı ya da izinli alan adları listesinde) ve değişiklik kim / ne zaman bilgisiyle kayda geçer. Başka alan adına işaret eden canonical yalnız izinli liste üzerinden verilir (saldırganlar alan adları arası canonical ekleyerek sayfayı aramadan düşürebilir)."
+    },
+    {
+     "value": "non_html",
+     "label": "PDF ve dosyalarda HTTP başlığıyla canonical",
+     "explanation": "PDF, Word gibi HTML olmayan dosyaların bir HTML sayfası varsa dosya yanıtına o sayfayı gösteren HTTP Link başlığı eklenir.",
+     "scenario": "Broşür, katalog, rapor gibi indirilebilir dosyaların ayrıca web sayfası olan siteler.",
+     "example": "katalog-2026.pdf yanıtında: Link: <https://www.ornek.com/katalog/>; rel=\"canonical\".",
+     "ruleDetail": "İçeriği ayrıca HTML sayfası olan PDF ve ofis belgeleri sunucu yanıtında mutlak adresli Link: <…>; rel=\"canonical\" başlığı taşır; aynı içeriğin farklı dosya biçimlerinden yalnız biri kanonik seçilir."
+    },
+    {
+     "value": "syndication",
+     "label": "Başka sitelerde yayımlanan içerikte noindex istenir",
+     "explanation": "İçerik iş ortağı, haber sitesi ya da platformda yeniden yayımlanıyorsa canonical'a güvenilmez; ortaktan o sayfayı dizine kapatması istenir.",
+     "scenario": "Basın bülteni, konuk yazı, haber ajansı ya da Medium / LinkedIn gibi platformlarda yeniden yayım yapan markalar.",
+     "example": "Basın bülteni haber sitelerinde yayımlanıyor; yayım sözleşmesinde noindex ve kaynağa bağlantı şartı var.",
+     "ruleDetail": "İçerik başka sitelerde yeniden yayımlanacaksa (syndication) önce kendi sitemizde yayımlanır; ortaktan kopyayı noindex ile dizine kapatması ve asıl yazıya bağlantı vermesi istenir. Google bu durumda alan adları arası canonical'ı önermez (sayfalar çoğu zaman çok farklıdır); ortak canonical da verebilir ama tek önlem sayılmaz."
+    },
+    {
+     "value": "auto_check",
+     "label": "Yayın öncesi otomatik canonical denetimi",
+     "explanation": "Testlerde ve yayından önce her şablonun canonical'ı otomatik denetlenir; Search Console'da Google'ın seçtiği canonical izlenir.",
+     "scenario": "CI / CD hattı, yayın öncesi kalite kapısı ya da Search Console erişimi olan projeler.",
+     "example": "Pull request testinde “canonical göreli adres” hatası çıktı; aylık kontrolde Google'ın başka canonical seçtiği 3 sayfa bulundu.",
+     "ruleDetail": "Otomatik testlerde her sayfa şablonu için denetlenir: tek canonical var, mutlak ve https, esas adres biçiminde, hedef 200 dönüyor, noindex değil, yönlendirilmiyor ve site haritasındaki adresle aynı. Canonical eksikliği ve hedefi 4xx / 3xx olan canonical yayını engeller. Yayından sonra Search Console sayfa dizine ekleme raporunda Google'ın kullanıcının belirttiğinden farklı canonical seçtiği sayfalar (“Duplicate, Google chose different canonical than user”) ayda bir incelenir."
+    },
+    {
+     "value": "none",
+     "label": "Ayrı canonical kuralı uygulanmayacak",
+     "explanation": "Canonical için bu bölümde ayrı kural konmaz; yalnız Esas Adres Biçimi ve Site Haritası kararlarındaki kurallar geçerlidir.",
+     "scenario": "Tek sayfalık geçici kampanya ya da aramada görünmeyecek, yalnız panelden oluşan projeler.",
+     "example": "Kampanya sayfasında canonical yalnız kendini gösteriyor, başka kural yok.",
+     "ruleDetail": "Canonical için ek kural uygulanmaz; Esas Adres Biçimi ve Site Haritası kararlarındaki kurallar dışında canonical geliştiricinin takdirindedir.",
+     "exclusive": true
+    }
+   ]
   }
  ],
  "option_add": [
@@ -21625,6 +21848,31 @@
     "title": "Google Search Central – Title links",
     "url": "https://developers.google.com/search/docs/appearance/title-link",
     "note": "Google arama sonucundaki başlığı <title> ile birlikte H1 ve öne çıkan başlıklardan üretebilir; ana başlık açık ve tek olmalı."
+   },
+   {
+    "title": "Google Search Central – How to specify a canonical URL",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+    "note": "Canonical yöntemleri ve güçleri (yönlendirme, rel=\"canonical\", HTTP başlığı, site haritası), mutlak adres, noindex / robots.txt kullanmama."
+   },
+   {
+    "title": "Google Search Central – What is canonicalization",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+    "note": "Google kanonik sayfayı nasıl seçer; dil ve bölge sürümlerinin ne zaman kopya sayıldığı."
+   },
+   {
+    "title": "Google Search Central – Fix canonicalization issues",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting",
+    "note": "Sık hatalar: dil sürümleri, CMS ayarları, sunucu hataları, saldırı sonucu eklenen canonical ve yeniden yayımlanan içerik."
+   },
+   {
+    "title": "Google Search Central – Pagination and incremental page loading",
+    "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading",
+    "note": "Sayfalı listelerde her sayfanın kendi canonical adresini alması."
+   },
+   {
+    "title": "RFC 6596 – The Canonical Link Relation",
+    "url": "https://www.rfc-editor.org/rfc/rfc6596",
+    "note": "rel=\"canonical\" bağlantı ilişkisinin standart tanımı."
    }
   ]
  },
@@ -21699,7 +21947,8 @@
   "parca_z_q3.py",
   "parca_z_q4.py",
   "parca_z_q5.py",
-  "parca_z_q6.py"
+  "parca_z_q6.py",
+  "parca_z_q7.py"
  ],
  "field_set": [
   {
@@ -21903,6 +22152,31 @@
      "map": {
       "Tailwind Tokens": [
        "Tailwind CSS"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "field": "cf_waf",
+   "set": {
+    "derive": {
+     "from": "cf_products",
+     "map": {
+      "WAF": true,
+      "Bot Management": true
+     }
+    }
+   }
+  },
+  {
+   "field": "turnstile_security",
+   "set": {
+    "recommend": {
+     "field": "cf_products",
+     "map": {
+      "Turnstile": [
+       "Cloudflare Turnstile"
       ]
      }
     }

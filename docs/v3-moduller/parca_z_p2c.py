@@ -39,6 +39,24 @@ def num(i, l, u, d=None, dec=0, mn=0, mx=None):
         c['max'] = mx
     return c
 
+# 2026-12-02: eksik Cloudflare ürünleri (kullanıcı isteği; plan bilgileri developers.cloudflare.com, 2026-12-02)
+CF_EXTRA = [
+    o('Turnstile', 'Turnstile', "Form ve giriş için insan doğrulaması (CAPTCHA yerine).", "Kayıt, giriş, iletişim ve ilan formları botlardan korunacaksa.",
+      "İletişim formunda görünmez Turnstile; sunucu siteverify ile doğruluyor.", "Turnstile belirteci her form gönderiminde sunucuda siteverify ile doğrulanır; tarayıcıdaki sonuç tek başına kabul edilmez."),
+    o('Web Analytics', 'Web Analytics / RUM', "Çerezsiz ziyaret ve Core Web Vitals ölçümü.", "Çerez onayı gerektirmeyen ziyaret sayımı ve gerçek kullanıcı performans verisi isteniyorsa.",
+      "Web Analytics panelinde sayfa görüntüleme ve LCP / INP / CLS dağılımı.", None),
+    o('Analytics Engine', 'Workers Analytics Engine', "Worker'dan yazılan sunucu tarafı olay / ölçüm verisi.", "Panel kullanımı ya da API sayaçları birinci taraf olarak ölçülecekse.",
+      "Panel olayları writeDataPoint ile yazılıyor, SQL API ile raporlanıyor.", "Analytics Engine'e kişisel veri (ad, e-posta, telefon, kimlik no) yazılmaz; kullanıcı yalnız takma kimlikle anılır."),
+    o('AI Gateway', 'AI Gateway', "Yapay zekâ sağlayıcı çağrıları için önbellek, hız sınırı, kayıt ve sağlayıcı değiştirme.", "Sitede yapay zekâ sağlayıcısına istek gidiyorsa.",
+      "Sohbet modülünün istekleri AI Gateway üzerinden sağlayıcıya gidiyor.", "Yapay zekâ çağrıları AI Gateway üzerinden yapılır; istek / yanıt kaydında kişisel veri saklanıyorsa saklama süresi ve maskeleme Yapay Zekâ Veri Kuralları'na göre ayarlanır."),
+    o('WAF', 'WAF (Managed / OWASP / özel kurallar)', "Web uygulama güvenlik duvarı kural setleri.", "Herkese açık site ve API saldırılara karşı korunacaksa.",
+      "Cloudflare Managed Ruleset ve OWASP Core Ruleset açık, özel kurallarla panel yolu sınırlı.", "Cloudflare Managed Ruleset ve OWASP Core Ruleset Pro ve üstü planda kullanılabilir; Free planda yalnız Free Managed Ruleset vardır."),
+    o('Bot Management', 'Bot Fight Mode / Bot Management', "Bot ve kazıma koruması (Super Bot Fight Mode dahil).", "Kazıma, kimlik bilgisi denemesi ya da sahte kayıt riski varsa.",
+      "Super Bot Fight Mode'da “kesin otomatik” trafik engelleniyor, doğrulanmış botlara izin veriliyor.", "Free planda yalnız Bot Fight Mode (istisna tanımlanamaz) vardır; Super Bot Fight Mode Pro ve üstü planda, puan tabanlı Bot Management ise Enterprise ekidir."),
+    o('Observability', 'Workers Observability', "Worker logları, izleme ve hata görünürlüğü.", "Worker'ların log ve hatalarının panelden izlenmesi isteniyorsa.",
+      "wrangler yapılandırmasında observability açık; hatalar Workers Logs'ta.", "Worker loglarına kişisel veri ve gizli değer yazılmaz."),
+]
+
 FIELDS_INTO = [
     # ---------------- B30 ----------------
     {'id': 'db_tables', 'section': 'db_engineering', 'after': 'db_tables_custom', 'type': 'records', 'label': 'Tablo Listesi', 'en': 'Database Tables',
@@ -87,7 +105,8 @@ FIELDS_INTO = [
      'explanation': "Projede kullanılacak Cloudflare ürünleri; Containers, Workers AI ve Cloudflare for SaaS Hizmet Kaydı'na da girilmelidir.", 'scenario': "Yayın platformu Cloudflare ise.",
      'example': "R2, Images, Queues, Hyperdrive, Turnstile.", 'rule': "Kullanılan Cloudflare ürünleri: {labels}.", 'agents': [A_CLOUD, A_FINOPS], 'showIf': CF,
      'options': [o(v, v, "Cloudflare ürünü: " + v + ".", "Projede " + v + " gerekiyorsa.", v + " projede kullanılıyor.", None) for v in
-                 ['Hyperdrive', 'R2', 'Images', 'Stream', 'Queues', 'Cron', 'Workflows', 'Durable Objects', 'KV', 'D1', 'Containers', 'Access / Zero Trust', 'for SaaS', 'Logpush', 'Secrets Store', 'Browser Rendering', 'Workers AI']]},
+                 ['Hyperdrive', 'R2', 'Images', 'Stream', 'Queues', 'Cron', 'Workflows', 'Durable Objects', 'KV', 'D1', 'Containers', 'Access / Zero Trust', 'for SaaS', 'Logpush', 'Secrets Store', 'Browser Rendering', 'Workers AI']]
+                + CF_EXTRA},
     {'id': 'cf_worker_split', 'section': 'cloudflare', 'after': 'cf_products', 'type': 'records', 'label': 'Worker Dağılımı', 'en': 'Worker Split',
      'explanation': "Hangi Worker'ın hangi uygulama / alt alan adlarını sunduğu.", 'scenario': "Birden çok Worker varsa.", 'example': "web — www, apex; panel — panel.ornek.com; api — api.ornek.com.",
      'rule': "Worker dağılımı: {rows}.", 'agents': [A_DEVOPS], 'showIf': CF,
@@ -154,4 +173,10 @@ FIELDS_INTO = [
      'cols': [num('domain_pct', 'Domain katmanı', '%', None, 0, 0, 100), num('overall_pct', 'Genel', '%', None, 0, 0, 100)]},
 ]
 
-PART = {'fields_into': FIELDS_INTO}
+# 2026-12-02: WAF ya da Bot koruması ürünü seçiliyse Cloudflare WAF kararı Evet türetilir; Turnstile seçiliyse Bot Koruması önerisi
+FIELD_SET = [
+    {'field': 'cf_waf', 'set': {'derive': {'from': 'cf_products', 'map': {'WAF': True, 'Bot Management': True}}}},
+    {'field': 'turnstile_security', 'set': {'recommend': {'field': 'cf_products', 'map': {'Turnstile': ['Cloudflare Turnstile']}}}},
+]
+
+PART = {'fields_into': FIELDS_INTO, 'field_set': FIELD_SET}

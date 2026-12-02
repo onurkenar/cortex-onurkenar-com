@@ -64,6 +64,13 @@ FIELDS_INTO = [
            "Birincil anahtarlar zaman sıralı UUIDv7'dir (PostgreSQL 18 ve sonrasında uuidv7(), öncesinde uygulamada üretilir); sıralı olduğu için indeks parçalanması azalır, oluşturma zamanı kimlikten okunabildiği için dışarıya açık kimliklerde bu bilgi gizli değildir."),
          o('pg_stat_statements', 'pg_stat_statements (sorgu istatistikleri)', "Yavaş ve sık sorguların istatistiği.", "Performans izlenecekse.", "En yavaş 10 sorgu haftalık incelenir.",
            "pg_stat_statements açılır; en yavaş ve en sık sorgular düzenli incelenir."),
+         # 2026-12-02 (Cortex Geliştirme Talimatı H10)
+         o('unaccent', 'unaccent (aksan / karakter duyarsız arama)', "Aksanlı ve özel harfleri sadeleştirerek karaktersiz yazılan aramaları eşleştirir.",
+           "Kullanıcılar Türkçe karakter kullanmadan arama yapıyorsa.", "“sisli” araması “Şişli”yi, “kadikoy” araması “Kadıköy”ü bulur.",
+           "Aramaya konu tablolarda sadeleştirilmiş bir arama sütunu, veritabanında üretilen sütun (generated column) olarak tutulur. Metin önce dile özgü kurala göre küçük harfe çevrilir (Türkçede İ→i, I→ı), sonra unaccent ile sadeleştirilir. unaccent, IMMUTABLE bir sarmalayıcı işlevle çağrılır. pg_trgm GIN indeksi bu sütun üzerindedir. Kullanıcının arama metni de aynı işlemden geçer."),
+         o('pgvector', 'pgvector (vektör / anlamsal arama)', "Yapay zekâ gömmeleriyle (embedding) anlam benzerliği araması yapar.",
+           "Doğal dille anlamsal arama veya benzer kayıt önerisi yapılacaksa.", "“Sessiz, deniz manzaralı küçük ofis” araması anlamca benzer ilanları bulur.",
+           "Vektör boyutu seçilen yapay zekâ modeline göre belirlenir. HNSW indeksi kullanılır. Gömmeler arka plan işinde üretilir; mevcut kayıtlar kurulumdan sonra toplu işlenir."),
      ]},
     {'id': 'db_region', 'section': 'database', 'after': 'db_extensions', 'type': 'select', 'label': 'Veritabanı Bölgesi', 'en': 'Database Region', 'agents': [A_DBA, A_KVKK],
      'explanation': "Ana veritabanının barındırıldığı bölgeyi belirler. Yurt dışı bölge kişisel veri aktarımı sayılır (KVKK m. 9).",
