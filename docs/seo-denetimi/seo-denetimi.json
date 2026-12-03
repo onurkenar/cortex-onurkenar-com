@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-05",
+  "version": "2026-12-03",
   "group": "SEO Denetimi",
   "agents": {
     "M": "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru",
@@ -65,6 +65,11 @@
             "title": "Google Search Console",
             "url": "https://search.google.com/search-console/about",
             "note": "Sitenin Google'daki dizine ekleme, performans ve sorun verisini veren ücretsiz resmî araç."
+          },
+          {
+            "title": "Adres değişikliğiyle site taşıma",
+            "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+            "note": "Adres eşlemesi, sunucu taraflı 301 / 308 yönlendirme, yönlendirmeleri en az 1 yıl koruma, Adres Değişikliği aracı ve site haritaları."
           }
         ]
       },
@@ -75,7 +80,7 @@
           "en": "Site to Audit",
           "type": "select",
           "rule": "Denetlenecek site: {label}.",
-          "explanation": "Denetimin hangi sitede yapılacağını belirler. Varsayılan, bu projenin Ortak Bilgiler › Kimlik & İletişim bölümündeki canlı site adresidir; adres burada yeniden yazılmaz.",
+          "explanation": "Denetimin hangi sitede yapılacağını belirler. Varsayılan, bu projenin Ortak Bilgiler › Kimlik & Kurum bölümündeki canlı site adresidir; adres burada yeniden yazılmaz.",
           "scenario": "Kendi sitenizi denetliyorsanız varsayılanı bırakın; bir müşteri adayının, rakibin ya da başka bir projenin sitesini denetleyecekseniz “Başka bir site”yi seçip adresini yazın.",
           "example": "Varsayılanda Ortak Bilgiler'e https://www.ornekklinik.com.tr yazılmışsa denetim bu adresten başlar; adres değişirse yalnız Ortak Bilgiler'de güncellenir.",
           "options": [
@@ -110,6 +115,88 @@
               "field": "au_site",
               "in": [
                 "other"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "au_purpose",
+          "label": "Denetimin Amacı",
+          "en": "Audit Purpose",
+          "type": "select",
+          "rule": "Denetimin amacı: {label}.",
+          "explanation": "Denetimin neden yapıldığını belirler. Amaç, Claude'un yöntemini (neyi neyle karşılaştıracağını) ve sonraki bölümlerde önerilen kontrolleri değiştirir; öneriler yalnız “Öneriyi uygula” ile eklenir.",
+          "scenario": "Düzenli denetimde Genel denetim; alan adı, adres yapısı ya da altyapı değiştiyse Site taşıma; organik trafik ya da sıralamalar birden düştüyse Trafik düşüşü; site henüz yayında değilse Yayın öncesi denetim.",
+          "example": "“Site taşıma” seçilince Tarama bölümünde yönlendirmeler, ek alan adları, site haritası ve Search Console dizine ekleme raporu önerilir; promptta her eski adresin yeni karşılığına yönlenip yönlenmediği denetlenir.",
+          "options": [
+            {
+              "value": "general",
+              "label": "Genel denetim (önerilen)",
+              "explanation": "Sitenin bugünkü SEO ve yapay zekâ araması durumunu seçili kontrollerle değerlendirir.",
+              "scenario": "İlk denetim ve düzenli (üç ayda, altı ayda ya da yılda bir) denetimler.",
+              "example": "Rapor seçili bölümlerdeki bulguları önceliğe göre sıralar ve hızlı kazanımları ayrı listeler.",
+              "ruleDetail": "Sitenin bugünkü durumunu seçili kontrollerle değerlendir; bulguları önceliğe göre sırala."
+            },
+            {
+              "value": "migration",
+              "label": "Site taşıma ya da adres değişikliği",
+              "explanation": "Alan adı, adres yapısı, CMS ya da altyapı değişikliğinden sonra taşımanın arama görünürlüğünü koruyacak biçimde yapılıp yapılmadığını denetler.",
+              "scenario": "Alan adı değiştiğinde (ornek.net → ornek.com), adresler yeniden düzenlendiğinde, site yeni bir CMS'e ya da altyapıya taşındığında; taşımadan hemen sonra ve birkaç hafta sonra yeniden.",
+              "example": "Eski adreslerin %18'inin ana sayfaya toplu yönlendirildiği ve eski site haritasının hâlâ gönderili olduğu bulunur; her eski adres için doğru hedef tablosu hazırlanır.",
+              "ruleDetail": "Taşımanın Google'ın adres değişikliği rehberine göre yapıldığını doğrula: Eski Adresler ve Yönlendirme Haritası'ndaki (yoksa eski site haritası, Search Console ve web arşivinden bulunan) her eski adres yeni karşılığına tek adımda, sunucu taraflı 301 ya da 308 ile yönleniyor mu; karşılığı olmayan adresler toplu olarak ana sayfaya yönlendirilmiş mi (yumuşak 404 riski); yönlendirmelerin uzun süre, en az 1 yıl korunacağı; iç bağlantılar, kanonikler, hreflang ve yapısal veri yeni adresleri gösteriyor mu; yeni adreslerin site haritası gönderilmiş mi, eski adresli site haritası geçiş süresince izleniyor mu; alan adı ya da alt alan adı değiştiyse Search Console Adres Değişikliği aracı kullanılmış mı. Taşıma tarihinden önce ve sonra organik tıklama, dizine eklenen sayfa ve sorguları karşılaştır; bulguları “taşımadan kaynaklanan” ve “önceden var olan” diye ayır."
+            },
+            {
+              "value": "drop",
+              "label": "Trafik düşüşü teşhisi",
+              "explanation": "Organik trafikteki ya da sıralamalardaki düşüşün nedenini kanıtla ayırmaya odaklanır.",
+              "scenario": "Search Console'da tıklamalar belirgin biçimde düştüğünde, bir Google güncellemesinden ya da site değişikliğinden sonra.",
+              "example": "Düşüşün yalnız blog dizininde ve bir çekirdek güncellemesinin başladığı hafta yoğunlaştığı, teknik bir sorun olmadığı gösterilir.",
+              "ruleDetail": "Düşüşün Başladığı Tarih'ten (yoksa Search Console verisinden bul) önceki ve sonraki dönemi karşılaştır. Google'ın trafik düşüşü rehberine göre nedeni ayır: teknik sorun (sunucu hatası, robots.txt, noindex, yönlendirme, site değişikliği), manuel işlem ya da güvenlik sorunu, Google Arama durum panosundaki güncellemeler, mevsimsellik ve arama talebindeki değişim, raporlama ya da ölçüm değişikliği. Düşüşün hangi sayfa, sorgu, ülke, cihaz ve arama türünde yoğunlaştığını göster; aynı dönemde sitede yapılan değişiklikleri kullanıcıya sor. Kanıtı olmayan neden yazma, birden çok olası nedeni olasılık sırasıyla ver."
+            },
+            {
+              "value": "prelaunch",
+              "label": "Yayın öncesi denetim (test ortamı)",
+              "explanation": "Site yayına alınmadan önce, Ortak Bilgiler › Test Adresi'ndeki sürümde arama görünürlüğünü engelleyecek sorunları bulur ve bir yayın günü kontrol listesi hazırlar.",
+              "scenario": "Yeni site ya da yenilenen site yayına alınmadan bir iki hafta önce; test adresi Ortak Bilgiler'de yazılı olmalıdır.",
+              "example": "Yeni tasarımda 140 eski adresin karşılığı olmadığı ve ürün sayfalarındaki yapısal verinin kaybolduğu yayından önce bulunur.",
+              "ruleDetail": "Denetimi Ortak Bilgiler › Test Adresi'ndeki yayın öncesi sürümde yap. Test ortamının parola, noindex ya da “Disallow: /” ile kapalı olması beklenen durumdur, bulgu sayma; ama bunların yayında kaldırılması için bir “yayın günü kontrol listesi” yaz. Search Console, saha (CrUX) verisi ve bağlantı profili test ortamında olmadığından bu kontrolleri “Yayından sonra” diye işaretle. Mevcut bir site yenileniyorsa yayındaki eski siteyle karşılaştır: kaybolan sayfalar, yönlendirme haritasının eksikleri, başlık, içerik, iç bağlantı ve yapısal veri kayıpları."
+            }
+          ]
+        },
+        {
+          "id": "au_old_urls",
+          "label": "Eski Adresler ve Yönlendirme Haritası",
+          "en": "Old URLs and Redirect Map",
+          "type": "textarea",
+          "placeholder": "https://eski-alanadi.com/hizmetler/ | https://www.ornek.com/hizmetler/\n/blog/eski-yazi/ | /blog/yeni-yazi/",
+          "rule": "Eski adresler ve beklenen yeni karşılıkları: {value}",
+          "explanation": "Taşımadan önceki adresler ve beklenen yeni karşılıkları. Her satıra “eski adres | yeni adres” yazın; yalnız eski adres yazılırsa Claude karşılığını bulmaya çalışır. Liste uzunsa dosya olarak verip burada dosya adını yazabilirsiniz.",
+          "scenario": "Alan adı değişikliği, adres yapısının değişmesi (ör. /urun.php?id=12 → /urunler/kahve-makinesi/), CMS ya da altyapı değişikliği.",
+          "example": "200 satırlık eşleme verilirse Claude her eski adresin durum kodunu ve son adresini kontrol eder; yanlış hedefe ya da ana sayfaya yönlenenleri tablo olarak raporlar.",
+          "showIf": [
+            {
+              "field": "au_purpose",
+              "in": [
+                "migration"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "au_drop_date",
+          "label": "Düşüşün Başladığı Tarih",
+          "en": "Drop Start Date",
+          "type": "text",
+          "placeholder": "2026-10-15",
+          "rule": "Düşüşün başladığı tarih: {value}.",
+          "explanation": "Organik trafiğin ya da sıralamaların düşmeye başladığı tarih (YYYY-AA-GG). Bilinmiyorsa boş bırakın; Claude Search Console verisinden bulmaya çalışır. Aynı dönemde sitede yapılan değişiklikleri Ek Notlar'a yazın.",
+          "scenario": "Search Console'da tıklamaların belirgin biçimde düştüğü ilk gün.",
+          "example": "2026-10-15 yazılırsa öncesi ve sonrası karşılaştırılır ve o tarihteki Google güncellemeleri kontrol edilir.",
+          "showIf": [
+            {
+              "field": "au_purpose",
+              "in": [
+                "drop"
               ]
             }
           ]
@@ -478,6 +565,21 @@
             "title": "Robots meta etiketi teknik özellikleri",
             "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag?hl=tr",
             "note": "noindex, nofollow, nosnippet ve X-Robots-Tag kuralları."
+          },
+          {
+            "title": "Sayfalama ve kademeli sayfa yükleme",
+            "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading",
+            "note": "Her sayfaya ayrı adres, <a href> ile sıralı bağlantı, ilk sayfanın kanonik yapılmaması, “daha fazla yükle” ve sonsuz kaydırma."
+          },
+          {
+            "title": "HTTP durum kodları ve ağ hataları",
+            "url": "https://developers.google.com/search/docs/crawling-indexing/http-network-errors",
+            "note": "429 ve 5xx yanıtlarının taramayı yavaşlatması, sürekli sunucu hatası veren adreslerin dizinden çıkması."
+          },
+          {
+            "title": "Tarama istatistikleri raporu",
+            "url": "https://support.google.com/webmasters/answer/9679690",
+            "note": "Toplam istek, yanıt süresi, ana makine durumu (robots.txt, DNS, sunucu bağlantısı) ve yanıt / dosya türü / amaç / Googlebot türü dağılımı; yalnız kök düzeyindeki mülklerde."
           }
         ]
       },
@@ -492,49 +594,345 @@
           "explanation": "Sitenin taranabilirliğini ve dizine eklenebilirliğini denetleyen kontrolleri seçin. Her kontrolün neye bakacağı prompta ayrıntısıyla yazılır.",
           "scenario": "Denetim Derinliği'ne göre önerilen kontrolleri “Öneriyi uygula” ile ekleyebilir, sonra çıkarabilir ya da ekleyebilirsiniz.",
           "example": "Hızlı kontrolde robots.txt, site haritası, durum kodları, yönlendirmeler, alan adı birliği, kanonik ve dizine eklenebilirlik seçilir.",
-          "recommend": {
-            "field": "au_depth",
-            "map": {
-              "quick": [
-                "robots",
-                "sitemap",
-                "status",
-                "redirects",
-                "hosts",
-                "canonical",
-                "indexability"
-              ],
-              "standard": [
-                "robots",
-                "sitemap",
-                "status",
-                "redirects",
-                "hosts",
-                "canonical",
-                "indexability",
-                "duplicates",
-                "params",
-                "depth",
-                "js",
-                "gsc_index"
-              ],
-              "deep": [
-                "robots",
-                "sitemap",
-                "status",
-                "redirects",
-                "hosts",
-                "canonical",
-                "indexability",
-                "duplicates",
-                "params",
-                "depth",
-                "js",
-                "gsc_index",
-                "logs"
-              ]
+          "recommend": [
+            {
+              "field": "au_depth",
+              "map": {
+                "quick": [
+                  "robots",
+                  "sitemap",
+                  "status",
+                  "redirects",
+                  "hosts",
+                  "canonical",
+                  "indexability"
+                ],
+                "standard": [
+                  "robots",
+                  "sitemap",
+                  "status",
+                  "redirects",
+                  "hosts",
+                  "canonical",
+                  "indexability",
+                  "duplicates",
+                  "params",
+                  "depth",
+                  "js",
+                  "gsc_index",
+                  "pagination",
+                  "alt_domains",
+                  "staging"
+                ],
+                "deep": [
+                  "robots",
+                  "sitemap",
+                  "status",
+                  "redirects",
+                  "hosts",
+                  "canonical",
+                  "indexability",
+                  "duplicates",
+                  "params",
+                  "depth",
+                  "js",
+                  "gsc_index",
+                  "logs",
+                  "pagination",
+                  "alt_domains",
+                  "staging",
+                  "crawl_stats"
+                ]
+              }
+            },
+            {
+              "field": "au_purpose",
+              "map": {
+                "migration": [
+                  "status",
+                  "redirects",
+                  "hosts",
+                  "alt_domains",
+                  "canonical",
+                  "sitemap",
+                  "gsc_index",
+                  "crawl_stats"
+                ],
+                "drop": [
+                  "robots",
+                  "status",
+                  "indexability",
+                  "canonical",
+                  "gsc_index",
+                  "crawl_stats"
+                ],
+                "prelaunch": [
+                  "robots",
+                  "sitemap",
+                  "status",
+                  "canonical",
+                  "indexability",
+                  "staging",
+                  "js"
+                ]
+              }
+            },
+            {
+              "field": "robots_policy",
+              "map": {
+                "BlockPrivate": [
+                  "robots"
+                ],
+                "BlockParams": [
+                  "robots"
+                ],
+                "AllowAssets": [
+                  "robots"
+                ],
+                "SitemapLine": [
+                  "robots"
+                ],
+                "GroupRules": [
+                  "robots"
+                ],
+                "AiSearchAllow": [
+                  "robots"
+                ],
+                "AiTrainBlock": [
+                  "robots"
+                ],
+                "CdnManaged": [
+                  "robots"
+                ],
+                "PerHost": [
+                  "robots"
+                ],
+                "TechLimits": [
+                  "robots"
+                ],
+                "CrawlDelay": [
+                  "robots"
+                ],
+                "StagingBlock": [
+                  "robots"
+                ],
+                "EnvGenerated": [
+                  "robots"
+                ],
+                "Validate": [
+                  "robots"
+                ],
+                "Monitor": [
+                  "robots"
+                ]
+              }
+            },
+            {
+              "field": "sitemap_policy",
+              "map": {
+                "Auto": [
+                  "sitemap"
+                ],
+                "IndexableOnly": [
+                  "sitemap"
+                ],
+                "Lastmod": [
+                  "sitemap"
+                ],
+                "Index": [
+                  "sitemap"
+                ],
+                "Images": [
+                  "sitemap"
+                ],
+                "Videos": [
+                  "sitemap"
+                ],
+                "Hreflang": [
+                  "sitemap"
+                ],
+                "News": [
+                  "sitemap"
+                ],
+                "TenantSitemaps": [
+                  "sitemap"
+                ],
+                "HtmlPage": [
+                  "sitemap"
+                ],
+                "AutoCheck": [
+                  "sitemap"
+                ],
+                "IndexNow": [
+                  "sitemap"
+                ],
+                "Submit": [
+                  "sitemap"
+                ]
+              }
+            },
+            {
+              "field": "canonical_rules",
+              "map": {
+                "self_absolute": [
+                  "canonical"
+                ],
+                "one_signal": [
+                  "canonical"
+                ],
+                "url_normalize": [
+                  "canonical"
+                ],
+                "pagination": [
+                  "canonical"
+                ],
+                "no_noindex_robots": [
+                  "canonical"
+                ],
+                "languages": [
+                  "canonical"
+                ],
+                "cms_field": [
+                  "canonical"
+                ],
+                "non_html": [
+                  "canonical"
+                ],
+                "syndication": [
+                  "canonical"
+                ],
+                "auto_check": [
+                  "canonical"
+                ]
+              }
+            },
+            {
+              "field": "robots_meta_rules",
+              "map": {
+                "default_preview": [
+                  "indexability"
+                ],
+                "meta_vs_header": [
+                  "indexability"
+                ],
+                "first_html": [
+                  "indexability"
+                ],
+                "not_with_robots_txt": [
+                  "indexability"
+                ],
+                "cms_field": [
+                  "indexability"
+                ],
+                "expiring": [
+                  "indexability"
+                ],
+                "nosnippet_parts": [
+                  "indexability"
+                ],
+                "staging_live": [
+                  "indexability"
+                ],
+                "auto_check": [
+                  "indexability"
+                ]
+              }
+            },
+            {
+              "field": "noindex_page_types",
+              "map": {
+                "internal_search": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "cart_checkout": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "account": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "auth": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "thank_you": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "filters": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "thin_taxonomy": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "user_thin": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "print_preview": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "campaign": [
+                  "indexability",
+                  "duplicates"
+                ],
+                "legal_low": [
+                  "indexability",
+                  "duplicates"
+                ]
+              }
+            },
+            {
+              "field": "pagination_mode",
+              "map": {
+                "numbered": [
+                  "pagination"
+                ],
+                "load_more_with_links": [
+                  "pagination"
+                ],
+                "infinite_scroll": [
+                  "pagination"
+                ]
+              }
+            },
+            {
+              "field": "facet_index_policy",
+              "map": {
+                "category": [
+                  "params"
+                ],
+                "category_city": [
+                  "params"
+                ],
+                "category_district": [
+                  "params"
+                ],
+                "category_neighborhood": [
+                  "params"
+                ],
+                "deal_type": [
+                  "params"
+                ]
+              }
+            },
+            {
+              "field": "rendering_strategy",
+              "map": {
+                "SPA": [
+                  "js"
+                ],
+                "Hybrid Rendering": [
+                  "js"
+                ]
+              }
             }
-          },
+          ],
           "options": [
             {
               "value": "robots",
@@ -577,6 +975,22 @@
               "ruleDetail": "http → https, www ↔ www'suz, sondaki eğik çizgi ve büyük-küçük harf varyantları tercih edilen tek sürüme tek adımda 301 ile mi yönleniyor; aynı içerik birden çok host ya da adreste 200 dönüyor mu; test ya da eski alan adları dizinde mi."
             },
             {
+              "value": "alt_domains",
+              "label": "Ek alan adları ve eski alan adları",
+              "explanation": "Markanın ana adres dışındaki alan adlarının (yönlendirme, kampanya, ülke sitesi, savunma amaçlı kayıt, eski alan adı) doğru davranıp davranmadığını denetler. Listeyi Ortak Bilgiler › Ek Alan Adları'ndan alır.",
+              "scenario": "Birden çok alan adı kayıtlı, alan adı değişmiş ya da kampanya veya ülke siteleri olan markalarda.",
+              "example": "ornek.net ana siteye yönleniyor ama yol korunmuyor (bütün adresler ana sayfaya gidiyor) ve sertifikasının süresi dolmuş: P1.",
+              "ruleDetail": "Ortak Bilgiler › Ek Alan Adları'ndaki her alan adını (yoksa sitede, DNS'te ve arama sonuçlarında bulunanları) rolüne göre kontrol et: yönlendirme rolündekiler http ve https, www'lu ve www'suz varyantlarıyla ana adrese tek adımda 301 ile yönleniyor mu, yol ve sorgu korunuyor mu; savunma amaçlı ve yalnız e-posta için kullanılan alan adları içerik sunmuyor ve dizinde görünmüyor mu; ayrı site, ülke / dil ve kampanya siteleri kendi kanoniğiyle mi yayında, ana siteyle kopya içerik oluşturuyor mu, ülke / dil siteleri hreflang ile bağlı mı; her alan adında geçerli sertifika var mı. Eski alan adından taşındıysa yönlendirmelerin korunduğunu (Google en az 1 yıl önerir) ve dizinde kalan eski adresleri kontrol et."
+            },
+            {
+              "value": "staging",
+              "label": "Test ortamının dizine sızması",
+              "explanation": "Geliştirme ya da test adresinin arama sonuçlarına girip girmediğini ve canlı sitenin test ortamına bağlantı verip vermediğini denetler. Adresi Ortak Bilgiler › Test Adresi'nden alır.",
+              "scenario": "Siteyi bir test ortamında geliştirip yayına alan her projede; özellikle yayından sonraki ilk denetimde.",
+              "example": "staging.ornek.com arama sonuçlarında çıkıyor ve canlı sitedeki kanonik etiketler bu adrese işaret ediyor: P0.",
+              "ruleDetail": "Test adresi (Ortak Bilgiler › Test Adresi; yoksa staging, test, dev, beta gibi yaygın alt alan adları) herkese açık mı, parola ya da IP kısıtıyla mı korunuyor; korunmuyorsa noindex (X-Robots-Tag) taşıyor mu; arama sonuçlarında görünüyor mu (site: sorgusu yalnız örnek verir). Canlı sitede test adresine işaret eden kanonik, hreflang, site haritası satırı, iç bağlantı, görsel ya da betik adresi var mı; test ortamından kalan noindex ya da “Disallow: /” canlıya taşınmış mı. Yalnız robots.txt ile engellemenin test ortamını dizinden çıkarmaya yetmediğini belirt."
+            },
+            {
               "value": "canonical",
               "label": "Kanonik adresler",
               "explanation": "Kopya ya da benzer adreslerden hangisinin asıl olduğunu arama motorlarına söyleyen rel=canonical etiketi.",
@@ -617,6 +1031,14 @@
               "ruleDetail": "Önemli sayfalar ana sayfadan en fazla 3 tıkla erişilebilir mi; site haritasında olup hiç iç bağlantı almayan (yetim) sayfalar; menü, alt bilgi ve sayfalama bağlantılarının taranabilir <a href> ile verilmesi; sonsuz kaydırma ya da “daha fazla yükle” arkasında kalan içeriğe bağlantıyla da ulaşılabilmesi."
             },
             {
+              "value": "pagination",
+              "label": "Sayfalama ve sonsuz kaydırma",
+              "explanation": "Kategori, liste ve blog arşivlerinin sonraki sayfalarının arama tarayıcısınca bulunup bulunamadığını denetler. Yanlış sayfalama ürünlerin ya da yazıların büyük kısmını görünmez yapabilir.",
+              "scenario": "Ürün, ilan, blog ya da arşiv listesi birden çok sayfaya bölünen ya da “Daha fazla yükle” / sonsuz kaydırma kullanan sitelerde.",
+              "example": "Kategori sayfasında ürünler yalnız “Daha fazla yükle” düğmesiyle geliyor; ilk 24 ürün dışındakilere taranabilir bağlantı olmadığı P1 olarak raporlanır.",
+              "ruleDetail": "Her sayfanın kendi adresi var mı (ör. ?sayfa=2; # parça tanımlayıcısıyla verilen sayfa numarasını Google yok sayar); sayfalar birbirine <a href> bağlantılarıyla sırayla bağlanıyor mu; 2. ve sonraki sayfaların kanoniği kendi adresini mi gösteriyor (Google, sıranın ilk sayfasının kanonik yapılmamasını önerir); “Daha fazla yükle” ve sonsuz kaydırmada içeriğe tarayıcının izleyebileceği sayfalı adreslerle ya da site haritasıyla ulaşılabiliyor mu (Google düğmelere tıklamaz). Sayfalı sayfaların aynı başlık ve açıklamayı paylaşması tek başına bulgu değildir; sıralama ve filtre varyantlarını Parametreli adresler kontrolüyle birlikte değerlendir. Kararlar › SEO / Semantik › Sayfalama Yöntemi seçildiyse uygulamayla karşılaştır."
+            },
+            {
               "value": "js",
               "label": "JavaScript ile oluşturulan içerik",
               "explanation": "İçeriğin, bağlantıların ve SEO etiketlerinin JavaScript çalışmadan da sayfada bulunup bulunmadığı.",
@@ -634,6 +1056,17 @@
               "scenario": "Search Console erişimi varsa her denetimde.",
               "example": "“Tarandı – şu anda dizine eklenmemiş” durumundaki 300 sayfanın çoğunun ince etiket sayfaları olduğu bulunur.",
               "ruleDetail": "Sayfa dizine ekleme raporundaki nedenleri (Tarandı – şu anda dizine eklenmemiş, Keşfedildi – şu anda dizine eklenmemiş, Kopya, Uygun standart etikete sahip alternatif sayfa, Bulunamadı (404), robots.txt tarafından engellendi …) adres örnekleriyle değerlendir; önemli sayfaları URL Denetleme aracıyla kontrol et; dizindeki sayfa sayısının zaman içindeki değişimini yorumla."
+            },
+            {
+              "value": "crawl_stats",
+              "label": "Search Console tarama istatistikleri",
+              "explanation": "Googlebot'un siteyi ne kadar ve nasıl taradığını, sunucunun tarama sırasında hata verip vermediğini Search Console'daki Tarama istatistikleri raporundan değerlendirir.",
+              "scenario": "Büyük siteler, yeni sayfaları geç dizine giren siteler, sunucu, CDN ya da güvenlik duvarı değişikliği yapılan siteler.",
+              "example": "Ana makine durumunda son 90 günde robots.txt alınamama sorunu ve ortalama yanıt süresinin 1.800 ms'ye çıktığı görülür; P1 olarak raporlanır.",
+              "ruleDetail": "Tarama istatistikleri raporunda (yalnız kök düzeyindeki mülklerde, ör. alan adı mülkü) toplam tarama isteği, indirme boyutu ve ortalama yanıt süresinin gidişatı; ana makine durumu (robots.txt alma, DNS çözümleme, sunucu bağlantısı); yanıt koduna, dosya türüne, tarama amacına ve Googlebot türüne göre dağılım. 429, 500, 502 ve 503 yanıtlarının Google'ın taramayı yavaşlatmasına, sürekli sunucu hatası veren adreslerin zamanla dizinden çıkmasına yol açtığını; 503 ve 429'un iki üç günden uzun döndürülmemesi gerektiğini dikkate al. Sunucu kayıtları da verildiyse iki kaynağı karşılaştır.",
+              "needs": [
+                "gsc"
+              ]
             },
             {
               "value": "logs",
@@ -698,6 +1131,11 @@
             "title": "Resim SEO en iyi uygulamaları",
             "url": "https://developers.google.com/search/docs/appearance/google-images?hl=tr",
             "note": "Alt metin, dosya adı, biçim ve görsel site haritası önerileri."
+          },
+          {
+            "title": "Google Arama spam politikaları",
+            "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+            "note": "Gizleme, kapı sayfaları, süresi dolmuş alan adı, ölçekli içerik, site itibarı politikası ve diğer spam türleri."
           }
         ]
       },
@@ -712,45 +1150,160 @@
           "explanation": "Sayfaların arama sonucundaki görünümünü, konu eşleşmesini ve içerik kalitesini denetleyen kontrolleri seçin.",
           "scenario": "İçerik ağırlıklı sitelerde (blog, haber, eğitim) içerik kalitesi ve güncellik kontrolleri öne çıkar; katalog sitelerinde başlık, görsel ve adres yapısı.",
           "example": "Standart denetimde başlık, meta açıklama, başlık hiyerarşisi, arama niyeti, içerik kalitesi, güncellik, iç bağlantılar, görseller, adres yapısı, kırıntı ve dil kontrolleri yapılır.",
-          "recommend": {
-            "field": "au_depth",
-            "map": {
-              "quick": [
-                "title",
-                "meta",
-                "headings",
-                "internal",
-                "images"
-              ],
-              "standard": [
-                "title",
-                "meta",
-                "headings",
-                "intent",
-                "quality",
-                "freshness",
-                "internal",
-                "images",
-                "urls",
-                "breadcrumbs",
-                "lang"
-              ],
-              "deep": [
-                "title",
-                "meta",
-                "headings",
-                "intent",
-                "quality",
-                "freshness",
-                "internal",
-                "images",
-                "urls",
-                "breadcrumbs",
-                "outbound",
-                "lang"
-              ]
+          "recommend": [
+            {
+              "field": "au_depth",
+              "map": {
+                "quick": [
+                  "title",
+                  "meta",
+                  "headings",
+                  "internal",
+                  "images"
+                ],
+                "standard": [
+                  "title",
+                  "meta",
+                  "headings",
+                  "intent",
+                  "quality",
+                  "freshness",
+                  "internal",
+                  "images",
+                  "urls",
+                  "breadcrumbs",
+                  "lang",
+                  "spam"
+                ],
+                "deep": [
+                  "title",
+                  "meta",
+                  "headings",
+                  "intent",
+                  "quality",
+                  "freshness",
+                  "internal",
+                  "images",
+                  "urls",
+                  "breadcrumbs",
+                  "outbound",
+                  "lang",
+                  "spam",
+                  "clusters"
+                ]
+              }
+            },
+            {
+              "field": "au_purpose",
+              "map": {
+                "migration": [
+                  "title",
+                  "internal",
+                  "urls"
+                ],
+                "drop": [
+                  "intent",
+                  "quality",
+                  "spam",
+                  "freshness"
+                ],
+                "prelaunch": [
+                  "title",
+                  "meta",
+                  "headings",
+                  "internal",
+                  "images",
+                  "lang"
+                ]
+              }
+            },
+            {
+              "field": "heading_rules",
+              "map": {
+                "single_h1": [
+                  "headings"
+                ],
+                "no_skip": [
+                  "headings"
+                ],
+                "semantic_not_style": [
+                  "headings"
+                ],
+                "no_chrome_headings": [
+                  "headings"
+                ],
+                "component_level": [
+                  "headings"
+                ],
+                "cms_h1": [
+                  "headings"
+                ],
+                "editor_levels": [
+                  "headings"
+                ],
+                "descriptive": [
+                  "headings"
+                ],
+                "panel_headings": [
+                  "headings"
+                ],
+                "auto_check": [
+                  "headings"
+                ]
+              }
+            },
+            {
+              "field": "semantic_rules",
+              "map": {
+                "intent": [
+                  "intent"
+                ],
+                "cannibal": [
+                  "intent"
+                ],
+                "clusters": [
+                  "clusters"
+                ],
+                "answer_first": [
+                  "quality"
+                ],
+                "authorship": [
+                  "quality"
+                ],
+                "dates": [
+                  "freshness"
+                ],
+                "review_cycle": [
+                  "freshness"
+                ],
+                "ai_content": [
+                  "quality",
+                  "spam"
+                ]
+              }
+            },
+            {
+              "field": "mk_blog_cadence",
+              "map": {
+                "w2_3": [
+                  "freshness",
+                  "clusters"
+                ],
+                "w1": [
+                  "freshness",
+                  "clusters"
+                ],
+                "m2": [
+                  "freshness",
+                  "clusters"
+                ],
+                "m1": [
+                  "freshness",
+                  "clusters"
+                ]
+              }
             }
-          },
+          ],
           "options": [
             {
               "value": "title",
@@ -793,6 +1346,14 @@
               "ruleDetail": "Google'ın faydalı içerik sorularına göre değerlendir: özgün bilgi, birinci elden deneyim ve veri var mı; yazar ya da uzman bilgisi, kaynak gösterimi, yayın ve güncelleme tarihi; hakkımızda, iletişim ve şirket bilgileri; sağlık, finans, hukuk gibi konularda uzman doğrulaması. Yüzeysel, tekrar eden ya da toplu üretilmiş görünen içerikleri örnekleriyle belirt; içeriğin yapay zekâyla üretilip üretilmediğini değil, ziyaretçiye değer katıp katmadığını değerlendir."
             },
             {
+              "value": "spam",
+              "label": "Google spam politikalarına uygunluk",
+              "explanation": "Sitede Google'ın spam politikalarına aykırı uygulama olup olmadığını denetler. Bu politikalara aykırılık sıralama kaybına, manuel işleme ya da dizinden çıkarılmaya yol açabilir.",
+              "scenario": "Çok sayıda otomatik ya da yapay zekâyla üretilmiş sayfa, şehir / hizmet kombinasyonlu sayfalar, satın alınmış eski alan adı, üçüncü taraf içerik barındıran bölümler ya da bağlantı satın alma geçmişi olan sitelerde.",
+              "example": "Aynı metnin yalnız ilçe adı değiştirilerek üretildiği 300 hizmet sayfası kapı sayfası ve ölçekli içerik riski olarak P1 raporlanır.",
+              "ruleDetail": "Google'ın spam politikalarındaki başlıklara göre tara: gizleme (cloaking), kapı sayfaları (doorway), süresi dolmuş alan adının kötüye kullanımı, hacklenmiş içerik, gizli metin ve bağlantı, anahtar kelime doldurma, bağlantı spam'i, kötü amaçlı uygulamalar (geri düğmesini ele geçirme dahil), yanıltıcı işlev, ölçekli içerik kötüye kullanımı (üretim yöntemi ne olursa olsun çok sayıda sayfanın sıralamayı etkilemek için üretilmesi), kazıma (scraping), site itibarı politikası (sitenin itibarından yararlanan, ana amaçla ilgisiz üçüncü taraf içerik), sinsi yönlendirmeler, ince bağlı ortaklık içeriği, kullanıcı kaynaklı spam. Her şüpheyi kanıt ve örnek adreslerle yaz; kesin olmayanı “risk” olarak işaretle, manuel işlem varmış gibi sunma (Manuel işlemler raporu ayrı kontroldür)."
+            },
+            {
               "value": "freshness",
               "label": "Güncellik ve ince içerik",
               "explanation": "Eski bilgi taşıyan ya da çok az içerikli sayfalar.",
@@ -807,6 +1368,14 @@
               "scenario": "Her denetimde; özellikle bloglar ve büyük kataloglar.",
               "example": "Blog yazılarından hizmet sayfalarına hiç bağlantı verilmediği, bağlantı metinlerinin “tıklayın” olduğu bulunur.",
               "ruleDetail": "Önemli sayfalara yeterli iç bağlantı var mı; bağlantı metinleri hedef sayfayı anlatıyor mu (“tıklayın”, “devamı”, “buraya” yerine); kırık iç bağlantılar; iç bağlantıda gereksiz nofollow; ilgili içerikler arasında bağlantı fırsatları — her fırsat için kaynak ve hedef adres öner."
+            },
+            {
+              "value": "clusters",
+              "label": "Konu kümeleri ve merkez sayfalar",
+              "explanation": "İçeriklerin konulara göre kümelenip kümelenmediğini, her konunun bir merkez sayfası olup olmadığını ve kümedeki sayfaların birbirine bağlanıp bağlanmadığını denetler (semantik SEO).",
+              "scenario": "Blog, rehber, bilgi bankası ya da çok sayıda hizmet sayfası olan sitelerde; Kararlar › SEO / Semantik › Semantik SEO Uygulamaları seçildiyse.",
+              "example": "“İmplant” konusunda 14 yazı var ama merkez sayfa yok ve yazılar birbirine bağlantı vermiyor; merkez sayfa ve bağlantı planı önerilir.",
+              "ruleDetail": "Öncelikli sayfaları ve yazıları konulara göre grupla: her konunun kapsamlı bir merkez sayfası var mı; kümedeki sayfalar merkez sayfaya ve birbirine açıklayıcı bağlantı metniyle bağlanıyor mu; aynı alt konuyu tekrar eden ya da birleştirilmesi gereken sayfalar; konuda eksik kalan alt başlıklar; terimlerin site genelinde tutarlı adlandırılması. Bu bir Google kuralı değil, içeriğin bulunabilirliği ve anlaşılırlığı için deneyime dayalı bir öneridir; dayanağı “öneri” olarak yaz."
             },
             {
               "value": "images",
@@ -910,6 +1479,21 @@
             "title": "The Open Graph protocol",
             "url": "https://ogp.me/",
             "note": "Sosyal paylaşım önizlemesini belirleyen og: etiketlerinin resmî tanımı (İngilizce)."
+          },
+          {
+            "title": "Google Discover ve web siteniz",
+            "url": "https://developers.google.com/search/docs/appearance/google-discover",
+            "note": "Dizine eklenmiş ve içerik politikalarına uyan içerik kendiliğinden uygundur; en az 1200 px görsel, max-image-preview:large, tık tuzağından kaçınma."
+          },
+          {
+            "title": "Satıcı listeleme yapılandırılmış verisi",
+            "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+            "note": "Ürünün satın alınabildiği sayfalar için Product / Offer, kargo ve iade bilgileri."
+          },
+          {
+            "title": "Ürün snippet'i yapılandırılmış verisi",
+            "url": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet",
+            "note": "Satın alma yapılmayan inceleme ve karşılaştırma sayfaları için ürün işaretlemesi."
           }
         ]
       },
@@ -924,35 +1508,277 @@
           "explanation": "Yapısal verinin ve sitenin arama sonucu ile paylaşımlardaki görünümünün hangi açılardan denetleneceğini seçin.",
           "scenario": "E-ticaret, yerel işletme, haber ve tarif gibi zengin sonuçtan yararlanan sitelerde bütün kontroller önemlidir; kurumsal sitelerde varlık ve geçerlilik kontrolleri yeterli olabilir.",
           "example": "Standart denetimde yapısal veri türleri, geçerlilik, tutarlılık, zengin sonuç desteği, arama sonucu görünümü, önizleme denetimleri ve paylaşım önizlemesi kontrol edilir.",
-          "recommend": {
-            "field": "au_depth",
-            "map": {
-              "quick": [
-                "sd_presence",
-                "sd_valid",
-                "snippet"
-              ],
-              "standard": [
-                "sd_presence",
-                "sd_valid",
-                "sd_match",
-                "sd_support",
-                "snippet",
-                "preview_ctrl",
-                "social"
-              ],
-              "deep": [
-                "sd_presence",
-                "sd_valid",
-                "sd_match",
-                "sd_support",
-                "snippet",
-                "preview_ctrl",
-                "social",
-                "media"
-              ]
+          "recommend": [
+            {
+              "field": "au_depth",
+              "map": {
+                "quick": [
+                  "sd_presence",
+                  "sd_valid",
+                  "snippet"
+                ],
+                "standard": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "snippet",
+                  "preview_ctrl",
+                  "social"
+                ],
+                "deep": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "snippet",
+                  "preview_ctrl",
+                  "social",
+                  "media",
+                  "discover",
+                  "gsc_rich"
+                ]
+              }
+            },
+            {
+              "field": "au_purpose",
+              "map": {
+                "migration": [
+                  "sd_presence",
+                  "sd_valid",
+                  "snippet"
+                ],
+                "drop": [
+                  "sd_support",
+                  "gsc_rich",
+                  "snippet"
+                ],
+                "prelaunch": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "snippet",
+                  "social"
+                ]
+              }
+            },
+            {
+              "field": "schema_types",
+              "map": {
+                "Organization": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "WebSite": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "snippet"
+                ],
+                "WebPage": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "BreadcrumbList": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "Article": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "NewsArticle": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "BlogPosting": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "LocalBusiness": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "Service": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "Product": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "merchant"
+                ],
+                "VideoObject": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "media"
+                ],
+                "Event": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "Course": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "JobPosting": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "RealEstateListing": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support"
+                ],
+                "ProductGroup": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "merchant"
+                ],
+                "Offer": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "merchant"
+                ],
+                "AggregateOffer": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "merchant"
+                ],
+                "MerchantReturnPolicy": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "merchant"
+                ],
+                "ShippingService": [
+                  "sd_presence",
+                  "sd_valid",
+                  "sd_match",
+                  "sd_support",
+                  "merchant"
+                ]
+              }
+            },
+            {
+              "field": "og_rules",
+              "map": {
+                "tags": [
+                  "social"
+                ],
+                "types": [
+                  "social"
+                ],
+                "image": [
+                  "social"
+                ],
+                "default_image": [
+                  "social"
+                ],
+                "cms_fields": [
+                  "social"
+                ],
+                "auto_image": [
+                  "social"
+                ],
+                "twitter": [
+                  "social"
+                ],
+                "i18n": [
+                  "social"
+                ],
+                "bots": [
+                  "social"
+                ],
+                "refresh": [
+                  "social"
+                ]
+              }
+            },
+            {
+              "field": "robots_meta_rules",
+              "map": {
+                "default_preview": [
+                  "preview_ctrl",
+                  "discover"
+                ],
+                "nosnippet_parts": [
+                  "preview_ctrl"
+                ]
+              }
+            },
+            {
+              "field": "video_seo",
+              "map": {
+                "true": [
+                  "media"
+                ]
+              }
+            },
+            {
+              "field": "modules_extra",
+              "map": {
+                "ecommerce": [
+                  "merchant"
+                ],
+                "marketplace": [
+                  "merchant"
+                ]
+              }
+            },
+            {
+              "field": "project_type",
+              "map": {
+                "News Media": [
+                  "discover"
+                ],
+                "Blog": [
+                  "discover"
+                ],
+                "E-commerce": [
+                  "merchant"
+                ],
+                "Marketplace": [
+                  "merchant"
+                ]
+              }
             }
-          },
+          ],
           "options": [
             {
               "value": "sd_presence",
@@ -1017,6 +1843,33 @@
               "scenario": "Ürün, portfolyo, tarif, eğitim ve video içeriği yoğun siteler.",
               "example": "Videoların yalnız YouTube gömmesi olarak ana sayfada durduğu, kendi izleme sayfası olmadığı bulunur.",
               "ruleDetail": "Önemli görsellerin taranabilir <img> ile verilmesi ve görsel site haritası; videolar için ayrı izleme sayfası, VideoObject işaretlemesi, küçük resim ve video site haritası."
+            },
+            {
+              "value": "discover",
+              "label": "Google Discover uygunluğu",
+              "explanation": "İçeriklerin Google Discover akışında gösterilmeye uygun olup olmadığını denetler. Discover için ek etiket ya da yapısal veri gerekmez; Google'da dizine eklenmiş ve Discover içerik politikalarına uyan içerik kendiliğinden uygundur.",
+              "scenario": "Haber, blog, rehber ve yaşam tarzı içerikleri yayımlayan sitelerde.",
+              "example": "Yazılarda max-image-preview:large yok ve kapak görselleri 800 px genişliğinde; Discover'da görsel önizlemenin küçük kalacağı raporlanır.",
+              "ruleDetail": "Yazı ve haber sayfalarında en az 1200 px genişliğinde, 16:9 oranlı, 300.000 pikselden büyük, içerikle ilgili bir görsel var mı (logo değil); büyük görsel önizlemesi max-image-preview:large ile açık mı; başlıklar içeriğin özünü doğru anlatıyor mu, tık tuzağı ve abartılı başlık var mı; yayın ve güncelleme tarihleri, yazar bilgisi. (Erişim varsa) Search Console Discover raporundaki gösterim ve tıklamalar. Discover trafiğinin dalgalı olduğunu ve garanti edilemeyeceğini belirt."
+            },
+            {
+              "value": "merchant",
+              "label": "Ürün ve satıcı listeleme görünümü",
+              "explanation": "E-ticaret ve pazar yeri sayfalarının Google'daki ürün görünümlerine (satıcı listelemeleri, ürün snippet'leri, alışveriş sonuçları) uygunluğunu denetler.",
+              "scenario": "Sitede doğrudan satın alınabilen ürünler varsa; Merchant Center kullanılıyorsa ya da kullanılması planlanıyorsa.",
+              "example": "Ürün sayfalarında Product işaretlemesi var ama offers içinde fiyat ve stok yok, kargo ve iade bilgisi hiçbir yerde tanımlı değil: satıcı listelemesine uygun olmadığı P1 raporlanır.",
+              "ruleDetail": "Satın alınabilen ürün sayfalarında satıcı listeleme işaretlemesi: Product + Offer (fiyat, para birimi, stok durumu), ürün görseli, marka ve GTIN; kargo ve iade bilgisinin (shippingDetails, hasMerchantReturnPolicy, Organization düzeyindeki iade politikası ya da Merchant Center ayarları) tanımlı olması; varyantlarda ProductGroup. Satın alma yapılmayan inceleme ve karşılaştırma sayfalarında ürün snippet'i işaretlemesi. Sayfadaki fiyat ve stokla işaretlemenin ve (varsa) Merchant Center ürün beslemesinin tutarlılığı; erişim varsa Merchant Center'daki ürün sorunları."
+            },
+            {
+              "value": "gsc_rich",
+              "label": "Search Console geliştirme raporları",
+              "explanation": "Search Console'daki zengin sonuç (geliştirmeler), video dizine ekleme ve alışveriş raporlarındaki geçersiz ve uyarılı öğeleri değerlendirir.",
+              "scenario": "Yapısal veri kullanan ve Search Console erişimi verilen her denetimde.",
+              "example": "Kırıntı raporunda 1.240 geçersiz öğe (eksik item alanı) bulunur; şablon düzeyinde tek bulgu olarak P2 raporlanır.",
+              "ruleDetail": "Search Console'daki geliştirme raporlarında (sitede hangi türler varsa: kırıntılar, ürün snippet'leri, satıcı listelemeleri, videolar, etkinlikler …) geçerli, uyarılı ve geçersiz öğe sayıları ve gidişatı; her hata türü için örnek adres ve şablon; video dizine ekleme raporundaki dizine eklenmeme nedenleri. Raporu olmayan türlerin Search Console'da gösterilmediğini, bunun hata olmadığını belirt.",
+              "needs": [
+                "gsc"
+              ]
             }
           ]
         }
@@ -1085,35 +1938,86 @@
           "explanation": "Hız, mobil uyumluluk, güvenlik ve kullanılabilirlik kontrollerinden hangilerinin yapılacağını seçin.",
           "scenario": "Saha verisi her denetimde önerilir; Lighthouse ve kaynak ağırlığı kontrolleri sorunun nedenini bulmak için eklenir.",
           "example": "Hızlı kontrolde Core Web Vitals saha verisi, mobil uyumluluk ve HTTPS kontrol edilir.",
-          "recommend": {
-            "field": "au_depth",
-            "map": {
-              "quick": [
-                "cwv_field",
-                "mobile",
-                "https"
-              ],
-              "standard": [
-                "cwv_field",
-                "lab",
-                "weight",
-                "third",
-                "mobile",
-                "https",
-                "interstitial"
-              ],
-              "deep": [
-                "cwv_field",
-                "lab",
-                "weight",
-                "third",
-                "mobile",
-                "https",
-                "interstitial",
-                "a11y"
-              ]
+          "recommend": [
+            {
+              "field": "au_depth",
+              "map": {
+                "quick": [
+                  "cwv_field",
+                  "mobile",
+                  "https"
+                ],
+                "standard": [
+                  "cwv_field",
+                  "lab",
+                  "weight",
+                  "third",
+                  "mobile",
+                  "https",
+                  "interstitial"
+                ],
+                "deep": [
+                  "cwv_field",
+                  "lab",
+                  "weight",
+                  "third",
+                  "mobile",
+                  "https",
+                  "interstitial",
+                  "a11y"
+                ]
+              }
+            },
+            {
+              "field": "au_purpose",
+              "map": {
+                "migration": [
+                  "cwv_field",
+                  "lab",
+                  "mobile",
+                  "https"
+                ],
+                "drop": [
+                  "cwv_field",
+                  "mobile",
+                  "https"
+                ],
+                "prelaunch": [
+                  "lab",
+                  "weight",
+                  "third",
+                  "mobile",
+                  "https",
+                  "interstitial"
+                ]
+              }
+            },
+            {
+              "field": "wcag",
+              "map": {
+                "2.2 AA": [
+                  "a11y"
+                ],
+                "2.2 AAA": [
+                  "a11y"
+                ],
+                "2.1 AA": [
+                  "a11y"
+                ]
+              }
+            },
+            {
+              "field": "popup_policy",
+              "map": {
+                "banner": [
+                  "interstitial"
+                ],
+                "rules": [
+                  "interstitial"
+                ]
+              }
             }
-          },
+          ],
           "options": [
             {
               "value": "cwv_field",
@@ -1270,6 +2174,11 @@
             "title": "Yerel işletme (LocalBusiness) yapılandırılmış verisi",
             "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=tr",
             "note": "Şube bilgilerinin işaretlenmesi için zorunlu ve önerilen alanlar."
+          },
+          {
+            "title": "Apple Business",
+            "url": "https://business.apple.com/",
+            "note": "Apple Haritalar'da işletme konumunu sahiplenme ve yönetme (eski adı Apple Business Connect)."
           }
         ]
       },
@@ -1353,6 +2262,108 @@
                   "loc_pages"
                 ]
               }
+            },
+            {
+              "field": "local_listings",
+              "map": {
+                "google": [
+                  "listings",
+                  "nap"
+                ],
+                "apple": [
+                  "listings",
+                  "nap"
+                ],
+                "bing": [
+                  "listings",
+                  "nap"
+                ],
+                "yandex": [
+                  "listings",
+                  "nap"
+                ],
+                "sector": [
+                  "listings",
+                  "nap"
+                ],
+                "inventory": [
+                  "listings",
+                  "nap"
+                ],
+                "duplicates": [
+                  "listings",
+                  "nap"
+                ]
+              }
+            },
+            {
+              "field": "local_nap",
+              "map": {
+                "single_source": [
+                  "nap"
+                ],
+                "same_format": [
+                  "nap"
+                ],
+                "every_page": [
+                  "nap"
+                ],
+                "click": [
+                  "nap"
+                ],
+                "map": [
+                  "nap"
+                ],
+                "schema": [
+                  "nap"
+                ],
+                "special_hours": [
+                  "nap"
+                ],
+                "change_list": [
+                  "nap"
+                ]
+              }
+            },
+            {
+              "field": "local_reviews",
+              "map": {
+                "ask_all": [
+                  "reviews"
+                ],
+                "no_incentive": [
+                  "reviews"
+                ],
+                "no_conflict": [
+                  "reviews"
+                ],
+                "respond": [
+                  "reviews"
+                ],
+                "report": [
+                  "reviews"
+                ],
+                "site_display": [
+                  "reviews"
+                ],
+                "monitor": [
+                  "reviews"
+                ]
+              }
+            },
+            {
+              "field": "hreflang_method",
+              "map": {
+                "html": [
+                  "hreflang"
+                ],
+                "sitemap": [
+                  "hreflang"
+                ],
+                "http_header": [
+                  "hreflang"
+                ]
+              }
             }
           ],
           "options": [
@@ -1395,6 +2406,14 @@
               "scenario": "Yerel işletmeler; özellikle adres ya da telefon değiştirenler.",
               "example": "Sitede, İşletme Profili'nde ve Yandex Haritalar'da üç farklı telefon numarası bulunur.",
               "ruleDetail": "İşletme adı, adres ve telefonun sitede (alt bilgi, iletişim sayfası, yapısal veri), İşletme Profili'nde, haritalarda (Apple, Bing, Yandex) ve önemli sektör rehberlerinde aynı yazılması; telefonun tıklanabilir (tel:) bağlantı olması; eski adres ve numaraların izleri."
+            },
+            {
+              "value": "listings",
+              "label": "Harita ve yerel dizin kayıtları",
+              "explanation": "İşletmenin Google dışındaki harita ve yerel dizin kayıtlarını (Apple Business, Bing Places, Yandex, sektör rehberleri) denetler.",
+              "scenario": "Fiziksel adresi ya da hizmet bölgesi olan, haritalardan müşteri alan işletmelerde.",
+              "example": "Apple Haritalar'da işletmenin eski adresli, sahiplenilmemiş kaydı ve Yandex'te kapalı görünen kopya kayıt bulunur.",
+              "ruleDetail": "Apple Business (Apple Haritalar), Bing Places for Business, Yandex ve önemli sektör rehberlerinde kayıt var mı, sahiplenilmiş ve doğrulanmış mı; ad, adres, telefon, saatler, kategori ve web sitesi bağlantısı sitedeki ve İşletme Profili'ndeki bilgilerle aynı mı; kopya, kapalı görünen ya da eski adresli kayıtlar. Herkese açık kısmı arama ve haritalarla kontrol et; sahiplik durumunu doğrulayamazsan “Doğrulanamadı” yaz. Kararlar › Yerel SEO › Harita ve Yerel Dizin Kayıtları seçildiyse oradaki listeyle karşılaştır."
             },
             {
               "value": "loc_pages",
@@ -1530,6 +2549,95 @@
                   "ai_eligibility",
                   "raw_html",
                   "ai_test"
+                ]
+              }
+            },
+            {
+              "field": "geo_aio",
+              "map": {
+                "true": [
+                  "ai_bots",
+                  "ai_eligibility",
+                  "raw_html",
+                  "non_commodity",
+                  "entity"
+                ]
+              }
+            },
+            {
+              "field": "llms_txt",
+              "map": {
+                "Use": [
+                  "llms"
+                ],
+                "Evaluate": [
+                  "llms"
+                ]
+              }
+            },
+            {
+              "field": "yz_bots_search",
+              "map": {
+                "oai_search": [
+                  "ai_bots"
+                ],
+                "claude_search": [
+                  "ai_bots"
+                ],
+                "perplexity": [
+                  "ai_bots"
+                ],
+                "applebot": [
+                  "ai_bots"
+                ],
+                "meta_index": [
+                  "ai_bots"
+                ],
+                "bing": [
+                  "ai_bots"
+                ]
+              }
+            },
+            {
+              "field": "yz_microsoft",
+              "map": {
+                "bwt": [
+                  "bing"
+                ],
+                "indexnow": [
+                  "bing"
+                ],
+                "indexnow_key": [
+                  "bing"
+                ]
+              }
+            },
+            {
+              "field": "entity_profiles",
+              "map": {
+                "org_id": [
+                  "entity"
+                ],
+                "social": [
+                  "entity"
+                ],
+                "places": [
+                  "entity"
+                ],
+                "stores": [
+                  "entity"
+                ],
+                "wikidata": [
+                  "entity"
+                ],
+                "wikipedia": [
+                  "entity"
+                ],
+                "registries": [
+                  "entity"
+                ],
+                "people": [
+                  "entity"
                 ]
               }
             }
@@ -1685,31 +2793,46 @@
           "explanation": "Sitenin bağlantı profilini, web'deki itibarını ve rakiplerine göre konumunu inceleyen kontrolleri seçin.",
           "scenario": "Bağlantı analizi aracı yoksa bağlantı kontrolleri “veri yok” olarak işaretlenir; rakip karşılaştırması ve arama sonucu özellikleri herkese açık bilgiyle yapılabilir.",
           "example": "Standart denetimde rakip karşılaştırması, geri bağlantı profili, bağlantı riskleri, kırık sayfalara gelen bağlantılar, içerik boşluğu ve arama sonucu özellikleri incelenir.",
-          "recommend": {
-            "field": "au_depth",
-            "map": {
-              "quick": [
-                "competitors"
-              ],
-              "standard": [
-                "backlinks",
-                "link_risk",
-                "lost",
-                "competitors",
-                "gap",
-                "serp"
-              ],
-              "deep": [
-                "backlinks",
-                "link_risk",
-                "lost",
-                "mentions",
-                "competitors",
-                "gap",
-                "serp"
-              ]
+          "recommend": [
+            {
+              "field": "au_depth",
+              "map": {
+                "quick": [
+                  "competitors"
+                ],
+                "standard": [
+                  "backlinks",
+                  "link_risk",
+                  "lost",
+                  "competitors",
+                  "gap",
+                  "serp"
+                ],
+                "deep": [
+                  "backlinks",
+                  "link_risk",
+                  "lost",
+                  "mentions",
+                  "competitors",
+                  "gap",
+                  "serp"
+                ]
+              }
+            },
+            {
+              "field": "au_purpose",
+              "map": {
+                "migration": [
+                  "lost",
+                  "backlinks"
+                ],
+                "drop": [
+                  "backlinks",
+                  "link_risk"
+                ]
+              }
             }
-          },
+          ],
           "options": [
             {
               "value": "backlinks",
@@ -1852,35 +2975,104 @@
           "explanation": "Arama performansını ve ölçüm kurulumunu inceleyen kontrolleri seçin. Çoğu kontrol Search Console ya da GA4 erişimi ister.",
           "scenario": "Erişim varsa standart denetimde performans analizi ve trafik düşüşü teşhisi önerilir; erişim yoksa analitik etiketinin ve rıza bandının herkese açık kontrolü yine yapılabilir.",
           "example": "Hızlı kontrolde Search Console kurulumu, manuel işlemler ve analitik kurulumu incelenir.",
-          "recommend": {
-            "field": "au_depth",
-            "map": {
-              "quick": [
-                "gsc_setup",
-                "manual",
-                "analytics"
-              ],
-              "standard": [
-                "gsc_setup",
-                "gsc_perf",
-                "drops",
-                "manual",
-                "analytics",
-                "consent",
-                "conversions"
-              ],
-              "deep": [
-                "gsc_setup",
-                "gsc_perf",
-                "drops",
-                "manual",
-                "analytics",
-                "consent",
-                "conversions",
-                "bwt"
-              ]
+          "recommend": [
+            {
+              "field": "au_depth",
+              "map": {
+                "quick": [
+                  "gsc_setup",
+                  "manual",
+                  "analytics"
+                ],
+                "standard": [
+                  "gsc_setup",
+                  "gsc_perf",
+                  "drops",
+                  "manual",
+                  "analytics",
+                  "consent",
+                  "conversions"
+                ],
+                "deep": [
+                  "gsc_setup",
+                  "gsc_perf",
+                  "drops",
+                  "manual",
+                  "analytics",
+                  "consent",
+                  "conversions",
+                  "bwt"
+                ]
+              }
+            },
+            {
+              "field": "au_purpose",
+              "map": {
+                "migration": [
+                  "gsc_setup",
+                  "gsc_perf",
+                  "drops"
+                ],
+                "drop": [
+                  "gsc_perf",
+                  "drops",
+                  "manual"
+                ]
+              }
+            },
+            {
+              "field": "analytics_tool",
+              "map": {
+                "GA4": [
+                  "analytics",
+                  "conversions"
+                ],
+                "Search Console": [
+                  "gsc_setup",
+                  "gsc_perf"
+                ]
+              }
+            },
+            {
+              "field": "cookie_manager",
+              "map": {
+                "CookieYes": [
+                  "consent"
+                ],
+                "Cookiebot": [
+                  "consent"
+                ],
+                "Usercentrics": [
+                  "consent"
+                ],
+                "OneTrust": [
+                  "consent"
+                ],
+                "iubenda": [
+                  "consent"
+                ],
+                "Custom": [
+                  "consent"
+                ],
+                "Other": [
+                  "consent"
+                ]
+              }
+            },
+            {
+              "field": "gg_services",
+              "map": {
+                "gsc": [
+                  "gsc_setup",
+                  "gsc_perf"
+                ],
+                "ga4": [
+                  "analytics",
+                  "conversions"
+                ]
+              }
             }
-          },
+          ],
           "options": [
             {
               "value": "gsc_setup",
@@ -2056,8 +3248,8 @@
       "fields": [
         {
           "id": "au_format",
-          "label": "Rapor Çıktıları",
-          "en": "Report Outputs",
+          "label": "Denetim Raporu Çıktıları",
+          "en": "Audit Report Outputs",
           "type": "multiselect",
           "rule": "Denetim çıktıları: {labels}.",
           "explanation": "Denetimin sonunda hangi belgelerin teslim edileceğini belirler.",
