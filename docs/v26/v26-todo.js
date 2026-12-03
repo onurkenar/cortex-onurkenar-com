@@ -34,7 +34,7 @@ const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pa
   mk_post_times:{data:"1m"},mk_st_audit_freq:{weekly:"1w",monthly:"1m",release:"rel"},
   mk_gads_rival_freq:{weekly:"1w",biweekly:"2w",monthly:"1m",campaign:"camp"},mk_meta_rival_freq:{weekly:"1w",biweekly:"2w",monthly:"1m",campaign:"camp"}},
  /* metninde sıklık yazan seçenekler ("dönemsel" → 3 ay, kullanıcı kararı) */
- RO={"privacy_retention|periodic_auto":"6m","privacy_retention|archive":"6m","yz_bots_train|allow":"1y","yz_cg_claim|wait":"1m",
+ RO={"etbis_policy|changes_30d":"3m","etbis_policy|crossborder_annual":"1y","etbis_policy|monthly_stats":"1m","semantic_rules|review_cycle":"6m","local_listings|inventory":"3m","local_reviews|monitor":"1w","local_nap|change_list":"1y","a11y_testing|audit":"1y","a11y_testing|user_test":"1y","privacy_retention|periodic_auto":"6m","privacy_retention|archive":"6m","yz_bots_train|allow":"1y","yz_cg_claim|wait":"1m",
   "yz_meta_ai|use":"1w","yz_meta_ai|waitlist":"1m","pentest_executor|hybrid":"1y","pentest_schedule|annual":"1y","pentest_schedule|ci_dast":"rel",
   "mt_cat_source|manual":"1m","slo_practices|error_budget":"1m","gg_gc_billing|monthly":"1m","gg_gc_iam|review":"3m","gg_gc_apis|rotate":"1y","slo_practices|capacity_review":"3m","admin_user_mgmt|periodic_review":"3m",
   "approval_roles|periodic_review":"3m","cookie_behavior|inventory":"1m","privacy_breach|response_plan":"1y","privacy_breach|drill":"1y",

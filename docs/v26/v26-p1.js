@@ -582,12 +582,19 @@ window.H13={check,rows};
 /* ---- Yapısal veri (2026-12-03; veri: docs/v3-moduller/parca_z_r14.py ve docs/schema/kaynak.py). Çelişki: Yapısal Veri Formatı "Yok"
    ama Schema Türleri'nde tür seçili. Uyumsuzluk: Sayfa Türü — Schema Eşlemesi'nde Schema Türleri'nde seçilmemiş tür ya da Sayfa
    Türleri listesinde olmayan sayfa türü. Eksik bilgi: Organization / yerel işletme türleri seçili ama Ortak Bilgiler'de şemaya
-   yazılacak bilgi boş. Eşleme tablosunun sayfa kutularına Sayfa Türleri listesinden öneri (datalist). Değer değiştirilmez. */
+   yazılacak bilgi boş. Eşleme tablosunun sayfa kutularına Sayfa Türleri listesinden öneri (datalist). Değer değiştirilmez.
+   Ek (2026-12-03, kullanıcı isteği: schema.org tür listesini genişlet, 2.5.2.4'e tutarlılık uyarıları): eşlemede en az bir satır
+   varken Schema Türleri'nde seçili ama hiçbir sayfa türüne atanmamış tür (Uyumsuzluk), aynı satırda hem Product hem Service
+   (Uyumsuzluk), kurum düğümü (Organization, LocalBusiness ve kurum alt türleri) birden çok sayfa türünde (Öneri: tek @id); datalist'e
+   yaygın sayfa türleri (S14_COMMON) eklenir. */
 (function(){
 if(window.S14_CORE)return;window.S14_CORE=1;
 const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},filled=id=>{let f=FI[id];return !!f&&isset(f)};
 const sel=()=>on("schema_types")&&Array.isArray(state.schema_types)?state.schema_types:[];
 const lbl=id=>(FI[id]||{}).label||id;
+const S14_ORG=["Organization","LocalBusiness","ProfessionalService","LegalService","EducationalOrganization","MedicalOrganization","NGO","GovernmentOrganization"];
+const S14_COMMON=["Ana sayfa","Hakkımızda","İletişim","Hizmet detayı","Paket detayı (online satın alınan)","Paket detayı (teklifli)","Blog yazısı","Haber","Rehber","Etkinlik detayı","Kişi profili","Liste / hub sayfası","Arama sonuçları","Yasal sayfa"];
+const tys=r=>Array.isArray(r.types)?r.types:[],pg=r=>String(r.page||"").trim()||"(adsız satır)";
 function mapRows(){let f=FI.schema_page_map;if(!f||!shown(f)||!window.FT)return [];return FT.rxRows(f)}
 function pages(){return window.G4?G4.pageTypes():[]}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],U="Uyumsuzluk",T=sel();
@@ -595,7 +602,13 @@ function pages(){return window.G4?G4.pageTypes():[]}
  let R=mapRows();if(R.length){let out=[...new Set(R.flatMap(r=>Array.isArray(r.types)?r.types:[]).filter(v=>!T.includes(v)))];
   if(out.length)W.push({id:"schema_page_map",flag:"schema_types",k:U,t:"Eşlemede seçilmemiş tür",m:"Sayfa Türü — Schema Eşlemesi'nde kullanılan ama Schema Türleri'nde seçilmemiş tür: "+out.join(", ")+"."});
   let P=pages(),usr=filled("page_types");if(usr){let bad=[...new Set(R.map(r=>String(r.page||"").trim()).filter(p=>p&&!P.includes(p)))];
-   if(bad.length)W.push({id:"schema_page_map",flag:"page_types",k:U,t:"Sayfa türü listede yok",m:"Eşlemedeki şu sayfa türleri Proje › Sayfa Türleri listesinde yok: "+bad.join(", ")+". Adı listedekiyle aynı yazın ya da listeye ekleyin."})}}
+   if(bad.length)W.push({id:"schema_page_map",flag:"page_types",k:U,t:"Sayfa türü listede yok",m:"Eşlemedeki şu sayfa türleri Proje › Sayfa Türleri listesinde yok: "+bad.join(", ")+". Adı listedekiyle aynı yazın ya da listeye ekleyin."})}
+  let used=new Set(R.flatMap(tys)),idle=T.filter(v=>!used.has(v));
+  if(idle.length)W.push({id:"schema_types",flag:"schema_page_map",k:U,t:"Seçili tür hiçbir sayfada kullanılmıyor",m:"Schema Türleri'nde seçili ama Sayfa Türü — Schema Eşlemesi'nde hiçbir sayfa türüne atanmamış: "+idle.join(", ")+". Kullanılacağı sayfa türüne ekleyin ya da seçimi kaldırın."});
+  let ps=R.filter(r=>tys(r).includes("Product")&&tys(r).includes("Service")).map(pg);
+  if(ps.length)W.push({id:"schema_page_map",flag:"schema_types",k:U,t:"Aynı kayıtta Product ve Service",m:"Şu sayfa türlerinde hem Product hem Service seçili: "+ps.join(", ")+". Aynı varlık için ikisinden biri seçilir: fiyatı ve satın alma yolu olan ürün ya da paket → Product; teklifli ya da fiyatsız hizmet → Service."});
+  let multi=S14_ORG.map(v=>[v,R.filter(r=>tys(r).includes(v)).map(pg)]).filter(x=>x[1].length>1);
+  if(multi.length)W.push({id:"schema_page_map",flag:"schema_types",k:"Öneri",t:"Kurum düğümü birden çok sayfa türünde",m:multi.map(x=>x[0]+" ("+x[1].join(", ")+")").join("; ")+" birden çok sayfa türünde seçili. Kurum düğümü site genelinde tek basılır (tek @id, ör. https://alanadi/#organization); diğer sayfalar ona @id ile bağlanır (publisher, provider, mainEntity). Şube sayfaları varsa her şube kendi @id'siyle ayrı LocalBusiness düğümüdür."})}
  if(T.includes("Organization")){let m=["mk_brand_name","oc_legal_name","oc_logo","domain_name","mk_accounts"].filter(x=>!filled(x));
   if(m.length)W.push({id:"schema_types",flag:m[0],k:"Eksik bilgi",t:"Organization bilgisi eksik",m:"Organization yapısal verisi Ortak Bilgiler'den üretilir; boş olanlar: "+m.map(lbl).join(", ")+"."})}
  let lb=["LocalBusiness","ShoppingCenter","RealEstateAgent"].filter(v=>T.includes(v));
@@ -604,11 +617,11 @@ function pages(){return window.G4?G4.pageTypes():[]}
  return W});
 function deco(){try{let el=document.querySelector('.field[data-field-id="schema_page_map"]');if(!el)return;
  let dl=document.getElementById("s14Pages");if(!dl){dl=document.createElement("datalist");dl.id="s14Pages";document.body.appendChild(dl)}
- dl.innerHTML=pages().map(p=>`<option value="${E(p)}"></option>`).join("");
+ let P=pages();dl.innerHTML=P.map(p=>`<option value="${E(p)}"></option>`).join("")+S14_COMMON.filter(p=>!P.includes(p)).map(p=>`<option value="${E(p)}" label="Yaygın sayfa türü"></option>`).join("");
  el.querySelectorAll('input.control').forEach(i=>{if(/Sayfa türü/i.test(i.getAttribute("aria-label")||"")||i.placeholder==="ör. İlan detayı")i.setAttribute("list","s14Pages")})}catch(e){}}
 const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);deco();return r};
 if(typeof refreshField==="function"){const _rfi=refreshField;refreshField=function(){let r=_rfi.apply(this,arguments);deco();return r}}
-window.S14={pages,mapRows};
+window.S14={pages,mapRows,ORG:S14_ORG,COMMON:S14_COMMON};
 })();
 /* ---- Paylaşım önizlemesi (2026-12-03; veri: docs/v3-moduller/parca_z_r15.py). Eksik bilgi: varsayılan paylaşım görseli seçili ama
    Ortak Bilgiler › Varsayılan Paylaşım Görseli boş. Uyumsuzluk: Kimlik Teslim Dosyaları'nda sosyal paylaşım görselleri ya da Kreatif
@@ -624,5 +637,45 @@ const ID="og_rules";
  if(on("kt_web_visual")&&has("kt_web_visual","og"))src.push(["kt_web_visual","Kreatif Tasarım › Sayfa türü başına paylaşım görseli şablonu"]);
  if(src.length&&!act)W.push({id:src[0][0],flag:ID,k:U,t:"Paylaşım kuralı yok",m:src.map(x=>x[1]).join(" ve ")+" seçili ama SEO / Semantik › Paylaşım Önizlemesi kararı "+(has(ID,"none")?"“uygulanmayacak”":"verilmemiş")+"; görsellerin sayfalara hangi etiketlerle ekleneceği tanımlı değil."});
  if(act&&!has(ID,"bots")&&on("cf_products")&&(has("cf_products","Bot Management")||has("cf_products","WAF")))W.push({id:ID,flag:"cf_products",k:U,t:"Önizleme botları engellenebilir",m:"Cloudflare WAF / bot koruması seçili; paylaşım önizlemesi botları (Facebook, LinkedIn, X, WhatsApp) engellenirse önizleme boş çıkar. Paylaşım Önizlemesi'nde “Önizleme botlarına erişim” seçeneğini ekleyin."});
+ return W});
+})();
+/* ---- Semantik SEO, Yerel SEO ve Erişilebilirlik (2026-12-03; veri: docs/v3-moduller/parca_z_r17.py). Eksik bilgi: NAP "tek kaynak"
+   seçili ama Ortak Bilgiler'de adres / telefon boş; sameAs "resmî sosyal hesaplar" seçili ama Sosyal Hesap Adresleri boş. Uyumsuzluk:
+   sitede kendi yorumları gösteriliyor ve Schema Türleri'nde LocalBusiness / Organization ile AggregateRating / Review var (Google
+   self-serving yorumlara zengin sonuç göstermez); erişilebilirlik beyanı yayımlanıyor ama test yöntemi seçilmemiş. */
+(function(){
+if(window.Y17_CORE)return;window.Y17_CORE=1;
+const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=state[id];return Array.isArray(x)?x.includes(v):x===v},
+ filled=id=>!!FI[id]&&isset(FI[id]);
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],U="Uyumsuzluk",K="Eksik bilgi";
+ if(on("local_nap")&&has("local_nap","single_source")){let miss=[];if(!filled("oc_address"))miss.push("adres");if(!filled("oc_phone"))miss.push("ana telefon");
+  if(miss.length)W.push({id:"local_nap",flag:!filled("oc_address")?"oc_address":"oc_phone",k:K,t:"NAP kaynağı boş",m:"Ad, adres ve telefon Ortak Bilgiler'den okunacak ama "+miss.join(" ve ")+" girilmemiş (Ortak Bilgiler › İletişim & Adres)."})}
+ if(on("entity_profiles")&&has("entity_profiles","social")&&!filled("mk_accounts"))W.push({id:"entity_profiles",flag:"mk_accounts",k:K,t:"sameAs hesapları yok",m:"“Resmî sosyal hesaplar” sameAs'e yazılacak ama Ortak Bilgiler › Sosyal Hesap Adresleri boş."});
+ if(on("local_reviews")&&has("local_reviews","site_display")&&on("schema_types")&&(has("schema_types","AggregateRating")||has("schema_types","Review"))&&(has("schema_types","LocalBusiness")||has("schema_types","Organization")))
+  W.push({id:"local_reviews",flag:"schema_types",k:U,t:"Kendi yorumlarına yıldız",m:"Sitede kendi hakkınızdaki yorumlar gösteriliyor ve Schema Türleri'nde AggregateRating / Review ile LocalBusiness / Organization seçili. Google, işletmenin kendi sitesindeki kendi hakkındaki (self-serving) yorumlara zengin sonuç göstermez; bu yorumlar LocalBusiness / Organization üzerinde yıldız işaretlemesiyle verilmemeli."});
+ if(on("a11y_statement")&&has("a11y_statement","publish")&&!on("a11y_testing"))W.push({id:"a11y_statement",flag:"a11y_testing",k:U,t:"Beyanın test dayanağı yok",m:"Erişilebilirlik beyanı yayımlanacak ama Erişilebilirlik Testi kararı verilmemiş; beyandaki uyum durumu ve değerlendirme yöntemi bir teste dayanmalı."});
+ return W});
+})();
+/* ---- ETBİS kaydı ve bildirimleri (2026-12-03; veri: docs/v3-moduller/parca_z_r16.py, Ortak Bilgiler satırları
+   docs/pazarlama/kilavuz-alanlari.json). Eksik bilgi: satış yapan modül seçili ama ETBİS kararı verilmemiş; kayıt seçili ama Ortak
+   Bilgiler › Firma Bilgileri › ETBİS kayıt tarihi boş; bildirim seçili ama KEP adresi boş; Bakanlığın doğrulama işaretinin gösterimi
+   seçili ama bağlantı boş. Çelişki: "ETBİS kaydı gerekmiyor" seçili ama projede sitede satış, pazar yeri ya da Pazar Yeri ›
+   Aracı Hizmet Sağlayıcı Yükümlülükleri'nde ETBİS kaydı var. */
+(function(){
+if(window.E16_CORE)return;window.E16_CORE=1;
+const ID="etbis_policy",FB="Ortak Bilgiler › Firma Bilgileri",
+ on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=state[id];return Array.isArray(x)?x.includes(v):x===v},
+ tax=k=>{let v=state.oc_tax_ids;return v&&typeof v==="object"?String(v[k]||"").trim():""};
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],f=FI[ID],E="Eksik bilgi";if(!f||!shown(f))return W;
+ if(!isset(f)){W.push({id:ID,k:E,t:"ETBİS kararı verilmedi",m:"Ek Modüller'de satış yapan bir modül seçili (e-ticaret, pazar yeri, rezervasyon, eğitim, abonelik ya da danışmanlık); sitede sipariş alınacaksa ETBİS kaydı faaliyete başlamadan önce yapılır. ETBİS Kaydı ve Bildirimleri kararını verin."});return W}
+ if(has(ID,"none")){let why=[];
+  if(has("modules_extra","marketplace"))why.push("Ek Modüller'de pazar yeri seçili (aracı hizmet sağlayıcılar ETBİS'e kaydolur)");
+  if(on("module_ecommerce")&&has("module_ecommerce","store"))why.push("E-Ticaret Modülü'nde sitede satış seçili");
+  if(on("mp_compliance")&&has("mp_compliance","etbis"))why.push("Aracı Hizmet Sağlayıcı Yükümlülükleri'nde “ETBİS kaydı” seçili");
+  if(why.length)W.push({id:ID,flag:on("mp_compliance")&&has("mp_compliance","etbis")?"mp_compliance":"modules_extra",k:"Çelişki",t:"ETBİS kaydı gerekmiyor denmiş",m:"ETBİS Kaydı ve Bildirimleri'nde “ETBİS kaydı gerekmiyor” seçili ama "+why.join("; ")+". Sitede ya da uygulamada sipariş alınıyorsa kayıt zorunludur."});
+  return W}
+ if(has(ID,"register")&&!tax("etbis_date"))W.push({id:ID,flag:"oc_tax_ids",k:E,t:"ETBİS kayıt tarihi yok",m:"“Canlıya çıkmadan önce ETBİS kaydı” seçili ama "+FB+" › ETBİS kayıt tarihi boş. Kayıt yapılınca tarihi yazın; canlıya çıkış bu bilgi olmadan tamamlanmaz."});
+ if(has(ID,"notify_30d")&&!tax("kep"))W.push({id:ID,flag:"oc_tax_ids",k:E,t:"KEP adresi yok",m:"ETBİS bildiriminde tebligata elverişli KEP adresi istenir ve KEP adresi sitede de bulunur; "+FB+" › KEP adresi boş."});
+ if(has(ID,"display")&&has(ID,"register")&&tax("etbis_date")&&!tax("etbis_url"))W.push({id:ID,flag:"oc_tax_ids",k:E,t:"ETBİS doğrulama bağlantısı yok",m:"Sitede ETBİS kaydının gösterimi seçili ve kayıt tarihi girilmiş ama "+FB+" › ETBİS kayıt / doğrulama bağlantısı boş. Bakanlık kayıt sonunda bir doğrulama bağlantısı vermediyse bu seçeneği kaldırın."});
  return W});
 })();

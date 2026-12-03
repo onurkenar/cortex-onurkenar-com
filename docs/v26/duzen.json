@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Düzen katmanı (2026-12-03, kullanıcı isteği: 'cortex in tüm maddelerini incele, yanlış yerde konumlanan ve tekrarlayan maddeler var mı? raporla' → 'a ve b maddelerinin hepsini uygula'). Karar ve bölüm kimlikleri korunur (yalnız birleştirilen bölümler silinir); kayıtlı seçimler değişmez. docs/v26/duzen_ekle.py uygular, her çalıştırmada önce geri alır, --undo ile DATA birebir eski hâline döner.",
+  "note": "Düzen katmanı (2026-12-03, kullanıcı isteği: 'cortex in tüm maddelerini incele, yanlış yerde konumlanan ve tekrarlayan maddeler var mı? raporla' → 'a ve b maddelerinin hepsini uygula'). Karar ve bölüm kimlikleri korunur (yalnız birleştirilen bölümler silinir); kayıtlı seçimler değişmez. docs/v26/duzen_ekle.py uygular, her çalıştırmada önce geri alır, --undo ile DATA birebir eski hâline döner. Aynı adı taşıyan kararlar ve 8. menü bölümleri ayrışacak biçimde yeniden adlandırıldı (kullanıcı onayı 2026-12-03, C maddesi).",
   "sectionMove": [
     {
       "id": "database",
@@ -25,7 +25,7 @@
       "obj": {
         "id": "biz_core",
         "name": "E-Ticaret, Rezervasyon ve Eğitim Modülleri",
-        "desc": "Ek Modüller'de seçilen e-ticaret, rezervasyon / randevu ve eğitim (LMS) modüllerinin kapsamını, satılacak ürün türlerini, rezervasyonda ödeme yöntemini ve eğitim özelliklerini belirler",
+        "desc": "Ek Modüller'de seçilen e-ticaret, rezervasyon / randevu ve eğitim (LMS) modüllerinin kapsamını, satılacak ürün türlerini, rezervasyonda ödeme yöntemini, eğitim özelliklerini ve satış yapan modüllerde ETBİS kaydı ve bildirimlerini belirler",
         "en": "E-commerce, Booking & Learning Modules",
         "group": "İş Modülleri",
         "icon": "▤"
@@ -36,14 +36,32 @@
           "Modül Ek Modüller'de seçili mi? Seçilmemiş modülün kararları burada gizli kalır; önce Proje › Ek Modüller'de modülü seçin.",
           "Satılan şey fiziksel ürün mü, dijital ürün mü, hizmet mi? Satılacak ürün türleri kargo, stok, fatura ve cayma hakkı kurallarını belirler.",
           "Rezervasyonda ödeme ne zaman alınacak? Ön ödeme, kapora ya da yerinde ödeme; iptal ve gelmeme (no-show) kuralını doğrudan etkiler.",
-          "Eğitimde canlı ders var mı? Canlı ders seçilirse görüntülü görüşme kararları (Online Danışmanlık Satışı bölümünde) da açılır."
+          "Eğitimde canlı ders var mı? Canlı ders seçilirse görüntülü görüşme kararları (Online Danışmanlık Satışı bölümünde) da açılır.",
+          "Sitede ya da uygulamada sipariş, ödeme ya da sözleşme var mı? Varsa işletme faaliyete başlamadan önce ETBİS'e kaydolur, bilgilerini 30 gün içinde bildirir; yalnız yurt içi pazar yerinde, sosyal medyada ya da telefonla satışta kayıt gerekmez."
         ],
         "pitfalls": [
           "Modül ayrıntısını seçmeden ödeme, e-fatura ve bildirim kararlarına geçmek: bu kararların kuralları burada seçilen modele göre değişir.",
           "Dijital ürünlerde cayma hakkı istisnasını ön bilgilendirme ve mesafeli satış metninde yazmamak (hukuk biriminin teyidiyle).",
-          "Rezervasyonda iptal ve iade kuralını ödeme modeliyle birlikte belirlememek."
+          "Rezervasyonda iptal ve iade kuralını ödeme modeliyle birlikte belirlememek.",
+          "ETBİS kaydını canlıya çıkıştan sonraya bırakmak ya da ödeme sağlayıcısı, kargo, alan adı veya veri tabanının yeri değişince ETBİS'i 30 gün içinde güncellememek."
         ],
-        "resources": []
+        "resources": [
+          {
+            "title": "Elektronik Ticaret Bilgi Sistemi ve Bildirim Yükümlülükleri Hakkında Tebliğ",
+            "url": "https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo=23842&mevzuatTur=Teblig&mevzuatTertip=5",
+            "note": "Kimin kaydolacağı (m. 5), bildirilecek bilgiler (m. 6), 30 günlük süreler ve mart sonu yıllık sınır ötesi bildirimi (m. 7), e-Devlet üzerinden bildirim (m. 8)."
+          },
+          {
+            "title": "Ticaret Bakanlığı — ETBİS'e Kayıt ve Bildirim Esasları",
+            "url": "https://ticaret.gov.tr/duyurular/elektronik-ticaret-bilgi-sistemine-etbis-kayit-ve-bildirim-esaslari",
+            "note": "Kayıt için istenen bilgiler, MERSİS / ESBİS doğrulaması, değişiklik ve faaliyetin sona ermesi bildirimleri."
+          },
+          {
+            "title": "Ticaret Bakanlığı — Elektronik ticaret sıkça sorulan sorular",
+            "url": "https://ticaret.gov.tr/ic-ticaret/sikca-sorulan-sorular/elektronik-ticaret",
+            "note": "Pazar yeri ve sosyal medya satıcıları, henüz satışa başlamamış siteler, KEP zorunluluğu, aylık bildirim, idari para cezası."
+          }
+        ]
       }
     },
     {
@@ -159,6 +177,26 @@
     },
     "mk_mpads": {
       "desc": "Trendyol Reklam Yönetimi, Hepsiburada HepsiAd, N11 Reklam Platformu, Çiçeksepeti, Pazarama, PttAVM ve İdefix reklamlarında kullanılacak reklam türlerini, bütçe tipini, teklif yöntemini ve reklam bakiyesinin nasıl yükleneceğini, ilan portallarındaki öne çıkarma ve reklamları belirler; portal hesapları ve ilan mevzuatı Satış Kanalları › İlan Portalları ve Hizmet Platformları'ndadır"
+    },
+    "ip_days": {
+      "name": "Özel Gün Listesi",
+      "en": "Special Day List"
+    },
+    "ip_mail": {
+      "name": "Mail Kayıtları",
+      "en": "Mail Records"
+    },
+    "ip_events": {
+      "name": "Etkinlik Kayıtları",
+      "en": "Event Records"
+    },
+    "ip_gads": {
+      "name": "Google Ads Kampanyaları",
+      "en": "Google Ads Campaigns"
+    },
+    "ip_meta": {
+      "name": "Meta Ads Kampanyaları",
+      "en": "Meta Ads Campaigns"
     }
   },
   "fieldMove": [
@@ -231,6 +269,11 @@
       "id": "lms_features",
       "section": "biz_core",
       "after": "module_lms"
+    },
+    {
+      "id": "etbis_policy",
+      "section": "biz_core",
+      "after": "lms_features"
     },
     {
       "id": "mk_listing_law",
@@ -452,5 +495,26 @@
       "old": "Sunucu & Altyapı › E-posta & Bildirimler",
       "new": "Sunucu & Altyapı › E-posta Altyapısı"
     }
-  ]
+  ],
+  "fieldSet": {
+    "mk_prod_pages": {
+      "label": "Tanıtım Sayfası Türleri",
+      "en": "Promotion Page Types"
+    },
+    "mk_prod_output": {
+      "label": "Tanıtım Sayfası Çıktı Biçimleri",
+      "en": "Promotion Page Output Formats"
+    },
+    "mk_blog_output": {
+      "label": "Blog Çıktı Biçimleri",
+      "en": "Blog Output Formats"
+    },
+    "ip_ms_events": {
+      "label": "Dönüşüm Olayı Eşlemesi",
+      "en": "Conversion Event Mapping"
+    },
+    "oc_tax_ids": {
+      "explanation": "Şirketin ticaret sicilindeki ve vergi kaydındaki bilgileri ayrı kutulara girilir: kuruluş tarihi, firma durumu, MERSİS numarası, vergi dairesi ve vergi kimlik numarası, ticaret sicil / dosya numarası, firma türü, ticaret sicil müdürlüğü, şirket merkezinin şehri, toplam sermaye, sicildeki merkez adresi, elektronik tebligat (UETS) adresi, bağlı olunan oda, KEP adresi ve ETBİS kayıt tarihi ile Bakanlığın verdiği kayıt / doğrulama bağlantısı (internetten satış yapılıyorsa). Ticari unvan bu bölümdeki “Ticari Unvan” kararındadır. Yalnız işletmeniz için geçerli olanları doldurun; biçimi beklenenden farklı olan değer uyarıyla işaretlenir ama yine kaydedilir."
+    }
+  }
 }
