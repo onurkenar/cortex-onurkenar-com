@@ -14,7 +14,10 @@ Sharing for Webmasters" — og:image:type yalnız image/jpeg, image/gif, image/p
 hemen yüklenmesini sağlar; Sharing Debugger sayfayı yeniden tarar; Facebook web tarayıcıları — facebookexternalhit paylaşım
 önizlemesi için sayfayı çeker; LinkedIn "Make your website shareable on LinkedIn" (a521928) — og:title, og:image, og:description,
 og:url; görsel en çok 5 MB, en az 1200×627, önerilen oran 1,91:1; LinkedIn Post Inspector (linkedin.com/post-inspector).
-X'in kart belgeleri (docs.x.com) otomatik okunamadı: twitter:card değeri yazılır, görsel sınırları X belgesinden kontrol edilir.
+X'in kart belgeleri 2026-12-03'te X'in geliştirici sitesinde yok (docs.x.com site haritasında kart sayfası yok; developer.x.com /
+developer.twitter.com kart adresleri ana sayfaya yönleniyor). Kullanıcı kararıyla ("kaynak notuyla ekle") görsel sınırları kaldırılan
+"Summary Card with Large Image" sayfasının arama motorunda saklı metninden, kaynağı belirtilerek yazıldı: 2:1, en az 300×157, en çok
+4096×4096, 5 MB, JPG / PNG / WEBP / GIF, SVG yok, hareketli GIF'te ilk kare; yayından önce gerçek paylaşımla denetim.
 """
 A = ['poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani',
      'poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi',
@@ -77,7 +80,7 @@ OPTS = [
       "<meta name=\"twitter:card\" content=\"summary_large_image\"> · twitter:site = @ornekfirma",
       "Her herkese açık sayfada twitter:card = summary_large_image yazılır; Ortak Bilgiler › Sosyal Hesap Adresleri'nde X hesabı varsa "
       "twitter:site olarak eklenir; başlık, açıklama ve görsel Open Graph etiketlerindekiyle aynıdır (ayrı twitter:title / description "
-      "yalnız farklı metin gerekiyorsa). X'in güncel görsel sınırları yayından önce X'in kart belgesinden kontrol edilir."),
+      "yalnız farklı metin gerekiyorsa). Görsel sınırları (X'in Aralık 2026'da geliştirici sitesinden kaldırdığı kart belgesinde yazan): 2:1 oran, en az 300×157, en çok 4096×4096 piksel, 5 MB'tan küçük, JPG / PNG / WEBP / GIF (SVG desteklenmez, hareketli GIF'in yalnız ilk karesi kullanılır); 1200×630 JPG ya da PNG paylaşım görseli bu sınırlara uyar (X 2:1'e kırpabilir, önemli öğeler ortada). Belge artık yayımlanmadığı için yayından önce gerçek bir X paylaşımıyla önizleme denetlenir."),
     o('i18n', 'Dil sürümleri', "Her dil sürümü kendi dilindeki başlık, açıklama ve og:locale değeriyle paylaşılır; diğer diller "
       "og:locale:alternate ile belirtilir.",
       "Birden çok dilde yayın yapan siteler.",
