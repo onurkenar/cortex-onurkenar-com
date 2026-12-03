@@ -393,6 +393,11 @@ Plan: [PAZARLAMA-PLANI.md](PAZARLAMA-PLANI.md) (kullanıcı kararları: A + B ·
 - [x] **Kararlara göre MCP önerisi** (2026-12-01, kullanıcı kararı: otomatik ekleme değil, öneri): karar notu + MCP Bağlantıları şeridi, `docs/v26/v26-mcp-rec.js`. Ayrıntı CLAUDE.md › MCP Bağlantıları.
 - [ ] Eşlenemeyen kararlar: Meta / LinkedIn / Pinterest / X reklam ve sosyal kararlarının katalogda MCP karşılığı yok (TikTok for Business dışında); iyzico, PayTR, Netgsm gibi yerel sağlayıcıların da yok. Katalog güncellenince `MR` tablosu gözden geçirilmeli.
 
+### Kreatif Tasarım (9. menü)
+- [x] **Kreatif Tasarım menüsü** (2026-12-03, kullanıcı isteği: "markanın çizgisini oluşturan bir yapı … reels videosu, instagram postu, broşür vb. tüm görsel tasarım kural setlerini içeren bir bölüm"): 11 bölüm, 51 karar; kurallar, Claude / pazarlama promptu, talimat fazı, JSON, marka kreatif kılavuzu (.md). Ayrıntı CLAUDE.md › Kreatif Tasarım
+- [ ] Kullanıcıya sorulacak: menünün yeri (şimdilik 9. sırada; Ortak Bilgiler'in yanına alınması 3.–8. menü numaralarını kaydırır), Pazarlama › Tasarım Teslim Standardı ve Video Üretimi'nin bu menüye taşınıp taşınmayacağı (şimdilik yerinde, buradan atıfla bağlı)
+- [ ] Platform güvenli alan oranları (dikey video, story) resmî değil, başlangıç önerisi — Meta / TikTok resmî ölçü sayfaları otomatik okunamadı (JS); tarayıcıyla doğrulanınca metin güncellenmeli
+
 ## Kullanıcı kararı bekleyenler
 
 1. **Yanlış stile bağlı kopya görseller.** Neobrutalism, Brutalism'in görsellerini; Y2K ve Pixel Art, Vintage'ın görsellerini (etiketler de aynı); Flat 2.0, Flat Design'ın görsellerini gösteriyor. Editorial'ın 3. görseli Swiss Style'ın 3.'süyle aynı. Seçenekler: (a) kopyaları şematiğe çevir, (b) görselleri koru ve kaynağı dürüstçe etiketle, (c) `Web_Tasarimi_Donusum_ve_Marka_Stratejileri_Guncel.pptx` sağlanırsa doğru görselleri yeniden çıkar.
