@@ -3,19 +3,43 @@
  "types": [
   {
    "value": "Organization",
-   "ruleDetail": "Organization site genelinde tek bir @id ile (ör. https://alanadi/#organization) ana sayfada ya da Hakkımızda sayfasında bir kez tanımlanır: name, legalName, url, logo, contactPoint, address, sameAs (sosyal hesaplar); diğer türlerdeki publisher, seller, provider ve hiringOrganization bu @id'ye bağlanır. Mağazanın iade politikası varsa MerchantReturnPolicy Organization altında tanımlanır."
+   "ruleDetail": "Organization site genelinde tek bir @id ile (ör. https://alanadi/#organization) ana sayfada ya da Hakkımızda sayfasında bir kez tanımlanır: name, legalName, url, logo, contactPoint, address, sameAs (sosyal hesaplar); diğer türlerdeki publisher, seller, provider ve hiringOrganization bu @id'ye bağlanır. Mağazanın iade politikası varsa MerchantReturnPolicy Organization altında tanımlanır.",
+   "schemaInfo": {
+    "up": "Organization",
+    "g": "yes",
+    "gn": "Logo ve kurum bilgisi",
+    "tip": "Site genelinde tek düğüm (@id), Hakkımızda ya da ana sayfada bir kez; en özel alt türü seçin (OnlineStore, NGO, EducationalOrganization …)."
+   }
   },
   {
    "value": "WebSite",
-   "ruleDetail": "WebSite ana sayfada name, alternateName ve url ile tanımlanır (Google site adını buradan okur). Site içi arama kutusu için SearchAction eklenmez; Google bu görünümü Kasım 2024'te kaldırdı."
+   "ruleDetail": "WebSite ana sayfada name, alternateName ve url ile tanımlanır (Google site adını buradan okur). Site içi arama kutusu için SearchAction eklenmez; Google bu görünümü Kasım 2024'te kaldırdı.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebSite",
+    "g": "yes",
+    "gn": "Site adı",
+    "tip": "Yalnız ana sayfada; SearchAction eklemeyin (site içi arama kutusu Kasım 2024'te kaldırıldı)."
+   }
   },
   {
    "value": "WebPage",
-   "ruleDetail": "WebPage ve alt türleri (AboutPage, ContactPage, CollectionPage, SearchResultsPage) sayfanın türünü, inLanguage, datePublished / dateModified ve breadcrumb bağlantısını verir; Google'da ayrı bir zengin sonucu yoktur."
+   "ruleDetail": "WebPage ve alt türleri (AboutPage, ContactPage, CollectionPage, SearchResultsPage) sayfanın türünü, inLanguage, datePublished / dateModified ve breadcrumb bağlantısını verir; Google'da ayrı bir zengin sonucu yoktur.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage",
+    "g": "no",
+    "gn": "",
+    "tip": "Genel yedek: özel alt tür varsa (AboutPage, ContactPage, ItemPage, CollectionPage …) onu kullanın."
+   }
   },
   {
    "value": "BreadcrumbList",
-   "ruleDetail": "BreadcrumbList ana sayfa dışındaki her sayfada, sayfada görünen sayfa yoluyla aynı sırada üretilir (ListItem: position, name, item); ürün ve ilan sayfalarında kategori yolu yazılır (ör. Emlak › Satılık › Daire › Kadıköy)."
+   "ruleDetail": "BreadcrumbList ana sayfa dışındaki her sayfada, sayfada görünen sayfa yoluyla aynı sırada üretilir (ListItem: position, name, item); ürün ve ilan sayfalarında kategori yolu yazılır (ör. Emlak › Satılık › Daire › Kadıköy).",
+   "schemaInfo": {
+    "up": "Intangible › ItemList › BreadcrumbList",
+    "g": "yes",
+    "gn": "Sayfa yolu",
+    "tip": "Sayfada görünen yolla aynı sırada; ana sayfada basılmaz."
+   }
   },
   {
    "value": "ImageObject",
@@ -24,23 +48,53 @@
    "scenario": "Fotoğrafçı, ajans, illüstratör ya da özgün ürün / ilan fotoğrafları üreten siteler; görsellerin izinsiz kullanımını azaltmak isteyenler.",
    "example": "Bir fotoğrafçının portfolyosundaki her görselde fotoğrafçının adı, \"© 2026 Ad Soyad\" telif notu ve lisans sayfasının bağlantısı yapısal veride yer alır.",
    "explanation": "Sitenin hak sahibi olduğu görsellerin yaratıcısını, telif ve lisans bilgisini tanımlar. Google Görseller bu bilgiyi görselin yanında gösterebilir (Image metadata).",
-   "ruleDetail": "ImageObject yalnız sitenin hak sahibi olduğu görsellerde creator, creditText, copyrightNotice, license ve acquireLicensePage ile kullanılır; başkasına ait görsel için lisans bilgisi yazılmaz."
+   "ruleDetail": "ImageObject yalnız sitenin hak sahibi olduğu görsellerde creator, creditText, copyrightNotice, license ve acquireLicensePage ile kullanılır; başkasına ait görsel için lisans bilgisi yazılmaz.",
+   "schemaInfo": {
+    "up": "CreativeWork › MediaObject › ImageObject",
+    "g": "yes",
+    "gn": "Görsel meta verisi (lisans)",
+    "tip": "Lisans / telif yalnız hak sahibi olduğunuz görsellerde."
+   }
   },
   {
    "value": "Article",
-   "ruleDetail": "Article / BlogPosting / NewsArticle: headline, image (farklı en-boy oranlarında en az bir görsel), datePublished, dateModified, author (Person ya da Organization, url'si ile) ve publisher (Organization @id) yazılır; metin sayfada görünür."
+   "ruleDetail": "Article / BlogPosting / NewsArticle: headline, image (farklı en-boy oranlarında en az bir görsel), datePublished, dateModified, author (Person ya da Organization, url'si ile) ve publisher (Organization @id) yazılır; metin sayfada görünür.",
+   "schemaInfo": {
+    "up": "CreativeWork › Article",
+    "g": "yes",
+    "gn": "Makale",
+    "tip": "Yazarın url'si ve gerçek tarihler; dateModified yalnız içerik değişince."
+   }
   },
   {
    "value": "NewsArticle",
-   "ruleDetail": "NewsArticle yalnız haber ve basın bülteni sayfalarında kullanılır; yayın tarihi ve yer bilgisi sayfada görünür, Article kuralları geçerlidir."
+   "ruleDetail": "NewsArticle yalnız haber ve basın bülteni sayfalarında kullanılır; yayın tarihi ve yer bilgisi sayfada görünür, Article kuralları geçerlidir.",
+   "schemaInfo": {
+    "up": "CreativeWork › Article › NewsArticle",
+    "g": "yes",
+    "gn": "Makale (haber)",
+    "tip": "Yalnız haber ve basın bülteni sayfalarında."
+   }
   },
   {
    "value": "BlogPosting",
-   "ruleDetail": "BlogPosting blog yazılarında kullanılır; Article kuralları geçerlidir, yazar Person @id'si yazar profil sayfasına (ProfilePage) bağlanır."
+   "ruleDetail": "BlogPosting blog yazılarında kullanılır; Article kuralları geçerlidir, yazar Person @id'si yazar profil sayfasına (ProfilePage) bağlanır.",
+   "schemaInfo": {
+    "up": "CreativeWork › Article › SocialMediaPosting › BlogPosting",
+    "g": "yes",
+    "gn": "Makale",
+    "tip": "Blog yazısı sayfasında; yazar Person @id'si profil sayfasına bağlanır."
+   }
   },
   {
    "value": "Person",
-   "ruleDetail": "Person yazar, uzman ya da ekip üyesini name, jobTitle, image, url ve sameAs ile tanımlar; yalnız kişinin sitede görünmesine izin verdiği bilgiler yazılır (KVKK)."
+   "ruleDetail": "Person yazar, uzman ya da ekip üyesini name, jobTitle, image, url ve sameAs ile tanımlar; yalnız kişinin sitede görünmesine izin verdiği bilgiler yazılır (KVKK).",
+   "schemaInfo": {
+    "up": "Person",
+    "g": "no",
+    "gn": "",
+    "tip": "Yalnız kişinin izin verdiği bilgiler (KVKK); yazar / ekip sayfasına @id ile bağlayın."
+   }
   },
   {
    "value": "ProfilePage",
@@ -49,19 +103,43 @@
    "scenario": "Blogda yazar sayfaları, forum ve toplulukta üye profilleri, ilan ve pazar yeri platformunda satıcı / ilan veren profilleri varsa.",
    "example": "Bir ilan platformunda galerinin profil sayfası ProfilePage olarak işaretlenir; ana varlık galeri (Organization), sayfada yayındaki ilanları ve üyelik tarihi görünür.",
    "explanation": "Tek bir kişi ya da kurumun (yazar, üye, satıcı, ilan veren, emlak ofisi) profil sayfasını tanımlar; kişi ya da kurum sayfanın ana varlığıdır. Google geçerli kullanım olarak forum / sosyal sitedeki kullanıcı profilini, yazar sayfasını ve çalışan sayfasını sayar.",
-   "ruleDetail": "ProfilePage profil sayfasında mainEntity olarak Person ya da Organization ile kullanılır; mağazanın ana sayfasında ya da başka kurumlar hakkındaki değerlendirme sayfalarında kullanılmaz. Bireysel üye ve ilan verenin profilinde yalnız sitede görünen ad / takma ad ve üyelik bilgisi yazılır; telefon ve e-posta yapısal veriye girmez."
+   "ruleDetail": "ProfilePage profil sayfasında mainEntity olarak Person ya da Organization ile kullanılır; mağazanın ana sayfasında ya da başka kurumlar hakkındaki değerlendirme sayfalarında kullanılmaz. Bireysel üye ve ilan verenin profilinde yalnız sitede görünen ad / takma ad ve üyelik bilgisi yazılır; telefon ve e-posta yapısal veriye girmez.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › ProfilePage",
+    "g": "yes",
+    "gn": "Profil sayfası",
+    "tip": "Tek kişi ya da kurumun profili; mainEntity Person ya da Organization."
+   }
   },
   {
    "value": "LocalBusiness",
-   "ruleDetail": "LocalBusiness uygun alt türüyle (Restaurant, Dentist, RealEstateAgent, AutoDealer …) her şube için ayrı sayfada kullanılır: name, address (PostalAddress), telephone, openingHoursSpecification, geo, url, image; bilgiler Google İşletme Profili'ndeki ve sitede yazanla aynıdır. İşletmenin kendisi hakkındaki değerlendirmeler AggregateRating olarak işaretlenmez; Google kendi hakkındaki (self-serving) değerlendirmeleri yıldız olarak göstermez."
+   "ruleDetail": "LocalBusiness uygun alt türüyle (Restaurant, Dentist, RealEstateAgent, AutoDealer …) her şube için ayrı sayfada kullanılır: name, address (PostalAddress), telephone, openingHoursSpecification, geo, url, image; bilgiler Google İşletme Profili'ndeki ve sitede yazanla aynıdır. İşletmenin kendisi hakkındaki değerlendirmeler AggregateRating olarak işaretlenmez; Google kendi hakkındaki (self-serving) değerlendirmeleri yıldız olarak göstermez.",
+   "schemaInfo": {
+    "up": "Organization › LocalBusiness (ayrıca Place)",
+    "g": "yes",
+    "gn": "Yerel işletme",
+    "tip": "Her şube ayrı sayfa ve ayrı @id; mümkünse belirli alt tür (Dentist, LegalService, RealEstateAgent …)."
+   }
   },
   {
    "value": "Service",
-   "ruleDetail": "Service hizmet sayfalarında name, description, provider (Organization @id), areaServed, serviceType ve varsa Offer (fiyat ya da fiyat aralığı) ile kullanılır; Google'da ayrı zengin sonucu yoktur. Hizmet ilanı platformunda ilan sayfasının ana varlığıdır."
+   "ruleDetail": "Service hizmet sayfalarında name, description, provider (Organization @id), areaServed, serviceType ve varsa Offer (fiyat ya da fiyat aralığı) ile kullanılır; Google'da ayrı zengin sonucu yoktur. Hizmet ilanı platformunda ilan sayfasının ana varlığıdır.",
+   "schemaInfo": {
+    "up": "Intangible › Service",
+    "g": "no",
+    "gn": "",
+    "tip": "Teklifli / fiyatsız hizmet ve paketler için; aynı varlık için Product ile birlikte basmayın."
+   }
   },
   {
    "value": "Product",
-   "ruleDetail": "Product iki biçimde kullanılır: satın alınabilen sayfada satıcı listesi (merchant listing) — Offer ile price, priceCurrency (TRY), availability, itemCondition, shippingDetails, hasMerchantReturnPolicy; satın alınamayan sayfada (inceleme, katalog, ilan) ürün snippet'i — name, image, description, review / aggregateRating. İkinci el ilanlarda itemCondition UsedCondition, RefurbishedCondition ya da DamagedCondition yazılır."
+   "ruleDetail": "Product iki biçimde kullanılır: satın alınabilen sayfada satıcı listesi (merchant listing) — Offer ile price, priceCurrency (TRY), availability, itemCondition, shippingDetails, hasMerchantReturnPolicy; satın alınamayan sayfada (inceleme, katalog, ilan) ürün snippet'i — name, image, description, review / aggregateRating. İkinci el ilanlarda itemCondition UsedCondition, RefurbishedCondition ya da DamagedCondition yazılır.",
+   "schemaInfo": {
+    "up": "Product",
+    "g": "yes",
+    "gn": "Ürün snippet'i / satıcı listesi",
+    "tip": "Yalnız fiyatı ve satın alma yolu olan ürün ya da paket; fiyatsız Product basmayın (fiyatsız sayfada yalnız gerçek değerlendirme varsa ürün snippet'i) — teklifli pakette Service kullanın."
+   }
   },
   {
    "value": "ItemList",
@@ -70,7 +148,13 @@
    "scenario": "İlan platformu, e-ticaret, rehber (directory) ve kurs kataloğu gibi kategori ve liste sayfası olan siteler.",
    "example": "\"Kadıköy satılık daire\" kategori sayfasında görünen 20 ilan ItemList içinde sırasıyla ve her biri kendi ilan sayfasının adresiyle yer alır.",
    "explanation": "Kategori, arama sonucu ve vitrin sayfalarında listelenen öğeleri (ilan, ürün, kurs, mekân) sırasıyla tanımlar. Google'ın liste carousel'i yalnız tarif, kurs listesi, restoran ve film için çalışır; ilan ve ürün listelerinde zengin sonuç vermez ama listenin makinelerce anlaşılmasını sağlar.",
-   "ruleDetail": "ItemList kategori ve arama sonucu sayfalarında yalnız o sayfada görünen öğelerle üretilir (ListItem: position ve öğenin kendi sayfa adresi); sayfalamada her sayfa kendi öğelerini listeler. İlan ve ürün listeleri için zengin sonuç beklenmez."
+   "ruleDetail": "ItemList kategori ve arama sonucu sayfalarında yalnız o sayfada görünen öğelerle üretilir (ListItem: position ve öğenin kendi sayfa adresi); sayfalamada her sayfa kendi öğelerini listeler. İlan ve ürün listeleri için zengin sonuç beklenmez.",
+   "schemaInfo": {
+    "up": "Intangible › ItemList",
+    "g": "limited",
+    "gn": "Karusel yalnız tarif, kurs, restoran ve filmde",
+    "tip": "Yalnız sayfada görünen öğeler, sırasıyla ve kendi adresleriyle."
+   }
   },
   {
    "value": "AggregateRating",
@@ -79,7 +163,13 @@
    "scenario": "Sitede gerçek kullanıcı değerlendirmeleri toplanıyorsa: ürün yorumları, pazar yerinde satıcı puanı, rehberde mekân puanı.",
    "example": "Bir pazar yerinde satıcı profilinde \"4,7 / 5 · 312 değerlendirme\" görünür ve yapısal veride aynı değerlerle yer alır.",
    "explanation": "Sayfadaki ürün, hizmet, satıcı ya da mekân için toplanan değerlendirmelerin ortalamasını ve sayısını tanımlar (Review ile birlikte). Google yıldızı ürün, yerel işletme, etkinlik, yazılım, tarif, kitap ve film gibi türlerde gösterir.",
-   "ruleDetail": "AggregateRating yalnız sitede toplanan ve sayfada görünen gerçek değerlendirmelerle kullanılır: ratingValue, ratingCount ya da reviewCount, bestRating. İşletmenin ya da platformun kendisi hakkındaki değerlendirmeler işaretlenmez (self-serving); başka satıcılar ya da işletmeler hakkında toplanan puanlar (pazar yeri, ilan platformu, rehber) onların sayfasında kullanılabilir."
+   "ruleDetail": "AggregateRating yalnız sitede toplanan ve sayfada görünen gerçek değerlendirmelerle kullanılır: ratingValue, ratingCount ya da reviewCount, bestRating. İşletmenin ya da platformun kendisi hakkındaki değerlendirmeler işaretlenmez (self-serving); başka satıcılar ya da işletmeler hakkında toplanan puanlar (pazar yeri, ilan platformu, rehber) onların sayfasında kullanılabilir.",
+   "schemaInfo": {
+    "up": "Intangible › Rating › AggregateRating",
+    "g": "limited",
+    "gn": "Yıldız yalnız desteklenen türlerde",
+    "tip": "Kurumun kendisi hakkındaki yorumlar (self-serving) Google'da yıldız göstermez."
+   }
   },
   {
    "value": "MerchantReturnPolicy",
@@ -88,16 +178,34 @@
    "scenario": "Sitede doğrudan satış yapılıyorsa (e-ticaret, pazar yeri).",
    "example": "Organization verisinde \"Türkiye, 14 gün, kargo ile iade, iade ücretsiz\" bilgisi hasMerchantReturnPolicy olarak yer alır; ürün sayfalarındaki teklifler buna bağlanır.",
    "explanation": "Mağazanın iade koşullarını (iade süresi, yöntemi, ücreti, geçerli ülke) tanımlar. Google satıcı düzeyindeki iade politikasının Organization altında tanımlanmasını ister; teklif düzeyindeki politika bunun yalnız bir alt kümesini destekler.",
-   "ruleDetail": "MerchantReturnPolicy Organization altında hasMerchantReturnPolicy olarak tanımlanır: applicableCountry TR, returnPolicyCategory, merchantReturnDays, returnMethod, returnFees; değerler mesafeli satış sözleşmesi ve iade sayfasıyla aynıdır."
+   "ruleDetail": "MerchantReturnPolicy Organization altında hasMerchantReturnPolicy olarak tanımlanır: applicableCountry TR, returnPolicyCategory, merchantReturnDays, returnMethod, returnFees; değerler mesafeli satış sözleşmesi ve iade sayfasıyla aynıdır.",
+   "schemaInfo": {
+    "up": "Intangible › MerchantReturnPolicy",
+    "g": "yes",
+    "gn": "Satıcı listesinde iade bilgisi",
+    "tip": "Organization altında; değerler iade sayfası ve mesafeli satış sözleşmesiyle aynı."
+   }
   },
   {
    "value": "VideoObject",
-   "ruleDetail": "VideoObject videonun bulunduğu sayfada name, description, thumbnailUrl, uploadDate, duration ve contentUrl ya da embedUrl ile kullanılır; video sayfanın ana içeriğidir."
+   "ruleDetail": "VideoObject videonun bulunduğu sayfada name, description, thumbnailUrl, uploadDate, duration ve contentUrl ya da embedUrl ile kullanılır; video sayfanın ana içeriğidir.",
+   "schemaInfo": {
+    "up": "CreativeWork › MediaObject › VideoObject",
+    "g": "yes",
+    "gn": "Video",
+    "tip": "Videonun ana içerik olduğu sayfada; bölümler için Clip."
+   }
   },
   {
    "value": "FAQPage",
    "explanation": "Sayfadaki sık sorulan soruları ve yanıtlarını soru-cevap çiftleri olarak tanımlar. Google SSS (FAQ) zengin sonucunu 7 Mayıs 2026'dan beri göstermiyor; işaretleme yine de soru ve yanıtların makinelerce net okunmasına yardım eder.",
-   "ruleDetail": "FAQPage yalnız sayfada görünen soru ve yanıtlar için kullanılır; Google SSS zengin sonucunu 7 Mayıs 2026'dan beri göstermediği için zengin sonuç beklentisiyle eklenmez. Kullanıcıların yanıt yazabildiği sayfalarda QAPage kullanılır."
+   "ruleDetail": "FAQPage yalnız sayfada görünen soru ve yanıtlar için kullanılır; Google SSS zengin sonucunu 7 Mayıs 2026'dan beri göstermediği için zengin sonuç beklentisiyle eklenmez. Kullanıcıların yanıt yazabildiği sayfalarda QAPage kullanılır.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › FAQPage",
+    "g": "no",
+    "gn": "7 Mayıs 2026'dan beri gösterilmiyor",
+    "tip": "Zengin sonuç için eklemeyin; kullanıcı yanıtlı sayfada QAPage."
+   }
   },
   {
    "value": "QAPage",
@@ -106,7 +214,13 @@
    "scenario": "Destek topluluğu, forum ya da kullanıcıların soru sorup yanıtladığı bilgi platformu varsa.",
    "example": "Bir yazılım firmasının destek topluluğunda \"Faturayı nasıl indiririm?\" sorusunun sayfasında soru, kabul edilen yanıt ve diğer yanıtlar işaretlenir.",
    "explanation": "Tek bir soruyu ve kullanıcıların yazdığı yanıtları tanımlar. Google yalnız kullanıcıların yanıt ekleyebildiği sayfalarda kabul eder; sitenin kendi yazdığı SSS sayfaları için değildir.",
-   "ruleDetail": "QAPage yalnız kullanıcıların yanıt yazabildiği soru sayfalarında kullanılır: mainEntity Question, acceptedAnswer ve suggestedAnswer, answerCount, author, dateCreated; sitenin kendi yazdığı tek yanıtlı SSS sayfasında kullanılmaz."
+   "ruleDetail": "QAPage yalnız kullanıcıların yanıt yazabildiği soru sayfalarında kullanılır: mainEntity Question, acceptedAnswer ve suggestedAnswer, answerCount, author, dateCreated; sitenin kendi yazdığı tek yanıtlı SSS sayfasında kullanılmaz.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › QAPage",
+    "g": "yes",
+    "gn": "Soru-cevap (kullanıcı yanıtlı)",
+    "tip": "Yalnız kullanıcıların yanıt yazabildiği sayfalarda."
+   }
   },
   {
    "value": "DiscussionForumPosting",
@@ -115,7 +229,13 @@
    "scenario": "Sitede forum, topluluk ya da üyelerin içerik paylaştığı alan varsa.",
    "example": "Bir hobi forumundaki konu sayfasında ilk gönderi, yazarın profil sayfası bağlantısı, tarih ve yanıtlar comment olarak işaretlenir.",
    "explanation": "Forum ve topluluk konularını (bir gönderi ve altındaki yorumlar) tanımlar. Google bu içeriği Forumlar görünümünde ve tartışma sonuçlarında kullanır.",
-   "ruleDetail": "DiscussionForumPosting konu sayfası başına bir ana gönderiyle kullanılır: headline ya da text, author (yazarın ProfilePage'ine bağlı), datePublished, yanıtlar comment olarak."
+   "ruleDetail": "DiscussionForumPosting konu sayfası başına bir ana gönderiyle kullanılır: headline ya da text, author (yazarın ProfilePage'ine bağlı), datePublished, yanıtlar comment olarak.",
+   "schemaInfo": {
+    "up": "CreativeWork › Article › SocialMediaPosting › DiscussionForumPosting",
+    "g": "yes",
+    "gn": "Forum",
+    "tip": "Konu sayfası başına bir ana gönderi; yanıtlar comment."
+   }
   },
   {
    "value": "Dataset",
@@ -124,7 +244,13 @@
    "scenario": "Kamu kurumu, araştırma kuruluşu, üniversite ya da istatistik yayımlayan siteler.",
    "example": "Bir belediyenin \"2026 hava kalitesi ölçümleri\" sayfasında veri setinin açıklaması, lisansı ve CSV indirme bağlantısı işaretlenir.",
    "explanation": "Açık veri ya da indirilebilir veri setlerini tanımlar; Google Dataset Search'te görünmelerini sağlar.",
-   "ruleDetail": "Dataset veri setinin sayfasında name, description, license, creator ve distribution (DataDownload: contentUrl, encodingFormat) ile kullanılır."
+   "ruleDetail": "Dataset veri setinin sayfasında name, description, license, creator ve distribution (DataDownload: contentUrl, encodingFormat) ile kullanılır.",
+   "schemaInfo": {
+    "up": "CreativeWork › Dataset",
+    "g": "yes",
+    "gn": "Dataset Search",
+    "tip": "Lisans ve indirme bağlantısı (distribution) yazın."
+   }
   },
   {
    "value": "SoftwareApplication",
@@ -133,7 +259,13 @@
    "scenario": "SaaS ürünleri, web uygulamaları ve mobil uygulama tanıtım sayfaları.",
    "example": "Bir muhasebe yazılımının ürün sayfasında \"Web, iOS, Android · aylık 499 TL · 4,6 / 5\" bilgisi yapısal veride yer alır.",
    "explanation": "Yazılım, web uygulaması ya da mobil uygulamayı fiyatı, kategorisi, çalıştığı ortam ve puanıyla tanımlar (Google Software app).",
-   "ruleDetail": "SoftwareApplication (WebApplication, MobileApplication) uygulama sayfasında name, operatingSystem, applicationCategory, offers (price; ücretsizse 0) ve aggregateRating ya da review ile kullanılır."
+   "ruleDetail": "SoftwareApplication (WebApplication, MobileApplication) uygulama sayfasında name, operatingSystem, applicationCategory, offers (price; ücretsizse 0) ve aggregateRating ya da review ile kullanılır.",
+   "schemaInfo": {
+    "up": "CreativeWork › SoftwareApplication",
+    "g": "yes",
+    "gn": "Yazılım uygulaması",
+    "tip": "Ücretsizse price 0; puan yalnız gerçek kullanıcı değerlendirmesiyle."
+   }
   },
   {
    "value": "RealEstateListing",
@@ -142,7 +274,13 @@
    "scenario": "Emlak ilan sitesi, emlak ofisi sitesi ya da satılık / kiralık taşınmaz ilanı yayınlayan ilan platformu.",
    "example": "\"Kadıköy'de 3+1 satılık daire\" ilan sayfasında yayın tarihi, 120 m² ve 3 oda bilgisi (Accommodation) ve 8.500.000 TL satış fiyatı (Offer) yapısal veride yer alır.",
    "explanation": "Emlak ilanı sayfasının kendisini tanımlar (yayın tarihi, kiralık ilanda kira süresi); ilanın konusu olan taşınmaz Accommodation, fiyat Offer ile verilir. Google'da emlak ilanı için ayrı zengin sonuç yoktur; işaretleme ilanın makinelerce doğru anlaşılması içindir.",
-   "ruleDetail": "RealEstateListing emlak ilanı sayfasında datePosted, kiralıkta leaseLength, name ve url ile kullanılır; taşınmaz about / mainEntity olarak Accommodation alt türüyle, fiyat Offer ile (businessFunction satış ya da kiralama, price, priceCurrency TRY) verilir. Taşınmaz Ticareti Hakkında Yönetmelik'in ilanda istediği bilgiler sayfada görünür; yapısal veriye yalnız görünen bilgiler girer."
+   "ruleDetail": "RealEstateListing emlak ilanı sayfasında datePosted, kiralıkta leaseLength, name ve url ile kullanılır; taşınmaz about / mainEntity olarak Accommodation alt türüyle, fiyat Offer ile (businessFunction satış ya da kiralama, price, priceCurrency TRY) verilir. Taşınmaz Ticareti Hakkında Yönetmelik'in ilanda istediği bilgiler sayfada görünür; yapısal veriye yalnız görünen bilgiler girer.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › RealEstateListing",
+    "g": "no",
+    "gn": "",
+    "tip": "İlan sayfasının kendisi; taşınmaz Accommodation, fiyat Offer ile."
+   }
   },
   {
    "value": "Accommodation",
@@ -151,7 +289,13 @@
    "scenario": "Emlak ve konaklama ilanları; satılık / kiralık daire, ev, villa ya da günlük kiralık ev sayfaları.",
    "example": "Bir daire ilanında Apartment türüyle 120 m², 3 yatak odası, 2 banyo, 2015 yapım ve \"otopark, asansör\" özellikleri işaretlenir.",
    "explanation": "Taşınmazın kendisini (daire, ev, oda, villa) metrekare, oda ve banyo sayısı, yapım yılı ve özellikleriyle tanımlar. Emlak ve günlük kiralık ilanlarında ilanın konusudur.",
-   "ruleDetail": "Accommodation uygun alt türüyle (Apartment, House, SingleFamilyResidence, Room …) floorSize (MTK — metrekare), numberOfRooms, numberOfBedrooms, numberOfBathroomsTotal, yearBuilt, amenityFeature ve address ile kullanılır; bireysel ilanlarda adres il, ilçe ve mahalle düzeyinde kalır."
+   "ruleDetail": "Accommodation uygun alt türüyle (Apartment, House, SingleFamilyResidence, Room …) floorSize (MTK — metrekare), numberOfRooms, numberOfBedrooms, numberOfBathroomsTotal, yearBuilt, amenityFeature ve address ile kullanılır; bireysel ilanlarda adres il, ilçe ve mahalle düzeyinde kalır.",
+   "schemaInfo": {
+    "up": "Place › Accommodation",
+    "g": "no",
+    "gn": "",
+    "tip": "Taşınmazın kendisi; bireysel ilanda adres il / ilçe / mahalle düzeyinde."
+   }
   },
   {
    "value": "Car",
@@ -160,7 +304,13 @@
    "scenario": "Galeri, bayi, ikinci el taşıt ilan sitesi ya da taşıt kategorisi olan ilan platformu.",
    "example": "\"2019 model, 85.000 km, dizel, otomatik\" bir araç ilanında bu bilgiler ve 1.250.000 TL fiyat (Offer, UsedCondition) yapısal veride yer alır.",
    "explanation": "Taşıt ilanındaki aracı marka, model, model yılı, kilometre, yakıt, vites ve durumuyla tanımlar. Google taşıt ilanı (vehicle listing) zengin sonucunu 2025'te kaldırdı; işaretleme makinelerin ilanı doğru anlaması içindir.",
-   "ruleDetail": "Car (Vehicle) taşıt ilanında name, brand, model, vehicleModelDate ya da productionDate, mileageFromOdometer (KMT), fuelType, vehicleTransmission, bodyType, color, itemCondition ve Offer (price, priceCurrency TRY) ile kullanılır; şasi numarası (vehicleIdentificationNumber) yalnız ilanda görünüyorsa yazılır. Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik'in ilanda istediği bilgiler sayfada görünür."
+   "ruleDetail": "Car (Vehicle) taşıt ilanında name, brand, model, vehicleModelDate ya da productionDate, mileageFromOdometer (KMT), fuelType, vehicleTransmission, bodyType, color, itemCondition ve Offer (price, priceCurrency TRY) ile kullanılır; şasi numarası (vehicleIdentificationNumber) yalnız ilanda görünüyorsa yazılır. Motorlu Kara Taşıtlarının Ticareti Hakkında Yönetmelik'in ilanda istediği bilgiler sayfada görünür.",
+   "schemaInfo": {
+    "up": "Product › Vehicle › Car",
+    "g": "no",
+    "gn": "Taşıt ilanı görünümü 2025'te kaldırıldı",
+    "tip": "Şasi numarası yalnız ilanda görünüyorsa."
+   }
   },
   {
    "value": "JobPosting",
@@ -169,7 +319,13 @@
    "scenario": "Kariyer sayfası olan şirketler, iş ilanı portalları ya da iş kategorisi olan ilan platformları.",
    "example": "\"Kıdemli Muhasebe Uzmanı — İstanbul, tam zamanlı\" ilanında işveren, yayın tarihi, son başvuru tarihi ve hibrit çalışma bilgisi yapısal veride yer alır.",
    "explanation": "İş ilanını pozisyon, işveren, konum, çalışma biçimi, ücret ve son başvuru tarihiyle tanımlar. Google'ın iş arama deneyimi Kasım 2026 itibarıyla Türkiye'de açık değil; işaretleme yine de ilanın makinelerce doğru anlaşılmasını sağlar.",
-   "ruleDetail": "JobPosting iş ilanı sayfasında title, description, datePosted, validThrough, hiringOrganization (Organization), jobLocation (Place + PostalAddress) ya da uzaktan işte jobLocationType TELECOMMUTE ve applicantLocationRequirements, employmentType ve varsa baseSalary ile kullanılır; ilan kapanınca işaretleme ya da sayfa kaldırılır. Google iş arama deneyimi Türkiye'de açık olmadığı için zengin sonuç sözü verilmez."
+   "ruleDetail": "JobPosting iş ilanı sayfasında title, description, datePosted, validThrough, hiringOrganization (Organization), jobLocation (Place + PostalAddress) ya da uzaktan işte jobLocationType TELECOMMUTE ve applicantLocationRequirements, employmentType ve varsa baseSalary ile kullanılır; ilan kapanınca işaretleme ya da sayfa kaldırılır. Google iş arama deneyimi Türkiye'de açık olmadığı için zengin sonuç sözü verilmez.",
+   "schemaInfo": {
+    "up": "Intangible › JobPosting",
+    "g": "limited",
+    "gn": "İş arama deneyimi Türkiye'de yok",
+    "tip": "İlan kapanınca işaretlemeyi ya da sayfayı kaldırın."
+   }
   },
   {
    "value": "VacationRental",
@@ -178,7 +334,13 @@
    "scenario": "Google ile çalışan büyük tatil kiralama platformları.",
    "example": "Programa kabul edilmiş bir platformda villa sayfası kapasite, yatak odası sayısı, konum ve puanla işaretlenir.",
    "explanation": "Günlük / tatil kiralık konutu tanımlar. Google bu görünümü yalnız Hotel Center erişimi olan ve Erken Erişim Programı'na kabul edilmiş sitelere açar; kabul yoksa günlük kiralık ilanlar Accommodation ve Offer ile işaretlenir.",
-   "ruleDetail": "VacationRental yalnız Google Hotel Center erişimi ve Erken Erişim Programı kabulü varsa kullanılır: containsPlace Accommodation (occupancy, numberOfBedrooms …), address, geo, image, aggregateRating; kabul yoksa Accommodation ve Offer kullanılır."
+   "ruleDetail": "VacationRental yalnız Google Hotel Center erişimi ve Erken Erişim Programı kabulü varsa kullanılır: containsPlace Accommodation (occupancy, numberOfBedrooms …), address, geo, image, aggregateRating; kabul yoksa Accommodation ve Offer kullanılır.",
+   "schemaInfo": {
+    "up": "Organization › LocalBusiness › LodgingBusiness › VacationRental",
+    "g": "limited",
+    "gn": "Yalnız Hotel Center + Erken Erişim",
+    "tip": "Kabul yoksa Accommodation ve Offer kullanın."
+   }
   },
   {
    "value": "Event",
@@ -187,7 +349,13 @@
    "scenario": "Konferans, webinar, konser, eğitim ya da fuar duyurusu yapan siteler.",
    "example": "\"Dijital Pazarlama Zirvesi, 12 Mart 2027 10:00, İstanbul\" sayfasında tarih, yer, bilet fiyatı ve düzenleyici işaretlenir; erteleme olursa durum güncellenir.",
    "explanation": "Etkinliği tarih, saat, yer ya da çevrim içi bağlantı, durum, bilet ve düzenleyiciyle tanımlar. Google'ın etkinlik arama deneyimi Türkiye'de açık değil; işaretleme etkinliğin makinelerce doğru anlaşılmasını sağlar.",
-   "ruleDetail": "Event etkinlik sayfasında name, startDate (saat dilimiyle), endDate, location (Place + PostalAddress ya da VirtualLocation), eventAttendanceMode, eventStatus (iptal / erteleme), offers, organizer ve image ile kullanılır; geçmiş etkinliklerin işaretlemesi güncel tutulur."
+   "ruleDetail": "Event etkinlik sayfasında name, startDate (saat dilimiyle), endDate, location (Place + PostalAddress ya da VirtualLocation), eventAttendanceMode, eventStatus (iptal / erteleme), offers, organizer ve image ile kullanılır; geçmiş etkinliklerin işaretlemesi güncel tutulur.",
+   "schemaInfo": {
+    "up": "Event",
+    "g": "limited",
+    "gn": "Etkinlik deneyimi Türkiye'de yok",
+    "tip": "Erteleme / iptalde eventStatus güncellenir."
+   }
   },
   {
    "value": "Course",
@@ -196,7 +364,13 @@
    "scenario": "Online eğitim, akademi ya da kurs kataloğu olan siteler.",
    "example": "Bir akademinin kurs kataloğu sayfasında ItemList içinde her kurs adı, kısa açıklaması ve sağlayıcı kurumla işaretlenir.",
    "explanation": "Eğitim ve kursları adı, açıklaması ve veren kurumla tanımlar. Google'ın kurs listesi carousel'i yalnız İngilizce sonuçlarda çalışır; kurs bilgisi (Course info) zengin sonucu 2025'te kaldırıldı.",
-   "ruleDetail": "Course kurs sayfasında name, description ve provider (Organization) ile, kurs listesi sayfasında ItemList ile kullanılır; Google kurs listesi görünümü yalnız İngilizce sonuçlarda olduğu için Türkçe sayfalarda zengin sonuç beklenmez."
+   "ruleDetail": "Course kurs sayfasında name, description ve provider (Organization) ile, kurs listesi sayfasında ItemList ile kullanılır; Google kurs listesi görünümü yalnız İngilizce sonuçlarda olduğu için Türkçe sayfalarda zengin sonuç beklenmez.",
+   "schemaInfo": {
+    "up": "CreativeWork › LearningResource › Course",
+    "g": "limited",
+    "gn": "Kurs listesi yalnız İngilizce",
+    "tip": "provider ile kurum @id'sine bağlayın; oturumlar CourseInstance."
+   }
   },
   {
    "value": "CollectionPage",
@@ -205,7 +379,13 @@
    "scenario": "Kategori ve lokasyon sayfaları olan ilan, blog ve katalog siteleri.",
    "example": "\"İzmir Kiralık Ofisler\" sayfası CollectionPage; içindeki ilanlar ItemList ile listelenir.",
    "explanation": "Birden çok içeriği listeleyen sayfanın (kategori, lokasyon, etiket sayfası) türünü belirtir; Google'da ayrı zengin sonucu yoktur.",
-   "ruleDetail": "CollectionPage kategori / lokasyon / etiket sayfalarında WebPage yerine kullanılır; listelenen kayıtlar mainEntity olarak ItemList ile verilir."
+   "ruleDetail": "CollectionPage kategori / lokasyon / etiket sayfalarında WebPage yerine kullanılır; listelenen kayıtlar mainEntity olarak ItemList ile verilir.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › CollectionPage",
+    "g": "no",
+    "gn": "",
+    "tip": "Kategori / lokasyon / etiket sayfası; içerik ItemList ile."
+   }
   },
   {
    "value": "Place",
@@ -214,7 +394,13 @@
    "scenario": "İlanların bir binaya / iş merkezine bağlandığı ya da yer sayfaları olan siteler.",
    "example": "Bir iş merkezi sayfası Place olarak adres (PostalAddress) ve koordinatla (GeoCoordinates) işaretlenir; o binadaki ilanlar containedInPlace ile buna bağlanır.",
    "explanation": "Fiziksel bir yeri (bina, iş merkezi, semt) adresi ve koordinatıyla tanımlar; ilan ve etkinliklerde konum olarak bağlanır.",
-   "ruleDetail": "Place yer sayfasında name, address (PostalAddress), geo (GeoCoordinates) ile kullanılır; kişisel adres yazılmaz, ilanlar containedInPlace ile bağlanır."
+   "ruleDetail": "Place yer sayfasında name, address (PostalAddress), geo (GeoCoordinates) ile kullanılır; kişisel adres yazılmaz, ilanlar containedInPlace ile bağlanır.",
+   "schemaInfo": {
+    "up": "Place",
+    "g": "no",
+    "gn": "",
+    "tip": "Bina / iş merkezi gibi yerler; kişisel adres yazılmaz."
+   }
   },
   {
    "value": "ShoppingCenter",
@@ -223,7 +409,13 @@
    "scenario": "AVM sayfaları ya da AVM içindeki mağaza / ofis ilanları olan siteler.",
    "example": "Bir AVM sayfası ShoppingCenter olarak adres, çalışma saatleri ve iletişimle işaretlenir.",
    "explanation": "Alışveriş merkezini (AVM) yerel işletme alt türü olarak tanımlar.",
-   "ruleDetail": "ShoppingCenter AVM sayfasında name, address, geo, openingHoursSpecification ile kullanılır; içindeki birimler containedInPlace ile bağlanır."
+   "ruleDetail": "ShoppingCenter AVM sayfasında name, address, geo, openingHoursSpecification ile kullanılır; içindeki birimler containedInPlace ile bağlanır.",
+   "schemaInfo": {
+    "up": "Organization › LocalBusiness › ShoppingCenter",
+    "g": "yes",
+    "gn": "Yerel işletme",
+    "tip": "AVM sayfası; içindeki birimler containedInPlace ile."
+   }
   },
   {
    "value": "RealEstateAgent",
@@ -232,7 +424,13 @@
    "scenario": "Emlak ofislerinin profil sayfaları olan ilan platformları ve emlak ofisi siteleri.",
    "example": "Emlak ofisinin profil sayfası RealEstateAgent olarak adres, telefon ve yetki belgesi numarasıyla işaretlenir; ofisin ilanları offeredBy ile bağlanır.",
    "explanation": "Emlak ofisini / danışmanını yerel işletme alt türü olarak tanımlar.",
-   "ruleDetail": "RealEstateAgent emlak ofisi profilinde name, address, telephone, url ile kullanılır; yetki belgesi numarası sayfada görünür ve identifier olarak yazılır, bireysel danışmanın kişisel verisi izinsiz yazılmaz."
+   "ruleDetail": "RealEstateAgent emlak ofisi profilinde name, address, telephone, url ile kullanılır; yetki belgesi numarası sayfada görünür ve identifier olarak yazılır, bireysel danışmanın kişisel verisi izinsiz yazılmaz.",
+   "schemaInfo": {
+    "up": "Organization › LocalBusiness › RealEstateAgent",
+    "g": "yes",
+    "gn": "Yerel işletme",
+    "tip": "Yetki belgesi numarası sayfada görünüyorsa identifier olarak."
+   }
   },
   {
    "value": "CourseInstance",
@@ -241,7 +439,13 @@
    "scenario": "Kursları belirli tarihlerde açılan eğitim siteleri.",
    "example": "\"Excel İleri Düzey — 3 Mart 2027, online\" oturumu CourseInstance olarak courseMode ve courseSchedule ile işaretlenir.",
    "explanation": "Bir kursun belirli bir dönemini / oturumunu (tarih, biçim, eğitmen) tanımlar; Course içinde hasCourseInstance olarak verilir.",
-   "ruleDetail": "CourseInstance Course içinde hasCourseInstance olarak courseMode (online / yüz yüze), courseSchedule ya da startDate / endDate ve instructor ile kullanılır."
+   "ruleDetail": "CourseInstance Course içinde hasCourseInstance olarak courseMode (online / yüz yüze), courseSchedule ya da startDate / endDate ve instructor ile kullanılır.",
+   "schemaInfo": {
+    "up": "Event › CourseInstance",
+    "g": "limited",
+    "gn": "Course ile birlikte",
+    "tip": "Course içinde hasCourseInstance; tek başına basılmaz."
+   }
   },
   {
    "value": "Review",
@@ -250,7 +454,13 @@
    "scenario": "Ürün, kurs ya da ilan sayfalarında kullanıcı yorumları olan siteler.",
    "example": "Bir kurs sayfasındaki öğrenci yorumu Review olarak author, reviewRating ve reviewBody ile işaretlenir.",
    "explanation": "Tek bir değerlendirmeyi (yazar, puan, metin) tanımlar. Google, işletmenin kendi sitesinde kendisi hakkında topladığı değerlendirmeleri (self-serving) yıldızlı sonuç olarak göstermez.",
-   "ruleDetail": "Review yalnız sayfada görünen gerçek değerlendirmelerde author, reviewRating, reviewBody ve datePublished ile kullanılır; işletmenin kendisi hakkındaki değerlendirmeler zengin sonuç için işaretlenmez, sahte ya da teşvikli yorum yazılmaz."
+   "ruleDetail": "Review yalnız sayfada görünen gerçek değerlendirmelerde author, reviewRating, reviewBody ve datePublished ile kullanılır; işletmenin kendisi hakkındaki değerlendirmeler zengin sonuç için işaretlenmez, sahte ya da teşvikli yorum yazılmaz.",
+   "schemaInfo": {
+    "up": "CreativeWork › Review",
+    "g": "limited",
+    "gn": "Desteklenen türlerde, self-serving değil",
+    "tip": "Kurumun kendisi hakkındaki yorumlar (self-serving) Google'da yıldız göstermez; sahte / teşvikli yorum yazılmaz."
+   }
   },
   {
    "value": "ProductGroup",
@@ -259,7 +469,13 @@
    "scenario": "Aynı ürünü birden çok renk, beden ya da kapasiteyle satan e-ticaret ve pazar yeri siteleri.",
    "example": "\"Yün kışlık mont\" ProductGroup olarak tanımlanır; yeşil-S, yeşil-M, mavi-L çeşitlerinin her biri ayrı Product olarak hasVariant ile bağlanır.",
    "explanation": "Renk, beden, malzeme gibi farklarla satılan ürün çeşitlerini tek ürün grubu altında toplar; Google satıcı listesinde varyant bilgisini gösterebilir.",
-   "ruleDetail": "ProductGroup ürün grubunda name, productGroupID, variesBy (ör. https://schema.org/color, https://schema.org/size) ve hasVariant ile kullanılır; her çeşit kendi Offer'ı (fiyat, stok) olan ayrı Product'tır ve adı çeşidi belirtecek kadar ayrıntılıdır (ör. \"Yün kışlık mont – yeşil, S\"); ortak özellikler (brand, description) grupta bir kez yazılır."
+   "ruleDetail": "ProductGroup ürün grubunda name, productGroupID, variesBy (ör. https://schema.org/color, https://schema.org/size) ve hasVariant ile kullanılır; her çeşit kendi Offer'ı (fiyat, stok) olan ayrı Product'tır ve adı çeşidi belirtecek kadar ayrıntılıdır (ör. \"Yün kışlık mont – yeşil, S\"); ortak özellikler (brand, description) grupta bir kez yazılır.",
+   "schemaInfo": {
+    "up": "Product › ProductGroup",
+    "g": "yes",
+    "gn": "Ürün varyantları",
+    "tip": "Her çeşit kendi Offer'ı olan ayrı Product."
+   }
   },
   {
    "value": "ShippingService",
@@ -268,7 +484,13 @@
    "scenario": "Kargo ücreti ve teslim süresi sabit kurallara bağlı olan e-ticaret siteleri.",
    "example": "Organization altında \"Standart kargo — 1.000 TL üstü ücretsiz, 2–4 iş günü, Türkiye geneli\" tek bir ShippingService olarak yazılır.",
    "explanation": "Mağazanın standart kargo politikasını (ücret, teslim süresi, gönderilen bölgeler) kurum düzeyinde bir kez tanımlar; ürün başına tekrar yazmak gerekmez.",
-   "ruleDetail": "ShippingService Organization (ya da OnlineStore) altında hasShippingService ile, shippingConditions (ücret — shippingRate, teslim süresi, bölge — shippingDestination, sepet tutarı / ağırlık koşulları) ile tanımlanır; yalnız bir ürüne özel farklı kargo için Offer altında OfferShippingDetails kullanılır. Bilgiler sitedeki kargo sayfasıyla aynıdır."
+   "ruleDetail": "ShippingService Organization (ya da OnlineStore) altında hasShippingService ile, shippingConditions (ücret — shippingRate, teslim süresi, bölge — shippingDestination, sepet tutarı / ağırlık koşulları) ile tanımlanır; yalnız bir ürüne özel farklı kargo için Offer altında OfferShippingDetails kullanılır. Bilgiler sitedeki kargo sayfasıyla aynıdır.",
+   "schemaInfo": {
+    "up": "Intangible › StructuredValue › ShippingService",
+    "g": "yes",
+    "gn": "Satıcı listesinde kargo bilgisi",
+    "tip": "Organization altında bir kez; ürüne özel kargo OfferShippingDetails."
+   }
   },
   {
    "value": "MemberProgram",
@@ -277,7 +499,13 @@
    "scenario": "Üyelere özel fiyat ya da puan veren ve yurt dışına satış yapan e-ticaret siteleri.",
    "example": "Organization altında \"Gold Üyelik\" programı MemberProgram, kademeleri MemberProgramTier olarak yazılır; üye fiyatı Offer'da validForMemberTier ile belirtilir.",
    "explanation": "Mağazanın üyelik / sadakat programını, kademelerini ve üyelere özel fiyatı tanımlar. Google bu bilgiyi şimdilik yalnız Avustralya, Brezilya, Kanada, Fransa, Almanya, Meksika, Birleşik Krallık ve ABD'de gösteriyor (Türkiye yok).",
-   "ruleDetail": "MemberProgram Organization ya da OnlineStore altında hasMemberProgram ile name, description ve hasTiers (MemberProgramTier) ile tanımlanır; üye fiyatı Offer > priceSpecification içinde validForMemberTier ile verilir. Google bu bilgiyi Türkiye'de göstermediği için zengin sonuç sözü verilmez."
+   "ruleDetail": "MemberProgram Organization ya da OnlineStore altında hasMemberProgram ile name, description ve hasTiers (MemberProgramTier) ile tanımlanır; üye fiyatı Offer > priceSpecification içinde validForMemberTier ile verilir. Google bu bilgiyi Türkiye'de göstermediği için zengin sonuç sözü verilmez.",
+   "schemaInfo": {
+    "up": "Intangible › MemberProgram",
+    "g": "limited",
+    "gn": "Türkiye'de gösterilmiyor",
+    "tip": "Üye fiyatı Offer > priceSpecification > validForMemberTier."
+   }
   },
   {
    "value": "Recipe",
@@ -286,7 +514,13 @@
    "scenario": "Yemek blogları, restoran ve gıda markalarının tarif sayfaları.",
    "example": "\"Fırında mercimek köftesi\" tarifi Recipe olarak görsel, hazırlık / pişirme süresi, malzemeler ve adımlarla işaretlenir.",
    "explanation": "Yemek tarifini malzemeleri, süresi, kalorisi ve adımlarıyla tanımlar; Google tarif zengin sonucu ve tarif karuselinde gösterebilir.",
-   "ruleDetail": "Recipe tarif sayfasında name ve image (zorunlu) ile, recipeIngredient, recipeInstructions (HowToStep), prepTime / cookTime / totalTime (ISO 8601 süre), recipeYield, nutrition, author ve aggregateRating ile kullanılır; yalnız sayfada görünen tarif işaretlenir."
+   "ruleDetail": "Recipe tarif sayfasında name ve image (zorunlu) ile, recipeIngredient, recipeInstructions (HowToStep), prepTime / cookTime / totalTime (ISO 8601 süre), recipeYield, nutrition, author ve aggregateRating ile kullanılır; yalnız sayfada görünen tarif işaretlenir.",
+   "schemaInfo": {
+    "up": "CreativeWork › HowTo › Recipe",
+    "g": "yes",
+    "gn": "Tarif",
+    "tip": "name ve image zorunlu; süreler ISO 8601."
+   }
   },
   {
    "value": "Movie",
@@ -295,7 +529,13 @@
    "scenario": "Film eleştirisi, sinema, platform ya da \"en iyi filmler\" listesi yayımlayan siteler.",
    "example": "\"2026'nın en iyi 10 filmi\" sayfası ItemList içinde her film için Movie (name, image, director) ile işaretlenir.",
    "explanation": "Film listesi sayfalarında filmleri adı, yönetmeni ve görseliyle tanımlar; Google film karuselini yalnız mobilde gösteriyor.",
-   "ruleDetail": "Movie liste sayfasında ItemList (Carousel) içinde name ve image (zorunlu, 6:9 oran) ile, director, dateCreated, review / aggregateRating ile kullanılır; film karuseli yalnız mobilde gösterilir."
+   "ruleDetail": "Movie liste sayfasında ItemList (Carousel) içinde name ve image (zorunlu, 6:9 oran) ile, director, dateCreated, review / aggregateRating ile kullanılır; film karuseli yalnız mobilde gösterilir.",
+   "schemaInfo": {
+    "up": "CreativeWork › Movie",
+    "g": "limited",
+    "gn": "Film karuseli yalnız mobilde",
+    "tip": "Liste sayfasında ItemList içinde."
+   }
   },
   {
    "value": "EmployerAggregateRating",
@@ -304,7 +544,13 @@
    "scenario": "Çalışanların işverenleri puanladığı kariyer ve iş ilanı platformları.",
    "example": "Bir şirketin profil sayfasında \"4,2 / 5 — 318 değerlendirme\" EmployerAggregateRating olarak itemReviewed (Organization) ile işaretlenir.",
    "explanation": "Bir işveren hakkında çok sayıda kullanıcının verdiği puanın ortalamasını tanımlar; Google iş arama deneyiminde gösterir (iş arama deneyimi Türkiye'de açık değil).",
-   "ruleDetail": "EmployerAggregateRating yalnız başka kurumlar hakkında kullanıcı değerlendirmesi toplayan sitelerde itemReviewed (Organization), ratingValue, ratingCount ya da reviewCount, bestRating / worstRating ile kullanılır; şirketin kendi sitesinde kendisi için kullanılmaz. Google iş arama deneyimi Türkiye'de açık olmadığı için zengin sonuç sözü verilmez."
+   "ruleDetail": "EmployerAggregateRating yalnız başka kurumlar hakkında kullanıcı değerlendirmesi toplayan sitelerde itemReviewed (Organization), ratingValue, ratingCount ya da reviewCount, bestRating / worstRating ile kullanılır; şirketin kendi sitesinde kendisi için kullanılmaz. Google iş arama deneyimi Türkiye'de açık olmadığı için zengin sonuç sözü verilmez.",
+   "schemaInfo": {
+    "up": "Intangible › Rating › AggregateRating › EmployerAggregateRating",
+    "g": "limited",
+    "gn": "İş arama deneyimi Türkiye'de yok",
+    "tip": "Şirketin kendi sitesinde kendisi için kullanılmaz."
+   }
   },
   {
    "value": "PaywalledContent",
@@ -313,7 +559,13 @@
    "scenario": "Haber, dergi, rapor ya da eğitim içeriğinin bir kısmını abonelere açan siteler.",
    "example": "Makalenin ilk iki paragrafı herkese açık, kalanı abonelere: NewsArticle'da isAccessibleForFree false ve hasPart ile .paywall bölümü işaretlenir.",
    "explanation": "Aboneliğe ya da kayda bağlı içeriğin hangi bölümünün ücretli olduğunu belirtir; Google'ın bunu gizleme (cloaking) sanmasını önler.",
-   "ruleDetail": "Ücretli ya da kayıt gerektiren içerikte Article / NewsArticle (ya da CreativeWork) üzerinde isAccessibleForFree: false yazılır; ücretli bölüm hasPart > WebPageElement (isAccessibleForFree: false, cssSelector: \".paywall\") ile gösterilir; cssSelector sınıfı sayfadaki ücretli bölümle aynıdır. Googlebot'a gösterilen içerik ile aboneye gösterilen aynı olur."
+   "ruleDetail": "Ücretli ya da kayıt gerektiren içerikte Article / NewsArticle (ya da CreativeWork) üzerinde isAccessibleForFree: false yazılır; ücretli bölüm hasPart > WebPageElement (isAccessibleForFree: false, cssSelector: \".paywall\") ile gösterilir; cssSelector sınıfı sayfadaki ücretli bölümle aynıdır. Googlebot'a gösterilen içerik ile aboneye gösterilen aynı olur.",
+   "schemaInfo": {
+    "up": "CreativeWork özelliği (isAccessibleForFree)",
+    "g": "yes",
+    "gn": "Ücretli içerik (gizleme sayılmaz)",
+    "tip": "cssSelector sayfadaki ücretli bölümle aynı."
+   }
   },
   {
    "value": "Speakable",
@@ -322,7 +574,13 @@
    "scenario": "İngilizce haber yayımlayan ve ABD kitlesine hitap eden yayıncılar.",
    "example": "İngilizce haber sayfasında başlık ve özet speakable > SpeakableSpecification ile cssSelector olarak işaretlenir.",
    "explanation": "Haber sayfasının sesli asistanlarca okunacak bölümünü belirtir. Google'da beta; yalnız ABD'de, Google Home cihazları İngilizce ayarlı kullanıcılar ve İngilizce yayın yapan yayıncılar için.",
-   "ruleDetail": "Speakable yalnız haber içeriğinde WebPage / Article üzerinde speakable > SpeakableSpecification (cssSelector ya da xPath) ile, sesli okunmaya uygun kısa bölümler (başlık, özet) için kullanılır; Google'da beta ve yalnız ABD / İngilizce olduğu için Türkçe sitede zengin sonuç sözü verilmez."
+   "ruleDetail": "Speakable yalnız haber içeriğinde WebPage / Article üzerinde speakable > SpeakableSpecification (cssSelector ya da xPath) ile, sesli okunmaya uygun kısa bölümler (başlık, özet) için kullanılır; Google'da beta ve yalnız ABD / İngilizce olduğu için Türkçe sitede zengin sonuç sözü verilmez.",
+   "schemaInfo": {
+    "up": "WebPage / Article özelliği (speakable)",
+    "g": "limited",
+    "gn": "Beta, yalnız ABD / İngilizce",
+    "tip": "SpeakableSpecification ile aynı işaretleme; ikisinden biri yeter."
+   }
   },
   {
    "value": "Quiz",
@@ -331,7 +589,343 @@
    "scenario": "Öğrencilere yönelik soru bankası ya da bilgi kartı sunan eğitim siteleri.",
    "example": "Bir biyoloji bilgi kartı sayfası Quiz olarak, her kart hasPart > Question (name) ve acceptedAnswer ile işaretlenir.",
    "explanation": "Bilgi kartı (flashcard) sayfalarındaki eğitim sorularını ve yanıtlarını tanımlar. Google eğitim soru-cevap karuselini yalnız İngilizce, Portekizce, Vietnamca (tüm bölgeler) ve İspanyolca (Meksika) aramalarda gösteriyor; Türkçe yok.",
-   "ruleDetail": "Quiz bilgi kartı sayfalarında hasPart > Question (zorunlu) ile, her soruda name ve acceptedAnswer (Answer > text), about ve educationalLevel ile kullanılır; tek soru ve kullanıcı yanıtlı sayfalarda QAPage kullanılır. Google bu görünümü Türkçe aramalarda göstermediği için zengin sonuç sözü verilmez."
+   "ruleDetail": "Quiz bilgi kartı sayfalarında hasPart > Question (zorunlu) ile, her soruda name ve acceptedAnswer (Answer > text), about ve educationalLevel ile kullanılır; tek soru ve kullanıcı yanıtlı sayfalarda QAPage kullanılır. Google bu görünümü Türkçe aramalarda göstermediği için zengin sonuç sözü verilmez.",
+   "schemaInfo": {
+    "up": "CreativeWork › LearningResource › Quiz",
+    "g": "limited",
+    "gn": "Türkçe aramalarda yok",
+    "tip": "Tek soru ve kullanıcı yanıtlı sayfada QAPage."
+   }
+  },
+  {
+   "value": "AboutPage",
+   "label": "AboutPage",
+   "rule": "AboutPage kullanılacaktır.",
+   "scenario": "Sitede Hakkımızda / Kurumsal sayfası varsa.",
+   "example": "\"Hakkımızda\" sayfası AboutPage olarak işaretlenir; sayfanın mainEntity'si sitenin Organization @id'sidir.",
+   "explanation": "Hakkımızda sayfasını tanımlar (WebPage alt türü). Google'da ayrı zengin sonucu yoktur; Organization düğümünün yayımlandığı sayfa genellikle budur.",
+   "ruleDetail": "AboutPage Hakkımızda sayfasında WebPage yerine kullanılır: name, url, inLanguage, breadcrumb ve mainEntity / about olarak Organization @id'si; kurum düğümü burada tam yazılır ya da yalnız @id ile bağlanır, başka sayfada tekrar tam yazılmaz.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › AboutPage",
+    "g": "no",
+    "gn": "",
+    "tip": "Hakkımızda sayfası; mainEntity Organization @id'si."
+   }
+  },
+  {
+   "value": "ContactPage",
+   "label": "ContactPage",
+   "rule": "ContactPage kullanılacaktır.",
+   "scenario": "Sitede İletişim sayfası varsa.",
+   "example": "\"İletişim\" sayfası ContactPage olarak işaretlenir; telefon, e-posta ve adres Organization @id'sindeki contactPoint ve address ile aynıdır.",
+   "explanation": "İletişim sayfasını tanımlar (WebPage alt türü). Google'da ayrı zengin sonucu yoktur; iletişim bilgileri Organization > contactPoint ile verilir.",
+   "ruleDetail": "ContactPage İletişim sayfasında WebPage yerine kullanılır; iletişim bilgileri ayrı düğüm olarak tekrar yazılmaz, Organization @id'sine (contactPoint, address) bağlanır ve sayfada görünenle aynıdır.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › ContactPage",
+    "g": "no",
+    "gn": "",
+    "tip": "İletişim bilgileri Organization > contactPoint ile; ayrı düğüm açmayın."
+   }
+  },
+  {
+   "value": "SearchResultsPage",
+   "label": "SearchResultsPage",
+   "rule": "SearchResultsPage kullanılacaktır.",
+   "scenario": "Sitede arama sonuç sayfası varsa ve sayfa türü olarak ayrıca tanımlanmak isteniyorsa.",
+   "example": "/ara?q=kiralik-ofis sayfası SearchResultsPage olarak işaretlenir ve noindex tutulur.",
+   "explanation": "Site içi arama sonuç sayfasını tanımlar (WebPage alt türü). Google'da zengin sonucu yoktur; site içi arama sayfaları genellikle dizine kapatılır.",
+   "ruleDetail": "SearchResultsPage yalnız site içi arama sonuç sayfasında kullanılır; bu sayfalar Dizine Kapatılacak Sayfa Türleri kararına göre noindex tutulur, sonuçlar için zengin sonuç beklenmez ve WebSite'a SearchAction eklenmez.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › SearchResultsPage",
+    "g": "no",
+    "gn": "",
+    "tip": "Site içi arama sayfası genellikle noindex; WebSite'a SearchAction eklemeyin."
+   }
+  },
+  {
+   "value": "ItemPage",
+   "label": "ItemPage",
+   "rule": "ItemPage kullanılacaktır.",
+   "scenario": "Ayrıntı sayfasının ana varlığı Product, Service, RealEstateListing gibi bir türle ayrıca tanımlanıyorsa sayfanın kendisini belirtmek için.",
+   "example": "Bir hizmet paketinin ayrıntı sayfası ItemPage; mainEntity olarak Service (teklifli) ya da Product (online satın alınan) düğümü.",
+   "explanation": "Tek bir öğenin (ürün, ilan, hizmet, kayıt) ayrıntı sayfasını tanımlar (WebPage alt türü). Zengin sonucu yoktur; sayfanın ana varlığı mainEntity ile verilir.",
+   "ruleDetail": "ItemPage tek öğenin ayrıntı sayfasında WebPage yerine kullanılır; asıl bilgi mainEntity'deki türdedir (Product, Service, Car …), ItemPage yalnız sayfanın türünü ve breadcrumb'ını verir.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › ItemPage",
+    "g": "no",
+    "gn": "",
+    "tip": "Ayrıntı sayfası; asıl bilgi mainEntity'deki Product / Service / ilan türünde."
+   }
+  },
+  {
+   "value": "CheckoutPage",
+   "label": "CheckoutPage",
+   "rule": "CheckoutPage kullanılacaktır.",
+   "scenario": "E-ticaret ya da online paket satışı olan siteler, ödeme sayfasını sayfa türü olarak ayırmak istiyorsa.",
+   "example": "/odeme sayfası CheckoutPage olarak işaretlenir, noindex tutulur; Product verisi burada tekrarlanmaz.",
+   "explanation": "Sepet / ödeme sayfasını tanımlar (WebPage alt türü). Zengin sonucu yoktur; bu sayfalar dizine kapatılır.",
+   "ruleDetail": "CheckoutPage yalnız sepet / ödeme sayfasında kullanılır; sayfa noindex tutulur, ürün ve fiyat yapısal verisi bu sayfada tekrar basılmaz, kişisel veri yapısal veriye girmez.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › CheckoutPage",
+    "g": "no",
+    "gn": "",
+    "tip": "Ödeme sayfası noindex; Product verisi burada tekrar basılmaz."
+   }
+  },
+  {
+   "value": "MedicalWebPage",
+   "label": "MedicalWebPage",
+   "rule": "MedicalWebPage kullanılacaktır.",
+   "scenario": "Hastane, klinik, hekim ya da sağlık rehberi içeriği yayımlayan siteler.",
+   "example": "\"Diş eti çekilmesi nedir?\" sayfası MedicalWebPage; reviewedBy diş hekiminin Person @id'si, lastReviewed 2026-11-20.",
+   "explanation": "Sağlık bilgisi veren sayfayı tanımlar (WebPage alt türü). Google'da ayrı zengin sonucu yoktur; sağlık içeriğinde yazar ve gözden geçiren uzmanın açıkça belirtilmesi güvenilirlik için önemlidir.",
+   "ruleDetail": "MedicalWebPage sağlık bilgisi sayfasında WebPage yerine kullanılır: about (MedicalCondition gibi), audience, lastReviewed ve reviewedBy (gözden geçiren uzmanın Person @id'si); yalnız sayfada görünen bilgi yazılır, tanı / tedavi vaadi yapısal veriye girmez, sağlık reklam mevzuatına uyum hukuk teyidiyle.",
+   "schemaInfo": {
+    "up": "CreativeWork › WebPage › MedicalWebPage",
+    "g": "no",
+    "gn": "",
+    "tip": "reviewedBy ve lastReviewed yazın; tedavi vaadi yazılmaz."
+   }
+  },
+  {
+   "value": "ProfessionalService",
+   "label": "ProfessionalService",
+   "rule": "ProfessionalService kullanılacaktır.",
+   "scenario": "Danışmanlık, muhasebe, mühendislik gibi profesyonel hizmet ofisleri; uygun belirli alt tür yoksa.",
+   "example": "Bir muhasebe bürosu AccountingService (LocalBusiness) olarak, belirli alt tür bulunamayan bir danışmanlık ofisi ProfessionalService olarak işaretlenir; sunduğu hizmetler ayrı Service düğümleridir.",
+   "explanation": "Profesyonel hizmet veren yerel işletmeyi tanımlar (LocalBusiness alt türü). schema.org bu türü Service ile karıştırıldığı için kullanımdan kaldırılmış sayar; mümkünse LegalService, AccountingService, Dentist gibi belirli alt tür seçilir.",
+   "ruleDetail": "ProfessionalService yalnız uygun belirli LocalBusiness alt türü (LegalService, AccountingService, Dentist …) yoksa kullanılır; schema.org bu türü kullanımdan kaldırılmış saydığı için belirli alt tür varsa o yazılır. Kurum düğümü kuralları (tek @id, şube başına ayrı düğüm) geçerlidir; sunulan hizmetler Service ile verilir.",
+   "schemaInfo": {
+    "up": "Organization › LocalBusiness › ProfessionalService",
+    "g": "yes",
+    "gn": "Yerel işletme",
+    "tip": "schema.org kullanımdan kaldırılmış sayar; belirli alt tür (LegalService, AccountingService, Dentist) varsa onu seçin."
+   }
+  },
+  {
+   "value": "LegalService",
+   "label": "LegalService",
+   "rule": "LegalService kullanılacaktır.",
+   "scenario": "Hukuk bürosu, avukatlık ortaklığı, noterlik ya da hukuk danışmanlığı sitesi.",
+   "example": "Bir hukuk bürosunun ana sayfasında LegalService; adres, telefon, çalışma saatleri ve avukat profilleri Person olarak bağlanır.",
+   "explanation": "Hukuk bürosunu ve hukuki hizmet veren işletmeyi tanımlar (LocalBusiness alt türü; Attorney ve Notary bunun alt türleridir). Google yerel işletme bilgisi olarak okur.",
+   "ruleDetail": "LegalService hukuk bürosunda name, address, telephone, openingHoursSpecification, url ile kullanılır; avukatlar Person olarak bağlanır. Türkiye'de avukatlık reklam yasağı (Avukatlık Kanunu m. 55) nedeniyle puan, yorum (AggregateRating / Review) ve başarı iddiası yapısal veriye yazılmaz — hukuk birimi teyidiyle.",
+   "schemaInfo": {
+    "up": "Organization › LocalBusiness › LegalService",
+    "g": "yes",
+    "gn": "Yerel işletme",
+    "tip": "Avukatlık reklam yasağı: puan / yorum ve başarı iddiası yazılmaz (hukuk teyidiyle)."
+   }
+  },
+  {
+   "value": "EducationalOrganization",
+   "label": "EducationalOrganization",
+   "rule": "EducationalOrganization kullanılacaktır.",
+   "scenario": "Okul, kurs merkezi, akademi ya da eğitim platformunu işleten kurum.",
+   "example": "Bir dil kursunun kurum düğümü EducationalOrganization; kurslar Course olarak provider ile bu @id'ye bağlanır.",
+   "explanation": "Okul, üniversite, eğitim kurumu ya da akademiyi tanımlar (Organization alt türü; CivicStructure olarak da yer). Google Organization verisi olarak okur.",
+   "ruleDetail": "EducationalOrganization kurumun kendisi için Organization yerine kullanılır (site genelinde tek @id); Course, CourseInstance ve EducationalOccupationalProgram düğümleri provider ile buna bağlanır. Akreditasyon yalnız Sertifikalar ve Belgeler'de kayıtlıysa yazılır.",
+   "schemaInfo": {
+    "up": "Organization › EducationalOrganization (ayrıca Place › CivicStructure)",
+    "g": "yes",
+    "gn": "Organization (logo, kurum bilgisi)",
+    "tip": "Kurum düğümü; Course ve programlar provider ile bağlanır."
+   }
+  },
+  {
+   "value": "MedicalOrganization",
+   "label": "MedicalOrganization",
+   "rule": "MedicalOrganization kullanılacaktır.",
+   "scenario": "Sağlık kuruluşları ve sağlık grupları.",
+   "example": "Bir sağlık grubunun kurum düğümü MedicalOrganization; her şubesi Hospital ya da MedicalClinic olarak ayrı @id ile.",
+   "explanation": "Hastane, klinik, laboratuvar gibi sağlık kuruluşunu tanımlar (Organization alt türü). Fiziksel muayenehane / şube için LocalBusiness alt türleri (Dentist, Physician, Hospital) daha uygundur.",
+   "ruleDetail": "MedicalOrganization sağlık kuruluşunun kendisi için kullanılır (site genelinde tek @id); şubeler ayrı LocalBusiness alt türleriyle (Hospital, MedicalClinic, Dentist) verilir. Sağlık reklam mevzuatı nedeniyle puan / yorum ve tedavi iddiası yazılmadan önce hukuk teyidi alınır.",
+   "schemaInfo": {
+    "up": "Organization › MedicalOrganization",
+    "g": "yes",
+    "gn": "Organization (logo, kurum bilgisi)",
+    "tip": "Şubeler Hospital / MedicalClinic / Dentist (LocalBusiness) olarak ayrı @id ile."
+   }
+  },
+  {
+   "value": "NGO",
+   "label": "NGO",
+   "rule": "NGO kullanılacaktır.",
+   "scenario": "Dernek, vakıf ya da kâr amacı gütmeyen kuruluş sitesi.",
+   "example": "Bir vakfın kurum düğümü NGO; nonprofitStatus ve bağış sayfası bağlantısıyla.",
+   "explanation": "Sivil toplum kuruluşunu (dernek, vakıf, kâr amacı gütmeyen kuruluş) tanımlar (Organization alt türü).",
+   "ruleDetail": "NGO kuruluşun kendisi için Organization yerine kullanılır (site genelinde tek @id): name, legalName, url, logo, address, sameAs ve varsa nonprofitStatus; bağış kampanyaları için ayrıca zengin sonuç beklenmez.",
+   "schemaInfo": {
+    "up": "Organization › NGO",
+    "g": "yes",
+    "gn": "Organization (logo, kurum bilgisi)",
+    "tip": "Dernek / vakıf kurum düğümü; varsa nonprofitStatus."
+   }
+  },
+  {
+   "value": "GovernmentOrganization",
+   "label": "GovernmentOrganization",
+   "rule": "GovernmentOrganization kullanılacaktır.",
+   "scenario": "Kamu kurumları ve belediyeler.",
+   "example": "Bir belediyenin kurum düğümü GovernmentOrganization; hizmetleri GovernmentService olarak provider ile bağlanır.",
+   "explanation": "Kamu kurumunu (bakanlık, belediye, il müdürlüğü) tanımlar (Organization alt türü).",
+   "ruleDetail": "GovernmentOrganization kamu kurumunun kendisi için Organization yerine kullanılır (site genelinde tek @id); kamu hizmetleri Service / GovernmentService olarak provider ile buna bağlanır, açık veri setleri Dataset ile verilir.",
+   "schemaInfo": {
+    "up": "Organization › GovernmentOrganization",
+    "g": "yes",
+    "gn": "Organization (logo, kurum bilgisi)",
+    "tip": "Kamu kurumu düğümü; hizmetler Service / GovernmentService."
+   }
+  },
+  {
+   "value": "Offer",
+   "label": "Offer",
+   "rule": "Offer kullanılacaktır.",
+   "scenario": "Fiyatı sayfada açıkça yazan ürün, paket, bilet ya da ilan sayfaları.",
+   "example": "Online satın alınan \"Başlangıç Paketi\" sayfasında Product > offers: Offer (price 4900, priceCurrency TRY, availability InStock, url satın alma bağlantısı).",
+   "explanation": "Bir ürün, hizmet, bilet ya da ilan için fiyat, para birimi, stok ve geçerlilik bilgisini verir. Kendi başına zengin sonucu yoktur; Product, Event, Course, SoftwareApplication içinde offers olarak kullanılır.",
+   "ruleDetail": "Offer ayrı düğüm olarak değil, ilgili türün offers özelliğinde kullanılır: price, priceCurrency (TRY), availability, url, priceValidUntil ve ilanda businessFunction; fiyat sayfada görünenle aynıdır, fiyatı olmayan (teklif usulü) hizmette Offer yazılmaz.",
+   "schemaInfo": {
+    "up": "Intangible › Offer",
+    "g": "limited",
+    "gn": "Yalnız Product, Event, Course … içinde",
+    "tip": "Fiyat sayfada görünenle aynı; teklifli hizmette Offer yazılmaz."
+   }
+  },
+  {
+   "value": "AggregateOffer",
+   "label": "AggregateOffer",
+   "rule": "AggregateOffer kullanılacaktır.",
+   "scenario": "Karşılaştırma siteleri, pazar yerinde çok satıcılı ürün sayfaları, birden çok paket seçeneği olan sayfalar.",
+   "example": "Bir pazar yerinde 5 satıcının sattığı ürün sayfasında offers: AggregateOffer (lowPrice 119,99, highPrice 199,99, offerCount 5, priceCurrency TRY).",
+   "explanation": "Aynı ürün için birden çok satıcı ya da seçenek olduğunda fiyat aralığını (en düşük – en yüksek, teklif sayısı) verir (Offer alt türü). Google yalnız ürün snippet'inde kabul eder; satıcı listesinde (merchant listing) her teklif ayrı Offer olmalıdır.",
+   "ruleDetail": "AggregateOffer yalnız birden çok satıcı / seçenek olan sayfada lowPrice, highPrice, offerCount ve priceCurrency ile kullanılır; sitenin kendisi doğrudan satıyorsa her seçenek için ayrı Offer yazılır (satıcı listesi AggregateOffer kabul etmez).",
+   "schemaInfo": {
+    "up": "Intangible › Offer › AggregateOffer",
+    "g": "limited",
+    "gn": "Yalnız ürün snippet'inde (satıcı listesinde değil)",
+    "tip": "Doğrudan satışta her seçenek ayrı Offer olmalı."
+   }
+  },
+  {
+   "value": "OfferCatalog",
+   "label": "OfferCatalog",
+   "rule": "OfferCatalog kullanılacaktır.",
+   "scenario": "Birden çok hizmet paketi ya da kademeli fiyatlandırması olan hizmet siteleri.",
+   "example": "\"Danışmanlık Paketleri\" sayfasında Organization > hasOfferCatalog: OfferCatalog içinde Temel / Standart / Kurumsal paketler (Offer > itemOffered Service).",
+   "explanation": "Bir sağlayıcının hizmet ya da paket kataloğunu tanımlar (ItemList alt türü); Service ya da Organization'da hasOfferCatalog ile verilir. Google'da zengin sonucu yoktur.",
+   "ruleDetail": "OfferCatalog hizmet / paket listesinde Organization ya da Service altında hasOfferCatalog ile kullanılır; içindeki her paket Offer (itemOffered: Service ya da Product) olarak verilir, fiyatsız (teklifli) paketlerde price yazılmaz.",
+   "schemaInfo": {
+    "up": "Intangible › ItemList › OfferCatalog",
+    "g": "no",
+    "gn": "",
+    "tip": "Paket listesi hasOfferCatalog ile; teklifli pakette price yazılmaz."
+   }
+  },
+  {
+   "value": "Blog",
+   "label": "Blog",
+   "rule": "Blog kullanılacaktır.",
+   "scenario": "Sitede blog bölümü varsa, blog ana sayfası için.",
+   "example": "/blog sayfası Blog; içindeki yazılar blogPost olarak BlogPosting @id'lerine bağlanır ya da ItemList ile listelenir.",
+   "explanation": "Blogun kendisini (yazıların toplandığı yayını) tanımlar. Google'da zengin sonucu yoktur; yazılar BlogPosting olarak işaretlenir.",
+   "ruleDetail": "Blog yalnız blog ana sayfasında name, url, publisher (Organization @id) ile kullanılır; yazılar blogPost ile ya da ItemList ile listelenir, her yazının ayrıntısı kendi sayfasındaki BlogPosting düğümündedir.",
+   "schemaInfo": {
+    "up": "CreativeWork › Blog",
+    "g": "no",
+    "gn": "",
+    "tip": "Yalnız blog ana sayfası; yazılar BlogPosting."
+   }
+  },
+  {
+   "value": "HowTo",
+   "label": "HowTo",
+   "rule": "HowTo kullanılacaktır.",
+   "scenario": "Kurulum, kullanım ya da \"nasıl yapılır\" rehberleri yayımlayan siteler.",
+   "example": "\"e-Devlet'ten EİDS yetkisi nasıl verilir?\" rehberinde adımlar HowToStep olarak işaretlenir; zengin sonuç beklenmez.",
+   "explanation": "Adım adım yapılacakları anlatan rehberi tanımlar. Google How-to zengin sonucunu 13 Eylül 2023'te tamamen kaldırdı; işaretleme yalnız makinelerin adımları anlaması içindir.",
+   "ruleDetail": "HowTo yalnız sayfada görünen adımlarla (step > HowToStep: name, text, image) kullanılır; Google How-to zengin sonucunu 2023'te kaldırdığı için zengin sonuç sözü verilmez. Tarif sayfalarında Recipe kullanılır.",
+   "schemaInfo": {
+    "up": "CreativeWork › HowTo",
+    "g": "no",
+    "gn": "How-to zengin sonucu Eylül 2023'te kaldırıldı",
+    "tip": "Zengin sonuç için eklemeyin; tarifte Recipe."
+   }
+  },
+  {
+   "value": "DefinedTerm",
+   "label": "DefinedTerm",
+   "rule": "DefinedTerm kullanılacaktır.",
+   "scenario": "Sektör sözlüğü, terimler sözlüğü ya da kavram sayfaları olan siteler.",
+   "example": "\"Açık rıza\" terim sayfası DefinedTerm (name, description, inDefinedTermSet: KVKK Sözlüğü).",
+   "explanation": "Sözlük ya da terimler sayfasındaki tek bir terimi ve tanımını verir. Google'da zengin sonucu yoktur; yapay zekâ sistemlerinin terimi doğru anlamasına yardım eder.",
+   "ruleDetail": "DefinedTerm terim sayfasında ya da sözlük içinde name, description, termCode (varsa) ve inDefinedTermSet ile kullanılır; tanım sayfada görünen metinle aynıdır.",
+   "schemaInfo": {
+    "up": "Intangible › DefinedTerm",
+    "g": "no",
+    "gn": "",
+    "tip": "Sözlükteki terim; tanım sayfadaki metinle aynı."
+   }
+  },
+  {
+   "value": "DefinedTermSet",
+   "label": "DefinedTermSet",
+   "rule": "DefinedTermSet kullanılacaktır.",
+   "scenario": "Sitede sözlük / terimler dizini varsa.",
+   "example": "/sozluk sayfası DefinedTermSet; içindeki her terim hasDefinedTerm ile DefinedTerm olarak.",
+   "explanation": "Terimlerin toplandığı sözlüğü tanımlar (CreativeWork alt türü). Google'da zengin sonucu yoktur.",
+   "ruleDetail": "DefinedTermSet sözlük sayfasında name, url ve hasDefinedTerm (DefinedTerm) ile kullanılır; terimlerin ayrı sayfası varsa her biri kendi @id'siyle bağlanır.",
+   "schemaInfo": {
+    "up": "CreativeWork › DefinedTermSet",
+    "g": "no",
+    "gn": "",
+    "tip": "Sözlük sayfası; terimler hasDefinedTerm."
+   }
+  },
+  {
+   "value": "SpeakableSpecification",
+   "label": "SpeakableSpecification",
+   "rule": "SpeakableSpecification kullanılacaktır.",
+   "scenario": "İngilizce haber yayımlayan, ABD kitlesine hitap eden yayıncılar.",
+   "example": "Article > speakable: SpeakableSpecification (cssSelector: [\"h1\", \".ozet\"]).",
+   "explanation": "Sayfanın sesli okunacak bölümlerini (cssSelector ya da xPath) belirten değerdir; speakable özelliğinin içinde kullanılır. Google'da beta ve yalnız ABD / İngilizce (Speakable seçeneğiyle aynı işaretleme).",
+   "ruleDetail": "SpeakableSpecification yalnız WebPage / Article'ın speakable özelliğinde cssSelector ya da xPath ile kullanılır (ayrı düğüm değildir); Speakable seçeneğiyle aynı işaretlemedir, ikisinden biri yeter. Google'da beta ve yalnız ABD / İngilizce olduğu için Türkçe sitede zengin sonuç sözü verilmez.",
+   "schemaInfo": {
+    "up": "Intangible › SpeakableSpecification",
+    "g": "limited",
+    "gn": "Beta, yalnız ABD / İngilizce",
+    "tip": "speakable özelliğinin değeri; Speakable seçeneğiyle aynı, ikisinden biri yeter."
+   }
+  },
+  {
+   "value": "Clip",
+   "label": "Clip",
+   "rule": "Clip kullanılacaktır.",
+   "scenario": "Uzun eğitim, webinar ya da tanıtım videolarını bölümlere ayırmak isteyen siteler.",
+   "example": "45 dakikalık webinar VideoObject > hasPart: Clip (\"KVKK nedir\", 0–310 sn), Clip (\"Aydınlatma metni\", 310–900 sn).",
+   "explanation": "Videonun bir bölümünü (başlangıç – bitiş saniyesi ve etiket) tanımlar. Google video \"önemli anlar\" (key moments) görünümünde kullanır; bütün dillerde desteklenir.",
+   "ruleDetail": "Clip VideoObject içinde hasPart ile name, startOffset, endOffset ve url (#t= ile o saniyeye giden adres) kullanılır; aynı videoda iki Clip aynı başlangıç saniyesini paylaşmaz, video en az 30 saniyedir.",
+   "schemaInfo": {
+    "up": "CreativeWork › Clip",
+    "g": "yes",
+    "gn": "Video önemli anları",
+    "tip": "VideoObject > hasPart; iki Clip aynı başlangıç saniyesini paylaşmaz."
+   }
+  },
+  {
+   "value": "EducationalOccupationalProgram",
+   "label": "EducationalOccupationalProgram",
+   "rule": "EducationalOccupationalProgram kullanılacaktır.",
+   "scenario": "Sertifika programı, bootcamp, yüksek lisans ya da mesleki eğitim programı sunan kurumlar.",
+   "example": "\"6 aylık Veri Analistliği Sertifika Programı\" EducationalOccupationalProgram; süre, başlangıç tarihi, ücret ve programı oluşturan kurslar (hasCourse).",
+   "explanation": "Sertifika ya da diploma veren, başı-sonu ve koşulları belli eğitim programını tanımlar (Intangible alt türü). Google \"iş eğitimi\" (Job training) belgesini Mayıs 2022'de kaldırdı; zengin sonucu yoktur.",
+   "ruleDetail": "EducationalOccupationalProgram program sayfasında name, description, provider (EducationalOrganization @id), timeToComplete, startDate, offers ve hasCourse ile kullanılır; verilen sertifika / belge yalnız Sertifikalar ve Belgeler'de kayıtlıysa yazılır. Google'da zengin sonucu olmadığı için zengin sonuç sözü verilmez.",
+   "schemaInfo": {
+    "up": "Intangible › EducationalOccupationalProgram",
+    "g": "no",
+    "gn": "Job training belgesi Mayıs 2022'de kaldırıldı",
+    "tip": "Sertifika yalnız Sertifikalar ve Belgeler'de kayıtlıysa."
+   }
   }
  ],
  "typesField": {
@@ -348,7 +942,9 @@
       "WebSite",
       "WebPage",
       "BreadcrumbList",
-      "Service"
+      "Service",
+      "AboutPage",
+      "ContactPage"
      ],
      "Personal Website": [
       "Person",
@@ -366,7 +962,8 @@
       "WebSite",
       "BlogPosting",
       "Person",
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "Blog"
      ],
      "News Media": [
       "Organization",
@@ -448,12 +1045,15 @@
       "WebSite",
       "Course",
       "VideoObject",
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "EducationalOrganization"
      ],
      "Knowledge Base": [
       "WebSite",
       "Article",
-      "BreadcrumbList"
+      "BreadcrumbList",
+      "DefinedTermSet",
+      "DefinedTerm"
      ],
      "Directory": [
       "WebSite",
@@ -471,14 +1071,16 @@
       "Organization",
       "WebSite",
       "Article",
-      "Event"
+      "Event",
+      "NGO"
      ],
      "Government": [
       "Organization",
       "WebSite",
       "BreadcrumbList",
       "Article",
-      "Dataset"
+      "Dataset",
+      "GovernmentOrganization"
      ],
      "Other": [
       "Organization",
@@ -496,14 +1098,16 @@
       "MerchantReturnPolicy",
       "AggregateRating",
       "ProductGroup",
-      "ShippingService"
+      "ShippingService",
+      "Offer"
      ],
      "marketplace": [
       "Product",
       "ItemList",
       "ProfilePage",
       "AggregateRating",
-      "ProductGroup"
+      "ProductGroup",
+      "AggregateOffer"
      ],
      "booking": [
       "LocalBusiness",
@@ -535,7 +1139,8 @@
      ],
      "consulting": [
       "Service",
-      "Person"
+      "Person",
+      "OfferCatalog"
      ],
      "subscription": [
       "Service"
@@ -603,7 +1208,8 @@
     "field": "mk_video_on",
     "map": {
      "true": [
-      "VideoObject"
+      "VideoObject",
+      "Clip"
      ]
     }
    }
@@ -614,42 +1220,74 @@
    "temel": [
     "Site geneli",
     [
-     "Organization",
      "WebSite",
-     "WebPage",
-     "CollectionPage",
      "BreadcrumbList",
      "ImageObject"
     ]
    ],
+   "sayfa": [
+    "Sayfa türleri",
+    [
+     "WebPage",
+     "AboutPage",
+     "ContactPage",
+     "CollectionPage",
+     "ItemPage",
+     "ProfilePage",
+     "SearchResultsPage",
+     "CheckoutPage",
+     "FAQPage",
+     "QAPage",
+     "MedicalWebPage"
+    ]
+   ],
+   "kurum": [
+    "Kurum türleri",
+    [
+     "Organization",
+     "LocalBusiness",
+     "ProfessionalService",
+     "LegalService",
+     "EducationalOrganization",
+     "MedicalOrganization",
+     "NGO",
+     "GovernmentOrganization"
+    ]
+   ],
    "icerik": [
-    "İçerik ve topluluk",
+    "İçerik",
     [
      "Article",
      "NewsArticle",
      "BlogPosting",
+     "Blog",
      "Person",
-     "ProfilePage",
      "VideoObject",
-     "FAQPage",
-     "QAPage",
+     "Clip",
+     "HowTo",
+     "DefinedTerm",
+     "DefinedTermSet",
      "DiscussionForumPosting",
      "Dataset",
-     "Review",
      "Recipe",
      "Movie",
      "PaywalledContent",
-     "Speakable"
+     "Speakable",
+     "SpeakableSpecification"
     ]
    ],
    "ticaret": [
-    "Ürün, hizmet ve mağaza",
+    "Ticari",
     [
      "Product",
      "ProductGroup",
      "Service",
+     "Offer",
+     "AggregateOffer",
+     "OfferCatalog",
      "ItemList",
      "AggregateRating",
+     "Review",
      "MerchantReturnPolicy",
      "ShippingService",
      "MemberProgram",
@@ -677,7 +1315,6 @@
    "yerel": [
     "Yerel işletme ve konaklama",
     [
-     "LocalBusiness",
      "RealEstateAgent",
      "ShoppingCenter",
      "Place",
@@ -690,9 +1327,9 @@
     [
      "Course",
      "CourseInstance",
+     "EducationalOccupationalProgram",
      "Quiz",
-     "Event",
-     "VideoObject"
+     "Event"
     ]
    ]
   }
