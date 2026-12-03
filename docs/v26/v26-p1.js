@@ -514,3 +514,30 @@ const _os=ocSync;ocSync=function(){try{mig()}catch(e){}return _os.apply(this,arg
 window.H10={mig};
 })();
 
+/* ---- robots.txt Standardı (2026-12-02; veri: docs/v3-moduller/parca_z_q11.py). Çelişkiler: parametre engeli × Filtre Parametreleri
+   "noindex, follow" / "yalnız canonical" ya da Dizine Kapatılacak Sayfa Türleri'nde filtre sayfaları; eğitim botlarını engelle × 7. Yapay
+   Zekâ › Model Eğitimi Botları "İzin ver". Uyumsuzluk: Yapay Zekâ'da eğitim botları engelli ya da arama botlarına izin verilmiş ama
+   robots.txt'de karşılığı yok. Kural: "özel alanları kapat" seçiliyken noindex seçilen sayfa türleri Disallow listesinin dışında yazılır. */
+(function(){
+if(window.R11_CORE)return;window.R11_CORE=1;
+const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=state[id];return Array.isArray(x)?x.includes(v):x===v};
+const ID="robots_policy",lb=(id,v)=>{let o=((FI[id]||{}).options||[]).find(x=>x.value===v);return o?o.label:v};
+const PRIV=["internal_search","cart_checkout","account","auth","thank_you"];
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],U="Uyumsuzluk",C="Çelişki";if(!on(ID))return W;
+ if(has(ID,"BlockParams")&&on("facet_param_policy")&&["noindex_follow","canonical_only"].includes(state.facet_param_policy))
+  W.push({id:ID,flag:"facet_param_policy",k:C,t:"Parametre engeli çelişiyor",m:"Filtre Parametreleri “"+lb("facet_param_policy",state.facet_param_policy)+"” ama robots.txt parametreli adresleri engelliyor: engellenen adresteki "+(state.facet_param_policy==="noindex_follow"?"noindex":"canonical")+" okunamaz. Ya robots.txt'deki parametre engelini kaldırın ya da Filtre Parametreleri'ni “robots.txt ile engellenir” yapın."});
+ if(has(ID,"BlockParams")&&on("noindex_page_types")&&has("noindex_page_types","filters"))
+  W.push({id:ID,flag:"noindex_page_types",k:C,t:"Parametre engeli çelişiyor",m:"Dizine Kapatılacak Sayfa Türleri'nde filtre ve sıralama sonuçları noindex, robots.txt ise aynı adresleri engelliyor: engellenen sayfadaki noindex okunamaz. İkisinden biri seçilmeli."});
+ if(has(ID,"AiTrainBlock")&&on("yz_bots_train")&&state.yz_bots_train==="allow")
+  W.push({id:ID,flag:"yz_bots_train",k:C,t:"Yapay zekâ botu kararı çelişiyor",m:"robots.txt model eğitimi botlarını engelliyor, 7. Yapay Zekâ › Model Eğitimi Botları “İzin ver”."});
+ if(!has(ID,"AiTrainBlock")&&on("yz_bots_train")&&state.yz_bots_train==="block")
+  W.push({id:ID,flag:"yz_bots_train",k:U,t:"Eğitim botu engeli eksik",m:"7. Yapay Zekâ › Model Eğitimi Botları “Engelle” ama robots.txt Standardı'nda “Yapay zekâ eğitim tarayıcılarını engelle” seçilmemiş."});
+ if(!has(ID,"AiSearchAllow")&&on("yz_bots_search"))
+  W.push({id:ID,flag:"yz_bots_search",k:U,t:"Arama botu izni eksik",m:"7. Yapay Zekâ › Arama / Yanıt Botlarına İzin kararında botlar seçili ama robots.txt Standardı'nda “Yapay zekâ arama tarayıcılarına izin ver” seçilmemiş."});
+ return W});
+const _rule=rule;rule=function(f){let r=_rule.apply(this,arguments);
+ if(r&&f&&f.id===ID&&has(ID,"BlockPrivate")&&on("noindex_page_types")){let L=PRIV.filter(v=>has("noindex_page_types",v));
+  if(L.length)r=r.replace(/\s*$/,"")+" Dizine Kapatılacak Sayfa Türleri'nde noindex seçildiği için şu sayfalar Disallow listesine yazılmaz, noindex ile dizin dışı tutulur: "+L.map(v=>lb("noindex_page_types",v)).join(", ")+"."}
+ return r};
+window.R11={PRIV};
+})();

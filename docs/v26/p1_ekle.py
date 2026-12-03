@@ -16,6 +16,10 @@ def put(tag, body, anchor_re, before):
     global s
     o = '<%s id="v26-p1">' % tag
     blk = o + body + "</%s>" % tag
+    old = re.findall(re.escape(o) + r".*?</%s>" % tag, s, flags=re.S)
+    if len(old) == 1:  # varsa yerinde yenile (stil bloğunun sırası CSS önceliğini etkiler)
+        s = s.replace(old[0], blk, 1)
+        return
     s = re.sub(re.escape(o) + r".*?</%s>" % tag, "", s, flags=re.S)
     m = list(re.finditer(anchor_re, s, flags=re.S))
     assert len(m) == 1, (tag, len(m))
