@@ -127,7 +127,7 @@ function exportList(B){let S=store(),pm=typeof window.prIdMap==="function"?windo
   o.aktiviteler=acts(id,r).filter(a=>!a.x).map(a=>{let ek=fill(JSON.parse(JSON.stringify(a.ek||{})),M),x=extra(a.i,M);if(x.length)ek.maddeler=(ek.maddeler||[]).concat(x);return Object.assign({id:a.aid,d:a.d,t:a.t,faz:a.faz,kanal:a.kanal,tur:a.tur,baslik:a.baslik,sorumlu:a.sorumlu},ek)});return o});
  return {L,skip}}
 if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{if(B.etkinlikler&&shown(FI[FID])){let {L}=exportList(B);if(L.length)B.etkinlikler.liste=L}}catch(e){console.error("Etkinlik aktarımı",e)}return B}}
-if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments);if(!shown(FI[FID]))return L;let S=store(),ids=Object.keys(S),c=`<button type="button" class="linkBtn" onclick="goToField('ip_events','${FID}')">İçerik Planlama › Etkinlikler</button>`;
+if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments);if(!shown(FI[FID]))return L;let S=store(),ids=Object.keys(S),c=`<button type="button" class="linkBtn" onclick="goToField('ip_events','${FID}')">İçerik Planlama › ${E(SI.ip_events.name)}</button>`;
  let nd=ids.filter(i=>!DRE.test(S[i].d||"")||!TRE.test(S[i].bas||"")||!TRE.test(S[i].bit||"")||S[i].bit<S[i].bas),ks=ids.filter(i=>DRE.test(S[i].kayitSon||"")&&DRE.test(S[i].d||"")&&S[i].kayitSon>S[i].d);
  if(nd.length)L.push(`${nd.length} etkinliğin tarihi ya da başlangıç / bitiş saati eksik veya hatalı; bu etkinlikler dosyaya aktarılmaz — ${c}.`);if(ks.length)L.push(`${ks.length} etkinlikte son kayıt günü etkinlikten sonra; dosyaya yazılmaz — ${c}.`);return L}}
 window.etExport=exportList;

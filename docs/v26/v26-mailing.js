@@ -113,7 +113,7 @@ function exportList(B){let S=store(),pm=typeof window.prIdMap==="function"?windo
   if(r.subjectB||r.preheaderB)notes.push(`${id} A/B: ${r.subjectB?`B konu satırı “${r.subjectB}”`:""}${r.subjectB&&r.preheaderB?", ":""}${r.preheaderB?`B ön izleme “${r.preheaderB}”`:""}.`);return o});
  return {L,notes}}
 if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{if(B.mailing&&shown(FI[FID])){let {L,notes}=exportList(B);if(L.length)B.mailing.liste=L;if(notes.length)B.mailing.notlar=(B.mailing.notlar||[]).concat(notes)}}catch(e){console.error("Mailing aktarımı",e)}return B}}
-if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments);if(!shown(FI[FID]))return L;let S=store(),ids=Object.keys(S),c=`<button type="button" class="linkBtn" onclick="goToField('ip_mail','${FID}')">İçerik Planlama › Mailing</button>`;
+if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments);if(!shown(FI[FID]))return L;let S=store(),ids=Object.keys(S),c=`<button type="button" class="linkBtn" onclick="goToField('ip_mail','${FID}')">İçerik Planlama › ${E(SI.ip_mail.name)}</button>`;
  let ns=ids.filter(i=>!S[i].subject),lg=ids.filter(i=>(S[i].subject||"").length>60||(S[i].preheader||"").length>110),nd=ids.filter(i=>!S[i].tarih||!DRE.test(S[i].tarih));
  if(ns.length)L.push(`${ns.length} mailin konu satırı yok — ${c}.`);if(lg.length)L.push(`${lg.length} mailde konu satırı 60 ya da ön izleme 110 karakteri aşıyor — ${c}.`);if(nd.length)L.push(`${nd.length} mailin tarihi yok ya da YYYY-AA-GG biçiminde değil — ${c}.`);return L}}
 window.mlImport=imp;window.mlPrompt=impPrompt;window.ML={store,sorted};

@@ -6,7 +6,7 @@ Kullanım: python3 -I docs/v26/duzen_ekle.py <html> [--undo]
 1) DATA'ya docs/v26/duzen.json'u uygular: sectionMove (bölümü başka bölümün arkasına taşır), sectionAdd (yeni bölüm + rehber),
    sectionSet (ad, en, açıklama, grup), fieldMove (karar başka bölüme; after null = bölümün başı), guideMove (rehber kaynaklarını /
    dikkat maddelerini başka bölüme taşır), sectionMerge (boşalmış bölümün rehberi ve refs'i hedefe eklenir, bölüm silinir),
-   refsAdd (Ortak Bilgiler bağlantıları), textReplace / guideReplace (taşınan ya da yeniden adlandırılan bölümün eski adı geçen
+   refsAdd (Ortak Bilgiler bağlantıları), fieldSet (karar etiketi / en), textReplace / guideReplace (taşınan ya da yeniden adlandırılan bölümün eski adı geçen
    metinler). Bölüm kodları sıradan yeniden üretilir.
    Her işlemin geri alma kaydı DATA.layoutKit.log'dadır; betik her çalıştırmada önce geri alır, --undo yalnız geri alır
    (DATA birebir eski hâline döner, kodlar yeniden üretilir).
@@ -251,6 +251,17 @@ else:
                 nr.append(fid)
         if nr != (s.get('refs') or []):
             sec_set(sid, 'refs', nr)
+
+    # 7b. fieldSet (etiket, en — aynı adı taşıyan kararlar ayrışsın diye)
+    for fid, kv in src.get('fieldSet', {}).items():
+        f = need_f(fid)
+        orig = {k: copy.deepcopy(f[k]) for k, v in kv.items() if k in f and f[k] != v}
+        if any(k not in f for k in kv):
+            sys.exit('HATA: fieldSet yalnız var olan anahtarı değiştirir ' + fid)
+        if orig:
+            LOG.append({'op': 'fldSet', 'id': fid, 'orig': orig})
+            for k in orig:
+                f[k] = copy.deepcopy(kv[k])
 
     # 8. textReplace (alanın metinlerinde) ve guideReplace (bölüm rehberinde) — taşınan / yeniden adlandırılan bölüm adları
     def repl(o, x, y):
