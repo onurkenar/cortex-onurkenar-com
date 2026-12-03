@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "note": "Düzen katmanı (2026-12-03, kullanıcı isteği: 'cortex in tüm maddelerini incele, yanlış yerde konumlanan ve tekrarlayan maddeler var mı? raporla' → 'a ve b maddelerinin hepsini uygula'). Karar ve bölüm kimlikleri korunur (yalnız birleştirilen bölümler silinir); kayıtlı seçimler değişmez. docs/v26/duzen_ekle.py uygular, her çalıştırmada önce geri alır, --undo ile DATA birebir eski hâline döner.",
+  "sectionMove": [
+    {
+      "id": "database",
+      "after": "api_standards"
+    },
+    {
+      "id": "languages",
+      "after": "stack"
+    },
+    {
+      "id": "mk_amazon",
+      "after": "mk_pr"
+    },
+    {
+      "id": "mk_etsy",
+      "after": "mk_amazon"
+    }
+  ],
+  "sectionAdd": [
+    {
+      "after": "i18n",
+      "obj": {
+        "id": "biz_core",
+        "name": "E-Ticaret, Rezervasyon ve Eğitim Modülleri",
+        "desc": "Ek Modüller'de seçilen e-ticaret, rezervasyon / randevu ve eğitim (LMS) modüllerinin kapsamını, satılacak ürün türlerini, rezervasyonda ödeme yöntemini ve eğitim özelliklerini belirler",
+        "en": "E-commerce, Booking & Learning Modules",
+        "group": "İş Modülleri",
+        "icon": "▤"
+      },
+      "guide": {
+        "purpose": "Proje bölümündeki Ek Modüller kararında E-Ticaret, Rezervasyon / Randevu ya da Eğitim (LMS) seçildiğinde bu modüllerin ayrıntıları burada belirlenir: mağazanın kapsamı ve satılacak ürün türleri, rezervasyonun ödemeyle nasıl ilişkilendirileceği ve eğitim platformunda hangi özelliklerin olacağı. Diğer iş modülleri gibi bu üç modülün ayrıntıları da İş Modülleri grubunda durur.",
+        "criteria": [
+          "Modül Ek Modüller'de seçili mi? Seçilmemiş modülün kararları burada gizli kalır; önce Proje › Ek Modüller'de modülü seçin.",
+          "Satılan şey fiziksel ürün mü, dijital ürün mü, hizmet mi? Satılacak ürün türleri kargo, stok, fatura ve cayma hakkı kurallarını belirler.",
+          "Rezervasyonda ödeme ne zaman alınacak? Ön ödeme, kapora ya da yerinde ödeme; iptal ve gelmeme (no-show) kuralını doğrudan etkiler.",
+          "Eğitimde canlı ders var mı? Canlı ders seçilirse görüntülü görüşme kararları (Online Danışmanlık Satışı bölümünde) da açılır."
+        ],
+        "pitfalls": [
+          "Modül ayrıntısını seçmeden ödeme, e-fatura ve bildirim kararlarına geçmek: bu kararların kuralları burada seçilen modele göre değişir.",
+          "Dijital ürünlerde cayma hakkı istisnasını ön bilgilendirme ve mesafeli satış metninde yazmamak (hukuk biriminin teyidiyle).",
+          "Rezervasyonda iptal ve iade kuralını ödeme modeliyle birlikte belirlememek."
+        ],
+        "resources": []
+      }
+    },
+    {
+      "after": "mk_etsy",
+      "obj": {
+        "id": "mk_sales_portals",
+        "name": "İlan Portalları ve Hizmet Platformları",
+        "desc": "Emlak ve taşıt ilanı mevzuatını, sahibinden.com, Hepsiemlak, arabam.com ve Emlakjet kurumsal hesaplarının kullanımını, Dolap'ta satışı ve Armut'taki hizmet veren profilini belirler; portallardaki ücretli öne çıkarma Reklam › Pazar Yeri ve İlan Portalı Reklamları'ndadır",
+        "en": "Classifieds & Service Platforms",
+        "group": "Satış Kanalları",
+        "area": "marketing",
+        "icon": "⌂",
+        "refs": [
+          "oc_classifieds"
+        ]
+      },
+      "guide": {
+        "purpose": "İlan portalları ve hizmet platformları markanın emlak, taşıt, ürün ya da hizmetlerini kendi sitesi dışında satışa sunduğu kanallardır. Bu bölüm emlak ve taşıt ilanında uyulacak mevzuatı ve sahibinden.com, Hepsiemlak, arabam.com, Emlakjet, Dolap ve Armut hesaplarının nasıl yönetileceğini belirler. Mevzuat kararı her zaman görünür; portal kararları Pazarlama › Reklam Kanalları'nda ilgili portal seçilince açılır. Portallardaki ücretli öne çıkarma ve reklam kararları Reklam › Pazar Yeri ve İlan Portalı Reklamları bölümünde kalır.",
+        "criteria": [
+          "Emlak ya da ikinci el taşıt ilanı veriliyor mu? Veriliyorsa Emlak ve Taşıt İlanı Mevzuatı seçilmeli; kurallar hem kendi sitedeki hem portallardaki ilanları kapsar.",
+          "Hangi portallarda hesap var? Hesap adresleri Ortak Bilgiler › Dijital Hesaplar › İlan Portalı Mağazaları'nda tutulur.",
+          "İlan verme yetkisi doğrulanıyor mu? Emlak ve taşıt ilanlarında Elektronik İlan Doğrulama Sistemi (EİDS) yetkisi olmadan ilan verilmez.",
+          "Sitede de ilan yayınlanıyor mu? Kendi ilan portalınız varsa İş Modülleri › İlan Portalı ve EİDS Doğrulaması bölümündeki zorunlu bilgi ve yayın kuralları aynı mevzuata dayanır."
+        ],
+        "pitfalls": [
+          "Portal ile kendi sitedeki ilanın fiyatını ya da bilgisini farklı tutmak.",
+          "Ayrılan danışmanın ya da çalışanın portal hesabındaki erişimini aynı gün kapatmamak."
+        ],
+        "resources": []
+      }
+    }
+  ],
+  "sectionSet": {
+    "database": {
+      "group": "Teknik Mimari"
+    },
+    "mk_amazon": {
+      "group": "Satış Kanalları"
+    },
+    "mk_etsy": {
+      "group": "Satış Kanalları"
+    },
+    "performance": {
+      "name": "Performans & Hizmet Seviyesi",
+      "en": "Performance & Service Levels",
+      "desc": "Sayfaların hız hedeflerini (Core Web Vitals, performans bütçesi, Lighthouse), kodlama sırasında uygulanacak performans önlemlerini ve sitenin ölçülebilir hizmet seviyesi hedeflerini (SLO) belirler"
+    },
+    "source": {
+      "name": "Kaynak Kontrolü & Git Akışı",
+      "en": "Source Control & Git Workflow",
+      "desc": "Kodun hangi Git servisinde saklanacağını, dal (branch) düzenini, commit mesaj standardını, pull request ve kod inceleme kuralını, CI/CD otomasyonunu ve sürüm etiketlerini belirler"
+    },
+    "documentation": {
+      "name": "Geliştirme Kuralları & Dokümantasyon",
+      "en": "Development Rules & Documentation",
+      "desc": "Yapay zekâ kodlama ajanlarının uyacağı kuralları, yeni bağımlılık eklemenin şartlarını, zorunlu teknik dokümanları ve mimari karar kaydını (ADR) belirler"
+    },
+    "testing": {
+      "name": "Test, Kalite & Tamamlanma",
+      "en": "Testing, QA & Definition of Done",
+      "desc": "Kodun hangi test türleriyle denetleneceğini, otomatik kalite kapısını ve bir işin hangi kontrollerden geçince tamamlanmış sayılacağını belirler"
+    },
+    "error_logging": {
+      "name": "Hata Yönetimi, Loglama & Hata İzleme",
+      "en": "Error Handling, Logging & Error Tracking",
+      "desc": "Hataların kullanıcıya ve geliştiriciye nasıl gösterileceğini, nasıl loglanacağını ve canlıdaki hataların hangi araçla, hangi bölgede izleneceğini belirler"
+    },
+    "observability": {
+      "desc": "Canlı sitede kesintilerin, yavaşlamaların ve önemli işlemlerin hangi ölçüm, alarm ve durum sayfasıyla takip edileceğini belirler; hata izleme aracı Hata Yönetimi, Loglama & Hata İzleme bölümündedir"
+    },
+    "mail": {
+      "name": "E-posta Altyapısı",
+      "en": "Email Infrastructure"
+    },
+    "media": {
+      "desc": "Sitedeki görsellerin hangi dosya formatlarında sunulacağını belirler; video SEO, SEO / Semantik bölümündedir"
+    },
+    "public": {
+      "desc": "Herkese açık sitenin marka yönetimi, sık sorulan sorular, güven veren kanıt alanları ve pop-up politikası gibi ziyaretçiye görünen ortak standartlarını belirler; tasarım sistemi Sayfa Tasarım Stili'nde, ekran uyumu (responsive) Tema, Hareket & Tasarım bölümünde seçilir"
+    },
+    "cloudflare": {
+      "desc": "Cloudflare'ın güvenlik duvarı (WAF), planları ve kullanılacak ürünlerini belirler; nesne depolama Dosya & Depolama Mimarisi'nde, yayın platformu (Pages / Workers) Barındırma & Yayın'da, bot koruması (Turnstile) Kimlik Doğrulama & Güvenlik › Bot Koruması'nda seçilir"
+    },
+    "storage": {
+      "desc": "Dosyaların saklanacağı nesne depolama hizmetini, dosya yükleme standardını, boyut ve tür sınırlarını, virüs taraması ve karantina akışını belirler"
+    },
+    "brand": {
+      "desc": "Logo, renk ve tipografi karakteri, köşe, boşluk, ikon ve görsel dil gibi sitenin görsel kimlik standartlarını belirler; renk kodları ve fontlar Ortak Bilgiler › Marka Görünümü'nde, marka ses tonu, kişiliği ve hitap şekli Ortak Bilgiler › Kimlik & Kurum'da tutulur"
+    },
+    "project": {
+      "desc": "Projenin adını, kendi cümlelerinizle tanımını, nedenini, çözeceği problemleri, hedeflerini ve başarı ölçütlerini, türünü, ek modüllerini (e-ticaret, rezervasyon, eğitim, CRM, canlı destek, topluluk, portal, etkinlik, ilan, kariyer …; modüllerin ayrıntıları İş Modülleri grubundadır), geliştirme, test ve canlı ortamlarını ve işletmenin sektör bilgilerini tanımlayarak sonraki tüm kararların temel bağlamını belirler"
+    },
+    "oc_identity": {
+      "desc": "Markanın resmî adını ve ticari unvanını, sloganını ve kısa tanıtımını, logo dosyasını, kurum hakkında metnini, ana mesajını, marka ses tonunu, kişiliğini ve hitap şeklini, misyonunu, logo ve marka varlıklarının adresini, canlı ve test site adreslerini, çalışma saatlerini, okunuş listesini ve vergi / sicil bilgilerini tek yerde tutar; proje, pazarlama ve SEO denetimi bölümleri bu bilgileri buradan okur"
+    },
+    "ip_plan": {
+      "desc": "İçerik planının seri no önekini, dönem bilgilerini, dönem süzgecini, takvim notunu, plan sayfasında görünecek ek siteleri, plan görünümünü, eski yayınların plana alınmasını, istatistiklerin veri girişini ve plan verisinin yedeğini belirler; marka, site ve iletişim bilgileri Ortak Bilgiler'den, plan dönemi uzunluğu Pazarlama › Plan Dönemi'nden gelir"
+    },
+    "mk_measure": {
+      "desc": "Hangi pazarlama verilerinin ölçüleceğini, sitede kodlanacak dönüşüm olaylarını, UTM etiketleme standardını, rapor ritmini ve çıktılarını belirler; istatistiklerin veri girişi ve plan verisinin yedeği İçerik Planlama › Plan & Dönem'dedir"
+    },
+    "design_style": {
+      "desc": "Web sitesinin ana görsel dilini ve tasarım sistemini (token yaklaşımı) seçer. Tasarım stili; renk, tipografi, grid, görsel kullanım, yüzeyler ve etkileşimlerin nasıl hissedileceğine yön verir."
+    },
+    "biz_consulting": {
+      "desc": "Danışmanlık paket modelini, danışman ve takvim yönetimini, görüntülü görüşme entegrasyonunu ve görüşme hesap modelini (eğitimdeki canlı dersler de bunu kullanır), ödeme zamanı ile iptal / iade kuralını ve hatırlatma, görüşme notu ve kayıt iznini karara bağlar"
+    },
+    "biz_crm": {
+      "desc": "Ücretsiz ve ücretli CRM katmanlarının özelliklerini, lead toplama ve kaynak takibini, satış hunisi (pipeline) ve fırsat yönetimini, lead dağıtımı, puanlama ve mükerrer / spam kontrolünü, aktivite ve teklif takibini ve dış CRM senkronunu karara bağlar"
+    },
+    "seo": {
+      "desc": "Arama motoru optimizasyonunun kapsamını, konu odaklı içerik yapısını, site içi bağlantı düzenini, video SEO'yu ve yayın öncesi kontrolleri belirler"
+    },
+    "mk_mpads": {
+      "desc": "Trendyol Reklam Yönetimi, Hepsiburada HepsiAd, N11 Reklam Platformu, Çiçeksepeti, Pazarama, PttAVM ve İdefix reklamlarında kullanılacak reklam türlerini, bütçe tipini, teklif yöntemini ve reklam bakiyesinin nasıl yükleneceğini, ilan portallarındaki öne çıkarma ve reklamları belirler; portal hesapları ve ilan mevzuatı Satış Kanalları › İlan Portalları ve Hizmet Platformları'ndadır"
+    }
+  },
+  "fieldMove": [
+    {
+      "id": "cf_r2",
+      "section": "storage",
+      "after": null
+    },
+    {
+      "id": "crm_tier_free",
+      "section": "biz_crm",
+      "after": null
+    },
+    {
+      "id": "crm_tier_paid",
+      "section": "biz_crm",
+      "after": "crm_tier_free"
+    },
+    {
+      "id": "meeting_account_model",
+      "section": "biz_consulting",
+      "after": "cs_video"
+    },
+    {
+      "id": "meeting_fallback",
+      "section": "biz_consulting",
+      "after": "meeting_account_model"
+    },
+    {
+      "id": "meeting_recording",
+      "section": "biz_consulting",
+      "after": "meeting_fallback"
+    },
+    {
+      "id": "meeting_invitee_email",
+      "section": "biz_consulting",
+      "after": "meeting_recording"
+    },
+    {
+      "id": "meeting_oauth_scopes",
+      "section": "biz_consulting",
+      "after": "meeting_invitee_email"
+    },
+    {
+      "id": "module_ecommerce",
+      "section": "biz_core",
+      "after": null
+    },
+    {
+      "id": "ecommerce_products",
+      "section": "biz_core",
+      "after": "module_ecommerce"
+    },
+    {
+      "id": "module_booking",
+      "section": "biz_core",
+      "after": "ecommerce_products"
+    },
+    {
+      "id": "booking_payment",
+      "section": "biz_core",
+      "after": "module_booking"
+    },
+    {
+      "id": "module_lms",
+      "section": "biz_core",
+      "after": "booking_payment"
+    },
+    {
+      "id": "lms_features",
+      "section": "biz_core",
+      "after": "module_lms"
+    },
+    {
+      "id": "mk_listing_law",
+      "section": "mk_sales_portals",
+      "after": null
+    },
+    {
+      "id": "mk_sahibinden",
+      "section": "mk_sales_portals",
+      "after": "mk_listing_law"
+    },
+    {
+      "id": "mk_hepsiemlak",
+      "section": "mk_sales_portals",
+      "after": "mk_sahibinden"
+    },
+    {
+      "id": "mk_arabam",
+      "section": "mk_sales_portals",
+      "after": "mk_hepsiemlak"
+    },
+    {
+      "id": "mk_emlakjet",
+      "section": "mk_sales_portals",
+      "after": "mk_arabam"
+    },
+    {
+      "id": "mk_dolap",
+      "section": "mk_sales_portals",
+      "after": "mk_emlakjet"
+    },
+    {
+      "id": "mk_armut",
+      "section": "mk_sales_portals",
+      "after": "mk_dolap"
+    },
+    {
+      "id": "mk_plan_view",
+      "section": "ip_plan",
+      "after": "ip_sites"
+    },
+    {
+      "id": "mk_archive",
+      "section": "ip_plan",
+      "after": "mk_plan_view"
+    },
+    {
+      "id": "mk_data_entry",
+      "section": "ip_plan",
+      "after": "mk_archive"
+    },
+    {
+      "id": "mk_backup",
+      "section": "ip_plan",
+      "after": "mk_data_entry"
+    },
+    {
+      "id": "video_seo",
+      "section": "seo",
+      "after": "news_source_policy"
+    },
+    {
+      "id": "design_system",
+      "section": "design_style",
+      "after": "design_references"
+    },
+    {
+      "id": "brand_tone",
+      "section": "oc_identity",
+      "after": "oc_key_message"
+    },
+    {
+      "id": "brand_personality",
+      "section": "oc_identity",
+      "after": "brand_tone"
+    },
+    {
+      "id": "brand_address",
+      "section": "oc_identity",
+      "after": "brand_personality"
+    },
+    {
+      "id": "error_tracking_tool",
+      "section": "error_logging",
+      "after": "logging_standard"
+    },
+    {
+      "id": "error_tracking_region",
+      "section": "error_logging",
+      "after": "error_tracking_tool"
+    },
+    {
+      "id": "performance_controls",
+      "section": "performance",
+      "after": "lighthouse_thresholds"
+    },
+    {
+      "id": "slo_targets",
+      "section": "performance",
+      "after": "performance_controls"
+    },
+    {
+      "id": "slo_numbers",
+      "section": "performance",
+      "after": "slo_targets"
+    },
+    {
+      "id": "slo_practices",
+      "section": "performance",
+      "after": "slo_numbers"
+    },
+    {
+      "id": "pr_policy",
+      "section": "source",
+      "after": "branch_strategy"
+    },
+    {
+      "id": "commit_standard",
+      "section": "source",
+      "after": "commit_signing"
+    },
+    {
+      "id": "definition_done",
+      "section": "testing",
+      "after": "quality_gate"
+    },
+    {
+      "id": "ai_coding_rules",
+      "section": "documentation",
+      "after": null
+    },
+    {
+      "id": "dependency_policy",
+      "section": "documentation",
+      "after": "ai_coding_rules"
+    },
+    {
+      "id": "adr_policy",
+      "section": "documentation",
+      "after": "docs_required"
+    }
+  ],
+  "guideMove": [
+    {
+      "from": "mk_mpads",
+      "to": "mk_sales_portals",
+      "urls": [
+        "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24645&MevzuatTur=7&MevzuatTertip=5",
+        "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40940&MevzuatTur=7&MevzuatTertip=5",
+        "https://eids.ticaret.gov.tr/",
+        "https://www.arabam.com/yardim/uye-ol-ve-giris-yap-kurumsal",
+        "https://www.arabam.com/yardim/eids-kurumsal",
+        "https://www.arabam.com/yardim/turbolar-kurumsal",
+        "https://www.emlakjet.com/yardim",
+        "https://www.hepsiemlak.com/uyelik-sozlesmesi",
+        "https://www.hepsiemlak.com/kullanim-kosullari",
+        "https://dolap-help.freshdesk.com/support/solutions",
+        "https://apps.apple.com/tr/app/armut-hizmet-pi%C5%9F-a%C4%9Fz%C4%B1ma-d%C3%BC%C5%9F/id1028966163"
+      ],
+      "pitfalls": [
+        "İlan portalı paketlerinde otomatik yenilemeyi kaçırmak"
+      ]
+    }
+  ],
+  "sectionMerge": [
+    {
+      "from": "performance_eng",
+      "into": "performance"
+    },
+    {
+      "from": "git_workflow",
+      "into": "source"
+    },
+    {
+      "from": "definition_done",
+      "into": "testing"
+    },
+    {
+      "from": "ai_rules",
+      "into": "documentation"
+    },
+    {
+      "from": "dependencies",
+      "into": "documentation"
+    },
+    {
+      "from": "adr",
+      "into": "documentation"
+    }
+  ],
+  "refsAdd": {
+    "mk_message": [
+      "brand_tone",
+      "brand_address"
+    ],
+    "mk_content": [
+      "brand_tone",
+      "brand_personality"
+    ],
+    "mk_social": [
+      "brand_tone",
+      "brand_address"
+    ],
+    "kt_scope": [
+      "brand_tone",
+      "brand_personality"
+    ]
+  },
+  "textReplace": [
+    {
+      "field": "kt_character",
+      "old": "Kurumsal Kimlik › Marka Kişiliği ve Ses Tonu",
+      "new": "Ortak Bilgiler › Kimlik & Kurum › Marka Kişiliği ve Marka Ses Tonu"
+    }
+  ],
+  "guideReplace": [
+    {
+      "section": "biz_notify",
+      "old": "Sunucu & Altyapı › E-posta & Bildirimler",
+      "new": "Sunucu & Altyapı › E-posta Altyapısı"
+    }
+  ]
+}
