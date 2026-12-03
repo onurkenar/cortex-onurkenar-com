@@ -21676,6 +21676,117 @@
      "exclusive": true
     }
    ]
+  },
+  {
+   "id": "hreflang_codes",
+   "section": "i18n",
+   "after": "hreflang_rules",
+   "type": "records",
+   "label": "hreflang Kodları",
+   "en": "hreflang Codes",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/uygulama-gelistirme-uzmani",
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru"
+   ],
+   "showIf": [
+    {
+     "field": "locales",
+     "in": [
+      "Multi Language",
+      "Locale Ready"
+     ]
+    }
+   ],
+   "explanation": "Her dil sürümünün hreflang kodu ve adresi tek tabloda tutulur: İngilizce yalnız “en” mi, yoksa İngiltere ve ABD için ayrı “en-GB” ve “en-US” mi? Kod ISO 639-1 dil kodu ve isteğe bağlı ISO 3166-1 Alpha 2 bölge kodudur (Birleşik Krallık GB, UK değil). Aynı kod <html lang> özniteliğinde, site haritasında ve Ek Alan Adları'nda kullanılır. Bölgeye özel sürüm yoksa yalnız dil kodu yeterlidir. Yazarken biçim ve tutarlılık denetlenir.",
+   "scenario": "Birden çok dilde yayın yapan ya da aynı dili farklı ülkeler için ayrı sürümlerle sunan siteler.",
+   "example": "Türkçe — tr — / — x-default · İngilizce (İngiltere) — en-GB — /en-gb/ · İngilizce (ABD) — en-US — /en-us/ · Almanca — de — ornekfirma.de",
+   "rule": "Dil sürümlerinin hreflang kodları ve adresleri: {rows}. hreflang, <html lang>, site haritası ve dil seçici yalnız bu tablodaki kodları kullanır; tabloda olmayan dil ya da bölge kodu üretilmez. x-default işaretli satırın sürümü (dil seçici sayfası varsa o) x-default hedefidir; aynı grupta tek x-default bulunur. Aynı dilin bölge sürümleri (ör. en-GB, en-US) varsa bölgesi belirtilmeyen ziyaretçiler için genel dil kodu (en) da bir sürüme bağlanır.",
+   "columns": [
+    {
+     "id": "lang",
+     "label": "Dil",
+     "type": "select",
+     "options": [
+      {
+       "value": "tr",
+       "label": "Türkçe"
+      },
+      {
+       "value": "en",
+       "label": "İngilizce"
+      },
+      {
+       "value": "ar",
+       "label": "Arapça"
+      },
+      {
+       "value": "de",
+       "label": "Almanca"
+      },
+      {
+       "value": "ru",
+       "label": "Rusça"
+      },
+      {
+       "value": "fr",
+       "label": "Fransızca"
+      },
+      {
+       "value": "es",
+       "label": "İspanyolca"
+      },
+      {
+       "value": "it",
+       "label": "İtalyanca"
+      },
+      {
+       "value": "nl",
+       "label": "Felemenkçe"
+      },
+      {
+       "value": "fa",
+       "label": "Farsça"
+      },
+      {
+       "value": "az",
+       "label": "Azerbaycan Türkçesi"
+      },
+      {
+       "value": "zh",
+       "label": "Çince"
+      },
+      {
+       "value": "other",
+       "label": "Diğer"
+      }
+     ]
+    },
+    {
+     "id": "code",
+     "label": "hreflang kodu",
+     "type": "text",
+     "placeholder": "ör. tr, en, en-GB, zh-Hant"
+    },
+    {
+     "id": "path",
+     "label": "Adres öneki ya da alan adı",
+     "type": "text",
+     "placeholder": "ör. /en/, /en-gb/ ya da ornekfirma.de"
+    },
+    {
+     "id": "xdef",
+     "label": "x-default hedefi",
+     "type": "boolean"
+    },
+    {
+     "id": "note",
+     "label": "Not",
+     "type": "text",
+     "placeholder": "ör. yalnız İngiltere fiyatları, GBP"
+    }
+   ],
+   "addLabel": "Dil sürümü ekle"
   }
  ],
  "option_add": [
@@ -22686,7 +22797,8 @@
   "parca_z_q6.py",
   "parca_z_q7.py",
   "parca_z_q8.py",
-  "parca_z_q9.py"
+  "parca_z_q9.py",
+  "parca_z_r13.py"
  ],
  "field_set": [
   {

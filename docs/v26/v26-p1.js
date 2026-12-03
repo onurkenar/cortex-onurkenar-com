@@ -552,3 +552,30 @@ const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=st
   else if(state.llms_txt==="Evaluate")W.push({id:"yz_bots_tech",flag:"llms_txt",k:"Uyumsuzluk",t:"llms.txt kararı bekliyor",m:"Teknik Uygulama'da “llms.txt (proje kararıyla)” seçili ama llms.txt kararı “Projeye göre değerlendir”; karar verilene kadar dosya yayımlanmaz."})}
  return W});
 })();
+/* ---- hreflang Kodları (2026-12-03; veri: docs/v3-moduller/parca_z_r13.py). Tablodaki kodlar denetlenir: biçim (ISO 639-1 dil +
+   isteğe bağlı ISO 15924 yazı sistemi + ISO 3166-1 Alpha 2 bölge), ayrılmış / desteklenmeyen bölge (UK, EU, UN, sayısal es-419),
+   tekrar eden kod, birden çok x-default, Diller'de olup tabloda olmayan dil, Dil sütunuyla uyuşmayan kod, Ek Alan Adları'ndaki
+   ülke / dil sitesi kodunun tabloda olmaması. Değer değiştirilmez; uyarılar çelişki sayacına gider. */
+(function(){
+if(window.H13_CORE)return;window.H13_CORE=1;
+const ID="hreflang_codes",on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)};
+const RE=/^([a-z]{2,3})(?:-([A-Z][a-z]{3}))?(?:-([A-Z]{2}))?$/,BAD={UK:"GB",EU:"",UN:""};
+function rows(){return (Array.isArray(state[ID])?state[ID]:[]).filter(r=>r&&String(r.code||"").trim())}
+function check(c){c=String(c||"").trim();if(c.toLowerCase()==="x-default")return "x-default tabloya kod olarak yazılmaz; sürümü “x-default hedefi” ile işaretleyin.";
+ let m=RE.exec(c);if(m){if(m[3]&&m[3] in BAD)return "“"+c+"”: "+m[3]+" ayrılmış koddur"+(BAD[m[3]]?" — Birleşik Krallık için "+m[1]+"-"+BAD[m[3]]+" yazın.":"; ülke kodu kullanın.");return ""}
+ if(/^[a-z]{2,3}-\d{3}$/i.test(c))return "“"+c+"”: sayısal bölge kodları (ör. es-419) hreflang'de desteklenmez; ülke kodu (es-MX) ya da yalnız dil kodu (es) kullanın.";
+ if(/^[A-Za-z]{2}$/.test(c)&&c===c.toUpperCase())return "“"+c+"”: hreflang dil koduyla başlar (küçük harf); yalnız bölge kodu kullanılmaz.";
+ if(/^[a-z]{2,3}[_-][a-z]{2}$/i.test(c))return "“"+c+"”: biçim dil-BÖLGE olmalı (küçük dil, tire, büyük bölge), ör. "+c.slice(0,2).toLowerCase()+"-"+c.slice(-2).toUpperCase()+".";
+ return "“"+c+"”: geçerli bir hreflang kodu değil (ör. tr, en-GB, zh-Hant)."}
+function doms(){let t=String(state.oc_domains||"");return t.split(/\n/).map(l=>l.split("|").map(x=>x.trim())).filter(p=>p[1]==="locale"&&p[2])}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],U="Uyumsuzluk";if(!on(ID))return W;let R=rows(),seen={};
+ R.forEach(r=>{let c=String(r.code).trim(),e=check(c);if(e)W.push({id:ID,k:"Geçersiz kod",t:"hreflang kodu hatalı",m:e});
+  let k=c.toLowerCase();if(seen[k])W.push({id:ID,k:U,t:"Tekrar eden kod",m:"“"+c+"” tabloda birden çok kez var; her dil sürümünün kodu tektir."});seen[k]=1;
+  let m=RE.exec(c);if(m&&r.lang&&r.lang!=="other"&&m[1]!==r.lang)W.push({id:ID,k:U,t:"Dil ile kod uyuşmuyor",m:"Dil sütunu “"+r.lang+"” ama kod “"+c+"” ile başlıyor."})});
+ let x=R.filter(r=>r.xdef===true||r.xdef==="true").length;if(x>1)W.push({id:ID,k:U,t:"Birden çok x-default",m:x+" satır x-default hedefi işaretli; aynı grupta tek x-default bulunur."});
+ let L=(Array.isArray(state.mk_languages)?state.mk_languages:[]).filter(v=>v!=="other"),have=R.map(r=>(RE.exec(String(r.code).trim())||[])[1]).filter(Boolean);
+ let miss=L.filter(v=>!have.includes(v));if(R.length&&miss.length)W.push({id:ID,flag:"mk_languages",k:"Eksik bilgi",t:"Dil tabloda yok",m:"Ortak Bilgiler › Diller'de seçili ama hreflang Kodları tablosunda olmayan dil: "+miss.map(v=>{let o=((FI.mk_languages||{}).options||[]).find(z=>z.value===v);return o?o.label:v}).join(", ")+"."});
+ let codes=R.map(r=>String(r.code).trim().toLowerCase());doms().forEach(p=>{if(!codes.includes(p[2].toLowerCase()))W.push({id:ID,flag:"oc_domains",k:U,t:"Ek alan adı kodu tabloda yok",m:"Ek Alan Adları'nda "+p[0]+" ülke / dil sitesi olarak “"+p[2]+"” koduyla tanımlı ama bu kod hreflang Kodları tablosunda yok."})});
+ return W});
+window.H13={check,rows};
+})();
