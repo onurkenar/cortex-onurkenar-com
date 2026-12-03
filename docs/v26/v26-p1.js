@@ -541,3 +541,14 @@ const _rule=rule;rule=function(f){let r=_rule.apply(this,arguments);
  return r};
 window.R11={PRIV};
 })();
+/* ---- llms.txt (2026-12-03; veri: docs/v3-moduller/parca_z_q12.py): 7. Yapay Zekâ › Teknik Uygulama'da "llms.txt (proje kararıyla)"
+   seçili ama proje kararı llms.txt "Kullanma" ise çelişki; "Projeye göre değerlendir" ise karar bekliyor uyarısı. */
+(function(){
+if(window.L12_CORE)return;window.L12_CORE=1;
+const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=state[id];return Array.isArray(x)?x.includes(v):x===v};
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[];
+ if(on("yz_bots_tech")&&has("yz_bots_tech","llms")&&on("llms_txt")){
+  if(state.llms_txt==="No")W.push({id:"yz_bots_tech",flag:"llms_txt",k:"Çelişki",t:"llms.txt kararı çelişiyor",m:"Teknik Uygulama'da “llms.txt (proje kararıyla)” seçili ama Kararlar › AI Arama (GEO / AIO) › llms.txt “Kullanma”. Ya seçeneği kaldırın ya da llms.txt kararını değiştirin."});
+  else if(state.llms_txt==="Evaluate")W.push({id:"yz_bots_tech",flag:"llms_txt",k:"Uyumsuzluk",t:"llms.txt kararı bekliyor",m:"Teknik Uygulama'da “llms.txt (proje kararıyla)” seçili ama llms.txt kararı “Projeye göre değerlendir”; karar verilene kadar dosya yayımlanmaz."})}
+ return W});
+})();
