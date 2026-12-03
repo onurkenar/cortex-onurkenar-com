@@ -68,6 +68,10 @@ SRC = {
   ('decLeaf("plan-decide","İçerik Planlama kararları",cnt(s=>AREA(s)==="plan"&&s.id!=="mk_planfile"))]});',
    'decLeaf("plan-decide","İçerik Planlama kararları",cnt(s=>AREA(s)==="plan"&&s.id!=="mk_planfile"))]});\n /* 6b — Kreatif Tasarım (2026-12-03) */\n T.push({id:"s-creative",sh:"Kreatif Tasarım",t:"Kreatif Tasarım kurallarını belirleyin",mod:"creative",why:"Markanın Reels, gönderi, reklam, broşür gibi bütün kreatiflerindeki ortak çizgi. Ortak Bilgiler\'deki renk, font ve logoya ve Pazarlama\'daki kanal ve format seçimlerine dayanır; içerik üretimi başlamadan önce yapılır.",kids:[\n  decLeaf("creative-decide","Kreatif Tasarım kararları",cnt(inArea("creative")),"Üretilecek kreatif çıktılar, marka çizgisi, kompozisyon, tipografi ve renk, fotoğraf, video, şablonlar ve kontrol listesi. Son bölümden marka kreatif kılavuzunu (.md) indirin.")]});',
    'id:"s-creative"')],
+ "v26-area-dash.js#2": [
+  ('ses kimliği, sosyal medya şablonları, dijital reklam, basılı uygulamalar, şablon sistemi ve marka kreatif kılavuzu."};', 'ses kimliği, video üretimi, sosyal medya şablonları, dijital reklam, basılı uygulamalar, tasarım teslim standardı, şablon sistemi ve marka kreatif kılavuzu."};', 'video üretimi, sosyal medya şablonları')],
+ "v26-area-dash.js#3": [
+  ('tasarım teslim standardı, şablon sistemi ve marka kreatif kılavuzu."};', 'tasarım teslim standardı, brief ve görsel üretimi, şablon sistemi ve marka kreatif kılavuzu."};', 'brief ve görsel üretimi, şablon sistemi')],
  "v26-noagent.js": [
   ('const AR=["common","project","marketing","google","meta","ai","plan"];', 'const AR=["common","project","marketing","google","meta","ai","plan","creative"];', '"plan","creative"];')],
  "v26-phase-agents.js": [
@@ -106,6 +110,7 @@ def main():
 
     # kaynak dosyalarını ve HTML'deki bloklarını birlikte güncelle
     for fn, reps in SRC.items():
+        fn = fn.split("#")[0]
         src = open(V + fn, encoding="utf-8").read()
         for old, new, done in reps:
             src = once(src, old, new, done, fn)
@@ -145,8 +150,17 @@ def main():
     s = once(s, '["plan","İçerik Planlama","goArea(\'plan\')"],', '["plan","İçerik Planlama","goArea(\'plan\')"],["creative","Kreatif Tasarım","goArea(\'creative\')"],', '["creative","Kreatif Tasarım","goArea(\'creative\')"]')
     s = once(s, ' plan:"M7 3v3', ' creative:"' + ICON + '",\n plan:"M7 3v3', ' creative:"M4 20l4.5')
     s = once(s, 'Yapay zekâ görünürlüğü ve ayarları” fazında yer alır; <b>Kurulum Planı &amp; Talimat</b> bölümünden ayrı bir talimat (.md) olarak da alınır.</p></div>',
-             'Yapay zekâ görünürlüğü ve ayarları” fazında yer alır; <b>Kurulum Planı &amp; Talimat</b> bölümünden ayrı bir talimat (.md) olarak da alınır.</p><p><b>Kreatif Tasarım</b> (modül şeridinde 9. menü) markanın bütün kreatif çıktılarındaki — Reels ve kısa video, sosyal medya gönderisi, carousel, story, reklam kreatifleri, banner, e-posta ve web görselleri, sunum, broşür, afiş, açık hava, kırtasiye, ambalaj — ortak görsel dili (marka çizgisi) karar olarak sunar: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk kullanımı, grafik öğeler, fotoğraf yönetimi, hareket ve ses kimliği, sosyal medya şablonları, dijital reklam ve basılı uygulamalar, şablon sistemi ve kalite kontrol. Renk, font ve logo Ortak Bilgiler’den, logo kuralları ve ikon stili Kurumsal Kimlik’ten gelir. Kararlar Proje Kuralları’nda <b>Kreatif Tasarım</b> başlığı altında, Claude promptunda ve pazarlama promptunda “KREATİF TASARIM KURALLARI” bölümünde ve talimat dosyasının “Kreatif tasarım ve marka çizgisi” fazında yer alır; <b>Kreatif Kılavuz &amp; Çıktılar</b> bölümünden marka kreatif kılavuzu (.md) olarak da alınır.</p></div>',
+             'Yapay zekâ görünürlüğü ve ayarları” fazında yer alır; <b>Kurulum Planı &amp; Talimat</b> bölümünden ayrı bir talimat (.md) olarak da alınır.</p><p><b>Kreatif Tasarım</b> (modül şeridinde 9. menü) markanın bütün kreatif çıktılarındaki — Reels ve kısa video, sosyal medya gönderisi, carousel, story, reklam kreatifleri, banner, e-posta ve web görselleri, sunum, broşür, afiş, açık hava, kırtasiye, ambalaj — ortak görsel dili (marka çizgisi) karar olarak sunar: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk kullanımı, grafik öğeler, fotoğraf yönetimi, hareket ve ses kimliği, sosyal medya şablonları, dijital reklam ve basılı uygulamalar, şablon sistemi ve kalite kontrol. Renk, font ve logo Ortak Bilgiler’den, logo kuralları ve ikon stili Kurumsal Kimlik’ten gelir; Tasarım Teslim Standardı (ölçü tablosu, logo ve CTA konumu, teslim formatları, dosya adlandırma) ve Video Üretimi bölümleri de bu menüdedir. Kararlar Proje Kuralları’nda <b>Kreatif Tasarım</b> başlığı altında, Claude promptunda ve pazarlama promptunda “KREATİF TASARIM KURALLARI” bölümünde ve talimat dosyasının “Kreatif tasarım ve marka çizgisi” fazında yer alır; <b>Kreatif Kılavuz &amp; Çıktılar</b> bölümünden marka kreatif kılavuzu (.md) olarak da alınır.</p></div>',
              '<p><b>Kreatif Tasarım</b> (modül şeridinde')
+
+    # 2026-12-03: Tasarım Teslim Standardı ve Video Üretimi bu menüye taşındı (önceki kurulumlar için)
+    s = once(s, 'Renk, font ve logo Ortak Bilgiler’den, logo kuralları ve ikon stili Kurumsal Kimlik’ten gelir. Kararlar',
+             'Renk, font ve logo Ortak Bilgiler’den, logo kuralları ve ikon stili Kurumsal Kimlik’ten gelir; Tasarım Teslim Standardı (ölçü tablosu, logo ve CTA konumu, teslim formatları, dosya adlandırma) ve Video Üretimi bölümleri de bu menüdedir. Kararlar',
+             'Tasarım Teslim Standardı (ölçü tablosu, logo ve CTA konumu')
+
+    s = once(s, 've Video Üretimi bölümleri de bu menüdedir. Kararlar',
+             've Video Üretimi bölümleri ile brief ve görsel üretimini düzenleyen Brief & Görsel Üretimi bölümü de bu menüdedir; Pazarlama, Kararlar ve Kreatif Tasarım’daki örtüşen kararlar (video reklam standardı, föy, blog kapağı, e-posta genişliği, tasarım araçları, F / Z deseni) birbirine “İlgili karar” bağlantısıyla bağlıdır ve çelişen seçimlerde iki kararda da uyarı çıkar. Kararlar',
+             'Brief & Görsel Üretimi bölümü de bu menüdedir')
 
     open(p, "w", encoding="utf-8").write(s)
     print("tamam")

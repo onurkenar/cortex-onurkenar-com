@@ -395,7 +395,7 @@ Plan: [PAZARLAMA-PLANI.md](PAZARLAMA-PLANI.md) (kullanıcı kararları: A + B ·
 
 ### Kreatif Tasarım (9. menü)
 - [x] **Kreatif Tasarım menüsü** (2026-12-03, kullanıcı isteği: "markanın çizgisini oluşturan bir yapı … reels videosu, instagram postu, broşür vb. tüm görsel tasarım kural setlerini içeren bir bölüm"): 11 bölüm, 51 karar; kurallar, Claude / pazarlama promptu, talimat fazı, JSON, marka kreatif kılavuzu (.md). Ayrıntı CLAUDE.md › Kreatif Tasarım
-- [ ] Kullanıcıya sorulacak: menünün yeri (şimdilik 9. sırada; Ortak Bilgiler'in yanına alınması 3.–8. menü numaralarını kaydırır), Pazarlama › Tasarım Teslim Standardı ve Video Üretimi'nin bu menüye taşınıp taşınmayacağı (şimdilik yerinde, buradan atıfla bağlı)
+- [x] Menünün yeri ve taşıma (2026-12-03, kullanıcı kararı): menü 9. sırada kalır; Pazarlama › Tasarım Teslim Standardı ve Video Üretimi Kreatif Tasarım'a taşındı (kimlikler aynı); ardından Brief & Görsel Üretimi de taşındı ve örtüşen kararlara karşılıklı bağlantı + çelişki uyarısı eklendi
 - [ ] Platform güvenli alan oranları (dikey video, story) resmî değil, başlangıç önerisi — Meta / TikTok resmî ölçü sayfaları otomatik okunamadı (JS); tarayıcıyla doğrulanınca metin güncellenmeli
 
 ## Kullanıcı kararı bekleyenler

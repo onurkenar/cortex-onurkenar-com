@@ -20,7 +20,7 @@ const DESC={
  meta:"Meta İşletme Portföyü ve erişim, rıza, Piksel ve Conversions API, Facebook, Instagram, WhatsApp Business, reklam hesabı ve katalog kurulum kararları.",
  ai:"Yapay zekâ servislerinde işletme görünürlüğü: ChatGPT, reklamlar, ürün beslemeleri, diğer yapay zekâ platformları, tarayıcı izinleri, sitedeki asistan ve ölçüm.",
  plan:"İçerik planının dönemi ve kayıtları: ürün ve hizmetler, blog, sosyal paylaşımlar, takvim, özel günler, mailing, etkinlikler, reklamlar, rakipler ve dışa aktarım.",
- creative:"Markanın kreatif çizgisi: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk, grafik öğeler, fotoğraf, hareket ve ses kimliği, sosyal medya şablonları, dijital reklam, basılı uygulamalar, şablon sistemi ve marka kreatif kılavuzu."};
+ creative:"Markanın kreatif çizgisi: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk, grafik öğeler, fotoğraf, hareket ve ses kimliği, video üretimi, sosyal medya şablonları, dijital reklam, basılı uygulamalar, tasarım teslim standardı, brief ve görsel üretimi, şablon sistemi ve marka kreatif kılavuzu."};
 const ad=document.createElement("div");ad.id="areaDash";ad.hidden=true;
 configPage.insertBefore(ad,configPage.firstChild);
 let ON=false,CUR="";

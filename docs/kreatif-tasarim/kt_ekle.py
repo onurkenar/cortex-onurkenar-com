@@ -8,7 +8,7 @@ Kullanım:
 
 Bölümler {area:"marketing", sub:"creative"} (menü alanı "creative") SEO Denetimi / Google / Meta / Yapay Zekâ / İçerik
 Planlama bölümlerinden sonra, Ortak Bilgiler'den önce; alanlar o bölümlerin alanlarından sonra; rehberler sectionGuides'a;
-geri alma kaydı DATA.creativeKit. Kodlar bütün bölümler için yeniden üretilir. Tekrar çalıştırılabilir: önce önceki kt_*
+geri alma kaydı DATA.creativeKit (orig.moved: Pazarlama'dan taşınan bölümlerin özgün grup / konumu — kaynakta "move"). Kodlar bütün bölümler için yeniden üretilir. Tekrar çalıştırılabilir: önce önceki kt_*
 eklemeleri geri alınır. `--undo` yalnız geri alır.
 Denetimler: kimlik öneki ve tekrar, metin alanları dolu, rehber (≥ 3 ölçüt, ≥ 3 dikkat, https kaynak), ajan kimlikleri şemada,
 showIf / seçenek showIf / recommend değerleri, refs alanları, </script ve <!-- yok.
@@ -66,7 +66,29 @@ def walk_strings(x):
             yield from walk_strings(v)
 
 
+def unmove(d):
+    """Taşınan bölümleri (creativeKit.orig.moved) özgün grup, sub ve konumlarına döndürür; taşıma sırasının tersiyle
+    (bir bölümün özgün öncülü kendisinden önce taşınmış olabilir)."""
+    kit = d.get(KIT) or {}
+    for m in reversed((kit.get("orig") or {}).get("moved", [])):
+        secs = d["sections"]
+        x = next((y for y in secs if y["id"] == m["id"]), None)
+        if x is None:
+            continue
+        secs.remove(x)
+        x["group"] = m["group"]
+        if m.get("sub") is None:
+            x.pop("sub", None)
+        else:
+            x["sub"] = m["sub"]
+        ids = [y["id"] for y in secs]
+        if m["after"] not in ids:
+            fail("taşınan bölümün özgün yeri bulunamadı: " + m["id"] + " (önceki " + m["after"] + ")")
+        secs.insert(ids.index(m["after"]) + 1, x)
+
+
 def undo(d):
+    unmove(d)
     d["sections"] = [x for x in d["sections"] if not x["id"].startswith(PREFIX)]
     d["fields"] = [x for x in d["fields"] if not x["id"].startswith(PREFIX)]
     for k in [k for k in d["sectionGuides"] if k.startswith(PREFIX)]:
@@ -219,7 +241,26 @@ def main():
     fl = d["fields"]
     lastf = max(i for i, x in enumerate(fl) if x["section"] in sub_secs)
     d["fields"] = fl[:lastf + 1] + new_fields + fl[lastf + 1:]
-    d[KIT] = {"version": src.get("version", "1.0")}
+    # Pazarlama'dan taşınan bölümler (karar kimlikleri aynı; yalnız grup, sub ve konum değişir)
+    moved = []
+    for mid, after in src.get("move", []):
+        secs = d["sections"]
+        x = next((y for y in secs if y["id"] == mid), None)
+        if x is None:
+            fail("taşınacak bölüm yok: " + mid)
+        if x.get("area") != "marketing" or x.get("sub"):
+            fail("taşınacak bölüm Pazarlama Kararları'nda değil: " + mid)
+        n = secs.index(x)
+        moved.append({"id": mid, "after": secs[n - 1]["id"], "group": x["group"], "sub": x.get("sub")})
+        secs.remove(x)
+        ids = [y["id"] for y in secs]
+        if after not in ids or not (after.startswith(PREFIX) or after in [m["id"] for m in moved[:-1]]):
+            fail("taşıma hedefi yok: " + after)
+        x["group"], x["sub"] = group, SUB
+        secs.insert(ids.index(after) + 1, x)
+    for n, x in enumerate(d["sections"]):
+        x["code"] = "%02d" % n
+    d[KIT] = {"version": src.get("version", "1.0"), "orig": {"moved": moved}}
 
     out = s[:i] + json.dumps(d, ensure_ascii=False) + s[end:]
     open(html_path, "w", encoding="utf-8").write(out)

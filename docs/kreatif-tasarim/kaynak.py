@@ -7,11 +7,13 @@ Kullanıcı isteği (2026-12-03): "Kreatif tasarım ile ilgili (ortak bilgiler, 
 oluşturan bir yapı kurmalıyız, örneğin bir reels videosu, instagram postu, broşür vb. Tüm görsel tasarım kural setlerini içeren
 bir bölüm olmalı."
 
+Pazarlama'daki Tasarım Teslim Standardı (mk_production), Video Üretimi (mk_video) ve Brief & Görsel Üretimi (mk_creative)
+bölümleri 2026-12-03'te kullanıcı kararıyla bu menüye taşındı (MOVE; karar kimlikleri aynı).
 Kapsam: markanın bütün kreatif çıktılarında (sosyal medya, video, reklam, e-posta, web görselleri, basılı ve mekân uygulamaları)
 ortak görsel dili. Var olan kararlar tekrar edilmez, öneri ya da bağlamla bağlanır: renkler, fontlar, CMYK kodları, logo dosyaları
 Ortak Bilgiler'de; logo varyasyonları / kullanım kuralları, ikon stili, görsel ve fotoğraf dili, ses tonu Kararlar › Kurumsal
-Kimlik'te; platform ölçü tablosu, logo kullanımı, CTA konumu, F / Z deseni, teslim formatları ve dosya adlandırma Pazarlama ›
-Tasarım Teslim Standardı'nda; video türleri, altyazı dosyası, seslendirme ve video onayı Pazarlama › Video Üretimi'nde.
+Kimlik'te; platform ölçü tablosu, logo kullanımı, CTA konumu, F / Z deseni, teslim formatları ve dosya adlandırma bu menünün
+Tasarım Teslim Standardı bölümünde; video türleri, altyazı dosyası, seslendirme ve video onayı Video Üretimi bölümünde.
 Kaynak adresleri 2026-12-03'te açılarak doğrulandı (YouTube özel küçük resim önerisi 3840×2160, en az 640 px; Google Ads yüklenen
 görüntülü reklam: GIF / JPG / PNG en çok 150 KB, animasyon en çok 30 sn, döngü 30 sn'de durur, GIF 5 FPS'den yavaş).
 Platform arayüzünün kapladığı güvenli alan oranları resmî değil, başlangıç önerisidir; metinlerde öyle yazılır.
@@ -104,7 +106,7 @@ SECTIONS.append({
  "refs": ["mk_brand_name", "mk_slogan", "oc_tagline", "oc_logo", "brand_color_primary", "brand_color_secondary", "brand_color_accent", "brand_font_heading", "brand_font_body"],
  "desc": "Markanın hangi kreatif çıktıları üreteceğini seçer ve bütün çıktıları birbirine bağlayan marka çizgisini (konsept, görsel karakter, tutarlılık düzeyi) tanımlar; sonraki bölümler buradaki seçime göre açılır",
  "guide": {
-  "purpose": "Bir Reels videosu, bir Instagram gönderisi, bir broşür ve bir billboard farklı ölçülerde ve farklı ortamlarda görülür; marka çizgisi bunların aynı markadan çıktığının ilk bakışta anlaşılmasını sağlar. Bu menü markanın bütün kreatif çıktılarında geçerli görsel kuralları tek yerde toplar: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk kullanımı, grafik öğeler, fotoğraf yönetimi, hareket ve ses kimliği, sosyal medya şablonları, dijital reklam ve basılı uygulamalar, şablon sistemi ve kalite kontrol. Renkler, fontlar ve logo Ortak Bilgiler'den, logo kuralları ve ikon stili Kurumsal Kimlik'ten, ölçü tablosu ve dosya teslim kuralları Pazarlama › Tasarım Teslim Standardı'ndan gelir; burada yeniden sorulmaz.",
+  "purpose": "Bir Reels videosu, bir Instagram gönderisi, bir broşür ve bir billboard farklı ölçülerde ve farklı ortamlarda görülür; marka çizgisi bunların aynı markadan çıktığının ilk bakışta anlaşılmasını sağlar. Bu menü markanın bütün kreatif çıktılarında geçerli görsel kuralları tek yerde toplar: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk kullanımı, grafik öğeler, fotoğraf yönetimi, hareket ve ses kimliği, sosyal medya şablonları, dijital reklam ve basılı uygulamalar, şablon sistemi ve kalite kontrol. Renkler, fontlar ve logo Ortak Bilgiler'den, logo kuralları ve ikon stili Kurumsal Kimlik'ten gelir; burada yeniden sorulmaz. Platform ölçü tablosu, logo ve CTA konumu, teslim formatları ve dosya adlandırma bu menünün Tasarım Teslim Standardı bölümünde, video türleri, senaryo, altyazı dosyası, seslendirme ve video onayı Video Üretimi bölümünde, brief biçimi, görsel kaynağı ve görsel bilgileri Brief & Görsel Üretimi bölümündedir (2026-12-03'te Pazarlama'dan taşındı).",
   "criteria": [
    "Logo, renk ve font kararları Ortak Bilgiler'de ve Kurumsal Kimlik'te tamamdır; kreatif kurallar bunların üstüne kurulur.",
    "Marka çizgisi tek cümleyle anlatılabilir ve her yeni kreatif bu cümleye göre değerlendirilir.",
@@ -131,7 +133,7 @@ SECTIONS.append({
     {"field": "mk_deck_on", "map": {"true": ["presentation"]}},
     {"field": "mk_video_on", "map": {"true": ["reels", "youtube"]}}],
    "options": [
-    o("ig_post", "Sosyal medya tek görsel gönderi (Instagram, Facebook, LinkedIn)", "Akışta tek kare görünen gönderi; ölçü Pazarlama › Platform Ölçü Tablosu'ndan.", "Düzenli sosyal medya paylaşımı yapılacaksa.", "Ürün duyurusu, ipucu ya da alıntı kartı."),
+    o("ig_post", "Sosyal medya tek görsel gönderi (Instagram, Facebook, LinkedIn)", "Akışta tek kare görünen gönderi; ölçü Tasarım Teslim Standardı › Platform Ölçü Tablosu'ndan.", "Düzenli sosyal medya paylaşımı yapılacaksa.", "Ürün duyurusu, ipucu ya da alıntı kartı."),
     o("carousel", "Carousel / kaydırmalı gönderi", "Birden çok kartın kaydırılarak okunduğu gönderi.", "Adım adım anlatım, liste ya da ürün serisi için.", "“5 adımda doğru ürün seçimi” başlıklı 7 kartlık gönderi."),
     o("story", "Story (Instagram, Facebook, WhatsApp durum)", "24 saatlik dikey tam ekran içerik.", "Günlük duyuru, anket ve kısa kampanya hatırlatmaları için.", "Bağlantı çıkartmalı “Yeni ürün” story serisi."),
     o("reels", "Reels / Shorts / TikTok dikey video", "Dikey (9:16) kısa video; sesli ve sessiz izlemeye uygun kurgulanır.", "Erişim ve keşfet hedefi olan markalar için.", "15 saniyelik ürün kullanımı videosu, altyazılı."),
@@ -192,7 +194,7 @@ SECTIONS.append({
  "refs": ["oc_logo"],
  "desc": "Kreatiflerin iskeleti: ızgara, görsel hiyerarşi, platform güvenli alanları, görsel üzerindeki metin miktarı ve logonun kreatifteki boyutu",
  "guide": {
-  "purpose": "Aynı ızgara ve hiyerarşi kuralları farklı ölçülerdeki kreatiflerin aynı aileden olduğunu gösterir. Logonun konumu ve CTA yeri Pazarlama › Tasarım Teslim Standardı'nda, F / Z okuma deseni aynı bölümde sorulur; burada ızgara, odak, boş alan, platform arayüzünün kapladığı güvenli alanlar ve metin miktarı belirlenir.",
+  "purpose": "Aynı ızgara ve hiyerarşi kuralları farklı ölçülerdeki kreatiflerin aynı aileden olduğunu gösterir. Logonun konumu ve CTA yeri Kreatif Tasarım › Tasarım Teslim Standardı'nda, F / Z okuma deseni aynı bölümde sorulur; burada ızgara, odak, boş alan, platform arayüzünün kapladığı güvenli alanlar ve metin miktarı belirlenir.",
   "criteria": [
    "Her kreatifte tek bir ana odak ve tek bir okuma yolu vardır.",
    "Metin ve logo platform arayüzünün (beğen düğmeleri, açıklama metni, profil adı) altında kalmaz.",
@@ -224,7 +226,7 @@ SECTIONS.append({
     o("one_focus", "Tek ana odak", "Her kreatifte gözün ilk gittiği tek bir öğe vardır.", "Her zaman önerilir.", "Ya ürün ya başlık baskındır, ikisi yarışmaz.", "Her kreatifte tek ana odak bulunur; ürün görseli ve başlık aynı büyüklükte yarışmaz."),
     o("three_levels", "Üç seviye: başlık › destek › CTA", "Metin en çok üç seviyede verilir.", "Her zaman önerilir.", "Başlık, tek satır destek metni ve düğme.", "Metin en çok üç seviyededir: başlık, destek metni, CTA; dördüncü bir metin katmanı (dipnot hariç) eklenmez."),
     o("ratio", "Başlık destek metninin en az iki katı", "Boyut farkı hiyerarşiyi tek bakışta gösterir.", "Telefonda okunan kreatiflerde.", "Destek metni 32 px ise başlık en az 64 px.", "Başlık punto boyutu destek metninin en az iki katıdır."),
-    o("cta_last", "CTA okuma yolunun sonunda", "Eylem çağrısı okunan son öğedir.", "Dönüşüm hedefli kreatiflerde.", "Z deseninde CTA sağ altta.", "CTA okuma yolunun sonunda yer alır; konumu Pazarlama › Görselde CTA Konumu kararına göredir."),
+    o("cta_last", "CTA okuma yolunun sonunda", "Eylem çağrısı okunan son öğedir.", "Dönüşüm hedefli kreatiflerde.", "Z deseninde CTA sağ altta.", "CTA okuma yolunun sonunda yer alır; konumu Tasarım Teslim Standardı › Görselde CTA Konumu kararına göredir."),
     o("whitespace", "Yüzeyin en az %30'u boş alan", "Boş alan mesajın okunmasını sağlar.", "Sade, prestijli ve kurumsal markalarda.", "Ürünün etrafında geniş beyaz alan.", "Kreatif yüzeyinin en az %30'u boş alan (metin ve görsel içermeyen) olarak kalır."),
     o("one_axis", "Tek hizalama ekseni", "Metinler aynı kenara hizalanır.", "Düzenli ve kurumsal görünüm için.", "Bütün metinler sola hizalı.", "Bir kreatifteki metinler tek bir eksene (sol ya da orta) hizalanır; iki yana yaslı metin kullanılmaz.")]},
   {"id": "kt_safezone", "label": "Platform Güvenli Alanları", "en": "Platform Safe Zones", "type": "multiselect",
@@ -249,7 +251,7 @@ SECTIONS.append({
     o("medium", "En çok 20 kelime", "Başlık, destek metni ve kısa liste.", "Carousel kartları ve eğitim içeriklerinde.", "Başlık + üç maddelik kısa liste.", "Görsel üzerindeki metin en çok 20 kelimedir; madde sayısı en çok üçtür."),
     o("dense", "Bilgi yoğun (infografik, broşür)", "Kelime sınırı yerine ızgara ve hiyerarşi kuralı uygulanır.", "Broşür, infografik ve rapor sayfalarında.", "Başlıklı bölümlere ayrılmış broşür iç sayfası.", "Bilgi yoğun kreatiflerde kelime sınırı yerine başlık hiyerarşisi uygulanır; paragraflar en çok 4 satırdır.")]},
   {"id": "kt_logo_scale", "label": "Kreatiflerde Logo Boyutu", "en": "Logo Size in Creatives", "type": "select",
-   "explanation": "Logonun kreatifteki boyutu, kısa kenarın oranı olarak. Logo konumu Pazarlama › Görsellerde Logo Kullanımı'nda, koruma alanı ve en küçük boyut Kurumsal Kimlik › Logo Kullanım Kuralları'nda belirlenir.",
+   "explanation": "Logonun kreatifteki boyutu, kısa kenarın oranı olarak. Logo konumu Tasarım Teslim Standardı › Görsellerde Logo Kullanımı'nda, koruma alanı ve en küçük boyut Kurumsal Kimlik › Logo Kullanım Kuralları'nda belirlenir.",
    "scenario": "Çoğu kreatif için orta boyut; marka bilinirliği kampanyasında büyük boyut önerilir.",
    "example": "1080×1350 gönderide orta boyut: logo genişliği 108–160 px.",
    "rule": "Kreatiflerde logo boyutu: {label}. Logo her zaman koruma alanıyla ve Kurumsal Kimlik'teki en küçük boyutun üstünde kullanılır.",
@@ -486,7 +488,7 @@ SECTIONS.append({
  "id": "kt_motion", "name": "Hareket, Video & Ses Kimliği", "en": "Motion, Video & Sonic Identity", "icon": "▶", "agents": ["MO", "VE", "SE"],
  "desc": "Reels, Shorts, TikTok ve YouTube videolarının kreatif dili: akış, kurgu temposu, hareket dili, ekran yazısı ve altyazı, ses kimliği, kapak ve küçük resim",
  "guide": {
-  "purpose": "Video kreatiflerinde marka çizgisi yalnız logoyla değil; tempo, geçişler, ekran yazısı stili ve sesle kurulur. Video türleri, teslim paketi, seslendirme ve video onay aşamaları Pazarlama › Video Üretimi'nde; burada bütün videolarda ortak hareket ve ses dili belirlenir. Videoların çoğu sessiz izlendiği için anlam ekran yazısı ve altyazıyla da verilir; saniyede üçten fazla yanıp sönme kullanılmaz (WCAG 2.3.1).",
+  "purpose": "Video kreatiflerinde marka çizgisi yalnız logoyla değil; tempo, geçişler, ekran yazısı stili ve sesle kurulur. Video türleri, teslim paketi, seslendirme ve video onay aşamaları Kreatif Tasarım › Video Üretimi'nde; burada bütün videolarda ortak hareket ve ses dili belirlenir. Videoların çoğu sessiz izlendiği için anlam ekran yazısı ve altyazıyla da verilir; saniyede üçten fazla yanıp sönme kullanılmaz (WCAG 2.3.1).",
   "criteria": [
    "İlk 2 saniye ne izleneceğini gösterir.",
    "Her videoda okunur altyazı / ekran yazısı vardır.",
@@ -531,7 +533,7 @@ SECTIONS.append({
     o("no_flash", "Yanıp sönme sınırı", "Saniyede üçten fazla yanıp sönme yok.", "Her zaman önerilir.", "Flaş efekti kullanılmaz.", "Hiçbir kreatifte saniyede üçten fazla yanıp sönme ve sert parlaklık değişimi kullanılmaz (WCAG 2.3.1)."),
     o("purposeful", "Hareket mesajı destekler", "Süs için değil, dikkat yönlendirmek için hareket.", "Her zaman önerilir.", "Yalnız CTA hafifçe büyür.", "Hareket yalnız dikkati mesaja ya da CTA'ya yönlendirmek için kullanılır; aynı anda birden çok öğe hareket etmez.")]},
   {"id": "kt_subtitles", "label": "Ekran Yazısı ve Altyazı Stili", "en": "On-screen Text & Captions", "type": "multiselect", "showIf": F(*VID, "social_ads"),
-   "explanation": "Videolardaki altyazı ve ekran yazısının görünümü. Altyazı dosyası ve dil sürümleri Pazarlama › Video Üretimi › Altyazı ve Metin Dökümü'nde belirlenir.",
+   "explanation": "Videolardaki altyazı ve ekran yazısının görünümü. Altyazı dosyası ve dil sürümleri Kreatif Tasarım › Video Üretimi › Altyazı ve Metin Dökümü'nde belirlenir.",
    "scenario": "Video üreten her marka için; sessiz izleme yaygındır.",
    "example": "Beyaz, kalın marka fontunda, en çok iki satır, anahtar kelime vurgu renginde altyazı.",
    "rule": "Ekran yazısı ve altyazı: {labels}.",
@@ -543,7 +545,7 @@ SECTIONS.append({
     o("highlight", "Anahtar kelime vurgusu", "Her altyazıda en çok bir kelime vurgu renginde.", "Kısa video ve reklamlarda.", "“ücretsiz” kelimesi turuncu.", "Her altyazı satırında en çok bir anahtar kelime vurgu renginde gösterilir."),
     o("check", "Otomatik altyazı düzeltilir", "Platformun otomatik altyazısı yayından önce kontrol edilir.", "Otomatik altyazı kullanılıyorsa.", "Marka adı ve Türkçe karakterler düzeltilir.", "Otomatik altyazı yayından önce okunur; marka adı, ürün adları, rakamlar ve Türkçe karakterler düzeltilir.")]},
   {"id": "kt_sound", "label": "Ses Kimliği", "en": "Sonic Identity", "type": "multiselect", "showIf": F(*VID, "social_ads"),
-   "explanation": "Videolarda markayı tanıtan ses öğeleri ve müzik kuralları. Seslendirme sesi Pazarlama › Video Üretimi › Seslendirme'de belirlenir.",
+   "explanation": "Videolarda markayı tanıtan ses öğeleri ve müzik kuralları. Seslendirme sesi Kreatif Tasarım › Video Üretimi › Seslendirme'de belirlenir.",
    "scenario": "Video üreten her marka için en azından müzik lisansı kuralı önerilir.",
    "example": "Her videonun son 2 saniyesinde markanın 1,5 saniyelik ses logosu çalar.",
    "rule": "Ses kimliği: {labels}.",
@@ -570,7 +572,7 @@ SECTIONS.append({
  "id": "kt_social", "name": "Sosyal Medya Kreatif Şablonları", "en": "Social Media Creative Templates", "icon": "▣", "agents": ["SM", "DT", "AD"],
  "desc": "Tek görsel, carousel ve story için şablon türleri ve kuralları ile profil ızgarasının görünümü",
  "guide": {
-  "purpose": "Sosyal medyada en çok tekrar eden içerik türleri için hazır şablonlar hem üretimi hızlandırır hem marka çizgisini korur. Mecralar, içerik formatları, gönderi metni ve etiket politikası Pazarlama › Sosyal Medya'da; ölçü tablosu Pazarlama › Tasarım Teslim Standardı'nda belirlenir. Burada her içerik türünün görsel şablonu ve carousel / story kuralları yazılır.",
+  "purpose": "Sosyal medyada en çok tekrar eden içerik türleri için hazır şablonlar hem üretimi hızlandırır hem marka çizgisini korur. Mecralar, içerik formatları, gönderi metni ve etiket politikası Pazarlama › Sosyal Medya'da; ölçü tablosu Kreatif Tasarım › Tasarım Teslim Standardı'nda belirlenir. Burada her içerik türünün görsel şablonu ve carousel / story kuralları yazılır.",
   "criteria": [
    "En sık kullanılan içerik türlerinin her biri için onaylı şablon vardır.",
    "Carousel'in ilk kartı tek başına anlaşılır ve kaydırmaya davet eder.",
@@ -799,7 +801,7 @@ SECTIONS.append({
  "id": "kt_gov", "name": "Şablon Sistemi, Onay & Kalite Kontrol", "en": "Templates, Approval & QA", "icon": "✓", "agents": ["ST", "QA", "MV"],
  "desc": "Kreatif şablonların hangi araçta tutulacağı, şablon ve varlık kütüphanesi kuralları, yayın öncesi kontrol listesi, onay akışı, yapılmayacaklar, ortak marka kullanımı ve kılavuzun gözden geçirilmesi",
  "guide": {
-  "purpose": "Kurallar ancak şablonlara, kütüphaneye ve kontrol listesine dönüşünce uygulanır. Bu bölüm kreatif sistemin işletimini belirler: şablon aracı, kilitli alanlar, merkezi varlık kütüphanesi, yayın öncesi kontrol listesi ve onay. Kaynak dosya türü ve dosya adlandırması Pazarlama › Tasarım Teslim Standardı'nda, içerik onay akışı Pazarlama › Onay Akışı'nda belirlenir.",
+  "purpose": "Kurallar ancak şablonlara, kütüphaneye ve kontrol listesine dönüşünce uygulanır. Bu bölüm kreatif sistemin işletimini belirler: şablon aracı, kilitli alanlar, merkezi varlık kütüphanesi, yayın öncesi kontrol listesi ve onay. Kaynak dosya türü ve dosya adlandırması Kreatif Tasarım › Tasarım Teslim Standardı'nda, içerik onay akışı Pazarlama › Onay Akışı'nda belirlenir.",
   "criteria": [
    "Bütün onaylı şablonlar ve marka varlıkları tek bir kütüphanededir.",
    "Şablonlarda logo, renk, font ve ızgara kilitlidir.",
@@ -833,7 +835,7 @@ SECTIONS.append({
     o("library", "Tek merkezi varlık kütüphanesi", "Logo, ikon, fotoğraf, müzik, şablon ve lisans kayıtları tek adreste.", "Her marka için önerilir.", "Paylaşılan “Marka Varlıkları” klasörü.", "Bütün marka varlıkları (logo, ikon, fotoğraf, müzik, şablon, renk ayarı) ve lisans kayıtları tek merkezi kütüphanededir; adresi Ortak Bilgiler › Marka Varlıkları Klasörü'ndedir."),
     o("versioned", "Şablon sürümü ve değişiklik notu", "Şablon değişince sürüm numarası ve not.", "Şablon sistemi kullanan markalarda.", "“Gönderi şablonu v1.3 — CTA düğmesi büyütüldü”.", "Şablonlar sürüm numarası taşır; her değişiklik kısa notla kaydedilir ve eski sürüm kullanımdan kaldırılır."),
     o("deprecate", "Eski varlıklar kaldırılır", "Eski logo, renk ve şablonlar arşive taşınır.", "Kimlik güncellemesinden sonra.", "Eski logo “arşiv” klasöründe.", "Kullanımdan kalkan logo, renk ve şablonlar aktif kütüphaneden çıkarılıp arşivlenir."),
-    o("archive", "Yayımlanan kreatif arşivi", "Yayımlanan kreatifler kaynak dosyası ve yayın tarihiyle saklanır.", "Her marka için önerilir.", "Ay / kampanya klasörlerinde kaynak + çıktı.", "Yayımlanan her kreatif kaynak dosyası, çıktısı ve yayın tarihiyle arşivlenir (adlandırma Pazarlama › Teslim Dosyası Adlandırma'ya göre)."),
+    o("archive", "Yayımlanan kreatif arşivi", "Yayımlanan kreatifler kaynak dosyası ve yayın tarihiyle saklanır.", "Her marka için önerilir.", "Ay / kampanya klasörlerinde kaynak + çıktı.", "Yayımlanan her kreatif kaynak dosyası, çıktısı ve yayın tarihiyle arşivlenir (adlandırma Tasarım Teslim Standardı › Teslim Dosyası Adlandırma'ya göre)."),
     o("access", "Rol bazlı erişim", "Ajans ve serbest tasarımcı erişimi iş süresince; iş bitince kapatılır.", "Dış ekiple çalışan markalarda.", "Ajans hesabı proje bitince kaldırılır.", "Kütüphane ve şablon erişimi rol bazlıdır; dış ekiplerin erişimi iş bitince kapatılır.")]},
   {"id": "kt_qa", "label": "Yayın Öncesi Kreatif Kontrol Listesi", "en": "Pre-publish Creative Checklist", "type": "multiselect",
    "explanation": "Her kreatifin yayından ya da baskıdan önce geçeceği kontroller.",
@@ -921,10 +923,14 @@ SECTIONS.append({
     o("agency_pack", "Ajans / tasarımcı teslim paketi", "Kılavuz, logo paketi, fontlar (lisansa uygun), şablonlar ve renk ayarı.", "Dış ekiple çalışan markalarda.", "Tek zip: kılavuz + varlıklar.", "Dış ekiplere kılavuz, logo paketi, renk ayarı ve şablonlar tek paket olarak verilir; font dosyaları yalnız lisans izin veriyorsa paylaşılır.")]}]})
 
 
+# Pazarlama'dan taşınan bölümler: [bölüm, hangi kt_ bölümünden sonra]. Karar kimlikleri ve kayıtlı seçimler değişmez.
+MOVE = [["mk_video", "kt_motion"], ["mk_production", "kt_print"], ["mk_creative", "mk_production"]]
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit("kullanım: kaynak.py <çıktı.json>")
-    out = {"version": "1.0", "group": GROUP, "agents": AGENTS, "sections": SECTIONS}
+    out = {"version": "1.1", "group": GROUP, "agents": AGENTS, "sections": SECTIONS, "move": MOVE}
     json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     nf = sum(len(s["fields"]) for s in SECTIONS)
     print(f"tamam: {len(SECTIONS)} bölüm, {nf} karar")
