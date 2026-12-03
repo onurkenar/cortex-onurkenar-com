@@ -17189,6 +17189,42 @@
       {
        "value": "Review",
        "label": "Review"
+      },
+      {
+       "value": "ProductGroup",
+       "label": "ProductGroup"
+      },
+      {
+       "value": "ShippingService",
+       "label": "ShippingService"
+      },
+      {
+       "value": "MemberProgram",
+       "label": "MemberProgram"
+      },
+      {
+       "value": "Recipe",
+       "label": "Recipe"
+      },
+      {
+       "value": "Movie",
+       "label": "Movie"
+      },
+      {
+       "value": "EmployerAggregateRating",
+       "label": "EmployerAggregateRating"
+      },
+      {
+       "value": "PaywalledContent",
+       "label": "PaywalledContent"
+      },
+      {
+       "value": "Speakable",
+       "label": "Speakable"
+      },
+      {
+       "value": "Quiz",
+       "label": "Quiz"
       }
      ]
     }
@@ -22798,7 +22834,8 @@
   "parca_z_q7.py",
   "parca_z_q8.py",
   "parca_z_q9.py",
-  "parca_z_r13.py"
+  "parca_z_r13.py",
+  "parca_z_r14.py"
  ],
  "field_set": [
   {
@@ -23737,6 +23774,64 @@
       "example": "Bir sağlık danışmanlığı portalında hasta “mavi kedi sabah kahvesi” gibi uzun bir parola cümlesi belirler."
      }
     ]
+   }
+  },
+  {
+   "field": "schema_format",
+   "set": {
+    "rule": "Yapısal veri formatı: {label}.",
+    "options": [
+     {
+      "value": "JSON-LD",
+      "label": "JSON-LD",
+      "rule": "JSON-LD kullanılacaktır.",
+      "scenario": "Yeni kurulan hemen her sitede, özellikle sayfa şablonları sık değişen bir e-ticaret ya da haber projesinde.",
+      "example": "Restoran sayfasının kodunda adres, açılış saatleri ve menü bağlantısı tek bir veri bloğunda durur; tasarım yenilense de bu blok etkilenmez.",
+      "explanation": "Yapısal verinin sayfa içeriğinden ayrı, tek bir kod bloğu olarak eklenmesidir. Google'ın önerdiği formattır; tasarım değişse bile bozulmaz ve bakımı kolaydır. Bloktaki bilgiler sayfada görünen içerikle tutarlı tutulmalıdır.",
+      "ruleDetail": "Yapısal veri sunucu tarafında üretilen <script type=\"application/ld+json\"> bloklarıyla verilir (Google'ın önerdiği biçim); bloklar ilk HTML yanıtında bulunur, sayfada görünen bilgiyle birebir aynıdır, türler @id ile birbirine bağlanır (Yapısal Verinin Üretimi ve Denetimi kararı). Aynı sayfada aynı varlık hem JSON-LD hem Microdata ile tekrar işaretlenmez."
+     },
+     {
+      "value": "Microdata",
+      "label": "Microdata",
+      "rule": "Microdata kullanılacaktır.",
+      "scenario": "Eski bir sitenin şablonlarında bu işaretlemeler zaten varsa ve yeniden yapılandırma için bütçe ayrılmıyorsa.",
+      "example": "Ürün adının ve fiyatının yazdığı satırların kodunda, bunun ürün adı, bunun fiyat olduğunu belirten ek etiketler bulunur.",
+      "explanation": "Yapısal verinin sayfadaki görünür metinlerin etiketlerine tek tek işlenmesidir. Veri ile görünen içerik aynı yerde durduğu için tutarlılık kendiliğinden sağlanır. Tasarım değiştikçe işaretlemeler kolayca bozulabilir ve bakımı zordur.",
+      "ruleDetail": "Yapısal veri HTML öğelerine itemscope, itemtype ve itemprop öznitelikleriyle işlenir; şablon değiştiğinde işaretleme de birlikte güncellenir ve her şablon değişikliğinden sonra Zengin Sonuç Testi'yle denetlenir. Aynı varlık ayrıca JSON-LD ile tekrar işaretlenmez; yeni şablonlarda JSON-LD'ye geçiş değerlendirilir."
+     },
+     {
+      "value": "RDFa",
+      "label": "RDFa",
+      "rule": "RDFa kullanılacaktır.",
+      "scenario": "Bir üniversite kütüphanesi ya da kamu veri portalı, kayıtlarını başka kurumların veri sistemleriyle uyumlu yayınlamak istiyorsa.",
+      "example": "Arşivdeki her kitabın yazar, yayın yılı ve konu bilgisi, sayfadaki metinlerin etiketlerine standart sözlük terimleriyle işlenir.",
+      "explanation": "Yapısal veriyi Microdata'ya benzer şekilde HTML etiketlerinin içine işleyen, anlamsal web standartlarına dayalı bir yöntemdir. Kütüphane ve kamu arşivi gibi bağlantılı veri projelerinde kullanılır. Genel siteler için kurulumu ve bakımı daha zordur.",
+      "ruleDetail": "Yapısal veri HTML öğelerine vocab, typeof ve property öznitelikleriyle (schema.org sözlüğü) işlenir; bağlantılı veri sözlükleri gerekiyorsa prefix ile eklenir. Her şablon değişikliğinden sonra Zengin Sonuç Testi'yle denetlenir; aynı varlık başka biçimle tekrar işaretlenmez."
+     },
+     {
+      "value": "None",
+      "label": "Yok",
+      "rule": "Yok kullanılacaktır.",
+      "explanation": "Sayfalara yapılandırılmış veri (schema.org) eklenmez. Arama motorları ve AI aramaları içeriği yalnızca sayfa metninden yorumlar; yıldız puanı, breadcrumb veya ürün bilgisi gibi zengin sonuç gösterimleri beklenmemelidir.",
+      "scenario": "Arama görünürlüğünün önemsiz olduğu, girişle çalışan bir iç sistem ya da kısa ömürlü bir test sayfası için.",
+      "example": "Sayfaların kodunda yapısal veri bloğu bulunmaz; arama motoru şirket adını ve adresini yalnız sayfadaki metinden çıkarmaya çalışır.",
+      "ruleDetail": "Sayfalara yapısal veri (JSON-LD, Microdata, RDFa) eklenmez; Schema Türleri kararında seçim yapılmaz. Zengin sonuç (ürün, değerlendirme, sayfa yolu, etkinlik …) ve yapay zekâ aramalarında yapısal veriye dayalı doğru tanıtım beklenmez."
+     }
+    ],
+    "recommend": {
+     "field": "seo_level",
+     "map": {
+      "Advanced": [
+       "JSON-LD"
+      ],
+      "Standard": [
+       "JSON-LD"
+      ],
+      "Basic": [
+       "JSON-LD"
+      ]
+     }
+    }
    }
   }
  ]

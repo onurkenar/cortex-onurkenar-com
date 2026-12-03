@@ -579,3 +579,34 @@ function doms(){let t=String(state.oc_domains||"");return t.split(/\n/).map(l=>l
  return W});
 window.H13={check,rows};
 })();
+/* ---- Yapısal veri (2026-12-03; veri: docs/v3-moduller/parca_z_r14.py ve docs/schema/kaynak.py). Çelişki: Yapısal Veri Formatı "Yok"
+   ama Schema Türleri'nde tür seçili. Uyumsuzluk: Sayfa Türü — Schema Eşlemesi'nde Schema Türleri'nde seçilmemiş tür ya da Sayfa
+   Türleri listesinde olmayan sayfa türü. Eksik bilgi: Organization / yerel işletme türleri seçili ama Ortak Bilgiler'de şemaya
+   yazılacak bilgi boş. Eşleme tablosunun sayfa kutularına Sayfa Türleri listesinden öneri (datalist). Değer değiştirilmez. */
+(function(){
+if(window.S14_CORE)return;window.S14_CORE=1;
+const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},filled=id=>{let f=FI[id];return !!f&&isset(f)};
+const sel=()=>on("schema_types")&&Array.isArray(state.schema_types)?state.schema_types:[];
+const lbl=id=>(FI[id]||{}).label||id;
+function mapRows(){let f=FI.schema_page_map;if(!f||!shown(f)||!window.FT)return [];return FT.rxRows(f)}
+function pages(){return window.G4?G4.pageTypes():[]}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],U="Uyumsuzluk",T=sel();
+ if(on("schema_format")&&state.schema_format==="None"&&T.length)W.push({id:"schema_format",flag:"schema_types",k:"Çelişki",t:"Format “Yok” ama tür seçili",m:"Yapısal Veri Formatı “Yok”, Schema Türleri'nde ise "+T.length+" tür seçili. Ya formatı JSON-LD yapın ya da tür seçimini kaldırın."});
+ let R=mapRows();if(R.length){let out=[...new Set(R.flatMap(r=>Array.isArray(r.types)?r.types:[]).filter(v=>!T.includes(v)))];
+  if(out.length)W.push({id:"schema_page_map",flag:"schema_types",k:U,t:"Eşlemede seçilmemiş tür",m:"Sayfa Türü — Schema Eşlemesi'nde kullanılan ama Schema Türleri'nde seçilmemiş tür: "+out.join(", ")+"."});
+  let P=pages(),usr=filled("page_types");if(usr){let bad=[...new Set(R.map(r=>String(r.page||"").trim()).filter(p=>p&&!P.includes(p)))];
+   if(bad.length)W.push({id:"schema_page_map",flag:"page_types",k:U,t:"Sayfa türü listede yok",m:"Eşlemedeki şu sayfa türleri Proje › Sayfa Türleri listesinde yok: "+bad.join(", ")+". Adı listedekiyle aynı yazın ya da listeye ekleyin."})}}
+ if(T.includes("Organization")){let m=["mk_brand_name","oc_legal_name","oc_logo","domain_name","mk_accounts"].filter(x=>!filled(x));
+  if(m.length)W.push({id:"schema_types",flag:m[0],k:"Eksik bilgi",t:"Organization bilgisi eksik",m:"Organization yapısal verisi Ortak Bilgiler'den üretilir; boş olanlar: "+m.map(lbl).join(", ")+"."})}
+ let lb=["LocalBusiness","ShoppingCenter","RealEstateAgent"].filter(v=>T.includes(v));
+ if(lb.length){let m=["oc_address","oc_phone","oc_hours","oc_geo"].filter(x=>!filled(x));
+  if(m.length)W.push({id:"schema_types",flag:m[0],k:"Eksik bilgi",t:"Yerel işletme bilgisi eksik",m:lb.join(", ")+" yapısal verisi Ortak Bilgiler'den üretilir (adres, telefon, çalışma saatleri, koordinat); boş olanlar: "+m.map(lbl).join(", ")+"."})}
+ return W});
+function deco(){try{let el=document.querySelector('.field[data-field-id="schema_page_map"]');if(!el)return;
+ let dl=document.getElementById("s14Pages");if(!dl){dl=document.createElement("datalist");dl.id="s14Pages";document.body.appendChild(dl)}
+ dl.innerHTML=pages().map(p=>`<option value="${E(p)}"></option>`).join("");
+ el.querySelectorAll('input.control').forEach(i=>{if(/Sayfa türü/i.test(i.getAttribute("aria-label")||"")||i.placeholder==="ör. İlan detayı")i.setAttribute("list","s14Pages")})}catch(e){}}
+const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);deco();return r};
+if(typeof refreshField==="function"){const _rfi=refreshField;refreshField=function(){let r=_rfi.apply(this,arguments);deco();return r}}
+window.S14={pages,mapRows};
+})();

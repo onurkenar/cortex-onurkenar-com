@@ -27,6 +27,12 @@ Doğrulanan kaynaklar (2026-11-29):
   Offer (businessFunction, availability, itemCondition, validThrough), OfferItemCondition (New / Used / Refurbished /
   Damaged), JobPosting (datePosted, validThrough, hiringOrganization, jobLocationType, applicantLocationRequirements,
   employmentType, baseSalary).
+
+Güncelleme (2026-12-03, kullanıcı isteği: "cortex te seo alanında yapısal veri ile ilgili alanlar var mı" → "evet hepsini yap"):
+Google yapısal veri galerisinde (2026-10-16) olup listede olmayan dokuz tür sona eklendi — ProductGroup, ShippingService,
+MemberProgram, Recipe, Movie, EmployerAggregateRating, ücretli içerik (isAccessibleForFree), Speakable (beta), Quiz; tür sayfaları
+2026-09-08: sadakat programı yalnız AU / BR / CA / FR / DE / MX / UK / US, Speakable yalnız ABD ve İngilizce, eğitim soru-cevap
+yalnız İngilizce / Portekizce / Vietnamca ve İspanyolca (Meksika), film karuseli yalnız mobil.
 """
 import json
 import os
@@ -177,6 +183,52 @@ TYPES = [
       'Ürün, kurs ya da ilan sayfalarında kullanıcı yorumları olan siteler.',
       'Bir kurs sayfasındaki öğrenci yorumu Review olarak author, reviewRating ve reviewBody ile işaretlenir.',
       'Review yalnız sayfada görünen gerçek değerlendirmelerde author, reviewRating, reviewBody ve datePublished ile kullanılır; işletmenin kendisi hakkındaki değerlendirmeler zengin sonuç için işaretlenmez, sahte ya da teşvikli yorum yazılmaz.'),
+    # ---- 2026-12-03: Google yapısal veri galerisinde olup listede olmayan türler (galeri 2026-10-16, tür sayfaları 2026-09-08)
+    o('ProductGroup', 'ProductGroup (ürün varyantları)',
+      'Renk, beden, malzeme gibi farklarla satılan ürün çeşitlerini tek ürün grubu altında toplar; Google satıcı listesinde varyant bilgisini gösterebilir.',
+      'Aynı ürünü birden çok renk, beden ya da kapasiteyle satan e-ticaret ve pazar yeri siteleri.',
+      '"Yün kışlık mont" ProductGroup olarak tanımlanır; yeşil-S, yeşil-M, mavi-L çeşitlerinin her biri ayrı Product olarak hasVariant ile bağlanır.',
+      'ProductGroup ürün grubunda name, productGroupID, variesBy (ör. https://schema.org/color, https://schema.org/size) ve hasVariant ile kullanılır; her çeşit kendi Offer\'ı (fiyat, stok) olan ayrı Product\'tır ve adı çeşidi belirtecek kadar ayrıntılıdır (ör. "Yün kışlık mont – yeşil, S"); ortak özellikler (brand, description) grupta bir kez yazılır.'),
+    o('ShippingService', 'ShippingService (kargo politikası)',
+      'Mağazanın standart kargo politikasını (ücret, teslim süresi, gönderilen bölgeler) kurum düzeyinde bir kez tanımlar; ürün başına tekrar yazmak gerekmez.',
+      'Kargo ücreti ve teslim süresi sabit kurallara bağlı olan e-ticaret siteleri.',
+      'Organization altında "Standart kargo — 1.000 TL üstü ücretsiz, 2–4 iş günü, Türkiye geneli" tek bir ShippingService olarak yazılır.',
+      'ShippingService Organization (ya da OnlineStore) altında hasShippingService ile, shippingConditions (ücret — shippingRate, teslim süresi, bölge — shippingDestination, sepet tutarı / ağırlık koşulları) ile tanımlanır; yalnız bir ürüne özel farklı kargo için Offer altında OfferShippingDetails kullanılır. Bilgiler sitedeki kargo sayfasıyla aynıdır.'),
+    o('MemberProgram', 'MemberProgram (sadakat programı)',
+      'Mağazanın üyelik / sadakat programını, kademelerini ve üyelere özel fiyatı tanımlar. Google bu bilgiyi şimdilik yalnız Avustralya, Brezilya, Kanada, Fransa, Almanya, Meksika, Birleşik Krallık ve ABD\'de gösteriyor (Türkiye yok).',
+      'Üyelere özel fiyat ya da puan veren ve yurt dışına satış yapan e-ticaret siteleri.',
+      'Organization altında "Gold Üyelik" programı MemberProgram, kademeleri MemberProgramTier olarak yazılır; üye fiyatı Offer\'da validForMemberTier ile belirtilir.',
+      'MemberProgram Organization ya da OnlineStore altında hasMemberProgram ile name, description ve hasTiers (MemberProgramTier) ile tanımlanır; üye fiyatı Offer > priceSpecification içinde validForMemberTier ile verilir. Google bu bilgiyi Türkiye\'de göstermediği için zengin sonuç sözü verilmez.'),
+    o('Recipe', 'Recipe (tarif)',
+      'Yemek tarifini malzemeleri, süresi, kalorisi ve adımlarıyla tanımlar; Google tarif zengin sonucu ve tarif karuselinde gösterebilir.',
+      'Yemek blogları, restoran ve gıda markalarının tarif sayfaları.',
+      '"Fırında mercimek köftesi" tarifi Recipe olarak görsel, hazırlık / pişirme süresi, malzemeler ve adımlarla işaretlenir.',
+      'Recipe tarif sayfasında name ve image (zorunlu) ile, recipeIngredient, recipeInstructions (HowToStep), prepTime / cookTime / totalTime (ISO 8601 süre), recipeYield, nutrition, author ve aggregateRating ile kullanılır; yalnız sayfada görünen tarif işaretlenir.'),
+    o('Movie', 'Movie (film)',
+      'Film listesi sayfalarında filmleri adı, yönetmeni ve görseliyle tanımlar; Google film karuselini yalnız mobilde gösteriyor.',
+      'Film eleştirisi, sinema, platform ya da "en iyi filmler" listesi yayımlayan siteler.',
+      '"2026\'nın en iyi 10 filmi" sayfası ItemList içinde her film için Movie (name, image, director) ile işaretlenir.',
+      'Movie liste sayfasında ItemList (Carousel) içinde name ve image (zorunlu, 6:9 oran) ile, director, dateCreated, review / aggregateRating ile kullanılır; film karuseli yalnız mobilde gösterilir.'),
+    o('EmployerAggregateRating', 'EmployerAggregateRating (işveren puanı)',
+      'Bir işveren hakkında çok sayıda kullanıcının verdiği puanın ortalamasını tanımlar; Google iş arama deneyiminde gösterir (iş arama deneyimi Türkiye\'de açık değil).',
+      'Çalışanların işverenleri puanladığı kariyer ve iş ilanı platformları.',
+      'Bir şirketin profil sayfasında "4,2 / 5 — 318 değerlendirme" EmployerAggregateRating olarak itemReviewed (Organization) ile işaretlenir.',
+      'EmployerAggregateRating yalnız başka kurumlar hakkında kullanıcı değerlendirmesi toplayan sitelerde itemReviewed (Organization), ratingValue, ratingCount ya da reviewCount, bestRating / worstRating ile kullanılır; şirketin kendi sitesinde kendisi için kullanılmaz. Google iş arama deneyimi Türkiye\'de açık olmadığı için zengin sonuç sözü verilmez.'),
+    o('PaywalledContent', 'Ücretli / abonelikli içerik (isAccessibleForFree)',
+      'Aboneliğe ya da kayda bağlı içeriğin hangi bölümünün ücretli olduğunu belirtir; Google\'ın bunu gizleme (cloaking) sanmasını önler.',
+      'Haber, dergi, rapor ya da eğitim içeriğinin bir kısmını abonelere açan siteler.',
+      'Makalenin ilk iki paragrafı herkese açık, kalanı abonelere: NewsArticle\'da isAccessibleForFree false ve hasPart ile .paywall bölümü işaretlenir.',
+      'Ücretli ya da kayıt gerektiren içerikte Article / NewsArticle (ya da CreativeWork) üzerinde isAccessibleForFree: false yazılır; ücretli bölüm hasPart > WebPageElement (isAccessibleForFree: false, cssSelector: ".paywall") ile gösterilir; cssSelector sınıfı sayfadaki ücretli bölümle aynıdır. Googlebot\'a gösterilen içerik ile aboneye gösterilen aynı olur.'),
+    o('Speakable', 'Speakable (sesli okuma — beta)',
+      'Haber sayfasının sesli asistanlarca okunacak bölümünü belirtir. Google\'da beta; yalnız ABD\'de, Google Home cihazları İngilizce ayarlı kullanıcılar ve İngilizce yayın yapan yayıncılar için.',
+      'İngilizce haber yayımlayan ve ABD kitlesine hitap eden yayıncılar.',
+      'İngilizce haber sayfasında başlık ve özet speakable > SpeakableSpecification ile cssSelector olarak işaretlenir.',
+      'Speakable yalnız haber içeriğinde WebPage / Article üzerinde speakable > SpeakableSpecification (cssSelector ya da xPath) ile, sesli okunmaya uygun kısa bölümler (başlık, özet) için kullanılır; Google\'da beta ve yalnız ABD / İngilizce olduğu için Türkçe sitede zengin sonuç sözü verilmez.'),
+    o('Quiz', 'Quiz (eğitim soru-cevap kartları)',
+      'Bilgi kartı (flashcard) sayfalarındaki eğitim sorularını ve yanıtlarını tanımlar. Google eğitim soru-cevap karuselini yalnız İngilizce, Portekizce, Vietnamca (tüm bölgeler) ve İspanyolca (Meksika) aramalarda gösteriyor; Türkçe yok.',
+      'Öğrencilere yönelik soru bankası ya da bilgi kartı sunan eğitim siteleri.',
+      'Bir biyoloji bilgi kartı sayfası Quiz olarak, her kart hasPart > Question (name) ve acceptedAnswer ile işaretlenir.',
+      'Quiz bilgi kartı sayfalarında hasPart > Question (zorunlu) ile, her soruda name ve acceptedAnswer (Answer > text), about ve educationalLevel ile kullanılır; tek soru ve kullanıcı yanıtlı sayfalarda QAPage kullanılır. Google bu görünümü Türkçe aramalarda göstermediği için zengin sonuç sözü verilmez.'),
 
 ]
 
@@ -198,7 +250,7 @@ TYPES_FIELD = {
             'Portal': ['Organization', 'WebSite', 'BreadcrumbList', 'ProfilePage'],
             'Community': ['WebSite', 'DiscussionForumPosting', 'QAPage', 'ProfilePage'],
             'Marketplace': ['Organization', 'WebSite', 'BreadcrumbList', 'Product', 'ItemList', 'ProfilePage', 'AggregateRating'],
-            'E-commerce': ['Organization', 'WebSite', 'BreadcrumbList', 'Product', 'ItemList', 'MerchantReturnPolicy'],
+            'E-commerce': ['Organization', 'WebSite', 'BreadcrumbList', 'Product', 'ItemList', 'MerchantReturnPolicy', 'ProductGroup', 'ShippingService'],
             'B2B Platform': ['Organization', 'WebSite', 'BreadcrumbList', 'Product', 'Service'],
             'Booking': ['Organization', 'WebSite', 'LocalBusiness', 'Service'],
             'Classifieds': ['Organization', 'WebSite', 'BreadcrumbList', 'ItemList', 'Product', 'ProfilePage'],
@@ -211,8 +263,8 @@ TYPES_FIELD = {
             'Other': ['Organization', 'WebSite', 'BreadcrumbList'],
         }},
         {'field': 'modules_extra', 'map': {
-            'ecommerce': ['Product', 'ItemList', 'MerchantReturnPolicy', 'AggregateRating'],
-            'marketplace': ['Product', 'ItemList', 'ProfilePage', 'AggregateRating'],
+            'ecommerce': ['Product', 'ItemList', 'MerchantReturnPolicy', 'AggregateRating', 'ProductGroup', 'ShippingService'],
+            'marketplace': ['Product', 'ItemList', 'ProfilePage', 'AggregateRating', 'ProductGroup'],
             'booking': ['LocalBusiness', 'Service'],
             'lms': ['Course', 'VideoObject'],
             'community': ['DiscussionForumPosting', 'ProfilePage'],
@@ -235,11 +287,11 @@ TYPES_FIELD = {
 # Seçenek listesinde grup süzgeçleri (arayüz: DATA.optGroups; "Kararlarınıza uygun" süzgecini arayüz kendisi ekler).
 GROUPS = {
     'temel': ['Site geneli', ['Organization', 'WebSite', 'WebPage', 'CollectionPage', 'BreadcrumbList', 'ImageObject']],
-    'icerik': ['İçerik ve topluluk', ['Article', 'NewsArticle', 'BlogPosting', 'Person', 'ProfilePage', 'VideoObject', 'FAQPage', 'QAPage', 'DiscussionForumPosting', 'Dataset', 'Review']],
-    'ticaret': ['Ürün, hizmet ve mağaza', ['Product', 'Service', 'ItemList', 'AggregateRating', 'MerchantReturnPolicy', 'SoftwareApplication']],
-    'ilan': ['İlan platformu', ['ItemList', 'Product', 'Service', 'RealEstateListing', 'Accommodation', 'Car', 'JobPosting', 'ProfilePage', 'AggregateRating', 'RealEstateAgent', 'Place', 'CollectionPage']],
+    'icerik': ['İçerik ve topluluk', ['Article', 'NewsArticle', 'BlogPosting', 'Person', 'ProfilePage', 'VideoObject', 'FAQPage', 'QAPage', 'DiscussionForumPosting', 'Dataset', 'Review', 'Recipe', 'Movie', 'PaywalledContent', 'Speakable']],
+    'ticaret': ['Ürün, hizmet ve mağaza', ['Product', 'ProductGroup', 'Service', 'ItemList', 'AggregateRating', 'MerchantReturnPolicy', 'ShippingService', 'MemberProgram', 'SoftwareApplication']],
+    'ilan': ['İlan platformu', ['ItemList', 'Product', 'Service', 'RealEstateListing', 'Accommodation', 'Car', 'JobPosting', 'EmployerAggregateRating', 'ProfilePage', 'AggregateRating', 'RealEstateAgent', 'Place', 'CollectionPage']],
     'yerel': ['Yerel işletme ve konaklama', ['LocalBusiness', 'RealEstateAgent', 'ShoppingCenter', 'Place', 'Accommodation', 'VacationRental']],
-    'egitim': ['Eğitim ve etkinlik', ['Course', 'CourseInstance', 'Event', 'VideoObject']],
+    'egitim': ['Eğitim ve etkinlik', ['Course', 'CourseInstance', 'Quiz', 'Event', 'VideoObject']],
 }
 
 LISTING_ON = ['ItemList', 'RealEstateListing', 'Accommodation', 'Car', 'JobPosting', 'VacationRental']
@@ -386,13 +438,18 @@ GUIDE = {
         {'title': 'schema.org: RealEstateListing', 'url': 'https://schema.org/RealEstateListing', 'note': 'Emlak ilanı sayfası türü: datePosted, leaseLength; taşınmaz Accommodation, fiyat Offer ile verilir.'},
         {'title': 'schema.org: Accommodation', 'url': 'https://schema.org/Accommodation', 'note': 'Taşınmazın özellikleri: floorSize, numberOfRooms, numberOfBedrooms, numberOfBathroomsTotal, yearBuilt, amenityFeature.'},
         {'title': 'schema.org: Car', 'url': 'https://schema.org/Car', 'note': 'Taşıt ilanı özellikleri: vehicleModelDate, mileageFromOdometer, fuelType, vehicleTransmission, bodyType, vehicleIdentificationNumber.'},
+        {'title': 'Google: Ürün varyantları (ProductGroup)', 'url': 'https://developers.google.com/search/docs/appearance/structured-data/product-variants?hl=tr', 'note': 'variesBy, hasVariant, productGroupID; çeşit adları ayrıntılı (2026-09-08).'},
+        {'title': 'Google: Kargo politikası (ShippingService)', 'url': 'https://developers.google.com/search/docs/appearance/structured-data/shipping-policy?hl=tr', 'note': 'Kurum düzeyinde hasShippingService; ürüne özel kargo OfferShippingDetails ile.'},
+        {'title': 'Google: Sadakat programı (MemberProgram)', 'url': 'https://developers.google.com/search/docs/appearance/structured-data/loyalty-program?hl=tr', 'note': 'Görünüm yalnız AU, BR, CA, FR, DE, MX, UK ve US’de (Türkiye yok).'},
+        {'title': 'Google: Ücretli ve abonelikli içerik', 'url': 'https://developers.google.com/search/docs/appearance/structured-data/paywalled-content?hl=tr', 'note': 'isAccessibleForFree ve hasPart > cssSelector ile ücretli bölüm.'},
+        {'title': 'Google: Tarif (Recipe)', 'url': 'https://developers.google.com/search/docs/appearance/structured-data/recipe?hl=tr', 'note': 'Zorunlu name ve image; süreler ISO 8601.'},
         {'title': 'schema.org: OfferItemCondition', 'url': 'https://schema.org/OfferItemCondition', 'note': 'Ürün durumu değerleri: NewCondition, UsedCondition, RefurbishedCondition, DamagedCondition.'},
     ],
 }
 
 RECURRING = {'schema_ops|gsc_monitor': '1m'}
 
-OUT = {'version': '2026-11-29', 'types': TYPES, 'typesField': TYPES_FIELD, 'groups': {'schema_types': GROUPS},
+OUT = {'version': '2026-12-03', 'types': TYPES, 'typesField': TYPES_FIELD, 'groups': {'schema_types': GROUPS},
        'fields': FIELDS, 'guide': GUIDE}
 
 if __name__ == '__main__':
