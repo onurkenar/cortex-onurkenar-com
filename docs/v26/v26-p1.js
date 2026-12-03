@@ -679,3 +679,22 @@ const ID="etbis_policy",FB="Ortak Bilgiler › Firma Bilgileri",
  if(has(ID,"display")&&has(ID,"register")&&tax("etbis_date")&&!tax("etbis_url"))W.push({id:ID,flag:"oc_tax_ids",k:E,t:"ETBİS doğrulama bağlantısı yok",m:"Sitede ETBİS kaydının gösterimi seçili ve kayıt tarihi girilmiş ama "+FB+" › ETBİS kayıt / doğrulama bağlantısı boş. Bakanlık kayıt sonunda bir doğrulama bağlantısı vermediyse bu seçeneği kaldırın."});
  return W});
 })();
+/* ---- Meta açıklama kuralları (2026-12-03; veri: docs/v3-moduller/parca_z_r18.py). Uyumsuzluk: SEO Standardı her sayfada meta
+   açıklama istiyor ama Meta Açıklama Kuralları "uygulanmayacak". Öneri: şablonla üretilen çok sayfalı modül ya da proje türü var ama
+   programatik üretim seçilmemiş; çok dilli ama dil sürümü seçeneği yok; Blog › Yapay Zekâ Kullanımı destekli / serbest ama yapay zekâ
+   metninin gözden geçirilmesi seçilmemiş. */
+(function(){
+if(window.M18_CORE)return;window.M18_CORE=1;
+const ID="meta_desc_rules",on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=state[id];return Array.isArray(x)?x.includes(v):x===v},
+ TPL_PT={"E-commerce":"E-ticaret","Marketplace":"Pazar yeri","Classifieds":"İlan","Directory":"Rehber","Booking":"Rezervasyon","Event":"Etkinlik","LMS":"Eğitim platformu"},
+ TPL_MX={ecommerce:"e-ticaret",marketplace:"pazar yeri",listings:"ilan",booking:"rezervasyon",events:"etkinlik",lms:"eğitim",career:"kariyer"};
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],f=FI[ID];if(!f||!shown(f)||!isset(f))return W;
+ const lv=on("seo_level")?state.seo_level:"";
+ if(has(ID,"none")){if(lv&&lv!=="Disabled")W.push({id:ID,flag:"seo_level",k:"Uyumsuzluk",t:"Meta açıklama kuralı yok",m:"SEO Standardı ("+((FI.seo_level.options.find(o=>o.value===lv)||{}).label||lv)+") her herkese açık sayfada benzersiz meta açıklama istiyor ama Meta Açıklama Kuralları'nda “uygulanmayacak” seçili."});return W}
+ let why=[];if(on("project_type")&&TPL_PT[state.project_type])why.push("Proje Türü: "+TPL_PT[state.project_type]);
+ let mx=Array.isArray(state.modules_extra)&&on("modules_extra")?state.modules_extra.filter(v=>TPL_MX[v]).map(v=>TPL_MX[v]):[];if(mx.length)why.push("Ek Modüller: "+mx.join(", "));
+ if(why.length&&!has(ID,"template"))W.push({id:ID,flag:why[0].startsWith("Proje")?"project_type":"modules_extra",k:"Öneri",t:"Şablonla üretim kuralı yok",m:"Projede veritabanından üretilen çok sayıda sayfa var ("+why.join("; ")+"); bu sayfaların açıklaması elle yazılamaz. “Şablonlu sayfalarda programatik üretim” seçilmezse açıklamasız ya da birbirinin aynı açıklamalı sayfalar çıkar."});
+ if(on("locales")&&["Multi Language","Locale Ready"].includes(state.locales)&&!has(ID,"i18n"))W.push({id:ID,flag:"locales",k:"Öneri",t:"Dil sürümü kuralı yok",m:"Site çok dilli ya da dile hazır; her dil sürümünün açıklamasının o dilde yazılması için “Dil sürümleri” seçeneğini ekleyin."});
+ if(on("mk_ai_content")&&["assisted","free"].includes(state.mk_ai_content)&&!has(ID,"ai_review"))W.push({id:ID,flag:"mk_ai_content",k:"Öneri",t:"Yapay zekâ metni denetlenmiyor",m:"Pazarlama › Blog Yazı Standardı › Yapay Zekâ Kullanımı'nda yapay zekâ kullanımı açık; yapay zekâyla yazılan açıklamaların yayından önce editörce okunması için “Yapay zekâ metni gözden geçirilir” seçeneğini ekleyin."});
+ return W});
+})();

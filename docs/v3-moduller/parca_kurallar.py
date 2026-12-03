@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Proje Geneli Kurallar — G2 (2026-12-01, kullanıcının "Cortex Geliştirme Talimatı" dokümanı, OfisAra spesifikasyonu
-analizinden; doküman fazlar hâlinde uygulanıyor, sıra dokümanın 6. bölümü: G11 → G1 → G2 + G2a → …).
+"""Proje Geneli Kurallar — G2 (2026-12-01, kullanıcının "Cortex Geliştirme Talimatı" dokümanı, örnek bir proje
+şartnamesinin analizinden; doküman fazlar hâlinde uygulanıyor, sıra dokümanın 6. bölümü: G11 → G1 → G2 + G2a → …).
 Bölüm global_rules (Başlangıç grubu, Proje bölümünden sonra), alan öneki gr_. Bayraklar başka kararlarda seçenek gizler,
 kilitler, kurala cümle ekler ya da çelişki uyarısı üretir — bu davranış veri değil, arayüz bloğudur:
 docs/v26/v26-global-rules.{js,css} → docs/v26/proje_kurallari_ekle.py.

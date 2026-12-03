@@ -112,7 +112,7 @@ CMS_PUBLISHING = {
           'Kampanya, duyuru, etkinlik ve süreli teklif sayfaları.', 'Black Friday sayfası 28 Kasım 00:00\'da açılır, 1 Aralık 00:00\'da kapanır ve adresi ana kampanya sayfasına yönlenir.',
           'Zamanlama sunucu saatine değil Türkiye saat dilimine (Europe/Istanbul) göre girilir, UTC saklanır; zamanlanmış işi arka plan işi çalıştırır (bkz. Arka Plan İşleri), kaçan iş bir sonraki çalışmada telafi edilir. Yayından kalkan sayfa için yönlendirme ya da 410 kararı zorunludur. WordPress\'te ileri tarihli yayın yerleşiktir ama WP-Cron ziyaretle tetiklendiği için sunucu cron\'una bağlanır; otomatik yayından kaldırma eklenti ister.'),
         o('calendar', 'Yayın takvimi', 'Planlanan ve yayınlanan içerikler takvim görünümünde izlenir; tarih sürükle-bırakla değiştirilir.',
-          'Düzenli blog, haber ve kampanya yayını yapan ekipler.', 'Panelde aylık takvimde 14 Kasım "Blog: KVKK rehberi (planlandı)", 18 Kasım "Kampanya sayfası (taslak)" görünür.',
+          'Düzenli blog, haber ve kampanya yayını yapan ekipler.', 'Panelde aylık takvimde 14 Kasım "Blog: Ürün kullanım rehberi (planlandı)", 18 Kasım "Kampanya sayfası (taslak)" görünür.',
           'Takvim yalnız kullanıcının yetkili olduğu içerikleri gösterir; takvimde tarih değiştirmek zamanlama kuralından ve yetki denetiminden geçer. WordPress\'te yerleşik değildir; editoryal takvim eklentisi kullanılır.'),
         o('archive', 'Arşivleme (silmeden yayından kaldırma)', 'Eskiyen içerik silinmez, arşive alınır; gerekirse geri yayına çıkar.',
           'Haber, kampanya, iş ilanı ve etkinlik gibi süreli içerikler.', 'Biten etkinlik sayfası "Arşiv" durumuna geçer, sitede "Bu etkinlik sona erdi" notuyla görünür ya da yayından kalkar.',

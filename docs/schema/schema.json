@@ -377,7 +377,7 @@
    "label": "CollectionPage",
    "rule": "CollectionPage kullanılacaktır.",
    "scenario": "Kategori ve lokasyon sayfaları olan ilan, blog ve katalog siteleri.",
-   "example": "\"İzmir Kiralık Ofisler\" sayfası CollectionPage; içindeki ilanlar ItemList ile listelenir.",
+   "example": "\"Erkek Ayakkabıları\" kategori sayfası CollectionPage; içindeki ürünler ItemList ile listelenir.",
    "explanation": "Birden çok içeriği listeleyen sayfanın (kategori, lokasyon, etiket sayfası) türünü belirtir; Google'da ayrı zengin sonucu yoktur.",
    "ruleDetail": "CollectionPage kategori / lokasyon / etiket sayfalarında WebPage yerine kullanılır; listelenen kayıtlar mainEntity olarak ItemList ile verilir.",
    "schemaInfo": {
@@ -391,15 +391,15 @@
    "value": "Place",
    "label": "Place",
    "rule": "Place kullanılacaktır.",
-   "scenario": "İlanların bir binaya / iş merkezine bağlandığı ya da yer sayfaları olan siteler.",
-   "example": "Bir iş merkezi sayfası Place olarak adres (PostalAddress) ve koordinatla (GeoCoordinates) işaretlenir; o binadaki ilanlar containedInPlace ile buna bağlanır.",
-   "explanation": "Fiziksel bir yeri (bina, iş merkezi, semt) adresi ve koordinatıyla tanımlar; ilan ve etkinliklerde konum olarak bağlanır.",
+   "scenario": "Etkinliklerin, ilanların ya da şubelerin bir yere (bina, kampüs, tesis) bağlandığı ya da yer sayfaları olan siteler.",
+   "example": "Bir kampüs sayfası Place olarak adres (PostalAddress) ve koordinatla (GeoCoordinates) işaretlenir; oradaki etkinlikler location, ilanlar containedInPlace ile buna bağlanır.",
+   "explanation": "Fiziksel bir yeri (bina, kampüs, tesis, semt) adresi ve koordinatıyla tanımlar; ilan ve etkinliklerde konum olarak bağlanır.",
    "ruleDetail": "Place yer sayfasında name, address (PostalAddress), geo (GeoCoordinates) ile kullanılır; kişisel adres yazılmaz, ilanlar containedInPlace ile bağlanır.",
    "schemaInfo": {
     "up": "Place",
     "g": "no",
     "gn": "",
-    "tip": "Bina / iş merkezi gibi yerler; kişisel adres yazılmaz."
+    "tip": "Bina, kampüs, tesis gibi yerler; kişisel adres yazılmaz."
    }
   },
   {
@@ -632,7 +632,7 @@
    "label": "SearchResultsPage",
    "rule": "SearchResultsPage kullanılacaktır.",
    "scenario": "Sitede arama sonuç sayfası varsa ve sayfa türü olarak ayrıca tanımlanmak isteniyorsa.",
-   "example": "/ara?q=kiralik-ofis sayfası SearchResultsPage olarak işaretlenir ve noindex tutulur.",
+   "example": "/ara?q=… sayfaları SearchResultsPage olarak işaretlenir ve noindex tutulur.",
    "explanation": "Site içi arama sonuç sayfasını tanımlar (WebPage alt türü). Google'da zengin sonucu yoktur; site içi arama sayfaları genellikle dizine kapatılır.",
    "ruleDetail": "SearchResultsPage yalnız site içi arama sonuç sayfasında kullanılır; bu sayfalar Dizine Kapatılacak Sayfa Türleri kararına göre noindex tutulur, sonuçlar için zengin sonuç beklenmez ve WebSite'a SearchAction eklenmez.",
    "schemaInfo": {
@@ -842,7 +842,7 @@
    "label": "HowTo",
    "rule": "HowTo kullanılacaktır.",
    "scenario": "Kurulum, kullanım ya da \"nasıl yapılır\" rehberleri yayımlayan siteler.",
-   "example": "\"e-Devlet'ten EİDS yetkisi nasıl verilir?\" rehberinde adımlar HowToStep olarak işaretlenir; zengin sonuç beklenmez.",
+   "example": "\"Ürün iadesi nasıl yapılır?\" rehberinde adımlar HowToStep olarak işaretlenir; zengin sonuç beklenmez.",
    "explanation": "Adım adım yapılacakları anlatan rehberi tanımlar. Google How-to zengin sonucunu 13 Eylül 2023'te tamamen kaldırdı; işaretleme yalnız makinelerin adımları anlaması içindir.",
    "ruleDetail": "HowTo yalnız sayfada görünen adımlarla (step > HowToStep: name, text, image) kullanılır; Google How-to zengin sonucunu 2023'te kaldırdığı için zengin sonuç sözü verilmez. Tarif sayfalarında Recipe kullanılır.",
    "schemaInfo": {
@@ -857,7 +857,7 @@
    "label": "DefinedTerm",
    "rule": "DefinedTerm kullanılacaktır.",
    "scenario": "Sektör sözlüğü, terimler sözlüğü ya da kavram sayfaları olan siteler.",
-   "example": "\"Açık rıza\" terim sayfası DefinedTerm (name, description, inDefinedTermSet: KVKK Sözlüğü).",
+   "example": "\"Brüt kâr\" terim sayfası DefinedTerm (name, description, inDefinedTermSet: Terimler Sözlüğü).",
    "explanation": "Sözlük ya da terimler sayfasındaki tek bir terimi ve tanımını verir. Google'da zengin sonucu yoktur; yapay zekâ sistemlerinin terimi doğru anlamasına yardım eder.",
    "ruleDetail": "DefinedTerm terim sayfasında ya da sözlük içinde name, description, termCode (varsa) ve inDefinedTermSet ile kullanılır; tanım sayfada görünen metinle aynıdır.",
    "schemaInfo": {
@@ -902,7 +902,7 @@
    "label": "Clip",
    "rule": "Clip kullanılacaktır.",
    "scenario": "Uzun eğitim, webinar ya da tanıtım videolarını bölümlere ayırmak isteyen siteler.",
-   "example": "45 dakikalık webinar VideoObject > hasPart: Clip (\"KVKK nedir\", 0–310 sn), Clip (\"Aydınlatma metni\", 310–900 sn).",
+   "example": "45 dakikalık webinar VideoObject > hasPart: Clip (\"Giriş\", 0–310 sn), Clip (\"Uygulama örneği\", 310–900 sn).",
    "explanation": "Videonun bir bölümünü (başlangıç – bitiş saniyesi ve etiket) tanımlar. Google video \"önemli anlar\" (key moments) görünümünde kullanır; bütün dillerde desteklenir.",
    "ruleDetail": "Clip VideoObject içinde hasPart ile name, startOffset, endOffset ve url (#t= ile o saniyeye giden adres) kullanılır; aynı videoda iki Clip aynı başlangıç saniyesini paylaşmaz, video en az 30 saniyedir.",
    "schemaInfo": {

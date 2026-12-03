@@ -10,7 +10,7 @@ Dokümandan farklar:
 - CSP izin listesi alan adı olmadan üretilemeyeceği için "Alan adları (CSP)" sütunu eklendi (domains).
 - CSP yönergelerine style-src ve font-src eklendi (ör. yazı tipi sağlayıcıları).
 - "Analitik / pazarlama hizmeti panellerde yüklenmez" koşulu B9 (panellerde üçüncü taraf yok kuralı) gelince bağlanacak.
-- OfisAra'nın ilk verisi (Cloudflare, Neon, Sentry …) DATA'ya yazılmaz; kayıt "İçe aktar (JSON)" ile doldurulur.
+- Talimattaki örnek projenin ilk verisi (Cloudflare, Neon, Sentry …) DATA'ya yazılmaz; kayıt "İçe aktar (JSON)" ile doldurulur.
 
 Doğrulanan kaynaklar (2026-12-01, hepsi 200): 6698 sayılı Kanun PDF (m. 9 yurt dışına aktarım), KVKK Standart Sözleşmeler ve
 Standart Sözleşme Bildirim Modülü duyurusu (imzadan sonra beş iş günü içinde bildirim — Backup bölümündeki doğrulamayla aynı),

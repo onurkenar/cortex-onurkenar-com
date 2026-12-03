@@ -4,7 +4,7 @@
 ruleDetail'leri aynıdır; kural her satır için ayrı cümle üretir ve seçilen seviyenin ruleDetail'ini hangi hesap türlerinde
 geçerli olduğuyla ekler (talimatın kabul ölçütü: "member_2fa notundaki rol bazlı kurallar matristen otomatik üretiliyor").
 
-Satırlar genel adlarla yazıldı (talimattaki OfisAra satırları: tenant_buyer → end_user, lister → provider,
+Satırlar genel adlarla yazıldı (talimattaki örnek proje satırları: tenant_buyer → end_user, lister → provider,
 company_owner_manager → org_admin, staff → staff). Eski tek değerli kayıt (ör. "StepUp") üç üye satırına kopyalanır
 (mxMigrate); talimatın genel taşımasında yalnız lister satırı dolduruluyordu — öyle olsa eski kural "bütün üyeler" anlamını
 kaybederdi. Personel satırı boş kalır (yönetim paneli personelinin MFA'sı Kimlik Doğrulama › MFA kararında)."""

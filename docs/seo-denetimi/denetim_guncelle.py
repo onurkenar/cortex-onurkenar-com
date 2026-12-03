@@ -6,8 +6,11 @@ Kullanım:
 
 Neden ayrı betik: seo_denetimi_ekle.py au_* bölümlerini silip "pazarlama alanının sonuna" yeniden ekler;
 SEO Denetimi'nden sonra Google, Meta, Yapay Zekâ, İçerik Planlama ve Kreatif Tasarım bölümleri geldiği için
-o betik bugün bölüm sırasını bozar. Bu betik bölümlerin yerine ve kodlarına dokunmaz:
+o betik bugün bölüm sırasını bozar. Bu betik var olan bölümlerin yerine dokunmaz:
   - kaynaktaki her au_* bölümünün adını, açıklamasını ve rehberini (sectionGuides) yazar;
+  - kaynakta yeni olan au_* bölümünü kaynaktaki bir önceki bölümün arkasına ekler, kaynakta olmayan au_* bölümünü
+    (rehberiyle) siler; bölüm listesi değişirse bütün bölüm kodları sıradan yeniden üretilir ('%02d');
+    bölümsüz (kararsız) bölüm olabilir — ör. au_findings Denetim Bulguları (2026-12-03);
   - var olan au_* alanını aynı sırada kaynaktaki tanımla değiştirir (ajan kısaltmaları kimliğe çevrilir);
   - yeni alanı kaynaktaki bir önceki alanın arkasına ekler, kaynakta olmayan au_* alanını siler;
   - DATA.seoAudit = {version, access}.
@@ -102,8 +105,8 @@ def main():
         sid = sec["id"]
         if not sid.startswith(PREFIX) or sid in seen:
             fail("bölüm kimliği hatalı ya da tekrar: " + sid)
-        if sid not in SI:
-            fail(f"{sid}: bölüm uygulamada yok (yeni bölüm bu betikle eklenmez)")
+        if sid not in SI and not src["sections"].index(sec):
+            fail(f"{sid}: ilk bölüm yeni olamaz")
         seen.add(sid)
         for k in ("name", "en", "desc", "icon"):
             if not str(sec.get(k, "")).strip():
@@ -186,7 +189,29 @@ def main():
                 if not {str(x) for x in v} <= mine:
                     fail(f"{f['id']}: recommend değeri yok {set(v) - mine}")
 
-    # bölüm metinleri ve rehberler
+    # bölümler: kaynakta olmayan au_* silinir, yeni olan önceki kaynak bölümünün arkasına eklenir
+    S = d["sections"]
+    src_ids = [sec["id"] for sec in src["sections"]]
+    sec_removed = [x["id"] for x in S if x["id"].startswith(PREFIX) and x["id"] not in src_ids]
+    if sec_removed:
+        S[:] = [x for x in S if x["id"] not in sec_removed]
+        for k in sec_removed:
+            d["sectionGuides"].pop(k, None)
+    tmpl = next(x for x in S if x["id"] == src_ids[0])
+    sec_added = []
+    for k, sec in enumerate(src["sections"]):
+        if any(x["id"] == sec["id"] for x in S):
+            continue
+        prev = next(j for j, x in enumerate(S) if x["id"] == src_ids[k - 1])
+        S.insert(prev + 1, {"id": sec["id"], "code": "", "name": "", "desc": "", "en": "",
+                            "group": tmpl["group"], "area": tmpl["area"], "sub": tmpl["sub"], "icon": ""})
+        sec_added.append(sec["id"])
+    if [x["id"] for x in S if x["id"].startswith(PREFIX)] != src_ids:
+        fail("au_* bölüm sırası kaynakla tutmuyor")
+    if sec_added or sec_removed:
+        for k, x in enumerate(S):
+            x["code"] = "%02d" % k
+    SI = {x["id"]: x for x in S}
     for sec in src["sections"]:
         x = SI[sec["id"]]
         for k in ("name", "en", "desc", "icon"):
@@ -222,6 +247,8 @@ def main():
     if out != s:
         open(html_path, "w", encoding="utf-8").write(out)
     nchk = sum(len(f.get("options", [])) for f in built.values() if f.get("auList"))
+    if sec_added or sec_removed:
+        print(f"bölüm eklenen: {', '.join(sec_added) or '-'}, silinen: {', '.join(sec_removed) or '-'} (kodlar yeniden üretildi)")
     print(f"{len(order)} alan ({changed} güncellendi, eklenen: {', '.join(added) or '-'}, silinen: {', '.join(removed) or '-'}), {nchk} kontrol")
     print("md5", hashlib.md5(out.encode("utf-8")).hexdigest())
 

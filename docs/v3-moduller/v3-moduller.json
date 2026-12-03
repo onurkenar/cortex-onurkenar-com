@@ -9981,7 +9981,7 @@
      "label": "Yayın takvimi",
      "explanation": "Planlanan ve yayınlanan içerikler takvim görünümünde izlenir; tarih sürükle-bırakla değiştirilir.",
      "scenario": "Düzenli blog, haber ve kampanya yayını yapan ekipler.",
-     "example": "Panelde aylık takvimde 14 Kasım \"Blog: KVKK rehberi (planlandı)\", 18 Kasım \"Kampanya sayfası (taslak)\" görünür.",
+     "example": "Panelde aylık takvimde 14 Kasım \"Blog: Ürün kullanım rehberi (planlandı)\", 18 Kasım \"Kampanya sayfası (taslak)\" görünür.",
      "ruleDetail": "Takvim yalnız kullanıcının yetkili olduğu içerikleri gösterir; takvimde tarih değiştirmek zamanlama kuralından ve yetki denetiminden geçer. WordPress'te yerleşik değildir; editoryal takvim eklentisi kullanılır."
     },
     {
@@ -13423,7 +13423,7 @@
      "label": "OAuth / OIDC sağlayıcısı (OAuth Provider)",
      "explanation": "Uygulamanın başka uygulamalara kimlik sağlayıcı olması (OAuth 2.1 + OpenID Connect).",
      "scenario": "İş ortaklarına ya da mobil uygulamaya kimlik sağlanacaksa.",
-     "example": "Kurumun iç aracı “OfisAra ile giriş” kullanıyor.",
+     "example": "İş ortağının uygulaması “Platform hesabıyla giriş yap” düğmesini kullanıyor.",
      "ruleDetail": "Uygulama OAuth Provider eklentisiyle OAuth 2.1 / OpenID Connect sağlayıcısı olur; istemciler kayıtlı ve kapsamları sınırlıdır."
     },
     {
@@ -16235,7 +16235,7 @@
      "id": "display_name",
      "label": "Görünen ad",
      "type": "text",
-     "placeholder": "ör. OfisAra"
+     "placeholder": "ör. Marka Adı"
     },
     {
      "id": "provider",
@@ -16736,7 +16736,7 @@
      "label": "zorunludur",
      "explanation": "İbare her zaman görünür.",
      "scenario": "Platform markası öne çıkarılacaksa.",
-     "example": "Alt bilgide “OfisAra ile”."
+     "example": "Alt bilgide “Platform Adı ile oluşturuldu”."
     },
     {
      "value": "reducible",
@@ -16883,7 +16883,7 @@
    "en": "Facet Index Policy",
    "explanation": "Hangi filtre birleşimlerinin kendi adresiyle indekslenecek sayfa olacağını belirler; diğerleri parametre olarak kalır.",
    "scenario": "Kategori / lokasyon filtreli liste sayfaları varsa.",
-   "example": "Kategori + şehir + ilçe: /kiralik-ofis/izmir/konak indekslenir.",
+   "example": "Kategori + şehir + ilçe: /kategori/izmir/konak indekslenir.",
    "rule": "İndekse açık filtre yolları: {labels}; diğer filtre birleşimleri Filtre Parametreleri kuralıyla yönetilir.",
    "agents": [
     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani"
@@ -16894,28 +16894,28 @@
      "label": "Kategori",
      "explanation": "Bu filtre seviyesi kendi adresinde indekslenir.",
      "scenario": "Aranan bir sayfa türüyse.",
-     "example": "/kiralik-ofis"
+     "example": "/kategori"
     },
     {
      "value": "category_city",
      "label": "Kategori + şehir",
      "explanation": "Bu filtre seviyesi kendi adresinde indekslenir.",
      "scenario": "Aranan bir sayfa türüyse.",
-     "example": "/kiralik-ofis/izmir"
+     "example": "/kategori/izmir"
     },
     {
      "value": "category_district",
      "label": "Kategori + ilçe",
      "explanation": "Bu filtre seviyesi kendi adresinde indekslenir.",
      "scenario": "Aranan bir sayfa türüyse.",
-     "example": "/kiralik-ofis/izmir/konak"
+     "example": "/kategori/izmir/konak"
     },
     {
      "value": "category_neighborhood",
      "label": "Kategori + mahalle",
      "explanation": "Bu filtre seviyesi kendi adresinde indekslenir.",
      "scenario": "Aranan bir sayfa türüyse.",
-     "example": "/kiralik-ofis/izmir/konak/alsancak"
+     "example": "/kategori/izmir/konak/alsancak"
     },
     {
      "value": "deal_type",
@@ -16960,7 +16960,7 @@
      "label": "yalnız canonical",
      "explanation": "Parametreli sayfa ana listeye canonical verir.",
      "scenario": "Az sayıda parametre.",
-     "example": "canonical /kiralik-ofis."
+     "example": "canonical /kategori."
     }
    ]
   },
@@ -16973,7 +16973,7 @@
    "en": "Landing Pages",
    "explanation": "Belirli bir konu ya da filtre için hazırlanan tanıtım sayfaları; slug'lar Ayrılmış Adlar'a kendiliğinden eklenir (ilan / sayfa adresi olarak verilmez).",
    "scenario": "Arama hacmi olan konulara özel sayfa yapılacaksa.",
-   "example": "hazir-ofis / ready-office — Hazır ofisler — özellik: hazır ofis — şablon: liste + SSS.",
+   "example": "ucretsiz-kargo / free-shipping — Ücretsiz kargolu ürünler — özellik: ücretsiz kargo — şablon: liste + SSS.",
    "rule": "Tanıtım sayfaları: {rows}.",
    "agents": [
     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru",
@@ -16984,7 +16984,7 @@
      "id": "slug",
      "label": "Slug (tr)",
      "type": "text",
-     "placeholder": "ör. hazir-ofis"
+     "placeholder": "ör. ucretsiz-kargo"
     },
     {
      "id": "slug_en",
@@ -17033,7 +17033,7 @@
    "en": "Schema Page Map",
    "explanation": "Hangi sayfa türünde hangi schema.org türlerinin kullanılacağı; Schema Türleri'nde seçilenlerin sayfalara dağılımı.",
    "scenario": "Birden çok sayfa türü ve schema türü varsa.",
-   "example": "İlan detayı → RealEstateListing, Accommodation, BreadcrumbList; Ofis profili → RealEstateAgent, ProfilePage.",
+   "example": "Ürün detayı → Product, BreadcrumbList; Blog yazısı → BlogPosting, BreadcrumbList; Kurum profili → Organization, ProfilePage.",
    "rule": "Sayfa türü — schema eşlemesi: {rows}.",
    "agents": [
     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani"
@@ -17043,7 +17043,7 @@
      "id": "page",
      "label": "Sayfa türü",
      "type": "text",
-     "placeholder": "ör. İlan detayı"
+     "placeholder": "ör. Ürün detayı"
     },
     {
      "id": "types",
@@ -18842,7 +18842,7 @@
      "label": "pgvector (vektör / anlamsal arama)",
      "explanation": "Yapay zekâ gömmeleriyle (embedding) anlam benzerliği araması yapar.",
      "scenario": "Doğal dille anlamsal arama veya benzer kayıt önerisi yapılacaksa.",
-     "example": "“Sessiz, deniz manzaralı küçük ofis” araması anlamca benzer ilanları bulur.",
+     "example": "“Sessiz çalışan, küçük bir kahve makinesi” araması anlamca benzer kayıtları bulur.",
      "ruleDetail": "Vektör boyutu seçilen yapay zekâ modeline göre belirlenir. HNSW indeksi kullanılır. Gömmeler arka plan işinde üretilir; mevcut kayıtlar kurulumdan sonra toplu işlenir."
     }
    ]
@@ -19465,7 +19465,7 @@
      "label": "Davet ve yönetici onayı",
      "explanation": "Kurum yöneticisinin daveti ve onayıyla katılım.",
      "scenario": "Kurum ekip üyeleri için.",
-     "example": "Danışman ofis davetiyle katılır.",
+     "example": "Ekip üyesi kurum yöneticisinin davetiyle katılır.",
      "ruleDetail": "Kuruma katılım yalnız kurum yöneticisinin davetiyle ve onayıyla olur; davet tek kullanımlık ve süreli bağlantıyla gönderilir."
     },
     {
@@ -23546,6 +23546,321 @@
      "ruleDetail": "Erişilebilirlik beyanı ve ayrı geri bildirim kanalı oluşturulmaz; kamu ve büyük kurumsal projelerde önerilmez."
     }
    ]
+  },
+  {
+   "id": "meta_desc_rules",
+   "section": "seo",
+   "after": "og_rules",
+   "type": "multiselect",
+   "label": "Meta Açıklama Kuralları",
+   "en": "Meta Description Rules",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi"
+   ],
+   "explanation": "Arama sonucunda sayfa başlığının altında görünebilen kısa açıklamanın (<meta name=\"description\">) nasıl yazılacağı, şablonlu sayfalarda nasıl üretileceği, boş kalınca ne olacağı ve nasıl denetleneceği. Google snippet'i çoğunlukla sayfa içeriğinden üretir, meta açıklamayı sayfayı daha doğru anlatıyorsa kullanır; uzunluk sınırı koymaz, sonucu cihaz genişliğine göre kırpar. İyi açıklama sıralamadan çok tıklanmayı etkiler.",
+   "scenario": "Aramadan ziyaretçi bekleyen her site; özellikle yüzlerce ürün, ilan ya da kategori sayfası şablonla üretilen projeler.",
+   "example": "Hizmet sayfalarının açıklaması elle yazılır; 800 ürün sayfasının açıklaması “{marka} {ürün} — {özellik}. {fiyat}” kalıbıyla üretilir; açıklaması girilmemiş yasal metin sayfasında etiket yazılmaz, ana sayfanın açıklaması kopyalanmaz.",
+   "rule": "Meta açıklama (<meta name=\"description\">) şu kurallarla yazılır ve üretilir: {labels}. Açıklama yalnız dizine açık herkese açık sayfalarda zorunludur; giriş gerektiren panel ve hesap sayfalarında yazılmaz.",
+   "recommend": [
+    {
+     "field": "seo_level",
+     "map": {
+      "Advanced": [
+       "unique",
+       "priority",
+       "facts",
+       "length",
+       "cms_field",
+       "template",
+       "fallback",
+       "no_stuffing",
+       "duplicates",
+       "og_sync",
+       "monitor"
+      ],
+      "Standard": [
+       "unique",
+       "priority",
+       "facts",
+       "length",
+       "cms_field",
+       "fallback",
+       "no_stuffing",
+       "duplicates"
+      ],
+      "Basic": [
+       "unique",
+       "priority",
+       "length",
+       "no_stuffing"
+      ],
+      "Disabled": [
+       "none"
+      ]
+     }
+    },
+    {
+     "field": "locales",
+     "map": {
+      "Multi Language": [
+       "i18n"
+      ],
+      "Locale Ready": [
+       "i18n"
+      ]
+     }
+    },
+    {
+     "field": "project_type",
+     "map": {
+      "E-commerce": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "Marketplace": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "Classifieds": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "Directory": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "Booking": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "Event": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "LMS": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "Blog": [
+       "facts"
+      ],
+      "News Media": [
+       "facts"
+      ],
+      "Intranet": [
+       "none"
+      ]
+     }
+    },
+    {
+     "field": "modules_extra",
+     "map": {
+      "ecommerce": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "marketplace": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "listings": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "booking": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "events": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "lms": [
+       "template",
+       "facts",
+       "duplicates"
+      ],
+      "career": [
+       "template",
+       "facts",
+       "duplicates"
+      ]
+     }
+    },
+    {
+     "field": "cms_mode",
+     "map": {
+      "Custom Admin": [
+       "cms_field"
+      ],
+      "Headless CMS": [
+       "cms_field"
+      ],
+      "WordPress": [
+       "cms_field"
+      ]
+     }
+    },
+    {
+     "field": "mk_ai_content",
+     "map": {
+      "assisted": [
+       "ai_review"
+      ],
+      "free": [
+       "ai_review"
+      ]
+     }
+    },
+    {
+     "field": "og_rules",
+     "map": {
+      "cms_fields": [
+       "og_sync"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "unique",
+     "label": "Her sayfaya özgü açıklama",
+     "explanation": "Dizine açık her sayfanın açıklaması o sayfanın içeriğini özetler; ana sayfa ve liste (toplama) sayfalarında site ya da kategori düzeyinde, diğer sayfalarda sayfa düzeyinde yazılır.",
+     "scenario": "Herkese açık, aramadan ziyaretçi bekleyen her site.",
+     "example": "İmplant hizmet sayfası: “Tek seansta geçici diş, 3D tomografiyle planlama; tedavi süresi ve fiyat aralığı sayfada.” — Ana sayfa ise kliniğin tamamını anlatır.",
+     "ruleDetail": "Dizine açık her sayfanın <meta name=\"description\"> etiketi o sayfanın içeriğini doğru özetler; ana sayfa ve kategori / liste gibi toplama sayfalarında site ya da kategori düzeyinde, diğer bütün sayfalarda sayfa düzeyinde açıklama yazılır; birden çok sayfada aynı ya da çok benzer açıklama kullanılmaz; açıklamada sayfada bulunmayan bilgi ve vaat yer almaz."
+    },
+    {
+     "value": "priority",
+     "label": "Önce kritik sayfalar",
+     "explanation": "Hepsine elle yazılamıyorsa önce ana sayfa, hizmet / ürün kategorileri ve en çok ziyaret alan sayfalar yazılır.",
+     "scenario": "Çok sayfalı, içeriği zamanla büyüyen siteler; yayına sınırlı sürede çıkan projeler.",
+     "example": "Yayın öncesi 20 kritik sayfanın açıklaması elle yazılır, kalan 400 sayfa şablondan üretilir.",
+     "ruleDetail": "Açıklamalar öncelik sırasıyla yazılır: ana sayfa, hizmet ve ürün kategorileri, iletişim ve en çok ziyaret alan sayfalar elle; kalan sayfalar şablonla üretilir ya da sonraki sürümde tamamlanır. Öncelik listesi analitik verisiyle yılda iki kez güncellenir."
+    },
+    {
+     "value": "facts",
+     "label": "Sayfaya özgü bilgiler",
+     "explanation": "Açıklamaya sayfanın türüne göre kullanıcıya yararlı bilgiler eklenir: blogda yazar ve tarih, üründe fiyat ve marka, hizmette bölge ve çalışma saatleri, ilanda konum ve temel özellikler.",
+     "scenario": "Ürün, ilan, etkinlik, blog ya da yerel hizmet sayfaları olan siteler.",
+     "example": "“Kadıköy, 3+1, 120 m², 2. kat, asansörlü. Satılık daire — 6.450.000 TL.”",
+     "ruleDetail": "Açıklama sayfa türüne göre bilgileri açık ve ayrılmış biçimde toplar: blog ve haberde yazar ve yayın tarihi; üründe marka, fiyat ve stok durumu; hizmette bölge, süre ve çalışma saatleri; ilanda il / ilçe, metrekare, oda sayısı ve fiyat; etkinlikte tarih ve yer. Fiyat ve stok gibi değişen bilgiler sayfadaki değerle aynı kaynaktan okunur, değişince açıklama da güncellenir."
+    },
+    {
+     "value": "length",
+     "label": "Uzunluk: hedef, sınır değil",
+     "explanation": "SEO Standardı'ndaki aralık (blog, ürün / hizmet ve haber sayfalarında Blog › Meta Alan ve Başlık Ölçüleri) hedeftir; Google uzunluk sınırı koymaz, arama sonucunda kırpar. En önemli bilgi başa yazılır.",
+     "scenario": "Her site.",
+     "example": "Açıklama 170 karakter olsa da kabul edilir; ilk 120 karakter tek başına anlamlıdır, fiyat ve konum baştadır.",
+     "ruleDetail": "Meta açıklama uzunluğu bir hedeftir, katı sınır değildir: blog, ürün / hizmet tanıtım ve haber sayfalarında Pazarlama › Blog Yazı Standardı › Meta Alan ve Başlık Ölçüleri'ndeki aralık, diğer sayfalarda SEO Standardı'ndaki aralık (120–160 karakter) uygulanır. Google meta açıklama için uzunluk sınırı koymaz, arama sonucunda açıklamayı cihaz genişliğine göre kırpar; piksel değerleri SEO araçlarının tahminidir. Bu yüzden en önemli bilgi (ne, nerede, fiyat, fark) açıklamanın başına yazılır ve açıklama kırpılsa da anlamlı kalır; aralık dışı açıklama gerekçesiyle kabul edilebilir. Robots meta etiketinde max-snippet sınırı verilirse açıklama da bu sınırla kırpılabilir."
+    },
+    {
+     "value": "cms_field",
+     "label": "Panelde sayaçlı açıklama alanı",
+     "explanation": "Yönetim panelinde her içerik için meta açıklama alanı, karakter sayacı ve arama sonucu önizlemesi olur; alanı SEO yetkili rol düzenler.",
+     "scenario": "İçeriği yönetim panelinden girilen her site.",
+     "example": "Editör açıklamayı yazarken “142 karakter” sayacı ve Google sonucuna benzeyen önizleme görür.",
+     "ruleDetail": "Yönetim panelinde her içerik türünde meta açıklama alanı bulunur: karakter sayacı (hedef aralık renkle gösterilir), arama sonucu önizlemesi, boşken uyarı; alanı SEO yetkili rol ya da içerik editörü düzenler, değişiklik sürüm geçmişine yazılır. WordPress'te alan SEO Eklentisi kararındaki eklentinin alanıdır."
+    },
+    {
+     "value": "template",
+     "label": "Şablonlu sayfalarda programatik üretim",
+     "explanation": "Ürün, ilan, kategori, lokasyon, etkinlik ve profil gibi çok sayıdaki sayfanın açıklaması sayfanın kendi verisinden okunabilir bir kalıpla üretilir; elle yazılan açıklama kalıbın önüne geçer.",
+     "scenario": "E-ticaret, pazar yeri, ilan, rehber, rezervasyon, etkinlik ya da eğitim platformu gibi veritabanından üretilen çok sayfalı siteler.",
+     "example": "Ürün kalıbı: “{marka} {ürün adı} — {öne çıkan özellik}. {fiyat}, {kargo bilgisi}.” → “Philips Airfryer XL — 6,2 L hazne, dijital ekran. 4.299 TL, yarın kargoda.”",
+     "ruleDetail": "Veritabanından üretilen sayfa türleri (ürün, ilan, kategori, lokasyon, etkinlik, kurs, profil) için sayfa türü başına açıklama kalıbı tanımlanır ve açıklama o sayfanın kendi verisinden üretilir (Google büyük veritabanlı sitelerde programatik üretimi uygun bulur); kalıp okunabilir bir cümle kurar, anahtar kelime dizisi değildir, boş kalan alan cümleden çıkarılır (“{fiyat}” boşsa fiyat kısmı yazılmaz); aynı kalıp sayfalar arasında aynı metni üretmeyecek kadar sayfaya özgü alan içerir; elle yazılmış açıklama varsa kalıbın önüne geçer. Kategori ve lokasyon sayfalarında sayfadaki kayıt sayısı ya da öne çıkan seçenekler eklenir."
+    },
+    {
+     "value": "fallback",
+     "label": "Boş kalınca: etiket yazılmaz",
+     "explanation": "Elle yazılmış açıklama ya da kalıp yoksa meta açıklama etiketi hiç yazılmaz; Google sayfa içeriğinden kendi açıklamasını üretir. Site geneli sabit bir açıklama bütün sayfalara kopyalanmaz.",
+     "scenario": "Her site; özellikle sayfalarının bir kısmı açıklamasız yayına çıkabilecek projeler.",
+     "example": "Açıklaması girilmemiş yasal metin sayfasında description etiketi yok; ana sayfanın açıklaması bu sayfaya kopyalanmıyor.",
+     "ruleDetail": "Sırayla: elle yazılmış açıklama → sayfa türünün kalıbı → yoksa <meta name=\"description\"> etiketi yazılmaz (Google snippet'i sayfa içeriğinden üretir). Ana sayfanın ya da sitenin genel açıklaması boş sayfalara kopyalanmaz; içeriğin ilk cümlesini kesip açıklama yapmak yalnız özet alanı olan içerik türlerinde (blog, haber) yapılır."
+    },
+    {
+     "value": "no_stuffing",
+     "label": "Anahtar kelime dizisi yok",
+     "explanation": "Açıklama doğal bir cümledir; anahtar kelime virgülle sıralanmaz, odak kelime bir kez doğal biçimde geçer.",
+     "scenario": "Her site.",
+     "example": "Kötü: “diş implantı, implant fiyatları, implant İstanbul”. İyi: “İstanbul Şişli'de implant tedavisi: tek seansta geçici diş, fiyat aralığı ve tedavi süresi.”",
+     "ruleDetail": "Açıklama okunabilir doğal cümlelerden oluşur; anahtar kelimeler virgülle sıralanmaz (Google uzun anahtar kelime dizilerini snippet olarak daha az gösterir), odak anahtar kelime en çok bir kez ve doğal biçimde geçer; büyük harfle bağırma, aşırı ünlem ve emoji kullanılmaz; en çok bir kısa eylem çağrısı (Randevu alın, İnceleyin) eklenir."
+    },
+    {
+     "value": "duplicates",
+     "label": "Tekrar ve boşluk denetimi",
+     "explanation": "Yayından önce aynı açıklamayı kullanan, açıklaması boş ya da çok kısa sayfalar listelenir; sayfalama ve filtre sayfalarında tekrar önlenir.",
+     "scenario": "Sayfa sayısı yüzlerle ölçülen, şablonla üretilen siteler.",
+     "example": "Panel 12 ürünün aynı açıklamayı kullandığını uyarır; kategori sayfasının 2. sayfası “— Sayfa 2” ekiyle ayrışır.",
+     "ruleDetail": "Yayından önce (ve her içerik yayımlanırken) aynı ya da çok benzer açıklamayı kullanan, açıklaması boş ya da çok kısa dizine açık sayfalar listelenir ve düzeltilir; sayfalamanın 2. ve sonraki sayfalarında açıklamaya sayfa numarası eklenir ya da sayfa kendi kanonik / dizine kapatma kuralına göre işlenir (Sayfalama Yöntemi, Filtre Sayfaları kararları); dizine kapatılan (noindex) sayfalar bu denetimin dışında kalır."
+    },
+    {
+     "value": "i18n",
+     "label": "Dil sürümleri",
+     "explanation": "Her dil sürümünün açıklaması o dilde yazılır; çeviri yayınlanmadan açıklama başka dilde bırakılmaz.",
+     "scenario": "Birden çok dilde yayın yapan siteler.",
+     "example": "İngilizce sayfanın açıklaması İngilizce; Türkçe açıklama İngilizce sayfada kalmıyor.",
+     "ruleDetail": "Her dil sürümünün meta açıklaması o dildedir ve o dilin arama alışkanlığına göre yazılır; açıklaması çevrilmemiş dil sürümü Çeviri Yayın Politikası'na göre yayımlanmaz ya da açıklama etiketi yazılmaz; makine çevirisi kullanılıyorsa açıklama da aynı onay sürecinden geçer.",
+     "showIfAny": [
+      [
+       {
+        "field": "locales",
+        "in": [
+         "Multi Language",
+         "Locale Ready"
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "value": "og_sync",
+     "label": "Paylaşım açıklamasıyla ilişki",
+     "explanation": "Paylaşım açıklaması (og:description) ayrı yazılmamışsa meta açıklama kullanılır; meta açıklama boşsa paylaşım açıklaması da sayfanın özetinden gelir.",
+     "scenario": "Sosyal medyada ve mesajlaşma uygulamalarında paylaşılan sayfaları olan siteler.",
+     "example": "Paylaşım açıklaması boş bırakılan blog yazısında og:description meta açıklamayla aynı.",
+     "ruleDetail": "og:description ayrı yazılmamışsa meta açıklamayla aynıdır; meta açıklama da yoksa içeriğin özet alanı kullanılır (Paylaşım Önizlemesi › Panel alanları ve geri düşme); iki metin farklı yazılırsa ikisi de aynı sayfayı anlatır, biri diğeriyle çelişen bilgi (fiyat, tarih) taşımaz."
+    },
+    {
+     "value": "ai_review",
+     "label": "Yapay zekâ metni gözden geçirilir",
+     "explanation": "Yapay zekâyla yazılan ya da üretilen açıklamalar yayından önce bir editör tarafından okunur; sayfada olmayan iddia, fiyat ve vaat çıkarılır.",
+     "scenario": "Açıklamaları yapay zekâ ya da toplu üretim aracıyla hazırlanan siteler.",
+     "example": "Yapay zekâ “Türkiye'nin en ucuz implantı” yazdı; sayfada dayanağı olmadığı için editör ifadeyi çıkardı.",
+     "ruleDetail": "Yapay zekâyla yazılan ya da toplu üretilen açıklamalar yayından önce editör tarafından okunur: sayfada bulunmayan iddia, fiyat, garanti ve üstünlük ifadesi (“en iyi”, “en ucuz”) çıkarılır, marka adı ve ses tonu kurallarına uyulur; toplu üretimde örneklem (her şablondan en az 10 sayfa) elle kontrol edilir."
+    },
+    {
+     "value": "monitor",
+     "label": "Aylık izleme",
+     "explanation": "Site denetimi aracıyla eksik, tekrar eden ve çok kısa açıklamalar; Search Console'da gösterimi yüksek, tıklama oranı düşük sayfalar her ay gözden geçirilir.",
+     "scenario": "Aramadan düzenli ziyaretçi alan siteler.",
+     "example": "Search Console'da 12.000 gösterim ve %0,8 tıklama oranı olan sayfanın açıklaması yeniden yazıldı, sonuç bir ay sonra karşılaştırıldı.",
+     "ruleDetail": "Her ay: site denetimi aracıyla (SEO Araçları kararındaki araç ya da tarayıcı) açıklaması eksik, tekrar eden ya da çok kısa dizine açık sayfalar listelenir; Search Console Performans raporunda gösterimi yüksek, tıklama oranı benzer sayfalara göre düşük sayfaların açıklaması yeniden yazılır ve değişiklik tarihi not edilerek sonraki ay karşılaştırılır. Google açıklamayı sorguya göre sayfa içeriğinden yeniden yazabildiği için arama sonucunda görünen metin örnek sorgularla kontrol edilir."
+    },
+    {
+     "value": "none",
+     "label": "Ayrı meta açıklama kuralı uygulanmayacak",
+     "explanation": "Meta açıklama için ayrı kural yazılmaz; Google snippet'i sayfa içeriğinden üretir.",
+     "scenario": "Aramadan ziyaretçi beklenmeyen, giriş gerektiren iç sistemler.",
+     "example": "İç sistem sayfalarında description etiketi yok.",
+     "ruleDetail": "Meta açıklama için ayrı kural uygulanmaz; yalnız aramadan ziyaretçi beklenmeyen, giriş gerektiren sistemlerde kabul edilir.",
+     "exclusive": true
+    }
+   ]
   }
  ],
  "option_add": [
@@ -24492,6 +24807,11 @@
     "title": "Wikipedia — Çıkar çatışması",
     "url": "https://en.wikipedia.org/wiki/Wikipedia:Conflict_of_interest",
     "note": "Kuruluşların kendi maddelerini doğrudan düzenlemesi kesinlikle önerilmez; öneri tartışma sayfasına yazılır."
+   },
+   {
+    "title": "Google — Arama sonuçlarında snippet'leri kontrol etme",
+    "url": "https://developers.google.com/search/docs/appearance/snippet",
+    "note": "Snippet çoğunlukla içerikten üretilir; meta açıklamanın uzunluk sınırı yok, cihaz genişliğine göre kırpılır; sayfaya özgü açıklama, büyük sitelerde programatik üretim, anahtar kelime dizisi yok; nosnippet, max-snippet, data-nosnippet."
    }
   ],
   "geo": [
@@ -24695,7 +25015,8 @@
   "parca_z_r14.py",
   "parca_z_r15.py",
   "parca_z_r16.py",
-  "parca_z_r17.py"
+  "parca_z_r17.py",
+  "parca_z_r18.py"
  ],
  "field_set": [
   {
@@ -25733,6 +26054,48 @@
       "scenario": "Kısa ömürlü bir kampanya sayfası veya iç kullanım prototipi gibi resmî uyum hedefi gerekmeyen durumlarda; kamu ve büyük kurumlar için uygun değildir.",
       "example": "Bir kafenin iki haftalık açılış kampanyası sayfasında resmî denetim yapılmaz; yine de görsellerde alternatif metin ve okunaklı kontrast korunur.",
       "ruleDetail": "Resmî WCAG uyumu doğrulanmaz; yine de görsellerde alternatif metin, okunaklı kontrast, klavyeyle kullanım ve form etiketleri korunur."
+     }
+    ]
+   }
+  },
+  {
+   "field": "seo_level",
+   "set": {
+    "options": [
+     {
+      "value": "Advanced",
+      "label": "Gelişmiş",
+      "rule": "Gelişmiş kullanılacaktır.",
+      "scenario": "Organik aramanın ana müşteri kaynağı olduğu ve rakiplerin güçlü olduğu bir online eğitim platformu veya sigorta karşılaştırma sitesi için.",
+      "example": "Her kurs sayfası konu planına göre yazılır ve ilgili rehberlere bağlanır; aylık raporda dizine eklenmeyen sayfalar ayrıca listelenir.",
+      "explanation": "Teknik altyapı, sayfa içi içerik, konu ve varlık ilişkileri, iç bağlantılar, taranma ve dizine eklenme kontrollerinin kapsamlı uygulanmasıdır. Rekabetçi aramalarda güçlü zemin sağlar. Daha fazla zaman, içerik emeği ve uzmanlık ister.",
+      "ruleDetail": "Meta başlık boşluklar dahil 35–60 karakter (285–580 px), meta açıklama hedefi 120–160 karakter (araç tahminiyle 680–920 px); adres (slug) en çok 75 karakter (ideal 30–60), küçük harf, tireli, Türkçe karakter, boşluk, alt çizgi ve özel karakter içermez; sayfada tek H1, başlıklar en çok 64 karakter; odak anahtar kelime en çok 3 kelime ve H1, giriş paragrafı, meta başlık, meta açıklama ve ilgili alt başlıklarda doğal geçer. Pazarlama › Blog Yazı Standardı › Meta Alan ve Başlık Ölçüleri kararı verildiyse blog, ürün / hizmet tanıtım ve web haber sayfalarında o karardaki ölçüler geçerlidir. Bu ölçüler hedeftir, katı sınır değildir: Google meta açıklama için uzunluk sınırı koymaz, arama sonucunda açıklamayı cihaz genişliğine göre kırpar ve sorguya göre sayfa içeriğinden kendi açıklamasını üretebilir; piksel değerleri SEO araçlarının tahminidir. Bu yüzden en önemli bilgi açıklamanın başına yazılır. Meta açıklamanın yazım, üretim ve denetim kuralları SEO / Semantik › Meta Açıklama Kuralları kararındadır."
+     },
+     {
+      "value": "Standard",
+      "label": "Standart",
+      "rule": "Standart kullanılacaktır.",
+      "scenario": "Bir veteriner kliniği ya da yerel muhasebe ofisi aramada bulunmak istiyor ama SEO'ya ayrı bütçe ayırmıyorsa yeterli olur.",
+      "example": "Her hizmet sayfası anlamlı bir adresle yayınlanır, site haritasına eklenir ve görsellerin alternatif metinleri doldurulur.",
+      "explanation": "Başlık, açıklama, başlık hiyerarşisi, temiz adresler, site haritası ve görsel alternatif metni gibi yaygın gereksinimlerin tüm sayfalarda düzenli uygulanmasıdır. Çoğu işletme sitesi için dengelidir; derin içerik stratejisi içermez.",
+      "ruleDetail": "Meta başlık boşluklar dahil 35–60 karakter (285–580 px), meta açıklama hedefi 120–160 karakter (araç tahminiyle 680–920 px); adres (slug) en çok 75 karakter (ideal 30–60), küçük harf, tireli, Türkçe karakter, boşluk, alt çizgi ve özel karakter içermez; sayfada tek H1, başlıklar en çok 64 karakter; odak anahtar kelime en çok 3 kelime ve H1, giriş paragrafı, meta başlık, meta açıklama ve ilgili alt başlıklarda doğal geçer. Pazarlama › Blog Yazı Standardı › Meta Alan ve Başlık Ölçüleri kararı verildiyse blog, ürün / hizmet tanıtım ve web haber sayfalarında o karardaki ölçüler geçerlidir. Bu ölçüler hedeftir, katı sınır değildir: Google meta açıklama için uzunluk sınırı koymaz, arama sonucunda açıklamayı cihaz genişliğine göre kırpar ve sorguya göre sayfa içeriğinden kendi açıklamasını üretebilir; piksel değerleri SEO araçlarının tahminidir. Bu yüzden en önemli bilgi açıklamanın başına yazılır. Meta açıklamanın yazım, üretim ve denetim kuralları SEO / Semantik › Meta Açıklama Kuralları kararındadır."
+     },
+     {
+      "value": "Basic",
+      "label": "Temel",
+      "rule": "Temel kullanılacaktır.",
+      "scenario": "Kısa süreli bir kampanya sitesi ya da aramadan çok reklam ve sosyal medyadan ziyaretçi alan bir etkinlik sayfası için.",
+      "example": "Sayfanın arama sonucundaki başlığı ve iki satırlık açıklaması yazılır, sayfa dizine açılır; ek içerik çalışması yapılmaz.",
+      "explanation": "Sayfa başlığı, açıklama, başlık yapısı, tekil sayfa adresi (canonical) ve sayfanın dizine eklenebilir olması gibi asgari gereksinimleri kapsar. Hızlı ve düşük maliyetlidir; rekabetçi aramalarda tek başına yeterli olmaz.",
+      "ruleDetail": "Her public sayfada benzersiz meta başlık (35–60 karakter) ve meta açıklama (hedef 120–160 karakter) yazılır; adres (slug) en çok 75 karakter, küçük harfli ve tireli; sayfada tek H1 bulunur. Pazarlama › Blog Yazı Standardı › Meta Alan ve Başlık Ölçüleri kararı verildiyse blog, ürün / hizmet tanıtım ve web haber sayfalarında o karardaki ölçüler geçerlidir. Bu ölçüler hedeftir, katı sınır değildir: Google meta açıklama için uzunluk sınırı koymaz, arama sonucunda açıklamayı cihaz genişliğine göre kırpar ve sorguya göre sayfa içeriğinden kendi açıklamasını üretebilir; piksel değerleri SEO araçlarının tahminidir. Bu yüzden en önemli bilgi açıklamanın başına yazılır. Meta açıklamanın yazım, üretim ve denetim kuralları SEO / Semantik › Meta Açıklama Kuralları kararındadır."
+     },
+     {
+      "value": "Disabled",
+      "label": "Uygulanmayacak",
+      "rule": "Uygulanmayacak kullanılacaktır.",
+      "scenario": "Yalnız çalışanların giriş yaptığı bir intranette ya da davetli kullanıcılara açık bir bayi portalında anlamlıdır.",
+      "example": "Çalışan portalının sayfaları için arama başlığı veya site haritası hazırlanmaz; ekip zamanını giriş güvenliğine ve iç süreçlere ayırır.",
+      "explanation": "Projede SEO çalışmasının zorunlu tutulmamasıdır. Arama motorundan ziyaretçi beklenmeyen, giriş gerektiren sistemlerde zaman kazandırır. Herkese açık bir sitede seçilirse arama görünürlüğü ciddi biçimde zayıflar."
      }
     ]
    }

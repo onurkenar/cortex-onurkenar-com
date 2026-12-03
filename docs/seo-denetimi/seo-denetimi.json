@@ -3558,6 +3558,51 @@
           "example": "“Mart'ta alan adı değişti; eski alan adındaki yönlendirmeleri de kontrol et” notu denetimin ilk bakacağı yeri belirler."
         }
       ]
+    },
+    {
+      "id": "au_findings",
+      "name": "Denetim Bulguları",
+      "en": "Audit Findings",
+      "icon": "⚑",
+      "desc": "Claude'un denetim sonunda ürettiği bulgu dosyasını içe aktarır; her bulgunun durumunu (Açık, Düzeltildi, Doğrulandı, Kabul edildi) izler, seçilen bulgular için düzeltme promptu üretir ve yeniden denetimde önceki bulguları denetim promptuna ekler",
+      "agents": [
+        "M",
+        "O"
+      ],
+      "guide": {
+        "purpose": "Denetim raporundaki bulgular bir kez okunup unutulmasın diye her bulguyu kimliğiyle izler: hangisi açık, hangisi düzeltildi, hangisi yeniden denetimde doğrulandı ya da bilinçli olarak kabul edildi. Bulgu dosyası Claude'un denetim sonunda verdiği seo-denetimi/bulgular.json'dur; bu bölüm kayıtları projede saklar, düzeltme promptunu üretir ve sonraki denetimde açık bulguları Claude'a yeniden doğrulatır.",
+        "criteria": [
+          "Bulgu dosyası için Denetim Raporu & Prompt › Denetim Raporu Çıktıları'nda “Makine okunur bulgu listesi (JSON)” seçili olmalı; yoksa denetim yalnız okunabilir rapor üretir.",
+          "Önce P0 ve P1 bulguları düzeltin: dizine eklenmeyi, taramayı ya da dönüşümü doğrudan etkileyenler bunlardır.",
+          "Düzeltilen bulguyu kendiniz “Doğrulandı” yapmayın: düzeltme “Düzeltildi” olarak işaretlenir, yeniden denetim ya da Search Console doğrulaması geçince “Doğrulandı” olur.",
+          "Bilerek düzeltilmeyecek bulguyu (ör. robots.txt ile kasıtlı engellenen adresler) “Kabul edildi” yapın ve gerekçesini not alanına yazın; kabul edilen bulgu prompta yeniden girmez.",
+          "Search Console'daki sorunları düzelttikten sonra ilgili rapordan “Düzeltmeyi doğrula” isteyin; doğrulama sürerken aynı isteği tekrarlamayın."
+        ],
+        "pitfalls": [
+          "Bulgu kimliklerini (SEO-001 …) değiştirmek: yeniden denetimde aynı sorun yeni bulgu sayılır ve geçmiş kaybolur.",
+          "Bir sorunun yalnız bazı örneklerini düzeltip doğrulama istemek: Google kalan son örneği bulunca doğrulamayı durdurur.",
+          "Bulgu dosyasını başka bir siteden ya da eski bir denetimden aktarmak: aynı kimlikli bulgular birbirinin üzerine yazılır.",
+          "Kişisel veri içeren adresleri ya da ekran görüntüsü yollarını bulgu kanıtına yazmak: bulgular proje dosyasına ve SEO Denetimi JSON'una girer."
+        ],
+        "resources": [
+          {
+            "title": "Sayfa dizine ekleme raporu",
+            "url": "https://support.google.com/webmasters/answer/7440203?hl=tr",
+            "note": "Search Console'da sorunları düzeltme ve “Düzeltmeyi doğrula” ile doğrulama isteme; düzeltmeleri site haritasına göre doğrulama ipucu."
+          },
+          {
+            "title": "URL Denetleme Aracı",
+            "url": "https://support.google.com/webmasters/answer/9012289?hl=tr",
+            "note": "Düzeltilen tek bir adresin canlı sürümünü test etme ve dizine eklenmesini isteme."
+          },
+          {
+            "title": "Zengin sonuç raporuna genel bakış",
+            "url": "https://support.google.com/webmasters/answer/7552505?hl=tr",
+            "note": "Yapısal veri bulgularının düzeltmesini Search Console'da izleme ve doğrulama."
+          }
+        ]
+      },
+      "fields": []
     }
   ]
 }

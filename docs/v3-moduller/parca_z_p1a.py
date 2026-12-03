@@ -190,7 +190,7 @@ FIELDS_INTO = [
            "Telefonla giriş phone-number eklentisiyle yapılır."),
          o('social', 'Sosyal sağlayıcılar', "Google, Apple … ile giriş.", "Sosyal giriş sunuluyorsa.", "“Google ile devam et”.", "Sosyal giriş Better Auth'un sosyal sağlayıcı yapılandırmasıyla yapılır."),
          o('oidc_provider', 'OAuth / OIDC sağlayıcısı (OAuth Provider)', "Uygulamanın başka uygulamalara kimlik sağlayıcı olması (OAuth 2.1 + OpenID Connect).", "İş ortaklarına ya da mobil uygulamaya kimlik sağlanacaksa.",
-           "Kurumun iç aracı “OfisAra ile giriş” kullanıyor.", "Uygulama OAuth Provider eklentisiyle OAuth 2.1 / OpenID Connect sağlayıcısı olur; istemciler kayıtlı ve kapsamları sınırlıdır."),
+           "İş ortağının uygulaması “Platform hesabıyla giriş yap” düğmesini kullanıyor.", "Uygulama OAuth Provider eklentisiyle OAuth 2.1 / OpenID Connect sağlayıcısı olur; istemciler kayıtlı ve kapsamları sınırlıdır."),
          o('admin', 'Admin (kullanıcı yönetimi)', "Yöneticinin kullanıcıları yasaklaması, rol vermesi, oturumlarını kapatması.", "Yönetim paneli varsa.", "Yönetici şüpheli hesabı askıya alıyor.",
            "Kullanıcı yönetimi admin eklentisiyle yapılır; yalnız yönetici rolü kullanabilir."),
          o('multi_session', 'Multi-session (birden çok hesap)', "Aynı tarayıcıda birden çok hesapla oturum.", "Birden çok şirkette çalışan kullanıcılar.", "Hesap değiştir menüsü.",

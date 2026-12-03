@@ -301,7 +301,7 @@ else:
         for c in (f.get('showIf') or []) + [c for g in (f.get('showIfAny') or []) for c in g]:
             if c['field'] not in FIDS:
                 sys.exit('HATA: showIf alanı yok %s → %s' % (f['id'], c['field']))
-    EMPTY_OK = {'ip_calendar', 'mk_planfile'}
+    EMPTY_OK = {'ip_calendar', 'mk_planfile', 'au_findings'}  # au_findings: SEO Denetimi › Denetim Bulguları, bilerek kararsız (2026-12-03)
     for s in S:
         if s['id'] not in EMPTY_OK and not any(f['section'] == s['id'] for f in F):
             sys.exit('HATA: bölüm boş kaldı ' + s['id'])

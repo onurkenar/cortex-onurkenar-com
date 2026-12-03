@@ -398,6 +398,11 @@ Plan: [PAZARLAMA-PLANI.md](PAZARLAMA-PLANI.md) (kullanıcı kararları: A + B ·
 - [x] Menünün yeri ve taşıma (2026-12-03, kullanıcı kararı): menü 9. sırada kalır; Pazarlama › Tasarım Teslim Standardı ve Video Üretimi Kreatif Tasarım'a taşındı (kimlikler aynı); ardından Brief & Görsel Üretimi de taşındı ve örtüşen kararlara karşılıklı bağlantı + çelişki uyarısı eklendi
 - [ ] Platform güvenli alan oranları (dikey video, story) resmî değil, başlangıç önerisi — Meta / TikTok resmî ölçü sayfaları otomatik okunamadı (JS); tarayıcıyla doğrulanınca metin güncellenmeli
 
+### Tasarım yenilemesi — Promptly referansı
+- [x] **Referans kaydedildi** (2026-11-29, kullanıcı: "cortex.onurkenar.com için bu tasarımı kullanacağız"): https://shadcn-nextjs-promptly-app-template.vercel.app/ — renk token'ları (açık / koyu), yerleşim, yazı, bileşenler, ekran görüntüleri ve lisans notu `docs/tasarim-referansi/README.md`'de.
+- [ ] Açık kararlar (README › "Bu uygulamaya uyarlarken açık kararlar"): yazı tipi (Urbanist korunur mu, Geist Sans mı), kapsam (yalnız renk / yerleşim / Dashboard dahil tam görünüm), modül şeridinin yeri, kırmızı etkin ve yeşil tamamlandı işaretlerinin terrakota birincil renkle ayrışması.
+- [ ] Uygulama: yeni `v27-…` stil bloğu, çıktılar değişmeden; şablonun birincil / soluk tonları AA'yı geçmediği için koyulaştırılacak (3,56–3,86:1 ölçüldü).
+
 ## Kullanıcı kararı bekleyenler
 
 1. **Yanlış stile bağlı kopya görseller.** Neobrutalism, Brutalism'in görsellerini; Y2K ve Pixel Art, Vintage'ın görsellerini (etiketler de aynı); Flat 2.0, Flat Design'ın görsellerini gösteriyor. Editorial'ın 3. görseli Swiss Style'ın 3.'süyle aynı. Seçenekler: (a) kopyaları şematiğe çevir, (b) görselleri koru ve kaynağı dürüstçe etiketle, (c) `Web_Tasarimi_Donusum_ve_Marka_Stratejileri_Guncel.pptx` sağlanırsa doğru görselleri yeniden çıkar.
