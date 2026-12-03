@@ -116,7 +116,7 @@ def chk_type(f):
             die('textarea kuralında {value} yok: ' + f['id'])
         if f.get('options') or not str(f.get('placeholder') or '').strip():
             die('textarea: seçenek olmaz, placeholder zorunlu: ' + f['id'])
-    elif f['type'] == 'text':  # 2026-12-01: kısa serbest metin (ör. commit kapsamları)
+    elif f['type'] in ('text', 'url'):  # 2026-12-01: kısa serbest metin (ör. commit kapsamları); 2026-12-03: url (adres; arayüz urlInput ile yumuşak doğrular)
         if '{value}' not in f['rule'] or f.get('options') or not str(f.get('placeholder') or '').strip():
             die('text: kuralda {value} olmalı, seçenek olmaz, placeholder zorunlu: ' + f['id'])
     elif f['type'] == 'font':  # 2026-12-01: yazı tipi (Google / Adobe listesi + elle)

@@ -21823,6 +21823,219 @@
     }
    ],
    "addLabel": "Dil sürümü ekle"
+  },
+  {
+   "id": "og_rules",
+   "section": "seo",
+   "after": "noindex_page_types",
+   "type": "multiselect",
+   "label": "Paylaşım Önizlemesi (Open Graph ve X Kartları)",
+   "en": "Social Share Preview (Open Graph & X Cards)",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/kidemli-yazilim-muhendisi",
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru"
+   ],
+   "explanation": "Bir sayfa sosyal medyada ya da mesajlaşma uygulamasında paylaşıldığında görünen başlık, açıklama ve görselin (Open Graph ve X kartı etiketleri) nasıl üretileceği. Arama sıralamasını doğrudan etkilemez ama tıklanmayı ve marka görünümünü belirler; yanlış ya da boş önizleme paylaşılan bağlantının değerini düşürür.",
+   "scenario": "Sosyal medyada, WhatsApp'ta ya da e-postada bağlantısı paylaşılan her site.",
+   "example": "Blog yazısı LinkedIn'de paylaşılınca yazının başlığı, özeti ve 1200×630 kapak görseli çıkar; görseli olmayan iletişim sayfasında marka renkli varsayılan görsel kullanılır.",
+   "rule": "Paylaşım önizlemesi (Open Graph ve X kartları) şu kurallarla üretilir: {labels}. Etiketler yalnız herkese açık sayfalarda bulunur; giriş gerektiren panel ve hesap sayfalarına eklenmez.",
+   "recommend": [
+    {
+     "field": "seo_level",
+     "map": {
+      "Advanced": [
+       "tags",
+       "types",
+       "image",
+       "default_image",
+       "cms_fields",
+       "auto_image",
+       "twitter",
+       "bots",
+       "refresh"
+      ],
+      "Standard": [
+       "tags",
+       "types",
+       "image",
+       "default_image",
+       "cms_fields",
+       "twitter",
+       "bots"
+      ],
+      "Basic": [
+       "tags",
+       "image",
+       "default_image"
+      ]
+     }
+    },
+    {
+     "field": "locales",
+     "map": {
+      "Multi Language": [
+       "i18n"
+      ],
+      "Locale Ready": [
+       "i18n"
+      ]
+     }
+    },
+    {
+     "field": "brand_deliverables",
+     "map": {
+      "Social": [
+       "image",
+       "default_image"
+      ]
+     }
+    },
+    {
+     "field": "project_type",
+     "map": {
+      "Blog": [
+       "types",
+       "auto_image"
+      ],
+      "News Media": [
+       "types",
+       "auto_image"
+      ],
+      "Classifieds": [
+       "auto_image"
+      ],
+      "E-commerce": [
+       "auto_image"
+      ],
+      "Marketplace": [
+       "auto_image"
+      ],
+      "Intranet": [
+       "none"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "tags",
+     "label": "Temel etiket seti",
+     "explanation": "Her herkese açık sayfada Open Graph'ın dört zorunlu etiketi (og:title, og:type, og:image, og:url) ve og:description, og:site_name, og:locale, og:image:alt, görsel ölçüleri bulunur.",
+     "scenario": "Herkese açık sayfası olan her site.",
+     "example": "<meta property=\"og:title\" content=\"İmplant Tedavisi\"> · og:url = kanonik adres · og:locale = tr_TR",
+     "ruleDetail": "Herkese açık her sayfa <head> bölümünde og:title, og:type, og:image ve og:url (Open Graph'ın dört zorunlu özelliği) ile og:description, og:site_name (marka adı), og:locale (ör. tr_TR), og:image:alt (görselin ne gösterdiği), og:image:width ve og:image:height taşır; og:url kanonik adresle aynıdır (Kanonik Adres Kuralları); başlık ve açıklama sayfanın konusunu anlatır, her sayfada aynı metin kullanılmaz."
+    },
+    {
+     "value": "types",
+     "label": "Sayfa türüne göre og:type",
+     "explanation": "Ana sayfa ve liste sayfaları “website”, blog / haber yazıları “article” (yayın ve güncelleme tarihi, yazar), kişi ve satıcı profilleri “profile” olarak işaretlenir.",
+     "scenario": "Blogu, haberi ya da profil sayfaları olan siteler.",
+     "example": "Blog yazısında og:type article, article:published_time 2026-12-03T09:00:00+03:00, article:author yazar sayfası.",
+     "ruleDetail": "og:type sayfa türüne göre verilir: ana sayfa, kategori, ürün, hizmet ve ilan sayfalarında website; blog ve haber yazılarında article ile article:published_time, article:modified_time (ISO 8601, saat dilimiyle) ve article:author; kişi ve satıcı profillerinde profile. Ürün fiyatı ve stok gibi ticari bilgiler Open Graph'a değil yapısal veriye (Product) yazılır."
+    },
+    {
+     "value": "image",
+     "label": "Paylaşım görseli kuralları",
+     "explanation": "Görsel 1200×630 piksel (1,91:1), JPG ya da PNG, 5 MB'tan küçük, mutlak https adresli olur; önemli öğeler ortada kalır, metin az tutulur.",
+     "scenario": "Sosyal medya ve mesajlaşma uygulamalarında paylaşılan her site.",
+     "example": "https://ornekfirma.com/og/implant.jpg — 1200×630, 180 KB; logo ve başlık ortada, kenarlarda kırpılabilecek boşluk.",
+     "ruleDetail": "og:image 1200×630 piksel (1,91:1 oran; en az 600×315), JPG ya da PNG (Facebook og:image:type olarak yalnız image/jpeg, image/png, image/gif kabul eder), 5 MB'tan küçük (LinkedIn sınırı; Facebook 8 MB) olur; adres mutlak ve https'tir, giriş ya da çerez gerektirmez; önemli öğeler platformların farklı kırpmalarına karşı ortada tutulur, görselde az metin bulunur; görselin ne gösterdiği og:image:alt ile yazılır."
+    },
+    {
+     "value": "default_image",
+     "label": "Varsayılan paylaşım görseli",
+     "explanation": "Sayfaya özel görsel yoksa Ortak Bilgiler › Varsayılan Paylaşım Görseli kullanılır; logo tek başına paylaşım görseli olarak kullanılmaz.",
+     "scenario": "Her site; özellikle görseli olmayan yasal metin, iletişim ve liste sayfaları için.",
+     "example": "İletişim sayfası paylaşılınca marka renkli 1200×630 varsayılan görsel çıkar, kare logo kırpılmış hâlde görünmez.",
+     "ruleDetail": "Sayfaya özel paylaşım görseli olmayan bütün sayfalarda og:image ve twitter:image Ortak Bilgiler › Varsayılan Paylaşım Görseli adresindeki 1200×630 görseldir; kare logo tek başına paylaşım görseli olarak kullanılmaz (platformlar kırpar)."
+    },
+    {
+     "value": "cms_fields",
+     "label": "Panel alanları ve geri düşme",
+     "explanation": "Yönetim panelinde paylaşım başlığı, açıklaması ve görseli için ayrı alanlar olur; boşsa SEO başlığı, meta açıklama ve kapak görseli kullanılır.",
+     "scenario": "İçeriği yönetim panelinden girilen her site.",
+     "example": "Editör paylaşım başlığını boş bırakır; og:title olarak SEO başlığı yazılır, görsel olarak yazının kapak görseli kullanılır.",
+     "ruleDetail": "Yönetim panelinde her içerik için paylaşım başlığı, paylaşım açıklaması ve paylaşım görseli alanları olur (SEO yetkili rol düzenler); boş alan sırayla geri düşer: başlık → SEO başlığı → H1; açıklama → meta açıklama → özet; görsel → kapak / ürün / ilan görseli → varsayılan paylaşım görseli. Panelde paylaşım önizlemesi (Facebook / LinkedIn / X görünümü) gösterilir."
+    },
+    {
+     "value": "auto_image",
+     "label": "Şablondan otomatik görsel",
+     "explanation": "Sayfa başlığı ve marka öğeleriyle paylaşım görseli şablondan otomatik üretilir; her içerik için elle tasarım gerekmez.",
+     "scenario": "Çok sayıda blog, ürün, ilan ya da etkinlik sayfası olan siteler.",
+     "example": "Yeni blog yazısı yayımlanınca başlığı ve marka rengini taşıyan 1200×630 görsel kendiliğinden üretilir.",
+     "ruleDetail": "Sayfaya özel görsel yüklenmemiş blog, ilan, etkinlik ve ürün sayfaları için paylaşım görseli şablondan (Kreatif Tasarım › Web ve Paylaşım Görselleri kuralları; marka renkleri ve yazı tipleri) sunucuda otomatik üretilir ve önbelleğe alınır; başlık değişince görsel yeni adresle yeniden üretilir; görselde kişisel veri (ilan verenin adı, telefonu) yer almaz."
+    },
+    {
+     "value": "twitter",
+     "label": "X (Twitter) kartı",
+     "explanation": "X için twitter:card etiketi büyük görselli kart olarak yazılır; X hesabı varsa twitter:site eklenir.",
+     "scenario": "X'te paylaşılan ya da X hesabı olan markalar.",
+     "example": "<meta name=\"twitter:card\" content=\"summary_large_image\"> · twitter:site = @ornekfirma",
+     "ruleDetail": "Her herkese açık sayfada twitter:card = summary_large_image yazılır; Ortak Bilgiler › Sosyal Hesap Adresleri'nde X hesabı varsa twitter:site olarak eklenir; başlık, açıklama ve görsel Open Graph etiketlerindekiyle aynıdır (ayrı twitter:title / description yalnız farklı metin gerekiyorsa). X'in güncel görsel sınırları yayından önce X'in kart belgesinden kontrol edilir."
+    },
+    {
+     "value": "i18n",
+     "label": "Dil sürümleri",
+     "explanation": "Her dil sürümü kendi dilindeki başlık, açıklama ve og:locale değeriyle paylaşılır; diğer diller og:locale:alternate ile belirtilir.",
+     "scenario": "Birden çok dilde yayın yapan siteler.",
+     "example": "İngilizce sayfada og:locale en_GB, og:locale:alternate tr_TR; başlık ve görsel İngilizce.",
+     "ruleDetail": "Her dil sürümünde og:title, og:description ve görseldeki metin o dildedir; og:locale dil sürümünün kodudur (hreflang Kodları tablosundaki kod alt çizgiyle: en-GB → en_GB; yalnız dil kodu varsa yaygın bölgeyle, ör. tr → tr_TR) ve diğer diller og:locale:alternate ile listelenir; og:url o dil sürümünün kanonik adresidir.",
+     "showIfAny": [
+      [
+       {
+        "field": "locales",
+        "in": [
+         "Multi Language",
+         "Locale Ready"
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "value": "bots",
+     "label": "Önizleme botlarına erişim",
+     "explanation": "Facebook, LinkedIn, X ve WhatsApp gibi uygulamaların önizleme botları sayfaya ve görsele ulaşabilir; etiketler ilk HTML'de bulunur, güvenlik duvarı ya da çerez bandı onları engellemez.",
+     "scenario": "Her site; özellikle CDN, WAF, bot koruması ya da JavaScript ile çizilen sayfaları olanlar.",
+     "example": "Bot koruması paylaşım botlarını sorgu sınaması sayfasına yönlendirdiği için önizleme boş çıkıyordu; botlara izin verilince düzeldi.",
+     "ruleDetail": "Open Graph ve X etiketleri sunucunun ilk HTML yanıtında bulunur (istemci tarafı JavaScript ile eklenmez); paylaşım önizlemesi botları (ör. Facebook'un facebookexternalhit'i, LinkedIn, X, WhatsApp) güvenlik duvarı, bot koruması, sorgu sınaması, çerez bandı ya da giriş ekranı nedeniyle engellenmez; og:image adresi bu botlara 200 ile döner. Bot korumasında bu botlar doğrulanmış bot olarak izinli tutulur."
+    },
+    {
+     "value": "refresh",
+     "label": "Önbellek yenileme ve test",
+     "explanation": "Yayından önce önizleme Facebook Sharing Debugger ve LinkedIn Post Inspector ile denetlenir; görsel değişince yeni dosya adı kullanılır, platform önbelleği yenilenir.",
+     "scenario": "Yeni yayına çıkan ya da paylaşım görselini sık değiştiren siteler.",
+     "example": "Kampanya görseli değişince dosya adı kampanya-v2.jpg yapılır ve Sharing Debugger'da “yeniden tara” ile önizleme güncellenir.",
+     "ruleDetail": "Her sayfa şablonunun örnek sayfası yayından önce Facebook Sharing Debugger ve LinkedIn Post Inspector ile denetlenir (eksik etiket, görsel ölçüsü, yönlendirme); otomatik testte her şablonda dört zorunlu Open Graph etiketi ve twitter:card aranır; görsel değişince yeni dosya adı (ya da sürüm parametresi) kullanılır ve önemli sayfalar bu araçlarla yeniden taranır."
+    },
+    {
+     "value": "none",
+     "label": "Ayrı paylaşım önizlemesi kuralı uygulanmayacak",
+     "explanation": "Open Graph ve X etiketleri için ayrı kural yazılmaz; platformlar sayfa başlığı ve rastgele bir görselle önizleme oluşturur.",
+     "scenario": "Paylaşılması beklenmeyen, girişle çalışan iç sistemler.",
+     "example": "İç sistem bağlantısı paylaşılınca yalnız sayfa başlığı görünür.",
+     "ruleDetail": "Paylaşım önizlemesi için ayrı kural uygulanmaz; yalnız giriş gerektiren iç sistem sayfalarında kabul edilir.",
+     "exclusive": true
+    }
+   ]
+  },
+  {
+   "id": "oc_share_image",
+   "section": "oc_identity",
+   "after": "oc_tax_ids",
+   "type": "url",
+   "label": "Varsayılan Paylaşım Görseli",
+   "en": "Default Share Image",
+   "agents": [
+    "poz:bilgi-teknolojileri:15.05/kurumsal-yazilim-gelistirme/uygulama-gelistirme-uzmani",
+    "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani"
+   ],
+   "placeholder": "Örn. https://www.ornekfirma.com/og/varsayilan.jpg",
+   "explanation": "Sayfaya özel paylaşım görseli olmayan sayfalarda sosyal medya ve mesajlaşma önizlemesinde görünen görselin herkese açık, kalıcı adresi: 1200×630 piksel (1,91:1), JPG ya da PNG, 5 MB'tan küçük; marka renkleri ve logo içerir, kare logo tek başına kullanılmaz.",
+   "scenario": "Herkese açık sayfası olan her site; paylaşım önizlemesi kuralında varsayılan görsel seçildiyse zorunlu.",
+   "example": "https://www.ornekfirma.com/og/varsayilan.jpg — lacivert zemin, ortada logo ve slogan, 1200×630.",
+   "rule": "Varsayılan paylaşım görseli: {value}. Sayfaya özel paylaşım görseli olmayan bütün herkese açık sayfalarda og:image ve twitter:image bu dosyadır (1200×630, JPG ya da PNG, 5 MB'tan küçük, mutlak https adres)."
   }
  ],
  "option_add": [
@@ -22714,6 +22927,31 @@
     "title": "Google Search Central – Block Search indexing with noindex",
     "url": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
     "note": "noindex nasıl uygulanır; robots.txt ile engellenen sayfada noindex'in görülmemesi, URL Denetimi ile doğrulama."
+   },
+   {
+    "title": "The Open Graph protocol",
+    "url": "https://ogp.me/",
+    "note": "Dört zorunlu özellik (og:title, og:type, og:image, og:url), og:locale (language_TERRITORY), og:image:alt, og:type değerleri."
+   },
+   {
+    "title": "Facebook — Paylaşım görselleri",
+    "url": "https://developers.facebook.com/docs/sharing/webmasters/images/",
+    "note": "En az 1200×630 önerilir, en az 600×315, en çok 8 MB, 1,91:1 oran."
+   },
+   {
+    "title": "Facebook — Web yöneticileri için paylaşım rehberi",
+    "url": "https://developers.facebook.com/docs/sharing/webmasters/",
+    "note": "Etiketler, og:image:type (jpeg / png / gif), og:image:width / height, Sharing Debugger ile yeniden tarama."
+   },
+   {
+    "title": "LinkedIn — Sitenizi LinkedIn'de paylaşılabilir yapın",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a521928",
+    "note": "og:title, og:image, og:description, og:url; görsel en çok 5 MB, en az 1200×627, 1,91:1."
+   },
+   {
+    "title": "LinkedIn Post Inspector",
+    "url": "https://www.linkedin.com/post-inspector/",
+    "note": "Paylaşım önizlemesini denetler ve LinkedIn önbelleğini yeniler."
    }
   ],
   "geo": [
@@ -22835,7 +23073,8 @@
   "parca_z_q8.py",
   "parca_z_q9.py",
   "parca_z_r13.py",
-  "parca_z_r14.py"
+  "parca_z_r14.py",
+  "parca_z_r15.py"
  ],
  "field_set": [
   {

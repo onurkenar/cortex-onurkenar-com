@@ -610,3 +610,19 @@ const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);d
 if(typeof refreshField==="function"){const _rfi=refreshField;refreshField=function(){let r=_rfi.apply(this,arguments);deco();return r}}
 window.S14={pages,mapRows};
 })();
+/* ---- Paylaşım önizlemesi (2026-12-03; veri: docs/v3-moduller/parca_z_r15.py). Eksik bilgi: varsayılan paylaşım görseli seçili ama
+   Ortak Bilgiler › Varsayılan Paylaşım Görseli boş. Uyumsuzluk: Kimlik Teslim Dosyaları'nda sosyal paylaşım görselleri ya da Kreatif
+   Tasarım'da paylaşım görseli şablonu var ama paylaşım önizlemesi kuralı yok / "uygulanmayacak"; Cloudflare bot koruması (WAF / Bot
+   Management) seçili ama önizleme botlarına erişim seçeneği yok. */
+(function(){
+if(window.O15_CORE)return;window.O15_CORE=1;
+const on=id=>{let f=FI[id];return !!f&&shown(f)&&isset(f)},has=(id,v)=>{let x=state[id];return Array.isArray(x)?x.includes(v):x===v};
+const ID="og_rules";
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[],U="Uyumsuzluk",act=on(ID)&&!has(ID,"none");
+ if(act&&has(ID,"default_image")&&!(FI.oc_share_image&&isset(FI.oc_share_image)))W.push({id:ID,flag:"oc_share_image",k:"Eksik bilgi",t:"Varsayılan paylaşım görseli yok",m:"“Varsayılan paylaşım görseli” seçili ama Ortak Bilgiler › Varsayılan Paylaşım Görseli boş (1200×630, JPG ya da PNG)."});
+ let src=[];if(on("brand_deliverables")&&has("brand_deliverables","Social"))src.push(["brand_deliverables","Kimlik Teslim Dosyaları › Sosyal paylaşım (Open Graph) görselleri"]);
+ if(on("kt_web_visual")&&has("kt_web_visual","og"))src.push(["kt_web_visual","Kreatif Tasarım › Sayfa türü başına paylaşım görseli şablonu"]);
+ if(src.length&&!act)W.push({id:src[0][0],flag:ID,k:U,t:"Paylaşım kuralı yok",m:src.map(x=>x[1]).join(" ve ")+" seçili ama SEO / Semantik › Paylaşım Önizlemesi kararı "+(has(ID,"none")?"“uygulanmayacak”":"verilmemiş")+"; görsellerin sayfalara hangi etiketlerle ekleneceği tanımlı değil."});
+ if(act&&!has(ID,"bots")&&on("cf_products")&&(has("cf_products","Bot Management")||has("cf_products","WAF")))W.push({id:ID,flag:"cf_products",k:U,t:"Önizleme botları engellenebilir",m:"Cloudflare WAF / bot koruması seçili; paylaşım önizlemesi botları (Facebook, LinkedIn, X, WhatsApp) engellenirse önizleme boş çıkar. Paylaşım Önizlemesi'nde “Önizleme botlarına erişim” seçeneğini ekleyin."});
+ return W});
+})();
