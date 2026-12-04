@@ -5,7 +5,8 @@
    B38  Better Auth telefon eklentisi + SMS yasak → kod kanalı cümlesi; Kimlik Doğrulama "Diğer" + notta "Better Auth" → öneri kutusu
         (otomatik değiştirmez); Cloudflare Access → Yönetim Panellerinde Zero Trust zorunlu (v26-global-rules.js FORCE).
    B45  GitHub planı Free iken özel depoda dal koruması / kural seti yok → PR incelemesi ve commit imzalama uyarısı; Free / Pro iken
-        özel depoda gizli anahtar taraması yok → uyarı.
+        özel depoda gizli anahtar taraması yok → uyarı; H11 (2026-12-04): Gizli Anahtar Tarama Aracı GitHub dışı bir araçsa ya da karar
+        verilmemişken ilgili notlarda gitleaks / TruffleHog / detect-secrets / ggshield geçiyorsa → "Bilgi" satırı.
    B41  Gizlilik rejimi, hukuki metinler ya da canlıya çıkışta güvenlik kapısı seçiliyken Ortak Bilgiler'de veri sorumlusu bilgileri
         (unvan, MERSİS, adres, KEP) eksikse → eksik bilgi uyarısı.
    2. parti (B24, B26, B27, B40, B10, B5, B6) dosyanın sonundaki ikinci bloktadır.
@@ -28,6 +29,8 @@ const SRV={kms_provider:{aws_kms:["aws","amazon"],gcp_kms:["google cloud","gcp",
  uptime_tool:{better_stack:["better stack","betterstack","better uptime"],uptimerobot:["uptimerobot","uptime robot"],datadog_synthetics:["datadog"]}};
 function regNames(){let f=FI.svc_registry;if(!f||!shown(f)||!window.FT)return[];return FT.rxRows(f).filter(r=>r.status!=="removed").map(r=>nz(r.name))}
 function missingSvc(id){let M=SRV[id],N=regNames();if(!M||!on(id))return[];return arr(id).concat(Array.isArray(st(id))?[]:[st(id)]).filter(v=>M[v]&&!M[v].some(k=>N.some(n=>n.includes(nz(k)))))}
+/* H11: notta aranan gizli anahtar tarama araçları [küçük harfli arama metni, gösterilen ad] */
+const SECRET_TOOLS=[["gitleaks","gitleaks"],["trufflehog","TruffleHog"],["detect-secrets","detect-secrets"],["ggshield","ggshield"]];
 const missCtl=()=>{let L=[];if(!on("oc_legal_name"))L.push("Ticari Unvan");let t=st("oc_tax_ids")||{};if(!String(t.mersis||"").trim())L.push("MERSİS no");if(!String(t.kep||"").trim())L.push("KEP adresi");if(!FI.oc_address||!isset(FI.oc_address))L.push("Adres");return L};
 
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[];
@@ -39,7 +42,15 @@ const missCtl=()=>{let L=[];if(!on("oc_legal_name"))L.push("Ticari Unvan");let t
  if(on("scm_plan")){let p=st("scm_plan");
   if(p==="free"&&on("pr_policy")&&st("pr_policy")==="Required Review")W.push({id:"pr_policy",flag:"scm_plan",k:"Plan gerektirir",t:"GitHub planı yetmiyor",m:"GitHub Free'de dal koruması ve kural setleri yalnız herkese açık depoda var; depo özelse zorunlu PR incelemesi GitHub Pro, Team ya da Enterprise gerektirir."});
   if(p==="free"&&on("commit_signing")&&st("commit_signing")!=="none")W.push({id:"commit_signing",flag:"scm_plan",k:"Plan gerektirir",t:"GitHub planı yetmiyor",m:"İmzasız commit'i ana dalda engellemek kural seti / dal koruması ister; GitHub Free'de bu yalnız herkese açık depoda var."});
-  if((p==="free"||p==="pro")&&on("pentest_tools")&&has("pentest_tools","secrets"))W.push({id:"pentest_tools",flag:"scm_plan",k:"Plan gerektirir",t:"GitHub planı yetmiyor",m:"GitHub'ın gizli anahtar taraması (push protection dahil) özel depoda GitHub Team ya da Enterprise Cloud ve GitHub Secret Protection ister; "+lb("scm_plan",p)+" planında özel depo için ayrı bir tarama aracı kullanılmalı."})}
+  /* H11 (2026-12-04): gizli anahtar taraması ayrı araçla yapılıyorsa "Plan gerektirir" yerine bilgi satırı. Önce Gizli Anahtar Tarama
+     Aracı kararı (secrets_tool); verilmemişse Otomatik Güvenlik Taramaları, GitHub Planı ve Uygulama Güvenlik Kontrolleri notlarında araç adı */
+  if((p==="free"||p==="pro")&&on("pentest_tools")&&has("pentest_tools","secrets")){
+   let tool=on("secrets_tool")?st("secrets_tool"):"",name="";
+   if(tool&&tool!=="github_secret_protection")name=tool==="other"?"":lb("secrets_tool",tool);
+   else if(!tool){let N=["pentest_tools","scm_plan","security_controls"].map(id=>String(typeof fnGet==="function"?fnGet(id):"").toLowerCase()).join("\n");
+    name=(SECRET_TOOLS.find(t=>N.includes(t[0]))||[])[1]||""}
+   if(tool&&tool!=="github_secret_protection"||name)W.push({id:"pentest_tools",flag:tool?"secrets_tool":"scm_plan",k:"Bilgi",t:"Gizli anahtar taraması ayrı araçla",m:"GitHub Secret Protection bu planda gizli depoda yok; gizli anahtar taraması "+(name?name+" ile":"ayrı bir araçla")+" yapılıyor."});
+   else W.push({id:"pentest_tools",flag:"scm_plan",k:"Plan gerektirir",t:"GitHub planı yetmiyor",m:"GitHub'ın gizli anahtar taraması (push protection dahil) özel depoda GitHub Team ya da Enterprise Cloud ve GitHub Secret Protection ister; "+lb("scm_plan",p)+" planında özel depo için ayrı bir tarama aracı kullanılmalı."})}}
  /* B41 */
  let mc=missCtl();if(mc.length){let t="Eksik bilgi",m="Veri sorumlusu bilgileri Ortak Bilgiler'de eksik: "+mc.join(", ")+". Aydınlatma metni, gizlilik politikası ve künyede bu bilgiler gerekir.";
   if(on("privacy_regime"))W.push({id:"privacy_regime",flag:"oc_legal_name",k:t,t,m});

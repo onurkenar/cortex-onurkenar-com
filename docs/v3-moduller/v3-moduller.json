@@ -23861,6 +23861,64 @@
      "exclusive": true
     }
    ]
+  },
+  {
+   "id": "secrets_tool",
+   "section": "pentest",
+   "after": "pentest_tools",
+   "type": "select",
+   "label": "Gizli Anahtar Tarama Aracı",
+   "en": "Secret Scanning Tool",
+   "agents": [
+    "poz:siber-guvenlik:16.06/devsecops-ve-kod-guvenligi/kod-guvenligi-uzmani",
+    "poz:siber-guvenlik:16.08/guvenlik-acigi-ve-maruziyet-yonetimi/zafiyet-analisti"
+   ],
+   "showIf": [
+    {
+     "field": "pentest_tools",
+     "in": [
+      "secrets"
+     ]
+    }
+   ],
+   "explanation": "Depoya yanlışlıkla eklenen API anahtarı, parola ve jetonları hangi aracın bulacağı. GitHub'ın kendi taraması (Secret Protection) özel depoda yalnız GitHub Team ya da Enterprise Cloud ile ve ayrıca satın alınınca çalışır; daha düşük planda tarama açık kaynak bir araçla commit öncesi kancada ve CI'da yapılır.",
+   "scenario": "Otomatik Güvenlik Taramaları'nda gizli anahtar taraması seçilen her proje; özellikle depo özel ve GitHub planı Free ya da Pro ise.",
+   "example": "Depo özel, plan GitHub Pro: gitleaks commit öncesi kancada ve her pull request'te çalışır, bulgu çıkarsa birleştirme durur.",
+   "rule": "Gizli anahtar taraması: {label}.",
+   "options": [
+    {
+     "value": "github_secret_protection",
+     "label": "GitHub Secret Protection",
+     "explanation": "GitHub'ın yerleşik gizli bilgi taraması ve gönderim koruması (push protection). Herkese açık depoda ücretsizdir; özel depoda GitHub Team ya da Enterprise Cloud ve Secret Protection gerekir.",
+     "scenario": "Depo herkese açıksa ya da kurum GitHub Team / Enterprise Cloud kullanıp Secret Protection'ı satın aldıysa.",
+     "example": "Geliştirici AWS anahtarı içeren commit'i göndermeye çalışınca GitHub gönderimi engeller ve uyarı gösterir.",
+     "ruleDetail": "GitHub Secret Protection depoda açılır: gizli bilgi taraması ve gönderim koruması (push protection) etkin, bulunan sırlar uyarı olarak güvenlik sekmesine düşer; gönderim korumasını atlamak gerekçe ister ve kaydı tutulur. Depo özelse plan GitHub Team ya da Enterprise Cloud ve Secret Protection lisansı olmalıdır."
+    },
+    {
+     "value": "gitleaks",
+     "label": "gitleaks",
+     "explanation": "Açık kaynak gizli bilgi tarayıcısı; commit öncesi kancada, CI'da ve geçmiş commit'lerde çalışır, kural dosyasıyla projeye uyarlanır.",
+     "scenario": "GitHub planı Free ya da Pro olan özel depolar; GitHub dışı (GitLab, Bitbucket) depolar.",
+     "example": "pre-commit kancası anahtar içeren dosyayı commit etmeden durdurur; CI'daki gitleaks adımı pull request'i kırmızıya çevirir.",
+     "ruleDetail": "gitleaks hem commit öncesi kancada (pre-commit) hem CI'da her pull request'te çalışır; bulgu çıkarsa birleştirme durur. İlk kurulumda deponun bütün geçmişi taranır; bulunan sır iptal edilip yenilenir (yalnız silmek yetmez). Yanlış alarmlar gerekçeli olarak .gitleaksignore / izin listesine yazılır, kural dosyası (.gitleaks.toml) depoda tutulur."
+    },
+    {
+     "value": "trufflehog",
+     "label": "TruffleHog",
+     "explanation": "Açık kaynak gizli bilgi tarayıcısı; bulduğu anahtarın hâlâ geçerli olup olmadığını sağlayıcıya sorarak doğrulayabilir.",
+     "scenario": "Çok sayıda üçüncü taraf anahtarı kullanılan, geçerli sızıntıları önceliklendirmek isteyen projeler.",
+     "example": "CI'da TruffleHog yalnız doğrulanmış (hâlâ çalışan) anahtarlarda pull request'i durdurur.",
+     "ruleDetail": "TruffleHog commit öncesi kancada ve CI'da her pull request'te çalışır; doğrulanmış (geçerli) sır bulunursa birleştirme durur, doğrulanamayanlar incelenmek üzere raporlanır. İlk kurulumda deponun bütün geçmişi taranır; bulunan sır iptal edilip yenilenir."
+    },
+    {
+     "value": "other",
+     "label": "Diğer",
+     "explanation": "Başka bir araç (ör. detect-secrets, ggshield ya da kurumun kullandığı ticari tarayıcı).",
+     "scenario": "Kurumun hâlihazırda kullandığı bir tarama aracı varsa.",
+     "example": "Kurum ggshield kullanıyor; aynı araç bu projenin CI'ına da eklenir.",
+     "ruleDetail": "Seçilen araç commit öncesi kancada ve CI'da her pull request'te çalışır, bulgu çıkarsa birleştirme durur; aracın adı ve yapılandırması Ek açıklama'ya yazılır. İlk kurulumda deponun bütün geçmişi taranır; bulunan sır iptal edilip yenilenir."
+    }
+   ]
   }
  ],
  "option_add": [
@@ -25016,7 +25074,8 @@
   "parca_z_r15.py",
   "parca_z_r16.py",
   "parca_z_r17.py",
-  "parca_z_r18.py"
+  "parca_z_r18.py",
+  "parca_z_r19.py"
  ],
  "field_set": [
   {
