@@ -4,11 +4,11 @@
    kuralına sorumlu ajan yazılmayanlar: (a) karara hiç ajan atanmamış, (b) atanan ajanların hiçbiri projede değil.
    Yalnız görünüm: (b)'de "Projeye ekle" atanmış ajanları projeye ekler (agEnable — faAdd ile aynı yol). */
 (function(){
-const AR=["common","project","marketing","google","meta","ai","plan","creative"];
+const AR=["common","project","marketing","google","meta","ai","plan","creative","rivals"];
 let SO=null;const so=()=>{if(!SO){SO={};DATA.sections.forEach((s,i)=>SO[s.id]=i)}return SO};
 const ok=()=>typeof projectReady!=="function"||projectReady();
 function path(f){let a=AREA(SI[f.section]),n=(window.NAV_NUM&&NAV_NUM.fld&&NAV_NUM.fld[f.id])||"";return (n?n+" ":"")+(AREA_LB[a]||"Kararlar")+" › "+SI[f.section].name+" › "+f.label}
-function naList(){let out=[];DATA.fields.forEach(f=>{if(!f||!navF(f))return;let s=SI[f.section];if(!s||!AR.includes(AREA(s)))return;
+function naList(){let out=[];DATA.fields.forEach(f=>{if(!f||!navF(f)||/^au_/.test(f.id))return;let s=SI[f.section];if(!s||!AR.includes(AREA(s)))return;
   try{if(!shown(f)||!isset(f))return}catch(e){return}
   let L=faGet(f),A=L.map(agGet).filter(Boolean);if(A.some(a=>a.on))return;out.push({f,A})});
  let o=so();return out.sort((x,y)=>AR.indexOf(AREA(SI[x.f.section]))-AR.indexOf(AREA(SI[y.f.section]))||(o[x.f.section]-o[y.f.section]))}

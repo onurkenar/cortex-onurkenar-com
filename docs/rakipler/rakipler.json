@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "note": "10. Rakipler menüsü (2026-12-08, kullanıcı isteği: 'Rakipler ile ilgili maddeleri tek bir ana başlık altında topla'; kararlar: yeni ana menü 'Rakipler', 8. İçerik Planlama'daki rakip kayıtları ve SEO Denetimi'ndeki rakip kontrolleri de taşınır). Karar kimlikleri korunur; kayıtlı seçimler değişmez. SEO Denetimi › Otorite, Bağlantı ve Rakip Kontrolleri bölünür: rakip seçenekleri (competitors, gap, serp) yeni karar au_rival_checks'e geçer, eski kayıtları arayüz bir kez taşır. docs/rakipler/rakipler_ekle.py uygular; her çalıştırmada önce geri alır, --undo DATA'yı birebir eski hâline döndürür.",
+  "group": "Rakipler",
+  "area": "marketing",
+  "sub": "rivals",
+  "order": [
+    "oc_rivals",
+    "mk_comp",
+    "rv_ads",
+    "rv_seo",
+    "ip_rivals"
+  ],
+  "sectionAdd": [
+    {
+      "id": "rv_ads",
+      "name": "Rakip Reklam ve Sosyal Medya Takibi",
+      "en": "Competitor Ad & Social Media Tracking",
+      "desc": "Rakiplerin Google ve Meta reklamlarının hangi resmî araçlarla, hangi sıklıkta izleneceğini, görülen Meta reklamlarının kaydını ve LinkedIn şirket sayfasında rakip takibini belirler",
+      "icon": "◉",
+      "refs": [
+        "oc_competitors"
+      ],
+      "guide": {
+        "purpose": "Rakiplerin hangi mesajla, hangi teklifle ve ne kadar süredir reklam verdiğini görmek kendi kampanyanızın mesajını ve bütçesini belirlemeyi kolaylaştırır. Bu bölüm rakip reklamlarının yalnız resmî şeffaflık araçlarıyla (Google Reklam Şeffaflık Merkezi, Açık Artırma Bilgileri, Meta Reklam Kütüphanesi) izlenmesini, kontrol sıklığını, görülen reklamların kaynağı ve tarihiyle kaydını ve LinkedIn şirket sayfasında rakip takibini bir arada toplar. İzlenecek rakipler Rakipler › Rakip Listesi'nden gelir.",
+        "criteria": [
+          "Rakipleriniz Google'da ya da Meta'da reklam veriyor mu? Vermiyorsa takip seçmeyin; liste değişince yeniden bakın.",
+          "Kontrol sıklığı kampanya temponuza uysun: sürekli yayında olan reklamlar için aylık, yoğun dönemlerde haftalık, kampanya dönemlerinde önce ve sonra.",
+          "Görülen reklam kaynağı (şeffaflık bağlantısı) ve tarihiyle kaydedilir; ekran görüntüsü dosya adıyla tutulur.",
+          "Rakip reklamındaki mesaj ve teklif farkı Rakip Aksiyonları'na karşı aksiyon olarak aktarılır."
+        ],
+        "pitfalls": [
+          "Rakip reklamına tıklamak (geçersiz tıklama, rakibin bütçesini harcatır) ya da reklamı görmek için google.com'da aynı sorguyu tekrar tekrar aramak; bunun yerine Reklam Önizleme ve Teşhis aracını kullanın.",
+          "Meta Reklam Kütüphanesi'ni betikle kazımak; Meta'nın otomatik veri toplama koşulları yazılı izin ister.",
+          "Rakip kreatifini ya da metnini birebir kopyalamak.",
+          "Rakip marka adını kendi reklam metninizde kullanmak; Google politikası bunu kısıtlar, Türkiye'de karşılaştırmalı reklam ayrıca mevzuata tabidir."
+        ],
+        "resources": [
+          {
+            "title": "Google Reklam Şeffaflık Merkezi",
+            "url": "https://adstransparency.google.com/?region=TR&hl=tr",
+            "note": "Rakiplerin Google Arama, YouTube ve görüntülü ağdaki reklamlarını reklamveren adı ya da web sitesiyle, bölgeye ve tarihe göre aramaya yarayan resmî araç."
+          },
+          {
+            "title": "Performans karşılaştırması yapmak için açık artırma bilgilerini kullanma - Google Ads Yardım",
+            "url": "https://support.google.com/google-ads/answer/2579754?hl=tr",
+            "note": "Aynı açık artırmalara giren reklamverenlerle gösterim payı, çakışma oranı ve üst konum oranının karşılaştırılması."
+          },
+          {
+            "title": "Meta Reklam Kütüphanesi Hakkında",
+            "url": "https://www.facebook.com/business/help/2405092116183307",
+            "note": "Facebook ve Instagram'da yayındaki reklamların herkese açık Reklam Kütüphanesi'nde nasıl aranacağı (Meta İşletme Yardım Merkezi)."
+          },
+          {
+            "title": "Ticari markalar - Google Ads Reklam Politikaları Yardım",
+            "url": "https://support.google.com/adspolicy/answer/6118?hl=tr",
+            "note": "Rakip markanın anahtar kelimede ve reklam metninde kullanımına ilişkin Google politikası ve şikâyet süreci."
+          },
+          {
+            "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği",
+            "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=20435&MevzuatTur=7&MevzuatTertip=5",
+            "note": "Karşılaştırmalı reklamın şartları ve reklamdaki iddiaların ispat yükü; rakip bulgularını reklama çevirmeden önce okunmalı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rv_seo",
+      "name": "SEO'da Rakip Karşılaştırması",
+      "en": "Competitor SEO Comparison",
+      "desc": "Rakiplerin organik görünürlüğünün SEO araçlarıyla nasıl inceleneceğini ve SEO denetiminde rakiplerle hangi karşılaştırmaların (rakip karşılaştırması, içerik boşluğu, arama sonucu özellikleri) yapılacağını belirler",
+      "icon": "⇗",
+      "refs": [
+        "oc_competitors",
+        "oc_keywords"
+      ],
+      "guide": {
+        "purpose": "Arama sonuçlarındaki rakipleriniz iş rakiplerinizle her zaman aynı değildir. Bu bölüm iki işi bir arada tutar: SEO araçlarıyla (Ahrefs, Semrush, Similarweb …) rakiplerin görünürlüğünün, en iyi sayfalarının, bağlantı boşluğunun ve ücretli arama sorgularının incelenmesi ve yayındaki sitenin SEO denetiminde rakiplerle yapılacak karşılaştırmalar. SEO denetimi kontrolleri kural değildir; seçilenler 4. SEO Denetimi'nin denetim promptuna “Otorite & Bağlantı” bölümünde yazılır. Rakipler Rakipler › Rakip Listesi'nden, hedef sorgular Ortak Bilgiler › Hedef Sorgular'dan gelir.",
+        "criteria": [
+          "Rakip karşılaştırması aynı sorgularda sıralanan sitelerle yapılmalı; iş rakibiniz arama rakibinizle aynı olmayabilir.",
+          "İçerik boşluğu analizi, rakiplerin görünür olduğu ama sizin içeriğiniz olmayan konuları gösterir; her boşluk için içerik üretmek gerekmez, iş hedefiyle örtüşenler seçilir.",
+          "Araç sonuçları Rakip Analizi tablosuna kaynağı ve tarihiyle işlenir."
+        ],
+        "pitfalls": [
+          "Rakip trafik tahminini kesin sayı gibi sunmak; araçların trafik verisi tahmindir.",
+          "Rakip sitelere zarar verecek ya da hizmet şartlarını ihlal edecek yoğunlukta tarama yapmak."
+        ],
+        "resources": [
+          {
+            "title": "Anahtar Kelime Planlayıcı'yı kullanma",
+            "url": "https://support.google.com/google-ads/answer/7337243?hl=tr",
+            "note": "Google Ads'in ücretsiz aracıyla anahtar kelime fikirleri, arama hacmi ve maliyet tahminleri; ücretli SEO araçlarına resmî alternatif."
+          },
+          {
+            "title": "Sistrix — Görünürlük endeksi hesaplaması",
+            "url": "https://www.sistrix.com/visibility-index/calculation",
+            "note": "Rakiplerle karşılaştırmada kullanılan görünürlük endeksinin nasıl hesaplandığı (İngilizce)."
+          }
+        ]
+      }
+    }
+  ],
+  "sectionSet": {
+    "oc_rivals": {
+      "name": "Rakip Listesi",
+      "en": "Competitor List",
+      "desc": "Rakip firmaların adını, site adresini ve rakip türünü tek bir listede tutar; Rakip Analizi açıkken her rakibin ayrıntıları (profil, ürün, kanal, ölçek, şube, fiyat, reklam) da burada girilir. Rakipler menüsündeki bütün kararlar, içerik planı, reklam bölümleri ve SEO denetimi bu listeyi kullanır"
+    },
+    "ip_rivals": {
+      "desc": "Rakiplere karşı aksiyonlar ve rakip rehber / pazaryeri sitelerinde listelenen potansiyel müşteri adayları; rakip listesi ve her rakibin ayrıntıları (profil, ölçek, şube, fiyat, reklam) Rakipler › Rakip Listesi’nde"
+    },
+    "au_offpage": {
+      "name": "Otorite & Bağlantı",
+      "en": "Authority & Links",
+      "desc": "Geri bağlantı profili, bağlantı riskleri, kırık sayfalara gelen bağlantılar ve marka anmalarından hangilerinin denetleneceğini belirler; rakiplerle karşılaştırma kontrolleri Rakipler › SEO'da Rakip Karşılaştırması'ndadır"
+    }
+  },
+  "fieldSet": {
+    "mk_gads_rival": {
+      "label": "Google Ads'te Rakip Reklam Takibi",
+      "en": "Competitor Ad Tracking on Google Ads"
+    },
+    "mk_gads_rival_freq": {
+      "label": "Google Rakip Reklam Kontrol Sıklığı",
+      "en": "Google Competitor Ad Check Frequency"
+    },
+    "mk_meta_rival": {
+      "label": "Meta'da Rakip Reklam Takibi",
+      "en": "Competitor Ad Tracking on Meta"
+    },
+    "mk_meta_rival_freq": {
+      "label": "Meta Rakip Reklam Kontrol Sıklığı",
+      "en": "Meta Competitor Ad Check Frequency"
+    }
+  },
+  "fieldMove": [
+    {
+      "id": "mk_gads_rival",
+      "section": "rv_ads"
+    },
+    {
+      "id": "mk_gads_rival_freq",
+      "section": "rv_ads"
+    },
+    {
+      "id": "mk_meta_rival",
+      "section": "rv_ads"
+    },
+    {
+      "id": "mk_meta_rival_freq",
+      "section": "rv_ads"
+    },
+    {
+      "id": "ip_meta_rival",
+      "section": "rv_ads"
+    },
+    {
+      "id": "mk_social_rival_li",
+      "section": "rv_ads"
+    },
+    {
+      "id": "mk_st_comp",
+      "section": "rv_seo"
+    }
+  ],
+  "fieldSplit": {
+    "from": "au_off_checks",
+    "values": [
+      "competitors",
+      "gap",
+      "serp"
+    ],
+    "into": "rv_seo",
+    "fromSet": {
+      "label": "Otorite ve Bağlantı Kontrolleri",
+      "en": "Authority and Link Checks",
+      "rule": "Otorite ve bağlantı denetiminde şu kontroller yapılır: {labels}.",
+      "explanation": "Sitenin bağlantı profilini ve web'deki itibarını inceleyen kontrolleri seçin. Rakiplerle karşılaştırma kontrolleri Rakipler › SEO'da Rakip Karşılaştırması'ndadır ve denetim promptunda bu bölümle birlikte yazılır.",
+      "scenario": "Bağlantı analizi aracı yoksa bağlantı kontrolleri “veri yok” olarak işaretlenir; marka anmaları herkese açık bilgiyle incelenebilir.",
+      "example": "Standart denetimde geri bağlantı profili, bağlantı riskleri ve kırık sayfalara gelen bağlantılar incelenir."
+    },
+    "field": {
+      "id": "au_rival_checks",
+      "label": "SEO Denetiminde Rakip Kontrolleri",
+      "en": "Competitor Checks in SEO Audit",
+      "type": "multiselect",
+      "auList": true,
+      "rule": "SEO denetiminde rakiplerle şu karşılaştırmalar yapılır: {labels}.",
+      "explanation": "Yayındaki sitenin SEO denetiminde rakiplerle yapılacak karşılaştırmaları seçin. Bu seçimler kural değildir; 4. SEO Denetimi'nin denetim promptuna “Otorite & Bağlantı” bölümünde, karşılaştırılacak rakip listesiyle birlikte yazılır.",
+      "scenario": "Rakip karşılaştırması ve arama sonucu özellikleri herkese açık bilgiyle yapılabilir; içerik boşluğu analizinde Search Console ya da SEO aracı erişimi sonucu güçlendirir.",
+      "example": "Standart denetimde hedef sorgularda üst sıralardaki rakiplerle içerik ve teknik karşılaştırma, içerik boşluğu ve arama sonucu özellikleri incelenir.",
+      "agents": [
+        "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+        "poz:pazarlama:market_research_analytics/rekabet-ve-sektor-istihbarati-muduru/rekabet-analisti"
+      ]
+    }
+  },
+  "guideMove": [
+    {
+      "from": "au_offpage",
+      "to": "rv_seo",
+      "criteria": [
+        "Rakip karşılaştırması aynı sorgularda",
+        "İçerik boşluğu analizi"
+      ],
+      "pitfalls": [
+        "Rakip sitelere zarar verecek"
+      ]
+    }
+  ],
+  "textReplace": [
+    [
+      "8. menü › Meta Ads › Rakip Meta Reklam Kaydı",
+      "Rakipler › Rakip Reklam ve Sosyal Medya Takibi › Rakip Meta Reklam Kaydı"
+    ],
+    [
+      "Google Ads › Rakip Reklam Kontrol Sıklığı'nda",
+      "Rakipler › Google Rakip Reklam Kontrol Sıklığı'nda"
+    ],
+    [
+      "Pazarlama › SEO Araçları › Rakip Analizi (Araçla)",
+      "Rakipler › SEO'da Rakip Karşılaştırması › Rakip Analizi (Araçla)"
+    ],
+    [
+      "Ortak Bilgiler › Rakipler › Rakip Listesi",
+      "Rakipler › Rakip Listesi"
+    ],
+    [
+      "Ortak Bilgiler › Rakipler listesindekiler",
+      "Rakipler › Rakip Listesi'ndekiler"
+    ],
+    [
+      "Ortak Bilgiler › Rakipler listesindeki",
+      "Rakipler › Rakip Listesi'ndeki"
+    ],
+    [
+      "Ortak Bilgiler › Rakipler listesinden",
+      "Rakipler › Rakip Listesi'nden"
+    ],
+    [
+      "Ortak Bilgiler › Rakipler listesiyle",
+      "Rakipler › Rakip Listesi'yle"
+    ],
+    [
+      "Ortak Bilgiler › Rakipler'deki",
+      "Rakipler › Rakip Listesi'ndeki"
+    ],
+    [
+      "Ortak Bilgiler › Rakipler'den",
+      "Rakipler › Rakip Listesi'nden"
+    ],
+    [
+      "Ortak Bilgiler › Rakip Listesi",
+      "Rakipler › Rakip Listesi"
+    ],
+    [
+      "Ortak Bilgiler › Rakipler",
+      "Rakipler › Rakip Listesi"
+    ],
+    [
+      "Pazarlama › Rakip Analizi",
+      "Rakipler › Rakip Analizi"
+    ],
+    [
+      "İçerik Planlama › Rakip Aksiyonları",
+      "Rakipler › Rakip Aksiyonları"
+    ]
+  ]
+}
