@@ -3564,25 +3564,31 @@
       "name": "Denetim Bulguları",
       "en": "Audit Findings",
       "icon": "⚑",
-      "desc": "Claude'un denetim sonunda ürettiği bulgu dosyasını içe aktarır; her bulgunun durumunu (Açık, Düzeltildi, Doğrulandı, Kabul edildi) izler, seçilen bulgular için düzeltme promptu üretir ve yeniden denetimde önceki bulguları denetim promptuna ekler",
+      "desc": "Claude'un bulgu dosyasını ya da SEO aracının site denetimi CSV'sini içe aktarır; her bulgunun durumunu, sorumlusunu ve hedef tarihini izler (açık bulgular Yapılacaklar'da görev olur), etki × çaba matrisiyle hızlı kazanımları gösterir, denetimden denetime ilerlemeyi ve başlangıç ölçümlerini karşılaştırır; düzeltme ve hızlı yeniden denetim promptu ile tek sayfalık rapor üretir",
       "agents": [
         "M",
         "O"
       ],
       "guide": {
-        "purpose": "Denetim raporundaki bulgular bir kez okunup unutulmasın diye her bulguyu kimliğiyle izler: hangisi açık, hangisi düzeltildi, hangisi yeniden denetimde doğrulandı ya da bilinçli olarak kabul edildi. Bulgu dosyası Claude'un denetim sonunda verdiği seo-denetimi/bulgular.json'dur; bu bölüm kayıtları projede saklar, düzeltme promptunu üretir ve sonraki denetimde açık bulguları Claude'a yeniden doğrulatır.",
+        "purpose": "Denetim raporundaki bulgular bir kez okunup unutulmasın diye her bulguyu kimliğiyle izler: hangisi açık, hangisi düzeltildi, hangisi yeniden denetimde doğrulandı ya da bilinçli olarak kabul edildi. Bulgu dosyası Claude'un denetim sonunda verdiği seo-denetimi/bulgular.json'dur; SEO aracının (Ahrefs, Semrush, Screaming Frog …) site denetimi CSV'si de aynı listeye aktarılabilir. Her bulgunun bir sorumlusu ve hedef tarihi vardır, açık bulgular Yapılacaklar'da görev olur. Bu bölüm ayrıca denetimden denetime açık bulgu sayısını, puanı ve Search Console / Core Web Vitals ölçümlerini başlangıçla karşılaştırır, düzeltme ve hızlı yeniden denetim promptunu ve yöneticiye verilecek rapor sayfasını üretir.",
         "criteria": [
           "Bulgu dosyası için Denetim Raporu & Prompt › Denetim Raporu Çıktıları'nda “Makine okunur bulgu listesi (JSON)” seçili olmalı; yoksa denetim yalnız okunabilir rapor üretir.",
           "Önce P0 ve P1 bulguları düzeltin: dizine eklenmeyi, taramayı ya da dönüşümü doğrudan etkileyenler bunlardır.",
           "Düzeltilen bulguyu kendiniz “Doğrulandı” yapmayın: düzeltme “Düzeltildi” olarak işaretlenir, yeniden denetim ya da Search Console doğrulaması geçince “Doğrulandı” olur.",
           "Bilerek düzeltilmeyecek bulguyu (ör. robots.txt ile kasıtlı engellenen adresler) “Kabul edildi” yapın ve gerekçesini not alanına yazın; kabul edilen bulgu prompta yeniden girmez.",
-          "Search Console'daki sorunları düzelttikten sonra ilgili rapordan “Düzeltmeyi doğrula” isteyin; doğrulama sürerken aynı isteği tekrarlamayın."
+          "Search Console'daki sorunları düzelttikten sonra ilgili rapordan “Düzeltmeyi doğrula” isteyin; doğrulama sürerken aynı isteği tekrarlamayın.",
+          "Sorumlu varsayılan olarak bulgunun denetim bölümündeki kontrol listesinin ajanıdır, hedef tarih önceliğe göre önerilir (P0 7, P1 14, P2 30, P3 60 gün); ikisini de bulgunun içinden değiştirebilirsiniz.",
+          "Düzeltmeye etki × çaba matrisindeki hızlı kazanımlarla (etkisi yüksek, çabası düşük) başlamak az emekle görünür sonuç verir; P0 bulgular yine her zaman önce gelir.",
+          "Başlangıç ölçümünü düzeltmelerden önce alın ve sonraki ölçümleri aynı uzunlukta dönemle (ör. son 28 gün) karşılaştırın; Search Console erişimi yoksa değerleri elle girebilirsiniz.",
+          "Aylık bakımda tam denetim yerine hızlı yeniden denetim promptunu kullanın; tam denetimi büyük değişikliklerden sonra ve dönemsel olarak (Yeniden Denetim kararı) yapın."
         ],
         "pitfalls": [
           "Bulgu kimliklerini (SEO-001 …) değiştirmek: yeniden denetimde aynı sorun yeni bulgu sayılır ve geçmiş kaybolur.",
           "Bir sorunun yalnız bazı örneklerini düzeltip doğrulama istemek: Google kalan son örneği bulunca doğrulamayı durdurur.",
           "Bulgu dosyasını başka bir siteden ya da eski bir denetimden aktarmak: aynı kimlikli bulgular birbirinin üzerine yazılır.",
-          "Kişisel veri içeren adresleri ya da ekran görüntüsü yollarını bulgu kanıtına yazmak: bulgular proje dosyasına ve SEO Denetimi JSON'una girer."
+          "Kişisel veri içeren adresleri ya da ekran görüntüsü yollarını bulgu kanıtına yazmak: bulgular proje dosyasına ve SEO Denetimi JSON'una girer.",
+          "SEO aracının CSV'sini başka bir araç seçiliyken aktarmak: aynı sorun iki farklı kimlikle iki kez listelenir.",
+          "Ölçümleri farklı uzunlukta dönemlerle ya da kampanya ve bayram dönemleriyle karşılaştırmak: fark düzeltmelerden değil mevsimsellikten gelebilir."
         ],
         "resources": [
           {
@@ -3599,6 +3605,16 @@
             "title": "Zengin sonuç raporuna genel bakış",
             "url": "https://support.google.com/webmasters/answer/7552505?hl=tr",
             "note": "Yapısal veri bulgularının düzeltmesini Search Console'da izleme ve doğrulama."
+          },
+          {
+            "title": "Core Web Vitals raporu",
+            "url": "https://support.google.com/webmasters/answer/9205520?hl=tr",
+            "note": "LCP, INP ve CLS saha verisini adres grupları hâlinde izleme; başlangıç ve sonraki ölçümler için kaynak."
+          },
+          {
+            "title": "Performans raporu (Arama sonuçları)",
+            "url": "https://support.google.com/webmasters/answer/7576553?hl=tr",
+            "note": "Tıklama, gösterim, tıklama oranı ve ortalama konum; ölçümleri aynı uzunlukta dönemlerle karşılaştırma."
           }
         ]
       },

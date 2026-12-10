@@ -100,6 +100,10 @@ function build(){let out=AREAS.map(([a,t])=>({a,t,n:(window.MT_NUM||{})[a]||"",G
    let gname=a==="project"?((PH.find(p=>p[1].includes(s.group))||["Diğer proje kararları"])[0]):(a==="marketing"?s.group:"");
    let g=A.G.find(x=>x.name===gname);if(!g){g={name:gname,S:[]};A.G.push(g)}g.S.push(secs[key])}
   secs[key].I.push(it)});
+ /* başka modüllerin görevleri (2026-12-10: SEO denetim bulguları) — window.TODO_EXT: [() => {a, s, items:[{k, t, sum, r, ag, done, dd, due, set(on), go()}]}] */
+ (window.TODO_EXT||[]).forEach(fn=>{let X=null;try{X=fn()}catch(e){X=null}if(!X||!X.s||!by[X.a]||!Array.isArray(X.items)||!X.items.length)return;let A=by[X.a],s=X.s,key=X.a+":"+s.id;
+  if(!secs[key]){secs[key]={s,num:num(null,s.id),I:[]};let g=A.G.find(x=>x.name==="");if(!g){g={name:"",S:[]};A.G.push(g)}g.S.push(secs[key])}
+  X.items.forEach(x=>{let ag=[];try{ag=(x.ag||[]).map(agGet).filter(Boolean)}catch(e){}let it={f:null,s,k:x.k,num:"",t:clean(x.t),sum:x.sum||"",r:x.r||"",ag,subs:[],ext:x,per:"",def:"",log:[],last:x.done?(x.dd||""):"",next:"",st:x.done?"done":"open",h:""};it.over=!x.done&&!!x.due&&x.due<today();secs[key].I.push(it)})});
  out.forEach(A=>{if(A.a==="project")A.G.sort((x,y)=>idx(x.name)-idx(y.name))});
  return out.filter(A=>A.G.length)}
 const idx=n=>{let i=PH.findIndex(p=>p[0]===n);return i<0?99:i};
@@ -146,7 +150,7 @@ function render(){if(!isOn())return;
  let T=build(),L=allItems(T),S=stats(L);
  if(!L.length){PG.innerHTML=`<div class="tdHead"><div><p class="tdEye">GÖREV LİSTESİ</p><h1>Yapılacaklar</h1><p class="tdLead">Henüz karar verilmedi. Kararlar, Ortak Bilgiler ve Pazarlama menülerinde yaptığınız her seçim burada uygulanacak bir görev olur.</p></div></div>${tabs(0)}<div class="tdEmpty"><button type="button" class="btn primary" onclick="goArea('project')">Kararlara git</button></div>`;return}
  PG.innerHTML=`<div class="tdHead"><div><p class="tdEye">GÖREV LİSTESİ</p><h1>Yapılacaklar</h1><p class="tdLead">Verdiğiniz ${L.length} karardan oluşan uygulama listesi. Uygulanan görevi işaretleyin; karar sonradan değişirse görev “Karar değişti” olarak yeniden açılır. ↻ işaretli görevler yinelenir: her yapılışta işaretleyin, tarih geçmişe yazılır ve sonraki tarih hesaplanır. Sıklığı her görevde değiştirebilirsiniz.</p></div>
- <div class="tdTools"><button type="button" class="btn" data-td-act="copy">Kopyala</button>${S.r?`<button type="button" class="btn" data-td-act="ics" title="Yinelenen görevlerin takvim dosyası">Takvim (.ics)</button>`:""}<button type="button" class="btn primary" data-td-act="md">YAPILACAKLAR.md indir</button></div></div>
+ <div class="tdTools"><button type="button" class="btn" data-td-act="copy">Kopyala</button>${S.r||L.some(it=>it.ext&&it.ext.due)?`<button type="button" class="btn" data-td-act="ics" title="Yinelenen görevlerin ve hedef tarihli bulguların takvim dosyası">Takvim (.ics)</button>`:""}<button type="button" class="btn primary" data-td-act="md">YAPILACAKLAR.md indir</button></div></div>
  ${tabs(S.a)}<div class="tdSum" role="group" aria-label="İlerleme"><div class="tdBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${S.p}" aria-label="Kurulum ilerlemesi"><i style="width:${S.p}%"></i></div><p><b>Kurulum: ${S.d}/${S.a} - %${S.p}</b> · ${S.o} açık${S.c?` · <span class="tdWarn">${S.c} karar değişti</span>`:""}</p>
  ${S.r?`<p class="tdMaint"><b>↻ Bakım:</b> ${S.r} yinelenen görev · ${S.ok} güncel${S.due?` · <span class="tdWarn">${S.due} zamanı geldi</span>`:""}${S.late?` · <span class="tdLate">${S.late} gecikti</span>`:""}${S.r-S.ok-S.due-S.late?` · ${S.r-S.ok-S.due-S.late} henüz yapılmadı`:""}</p>`:""}
  <div class="tdAreas">${T.map(A=>{let s=stats(areaItems(A));return `<button type="button" class="tdArea${TD.a===A.a?" on":""}${s.a&&s.d===s.a&&!s.due&&!s.late?" done":""}" data-td-area="${A.a}" aria-pressed="${TD.a===A.a}"><b>${A.n?A.n+". ":""}${E(A.t)}</b><span>${s.d}/${s.a} - %${s.p}</span>${s.due+s.late?`<em>${s.due+s.late} bakım zamanı</em>`:""}</button>`}).join("")}</div>${evBar(T)}</div>
@@ -171,19 +175,19 @@ function recLine(x,lbl){if(!x.per)return "";let P=PER[x.per],n=x.log.length,
 function item(it){let id="td-"+it.k.replace(/[^a-z0-9_-]/gi,"_"),off=it.ag.filter(a=>!a.on).length,
  ag=it.ag.length?`<p class="tdAg">Sorumlu ajan: ${it.ag.map(a=>`<span${a.on?"":` class="off" title="Projede değil"`}>${E(a.name)}</span>`).join(", ")}${off?" <em>(soluk olanlar projede değil)</em>":""}</p>`:"",
  hasSub=it.subs.length,
- date=!hasSub&&!it.per&&it.st==="done"&&it.last?`<span class="tdDate">${E(it.last)}</span>`:"",
+ date=it.ext?(it.ext.due?`<span class="tdDate">Hedef ${E(it.ext.due)}</span>`:it.last?`<span class="tdDate">${E(it.last)}</span>`:""):!hasSub&&!it.per&&it.st==="done"&&it.last?`<span class="tdDate">${E(it.last)}</span>`:"",
  subs=hasSub?`<ul class="tdSubs">${it.subs.map(x=>`<li class="tdSub ${x.st}${x.per?" rec":""}"><label>${box(x,it.t+": "+x.t)}<span>${E(x.t)}</span>${badge(x,true)}</label>${recLine(x,it.t+": "+x.t)}${x.r?`<p class="tdSubR">${E(cut(x.r,320))}</p>`:""}</li>`).join("")}</ul>`:"",
- once=hasSub?it.subs.filter(x=>!x.per):(it.per?[]:[it]),
+ once=it.ext?[]:hasSub?it.subs.filter(x=>!x.per):(it.per?[]:[it]),
  fqRows=once.length?`<div class="tdFqRows"><p>Yinelensin mi?</p>${once.map(x=>`<label>${hasSub?`<span>${E(x.t)}</span>`:""}${perSel(x,hasSub?it.t+": "+x.t:it.t)}</label>`).join("")}</div>`:"";
  let main=hasSub?`<input type="checkbox" data-td-all="${E(it.k)}"${it.st==="done"?" checked":""} aria-label="${E(it.t)} — bütün seçenekler">`:box(it,it.t);
- return `<li class="tdIt ${it.st}${leaves(it).some(x=>x.per)?" rec":""}" id="${id}"><div class="tdRow"><label class="tdMain">${main}<span class="tdTx"><b>${it.num?`<span class="tdNum">${E(it.num)}</span> `:""}${E(it.t)}${!hasSub&&it.per?` <span class="tdRecTag">↻ ${E(PER[it.per][0])}</span>`:""}</b><span class="tdVal">${E(it.sum)}</span></span></label>${hasSub?badge(it):badge(it)}${date}<button type="button" class="linkBtn tdGo" data-td-go="${E(it.f.section)}|${E(it.f.id)}">Karara git</button></div>
- ${hasSub?"":recLine(it,it.t)}${subs}<details class="tdMore"><summary>Kural, sorumlu ve sıklık</summary><p class="tdRule">${E(it.r)}</p>${ag}${fqRows}</details></li>`}
+ return `<li class="tdIt ${it.st}${leaves(it).some(x=>x.per)?" rec":""}" id="${id}"><div class="tdRow"><label class="tdMain">${main}<span class="tdTx"><b>${it.num?`<span class="tdNum">${E(it.num)}</span> `:""}${E(it.t)}${!hasSub&&it.per?` <span class="tdRecTag">↻ ${E(PER[it.per][0])}</span>`:""}</b><span class="tdVal">${E(it.sum)}</span></span></label>${it.over?`<span class="tdBadge late">Hedef tarih geçti</span>`:badge(it)}${date}${it.ext?`<button type="button" class="linkBtn tdGo" data-td-xgo="${E(it.k)}">Bulguya git</button>`:`<button type="button" class="linkBtn tdGo" data-td-go="${E(it.f.section)}|${E(it.f.id)}">Karara git</button>`}</div>
+ ${hasSub?"":recLine(it,it.t)}${subs}<details class="tdMore"><summary>${it.ext?"Öneri ve sorumlu":"Kural, sorumlu ve sıklık"}</summary><p class="tdRule">${E(it.r)}</p>${ag}${fqRows}</details></li>`}
 
 /* ---------- İşlemler ---------- */
 function tw(){if(!state.todo||typeof state.todo!=="object")state.todo={};let t=state.todo;if(!t.done||typeof t.done!=="object")t.done={};return t}
 function tidy(){let t=state.todo;if(!t)return;["done","freq","ev"].forEach(k=>{if(t[k]&&!Object.keys(t[k]).length)delete t[k]});if(t.ev)Object.keys(t.ev).forEach(k=>{if(!t.ev[k].length)delete t.ev[k]});if(t.ev&&!Object.keys(t.ev).length)delete t.ev;if(!Object.keys(t).length)delete state.todo}
 /* işaretle: tek seferlikte kayıt / sil; yinelenende yapılışı geçmişe ekle / son yapılışı geri al */
-function mark(x,on){let t=tw(),D=t.done[x.k];
+function mark(x,on){if(x.ext){try{x.ext.set(on)}catch(e){}return}let t=tw(),D=t.done[x.k];
  if(on){if(x.per){let L=D&&Array.isArray(D.log)?D.log.slice():(D&&D.d&&D.h===x.h?[D.d]:[]);L.push(stamp());t.done[x.k]={d:today(),h:x.h,log:L}}else t.done[x.k]={d:today(),h:x.h}}
  else if(D){if(x.per&&Array.isArray(D.log)&&D.log.length>1){let L=D.log.slice(0,-1);t.done[x.k]={d:L[L.length-1].slice(0,10),h:D.h,log:L}}else delete t.done[x.k]}}
 function setDone(L,on){if(!requireProject())return false;L.forEach(x=>{if(on?x.st!=="done":x.st==="done")mark(x,on)});tidy();save();return true}
@@ -202,6 +206,7 @@ PG.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||!PG.cont
  else if(d.tdF){TD.f=d.tdF;redraw()}
  else if(d.tdArea){TD.a=TD.a===d.tdArea?"all":d.tdArea;redraw()}
  else if(d.tdSec)goToSection(d.tdSec)
+ else if(d.tdXgo){let r=findIt(d.tdXgo);if(r&&r.it.ext&&typeof r.it.ext.go==="function")r.it.ext.go()}
  else if(d.tdGo){let [s,f]=d.tdGo.split("|");goToField(s,f)}
  else if(d.tdLog){let r=findIt(d.tdLog);if(!r||!requireProject())return;mark(r.x||r.it,true);tidy();save();redraw(`[data-td-log="${CSS.escape(d.tdLog)}"]`)}
  else if(d.tdEv){let k=d.tdEv;if(!requireProject()||!EVN[k])return;if(!confirm(`“${EVN[k][0]}” kaydedilsin mi? ${PER[k][0].toLocaleLowerCase("tr")} yapılan görevler yeniden açılır.`))return;let t=tw();if(!t.ev)t.ev={};(t.ev[k]=t.ev[k]||[]).push(stamp());save();redraw()}
@@ -224,7 +229,7 @@ function todoMd(){let T=build(),L=allItems(T),S=stats(L),ck=st=>st==="done"?"[x]
    g.S.forEach(x=>{md+=`\n${g.name?"####":"###"} ${x.num||x.s.code} ${x.s.name}\n\n`;
     x.I.forEach(it=>{md+=`- ${ck(it.st)} **${it.num?it.num+" ":""}${it.t}** — ${it.sum}${it.subs.length?STW[it.st]:STW[it.st]+recMd(it)}\n`;
      it.subs.forEach(o=>{md+=`  - ${ck(o.st)} ${o.t}${STW[o.st]}${recMd(o)}${o.r?` — ${o.r}`:""}\n`});
-     if(!it.subs.length&&it.r)md+=`  - Kural: ${it.r}\n`;
+     if(!it.subs.length&&it.r)md+=`  - ${it.ext?"Öneri":"Kural"}: ${it.r}\n`;
      if(it.ag.length)md+=`  - Sorumlu ajan: ${it.ag.map(a=>a.name+(a.on?"":" (projede değil)")).join(", ")}\n`})})})});
  let R=[];L.forEach(it=>leaves(it).forEach(x=>{if(x.per)R.push([it,x])}));
  if(R.length){md+=`\n## Bakım takvimi\n\n| Görev | Sıklık | Son yapılış | Sonraki | Durum | Yapılış |\n|---|---|---|---|---|---|\n`;
@@ -242,6 +247,8 @@ function todoIcs(){let L=allItems(build()),t=today(),now=new Date().toISOString(
   rr=P[1].d?`FREQ=WEEKLY;INTERVAL=${P[1].d/7}`:P[1].m%12===0?`FREQ=YEARLY;INTERVAL=${P[1].m/12}`:`FREQ=MONTHLY;INTERVAL=${P[1].m}`,
   title=`${pn}: ${it.t}${x.sub?" › "+x.t:""}`,desc=[`${P[0]} yinelenen görev (${(it.num?it.num+" ":"")+it.t}).`,x.sub&&x.r?x.r:it.r,x.last?`Son yapılış: ${x.last}.`:"Henüz yapılmadı.","Yapınca Cortex Configurator › Yapılacaklar'da işaretleyin."].filter(Boolean).join("\n");
   ev.push(["BEGIN:VEVENT",`UID:${fp(pn)}-${x.k.replace(/[^A-Za-z0-9_-]/g,"_")}@cortex.onurkenar.com`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${end}`,`RRULE:${rr}`,`SUMMARY:${icsEsc(title)}`,`DESCRIPTION:${icsEsc(desc)}`,"TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsEsc(title)}`,"TRIGGER:PT9H","END:VALARM","END:VEVENT"])}));
+ L.forEach(it=>{let x=it.ext;if(!x||x.done||!x.due)return;let title=`${pn}: ${it.t}`;
+  ev.push(["BEGIN:VEVENT",`UID:${fp(pn)}-${it.k.replace(/[^A-Za-z0-9_-]/g,"_")}@cortex.onurkenar.com`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${x.due.replace(/-/g,"")}`,`DTEND;VALUE=DATE:${addP(x.due,{d:1}).replace(/-/g,"")}`,`SUMMARY:${icsEsc(title)}`,`DESCRIPTION:${icsEsc([it.sum,it.r,"Düzeltince Cortex Configurator › Yapılacaklar'da işaretleyin ya da Denetim Bulguları'nda durumunu Düzeltildi yapın."].filter(Boolean).join("\n"))}`,"TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsEsc(title)}`,"TRIGGER:PT9H","END:VALARM","END:VEVENT"])});
  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Cortex Configurator//Yapilacaklar//TR","CALSCALE:GREGORIAN","METHOD:PUBLISH",`X-WR-CALNAME:${icsEsc(pn+" — Bakım takvimi")}`,...ev.flat(),"END:VCALENDAR"].map(fold).join("\r\n")+"\r\n"}
 window.todoRedraw=redraw;window.todoTab=t=>{TD.tab=t==="tasks"?"tasks":"guide";if(isOn()){redraw(`[data-td-tab="${TD.tab}"]`);window.scrollTo(0,0)}else showPage("todo")};
 window.todoMd=todoMd;window.todoIcs=todoIcs;window.todoStats=()=>stats(allItems(build()));
