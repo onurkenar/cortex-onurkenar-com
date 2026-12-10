@@ -1,0 +1,28 @@
+/* KVKK ve rıza haritası (2026-12-10) — 2.8.5 KVKK, Çerez ve Açık Rıza Yönetimi rehberinin başındaki kart. Kaynak docs/v26/v26-kvkk-map.css */
+.kvmBox{margin:0 0 18px}
+.kvmBox h3{margin:0 0 6px;font-size:16px}
+.kvmBox>p{margin:0 0 8px;font-size:13.5px;max-width:1200px}
+.kvmSum b{font-weight:700}.kvmSum b.done{color:#15803d}.kvmSum b.open{color:#b45309}.kvmSum b.closed{color:var(--muted)}
+.kvmBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 12px}
+.kvmChip{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--border,#d8dee7);background:var(--surface,#fff);color:var(--text,#111);cursor:pointer}
+.kvmChip small{color:var(--muted);font-size:11.5px;margin-left:2px}
+.kvmChip.on{background:var(--inv-bg,#111827);color:var(--inv-fg,#fff);border-color:var(--inv-bg,#111827)}.kvmChip.on small{color:inherit;opacity:.75}
+.kvmCl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:auto}
+.kvmG{margin-top:12px}
+.kvmG h4{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.kvmG ul{list-style:none;margin:0;padding:0;border:1px solid var(--border,#e5e7eb);border-radius:10px;overflow:hidden}
+.kvmIt{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:7px 12px;font-size:13px;border-top:1px solid var(--border,#e5e7eb)}
+.kvmIt:first-child{border-top:0}
+.kvmIt.closed{opacity:.62}
+.kvmNo{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}
+.kvmLb{display:flex;flex-direction:column;min-width:0}.kvmLb small{color:var(--muted);font-size:12px}
+.kvmTp{font-size:11.5px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.kvmTp.tc{background:#e8f0fe;color:#1e40af}.kvmTp.tr{background:#fdf2e3;color:#92400e}.kvmTp.ta{background:#eef7ee;color:#166534}.kvmTp.tk{background:#f3eefc;color:#5b21b6}
+.kvmSt{font-size:12px;white-space:nowrap;color:var(--muted)}
+.kvmIt.done .kvmSt{color:#15803d;font-weight:700}.kvmIt.open .kvmSt{color:#b45309;font-weight:600}
+.kvmEmpty{font-size:13px;color:var(--muted)}
+[data-theme="dark"] .kvmTp.tc{background:#1e2a44;color:#a9c3ff}[data-theme="dark"] .kvmTp.tr{background:#3a2a14;color:#f5c27a}
+[data-theme="dark"] .kvmTp.ta{background:#163021;color:#8fdaa6}[data-theme="dark"] .kvmTp.tk{background:#2c2142;color:#c9b2f5}
+[data-theme="dark"] .kvmSum b.done,[data-theme="dark"] .kvmIt.done .kvmSt{color:#6ee7a0}[data-theme="dark"] .kvmSum b.open,[data-theme="dark"] .kvmIt.open .kvmSt{color:#f5b860}
+@container (max-width:720px){.kvmIt{grid-template-columns:64px minmax(0,1fr) auto;row-gap:4px}.kvmTp{grid-column:2}.kvmSt{grid-column:3;grid-row:1}.kvmIt .linkBtn{grid-column:3}}
+@media (max-width:720px){.kvmIt{grid-template-columns:64px minmax(0,1fr) auto;row-gap:4px}.kvmTp{grid-column:2}.kvmSt{grid-column:3;grid-row:1}.kvmIt .linkBtn{grid-column:3}.kvmCl{margin-left:0}}
