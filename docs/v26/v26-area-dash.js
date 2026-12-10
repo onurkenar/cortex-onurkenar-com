@@ -10,7 +10,7 @@
    docs/v26/v26-area-dash.{js,css} → docs/v26/alan_dashboard_ekle.py */
 (function(){
 if(typeof goArea!=="function"||typeof configPage==="undefined")return;
-const LB={common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO Denetimi",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış İstihbaratı"};
+const LB={common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO Denetimi",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış İstihbaratı",linkedin:"LinkedIn"};
 const DESC={
  common:"Marka, kurum, iletişim, işletme ve pazar, marka görünümü, eylem çağrıları, dijital hesaplar, rakipler ve hedef sorgular. Proje, pazarlama ve SEO bölümleri bu bilgileri yeniden sormadan buradan okur.",
  project:"Sitenin yapılandırma kararları: başlangıç, tasarım ve arayüz, içerik ve yönetim, iş modülleri, SEO, teknik mimari, sunucu, güvenlik, performans, geliştirme süreci ve yayın.",
@@ -22,6 +22,7 @@ const DESC={
  plan:"İçerik planının dönemi ve kayıtları: ürün ve hizmetler, blog, sosyal paylaşımlar, takvim, özel günler, mailing, etkinlikler, reklamlar ve dışa aktarım.",
  creative:"Markanın kreatif çizgisi: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk, grafik öğeler, fotoğraf, hareket ve ses kimliği, video üretimi, sosyal medya şablonları, dijital reklam, basılı uygulamalar, tasarım teslim standardı, brief ve görsel üretimi, şablon sistemi ve marka kreatif kılavuzu.",
  rivals:"Rakip listesi ve her rakibin ayrıntıları (profil, ürün, kanal, ölçek, şube, fiyat, reklam), rakip analizi, Google, Meta ve LinkedIn rakip takibi, SEO'da rakip karşılaştırması, karşı aksiyonlar.",
+ linkedin:"LinkedIn reklamları: hesap ve erişim, kampanya hedefleri ve yapısı, teklif ve bütçe, hedefleme ve eşleşen kitleler, reklam türleri ve ölçüleri, reklam metni ve kreatif, Lead Gen Form ve CRM, Insight Tag ve Conversions API, test ve optimizasyon; seçimlerden LinkedIn reklam kurulum ve uygulama promptu üretilir.",
  sales:"İdeal müşteri profili ve hedef hesaplar, satın alma sinyalleri, aday bulma araçları ve soğuk erişim kuralları, veri zenginleştirme ve doğrulama, soğuk erişim dizileri ve ölçüm, potansiyel müşteri adayları ve firmanın şirket / dizin profilleri."};
 const ad=document.createElement("div");ad.id="areaDash";ad.hidden=true;
 configPage.insertBefore(ad,configPage.firstChild);
@@ -52,7 +53,7 @@ function render(a){CUR=a;
  if(last&&(!nx||last.id!==nx.section))btns+=b("",`goStep('${esc(last.id)}')`,"Son açılan bölüm: "+esc(last.name));
  else if(nx)btns+=b("",`goStep('${esc(nx.section)}')`,"Bölüm rehberini oku");
  else if(secs[0])btns+=b("",`goStep('${esc(secs[0].id)}')`,"Kararları gözden geçir");
- ad.innerHTML=`<div class="intro"><div class="eyebrow">${A?A+". ":""}${esc(LB[a].toLocaleUpperCase("tr"))} · DASHBOARD</div><h1>${A?`<span class="adNum">${A}.</span> `:""}${esc(LB[a])}</h1><p>${esc(DESC[a]||"")}</p></div>
+ ad.innerHTML=`<div class="intro"><div class="eyebrow">${A?A+". ":""}${esc(a==="linkedin"?"LINKEDIN":LB[a].toLocaleUpperCase("tr"))} · DASHBOARD</div><h1>${A?`<span class="adNum">${A}.</span> `:""}${esc(LB[a])}</h1><p>${esc(DESC[a]||"")}</p></div>
  <div class="ovTop"><div class="ovHero"><div class="ovRing"><svg width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="${esc(LB[a])} kararlarının yüzde ${p}'i verildi"><circle class="trk" cx="64" cy="64" r="54" fill="none" stroke="#eef0f3" stroke-width="12"/><circle class="val" cx="64" cy="64" r="54" fill="none" stroke="#2453d6" stroke-width="12" stroke-linecap="round" stroke-dasharray="${dash} ${C.toFixed(1)}" transform="rotate(-90 64 64)"/></svg><div><b>%${p}</b><span>${n} / ${t}</span></div></div>
  <div class="ovTxt"><h2 class="adH">${t?`${n} / ${t} karar verildi`:"Bu menüde karar yok"}</h2><p>${t?(nx?`${t-n} karar kaldı. Sıradaki karar: <b>${esc(SI[nx.section].name)} › ${esc(nx.label)}</b>.`:"Bu menüdeki bütün kararlar verildi; istediğiniz bölümü açıp değiştirebilirsiniz."):"Bölümleri aşağıdan açabilirsiniz."}</p><div class="ovBtns">${btns}</div></div></div>
  <div class="ovSide">${req.length?`<div class="ovWarn"><b class="k">EKSİK ZORUNLU KARARLAR</b><span class="n">${req.length}</span><ul>${req.slice(0,6).map(f=>`<li><button type="button" onclick="goToField('${esc(f.section)}','${esc(f.id)}')">${esc(SI[f.section].name)} › ${esc(f.label)}</button></li>`).join("")}</ul>${req.length>6?`<span>ve ${req.length-6} karar daha</span>`:""}</div>`:""}

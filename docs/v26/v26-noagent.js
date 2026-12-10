@@ -4,7 +4,7 @@
    kuralına sorumlu ajan yazılmayanlar: (a) karara hiç ajan atanmamış, (b) atanan ajanların hiçbiri projede değil.
    Yalnız görünüm: (b)'de "Projeye ekle" atanmış ajanları projeye ekler (agEnable — faAdd ile aynı yol). */
 (function(){
-const AR=["common","project","marketing","google","meta","ai","plan","creative","rivals","sales"];
+const AR=["common","project","marketing","google","meta","ai","plan","creative","rivals","sales","linkedin"];
 let SO=null;const so=()=>{if(!SO){SO={};DATA.sections.forEach((s,i)=>SO[s.id]=i)}return SO};
 const ok=()=>typeof projectReady!=="function"||projectReady();
 function path(f){let a=AREA(SI[f.section]),n=(window.NAV_NUM&&NAV_NUM.fld&&NAV_NUM.fld[f.id])||"";return (n?n+" ":"")+(AREA_LB[a]||"Kararlar")+" › "+SI[f.section].name+" › "+f.label}

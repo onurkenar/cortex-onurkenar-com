@@ -9,7 +9,7 @@
    sayılır (koşullu karar açılınca sonrakiler kayar). Yalnız görünüm: kurallar, prompt ve bölüm kodları (00–120) değişmez.
    renderSideNav sarmalanır (V26 sarmalayıcısından sonra). Kaynak docs/v26/v26-nav-numbers.js → docs/v26/menu_numara_ekle.py */
 (function(){
-const MT_NUM={common:1,project:2,marketing:3,audit:4,google:5,meta:6,ai:7,plan:8,creative:9,rivals:10,sales:11};
+const MT_NUM={common:1,project:2,marketing:3,audit:4,google:5,meta:6,ai:7,plan:8,creative:9,rivals:10,sales:11,linkedin:12};
 window.MT_NUM=MT_NUM;
 const fmt=p=>p.join(".")+(p.length<=2?".":""),NUM={sec:{},fld:{}};
 function setNum(el,n){if(!el)return;let x=el.querySelector(":scope>.navNum");if(!n){if(x)x.remove();return}if(!x){x=document.createElement("span");x.className="navNum";el.prepend(x)}if(x.textContent!==n)x.textContent=n}
@@ -30,7 +30,7 @@ function navNumber(){if(typeof sideNav==="undefined"||!sideNav)return;NUM.sec={}
 function titleNumber(){if(typeof title!=="undefined"&&title&&typeof active!=="undefined")setNum(title,NUM.sec[active]);
  if(typeof fieldBox!=="undefined"&&fieldBox)fieldBox.querySelectorAll(".field[data-field-id]>h2").forEach(h=>setNum(h,NUM.fld[h.parentElement.dataset.fieldId]))}
 function railNumber(){document.querySelectorAll("#modRail .mrBtn[data-mod]").forEach(b=>{let n=MT_NUM[b.dataset.mod==="config"?"project":b.dataset.mod],l=b.querySelector(":scope>span");if(n&&l)setNum(l,n+".")});
- [["sideCommonBtn","common"],["sideMkPlanBtn","marketing"],["sideAuditBtn","audit"],["sideGoogleBtn","google"],["sideMetaBtn","meta"],["sideAiBtn","ai"],["sidePlanBtn","plan"],["sideCreativeBtn","creative"],["sideRivalsBtn","rivals"],["sideSalesBtn","sales"]].forEach(([id,a])=>{let b=document.getElementById(id);if(!b||b.querySelector(".navNum"))return;let t=b.firstChild,m=t&&t.nodeType===3&&t.nodeValue.match(/^([^A-Za-zÇĞİÖŞÜçğıöşü]+)(.*)$/s),x=document.createElement("span");x.className="navNum";x.textContent=MT_NUM[a]+".";if(m){t.nodeValue=m[2];b.insertBefore(document.createTextNode(m[1]),t);b.insertBefore(x,t)}else b.prepend(x)})}
+ [["sideCommonBtn","common"],["sideMkPlanBtn","marketing"],["sideAuditBtn","audit"],["sideGoogleBtn","google"],["sideMetaBtn","meta"],["sideAiBtn","ai"],["sidePlanBtn","plan"],["sideCreativeBtn","creative"],["sideRivalsBtn","rivals"],["sideSalesBtn","sales"],["sideLinkedinBtn","linkedin"]].forEach(([id,a])=>{let b=document.getElementById(id);if(!b||b.querySelector(".navNum"))return;let t=b.firstChild,m=t&&t.nodeType===3&&t.nodeValue.match(/^([^A-Za-zÇĞİÖŞÜçğıöşü]+)(.*)$/s),x=document.createElement("span");x.className="navNum";x.textContent=MT_NUM[a]+".";if(m){t.nodeValue=m[2];b.insertBefore(document.createTextNode(m[1]),t);b.insertBefore(x,t)}else b.prepend(x)})}
 /* Modül şeridinde ilerleme (2026-11-12, kullanıcı isteği: "her bir ana kategoride kaç maddenin kaçı yapıldı yaz, örnek
    1/27 - %4"): numaralı her ana menünün etiketinin altında verilen / toplam karar ve yüzde. Hesap üst şeritteki ilerlemeyle
    aynı (renderProgress gibi: görünen ve menüde yer alan kararlar — shown + navF + AREA, Math.round); bütün kararlar verilince yeşil. renderProgress her

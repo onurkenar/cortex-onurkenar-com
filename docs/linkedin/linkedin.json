@@ -1,0 +1,2046 @@
+{
+ "version": "2026-12-10",
+ "area": "marketing",
+ "sub": "linkedin",
+ "group": "LinkedIn",
+ "afterSub": "sales",
+ "order": [
+  "ln_account",
+  "ln_campaign",
+  "ln_targeting",
+  "mk_li",
+  "ln_leadgen",
+  "ln_measure",
+  "ln_optimize",
+  "ln_report"
+ ],
+ "sectionAdd": [
+  {
+   "id": "ln_account",
+   "name": "Hesap, Sayfa ve Erişim",
+   "en": "LinkedIn Ad Account, Page & Access",
+   "icon": "▣",
+   "desc": "LinkedIn reklam hesabının kimin adına ve hangi para birimiyle açılacağını, şirket sayfası bağlantısını, Business Manager'ı, kullanıcı rollerini, faturalandırmayı ve vergi numarasını belirler",
+   "guide": {
+    "purpose": "LinkedIn reklamları bir reklam hesabından, bir LinkedIn şirket sayfası adına yayınlanır. Bu bölüm hesabın kurumun varlığı olarak açılmasını, sonradan değiştirilemeyen ayarların (para birimi, şirket sayfası) baştan doğru seçilmesini ve erişimin en düşük yetkiyle verilmesini sağlar.",
+    "criteria": [
+     "Reklam hesabı kurumun Business Manager'ında mı? Bir reklam hesabının ve bir sayfanın sahibi yalnız bir Business Manager olabilir; ajans iş ortaklığıyla erişir.",
+     "Para birimi doğru mu? Para birimi ve şirket sayfası hesap açıldıktan sonra değiştirilemez; farklı para birimi için yeni hesap açılır. Türk lirası (TRY) desteklenir.",
+     "Türk vergi numarası faturalandırmaya girildi mi? Girilmezse LinkedIn faturaya %20 KDV ekler.",
+     "Her kullanıcının rolü işine uygun mu? Reklam yazan kişi creative manager, rapor okuyan viewer yeterlidir."
+    ],
+    "pitfalls": [
+     "Hesabı bir çalışanın ya da ajansın kişisel profiliyle açıp sahipliği orada bırakmak.",
+     "Para birimini yanlış seçmek: düzeltmek için yeni hesap açmak ve bütün kitleleri yeniden kurmak gerekir.",
+     "Ayrılan çalışanların erişimini kaldırmamak."
+    ],
+    "resources": [
+     {
+      "title": "LinkedIn — Hesap yapısı (reklam hesabı, kampanya, reklam seti, reklam)",
+      "url": "https://www.linkedin.com/help/lms/answer/a420420",
+      "note": "Dört seviyeli hiyerarşi; eski adlar campaign group ve campaign."
+     },
+     {
+      "title": "LinkedIn — Reklam hesabı açma",
+      "url": "https://www.linkedin.com/help/lms/answer/a426102",
+      "note": "Para birimi ve LinkedIn sayfası hesap açıldıktan sonra değiştirilemez."
+     },
+     {
+      "title": "LinkedIn — Business Manager",
+      "url": "https://www.linkedin.com/help/lms/answer/a723823",
+      "note": "Hesap ve sayfanın tek sahibi, iş ortaklığı, toplu ödeme, paylaşılan kitleler."
+     },
+     {
+      "title": "LinkedIn — Desteklenen para birimleri",
+      "url": "https://www.linkedin.com/help/lms/answer/a417960",
+      "note": "Türk lirası (TRY) listede; para birimi sonradan değişmez."
+     },
+     {
+      "title": "LinkedIn — Vergi numarası ekleme",
+      "url": "https://www.linkedin.com/help/lms/answer/a417903",
+      "note": "Billing › How you'll pay › Manage › Add Tax ID; hesap başına tek vergi numarası."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ln_campaign",
+   "name": "Kampanya Hedefleri, Yapısı ve Bütçe",
+   "en": "LinkedIn Objectives, Structure & Budget",
+   "icon": "◎",
+   "desc": "LinkedIn kampanya hedeflerini, kampanya ve reklam seti yapısını, adlandırmayı, teklif stratejisini, bütçe türünü ve takvimi belirler",
+   "guide": {
+    "purpose": "LinkedIn'de her reklam setinin tek bir hedefi vardır ve hedef, reklam seti yayına girdikten sonra değiştirilemez. Bu bölüm hangi hedeflerle çalışılacağını, kampanyaların (eski adıyla kampanya grupları) nasıl düzenleneceğini, teklif stratejisini ve bütçenin nasıl kurulacağını belirler. Uygulama Promptu bu kararlardan hedef başına bir kampanya planı çıkarır.",
+    "criteria": [
+     "Hedef iş sonucuna uyuyor mu? Talep toplanacaksa Lead generation ya da Website conversions, tanınırlık için Brand awareness, içerik etkileşimi için Engagement.",
+     "Bütçe seçilen hedef sayısını taşıyor mu? Küçük bütçeyi çok hedefe bölmek hiçbirinde öğrenme verisi bırakmaz.",
+     "Teklif stratejisi hedefle uyumlu mu? Cost cap Website conversions hedefinde yoktur; Qualified leads ve Reach optimizasyonunda yalnız Maximum delivery kullanılır."
+    ],
+    "pitfalls": [
+     "Yayındaki reklam setinin hedefini ya da reklam türünü değiştirmeye çalışmak: değiştirilemez, yeni reklam seti açılır.",
+     "Reklam setini yanlış kampanyaya koymak: başka kampanyaya taşınamaz, yalnız çoğaltılabilir.",
+     "Günlük bütçenin bir günde iki katına kadar harcanabileceğini hesaba katmamak."
+    ],
+    "resources": [
+     {
+      "title": "LinkedIn — Kampanya hedefleri",
+      "url": "https://www.linkedin.com/help/lms/answer/a424570",
+      "note": "Sekiz hedef, huni katmanı ve önerilen optimizasyon hedefi."
+     },
+     {
+      "title": "LinkedIn — Hedefe göre reklam türleri",
+      "url": "https://www.linkedin.com/help/lms/answer/a422880",
+      "note": "Hangi hedefte hangi reklam türünün kullanılabileceği."
+     },
+     {
+      "title": "LinkedIn — Kampanyalar (eski kampanya grupları) ve Dynamic Group Budget",
+      "url": "https://www.linkedin.com/help/lms/answer/a424035",
+      "note": "Reklam seti başka kampanyaya taşınamaz; DGB açıkken en çok 50 reklam seti."
+     },
+     {
+      "title": "LinkedIn — Teklif stratejileri",
+      "url": "https://www.linkedin.com/help/lms/answer/a421112",
+      "note": "Maximum delivery, cost cap (web sitesi dönüşümlerinde yok), manuel teklif."
+     },
+     {
+      "title": "LinkedIn — Bütçe türleri ve harcama temposu",
+      "url": "https://www.linkedin.com/help/lms/answer/a422101",
+      "note": "Günlük bütçe bir günde %100 fazlasına kadar harcanabilir; haftalık toplam 7 katını geçmez."
+     },
+     {
+      "title": "LinkedIn — Bütçeyi en iyi kullanma (en düşük bütçeler)",
+      "url": "https://business.linkedin.com/advertise/ads/best-practices/maximize-your-budget",
+      "note": "En düşük günlük bütçe 10 USD; Dynamic Group Budget'ta kampanya günlük bütçesi en az 30 USD."
+     },
+     {
+      "title": "LinkedIn — Takvim ve optimizasyon ayarları",
+      "url": "https://www.linkedin.com/help/lms/answer/a427572",
+      "note": "Reklam seti 00:00 UTC'de başlar, 23:59 UTC'de biter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ln_targeting",
+   "name": "Hedefleme ve Kitleler",
+   "en": "LinkedIn Targeting & Audiences",
+   "icon": "◉",
+   "desc": "Konum ve dil, şirket ve iş deneyimi hedeflemesi, eşleşen kitleler (site yeniden hedefleme, firma ve kişi listeleri), tahmine dayalı kitleler, kitle genişletme, Audience Network ve hariç tutulacak kitleleri belirler",
+   "guide": {
+    "purpose": "LinkedIn'in gücü iş bilgisine göre hedeflemedir: şirket, sektör, firma büyüklüğü, unvan, fonksiyon, kıdem ve beceriler. Bu bölüm hangi boyutlarla hedefleneceğini, hangi eşleşen kitlelerin kurulacağını ve kimlerin dışarıda bırakılacağını belirler. Satış İstihbaratı menüsündeki ideal müşteri profili ve hedef hesap listesi varsa hedefleme onunla uyumlu kurulur.",
+    "criteria": [
+     "Konum ve profil dili seçildi mi? İkisi de zorunludur; dil reklam eklendikten sonra değiştirilemez.",
+     "Kitle yeterince büyük mü? En küçük kitle 300 üyedir; LinkedIn genel olarak en az 50.000, Sponsored Content ve mesaj reklamları için en az 300.000 önerir.",
+     "Hedef hesap listesi (ABM) firma listesi olarak yüklenebilir mi? Liste en az 300 satır olmalıdır.",
+     "Mevcut müşteriler, çalışanlar ve dönüşüm yapmış kişiler hariç tutuluyor mu?"
+    ],
+    "pitfalls": [
+     "Unvan, sektör ve beceri hedeflemesini üst üste daraltıp kitleyi öğrenemeyecek kadar küçültmek.",
+     "Kitle genişletmenin varsayılan olarak açık geldiğini fark etmemek.",
+     "Hassas kategorilere (sağlık, din, siyasi görüş, gelir …) göre hedefleme denemek: LinkedIn politikası yasaklar.",
+     "Lookalike kitle aramak: 29 Şubat 2024'te kaldırıldı; yerine tahmine dayalı kitleler (Predictive audiences) var."
+    ],
+    "resources": [
+     {
+      "title": "LinkedIn — Hedefleme seçenekleri",
+      "url": "https://www.linkedin.com/help/lms/answer/a424655",
+      "note": "Konum ve profil dili zorunlu; şirket, iş deneyimi, eğitim, ilgi alanı hedeflemesi; hassas hedefleme yasak."
+     },
+     {
+      "title": "LinkedIn — Kitle büyüklüğü",
+      "url": "https://www.linkedin.com/help/lms/answer/a423690",
+      "note": "En küçük kitle 300 üye; genel öneri en az 50.000."
+     },
+     {
+      "title": "LinkedIn — Eşleşen kitleler (Matched Audiences)",
+      "url": "https://www.linkedin.com/help/lms/answer/a1489764",
+      "note": "Kişi / şirket listesi, site yeniden hedefleme, etkileşim kitleleri."
+     },
+     {
+      "title": "LinkedIn — Liste yükleme kuralları",
+      "url": "https://www.linkedin.com/help/lms/answer/a423102",
+      "note": "En az 300 satır; en çok 300.000 kayıt; şirket listesi 90 gün kullanılmazsa süresi dolar."
+     },
+     {
+      "title": "LinkedIn — Predictive audiences",
+      "url": "https://www.linkedin.com/help/lms/answer/a1631056",
+      "note": "Lead Gen Form, liste, dönüşüm ya da yeniden hedefleme kaynağından; en az 300 üye."
+     },
+     {
+      "title": "LinkedIn — Kitle genişletme (Audience Expansion)",
+      "url": "https://www.linkedin.com/help/lms/answer/a418929",
+      "note": "Uygun reklam setlerinde varsayılan olarak açık gelir."
+     },
+     {
+      "title": "LinkedIn — Lookalike kitlelerin kaldırılması",
+      "url": "https://www.linkedin.com/help/lms/answer/a423698",
+      "note": "29 Şubat 2024'te kaldırıldı; yerine Predictive audiences."
+     },
+     {
+      "title": "LinkedIn — LinkedIn Audience Network",
+      "url": "https://www.linkedin.com/help/lms/answer/a423409",
+      "note": "Yalnız tek görsel, carousel, doküman ve videoda; izin / engel listeleri."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ln_leadgen",
+   "name": "Lead Gen Form ve CRM",
+   "en": "LinkedIn Lead Gen Forms & CRM",
+   "icon": "▤",
+   "desc": "LinkedIn içinde açılan talep formunun alanlarını, onay kutularını, gizli alanlarını, teşekkür ekranını ve taleplerin CRM'e nasıl ve ne hızla aktarılacağını belirler",
+   "guide": {
+    "purpose": "Lead Gen Form, LinkedIn profil bilgisiyle önceden dolan ve siteye gitmeden doldurulan talep formudur. Bu bölüm formun hangi alanları soracağını, açık izin ve aydınlatmanın nasıl yapılacağını ve taleplerin satış ekibine nasıl ulaşacağını belirler. Reklam türlerinde Lead Gen Form seçilince açılır.",
+    "criteria": [
+     "Form yalnız talebi işlemek için gereken alanları mı soruyor? En çok 12 alan; ad, soyad ve e-posta varsayılan olarak bunlara dahil.",
+     "Gizlilik politikası adresi yalnız gizlilik politikasına ayrılmış bir sayfa mı? LinkedIn bunu zorunlu tutar.",
+     "Talepler CRM'e otomatik mi akıyor, yoksa elle mi indiriliyor? Elle indiriliyorsa kim, ne sıklıkla?"
+    ],
+    "pitfalls": [
+     "Pazarlama izni kutusunu zorunlu yapmak ya da önceden işaretlemek.",
+     "Formun dilini reklam setinin dilinden farklı seçmek: form dili kaydedildikten sonra değişmez.",
+     "LinkedIn'de profil verisinin yalnız 1 yıl saklandığını unutup talepleri zamanında aktarmamak."
+    ],
+    "resources": [
+     {
+      "title": "LinkedIn — Lead Gen Form oluşturma",
+      "url": "https://www.linkedin.com/help/lms/answer/a423364",
+      "note": "En çok 12 alan, 3 özel soru, 5 onay kutusu; gizlilik politikası zorunlu."
+     },
+     {
+      "title": "LinkedIn — Lead indirme ve saklama",
+      "url": "https://www.linkedin.com/help/lms/answer/a425750",
+      "note": "Üye profil verisi 1 yıl saklanır; CSV indirme ve CRM eşitleme."
+     },
+     {
+      "title": "KVKK — Aydınlatma Yükümlülüğü",
+      "url": "https://www.kvkk.gov.tr/Icerik/2033/Aydinlatma-Yukumlulugu-",
+      "note": "Form verisini toplarken aydınlatma."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ln_measure",
+   "name": "Ölçüm: Insight Tag ve Conversions API",
+   "en": "LinkedIn Insight Tag & Conversions API",
+   "icon": "◇",
+   "desc": "Sitedeki LinkedIn Insight Tag'ini, takip edilecek dönüşümleri, sunucu taraflı Conversions API'yi ve raporlamayı belirler",
+   "guide": {
+    "purpose": "LinkedIn'in dönüşüm hedefli kampanyaları ve site yeniden hedefleme kitleleri sitedeki ölçüme dayanır. Bu bölüm Insight Tag'in onaya bağlı kurulmasını, hangi işlemlerin dönüşüm sayılacağını, sunucu taraflı Conversions API'nin kurulup kurulmayacağını ve sonuçların nasıl raporlanacağını belirler. Kodla yapılan işleri Uygulama Promptu Claude Code'a verir.",
+    "criteria": [
+     "Etiket yalnız pazarlama çerezlerine onay verilince mi yükleniyor?",
+     "Dönüşümler işlem gerçekten tamamlanınca mı tetikleniyor (form sunucuda kaydedildi, ödeme onaylandı)?",
+     "Conversions API kullanılacaksa tarayıcı ve sunucu olaylarında aynı olay kimliği (eventId) gönderiliyor mu?"
+    ],
+    "pitfalls": [
+     "Etiketi sağlık, finans gibi hassas bilgi toplanan sayfalara kurmak: LinkedIn bunu istemez.",
+     "Teşekkür sayfasının adresini dönüşüm saymak: sayfa yenilenince ya da doğrudan açılınca sahte dönüşüm oluşur.",
+     "Conversions API jetonunu tarayıcı koduna koymak."
+    ],
+    "resources": [
+     {
+      "title": "LinkedIn — Insight Tag kurulumu",
+      "url": "https://www.linkedin.com/help/lms/answer/a418880",
+      "note": "Signals manager; hassas veri toplanan sayfalara kurulmaz."
+     },
+     {
+      "title": "LinkedIn — Conversions API",
+      "url": "https://www.linkedin.com/help/lms/answer/a1655394",
+      "note": "İş ortağı ya da doğrudan entegrasyon; e-posta SHA-256; veri 180 günde silinir."
+     },
+     {
+      "title": "LinkedIn — Insight Tag ve Conversions API tekilleştirme",
+      "url": "https://www.linkedin.com/help/lms/answer/a5967630",
+      "note": "Aynı eventId iki kaynaktan gelirse Insight Tag olayı sayılır."
+     },
+     {
+      "title": "LinkedIn — Dönüşüm olay türleri",
+      "url": "https://www.linkedin.com/help/lms/answer/a528686",
+      "note": "lead, contact, book_appointment, register_event, qualified_lead …"
+     },
+     {
+      "title": "LinkedIn — Revenue Attribution Report",
+      "url": "https://business.linkedin.com/marketing-solutions/revenue-attribution-report",
+      "note": "CRM bağlanarak gelir, ROAS ve pipeline raporu (HubSpot, Dynamics 365, Salesforce)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ln_optimize",
+   "name": "Test ve Optimizasyon",
+   "en": "LinkedIn Testing & Optimization",
+   "icon": "↻",
+   "desc": "Reklamların hangi sıklıkla gözden geçirileceğini, neyin nasıl test edileceğini, kreatif yenileme ve bütçe kaydırma kurallarını belirler",
+   "guide": {
+    "purpose": "LinkedIn'de tıklama ve gösterim maliyeti yüksektir; bütçe performansı düşük reklamda kalmamalıdır. Bu bölüm düzenli gözden geçirmeyi, test kurallarını ve kreatif yenilemeyi belirler.",
+    "criteria": [
+     "Her testte tek değişken mi değişiyor (metin, görsel, kitle ya da teklif)?",
+     "Karar için yeterli veri bekleniyor mu? Öğrenme dönemindeki reklam setinde sık değişiklik sonucu bozar.",
+     "Lead kalitesi CRM'den geri okunuyor mu? Yalnız form sayısına göre optimizasyon düşük kaliteli talebe kayabilir."
+    ],
+    "pitfalls": [
+     "Aynı anda hem kitleyi hem kreatifi değiştirip neyin işe yaradığını bilememek.",
+     "Uzun süre aynı kreatifi göstermek: aynı kitle aynı reklamı gördükçe ilgi düşer.",
+     "Yalnız tıklama oranına bakıp maliyet / nitelikli talep oranını izlememek."
+    ],
+    "resources": [
+     {
+      "title": "LinkedIn — Teklif stratejileri",
+      "url": "https://www.linkedin.com/help/lms/answer/a421112",
+      "note": "Maximum delivery, cost cap (web sitesi dönüşümlerinde yok), manuel teklif."
+     },
+     {
+      "title": "LinkedIn — Reklam reddi ve itiraz",
+      "url": "https://www.linkedin.com/help/lms/answer/a416939",
+      "note": "Reddedilen reklam düzenlenince yeniden incelenir."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ln_report",
+   "name": "Uygulama Promptu",
+   "en": "LinkedIn Ads Implementation Prompt",
+   "icon": "✎",
+   "desc": "Seçimlerden üretilecek LinkedIn reklam promptunun hangi işleri yaptıracağını (Campaign Manager kurulumu, reklam metinleri, site kodu, CRM, raporlama) ve kurulumun nasıl yapılacağını belirler; prompt bu bölümün başından kopyalanır ya da indirilir",
+   "guide": {
+    "purpose": "Bu bölüm LinkedIn menüsündeki bütün kararları tek bir uygulama talimatına çevirir: kampanya planı (hedef başına kampanya, hedefe uygun reklam türleri), Campaign Manager kurulum sırası, seçilen reklam türlerinin ölçü ve karakter kurallarıyla reklam metni üretim görevi ve sitede yapılacak Insight Tag / Conversions API işleri. Prompt Claude Code'a (site kodu ve kurulum) ya da claude.ai'a (reklam metinleri) verilir.",
+    "criteria": [
+     "Promptu kim kullanacak? Site kodu Claude Code ister; reklam metinleri claude.ai'da da yazılabilir.",
+     "Campaign Manager'a nasıl erişilecek? Claude reklam hesabına doğrudan bağlanamaz; Marketing API erişimi onaylı bir uygulama ve üye onayı ister.",
+     "Kampanyalar yayına kim alacak? Prompt kampanyaları taslak olarak kurdurur; yayına alma kullanıcı onayıyla olur."
+    ],
+    "pitfalls": [
+     "Promptu kararlar tamamlanmadan almak: eksik kararlar promptta boş kalır, kartın eksik listesine bakın.",
+     "Claude'a şifre ya da erişim jetonu vermek.",
+     "Reklamları inceleme süresi düşünülmeden başlangıç gününe bırakmak: LinkedIn incelemesi genelde 24 saat sürer; reklam setini en az 48 saat önce kurmak önerilir."
+    ],
+    "resources": [
+     {
+      "title": "LinkedIn Marketing API — erişim katmanları",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-tiers",
+      "note": "Development katmanında en çok 5 reklam hesabında düzenleme; OAuth ile üye onayı."
+     },
+     {
+      "title": "LinkedIn — Reklam politikaları",
+      "url": "https://www.linkedin.com/legal/ads-policy",
+      "note": "Yasaklı ve kısıtlı içerik, hassas hedefleme yasağı, bağlantı ve metin kuralları; inceleme genelde 24 saat."
+     },
+     {
+      "title": "LinkedIn — Reklam reddi ve itiraz",
+      "url": "https://www.linkedin.com/help/lms/answer/a416939",
+      "note": "Reddedilen reklam düzenlenince yeniden incelenir."
+     }
+    ]
+   }
+  }
+ ],
+ "sectionSet": {
+  "mk_li": {
+   "name": "Reklam Türleri ve Kreatif",
+   "en": "LinkedIn Ad Formats & Creative",
+   "desc": "Kullanılacak LinkedIn reklam türlerini (ölçü ve karakter sınırlarıyla), B2B mesaj eksenini, reklam metni kurallarını ve varyasyon sayısını belirler"
+  }
+ },
+ "guideSet": {
+  "mk_li": {
+   "purpose": "Bu bölüm LinkedIn'de hangi reklam türlerinin kullanılacağını ve reklam metninin nasıl yazılacağını belirler. Her reklam türünün ölçü, dosya ve karakter sınırları seçeneğin kuralında yazılıdır; Uygulama Promptu reklam metni üretim görevini bu sınırlarla verir. Reklam türü reklam seti yayına girdikten sonra değiştirilemez ve her tür her hedefte kullanılamaz (Kampanya Hedefleri kararı).",
+   "criteria": [
+    "Seçilen reklam türleri seçilen hedeflerde kullanılabiliyor mu? Ör. Video views hedefi yalnız videoyla, Job applicants iş ilanı reklamlarıyla çalışır.",
+    "Kreatif üretimi seçilen türlere yetiyor mu? Video ve carousel ayrı tasarım işi ister.",
+    "Reklam metni ilk 150 karakterde değer önerisini veriyor mu? Daha uzun giriş metni akışta kırpılır."
+   ],
+   "pitfalls": [
+    "Reklam metninde \"LinkedIn\" adını kullanmak ya da aşırı emoji / büyük harf: politika gereği reddedilebilir.",
+    "Açılış sayfasının dilini ve fiyatını reklamla tutarsız bırakmak.",
+    "Mesaj reklamlarının AEA ve İsviçre'de yalnız onay veren üyelere gittiğini unutmak."
+   ],
+   "resources": [
+    {
+     "title": "LinkedIn — Hedefe göre reklam türleri",
+     "url": "https://www.linkedin.com/help/lms/answer/a422880",
+     "note": "Hangi hedefte hangi reklam türünün kullanılabileceği."
+    },
+    {
+     "title": "LinkedIn — Tek görselli reklam ölçüleri",
+     "url": "https://www.linkedin.com/help/lms/answer/a426534",
+     "note": "Oranlar, dosya ve metin sınırları."
+    },
+    {
+     "title": "LinkedIn — Video reklam ölçüleri",
+     "url": "https://www.linkedin.com/help/lms/answer/a424737",
+     "note": "MP4, 75 KB–500 MB, 3 sn–30 dk, oranlar, altyazı."
+    },
+    {
+     "title": "LinkedIn — Carousel reklam ölçüleri",
+     "url": "https://www.linkedin.com/help/lms/answer/a427022",
+     "note": "2–10 kart, giriş metni en çok 255 karakter."
+    },
+    {
+     "title": "LinkedIn — Doküman reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a493903",
+     "note": "PDF / PPT / DOC; lead üretiminde yalnız PDF."
+    },
+    {
+     "title": "LinkedIn — Etkinlik reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a462024",
+     "note": "Giriş metni en çok 600 karakter; dört hedefte kullanılır."
+    },
+    {
+     "title": "LinkedIn — Mesaj reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a425533",
+     "note": "Konu 60, mesaj 1.500 karakter; AEA ve İsviçre'de onay veren üyelere."
+    },
+    {
+     "title": "LinkedIn — Sohbet (conversation) reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a426057",
+     "note": "Mesaj başına en çok 5, konuşma başına en çok 50 CTA."
+    },
+    {
+     "title": "LinkedIn — Metin reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a423705",
+     "note": "Başlık 25, açıklama 75 karakter; yalnız masaüstü."
+    },
+    {
+     "title": "LinkedIn — Spotlight reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a425222",
+     "note": "Dinamik, kişiselleştirilmiş masaüstü reklamı."
+    },
+    {
+     "title": "LinkedIn — Takipçi (follower) reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a420350",
+     "note": "Sayfa takipçisi kazandıran dinamik reklam."
+    },
+    {
+     "title": "LinkedIn — Thought Leader reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a1399568",
+     "note": "Çalışanın ya da kişinin gönderisini izniyle tanıtma."
+    },
+    {
+     "title": "LinkedIn — Connected TV reklamları",
+     "url": "https://www.linkedin.com/help/lms/answer/a5966603",
+     "note": "Yalnız ABD, Kanada ve Birleşik Krallık hedeflenebilir."
+    },
+    {
+     "title": "LinkedIn — Reklam politikaları",
+     "url": "https://www.linkedin.com/legal/ads-policy",
+     "note": "Yasaklı ve kısıtlı içerik, hassas hedefleme yasağı, bağlantı ve metin kuralları; inceleme genelde 24 saat."
+    }
+   ]
+  }
+ },
+ "fields": {
+  "ln_account": [
+   {
+    "id": "ln_account_owner",
+    "label": "Reklam Hesabının Sahibi",
+    "en": "Ad Account Ownership",
+    "type": "select",
+    "explanation": "LinkedIn reklam hesabının ve şirket sayfasının hangi Business Manager'a ait olacağını belirler. Bir reklam hesabının ve bir sayfanın sahibi yalnız bir Business Manager olabilir.",
+    "scenario": "Kurum reklamları kendisi ya da bir ajansla yürütecekse.",
+    "example": "Hesap kurumun Business Manager'ında; ajans iş ortaklığıyla erişiyor.",
+    "rule": "LinkedIn reklam hesabının sahibi: {label}.",
+    "agents": [
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/linkedin-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "company",
+      "label": "Kurumun Business Manager'ı (önerilen)",
+      "explanation": "Hesap ve sayfa kurumun Business Manager'ında açılır; ajans ya da danışman Business Manager iş ortaklığıyla erişir.",
+      "scenario": "Hemen her durumda.",
+      "example": "Ajans değişince hesap, kitleler ve geçmiş veriler kurumda kalır.",
+      "ruleDetail": "Reklam hesabı ve şirket sayfası kurumun Business Manager'ında açılır; ajans iş ortaklığı (karşı tarafın Business Manager kimliğiyle) ya da kullanıcı rolüyle erişir, sahipliği devralmaz."
+     },
+     {
+      "value": "agency",
+      "label": "Ajansın hesabı (önerilmez)",
+      "explanation": "Reklamlar ajansın Business Manager'ındaki bir hesapta yürür.",
+      "scenario": "Kısa süreli tek kampanyalar.",
+      "example": "Ajans değişince kitleler ve geçmiş ölçüm verisi kurumla birlikte gitmez.",
+      "ruleDetail": "Reklamlar ajansın hesabında yürütülür; sözleşmede kampanya verisinin, kitlelerin ve raporların kuruma devri ve ayrılıkta hesabın aktarımı yazılır."
+     }
+    ]
+   },
+   {
+    "id": "ln_account_setup",
+    "label": "Hesap Kurulumu ve Erişim",
+    "en": "Account Setup & Access",
+    "type": "multiselect",
+    "explanation": "Reklam hesabı açılırken ve yönetilirken uygulanacak ayarları belirler. Para birimi ve şirket sayfası hesap açıldıktan sonra değiştirilemez.",
+    "scenario": "Yeni reklam hesabı açılırken ya da var olan hesap gözden geçirilirken.",
+    "example": "Hesap TRY ile açıldı, vergi numarası girildi, roller en düşük yetkiyle verildi.",
+    "rule": "LinkedIn reklam hesabında uygulanacak kurulum ve erişim kuralları: {labels}.",
+    "agents": [
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/linkedin-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "page_currency",
+      "label": "Para birimi ve şirket sayfası baştan doğru seçilir (önerilen)",
+      "explanation": "Para birimi ve bağlı LinkedIn sayfası hesap açıldıktan sonra değiştirilemez; farklı para birimi için yeni hesap açılır.",
+      "scenario": "Her yeni hesapta.",
+      "example": "Hesap Türk lirasıyla (TRY) açıldı, şirketin kendi sayfasına bağlandı.",
+      "ruleDetail": "Hesap açılmadan önce para birimi (Türkiye'deki faturalandırma için TRY) ve bağlanacak şirket sayfası kullanıcıyla teyit edilir; bu iki ayar sonradan değiştirilemez."
+     },
+     {
+      "value": "tax_id",
+      "label": "Türk vergi numarası faturalandırmaya girilir (önerilen)",
+      "explanation": "Geçerli Türk vergi numarası girilmezse LinkedIn faturaya %20 KDV ekler.",
+      "scenario": "Türkiye'de faturalandırılan hesaplarda.",
+      "example": "Billing › How you'll pay › Manage › Add Tax ID.",
+      "ruleDetail": "Türk vergi numarası faturalandırmada Billing › How you'll pay › Manage › Add Tax ID yoluyla girilir (hesap başına tek numara; geçmiş faturalara uygulanmaz)."
+     },
+     {
+      "value": "roles",
+      "label": "Roller en düşük yetkiyle verilir (önerilen)",
+      "explanation": "Account manager, campaign manager, creative manager, viewer ve billing admin rollerinden işe yeten en düşüğü verilir.",
+      "scenario": "Birden çok kişi ya da ajans çalışıyorsa.",
+      "example": "Metin yazarı creative manager, yönetici viewer.",
+      "ruleDetail": "Kullanıcılara işine yeten en düşük rol verilir: rapor okuyan viewer, reklam hazırlayan creative manager, kampanya kuran campaign manager; account manager ve billing admin kurum çalışanlarında kalır."
+     },
+     {
+      "value": "page_roles",
+      "label": "Şirket sayfasında reklam yetkisi",
+      "explanation": "Tek görselli reklam ve doküman reklamı için şirket sayfasında super admin, content admin ya da Sponsored Content poster yetkisi gerekir.",
+      "scenario": "Reklamları ajans ya da ayrı bir ekip hazırlıyorsa.",
+      "example": "Ajansa sayfada Sponsored Content poster yetkisi verildi.",
+      "ruleDetail": "Reklam hazırlayacak kişilere şirket sayfasında yalnız Sponsored Content poster (ve Lead Gen Form kullanılacaksa Lead Gen Forms manager) yetkisi verilir; sayfa yöneticiliği kurumda kalır."
+     },
+     {
+      "value": "billing",
+      "label": "Faturalandırma ve ödeme eşiği",
+      "explanation": "Kredi kartında ödeme eşiği başlangıçta 100 USD'dir; aylık faturalı ödeme Business Manager'da belirli harcama koşuluyla açılır.",
+      "scenario": "Bütçe büyükse ya da muhasebe fatura istiyorsa.",
+      "example": "Kredi kartı kurum kartı; faturalar muhasebeye iletiliyor.",
+      "ruleDetail": "Ödeme yöntemi kurumun kartı ya da faturalı ödemedir; kişisel kart kullanılmaz. Faturalar her ay muhasebeye iletilir."
+     },
+     {
+      "value": "agreements",
+      "label": "Reklam sözleşmesi ve politikalar onaylanır",
+      "explanation": "Hesap açarken LinkedIn Ads Agreement ve Advertising Guidelines onaylanır.",
+      "scenario": "Yeni hesapta.",
+      "example": "Onayı kurum yetkilisi verdi.",
+      "ruleDetail": "LinkedIn reklam sözleşmesi ve reklam politikaları hesap açılırken kurum yetkilisi tarafından okunup onaylanır; ajans kurum adına onay vermez."
+     },
+     {
+      "value": "access_review",
+      "label": "Erişim 3 ayda bir gözden geçirilir",
+      "explanation": "Reklam hesabı, şirket sayfası ve Business Manager kullanıcıları düzenli olarak gözden geçirilir.",
+      "scenario": "Çalışan ya da ajans değişimi olan kurumlar.",
+      "example": "Ayrılan çalışanın erişimi aynı gün kaldırıldı.",
+      "ruleDetail": "Reklam hesabı, şirket sayfası ve Business Manager kullanıcıları 3 ayda bir gözden geçirilir; ayrılan çalışanın ve sözleşmesi biten ajansın erişimi aynı gün kaldırılır."
+     }
+    ]
+   }
+  ],
+  "ln_campaign": [
+   {
+    "id": "ln_objectives",
+    "label": "Kampanya Hedefleri",
+    "en": "Campaign Objectives",
+    "type": "multiselect",
+    "explanation": "LinkedIn'de kullanılacak kampanya hedeflerini belirler. Her reklam setinin tek hedefi vardır; hedef yayından sonra değiştirilemez. Uygulama Promptu hedef başına bir kampanya planlar.",
+    "scenario": "Reklamla ulaşılmak istenen iş sonucunu seçerken.",
+    "example": "Lead generation (nitelikli talep) + Brand awareness (hedef hesaplarda tanınırlık).",
+    "rule": "LinkedIn kampanya hedefleri: {labels}. Her hedef için ayrı kampanya açılır; hedef ve reklam türü reklam seti yayına girdikten sonra değiştirilemez.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "brand_awareness",
+      "label": "Marka bilinirliği (Brand awareness)",
+      "explanation": "Hedef kitlede gösterim ve erişim; optimizasyon erişim (reach).",
+      "scenario": "Yeni pazara ya da hedef hesaplara tanıtım.",
+      "example": "Hedef hesap listesine düzenli gösterim.",
+      "ruleDetail": "Brand awareness reklam setleri erişim (reach) için optimize edilir; bu optimizasyonda yalnız Maximum delivery teklifi kullanılır ve reklamlar eşit döndürülür."
+     },
+     {
+      "value": "website_visits",
+      "label": "Web sitesi ziyareti (Website visits)",
+      "explanation": "Açılış sayfasına tıklama; optimizasyon açılış sayfası tıklaması.",
+      "scenario": "İçerik ya da hizmet sayfasına trafik.",
+      "example": "Rehber yazısına trafik.",
+      "ruleDetail": "Website visits reklam setlerinde açılış sayfası UTM'li adresle verilir; başarı tıklama değil sayfadaki etkileşim ve sonraki dönüşümle ölçülür."
+     },
+     {
+      "value": "engagement",
+      "label": "Etkileşim (Engagement)",
+      "explanation": "Gönderi etkileşimi, takipçi; optimizasyon etkileşim tıklaması.",
+      "scenario": "Düşünce liderliği ve sayfa takipçisi.",
+      "example": "Thought Leader gönderisinin tanıtımı.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "video_views",
+      "label": "Video izlenme (Video views)",
+      "explanation": "Yalnız video ile çalışır.",
+      "scenario": "Ürün anlatım videosu, webinar kaydı.",
+      "example": "30 saniyelik tanıtım videosu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "lead_generation",
+      "label": "Lead üretimi (Lead generation)",
+      "explanation": "LinkedIn içinde açılan Lead Gen Form ile talep toplama; nitelikli lead optimizasyonu için Conversions API önerilir.",
+      "scenario": "B2B talep toplama, demo ve teklif isteği.",
+      "example": "Doküman reklamı + Lead Gen Form ile rapor indirme.",
+      "ruleDetail": "Lead generation reklam setleri Lead Gen Form kullanır; nitelikli lead (Qualified leads) optimizasyonunda yalnız Maximum delivery teklifi kullanılır ve CRM'deki nitelik bilgisi Conversions API ile LinkedIn'e geri gönderilir."
+     },
+     {
+      "value": "website_conversions",
+      "label": "Web sitesi dönüşümleri (Website conversions)",
+      "explanation": "Sitedeki dönüşüm için optimizasyon; Insight Tag ya da Conversions API gerekir. Cost cap teklifi bu hedefte yoktur.",
+      "scenario": "Sitedeki form, randevu ya da satın alma.",
+      "example": "Sitede demo formu doldurma.",
+      "ruleDetail": "Website conversions reklam setleri ancak Insight Tag ya da Conversions API ile en az bir dönüşüm doğrulandıktan sonra açılır; bu hedefte cost cap teklifi kullanılamaz."
+     },
+     {
+      "value": "job_applicants",
+      "label": "İş başvurusu (Job applicants)",
+      "explanation": "İş ilanlarına başvuru; işveren reklamları.",
+      "scenario": "İşe alım kampanyaları.",
+      "example": "Açık pozisyon tanıtımı.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "talent_leads",
+      "label": "Aday adayı (Talent leads)",
+      "explanation": "Yalnız etkin LinkedIn Recruiter sözleşmesi olan şirketlere açık.",
+      "scenario": "Recruiter kullanan işe alım ekipleri.",
+      "example": "Kariyer sayfası için aday toplama.",
+      "ruleDetail": "Talent leads hedefi yalnız etkin LinkedIn Recruiter sözleşmesiyle kullanılır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_li_formats",
+      "map": {
+       "lead_form": [
+        "lead_generation"
+       ],
+       "video": [
+        "video_views"
+       ]
+      }
+     },
+     {
+      "field": "mk_conversions",
+      "map": {
+       "form": [
+        "website_conversions"
+       ],
+       "purchase": [
+        "website_conversions"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "ln_structure",
+    "label": "Kampanya Yapısı",
+    "en": "Campaign Structure",
+    "type": "select",
+    "explanation": "Kampanyaların (eski adıyla kampanya grupları) ve reklam setlerinin nasıl düzenleneceğini belirler. Reklam seti bir kampanyaya eklendikten sonra başka kampanyaya taşınamaz.",
+    "scenario": "İlk kurulumda.",
+    "example": "Her hedef bir kampanya; her kitle bir reklam seti.",
+    "rule": "LinkedIn kampanya yapısı: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "objective_audience",
+      "label": "Hedef başına kampanya, kitle başına reklam seti (önerilen)",
+      "explanation": "Her hedef için bir kampanya; her ana kitle (ör. hedef hesaplar, sektör, yeniden hedefleme) için bir reklam seti.",
+      "scenario": "Çoğu B2B hesap.",
+      "example": "Lead generation › Hedef hesaplar / Yeniden hedefleme.",
+      "ruleDetail": "Her hedef için ayrı kampanya, her ana kitle için o kampanyada ayrı reklam seti açılır; aynı kitle iki reklam setinde aynı anda hedeflenmez."
+     },
+     {
+      "value": "product",
+      "label": "Ürün / hizmet başına kampanya",
+      "explanation": "Her ürün ya da hizmet bir kampanya; içinde hedef ve kitleye göre reklam setleri.",
+      "scenario": "Ayrı bütçesi olan birden çok ürün.",
+      "example": "Hizmet A ve Hizmet B ayrı kampanyalar.",
+      "ruleDetail": "Her ürün / hizmet için ayrı kampanya açılır; içindeki reklam setleri hedef ve kitleye göre ayrılır ve bütçe ürün başına izlenir."
+     },
+     {
+      "value": "funnel",
+      "label": "Huni katmanı başına kampanya",
+      "explanation": "Farkındalık, değerlendirme ve dönüşüm ayrı kampanyalarda; alt katman üst katmanın etkileşim kitlesini hedefler.",
+      "scenario": "Uzun satış döngüsü.",
+      "example": "Video izleyenlere lead formu.",
+      "ruleDetail": "Kampanyalar huni katmanına göre ayrılır; dönüşüm kampanyası üst katmandaki video izleyen, Lead Gen Form açan ve site ziyaretçisi kitlelerini hedefler."
+     }
+    ]
+   },
+   {
+    "id": "ln_naming",
+    "label": "Adlandırma Kuralı",
+    "en": "Naming Convention",
+    "type": "select",
+    "explanation": "Kampanya, reklam seti ve reklam adlarının biçimini belirler; raporların ve CRM eşleşmesinin okunabilir olmasını sağlar.",
+    "scenario": "Birden çok kampanya ya da kişi çalışıyorsa.",
+    "example": "LI_LeadGen_HedefHesaplar_2026-12.",
+    "rule": "LinkedIn adlandırma kuralı: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "std",
+      "label": "Kanal_Hedef_Kitle_YYYY-AA (önerilen)",
+      "explanation": "Ör. LI_LeadGen_HedefHesaplar_2026-12; reklam adına reklam türü ve varyasyon eklenir (…_Dok_v1).",
+      "scenario": "Çoğu hesap.",
+      "example": "LI_Awareness_IT-Yoneticileri_2026-12.",
+      "ruleDetail": "Kampanya adları Kanal_Hedef_Kitle_YYYY-AA, reklam adları Kampanya_ReklamTürü_vN biçimindedir (Türkçe karakter ve boşluk kullanılmaz); UTM kampanya değeri kampanya adıyla aynıdır."
+     },
+     {
+      "value": "product",
+      "label": "Kanal_Ürün_Hedef_YYYY-AA",
+      "explanation": "Ürün başına yapıda ürün adı başta.",
+      "scenario": "Ürün başına kampanya yapısı.",
+      "example": "LI_HizmetA_LeadGen_2026-12.",
+      "ruleDetail": "Kampanya adları Kanal_Ürün_Hedef_YYYY-AA, reklam adları Kampanya_ReklamTürü_vN biçimindedir; UTM kampanya değeri kampanya adıyla aynıdır."
+     }
+    ]
+   },
+   {
+    "id": "ln_bidding",
+    "label": "Teklif Stratejisi",
+    "en": "Bidding Strategy",
+    "type": "select",
+    "explanation": "Reklam setlerinde kullanılacak teklif stratejisini belirler. Maximum delivery bütün hedeflerde vardır; cost cap Website conversions hedefinde yoktur.",
+    "scenario": "İlk kurulumda ve maliyetler değerlendirilirken.",
+    "example": "Başlangıçta Maximum delivery; maliyet oturunca cost cap.",
+    "rule": "LinkedIn teklif stratejisi: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "max_delivery",
+      "label": "En yüksek teslim (Maximum delivery) (önerilen)",
+      "explanation": "LinkedIn bütçeyi en çok sonuca harcar; teklif girilmez, öğrenme dönemi vardır.",
+      "scenario": "Yeni kampanyalar, nitelikli lead ve erişim optimizasyonu.",
+      "example": "İlk iki haftada maliyet verisi toplama.",
+      "ruleDetail": "Reklam setleri Maximum delivery ile başlar; öğrenme döneminde teklif, kitle ve kreatif sık değiştirilmez."
+     },
+     {
+      "value": "cost_cap",
+      "label": "Maliyet sınırı (Cost cap)",
+      "explanation": "Sonuç başına ortalama maliyet için üst sınır; Website conversions hedefinde kullanılamaz.",
+      "scenario": "Maliyet hedefi belli ve yeterli veri olan hesaplar.",
+      "example": "Lead başına maliyet sınırı.",
+      "ruleDetail": "Cost cap yalnız yeterli maliyet verisi oluştuktan sonra, gerçekleşen ortalama maliyete yakın bir sınırla kullanılır; Website conversions reklam setlerinde Maximum delivery ya da manuel teklif kullanılır."
+     },
+     {
+      "value": "manual",
+      "label": "Manuel teklif",
+      "explanation": "Tıklama, gösterim, video izlenme ya da gönderim başına teklif elle girilir (CPC / CPM / CPV / CPS).",
+      "scenario": "Deneyimli yönetim ve sıkı maliyet kontrolü.",
+      "example": "Mesaj reklamında gönderim başına teklif.",
+      "ruleDetail": "Manuel teklifte teklif tutarı LinkedIn'in önerdiği aralığa göre girilir ve haftalık gözden geçirmede güncellenir."
+     }
+    ],
+    "recommend": {
+     "field": "ln_objectives",
+     "map": {
+      "website_conversions": [
+       "max_delivery"
+      ],
+      "lead_generation": [
+       "max_delivery"
+      ],
+      "brand_awareness": [
+       "max_delivery"
+      ]
+     }
+    }
+   },
+   {
+    "id": "ln_budget_type",
+    "label": "Bütçe Türü ve Takvim",
+    "en": "Budget Type & Schedule",
+    "type": "select",
+    "explanation": "Reklam setlerinde günlük ya da toplam (lifetime) bütçe kullanılacağını ve takvimi belirler. Günlük bütçe bir günde %100 fazlasına kadar harcanabilir, haftalık toplam günlük bütçenin 7 katını geçmez.",
+    "scenario": "Bütçe planlanırken.",
+    "example": "Sürekli kampanya, günlük bütçe.",
+    "rule": "LinkedIn bütçe türü: {label}. Reklam seti başlangıç gününde 00:00 UTC'de başlar ve bitiş gününde 23:59 UTC'de biter; en düşük günlük bütçe 10 USD karşılığıdır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "daily",
+      "label": "Günlük bütçe, sürekli takvim (önerilen)",
+      "explanation": "Her gün için bütçe; sürekli yayın.",
+      "scenario": "Sürekli çalışan kampanyalar.",
+      "example": "Aylık bütçe ÷ 30,4 günlük bütçe.",
+      "ruleDetail": "Günlük bütçe aylık bütçenin reklam setleri arasındaki payının 30,4'e bölünmesiyle bulunur; bir günde iki katına kadar harcama olabileceği için aylık toplam izlenir."
+     },
+     {
+      "value": "lifetime",
+      "label": "Toplam (lifetime) bütçe, tarihli takvim",
+      "explanation": "Belirli tarihler arası toplam bütçe; özel saat takvimi için gerekir.",
+      "scenario": "Etkinlik, lansman gibi tarihli kampanyalar.",
+      "example": "Webinar öncesi 3 haftalık kampanya.",
+      "ruleDetail": "Tarihli kampanyalarda toplam bütçe kullanılır; başlangıç tarihi en az 48 saat sonrasına konur (reklam incelemesi için)."
+     },
+     {
+      "value": "both",
+      "label": "Günlük + toplam bütçe",
+      "explanation": "İkisi birlikte; yalnız sürekli takvimle.",
+      "scenario": "Hem günlük tempo hem toplam tavan istenirse.",
+      "example": "Günlük 500 TL, toplam 15.000 TL.",
+      "ruleDetail": "Günlük ve toplam bütçe birlikte kullanılır; bu durumda yalnız sürekli takvim seçilebilir."
+     }
+    ]
+   }
+  ],
+  "ln_targeting": [
+   {
+    "id": "ln_location",
+    "label": "Konum Hedefleme Türü",
+    "en": "Location Targeting Type",
+    "type": "select",
+    "explanation": "Konum hedeflemesinin kalıcı konuma (profildeki), son konuma (IP tabanlı) ya da ikisine göre yapılacağını belirler. Konum ve profil dili her reklam setinde zorunludur.",
+    "scenario": "Her reklam setinde.",
+    "example": "Türkiye, kalıcı ya da son konum.",
+    "rule": "LinkedIn konum hedeflemesi: {label}. Hedef konumlar Ortak Bilgiler › Hizmet Coğrafyası ve Hizmet Bölgesi Ayrıntısı'ndan alınır; profil dili reklam dili ile aynı seçilir ve reklam eklendikten sonra değiştirilmez.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "recent_or_permanent",
+      "label": "Son ya da kalıcı konum (önerilen)",
+      "explanation": "Profil konumu ya da son bulunduğu yer hedef bölgede olanlar.",
+      "scenario": "Çoğu hesap.",
+      "example": "İstanbul'da çalışan ya da İstanbul'u ziyaret eden yöneticiler.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "permanent",
+      "label": "Yalnız kalıcı konum",
+      "explanation": "Profilinde hedef bölgeyi yazanlar.",
+      "scenario": "Yerel hizmet, bölgeye bağlı teklif.",
+      "example": "Yalnız Ankara'da yaşayanlar.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "recent",
+      "label": "Yalnız son konum",
+      "explanation": "IP tabanlı son konum.",
+      "scenario": "Fuar, etkinlik dönemi.",
+      "example": "Fuar haftasında fuar şehrindekiler.",
+      "ruleDetail": ""
+     }
+    ]
+   },
+   {
+    "id": "ln_target_dims",
+    "label": "Hedefleme Boyutları",
+    "en": "Targeting Dimensions",
+    "type": "multiselect",
+    "explanation": "Kitlenin hangi iş bilgileriyle tanımlanacağını belirler. Satış İstihbaratı › İdeal Müşteri Profili ve Pazarlama › Hedef Kitle kararlarıyla uyumlu seçilir.",
+    "scenario": "Kitle tanımlanırken.",
+    "example": "Sektör + firma büyüklüğü + iş fonksiyonu + kıdem.",
+    "rule": "LinkedIn hedefleme boyutları: {labels}. Boyutlar üst üste daraltılırken kitle en az 50.000 üyenin altına düşürülmez (en küçük kitle 300 üye); hassas kategorilere (sağlık, din, siyasi görüş, ırk, cinsel yönelim, sendika, gelir) göre hedefleme yapılmaz.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/talep-yaratma-muduru/abm-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "company",
+      "label": "Şirket adı",
+      "explanation": "Belirli şirketlerdeki üyeler; hedef hesap listesi (ABM) için.",
+      "scenario": "Hedef hesap pazarlaması.",
+      "example": "Hedef hesap listesindeki 200 firma.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "industry",
+      "label": "Sektör",
+      "explanation": "Şirketin sektörü.",
+      "scenario": "Sektöre özel teklif.",
+      "example": "Lojistik ve perakende.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "company_size",
+      "label": "Şirket büyüklüğü",
+      "explanation": "Çalışan sayısı aralığı.",
+      "scenario": "KOBİ ya da kurumsal odak.",
+      "example": "51–500 çalışan.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "function",
+      "label": "İş fonksiyonu",
+      "explanation": "Finans, insan kaynakları, bilgi teknolojileri, operasyon …",
+      "scenario": "Karar verici departman belliyse.",
+      "example": "Bilgi teknolojileri ve operasyon.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "seniority",
+      "label": "Kıdem",
+      "explanation": "Müdür, direktör, üst yönetici …",
+      "scenario": "Karar yetkisi kıdeme bağlıysa.",
+      "example": "Müdür ve üstü.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "job_title",
+      "label": "Unvan",
+      "explanation": "Belirli unvanlar; çok dar kitle oluşturabilir.",
+      "scenario": "Unvan belirgin ve standartsa.",
+      "example": "Satın Alma Müdürü.",
+      "ruleDetail": "Unvan hedeflemesi fonksiyon + kıdem yerine yalnız unvan standart ve belirginse kullanılır."
+     },
+     {
+      "value": "skills",
+      "label": "Beceriler",
+      "explanation": "Profildeki beceriler.",
+      "scenario": "Teknik ürünler.",
+      "example": "Bulut mimarisi.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "years",
+      "label": "Deneyim yılı",
+      "explanation": "Toplam iş deneyimi.",
+      "scenario": "Kıdem tanımı yetmediğinde.",
+      "example": "10+ yıl.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "growth",
+      "label": "Şirket büyüme oranı / finansman aşaması",
+      "explanation": "Büyüyen ya da yatırım almış şirketler.",
+      "scenario": "Büyüme dönemindeki şirketlere teklif.",
+      "example": "Son turda yatırım alan girişimler.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "interests",
+      "label": "İlgi alanları ve gruplar",
+      "explanation": "Üye grupları ve ilgi alanları; gruplar dışlama için kullanılamaz.",
+      "scenario": "Mesleki topluluklara ulaşmak.",
+      "example": "Proje yönetimi grupları.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "auto",
+      "label": "Otomatik hedefleme (Auto-Targeting)",
+      "explanation": "LinkedIn kitleyi reklam ve sayfa bilgisinden kendisi oluşturur.",
+      "scenario": "Kitle bilgisi zayıf yeni hesaplar.",
+      "example": "İlk test kampanyası.",
+      "ruleDetail": "Otomatik hedefleme açıkken kitle genişletme kullanılamaz; sonuçlar elle tanımlı kitleyle karşılaştırılır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "si_tiers",
+      "map": {
+       "abm": [
+        "company"
+       ],
+       "tiered": [
+        "company"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "ln_matched",
+    "label": "Eşleşen ve Tahmine Dayalı Kitleler",
+    "en": "Matched & Predictive Audiences",
+    "type": "multiselect",
+    "explanation": "Kurulacak eşleşen kitleleri (Matched Audiences) ve tahmine dayalı kitleleri belirler. Lookalike kitle 29 Şubat 2024'te kaldırıldı.",
+    "scenario": "Yeniden hedefleme ya da hedef hesap listesi kullanılacaksa.",
+    "example": "Site ziyaretçileri + hedef firma listesi + video izleyenler.",
+    "rule": "LinkedIn'de kurulacak kitleler: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/talep-yaratma-muduru/abm-uzmani",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "website",
+      "label": "Site ziyaretçileri (yeniden hedefleme)",
+      "explanation": "Insight Tag ile site ziyaretçileri; sayfa ya da URL kuralıyla.",
+      "scenario": "Sitesi trafik alan hesaplar.",
+      "example": "Fiyat sayfasını ziyaret edenler.",
+      "ruleDetail": "Site yeniden hedefleme kitlesi Insight Tag ile ve yalnız onay veren ziyaretçilerden oluşur; kitle kuralları sayfa gruplarıyla (ör. hizmet sayfaları, fiyat sayfası) tanımlanır."
+     },
+     {
+      "value": "company_list",
+      "label": "Firma listesi (hedef hesaplar)",
+      "explanation": "Hedef hesap listesi CSV ile yüklenir; en az 300 satır, en çok 300.000; 90 gün kullanılmazsa süresi dolar.",
+      "scenario": "Hedef hesap pazarlaması.",
+      "example": "Satış İstihbaratı › Hedef Hesap Listesi.",
+      "ruleDetail": "Hedef firma listesi Satış İstihbaratı › Hedef Hesap Listesi'nden (yoksa CRM'den) hazırlanır; liste en az 300 satırdır, eşleşme oranı not edilir ve liste 90 günden önce yenilenir."
+     },
+     {
+      "value": "contact_list",
+      "label": "Kişi listesi (müşteri / aday e-postaları)",
+      "explanation": "E-posta listesi düz ya da SHA-256 karma yüklenir; kişisel veridir.",
+      "scenario": "Mevcut müşterileri hariç tutmak ya da adaylara ulaşmak.",
+      "example": "Mevcut müşteri listesi (hariç tutma).",
+      "ruleDetail": "Kişi listesi yalnız hukuki dayanağı ve aydınlatması olan kayıtlardan, SHA-256 karma ile yüklenir; yurt dışı aktarım (KVKK m. 9) değerlendirmesi yapılmadan kişi verisi yüklenmez; listeler ilgi alanı hedeflemesiyle birlikte kullanılmaz."
+     },
+     {
+      "value": "engagement",
+      "label": "Etkileşim kitleleri",
+      "explanation": "Video izleyenler, Lead Gen Form açanlar, sayfa ziyaretçileri, etkinlik katılımcıları.",
+      "scenario": "Huni katmanlı yapı.",
+      "example": "%50 video izleyenlere lead formu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "predictive",
+      "label": "Tahmine dayalı kitleler (Predictive audiences)",
+      "explanation": "Lead, liste, dönüşüm ya da yeniden hedefleme kaynağından benzer üyeler; kaynakta en az 300 üye.",
+      "scenario": "Lookalike yerine.",
+      "example": "Lead Gen Form dolduranlardan tahmine dayalı kitle.",
+      "ruleDetail": "Tahmine dayalı kitle tek kaynak türünden (Lead Gen Form, liste, dönüşüm ya da yeniden hedefleme) ve en az 300 üyeyle kurulur; tam büyüklüğe ulaşması 5 güne kadar sürebilir."
+     }
+    ]
+   },
+   {
+    "id": "ln_reach",
+    "label": "Kitle Genişletme ve Audience Network",
+    "en": "Audience Expansion & Audience Network",
+    "type": "multiselect",
+    "explanation": "LinkedIn'in kitleyi benzer üyelere genişletmesini ve reklamların LinkedIn dışındaki yayıncı sitelerde (Audience Network) gösterilmesini belirler. Kitle genişletme uygun reklam setlerinde varsayılan olarak açık gelir.",
+    "scenario": "Her reklam setinde bilinçli seçim için.",
+    "example": "Genişletme kapalı (hedef hesaplar), Audience Network kapalı.",
+    "rule": "LinkedIn erişim ayarları: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "expansion_off",
+      "label": "Kitle genişletme kapalı (önerilen — dar B2B kitlelerde)",
+      "explanation": "Varsayılan açık gelen genişletme kapatılır.",
+      "scenario": "Hedef hesap, unvan ya da sektör kitlesinin dışına çıkılmak istenmiyorsa.",
+      "example": "ABM kampanyasında kapalı.",
+      "ruleDetail": "Kitle genişletme her reklam setinde bilinçli olarak kapatılır (varsayılan açıktır); açılacaksa yalnız farkındalık reklam setlerinde ve ayrı raporlanır."
+     },
+     {
+      "value": "expansion_on",
+      "label": "Kitle genişletme açık",
+      "explanation": "LinkedIn benzer üyeleri ekler; hariç tutulanlar eklenmez.",
+      "scenario": "Kitle küçük ve hacim gerekiyorsa.",
+      "example": "Küçük sektörde farkındalık.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "lan_off",
+      "label": "Audience Network kapalı (önerilen)",
+      "explanation": "Reklamlar yalnız LinkedIn'de gösterilir.",
+      "scenario": "Marka güvenliği ve nitelikli trafik önemliyse.",
+      "example": "Yalnız LinkedIn akışı.",
+      "ruleDetail": "LinkedIn Audience Network kapalı tutulur; reklamlar yalnız LinkedIn'de gösterilir."
+     },
+     {
+      "value": "lan_on",
+      "label": "Audience Network açık (izin / engel listesiyle)",
+      "explanation": "Tek görsel, carousel, doküman ve videoda dış yayıncı sitelerde gösterim; izin / engel listeleri kullanılabilir.",
+      "scenario": "Erişimi büyütmek isteyen farkındalık kampanyaları.",
+      "example": "Engel listesiyle LAN.",
+      "ruleDetail": "Audience Network yalnız engel listesi (ve gerekiyorsa izin listesi) tanımlanarak açılır; LAN gösterim ve tıklamaları ayrı raporlanır (MRC akreditasyonu yoktur)."
+     }
+    ]
+   },
+   {
+    "id": "ln_exclusions",
+    "label": "Hariç Tutulacak Kitleler",
+    "en": "Excluded Audiences",
+    "type": "multiselect",
+    "explanation": "Reklamların gösterilmeyeceği kitleleri belirler; bütçenin yeni müşteri adaylarına harcanmasını sağlar.",
+    "scenario": "Her reklam setinde.",
+    "example": "Mevcut müşteriler, çalışanlar ve son 90 günde form dolduranlar hariç.",
+    "rule": "LinkedIn'de hariç tutulacak kitleler: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/talep-yaratma-muduru/abm-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "customers",
+      "label": "Mevcut müşteriler",
+      "explanation": "Müşteri firma ya da kişi listesi.",
+      "scenario": "Yeni müşteri kazanımı kampanyaları.",
+      "example": "Müşteri firma listesi hariç.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "employees",
+      "label": "Kendi çalışanlarımız",
+      "explanation": "Şirket adı hedeflemesiyle kendi şirketimiz.",
+      "scenario": "Her zaman.",
+      "example": "Kendi şirket sayfamızın çalışanları hariç.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "competitors",
+      "label": "Rakip şirket çalışanları",
+      "explanation": "Rakipler › Rakip Listesi'ndeki şirketler.",
+      "scenario": "Rakibin ekibine harcama yapmamak.",
+      "example": "Rakip firmalar hariç.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "converted",
+      "label": "Dönüşüm yapmış / form doldurmuş kişiler",
+      "explanation": "Son dönemde form dolduran ya da dönüşüm yapanlar.",
+      "scenario": "Lead generation ve dönüşüm kampanyaları.",
+      "example": "Son 90 günde Lead Gen Form gönderenler hariç.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "students",
+      "label": "Öğrenciler ve stajyerler",
+      "explanation": "Kıdem hedeflemesinde giriş seviyesi / stajyer dışlanır.",
+      "scenario": "Karar verici odaklı B2B.",
+      "example": "Stajyer kıdemi hariç.",
+      "ruleDetail": ""
+     }
+    ]
+   }
+  ],
+  "mk_li": [
+   {
+    "id": "ln_copy_rules",
+    "label": "Reklam Metni Kuralları",
+    "en": "Ad Copy Rules",
+    "type": "multiselect",
+    "explanation": "Bütün LinkedIn reklam metinlerinde uygulanacak yazım kurallarını belirler; Uygulama Promptu reklam metinlerini bu kurallarla yazdırır.",
+    "scenario": "Reklam metni yazılmadan önce.",
+    "example": "İlk 150 karakterde değer önerisi, tek CTA, kaynaklı rakam.",
+    "rule": "LinkedIn reklam metni kuralları: {labels}.",
+    "agents": [
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru/copywriter",
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/linkedin-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "first150",
+      "label": "Değer önerisi ilk 150 karakterde (önerilen)",
+      "explanation": "Giriş metni akışta ilk 150 karakterden sonra kırpılır.",
+      "scenario": "Bütün reklamlar.",
+      "example": "\"Kapanış raporunu 3 günden 1 güne indirin.\" ile başlayan metin.",
+      "ruleDetail": "Giriş metninin ilk 150 karakteri kitlenin iş sorununu ve değer önerisini verir; ayrıntı devamında yazılır."
+     },
+     {
+      "value": "one_cta",
+      "label": "Tek net CTA",
+      "explanation": "Her reklamda tek eylem çağrısı.",
+      "scenario": "Bütün reklamlar.",
+      "example": "\"Raporu indirin\".",
+      "ruleDetail": "Her reklam tek eylem çağrısıyla biter; CTA düğmesiyle metindeki çağrı aynı eylemi söyler."
+     },
+     {
+      "value": "proof",
+      "label": "Rakam ve iddia kaynağıyla",
+      "explanation": "Rakamın kaynağı açılış sayfasında yer alır; doğrulanamayan üstünlük iddiası yazılmaz.",
+      "scenario": "Vaka, rakam, sertifika kullanan reklamlar.",
+      "example": "\"120 firma\" ifadesi Referanslar'daki listeye dayanıyor.",
+      "ruleDetail": "Reklamdaki rakam, vaka ve sertifika yalnız Ortak Bilgiler › Referanslar, Başarı Metrikleri ve Sertifikalar'daki kayıtlara dayanır; kaynak açılış sayfasında yer alır."
+     },
+     {
+      "value": "policy",
+      "label": "LinkedIn metin politikasına uygun",
+      "explanation": "\"LinkedIn\" adı (\"LinkedIn'de bizi bulun\" dışında), aşırı emoji ve büyük harf kullanılmaz.",
+      "scenario": "Bütün reklamlar.",
+      "example": "Emoji en çok 2–3, büyük harfle bağırma yok.",
+      "ruleDetail": "Reklam metninde \"LinkedIn\" adı (\"LinkedIn'de bizi bulun\" dışında) geçmez, aşırı emoji ve tümü büyük harf yazım kullanılmaz; kişinin kişisel özelliklerine hitap eden ifade (\"Diyabet hastası mısınız?\") yazılmaz."
+     },
+     {
+      "value": "landing",
+      "label": "Açılış sayfası reklamla tutarlı",
+      "explanation": "Dil, fiyat ve teklif açılış sayfasıyla aynı; alan adı görünen adresle aynı, açılır pencere yok.",
+      "scenario": "Siteye trafik gönderen reklamlar.",
+      "example": "Reklamdaki fiyat sayfadakiyle aynı.",
+      "ruleDetail": "Açılış sayfası reklamla aynı dilde, aynı fiyat ve teklifle açılır; görünen ve hedef adresin alan adı aynıdır, açılır pencere yoktur, geri düğmesi çalışır, kişisel veri toplanıyorsa HTTPS'tir."
+     },
+     {
+      "value": "utm",
+      "label": "UTM'li adres",
+      "explanation": "Her reklamın adresi UTM parametreleriyle verilir.",
+      "scenario": "Analitik kullanan siteler.",
+      "example": "utm_source=linkedin&utm_medium=paid_social&utm_campaign=<kampanya adı>.",
+      "ruleDetail": "Her reklam adresi utm_source=linkedin, utm_medium=paid_social, utm_campaign=<kampanya adı>, utm_content=<reklam adı> ile verilir (Pazarlama › UTM kuralı varsa o kullanılır)."
+     },
+     {
+      "value": "alt",
+      "label": "Görsellere alternatif metin",
+      "explanation": "Erişilebilirlik için görsellere açıklama.",
+      "scenario": "Görselli reklamlar.",
+      "example": "\"Rapor kapağı: 2026 lojistik görünümü\".",
+      "ruleDetail": "Görselli reklamlarda alternatif metin yazılır."
+     }
+    ]
+   },
+   {
+    "id": "ln_variants",
+    "label": "Varyasyon Sayısı",
+    "en": "Ad Variations per Ad Set",
+    "type": "select",
+    "explanation": "Her reklam setinde aynı anda yayında olacak reklam sayısını belirler; Uygulama Promptu bu kadar metin varyasyonu yazdırır.",
+    "scenario": "Reklam üretimi planlanırken.",
+    "example": "Reklam seti başına 3 reklam.",
+    "rule": "Her reklam setinde aynı anda {label} reklam yayında tutulur; varyasyonlar tek değişkende (başlık, görsel ya da açı) ayrışır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru/copywriter"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "2",
+      "label": "2",
+      "explanation": "Küçük bütçe; iki varyasyonla test.",
+      "scenario": "Düşük bütçe.",
+      "example": "İki başlık.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "3",
+      "label": "3 (önerilen)",
+      "explanation": "Öğrenme ve test için dengeli.",
+      "scenario": "Çoğu hesap.",
+      "example": "Üç farklı açı: sorun, kanıt, teklif.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "4",
+      "label": "4–5",
+      "explanation": "Yüksek bütçe ve çok kreatif.",
+      "scenario": "Büyük bütçeli kampanyalar.",
+      "example": "Beş varyasyon.",
+      "ruleDetail": ""
+     }
+    ]
+   }
+  ],
+  "ln_leadgen": [
+   {
+    "id": "ln_form_fields",
+    "label": "Form Alanları",
+    "en": "Lead Gen Form Fields",
+    "type": "multiselect",
+    "explanation": "Lead Gen Form'da sorulacak alanları belirler. En çok 12 alan; ad, soyad ve e-posta varsayılan olarak seçilidir ve bu sayıya dahildir; en çok 3 özel soru (her biri en çok 100 karakter, yanıt zorunlu).",
+    "scenario": "Form kurulurken.",
+    "example": "Ad, soyad, iş e-postası, şirket, unvan + 1 özel soru.",
+    "rule": "LinkedIn Lead Gen Form alanları: {labels}. Form en çok 12 alandır ve yalnız talebi işlemek için gereken bilgiyi sorar; form dili reklam setinin dilidir ve kaydedildikten sonra değişmez.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/talep-yaratma-muduru/lead-generation-uzmani",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     },
+     {
+      "field": "mk_li_formats",
+      "in": [
+       "lead_form"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "basic",
+      "label": "Ad, soyad, e-posta (önerilen)",
+      "explanation": "Varsayılan alanlar.",
+      "scenario": "Her form.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "work_email",
+      "label": "İş e-postası doğrulaması",
+      "explanation": "Yaygın ücretsiz e-posta alan adlarını engeller.",
+      "scenario": "B2B formlar.",
+      "example": "gmail.com ile gönderim engellenir.",
+      "ruleDetail": "Formda iş e-postası doğrulaması (Validate work email) açılır."
+     },
+     {
+      "value": "company_title",
+      "label": "Şirket ve unvan",
+      "explanation": "Profil bilgisinden dolan şirket ve unvan.",
+      "scenario": "Nitelik belirlemek için.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "phone",
+      "label": "Telefon",
+      "explanation": "Telefonla dönüş yapılacaksa.",
+      "scenario": "Satış ekibi arayacaksa.",
+      "example": "—",
+      "ruleDetail": "Telefon alanı yalnız satış ekibi arayacaksa eklenir; arama yapılacağı aydınlatmada yazılır."
+     },
+     {
+      "value": "custom",
+      "label": "Özel soru (en çok 3)",
+      "explanation": "Çoktan seçmeli ya da tek satır metin; yanıtı zorunlu.",
+      "scenario": "Nitelik sorusu (bütçe, zaman, ihtiyaç).",
+      "example": "\"Ne zaman başlamayı planlıyorsunuz?\"",
+      "ruleDetail": "Özel sorular en çok 3 tanedir, en çok 100 karakterdir ve çoktan seçmeli tercih edilir."
+     },
+     {
+      "value": "consent",
+      "label": "Pazarlama izni onay kutusu (isteğe bağlı)",
+      "explanation": "En çok 5 onay kutusu (her biri en çok 500 karakter); pazarlama izni zorunlu yapılmaz.",
+      "scenario": "Bülten ya da ticari ileti gönderilecekse.",
+      "example": "\"Kampanya e-postaları almak istiyorum\" kutusu boş başlar.",
+      "ruleDetail": "Ticari ileti izni ayrı ve isteğe bağlı onay kutusuyla alınır; kutu önceden işaretli değildir ve form gönderimi için zorunlu tutulmaz."
+     },
+     {
+      "value": "hidden",
+      "label": "Gizli alanlar (kampanya / reklam kimliği)",
+      "explanation": "En çok 20 gizli alan; kampanya, reklam seti ve reklam kimliği ya da adı.",
+      "scenario": "CRM'de kaynağı izlemek için.",
+      "example": "AD_SET_NAME gizli alanı.",
+      "ruleDetail": "Formda kampanya, reklam seti ve reklam adı gizli alan olarak eklenir; CRM'de kaynak bilgisi bu alanlardan yazılır (aktif reklam setine bağlı forma gizli alan eklenemez — form yayından önce tamamlanır)."
+     },
+     {
+      "value": "thanks",
+      "label": "Teşekkür ekranında bir sonraki adım",
+      "explanation": "Teşekkür mesajı (300 karakter), CTA ve adres; içerik bağlantısı burada verilir.",
+      "scenario": "İçerik indirme ve randevu formları.",
+      "example": "Rapor bağlantısı ve randevu düğmesi.",
+      "ruleDetail": "Teşekkür ekranında bir sonraki adım (içerik bağlantısı ya da randevu) verilir; LinkedIn dosya göndermez, içerik bağlantısı teşekkür ekranındadır."
+     }
+    ]
+   },
+   {
+    "id": "ln_crm",
+    "label": "Taleplerin CRM'e Aktarımı",
+    "en": "Lead Sync to CRM",
+    "type": "select",
+    "explanation": "Lead Gen Form taleplerinin satış ekibine nasıl ulaşacağını belirler. LinkedIn'de üye profil verisi yalnız 1 yıl saklanır.",
+    "scenario": "Form yayına girmeden önce.",
+    "example": "HubSpot ile doğrudan eşitleme; test lead gönderildi.",
+    "rule": "LinkedIn Lead Gen Form talepleri: {label}. Yayından önce test lead gönderilir ve CRM'de kaynak, kampanya ve onay bilgisiyle göründüğü doğrulanır; talepler aydınlatmada yazılan amaç dışında kullanılmaz.",
+    "agents": [
+     "poz:pazarlama:marketing_operations_crm_martech/crm-ve-lead-yonetimi-muduru/crm-uzmani",
+     "poz:bilgi-teknolojileri:15.05/entegrasyon-ve-api-yonetimi/api-ve-entegrasyon-uzmani",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     },
+     {
+      "field": "mk_li_formats",
+      "in": [
+       "lead_form"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "native",
+      "label": "CRM / pazarlama otomasyonu ile doğrudan eşitleme (önerilen)",
+      "explanation": "LinkedIn'in desteklediği CRM ya da otomasyon entegrasyonu.",
+      "scenario": "Desteklenen bir CRM kullanılıyorsa.",
+      "example": "HubSpot, Salesforce, Dynamics 365.",
+      "ruleDetail": "Talepler LinkedIn'in CRM / pazarlama otomasyonu entegrasyonuyla otomatik eşitlenir."
+     },
+     {
+      "value": "connector",
+      "label": "Bağlayıcı servis (Zapier, Make …)",
+      "explanation": "Ara servisle CRM'e aktarım.",
+      "scenario": "Doğrudan entegrasyonu olmayan CRM.",
+      "example": "Zapier ile özel CRM'e.",
+      "ruleDetail": "Talepler bağlayıcı servisle aktarılır; servis Hizmet Kaydı'na eklenir ve yurt dışı aktarım değerlendirmesi yapılır."
+     },
+     {
+      "value": "csv",
+      "label": "Elle CSV indirme (her iş günü)",
+      "explanation": "Campaign Manager'dan CSV indirilip CRM'e yüklenir.",
+      "scenario": "Düşük hacim.",
+      "example": "Her sabah indirme.",
+      "ruleDetail": "Talepler her iş günü Campaign Manager'dan CSV olarak indirilip CRM'e yüklenir; indirilen dosya işlendikten sonra silinir."
+     }
+    ]
+   }
+  ],
+  "ln_measure": [
+   {
+    "id": "ln_capi",
+    "label": "Conversions API",
+    "en": "LinkedIn Conversions API",
+    "type": "select",
+    "explanation": "Dönüşümlerin sunucudan da LinkedIn'e gönderilip gönderilmeyeceğini belirler. Nitelikli lead (Qualified leads) optimizasyonu için önerilir; e-postalar SHA-256 ile karmalanır, LinkedIn veriyi 180 günde siler.",
+    "scenario": "Dönüşüm ya da lead kalitesi optimizasyonu yapılacaksa.",
+    "example": "HubSpot iş ortağı entegrasyonuyla CRM'deki nitelikli lead'ler gönderiliyor.",
+    "rule": "LinkedIn Conversions API: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani",
+     "poz:bilgi-teknolojileri:15.05/entegrasyon-ve-api-yonetimi/api-ve-entegrasyon-uzmani",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "none",
+      "label": "Kullanılmayacak",
+      "explanation": "Yalnız Insight Tag.",
+      "scenario": "Basit kurulum, düşük hacim.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "partner",
+      "label": "İş ortağı entegrasyonu (önerilen)",
+      "explanation": "Google Tag Manager, HubSpot, Salesforce, Segment, Zapier gibi iş ortakları.",
+      "scenario": "Desteklenen bir araç kullanılıyorsa.",
+      "example": "HubSpot ile qualified_lead gönderimi.",
+      "ruleDetail": "Conversions API iş ortağı entegrasyonuyla kurulur; tarayıcı ve sunucu olaylarında aynı eventId kullanılır ve her kaynak için ayrı dönüşüm kuralı açılır."
+     },
+     {
+      "value": "direct",
+      "label": "Doğrudan entegrasyon (sunucu kodu)",
+      "explanation": "Sitenin sunucusundan API ile; ortalama 2–4 hafta sürer.",
+      "scenario": "Kendi geliştirme ekibi olan siteler.",
+      "example": "Form kaydedilince sunucudan olay.",
+      "ruleDetail": "Conversions API sitenin sunucusundan kurulur; erişim jetonu yalnız sunucuda gizli değer olarak tutulur, e-posta SHA-256 ile karmalanır, olay yalnız pazarlama onayı varken gönderilir ve tarayıcı olayıyla aynı eventId taşır."
+     }
+    ]
+   },
+   {
+    "id": "ln_reporting",
+    "label": "Raporlama",
+    "en": "LinkedIn Reporting",
+    "type": "multiselect",
+    "explanation": "LinkedIn reklam sonuçlarının hangi göstergelerle ve ne sıklıkla raporlanacağını belirler.",
+    "scenario": "Kampanyalar başlamadan önce.",
+    "example": "Haftalık: harcama, CTR, lead başına maliyet, nitelikli lead oranı.",
+    "rule": "LinkedIn raporlaması: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "weekly",
+      "label": "Haftalık performans raporu (önerilen)",
+      "explanation": "Harcama, gösterim, CTR, sonuç başına maliyet, dönüşüm.",
+      "scenario": "Her hesap.",
+      "example": "Pazartesi raporu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "lead_quality",
+      "label": "Lead kalitesi (CRM'den)",
+      "explanation": "Nitelikli lead ve fırsata dönüşme oranı.",
+      "scenario": "Lead generation kampanyaları.",
+      "example": "Lead → fırsat oranı.",
+      "ruleDetail": "Lead kalitesi CRM'den okunur; maliyet nitelikli lead başına da hesaplanır."
+     },
+     {
+      "value": "lead_sync_check",
+      "label": "Aylık lead eşitleme kontrolü",
+      "explanation": "LinkedIn'deki lead sayısı ile CRM'deki sayı karşılaştırılır.",
+      "scenario": "Lead Gen Form kullanılıyorsa.",
+      "example": "Ay sonu karşılaştırma.",
+      "ruleDetail": "Her ay LinkedIn'deki lead sayısı CRM'deki kayıtlarla karşılaştırılır; fark araştırılır."
+     },
+     {
+      "value": "rar",
+      "label": "Gelir ilişkilendirme raporu (Revenue Attribution Report)",
+      "explanation": "Business Manager'da CRM bağlanarak gelir, ROAS ve pipeline (HubSpot, Dynamics 365, Salesforce).",
+      "scenario": "Desteklenen CRM ve Business Manager varsa.",
+      "example": "Çeyreklik gelir raporu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "company_demo",
+      "label": "Şirket ve demografi raporu",
+      "explanation": "Reklamı gören / tıklayan şirketler, unvanlar, sektörler.",
+      "scenario": "Hedef hesap pazarlaması.",
+      "example": "Hedef hesaplardan hangileri etkileşti.",
+      "ruleDetail": ""
+     }
+    ]
+   }
+  ],
+  "ln_optimize": [
+   {
+    "id": "ln_optimize",
+    "label": "Optimizasyon Kuralları",
+    "en": "Optimization Rules",
+    "type": "multiselect",
+    "explanation": "Kampanyaların ne sıklıkla gözden geçirileceğini ve hangi kurallarla değiştirileceğini belirler.",
+    "scenario": "Kampanyalar yayına girdikten sonra.",
+    "example": "Haftalık gözden geçirme, aylık kreatif yenileme, öğrenme döneminde değişiklik yok.",
+    "rule": "LinkedIn optimizasyon kuralları: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:growth_conversion/cro-ve-deney-yonetimi-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "weekly",
+      "label": "Haftalık gözden geçirme (önerilen)",
+      "explanation": "Her hafta harcama, maliyet ve sonuçlar gözden geçirilir.",
+      "scenario": "Her hesap.",
+      "example": "Pazartesi gözden geçirme.",
+      "ruleDetail": "Her hafta reklam setleri gözden geçirilir; kararlar ve gerekçeleri kayda geçirilir."
+     },
+     {
+      "value": "learning",
+      "label": "Öğrenme döneminde değişiklik yok (önerilen)",
+      "explanation": "Maximum delivery'nin öğrenme döneminde kitle, teklif ve kreatif sık değiştirilmez.",
+      "scenario": "Yeni reklam setleri.",
+      "example": "İlk 2 hafta yalnız gözlem.",
+      "ruleDetail": "Yeni reklam setinde ilk iki hafta (ya da öğrenme bitene kadar) kitle, teklif ve kreatif değiştirilmez."
+     },
+     {
+      "value": "pause_low",
+      "label": "Düşük performanslı reklamı durdurma",
+      "explanation": "Aynı reklam setinde maliyeti belirgin yüksek reklam durdurulur.",
+      "scenario": "Varyasyon testi yapan hesaplar.",
+      "example": "Lead başına maliyeti iki katı olan reklam durduruldu.",
+      "ruleDetail": "Aynı reklam setinde yeterli veriden sonra sonuç başına maliyeti diğerlerinin belirgin üstünde kalan reklam durdurulur ve yerine yeni varyasyon eklenir."
+     },
+     {
+      "value": "creative_refresh",
+      "label": "Aylık kreatif yenileme",
+      "explanation": "Aynı kitle aynı reklamı gördükçe ilgi düşer; kreatif düzenli yenilenir.",
+      "scenario": "Küçük, sabit kitleler (ABM).",
+      "example": "Her ay yeni görsel ve başlık.",
+      "ruleDetail": "Kreatifler her ay gözden geçirilir; tıklama oranı düşen reklam yeni görsel ya da açıyla yenilenir."
+     },
+     {
+      "value": "budget_shift",
+      "label": "Bütçeyi sonuca göre kaydırma",
+      "explanation": "Bütçe iyi sonuç veren kampanyaya kaydırılır.",
+      "scenario": "Birden çok kampanya varsa.",
+      "example": "Lead maliyeti düşük kampanyaya %20 ek bütçe.",
+      "ruleDetail": "Bütçe iki haftalık veriden sonra nitelikli sonuç başına maliyeti düşük kampanyaya kaydırılır; değişiklik bir seferde %20'yi geçmez."
+     },
+     {
+      "value": "one_variable",
+      "label": "Testte tek değişken",
+      "explanation": "Her testte yalnız bir değişken (metin, görsel, kitle ya da teklif).",
+      "scenario": "Test yapan her hesap.",
+      "example": "Yalnız başlık testi.",
+      "ruleDetail": "Her testte yalnız bir değişken değişir; sonuç yeterli veriyle değerlendirilir."
+     }
+    ]
+   }
+  ],
+  "ln_report": [
+   {
+    "id": "ln_prompt_parts",
+    "label": "Prompt Neleri Yaptırsın",
+    "en": "Prompt Parts",
+    "type": "multiselect",
+    "explanation": "Uygulama Promptu'nun hangi işleri içereceğini belirler. Seçilmezse hepsi yazılır.",
+    "scenario": "Promptu almadan önce.",
+    "example": "Campaign Manager kurulumu + reklam metinleri + site kodu.",
+    "rule": "LinkedIn uygulama promptu şu işleri yaptırır: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/linkedin-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "campaign_setup",
+      "label": "Campaign Manager kurulum adımları",
+      "explanation": "Hesap, kitle, kampanya, reklam seti ve reklamların kurulum sırası.",
+      "scenario": "Kampanyaları kuracak kişiye.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "ad_copy",
+      "label": "Reklam metinleri ve kreatif brief'i",
+      "explanation": "Seçilen türlerin sınırlarıyla metin ve görsel brief'i.",
+      "scenario": "Metin yazarına ya da claude.ai'a.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "site_code",
+      "label": "Sitede Insight Tag ve Conversions API",
+      "explanation": "Claude Code ile kod işleri.",
+      "scenario": "Siteyi geliştiren ekibe.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "crm",
+      "label": "Lead Gen Form → CRM aktarımı",
+      "explanation": "Entegrasyon ya da indirme düzeni.",
+      "scenario": "Lead Gen Form kullanılıyorsa.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "reporting",
+      "label": "Raporlama ve optimizasyon düzeni",
+      "explanation": "Rapor şablonu ve gözden geçirme ritmi.",
+      "scenario": "Kampanyayı yürütecek kişiye.",
+      "example": "—",
+      "ruleDetail": ""
+     }
+    ]
+   },
+   {
+    "id": "ln_exec_mode",
+    "label": "Campaign Manager'a Erişim Yolu",
+    "en": "Campaign Manager Access Mode",
+    "type": "select",
+    "explanation": "Claude'un Campaign Manager işlerini nasıl yapacağını belirler. Claude reklam hesabına kendiliğinden bağlanamaz: LinkedIn Marketing API onaylı bir uygulama, Advertising API erişimi ve hesapta yetkili bir üyenin OAuth onayını ister.",
+    "scenario": "Promptu almadan önce.",
+    "example": "Claude adım adım kontrol listesi verir, kullanıcı panelde uygular.",
+    "rule": "Campaign Manager işleri: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "mk_ads_channels",
+      "in": [
+       "linkedin"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "checklist",
+      "label": "Kullanıcı uygular, Claude kontrol listesi verir (önerilen)",
+      "explanation": "Claude kurulumu menü yoluyla adım adım yazar; kullanıcı Campaign Manager'da uygular ve ekran görüntüsüyle doğrular.",
+      "scenario": "Çoğu proje.",
+      "example": "Her adımın sonunda ekran görüntüsü.",
+      "ruleDetail": "Claude Campaign Manager kurulumunu menü yoluyla adım adım kontrol listesi olarak verir; kullanıcı uygular, her adımı ekran görüntüsü ya da değerle doğrular."
+     },
+     {
+      "value": "browser",
+      "label": "Claude tarayıcıda kullanıcının oturumunda yardım eder",
+      "explanation": "Claude in Chrome gibi bir araçla, kullanıcının açık oturumunda; şifre ve doğrulama kodunu kullanıcı girer.",
+      "scenario": "Kullanıcı yanında ve tarayıcı aracı kurulu.",
+      "example": "Claude formu doldurur, kullanıcı kaydeder.",
+      "ruleDetail": "Claude yalnız kullanıcının açık Campaign Manager oturumunda çalışır; şifre, doğrulama kodu ve ödeme bilgisini kullanıcı girer; kampanyalar taslak kaydedilir, yayına alma ve bütçe onayı kullanıcıdadır."
+     },
+     {
+      "value": "api",
+      "label": "Marketing API (onaylı uygulama)",
+      "explanation": "LinkedIn Developer Portal'da Advertising API erişimi onaylı uygulama; development katmanında en çok 5 reklam hesabında düzenleme.",
+      "scenario": "Ajans ya da çok hesaplı yapı.",
+      "example": "Onaylı uygulamayla taslak kampanya oluşturma.",
+      "ruleDetail": "Campaign Manager işleri yalnız LinkedIn'in onayladığı Advertising API uygulamasıyla ve hesapta yetkili üyenin OAuth onayıyla yapılır; erişim jetonu gizli değer olarak tutulur, kampanyalar taslak oluşturulur, yayına alma kullanıcı onayıyla olur."
+     }
+    ]
+   }
+  ]
+ },
+ "moves": {
+  "ln_campaign": [
+   "mk_li_budget"
+  ],
+  "ln_leadgen": [
+   "mk_li_form"
+  ],
+  "ln_measure": [
+   "mk_li_insight",
+   "mk_li_events"
+  ]
+ },
+ "sectionFieldOrder": {
+  "ln_campaign": [
+   "ln_objectives",
+   "ln_structure",
+   "ln_naming",
+   "ln_bidding",
+   "ln_budget_type",
+   "mk_li_budget"
+  ],
+  "mk_li": [
+   "mk_li_formats",
+   "mk_li_message",
+   "ln_copy_rules",
+   "ln_variants"
+  ],
+  "ln_leadgen": [
+   "mk_li_form",
+   "ln_form_fields",
+   "ln_crm"
+  ],
+  "ln_measure": [
+   "mk_li_insight",
+   "mk_li_events",
+   "ln_capi",
+   "ln_reporting"
+  ]
+ },
+ "fieldSet": {
+  "mk_li_formats": {
+   "options": [
+    {
+     "value": "single_image",
+     "label": "Tek görsel (önerilen)",
+     "explanation": "Tek görsel ve giriş metninden oluşan temel LinkedIn reklamı (Sponsored Content). Bütün hedeflerin çoğunda kullanılır.",
+     "scenario": "Hizmet tanıtımı, talep toplama, ilk test.",
+     "example": "Sorun + çözüm giriş metni ve tek görsel.",
+     "ruleDetail": "Tek görsel: JPG, PNG ya da GIF, en çok 5 MB; dikey 4:5 (720×900, önerilen — yalnız mobilde), yatay 1,91:1 (1200×628) ya da kare 1:1 (1200×1200). Giriş metni ilk 150 karakterde kırpılmaz (en çok 3.000, en çok 10 emoji), başlık önerilen 70 karakter (en çok 200), açıklama önerilen 100 karakter (en çok 300); CTA hazır listeden seçilir, görsele alternatif metin yazılır."
+    },
+    {
+     "value": "video",
+     "label": "Video",
+     "explanation": "LinkedIn akışında oynayan video reklam.",
+     "scenario": "Uzmanlık gösterme, ürün anlatımı, webinar duyurusu.",
+     "example": "30 saniyelik müşteri hikâyesi.",
+     "ruleDetail": "Video: MP4, H.264 ya da VP8, 30 FPS altı, 75 KB–500 MB, 3 sn–30 dk (önerilen 15–30 sn); 4:5 (720×900, önerilen), 16:9 (1920×1080), 1:1 ya da 9:16 (720×1280); SRT altyazı eklenir, küçük resim JPG / PNG en çok 2 MB. İlk 5 saniyede değer önerisi verilir; giriş metni ilk 150 karakter (en çok 3.000), başlık 70 (en çok 200); 4'ten fazla emoji ya da sembol reddedilme sebebi olabilir."
+    },
+    {
+     "value": "carousel",
+     "label": "Carousel",
+     "explanation": "Kaydırılabilir 2–10 karttan oluşan reklam.",
+     "scenario": "Süreç, rehber, birden çok fayda.",
+     "example": "5 kartta 5 adımlı süreç.",
+     "ruleDetail": "Carousel: 2–10 kart, kart başına JPG / PNG ya da animasyonsuz GIF, en çok 10 MB, önerilen 1080×1080 (1:1); kart başlığı en çok 45 karakter, giriş metni önerilen 150, en çok 255 karakter; video desteklenmez, kartlar kaydedildikten sonra düzenlenemez; her kart tek mesaj taşır, son kart CTA'dır."
+    },
+    {
+     "value": "document",
+     "label": "Doküman reklamı",
+     "explanation": "Akışta PDF, sunum ya da doküman önizlemesi.",
+     "scenario": "Rehber, rapor, föy gibi indirilebilir değer.",
+     "example": "Sektör raporunun ilk 5 sayfası, gerisi formla.",
+     "ruleDetail": "Doküman: PDF, PPT(X) ya da DOC(X), en çok 100 MB ve 300 sayfa; lead üretimi hedefinde yalnız PDF. Belgedeki video ve animasyon durağan görünür; giriş metni ilk 150 karakter (en çok 3.000), başlık 70 (en çok 200, varsayılan dosya adıdır — değiştirilir)."
+    },
+    {
+     "value": "lead_form",
+     "label": "Lead Gen Form (önerilen)",
+     "explanation": "LinkedIn profil bilgisiyle önceden dolan, LinkedIn içinde açılan talep formu. Tek görsel, carousel, video, etkinlik, mesaj, doküman ve sohbet reklamlarına bağlanır.",
+     "scenario": "Siteye gitmeden nitelikli talep toplama.",
+     "example": "Doküman reklamı + rapor indirme formu.",
+     "ruleDetail": "Lead Gen Form lead generation hedefinde tek görsel, carousel, video, etkinlik, mesaj, doküman ya da sohbet reklamına bağlanır; form kuralları Lead Gen Form ve CRM bölümündedir."
+    },
+    {
+     "value": "event",
+     "label": "Etkinlik reklamı",
+     "explanation": "LinkedIn etkinliği ya da platform dışı etkinliğe kayıt ve trafik.",
+     "scenario": "Webinar, canlı yayın, eğitim duyurusu.",
+     "example": "Webinar kaydı.",
+     "ruleDetail": "Etkinlik: giriş metni en çok 600 karakter; yalnız Brand awareness, Engagement, Website visits ve Lead generation hedeflerinde. Etkinlik adresi kaydedildikten sonra değişmez; etkinlik bilgisi değişince reklam yeniden incelenir. Tarih, saat, konuşmacı ve kayıt CTA'sı açıkça yazılır."
+    },
+    {
+     "value": "message",
+     "label": "Mesaj reklamı (Sponsored Messaging)",
+     "explanation": "LinkedIn mesaj kutusuna giden kişisel mesaj; tek CTA.",
+     "scenario": "Davet, demo, segmente özel teklif.",
+     "example": "Kıdemli yöneticilere etkinlik daveti.",
+     "ruleDetail": "Mesaj reklamı: konu en çok 60, mesaj en çok 1.500 karakter (en çok 10 emoji), en çok 3 bağlantı, CTA 20 karakter; masaüstü banner 300×250 (en çok 2 MB). Gönderen kişinin onayı alınır; AEA ve İsviçre'de yalnız bu reklamlara onay veren üyelere gider. Mesaj kişiye hitapla başlar, tek net aksiyonla biter."
+    },
+    {
+     "value": "conversation",
+     "label": "Sohbet reklamı (Conversation ad)",
+     "explanation": "Mesaj kutusunda seçenekli, dallanan sohbet.",
+     "scenario": "Farklı ihtiyaçlara göre yönlendirme.",
+     "example": "\"Demo / Rapor / Fiyat\" seçenekli sohbet.",
+     "ruleDetail": "Sohbet reklamı: konu en çok 60 karakter (isteğe bağlı), giriş ve yanıt mesajları en çok 8.000 karakter, CTA 25 karakter; mesaj başına en çok 5, konuşma başına en çok 50 CTA; görsel 250×250, masaüstü banner 300×250. Her dal tek ihtiyaca yanıt verir ve bir aksiyonla biter."
+    },
+    {
+     "value": "text_dynamic",
+     "label": "Metin reklamı (Text ad)",
+     "explanation": "Masaüstünde sağ sütunda kısa metin ve küçük görsel.",
+     "scenario": "Düşük maliyetli farkındalık ve yeniden hedefleme.",
+     "example": "Marka adı + kısa teklif.",
+     "ruleDetail": "Metin reklamı: görsel 100×100 (JPG / PNG, en çok 2 MB), başlık en çok 25, açıklama en çok 75 karakter, adres en çok 500 karakter; yalnız masaüstünde gösterilir."
+    },
+    {
+     "value": "spotlight",
+     "label": "Spotlight reklamı (dinamik)",
+     "explanation": "Üyenin profil fotoğrafı ve adıyla kişiselleştirilen masaüstü reklamı.",
+     "scenario": "Etkinlik ya da teklif için dikkat çekme.",
+     "example": "Kişiselleştirilmiş webinar davetiyesi.",
+     "ruleDetail": "Spotlight: açıklama en çok 70, başlık 50, şirket adı 25, CTA 18 karakter; logo en az 100×100, arka plan tam 300×250 (en çok 2 MB); yalnız masaüstü."
+    },
+    {
+     "value": "follower",
+     "label": "Takipçi reklamı (dinamik)",
+     "explanation": "Şirket sayfasına takipçi kazandıran masaüstü reklamı.",
+     "scenario": "Sayfa takipçisi büyütme.",
+     "example": "\"Sayfamızı takip edin\" reklamı.",
+     "ruleDetail": "Takipçi reklamı: açıklama en çok 70, başlık 50, şirket adı 25 karakter; logo en az 100×100; CTA Şirketi ziyaret et / İlanları gör / Şirket yaşamı; üçüncü taraf takibi yoktur."
+    },
+    {
+     "value": "thought_leader",
+     "label": "Thought Leader reklamı",
+     "explanation": "Bir çalışanın ya da kişinin herkese açık gönderisini izniyle tanıtma.",
+     "scenario": "Yöneticilerin ve uzmanların görüş gönderileri.",
+     "example": "Genel müdürün sektör yorumu.",
+     "ruleDetail": "Thought Leader reklamında gönderi sahibinin izni alınır, profilde tam ad görünür ve gönderi herkese açıktır; tek görsel, video ve dokümanda CTA düğmesi yoktur (adres metne yazılır); kutlama, anket, çoklu görsel ve yeniden paylaşılan gönderi tanıtılamaz; Brand awareness, Engagement (video için ayrıca Video views) hedeflerinde kullanılır."
+    },
+    {
+     "value": "article",
+     "label": "Makale ve bülten reklamı",
+     "explanation": "Şirket sayfasındaki makale ya da bülten tanıtımı.",
+     "scenario": "Uzun içerikle düşünce liderliği.",
+     "example": "Aylık sektör bülteni.",
+     "ruleDetail": "Makale / bülten reklamı Brand awareness, Engagement ve Lead generation hedeflerinde kullanılır; bülten makaleleri şu an lead generation reklam setlerinde kullanılamaz."
+    },
+    {
+     "value": "ctv",
+     "label": "Connected TV (yalnız ABD, Kanada, Birleşik Krallık)",
+     "explanation": "Akıllı TV'de video reklam; Türkiye hedeflenemez.",
+     "scenario": "Yalnız bu üç ülkeyi hedefleyen markalar.",
+     "example": "ABD pazarına marka filmi.",
+     "ruleDetail": "Connected TV yalnız ABD, Kanada ve Birleşik Krallık'ı hedefler, yalnız İngilizce, Brand awareness hedefi ve Maximum delivery teklifiyle; video 16:9 (1920×1080 ya da 1280×720), MP4 H.264, 6–90 sn, en çok 500 MB, ses -23 LUFS."
+    }
+   ],
+   "explanation": "LinkedIn'de kullanılacak reklam türlerini belirler. Her türün ölçü, dosya ve karakter sınırları seçeneğin kuralında yazılıdır. Reklam türü reklam seti yayına girdikten sonra değiştirilemez ve her tür her hedefte kullanılamaz.",
+   "rule": "LinkedIn reklam türleri: {labels}. Her tür, kullanılabildiği kampanya hedefinde ve aşağıdaki ölçü ve karakter sınırlarıyla hazırlanır; giriş metninin ilk cümlesi hedef kitlenin karar alanına dokunur."
+  },
+  "mk_li_events": {
+   "rule": "LinkedIn'de tanımlanacak dönüşümler: {labels}. Her dönüşüm Campaign Manager › Signals manager'da ayrı dönüşüm kuralı olarak açılır; olaya özel dönüşümler sitede yalnız işlem tamamlanınca ve çerez onayı verildiyse conversion_id ile gönderilir, kimlikler Hesap ve Etiket Kimlikleri'ndeki LinkedIn dönüşüm kimlikleri satırından alınır. Aynı olay hem Insight Tag hem Conversions API ile gönderiliyorsa her kaynak için ayrı dönüşüm kuralı açılır ve ikisinde aynı eventId kullanılır; LinkedIn aynı eventId'li olaylardan Insight Tag olayını sayar."
+  },
+  "mk_li_budget": {
+   "rule": "LinkedIn Ads aylık bütçesi {value} TL'dir. Tutar kampanya ve reklam setlerine günlük ya da toplam bütçe olarak dağıtılır (en düşük günlük bütçe 10 USD karşılığıdır; günlük bütçe bir günde iki katına kadar harcanabilir, aylık toplam izlenir); dağılım Bütçe Dağılımı kararıyla uyumlu tutulur ve harcama Tempo Kontrolü sıklığında izlenir."
+  }
+ },
+ "objFmt": {
+  "brand_awareness": [
+   "single_image",
+   "carousel",
+   "video",
+   "event",
+   "text_dynamic",
+   "spotlight",
+   "follower",
+   "document",
+   "article",
+   "thought_leader",
+   "conversation",
+   "ctv"
+  ],
+  "website_visits": [
+   "single_image",
+   "carousel",
+   "video",
+   "event",
+   "text_dynamic",
+   "spotlight",
+   "message",
+   "conversation",
+   "document"
+  ],
+  "engagement": [
+   "single_image",
+   "carousel",
+   "video",
+   "event",
+   "follower",
+   "document",
+   "article",
+   "thought_leader",
+   "conversation"
+  ],
+  "video_views": [
+   "video",
+   "thought_leader"
+  ],
+  "lead_generation": [
+   "single_image",
+   "carousel",
+   "video",
+   "event",
+   "message",
+   "conversation",
+   "document",
+   "article",
+   "lead_form"
+  ],
+  "website_conversions": [
+   "single_image",
+   "carousel",
+   "video",
+   "event",
+   "text_dynamic",
+   "message",
+   "spotlight",
+   "document",
+   "conversation"
+  ],
+  "job_applicants": [
+   "single_image",
+   "spotlight"
+  ],
+  "talent_leads": []
+ },
+ "textReplace": []
+}
