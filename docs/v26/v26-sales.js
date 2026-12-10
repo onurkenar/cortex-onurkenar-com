@@ -127,5 +127,22 @@ function warns(){let W=[],t="Satış İstihbaratı";
  if(tools.length&&has("modules_extra","crm")&&on("crm_lead_sources")&&!has("crm_lead_sources","import"))W.push({id:"crm_lead_sources",k:"Öneri",t,m:"Aday bulma aracı kullanılıyor ama CRM lead kaynaklarında toplu içe aktarma yok: araçtan gelen kayıtlar kaynak etiketiyle içe aktarılmalı."});
  return W}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(warns);
-window.SAL={prio,counts,playbookMd,researchPrompt,personalPrompt,importJson,warns,fname};
+/* 11.1.1 Satış Hedef Kitleleri ← 1.3.1 İş Modeli (+ Ek Modüller › pazar yeri): otomatik işaretleme.
+   Kitle hiç seçilmemişse ya da son otomatik seçimle aynıysa İş Modeli'ne göre yazılır (state.si_audAuto = son otomatik değer);
+   kullanıcı kitle ekler / çıkarırsa (boşaltmak dahil) si_audAuto=false olur: seçimi korunur, artık güncellenmez. */
+const AUD="si_audiences";
+const same=(x,y)=>Array.isArray(x)&&Array.isArray(y)&&x.length===y.length&&x.every(v=>y.includes(v));
+function audAuto(){let f=FI[AUD],bf=FI.business_model;if(!f||!bf||!shown(bf)||!state.business_model)return null;let v=[];
+ [].concat(f.recommend||[]).forEach(rc=>{let g=FI[rc.field];if(!g||!shown(g))return;let src=state[rc.field];[].concat(src==null?[]:src).forEach(x=>(rc.map[x]||[]).forEach(y=>v.includes(y)||v.push(y)))});
+ let ord=(f.options||[]).map(o=>o.value);return v.sort((a,b)=>ord.indexOf(a)-ord.indexOf(b))}
+function audSync(){let a=audAuto();if(!a||!a.length)return false;let cur=state[AUD],m=state.si_audAuto,empty=cur==null||(Array.isArray(cur)&&!cur.length);
+ if((empty&&m===undefined)||(m!==undefined&&same(cur,m))){let ch=!same(cur,a);if(ch)state[AUD]=a.slice();if(!same(m,a))state.si_audAuto=a.slice();if(ch&&typeof faAuto==="function")try{faAuto(AUD)}catch(e){}return ch}
+ if(Array.isArray(m)&&!same(cur,m))state.si_audAuto=false;return false}
+const audOn=()=>Array.isArray(state.si_audAuto)&&same(state[AUD],state.si_audAuto);
+if(typeof ocSync==="function"){const _os=ocSync;ocSync=function(){let r=_os.apply(this,arguments);try{audSync()}catch(e){console.error("Satış hedef kitlesi",e)}return r}}
+const _one=one;one=function(f){let h=_one.apply(this,arguments);if(!f||f.id!==AUD||!audOn())return h;let bf=FI.business_model,num=typeof window.fieldNum==="function"?window.fieldNum("business_model"):"",
+ bl=bf?lab("business_model",state.business_model):"",mp=has("modules_extra","marketplace")?" ve Ek Modüller'deki pazar yeri seçimi":"";
+ let note=`<p class="salAuto">✓ ${E((num?num+" ":"")+(bf?bf.label:"İş Modeli"))} kararından (${E(bl)})${E(mp)} otomatik işaretlendi. İş Modeli değişirse bu seçim de güncellenir; burada kitle ekler ya da çıkarırsanız seçiminiz korunur. <button type="button" class="linkBtn" data-v26="view" onclick="goToField('${bf?bf.section:""}','business_model')">İş Modeli'ne git →</button></p>`;
+ let i=h.indexOf('<div class="options"');return i<0?h:h.slice(0,i)+note+h.slice(i)};
+window.SAL={audAuto,audSync,prio,counts,playbookMd,researchPrompt,personalPrompt,importJson,warns,fname};
 })();
