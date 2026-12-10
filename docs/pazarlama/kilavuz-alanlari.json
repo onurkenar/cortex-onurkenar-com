@@ -824,6 +824,62 @@
      }
     ]
    }
+  },
+  {
+   "id": "mk_prospect",
+   "name": "B2B Aday Bulma ve Satış İstihbaratı",
+   "en": "B2B Prospecting & Sales Intelligence",
+   "desc": "Satış ekibinin potansiyel kurumsal müşterileri ve karar vericileri hangi veri araçlarıyla bulacağını (Apollo.io, ZoomInfo, Lusha, Cognism, Kaspr, Seamless.AI, Hunter.io, LinkedIn Sales Navigator, Crunchbase) ve bu araçlardan gelen kişi verisiyle soğuk e-posta, arama ve mesajın hangi KVKK ve ticari ileti kurallarıyla yapılacağını belirler",
+   "group": "Kanallar",
+   "icon": "◎",
+   "after": "mk_events",
+   "guide": {
+    "purpose": "Bu bölüm, B2B satışta aday (prospect) listesinin nereden ve nasıl oluşturulacağını ve bu listeyle yapılacak ilk temasın kurallarını belirler. Aday bulma araçları şirketleri ve çalışanlarını ad, unvan, iş e-postası ve telefonla listeler; bu bilgiler aday firmanın çalışanına ait olduğu için KVKK kapsamında kişisel veridir ve ilgili kişiden değil üçüncü taraf bir veri tabanından elde edilmiştir. Kişisel Verileri Koruma Kurumu 21 Temmuz 2026 tarihli duyurusunda üçüncü kişilerden elde edilen iletişim bilgilerinin pazarlamada kullanılmasının tek başına hukuki dayanak sağlamadığını, aydınlatmanın en geç ilk iletişimde yapılması gerektiğini ve ret cevabı vermemek gibi davranışların açık rıza sayılmadığını hatırlatmıştır.",
+    "criteria": [
+     "Hangi aracın verisi hedef pazarı kapsıyor? Araçların çoğu ABD ve Avrupa verisinde güçlüdür; Türkiye'deki hedef firmalar için kapsama, araç denenerek kendi hedef listenizle ölçülmelidir.",
+     "Aday listesiyle ilk temas hangi kanaldan yapılacak (e-posta, telefon, LinkedIn mesajı) ve her kanal için aydınlatma ve ret yolu nasıl sağlanacak?",
+     "Alıcı tacir ya da esnaf mı? Ticari elektronik iletide tacir ve esnafa önceden onay aranmaz ama ret hakkını kullanan alıcıya gönderilemez; adresler gönderimden önce İYS'ye kaydedilir ve ret durumu İYS'den kontrol edilir. Kurumsal adreslerin hangi durumda tacir adresi sayılacağı hukuk birimiyle belirlenmelidir.",
+     "Araçlardan gelen veri CRM'e hangi kaynak etiketiyle girecek, yanıt vermeyen adaylar ne kadar süre saklanacak?"
+    ],
+    "pitfalls": [
+     "Araçtan alınan listeyi “herkese açık veri” sayıp aydınlatmasız e-posta göndermek: veri ilgili kişiden alınmadığı için aydınlatma en geç ilk iletişimde yapılır (Aydınlatma Tebliği m. 6).",
+     "LinkedIn'de profil kazıyan ya da mesaj ve bağlantı isteğini otomatikleştiren eklentiler kullanmak: LinkedIn Kullanıcı Sözleşmesi bunları yasaklar, Sales Navigator hesapları kazıma tespitinde askıya alınır.",
+     "Soğuk e-postayı ana alan adından ve sınırsız hızla göndermek: şikâyet ve geri dönme oranı ana alan adının teslim edilebilirliğini bozar.",
+     "Araçların kişi verisini yurt dışında tuttuğunu ve bunun yurt dışı aktarım (KVKK m. 9) olduğunu gözden kaçırmak."
+    ],
+    "resources": [
+     {
+      "title": "KVKK — Üçüncü Kişilerden Elde Edilen Kişisel Verilerin Reklam ve Pazarlama Amaçlı Kullanılmasına İlişkin Kamuoyu Duyurusu (21.07.2026)",
+      "url": "https://www.kvkk.gov.tr/Icerik/8830/ucuncu-kisilerden-elde-edilen-kisisel-verilerin-reklam-ve-pazarlama-amacli-kullanilmasina-iliskin-kamuoyu-duyurusu",
+      "note": "Üçüncü kişiden alınan iletişim bilgisi pazarlamada tek başına hukuki dayanak değildir; aydınlatma en geç ilk iletişimde; zımni davranış açık rıza sayılmaz."
+     },
+     {
+      "title": "KVKK — Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ",
+      "url": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig",
+      "note": "Madde 6: kişisel veri ilgili kişiden elde edilmiyorsa aydınlatmanın zamanı (makul süre, ilk iletişim, ilk aktarım)."
+     },
+     {
+      "title": "Ticaret Bakanlığı — Ticari Elektronik İletiler",
+      "url": "https://ticaret.gov.tr/ic-ticaret/ticari-elektronik-iletiler/genel-bilgiler",
+      "note": "Onay, tacir ve esnaf istisnası, ret hakkı ve İYS."
+     },
+     {
+      "title": "LinkedIn — Prohibited software and extensions",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1341387",
+      "note": "Kazıma ve otomasyon yapan üçüncü taraf eklenti ve botlar yasaktır."
+     },
+     {
+      "title": "LinkedIn — User Agreement",
+      "url": "https://www.linkedin.com/legal/user-agreement",
+      "note": "Kazıma, profil kopyalama ve otomatik mesaj / bağlantı yasağı."
+     },
+     {
+      "title": "Apollo.io — Pricing",
+      "url": "https://www.apollo.io/pricing",
+      "note": "Ücretsiz ve ücretli planlar, kredi sınırları (kredi bir kişinin iletişim bilgisini açmakta harcanır)."
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -10491,6 +10547,160 @@
    ]
   },
   {
+   "id": "oc_b2bdirs",
+   "section": "oc_accounts",
+   "after": "oc_tutoring",
+   "label": "B2B Firma Dizini ve Değerlendirme Profilleri",
+   "en": "B2B Directory and Review Profiles",
+   "type": "accounts",
+   "placeholder": "Satır başına Ad | URL — örn. B2B dizin | https://…",
+   "otherLabel": "Diğer B2B dizin ve değerlendirme platformları",
+   "explanation": "Firmanın B2B hizmet sağlayıcısı (yazılım geliştirme, web tasarım, mobil uygulama, dijital pazarlama, ajans) ya da yazılım ürünü olarak listelendiği firma dizini ve müşteri değerlendirme platformlarındaki profil adreslerini ayrı kutulara girersiniz. Hizmet firmaları için: GoodFirms, Clutch, DesignRush, Sortlist; yazılım ürünleri için: G2, Capterra (GoodFirms yazılım ürünlerini de listeler). Platformların hepsinde ücretsiz profil var, görünürlük ücretli planlarla artıyor (platformların kendi sayfaları, 2026-12-09/10): GoodFirms — ücretsiz listeleme başvurusu araştırma ekibinin dört adımlı incelemesinden geçer (sitede kabul oranı %23), PRO aylık 49 ABD doları (yıllık faturalandırma), Sponsor planları teklifle ve sıralamada öncelikli; Clutch — ücretsiz profil yalnız B2B hizmet veren ve etkin web sitesi olan firmalara açılır, değerlendirmeleri Clutch analistleri müşteriyle görüşerek yazar, Clutch Verified rozeti ücretli, sponsorluk sıralama puanını değil varsayılan yerleşimi etkiler; DesignRush — ücretsiz temel ajans profili doğrulamadan sonra yayımlanır, Verified profil ve sponsorluk ücretli; Sortlist — ücretsiz profil (çalışmalar, değerlendirmeler, dizinlerde yer), müşteri talepleri ve fırsatlar ücretli Sortlist+ üyeliğinde; G2 — yazılım profili ücretsiz sahiplenilir, değerlendirme teşviki en çok 100 ABD doları ve “teşvikli” olarak etiketlenir, yalnız olumlu değerlendirmeye bağlı teşvik yasak; Capterra (Gartner Digital Markets) — ödeme yapmayan yazılımlar da listelenir, sponsorlu profiller tıklama başı ücretlidir, satıcı, çalışanları ve maddi çıkarı olanlar değerlendirme yazamaz. Ortak kural: değerlendirme yazdırmak ya da kaldırtmak için ödeme, çalışanın kendi firmasını ya da rakibini değerlendirmesi ve yalnız olumlu değerlendirme istemek yasaktır. Fiyat ve plan adları değişir; abonelikten önce platformun güncel sayfasından kontrol edin. Listede olmayan platformlar “Diğer B2B dizin ve değerlendirme platformları” kutusuna “Ad | adres” olarak yazılır. Firma B2B hizmet ya da yazılım satmıyorsa alan boş bırakılır.",
+   "rule": "Firmanın B2B dizin ve değerlendirme platformu profilleri: {value}. Sitedeki “Değerlendirmelerimiz / Bizi değerlendirin” bağlantıları ve platform rozetleri yalnız bu adresleri kullanır; bağlantılar yeni sekmede ve rel=\"noopener\" ile açılır. Profildeki firma adı, kuruluş yılı, adres, hizmetler, fiyat aralığı, ekip büyüklüğü ve portfolyo Ortak Bilgiler ve siteyle tutarlı tutulur; portfolyoda müşteri işi yalnız Referanslar'daki izin kaydıyla gösterilir. Değerlendirme yalnız gerçek müşterilerden, platformun değerlendirme kurallarına uygun biçimde ve yalnız olumlu olanlar seçilmeden istenir; teşvik yalnız platformun izin verdiği biçimde ve platform üzerinden verilir; değerlendirme yazdırmak ya da kaldırtmak için ödeme, çalışan ya da yakın çevre adına değerlendirme ve rakip hakkında değerlendirme yapılmaz. Sitede platform puanı, değerlendirme sayısı ya da “Top / Leader” rozeti yalnız güncel ve kaynağı (platform adı, bağlantı, tarih) belirtilerek gösterilir; sponsorlu (ücretli) sıralama ödül ya da bağımsız derece gibi sunulmaz. Platform puanı sitenin kendi yapısal verisinde AggregateRating olarak işaretlenmez. Listede olmayan platform profili firma adına anılmaz.",
+   "scenario": "Firma yazılım geliştirme, web tasarım, mobil uygulama, dijital pazarlama ya da başka bir B2B hizmet veya yazılım ürünü satıyorsa ve alıcıların sağlayıcı araştırdığı GoodFirms, Clutch, DesignRush, Sortlist, G2, Capterra gibi platformlarda profil açtıysa (ya da açacaksa) doldurulur; sitedeki değerlendirme bağlantıları, rozetler ve teklif dosyalarındaki “bağımsız değerlendirmelerimiz” bağlantıları buradan alınır.",
+   "example": "Bir yazılım ajansı GoodFirms ve Clutch profillerini, ayrıca sattığı yazılımın G2 ve Capterra sayfalarını yazar; sitenin “Müşterilerimiz ne diyor” bölümündeki “Clutch'taki değerlendirmeleri gör” bağlantısı ve yazılımın ürün sayfasındaki “G2 değerlendirmeleri” bağlantısı bu adreslere gider, proje teslim e-postasında müşteriden Clutch değerlendirmesi istenir.",
+   "agents": [
+    "poz:pazarlama:product_solution_marketing/musteri-pazarlamasi-yoneticisi/musteri-referans-programlari-uzmani",
+    "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi"
+   ],
+   "accounts": [
+    {
+     "k": "goodfirms",
+     "label": "GoodFirms",
+     "ph": "https://www.goodfirms.co/company/… (yazılım için /software/…)",
+     "hosts": [
+      "goodfirms.co"
+     ]
+    },
+    {
+     "k": "clutch",
+     "label": "Clutch",
+     "ph": "https://clutch.co/profile/…",
+     "hosts": [
+      "clutch.co"
+     ]
+    },
+    {
+     "k": "designrush",
+     "label": "DesignRush",
+     "ph": "https://www.designrush.com/agency/profile/…",
+     "hosts": [
+      "designrush.com"
+     ]
+    },
+    {
+     "k": "sortlist",
+     "label": "Sortlist",
+     "ph": "https://www.sortlist.com/agency/…",
+     "hosts": [
+      "sortlist.com",
+      "sortlist.co.uk",
+      "sortlist.fr",
+      "sortlist.be",
+      "sortlist.nl",
+      "sortlist.de",
+      "sortlist.es",
+      "sortlist.it"
+     ]
+    },
+    {
+     "k": "g2",
+     "label": "G2 (yazılım)",
+     "ph": "https://www.g2.com/products/…/reviews",
+     "hosts": [
+      "g2.com"
+     ]
+    },
+    {
+     "k": "capterra",
+     "label": "Capterra (yazılım)",
+     "ph": "https://www.capterra.com/p/…",
+     "hosts": [
+      "capterra.com",
+      "capterra.co.uk",
+      "capterra.ca",
+      "capterra.com.au",
+      "capterra.in",
+      "capterra.de",
+      "capterra.fr",
+      "capterra.es",
+      "capterra.it",
+      "capterra.nl",
+      "capterra.com.br",
+      "capterra.mx"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oc_companydbs",
+   "section": "oc_accounts",
+   "after": "oc_b2bdirs",
+   "label": "Şirket Veri Tabanı Profilleri",
+   "en": "Company Database Profiles",
+   "type": "accounts",
+   "placeholder": "Satır başına Ad | URL — örn. Şirket veri tabanı | https://…",
+   "otherLabel": "Diğer şirket veri tabanları",
+   "explanation": "Firmanın yatırımcıların, iş ortaklarının, gazetecilerin ve satış araçlarının şirket bilgisini okuduğu veri tabanlarındaki profil adreslerini ayrı kutulara girersiniz (platformların kendi sayfaları, 2026-12-10): Crunchbase — şirket, kurucu, yatırım turu, yatırımcı, satın alma ve haber verisi; ücretsiz hesapla (sosyal hesapla doğrulamadan sonra) şirket profili oluşturulur ya da düzenlenir, gelişmiş arama ve listeler ücretli; PitchBook — yatırımcılara yönelik özel piyasa (girişim sermayesi, özel sermaye, birleşme-satın alma) verisi; firmanın profilini güncellemek ücretsizdir (“Update this profile”, e-postayla doğrulama kodu, inceleme 2–4 iş günü), platforma erişim abonelikle; Dealroom — girişim, büyüme şirketi ve yatırımcı verisi; kurucular profili ücretsiz sahiplenip düzeltme gönderir, e-posta alan adı şirketin web sitesiyle aynı olmalıdır, düzeltmeler elle doğrulanır; Wellfound (eski AngelList Talent) — girişimlerin işe alım platformu; şirket sayfası çalışanlar tarafından kendiliğinden oluşmuş olabilir, sayfadaki iletişim bağlantısıyla sahiplenilir; startups.watch — Türkiye ve MENA girişim ve yatırım veri platformu; Owler — şirket profili, rakip ve tahmini gelir / çalışan bilgisi (tahmindir; profili düzenleme yolu doğrulanamadı). Bu profiller aday bulma araçlarının (Apollo.io, ZoomInfo) ve yapay zekâ asistanlarının şirket hakkında okuduğu kaynaklardır; doğru ve güncel tutulmaları firmanın nasıl tanındığını etkiler. Aday bulma araçlarının kullanımı Pazarlama › Kanallar › B2B Aday Bulma ve Satış İstihbaratı'nda belirlenir. Listede olmayan veri tabanları “Diğer şirket veri tabanları” kutusuna “Ad | adres” olarak yazılır.",
+   "rule": "Firmanın şirket veri tabanı profilleri: {value}. Profillerdeki ticari unvan, marka adı, kuruluş yılı, merkez adresi, sektör, çalışan aralığı, web sitesi, sosyal hesaplar ve kurucu / yönetici bilgileri Ortak Bilgiler ve siteyle tutarlı tutulur; değişiklik olunca bütün profiller aynı ay güncellenir ve profiller yılda bir gözden geçirilir. Yatırım, değerleme ve gelir bilgisi yalnız yönetimin kamuya açıklanmasını onayladığı ölçüde girilir. Kurucu ve çalışanların kişisel profilleri yalnız kişinin onayıyla bağlanır. Sahiplenilmiş ve bilgileri doğrulanmış profiller Varlık Kimliği Bağlantıları'nda (sameAs) kullanılabilir; sahiplenilmemiş ya da yanlış bilgili profil sameAs'e yazılmaz. Listede olmayan profil firma adına anılmaz.",
+   "scenario": "Firma yatırım arıyor, yatırım almış ya da kurumsal müşterilere satış yapıyorsa ve şirket bilgisi Crunchbase, PitchBook, Dealroom gibi veri tabanlarında görünüyorsa doldurulur; profillerin sahiplenilip doğru tutulması için takip listesidir.",
+   "example": "Bir girişim Crunchbase ve Dealroom profillerini sahiplenip son yatırım turunu ve çalışan aralığını günceller; sitenin “Hakkımızda” sayfasının yapısal verisinde bu iki profil sameAs olarak yer alır.",
+   "agents": [
+    "poz:finans:03.08",
+    "poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi"
+   ],
+   "accounts": [
+    {
+     "k": "crunchbase",
+     "label": "Crunchbase",
+     "ph": "https://www.crunchbase.com/organization/…",
+     "hosts": [
+      "crunchbase.com"
+     ]
+    },
+    {
+     "k": "pitchbook",
+     "label": "PitchBook",
+     "ph": "https://pitchbook.com/profiles/company/…",
+     "hosts": [
+      "pitchbook.com"
+     ]
+    },
+    {
+     "k": "dealroom",
+     "label": "Dealroom",
+     "ph": "https://app.dealroom.co/companies/…",
+     "hosts": [
+      "dealroom.co"
+     ]
+    },
+    {
+     "k": "wellfound",
+     "label": "Wellfound (eski AngelList Talent)",
+     "ph": "https://wellfound.com/company/…",
+     "hosts": [
+      "wellfound.com"
+     ]
+    },
+    {
+     "k": "startupswatch",
+     "label": "startups.watch",
+     "ph": "https://startups.watch/…",
+     "hosts": [
+      "startups.watch"
+     ]
+    },
+    {
+     "k": "owler",
+     "label": "Owler",
+     "ph": "https://www.owler.com/company/…",
+     "hosts": [
+      "owler.com"
+     ]
+    }
+   ]
+  },
+  {
    "id": "mk_tt_shop",
    "section": "mk_tt",
    "after": "mk_tt_budget",
@@ -12418,6 +12628,373 @@
      "scenario": "Bütün danışman ve ofisler.",
      "example": "Daire satılınca danışman aynı gün ilanı “Yayından Kaldır” ile pasife alır.",
      "ruleDetail": "Satılan, kiralanan ya da yetkisi biten taşınmazın ilanı en geç üç gün içinde yayından kaldırılır; haftalık kontrolde portföyde olmayan taşınmazların ilanı kalmadığı doğrulanır."
+    }
+   ]
+  },
+  {
+   "id": "mk_prospect_tools",
+   "section": "mk_prospect",
+   "label": "Aday Bulma ve Satış İstihbaratı Araçları",
+   "en": "Prospecting & Sales Intelligence Tools",
+   "type": "multiselect",
+   "agents": [
+    "poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi",
+    "poz:satis:08.03/ic-satis/satis-gelistirme-temsilcisi"
+   ],
+   "explanation": "Satış ekibinin potansiyel kurumsal müşterileri ve karar vericileri bulmak, iletişim bilgilerini açmak ve doğrulamak için kullanacağı araçları belirler. Bu araçlar aday firmanın çalışanlarına ait ad, unvan, iş e-postası ve telefonu üçüncü taraf veri tabanından verir; bu bilgiler KVKK kapsamında kişisel veridir ve kullanım kuralları bir sonraki kararda (Aday Verisi ve Soğuk Erişim Kuralları) belirlenir. Fiyat, kredi ve kapsama araçların kendi sayfalarında değişir; her aracı kendi hedef listenizle deneyerek seçin. Firmanın kendi Crunchbase, PitchBook, Dealroom profilleri Ortak Bilgiler › Dijital Hesaplar › Şirket Veri Tabanı Profilleri'nde girilir.",
+   "rule": "Aday bulma ve satış istihbaratı araçları: {labels}. Araç hesapları kurumsal e-posta adresiyle açılır ve kullanıcı başına yetkilendirilir; araçlardan alınan kişi verisi kişisel veridir, yalnız Aday Verisi ve Soğuk Erişim Kuralları'na göre kullanılır ve CRM'e kaynak araç ile tarih etiketiyle yazılır. Bu araçlar veri işleyen ya da ayrı veri sorumlusu olarak Üçüncü Taraf Hizmet ve Veri İşleyen Kaydı'na (bölge, yurt dışı aktarım dayanağı) eklenir.",
+   "scenario": "Firma kurumsal müşterilere satış yapıyor ve satış ekibi gelen talepleri beklemekle kalmayıp hedef firmalara kendisi ulaşacaksa (outbound) seçilir; yalnız gelen taleplerle çalışılacaksa “Kullanılmayacak”.",
+   "example": "Bir yazılım firması hedef firmaları Crunchbase'ten, karar vericileri Apollo.io'dan bulur, e-posta adreslerini Hunter.io ile doğrular ve ilk teması LinkedIn Sales Navigator'dan kişisel mesajla yapar.",
+   "options": [
+    {
+     "value": "apollo",
+     "label": "Apollo.io",
+     "explanation": "B2B kişi ve şirket veri tabanı ile satış iletişimini tek araçta toplar: unvan, sektör, şirket büyüklüğü, konum ve teknoloji süzgeçleriyle karar verici bulur, iş e-postası ve telefonu açar (her açma kredi harcar), e-posta dizileri (sequence) ve arama ile temas kurar, CRM'e (Salesforce, HubSpot) aktarır. Ücretsiz planda yıllık sınırlı kredi ve az sayıda dizi vardır (apollo.io, 2026-12-10).",
+     "scenario": "Küçük ya da orta ölçekli satış ekibi aday bulma ve ilk e-posta temasını tek araçla yapacaksa.",
+     "example": "Satış geliştirme temsilcisi “İstanbul'daki 50–200 çalışanlı lojistik firmalarının operasyon müdürleri” listesini çıkarır, iş e-postalarını doğrular ve üç adımlı tanıtım dizisine ekler.",
+     "ruleDetail": "Apollo.io'dan alınan kişiler CRM'e “Kaynak: Apollo.io” ve tarih etiketiyle yazılır; dizilerdeki ilk e-posta aydınlatma bağlantısı ve ret yolu içerir; kredi harcaması ve dışa aktarma yetkili rollerle sınırlanır.",
+     "links": [
+      {
+       "name": "apollo.io",
+       "url": "https://www.apollo.io/"
+      }
+     ]
+    },
+    {
+     "value": "zoominfo",
+     "label": "ZoomInfo",
+     "explanation": "Kurumsal ölçekte geniş B2B şirket ve kişi verisi, satın alma niyeti sinyalleri, organizasyon şemaları ve iş akışı araçları sunar; orta ve büyük satış / pazarlama ekiplerine yöneliktir, yıllık sözleşmeyle satılır.",
+     "scenario": "Hedef hesap bazlı (ABM) çalışan, çok kişilik satış ekibi geniş veri ve niyet sinyali istiyorsa.",
+     "example": "Kurumsal satış ekibi, son 30 günde “veri ambarı” konusunu araştıran hedef firmaları niyet sinyaliyle bulup hesap sahiplerine dağıtır.",
+     "ruleDetail": "ZoomInfo verisi yalnız hedef hesap listesindeki firmalar için açılır; niyet sinyali satış önceliğinde kullanılır, kişiye hitap eden mesajda “sizi izledik” izlenimi verilmez.",
+     "links": [
+      {
+       "name": "zoominfo.com",
+       "url": "https://www.zoominfo.com/"
+      }
+     ]
+    },
+    {
+     "value": "lusha",
+     "label": "Lusha",
+     "explanation": "Tarayıcı eklentisi ve web uygulamasıyla bir kişinin ya da şirketin iş iletişim bilgisini (e-posta, telefon) gösterir; kendi kendine kullanılan, ücretsiz katmanı olan bir iletişim bilgisi bulma aracıdır.",
+     "scenario": "Tek tek görüşme hazırlığında hızlıca iletişim bilgisi bulmak gerekiyorsa.",
+     "example": "Satış temsilcisi toplantıdan önce firmanın satın alma müdürünün iş telefonunu bulur.",
+     "ruleDetail": "Lusha ile bulunan iletişim bilgisi yalnız iş amaçlı tek tek temas için kullanılır; toplu liste olarak dışa aktarılmaz.",
+     "links": [
+      {
+       "name": "lusha.com",
+       "url": "https://www.lusha.com/"
+      }
+     ]
+    },
+    {
+     "value": "cognism",
+     "label": "Cognism",
+     "explanation": "Avrupa odaklı B2B kişi ve şirket verisi sunar; GDPR uyumunu ve Avrupa'daki cep telefonu verisini öne çıkarır; satın alma niyeti sinyali de vardır.",
+     "scenario": "Hedef pazar ağırlıklı olarak Avrupa ise ve telefonla temas planlanıyorsa.",
+     "example": "Almanya ve Hollanda'ya açılan bir yazılım firması bu ülkelerdeki BT yöneticilerinin listesini oluşturur.",
+     "ruleDetail": "Cognism verisiyle aranan kişilerin ülkesine göre arama yasakları (ülke düzeyindeki “aranmak istemiyorum” listeleri) kontrol edilir; Avrupa'daki kişiler için GDPR bilgilendirmesi yapılır.",
+     "links": [
+      {
+       "name": "cognism.com",
+       "url": "https://www.cognism.com/"
+      }
+     ]
+    },
+    {
+     "value": "kaspr",
+     "label": "Kaspr",
+     "explanation": "LinkedIn profilini açarken o kişinin iş e-postasını ve telefonunu gösteren tarayıcı eklentisidir; Avrupa verisinde güçlüdür ve Cognism'e aittir.",
+     "scenario": "Avrupa'da LinkedIn üzerinden tek tek aday incelenirken iletişim bilgisi gerekiyorsa.",
+     "example": "Satış temsilcisi LinkedIn'de bulduğu Fransız bir operasyon müdürünün iş e-postasını eklentiyle görür.",
+     "ruleDetail": "Kaspr yalnız tek tek kullanılır; LinkedIn'in yasakladığı toplu kazıma ve otomasyon için kullanılmaz (LinkedIn üçüncü taraf eklentileri yasaklar; hesap riski kabul edilmeden kurulmaz).",
+     "links": [
+      {
+       "name": "kaspr.io",
+       "url": "https://www.kaspr.io/"
+      }
+     ]
+    },
+    {
+     "value": "seamless",
+     "label": "Seamless.AI",
+     "explanation": "Gerçek zamanlı arama yaparak kişilerin iş e-postasını ve telefonunu bulur; verisi ABD ağırlıklıdır.",
+     "scenario": "Hedef pazar ABD ise ve hacimli aday listesi gerekiyorsa.",
+     "example": "ABD'ye satış yapan bir SaaS firması belirli unvanlardaki kişilerin listesini çıkarır.",
+     "ruleDetail": "Seamless.AI sonuçları gönderimden önce e-posta doğrulamasından geçirilir; doğrulanmayan adrese gönderim yapılmaz.",
+     "links": [
+      {
+       "name": "seamless.ai",
+       "url": "https://seamless.ai/"
+      }
+     ]
+    },
+    {
+     "value": "hunter",
+     "label": "Hunter.io",
+     "explanation": "Bir alan adındaki herkese açık iş e-posta adreslerini ve adres kalıbını (ad.soyad@…) bulur, e-posta adresinin geçerli olup olmadığını doğrular; tam satış istihbaratı aracı değildir.",
+     "scenario": "Hedef firmalar belli ve yalnız doğru e-posta adresi gerekiyorsa ya da listedeki adresler doğrulanacaksa.",
+     "example": "Satış temsilcisi on hedef firmanın e-posta kalıbını bulur ve CRM'deki eski adresleri doğrular.",
+     "ruleDetail": "Hunter.io ile tahmin edilen adresler doğrulanmadan gönderime alınmaz; doğrulama sonucu ve tarihi CRM'e yazılır.",
+     "links": [
+      {
+       "name": "hunter.io",
+       "url": "https://hunter.io/"
+      }
+     ]
+    },
+    {
+     "value": "sales_navigator",
+     "label": "LinkedIn Sales Navigator",
+     "explanation": "LinkedIn'in kendi satış aracıdır: gelişmiş kişi ve şirket araması, kayıtlı aday ve hesap listeleri, iş değişikliği uyarıları ve InMail mesajı sunar; iletişim bilgisi (e-posta, telefon) vermez.",
+     "scenario": "Karar vericiler LinkedIn'de aktifse ve ilk temas LinkedIn mesajıyla yapılacaksa.",
+     "example": "Satış temsilcisi hedef hesaplardaki yeni atanan satın alma müdürlerini uyarıyla görür ve kişisel bir InMail gönderir.",
+     "ruleDetail": "Sales Navigator'dan veri kazıma, profil kopyalama ve mesaj / bağlantı isteğini otomatikleştiren araç kullanılmaz (LinkedIn Kullanıcı Sözleşmesi ve Hizmet Koşulları); yalnız LinkedIn'in onaylı CRM entegrasyonları kullanılır.",
+     "links": [
+      {
+       "name": "LinkedIn Sales Navigator",
+       "url": "https://business.linkedin.com/sell/sales-navigator"
+      }
+     ]
+    },
+    {
+     "value": "crunchbase",
+     "label": "Crunchbase (ücretli arama)",
+     "explanation": "Şirket, yatırım turu, satın alma ve büyüme sinyalleriyle hedef firma listesi oluşturmaya yarar (ör. son 6 ayda yatırım alan girişimler); asıl işlevi şirket verisidir, kişi iletişim bilgisi değil.",
+     "scenario": "Yatırım alan ya da büyüyen şirketlere satış yapılacaksa hedef hesap listesi için.",
+     "example": "Bir yazılım ajansı son çeyrekte A serisi yatırım alan fintech girişimlerinin listesini çıkarır, karar vericileri başka araçla bulur.",
+     "ruleDetail": "Crunchbase verisi hedef hesap seçiminde kullanılır; şirket verisinin tarihi kaydedilir, yatırım bilgisi mesajda kaynağı belirtilmeden kişisel ilgi gibi sunulmaz.",
+     "links": [
+      {
+       "name": "crunchbase.com",
+       "url": "https://www.crunchbase.com/"
+      }
+     ]
+    },
+    {
+     "value": "none",
+     "label": "Kullanılmayacak",
+     "exclusive": true,
+     "explanation": "Aday bulma aracı kullanılmaz; satış yalnız gelen talepler, referanslar ve etkinliklerle yürür.",
+     "scenario": "B2C satış yapılıyorsa ya da satış ekibi dışa dönük aday araması yapmayacaksa.",
+     "example": "Bir e-ticaret sitesi müşteri kazanımını yalnız reklam ve içerikle yapar.",
+     "ruleDetail": "Satış ekibi üçüncü taraf aday veri tabanı ya da satın alınmış liste kullanmaz; CRM'e yalnız ilgili kişinin kendisinin verdiği ya da yazılı izinle aktarılan kayıtlar girer."
+    }
+   ]
+  },
+  {
+   "id": "mk_prospect_rules",
+   "section": "mk_prospect",
+   "after": "mk_prospect_tools",
+   "label": "Aday Verisi ve Soğuk Erişim Kuralları",
+   "en": "Prospect Data & Cold Outreach Rules",
+   "type": "multiselect",
+   "agents": [
+    "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani",
+    "poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi"
+   ],
+   "showIf": [
+    {
+     "field": "mk_prospect_tools",
+     "in": [
+      "apollo",
+      "zoominfo",
+      "lusha",
+      "cognism",
+      "kaspr",
+      "seamless",
+      "hunter",
+      "sales_navigator",
+      "crunchbase"
+     ]
+    }
+   ],
+   "explanation": "Aday bulma araçlarından gelen kişi verisinin nasıl işleneceğini ve soğuk e-posta, arama ve mesajın hangi kurallarla yapılacağını belirler. Dayanaklar: KVKK m. 5, 9, 10; Aydınlatma Tebliği m. 6 (veri ilgili kişiden alınmıyorsa aydınlatma en geç ilk iletişimde); Kişisel Verileri Koruma Kurumu'nun 21 Temmuz 2026 tarihli duyurusu (üçüncü kişiden alınan iletişim bilgisi pazarlamada tek başına hukuki dayanak değildir, ret vermemek açık rıza sayılmaz); 6563 sayılı Kanun ve Ticari İletişim Yönetmeliği (tacir ve esnafa önceden onay aranmaz, İYS kaydı ve ret kontrolü zorunlu). Hukuki yorum gerektiren konular hukuk biriminin teyidiyle uygulanır.",
+   "rule": "Aday verisi ve soğuk erişim kuralları: {labels}.",
+   "scenario": "Aday bulma aracı seçildiyse bu araçlardan gelen verinin ve ilk temasın kuralları seçilir.",
+   "example": "Satış ekibi Apollo.io ile bulduğu adaylara ilk e-postada kaynağı ve aydınlatma bağlantısını yazar, adresleri İYS'den kontrol eder, ret verenleri bütün araçlarda bastırır ve yanıt vermeyenleri 6 ay sonra siler.",
+   "recommend": [
+    {
+     "field": "mk_prospect_tools",
+     "map": {
+      "apollo": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source",
+       "deliverability",
+       "export_control"
+      ],
+      "zoominfo": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source",
+       "deliverability",
+       "export_control"
+      ],
+      "lusha": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source",
+       "deliverability"
+      ],
+      "cognism": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source",
+       "deliverability",
+       "export_control"
+      ],
+      "kaspr": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source",
+       "deliverability",
+       "no_automation"
+      ],
+      "seamless": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source",
+       "deliverability",
+       "export_control"
+      ],
+      "hunter": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source",
+       "deliverability"
+      ],
+      "sales_navigator": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source",
+       "no_automation"
+      ],
+      "crunchbase": [
+       "notice",
+       "legal_basis",
+       "commercial_msg",
+       "opt_out",
+       "minimize",
+       "transfer",
+       "crm_source"
+      ]
+     }
+    }
+   ],
+   "options": [
+    {
+     "value": "notice",
+     "label": "İlk temasta aydınlatma",
+     "explanation": "Veri ilgili kişiden alınmadığı için aydınlatma en geç ilk iletişimde yapılır (Aydınlatma Tebliği m. 6): ilk e-postada ve ilk aramanın başında veri sorumlusunun kimliği, verinin hangi kaynaktan alındığı, amaç, hukuki sebep ve haklar anlatılır ya da aydınlatma metnine bağlantı verilir.",
+     "scenario": "Aday araçlarından gelen her listeyle temas kurulacaksa — her zaman.",
+     "example": "İlk e-postanın altında: “İletişim bilgilerinize Apollo.io üzerinden ulaştık; nasıl işlediğimizi buradan okuyabilirsiniz.”",
+     "ruleDetail": "Aday listesiyle ilk temasın (e-posta, arama, mesaj) metninde veri sorumlusu, verinin kaynağı (araç adı), işleme amacı ve haklar belirtilir ya da aydınlatma metnine bağlantı verilir; ilk aramada bu bilgi görüşmenin başında söylenir."
+    },
+    {
+     "value": "legal_basis",
+     "label": "Hukuki sebep yazılı değerlendirilir",
+     "explanation": "Kişisel veri işleme şartı her somut olayda ayrıca değerlendirilir (KVKK duyurusu, 21.07.2026): aday verisinin hangi şarta (ör. meşru menfaat) dayandığı, kişinin beklentisi ve hakları tartılarak yazılı kaydedilir; açık rıza gerekiyorsa aydınlatmadan ayrı alınır.",
+     "scenario": "Soğuk erişim başlamadan önce.",
+     "example": "Hukuk birimi “karar verici unvanlarına iş e-postasıyla tek tanıtım mesajı” için değerlendirme notu yazar.",
+     "ruleDetail": "Aday verisiyle soğuk erişimin hukuki sebebi hukuk biriminin yazılı değerlendirmesiyle belirlenir; görüşmeyi sonlandırmamak, ret cevabı vermemek gibi davranışlar açık rıza sayılmaz; açık rıza gereken işlemde rıza aydınlatmadan ayrı ve belgelenerek alınır."
+    },
+    {
+     "value": "commercial_msg",
+     "label": "Ticari elektronik ileti kuralları (tacir / esnaf, İYS, ret)",
+     "explanation": "Tanıtım içeren e-posta, SMS ve arama ticari elektronik iletidir: tacir ve esnafa önceden onay aranmaz ama alıcının adresi gönderimden önce İYS'ye kaydedilir ve ret durumu İYS'den kontrol edilir; ret hakkını kullanan alıcıya gönderilmez; tacir ya da esnaf olmayan alıcıya önceden onay olmadan gönderilmez.",
+     "scenario": "E-posta, SMS ya da telefonla tanıtım yapılacaksa.",
+     "example": "Satış ekibi kurumsal alıcı adreslerini gönderimden önce İYS'ye kaydeder; ret veren adres bastırma listesine geçer.",
+     "ruleDetail": "Tanıtım amaçlı e-posta, SMS ve aramada alıcının tacir ya da esnaf olduğu doğrulanır, adres gönderimden önce İYS'ye kaydedilir ve ret durumu kontrol edilir; ret hakkını kullanan alıcıya ileti gönderilmez, ret bildirimleri üç iş günü içinde İYS'ye işlenir; kurumsal adresin hangi durumda tacir adresi sayılacağı hukuk biriminin teyidiyle belirlenir."
+    },
+    {
+     "value": "opt_out",
+     "label": "Her iletide ret yolu ve ortak bastırma listesi",
+     "explanation": "Her iletide tek tıkla ret bağlantısı ya da “bir daha yazmayın” yanıtı kabul edilir; ret veren kişi bütün araçlarda, dizilerde ve CRM'de tek bastırma listesine girer.",
+     "scenario": "Birden fazla araç ya da dizi kullanılıyorsa.",
+     "example": "Apollo dizisinde ret veren kişi CRM'de de “iletişim kurma” olarak işaretlenir.",
+     "ruleDetail": "Her soğuk iletide ret yolu bulunur; ret veren kişi en geç 3 iş günü içinde bütün araçların bastırma listesine ve CRM'e işlenir ve hiçbir araçtan yeniden eklenemez."
+    },
+    {
+     "value": "minimize",
+     "label": "Yalnız iş iletişim bilgisi",
+     "explanation": "Yalnız ad, unvan, şirket, iş e-postası ve iş telefonu alınır; kişisel e-posta, kişisel sosyal hesap, ev adresi ve özel nitelikli veri toplanmaz.",
+     "scenario": "Her zaman.",
+     "example": "Araçtan gelen kişisel Gmail adresleri listeye alınmaz.",
+     "ruleDetail": "Aday listesine yalnız iş iletişim bilgileri alınır; kişisel e-posta, kişisel cep telefonu (iş amaçlı olduğu açık değilse), ev adresi ve özel nitelikli kişisel veri saklanmaz."
+    },
+    {
+     "value": "transfer",
+     "label": "Yurt dışı aktarım ve Hizmet Kaydı",
+     "explanation": "Aday araçlarının çoğu veriyi yurt dışında tutar; aday listesini araca yüklemek ya da araçtan veri almak yurt dışı aktarım sayılabilir (KVKK m. 9). Araç Hizmet Kaydı'na bölge ve aktarım dayanağıyla yazılır.",
+     "scenario": "Araç yurt dışında barınıyorsa.",
+     "example": "Apollo.io Hizmet Kaydı'nda “ABD, standart sözleşme” olarak kayıtlıdır.",
+     "ruleDetail": "Her aday aracı Üçüncü Taraf Hizmet ve Veri İşleyen Kaydı'na verinin tutulduğu bölge, KVKK rolü ve yurt dışı aktarım dayanağıyla yazılır; dayanağı belirlenmemiş araca CRM'den kişi verisi yüklenmez."
+    },
+    {
+     "value": "crm_source",
+     "label": "CRM'de kaynak etiketi ve saklama süresi",
+     "explanation": "Araçtan gelen her kişi CRM'e kaynak araç ve tarihle girer; yanıt vermeyen adaylar belirlenen süre sonunda silinir; ilgili kişi başvurusunda verinin kaynağı söylenebilir.",
+     "scenario": "CRM kullanılıyorsa.",
+     "example": "“Kaynak: Lusha, 2026-12-10” etiketi; 6 ay yanıt vermeyen aday silinir.",
+     "ruleDetail": "Araçtan alınan her kayıt CRM'e kaynak araç ve alınma tarihiyle yazılır; temasa yanıt vermeyen adaylar 6 ay sonunda silinir (süre hukuk biriminin teyidiyle değiştirilebilir); ilgili kişi başvurusunda verinin kaynağı ve alınma tarihi bildirilir."
+    },
+    {
+     "value": "deliverability",
+     "label": "Ayrı gönderim alan adı, doğrulama ve hız sınırı",
+     "explanation": "Soğuk e-posta ana alan adından değil ayrı bir gönderim alan adından ya da alt alan adından, SPF / DKIM / DMARC ayarlı olarak gönderilir; adresler gönderimden önce doğrulanır, günlük gönderim sınırı uygulanır.",
+     "scenario": "Soğuk e-posta gönderilecekse.",
+     "example": "Gönderim “satis.ornekfirma.com” alt alan adından, kutu başına günde en çok 50 e-postayla yapılır.",
+     "ruleDetail": "Soğuk e-posta ana alan adından gönderilmez; ayrı gönderim alan adı ya da alt alan adı SPF, DKIM ve DMARC ile kurulur (Sunucu & Altyapı › E-posta kararlarına uygun); adresler gönderimden önce doğrulanır, geri dönme oranı %2'yi ve şikâyet oranı %0,1'i aşarsa gönderim durdurulur."
+    },
+    {
+     "value": "no_automation",
+     "label": "LinkedIn'de kazıma ve otomasyon yok",
+     "explanation": "LinkedIn'de profil kazıyan, bağlantı isteği ya da mesajı otomatik gönderen eklenti ve bot kullanılmaz; LinkedIn bunları yasaklar ve hesabı kısıtlayabilir.",
+     "scenario": "LinkedIn ya da Sales Navigator kullanılıyorsa.",
+     "example": "Bağlantı istekleri temsilci tarafından elle ve kişisel notla gönderilir.",
+     "ruleDetail": "LinkedIn'de veri kazıma, profil kopyalama ve bağlantı isteği ya da mesajı otomatikleştiren eklenti, bot veya hizmet kullanılmaz; yalnız LinkedIn'in onaylı entegrasyonları kullanılır."
+    },
+    {
+     "value": "export_control",
+     "label": "Toplu dışa aktarma yetkiyle ve kayıtlı",
+     "explanation": "Araçlardan toplu liste dışa aktarma yalnız yetkili rollerde yapılır ve kaydı tutulur; dosyalar kişisel cihazda ve paylaşımlı klasörde bırakılmaz.",
+     "scenario": "Birden çok kişi araç kullanıyorsa.",
+     "example": "Yalnız satış operasyon sorumlusu CSV dışa aktarabilir.",
+     "ruleDetail": "Aday araçlarından toplu dışa aktarma yalnız yetkili rollerde yapılır, kim, ne zaman, kaç kayıt bilgisiyle kaydedilir; dışa aktarılan dosya CRM'e alındıktan sonra silinir."
     }
    ]
   }

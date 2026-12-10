@@ -139,14 +139,14 @@ function prSec(L,intro){if(!L.length)return "";return "MCP BAĞLANTILARI\n"+intr
  L.map(r=>{let x=r.x;return "- "+x.name+" — "+(x.desc||"")+" Öneren karar: "+r.src.slice(0,3).join("; ")+". Durum: "+(x.on?"projede seçili":"önerildi, projeye eklenmedi")+"."}).join("\n")+"\n\n"}
 function areaOf(fid){let f=FI[fid],s=f&&SI[f.section];return s?AREA(s):""}
 [["auPrompt","\nBAŞLAMADAN ÖNCE",r=>r.fids.some(f=>areaOf(f)==="audit"||/^(mk_st_|au_)/.test(f))||PR_SEO_IDS.includes(r.id),"Denetimde veriyi doğrudan okumak için kararlarınıza uygun bağlantılar."],
- ["mkMarketingPrompt","\nTALİMAT",r=>r.fids.some(f=>{let a=areaOf(f);return a==="marketing"||a==="plan"||a==="creative"||a==="rivals"}),"Pazarlama ve içerik işlerinde kullanılabilecek, kararlarınıza uygun bağlantılar."]].forEach(([fn,anchor,flt,intro])=>{
+ ["mkMarketingPrompt","\nTALİMAT",r=>r.fids.some(f=>{let a=areaOf(f);return a==="marketing"||a==="plan"||a==="creative"||a==="rivals"||a==="sales"}),"Pazarlama ve içerik işlerinde kullanılabilecek, kararlarınıza uygun bağlantılar."]].forEach(([fn,anchor,flt,intro])=>{
  let o=window[fn];if(typeof o!=="function")return;window[fn]=function(){let t=o.apply(this,arguments);try{let b=prSec(mrList().filter(r=>!r.hidden&&flt(r)),intro);if(!b)return t;let k=t.indexOf(anchor);return k<0?t.replace(/\s*$/,"")+"\n\n"+b.replace(/\n+$/,""):t.slice(0,k)+"\n"+b.replace(/\n+$/,"")+t.slice(k)}catch(e){return t}}});
 /* Dışa Aktar sayfası (2026-12-01, kullanıcı isteği: "dışa aktar sayfasına da MCP önerisi ekle"): seçili paketin kartında
    "Bu paket için önerilen MCP bağlantıları" — paketin kapsamındaki kararlardan gelen öneriler (Claude Code ve Promptlar: hepsi,
    Pazarlama: pazarlama + içerik planlama, SEO Denetimi, Google (+ google-analytics / google-ads / bigquery), Meta, Yapay Zekâ kendi alanı,
    Claude Design: Tasarım & Arayüz bölümleri; Tam yedekte yok). Projeye ekle / Gizle / Karara git; gizlenenler yazılmaz.
    Ajan tablosundan (.dlxAg) sonra durur. Yalnız görünüm; ekleme kullanıcının tıklamasıyla (mrAdd). */
-const DX={claude:a=>a!=="audit",prompts:()=>true,marketing:a=>a==="marketing"||a==="plan"||a==="creative"||a==="rivals",audit:a=>a==="audit",google:a=>a==="google",meta:a=>a==="meta",ai:a=>a==="ai"};
+const DX={claude:a=>a!=="audit",prompts:()=>true,marketing:a=>a==="marketing"||a==="plan"||a==="creative"||a==="rivals"||a==="sales",audit:a=>a==="audit",google:a=>a==="google",meta:a=>a==="meta",ai:a=>a==="ai"};
 const DX_IDS={google:["google-analytics","google-ads","bigquery"]};
 function dxList(k){let ok=DX[k],ds=k==="design";if(!ok&&!ds)return null;
  return mrList().filter(o=>!o.hidden&&(o.fids.some(fid=>{let f=FI[fid],s=f&&SI[f.section];if(!s)return false;return ds?((AREA(s)==="project"&&s.group==="Tasarım & Arayüz")||AREA(s)==="creative"):ok(AREA(s))})||(DX_IDS[k]||[]).includes(o.id)))}

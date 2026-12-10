@@ -1,0 +1,16 @@
+/* Seçenek kartı web sitesi bağlantıları — docs/v26/v26-optlinks.js */
+.optLinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.optLinks a{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid #dfe3e7;border-radius:999px;background:#fff;color:#1f2933;font-size:12px;font-weight:650;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.optLinks a span{color:#2563eb;font-weight:800}
+.optLinks a:hover{border-color:#2563eb;color:#1d4ed8}
+.optLinks a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+[data-theme="dark"] .optLinks a{background:var(--surface);border-color:var(--border-2);color:var(--text)}
+[data-theme="dark"] .optLinks a span{color:#8ab4ff}
+[data-theme="dark"] .optLinks a:hover{border-color:#8ab4ff;color:#fff}
+/* Platform kutusu başlığı bağlantısı — yazı görünümü korunur, ↗ ve üzerine gelince alt çizgi */
+.accRow .accSiteL{display:inline}
+.accRow a.accSite{color:inherit;font:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.accRow a.accSite span{color:#2563eb;font-size:.85em;font-weight:800}
+.accRow a.accSite:hover{text-decoration:underline;text-underline-offset:3px}
+.accRow a.accSite:focus-visible{outline:3px solid #2563eb;outline-offset:2px;border-radius:3px}
+[data-theme="dark"] .accRow a.accSite span{color:#8ab4ff}
