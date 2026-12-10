@@ -7,27 +7,10 @@ Dizileri ve Ölçüm). Çalıştırma: python3 -I docs/satis-istihbarati/kaynak.
 Kaynak adresleri 2026-12-10'da açılarak doğrulandı."""
 import json, os
 
-SDR1 = 'poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi'
-SDR2 = 'poz:satis:08.03/ic-satis/satis-gelistirme-temsilcisi'
-SEG = 'poz:pazarlama:market_research_analytics/musteri-icgoruleri-muduru/segmentasyon-uzmani'
-REVOPS = 'poz:satis:08.01/gelir-operasyonlari/kidemli-gelir-operasyonlari-uzmani'
-ROUTE = 'poz:satis:08.01/gelir-operasyonlari/lead-yonlendirme-uzmani'
-DQ = 'poz:satis:08.01/crm-ve-pipeline-yonetimi/crm-veri-kalitesi-analisti'
-KVKK = 'poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani'
-MAIL = 'poz:pazarlama:marketing_operations_crm_martech/crm-ve-lead-yonetimi-muduru/e-posta-pazarlama-uzmani'
-PROC = 'poz:satis:08.01/gelir-operasyonlari/satis-surecleri-analisti'
-
-
-def O(v, l, e, s, x, r, **k):
-    d = {'value': v, 'label': l, 'explanation': e, 'scenario': s, 'example': x, 'ruleDetail': r}
-    d.update(k)
-    return d
-
-
-R = lambda t, u, n: {'title': t, 'url': u, 'note': n}
-KVKK_DUYURU = R('KVKK — Üçüncü kişilerden elde edilen kişisel verilerin reklam ve pazarlama amaçlı kullanılması (21.07.2026)',
-                'https://www.kvkk.gov.tr/Icerik/8830/ucuncu-kisilerden-elde-edilen-kisisel-verilerin-reklam-ve-pazarlama-amacli-kullanilmasina-iliskin-kamuoyu-duyurusu',
-                'Üçüncü kişiden alınan iletişim bilgisi pazarlamada tek başına hukuki dayanak değildir; aydınlatma en geç ilk iletişimde yapılır.')
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kaynak_ortak import *  # noqa: F401,F403
+import kaynak_kitle as K
 
 SECTIONS_NEW = [
  {'id': 'si_icp', 'name': 'İdeal Müşteri Profili ve Hedef Hesaplar', 'en': 'Ideal Customer Profile & Target Accounts', 'icon': '◎',
@@ -52,6 +35,10 @@ SECTIONS_NEW = [
             'resources': [R('EKAP — Elektronik Kamu Alımları Platformu', 'https://ekap.kik.gov.tr/', 'Kamu ihale ilanları.'),
                           R('Türkiye Ticaret Sicili Gazetesi', 'https://www.ticaretsicil.gov.tr/', 'Yeni kuruluş, sermaye artırımı, yönetici değişikliği ilanları.'),
                           R('Dealfront (eski Leadfeeder) — Web Visitors tracker ve onay', 'https://help.dealfront.com/en/articles/5882613-using-leadfeeder-tracker-with-consent-to-comply-with-gdpr', 'Site ziyaretçisi firmanın IP adresinden tanınması; çerezler onaydan sonra.'),
+                          R('KAP — Kamuyu Aydınlatma Platformu', 'https://www.kap.org.tr/', 'Halka açık şirketlerin özel durum açıklamaları.'),
+                          R('G2 — Buyer Intent', 'https://sell.g2.com/g2-buyer-intent-data', 'G2, Capterra, Software Advice ve GetApp\'te kategoriyi araştıran firmalar (firma düzeyinde).'),
+                          R('BuiltWith', 'https://builtwith.com/', 'Sitelerin kullandığı teknolojiler.'),
+                          R('TÜRKPATENT', 'https://www.turkpatent.gov.tr/', 'Resmi Marka Bülteni ve marka başvuruları.'),
                           KVKK_DUYURU]}},
  {'id': 'si_enrich', 'name': 'Veri Zenginleştirme ve Doğrulama', 'en': 'Data Enrichment & Verification', 'icon': '◈',
   'desc': 'Aday ve hesap kayıtlarındaki eksik bilgilerin hangi sırayla ve hangi araçlarla tamamlanacağını, e-posta / telefon doğrulamasını, mükerrer temizliğini ve verinin ne sıklıkla yenileneceğini belirler',
@@ -150,6 +137,18 @@ SOURCES = [
  O('alerts', 'Haber uyarıları', 'Firma ve sektör adı için haber uyarıları (ör. Google Alerts).', 'Hedef hesap sayısı az ve önemliyse.', 'Tier 1 hesapların adları için haber uyarısı.', 'Tier 1 hesaplar için haber uyarıları kurulur; uyarılar hesap sahibine gider.'),
  O('tools', 'Aday aracının niyet ve teknoloji verisi', 'Apollo.io, ZoomInfo gibi araçların niyet, teknoloji ve büyüme sinyalleri.', 'Bu araçlardan biri kullanılıyorsa.', 'ZoomInfo niyet sinyaliyle haftalık öncelik listesi.', 'Araç sinyalleri öncelik puanına eklenir; tahmini veri olduğu kayıtta belirtilir.'),
  O('visitor_id', 'Site ziyaretçisi firma tanıma aracı', 'Dealfront (eski Leadfeeder) gibi araçlarla sitemizi ziyaret eden firmalar.', 'B2B site trafiği yeterliyse.', 'Fiyat sayfası ziyaretleri satış kanalına düşer.', 'Firma tanıma aracı Hizmet Kaydı\'na eklenir, çerez onayından sonra çerez kullanır, aydınlatma metninde belirtilir.'),
+ O('kap', 'KAP özel durum açıklamaları', 'Kamuyu Aydınlatma Platformu: halka açık şirketlerin yatırım, birleşme, yeni iş ilişkisi ve yönetim değişikliği açıklamaları.', 'Hedef hesaplar arasında halka açık şirketler varsa.', 'Yeni fabrika yatırımı açıklayan şirket.', 'Halka açık hedef hesapların KAP açıklamaları haftalık izlenir; açıklama yalnız firma düzeyinde sinyal olarak kullanılır.'),
+ O('resmi_gazete', 'Resmî Gazete ve mevzuat değişiklikleri', 'Sektörü etkileyen yeni yönetmelik, tebliğ ve zorunluluklar.', 'Ürün bir uyum ya da düzenleme ihtiyacını karşılıyorsa.', 'E-belge zorunluluğunu genişleten tebliğ.', 'Mevzuat değişiklikleri Resmî Gazete\'den izlenir; mesajda düzenleme kaynağıyla anılır, hukuki tavsiye verilmez.'),
+ O('news', 'Ekonomi ve sektör haber siteleri', 'Atama, yatırım, yeni ürün ve büyüme haberleri; sektör bültenleri.', 'Her sektörde.', 'Sektör bülteninde yeni atama haberi.', 'Haber sinyalleri kaynak bağlantısı ve tarihiyle hesap kaydına yazılır.'),
+ O('company_pages', 'Firmanın kendi sitesi, basın odası ve LinkedIn sayfası', 'Hedef firmanın duyuruları, kariyer sayfası, blog ve şirket sayfası paylaşımları.', 'Tier 1 ve Tier 2 hesaplarda.', 'Firmanın kariyer sayfasında yeni ekip ilanları.', 'Hedef firmanın kendi yayınları elle izlenir; otomatik kazıma yapılmaz.'),
+ O('techdetect', 'Teknoloji tespit araçları (BuiltWith, Wappalyzer)', 'Hedef firmanın sitesinde kullandığı teknolojiler ve değişiklikleri.', 'Ürün bir teknolojiyle entegre ya da onun yerine geçiyorsa.', 'Sitesinde belirli bir e-ticaret altyapısı kullanan firmalar.', 'Teknoloji tespiti yalnız firmanın sitesinden ve firma düzeyinde yapılır; sonuç tahmindir ve tarihiyle kaydedilir.'),
+ O('review_intent', 'B2B değerlendirme platformlarının alıcı niyeti verisi (G2 Buyer Intent)', 'G2, Capterra, Software Advice ve GetApp\'te kategorimizi, profilimizi ya da rakip karşılaştırmalarını inceleyen firmalar (firma düzeyinde).', 'Yazılım ürünü satılıyor ve G2 profili varsa.', 'Son 30 günde rakip karşılaştırma sayfasını inceleyen firmalar.', 'Değerlendirme platformu niyet verisi firma düzeyindedir; mesajda kişiye "bizi araştırdığınızı gördük" denmez.'),
+ O('traffic', 'Site trafiği tahminleri (Similarweb)', 'Hedef firmanın site trafiğindeki büyüme ya da düşüş tahmini.', 'Dijital büyüme ürünleri satılıyorsa.', 'Trafiği hızla büyüyen e-ticaret siteleri.', 'Trafik verisi tahmindir; kaynağı ve tarihiyle kaydedilir, kesin bilgi gibi kullanılmaz.'),
+ O('complaints', 'Şikâyet ve yorum platformları (Şikayetvar, Google yorumları)', 'Rakip ürünlerden ya da sektördeki ortak sorunlardan doğan şikâyetler.', 'Pazar ve mesaj içgörüsü için.', 'Rakip yazılımın destek sorunlarına ilişkin şikâyetler.', 'Şikâyet ve yorumlar pazar ve mesaj içgörüsü için toplu olarak okunur; şikâyet sahibi kişilerle bu şikâyet üzerinden temas kurulmaz.'),
+ O('trademark', 'TÜRKPATENT Resmi Marka Bülteni', 'Yeni marka başvuruları: yeni ürün, yeni iş kolu ya da genişleme işareti.', 'Ürün lansmanı ya da marka işiyle ilgili hizmet satılıyorsa.', 'Hedef hesabın yeni ürün markası başvurusu.', 'Marka başvuruları yalnız başvuru sahibi firmayla ilgili büyüme sinyali olarak kullanılır.'),
+ O('fairs', 'Fuar ve etkinlik katılımcı listeleri', 'Fuarlarda stand açan firmaların herkese açık listeleri.', 'Fuarların önemli olduğu sektörlerde.', 'Sektör fuarındaki sergileyiciler.', 'Fuar sergileyici listeleri firma düzeyinde kullanılır; kişi bilgileri yalnız stand görüşmesinde onayla alınır.'),
+ O('first_party', 'Kendi CRM, ürün kullanımı ve e-posta etkileşimi', 'Birinci taraf veri: deneme kullanıcıları, ürün kullanım artışı, içerik indirme, webinar katılımı.', 'Mevcut müşteri ve deneme kullanıcısı varsa.', 'Deneme hesabında ekip üyesi sayısı artan firma.', 'Birinci taraf sinyaller aydınlatma metninde belirtilen amaçlarla ve kişinin izinlerine göre kullanılır.'),
+ O('social_listening', 'Sosyal dinleme', 'Marka, rakip ve sorun anahtar kelimelerinin sosyal medyada izlenmesi.', 'Hedef kitle sosyal medyada aktifse.', 'Rakip ürünün kesintisi hakkında paylaşımlar.', 'Sosyal dinleme toplu içgörü için kullanılır; paylaşım sahibine yalnız herkese açık kanaldan ve kişisel veri toplanmadan yanıt verilir.'),
 ]
 ENRICH = [
  O('waterfall', 'Sıralı zenginleştirme (önerilen)', 'Eksik bilgi önce birinci araçtan aranır, bulunamazsa sıradaki araca geçilir.', 'Birden çok veri aracı kullanılıyorsa.', 'E-posta önce Apollo.io\'dan, bulunamazsa Hunter.io\'dan.', 'Eksik bilgiler belirlenen araç sırasıyla tamamlanır; her değerin hangi araçtan geldiği kayda yazılır; ilk geçerli değer bulununca sonraki araca gidilmez (kredi harcanmaz).'),
@@ -238,7 +237,7 @@ FIELDS = {
   {'id': 'si_signal_sources', 'label': 'Sinyal Kaynakları', 'en': 'Signal Sources', 'type': 'multiselect', 'agents': [SDR1, ROUTE], 'showIf': [{'field': 'si_signals', 'in': [o['value'] for o in SIGNALS]}],
    'explanation': 'Seçilen sinyallerin hangi kaynaklardan izleneceğini belirler. Türkiye için Ticaret Sicili Gazetesi ve EKAP önemli resmî kaynaklardır.',
    'rule': 'Sinyal kaynakları: {labels}.', 'scenario': 'Sinyal seçildiyse.', 'example': 'Crunchbase ve Sales Navigator uyarıları haftalık, EKAP günlük kontrol edilir.', 'options': SOURCES,
-   'recommend': [{'field': 'si_signals', 'map': {'funding': ['crunchbase'], 'hiring': ['jobs'], 'exec_change': ['sales_nav', 'gazette'], 'expansion': ['alerts'], 'tender': ['ekap'], 'web_visit': ['visitor_id'], 'intent': ['tools'], 'tech_change': ['tools'], 'news': ['alerts']}}]},
+   'recommend': [{'field': 'si_signals', 'map': {'funding': ['crunchbase', 'kap', 'news'], 'hiring': ['jobs', 'company_pages'], 'exec_change': ['sales_nav', 'gazette', 'kap', 'news'], 'expansion': ['alerts', 'kap', 'news', 'trademark', 'company_pages', 'fairs'], 'tender': ['ekap'], 'web_visit': ['visitor_id'], 'engagement': ['first_party'], 'intent': ['tools', 'review_intent'], 'tech_change': ['tools', 'techdetect'], 'news': ['alerts', 'news', 'resmi_gazete', 'social_listening']}}]},
   {'id': 'si_signal_sla', 'label': 'Sinyalden Temasa Süre', 'en': 'Signal Response Time', 'type': 'select', 'agents': [ROUTE], 'showIf': [{'field': 'si_signals', 'in': [o['value'] for o in SIGNALS]}],
    'explanation': 'Sinyal görüldükten sonra hesap sahibinin ne kadar sürede ilk teması kuracağını belirler. Sinyalin değeri günler içinde düşer.',
    'rule': 'Sinyalden temasa süre: {label}. Süre içinde ulaşılamayan sinyaller haftalık raporda gösterilir.',
@@ -289,9 +288,36 @@ TEXT_REPLACE = [
  ['Rakip rehber ve pazaryerlerinde görünen işletmelere satış teması planlanacaksa', 'Rakip rehberlerinde, aday bulma araçlarında ya da etkinliklerde bulunan firmalara satış teması planlanacaksa'],
 ]
 
+# ---------- ikinci tur (kaynak_kitle.py) ----------
+def _put(L, f):
+    f = dict(f); a = f.pop('after', None)
+    if a:
+        k = next(n for n, x in enumerate(L) if x['id'] == a); L.insert(k + 1, f)
+    else:
+        L.append(f)
+for f in FIELDS['si_icp']:
+    if f['id'] in K.B2BG_FIELDS: f['showIf'] = K.SI(['b2b', 'b2g'])
+    if f['id'] in K.ORG_FIELDS: f['showIf'] = K.SI(K.ORG)
+    if f['id'] == 'si_accounts':
+        k = next(n for n, c in enumerate(f['columns']) if c['id'] == 'not'); f['columns'][k:k] = K.ACC_EXTRA_COLS
+        f['summaryCols'] = ['tier', 'uyum', 'durum', 'sahip']
+for f in FIELDS['si_signals']:
+    f['showIf'] = K.SI(['b2b']) + [c for c in f.get('showIf', []) if c['field'] != 'si_audiences']
+for f in FIELDS['si_enrich']:
+    f['showIf'] = K.SI(['b2b', 'b2g', 'channel'])
+for f in FIELDS['si_outreach']:
+    f['showIf'] = K.SI(K.OUT)
+for f in K.F_ICP_EXTRA: _put(FIELDS['si_icp'], f)
+for f in K.F_OUT_EXTRA: _put(FIELDS['si_outreach'], f)
+FIELDS.update({'si_scope': K.F_SCOPE, 'si_b2c': K.F_B2C, 'si_b2g': K.F_B2G, 'si_channel': K.F_CH, 'si_sellers': K.F_MP, 'si_donors': K.F_NP, 'si_playbook': K.F_PB})
+SECTIONS_NEW = [K.SEC_SCOPE] + SECTIONS_NEW + [K.SEC_B2C, K.SEC_B2G, K.SEC_CH, K.SEC_MP, K.SEC_NP, K.SEC_PB]
+ORDER = ['si_scope', 'si_icp', 'si_signals', 'mk_prospect', 'si_enrich', 'si_b2c', 'si_b2g', 'si_channel', 'si_sellers', 'si_donors',
+         'si_outreach', 'si_playbook', 'si_leads', 'si_profiles']
+SHOWIF_ADD = {'mk_prospect_tools': K.SI(['b2b']), 'mk_prospect_rules': K.SI(['b2b'])}
+
 src = {'version': '2026-12-10', 'area': 'marketing', 'sub': 'sales', 'group': 'Satış İstihbaratı', 'afterSub': 'rivals',
        'order': ORDER, 'sectionAdd': SECTIONS_NEW, 'sectionSet': SECTION_SET, 'fields': FIELDS, 'moves': MOVES,
-       'fieldDrop': FIELD_DROP, 'textReplace': TEXT_REPLACE}
+       'fieldDrop': FIELD_DROP, 'showIfAdd': SHOWIF_ADD, 'textReplace': TEXT_REPLACE}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'satis.json')
 open(out, 'w', encoding='utf-8').write(json.dumps(src, ensure_ascii=False, indent=1) + '\n')
 print('yazıldı', out, sum(len(v) for v in FIELDS.values()), 'yeni alan')

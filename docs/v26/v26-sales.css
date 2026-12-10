@@ -1,0 +1,27 @@
+/* 11. Satış İstihbaratı — ikinci tur (öncelik tablosu, hesap araştırması, oyun kitabı). Kaynak docs/v26/v26-sales.css */
+.salTools{margin-top:12px;display:grid;gap:10px}
+.salPrio{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px}
+.salPrio small{color:var(--muted);font-size:12.5px}
+.salP{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-weight:700;font-size:12.5px;border:1px solid transparent}
+.salP.A{background:#e7f6ec;color:#166534;border-color:#bbe5c8}.salP.B{background:#fff4e0;color:#8a5300;border-color:#f3d6a4}
+.salP.C{background:#eef1f5;color:#475467;border-color:#d8dee7}.salP.Q{background:#fdecec;color:#a52121;border-color:#f3c3c3}
+.salTbl{width:100%;border-collapse:collapse;font-size:13px}
+.salTbl th,.salTbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line,#e5e7eb);vertical-align:top}
+.salTbl th{font-weight:700;color:var(--muted)}
+.salWarn{color:#b45309;font-weight:600}
+.salNote{margin:0;font-size:13px;color:var(--muted)}
+.salImp{border:1px solid var(--line,#e5e7eb);border-radius:8px;padding:8px 12px;background:var(--surface,#fff)}
+.salImp>summary{cursor:pointer;font-weight:700;font-size:13.5px}
+.salImp p{font-size:13px;color:var(--muted)}
+.salImp textarea{width:100%;margin-top:8px;font-family:inherit}
+.salBox{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:14px 16px;margin:0 0 18px;background:var(--surface,#fff)}
+.salBox h3{margin:0 0 6px;font-size:16px}
+.salBox p{margin:0 0 8px;font-size:13.5px}
+.salChips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.salChips span{padding:3px 10px;border-radius:999px;background:var(--bg,#f4f6f8);font-size:12.5px}
+.salPrevBox{max-height:420px;overflow:auto;white-space:pre-wrap;font-family:inherit;font-size:12.5px;background:var(--bg,#f6f7f9);border-radius:8px;padding:10px 12px;margin-top:10px}
+[data-theme="dark"] .salP.A{background:#123222;color:#86efac;border-color:#1f5134}
+[data-theme="dark"] .salP.B{background:#3a2a0d;color:#fcd38d;border-color:#5b4214}
+[data-theme="dark"] .salP.C{background:#1f2630;color:#c3cad5;border-color:#2e3743}
+[data-theme="dark"] .salP.Q{background:#3b1515;color:#fca5a5;border-color:#5b2020}
+[data-theme="dark"] .salWarn{color:#fbbf24}

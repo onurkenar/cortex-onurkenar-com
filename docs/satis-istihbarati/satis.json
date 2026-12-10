@@ -5,15 +5,52 @@
  "group": "Satış İstihbaratı",
  "afterSub": "rivals",
  "order": [
+  "si_scope",
   "si_icp",
   "si_signals",
   "mk_prospect",
   "si_enrich",
+  "si_b2c",
+  "si_b2g",
+  "si_channel",
+  "si_sellers",
+  "si_donors",
   "si_outreach",
+  "si_playbook",
   "si_leads",
   "si_profiles"
  ],
  "sectionAdd": [
+  {
+   "id": "si_scope",
+   "name": "Satış Hedef Kitleleri",
+   "en": "Sales Audiences",
+   "icon": "◇",
+   "desc": "Satışın hangi kitlelere yapıldığını belirler (kurumsal, tüketici, kamu, bayi kanalı, pazar yeri satıcıları, bağışçılar); menünün diğer bölümleri bu seçime göre açılır",
+   "guide": {
+    "purpose": "Satış istihbaratı kitleye göre çok farklıdır: kurumsal satışta hedef firmalar ve karar vericiler araştırılır, tüketici satışında yalnız izinli veriyle çalışılır, kamu satışında ihaleler izlenir, kanal satışında iş ortakları kazanılır. Bu bölümde seçilen kitleler menünün geri kalanını açar ya da kapatır; seçilmeyen kitlenin bölümleri gizlenir, seçimler silinmez.",
+    "criteria": [
+     "İş Modeli (Ortak Bilgiler) yalnız ana modeli söyler; birden çok kitleye satış yapılıyorsa hepsi burada seçilir.",
+     "Tüketici satışında soğuk liste kullanılamayacağı ekiple konuşuldu mu?"
+    ],
+    "pitfalls": [
+     "Tüketici satışını kurumsal satış gibi kurgulamak: tacir ya da esnaf olmayan kişiye önceden onaysız ticari ileti (e-posta, SMS, arama) gönderilemez.",
+     "Kamu satışını yalnız ihaleye indirgemek: doğrudan temin alımları da EKAP üzerinden kaydedilir ve izlenebilir."
+    ],
+    "resources": [
+     {
+      "title": "Ticaret Bakanlığı — Ticari Elektronik İletiler",
+      "url": "https://ticaret.gov.tr/ic-ticaret/ticari-elektronik-iletiler/genel-bilgiler",
+      "note": "Önceden onay, tacir ve esnaf istisnası, İYS."
+     },
+     {
+      "title": "KVKK — Üçüncü kişilerden elde edilen kişisel verilerin reklam ve pazarlama amaçlı kullanılması (21.07.2026)",
+      "url": "https://www.kvkk.gov.tr/Icerik/8830/ucuncu-kisilerden-elde-edilen-kisisel-verilerin-reklam-ve-pazarlama-amacli-kullanilmasina-iliskin-kamuoyu-duyurusu",
+      "note": "Üçüncü kişiden alınan iletişim bilgisi pazarlamada tek başına hukuki dayanak değildir; aydınlatma en geç ilk iletişimde yapılır."
+     }
+    ]
+   }
+  },
   {
    "id": "si_icp",
    "name": "İdeal Müşteri Profili ve Hedef Hesaplar",
@@ -74,6 +111,26 @@
       "title": "Dealfront (eski Leadfeeder) — Web Visitors tracker ve onay",
       "url": "https://help.dealfront.com/en/articles/5882613-using-leadfeeder-tracker-with-consent-to-comply-with-gdpr",
       "note": "Site ziyaretçisi firmanın IP adresinden tanınması; çerezler onaydan sonra."
+     },
+     {
+      "title": "KAP — Kamuyu Aydınlatma Platformu",
+      "url": "https://www.kap.org.tr/",
+      "note": "Halka açık şirketlerin özel durum açıklamaları."
+     },
+     {
+      "title": "G2 — Buyer Intent",
+      "url": "https://sell.g2.com/g2-buyer-intent-data",
+      "note": "G2, Capterra, Software Advice ve GetApp'te kategoriyi araştıran firmalar (firma düzeyinde)."
+     },
+     {
+      "title": "BuiltWith",
+      "url": "https://builtwith.com/",
+      "note": "Sitelerin kullandığı teknolojiler."
+     },
+     {
+      "title": "TÜRKPATENT",
+      "url": "https://www.turkpatent.gov.tr/",
+      "note": "Resmi Marka Bülteni ve marka başvuruları."
      },
      {
       "title": "KVKK — Üçüncü kişilerden elde edilen kişisel verilerin reklam ve pazarlama amaçlı kullanılması (21.07.2026)",
@@ -211,6 +268,174 @@
      }
     ]
    }
+  },
+  {
+   "id": "si_b2c",
+   "name": "Tüketici Satışı ve İzinli Veri",
+   "en": "Consumer Sales & Consented Data",
+   "icon": "♡",
+   "desc": "Tüketici satışında izin (onay) toplama noktalarını, davranış sinyallerini, ilgi puanını, geri kazanım ve tavsiye programını ve telefonla satış ekibinin kurallarını belirler",
+   "guide": {
+    "purpose": "Tüketici satışında satış istihbaratı kişinin kendi verdiği izinli veriye dayanır: kişi bir formda, ödeme adımında ya da kampanyada iletişim izni verir; sepeti terk etme, fiyat alarmı gibi davranışlar satış ekibine sinyal olur. Satın alınmış ya da üçüncü taraftan alınmış liste kullanılamaz: 6563 sayılı Kanun'a göre tacir ya da esnaf olmayan alıcıya e-posta, SMS ve telefonla ticari ileti için önceden onay gerekir ve onay İYS'de bulunmalıdır.",
+    "criteria": [
+     "Her izin toplama noktasında onay metni ayrı, önceden işaretlenmemiş ve ürün alımına şart koşulmamış mı?",
+     "Davranış sinyalleri çerez onayı verilmiş ziyaretçilerden mi toplanıyor?",
+     "Telefonla satış ekibi aramadan önce İYS'den onayı kontrol ediyor mu?"
+    ],
+    "pitfalls": [
+     "Ticari ileti onayını üyelik ya da alışverişin şartı yapmak (yasak).",
+     "Telefonda kim olduğunu ve aramanın ticari amacını söylememek.",
+     "Görüşmeyi sonlandırmamayı ya da ret cevabı vermemeyi onay saymak (KVKK duyurusu, 21.07.2026)."
+    ],
+    "resources": [
+     {
+      "title": "Ticaret Bakanlığı — Ticari Elektronik İletiler",
+      "url": "https://ticaret.gov.tr/ic-ticaret/ticari-elektronik-iletiler/genel-bilgiler",
+      "note": "Telefon, çağrı merkezi, otomatik arama, e-posta ve SMS ticari elektronik ileti kapsamındadır."
+     },
+     {
+      "title": "KVKK — Üçüncü kişilerden elde edilen kişisel verilerin reklam ve pazarlama amaçlı kullanılması (21.07.2026)",
+      "url": "https://www.kvkk.gov.tr/Icerik/8830/ucuncu-kisilerden-elde-edilen-kisisel-verilerin-reklam-ve-pazarlama-amacli-kullanilmasina-iliskin-kamuoyu-duyurusu",
+      "note": "Üçüncü kişiden alınan iletişim bilgisi pazarlamada tek başına hukuki dayanak değildir; aydınlatma en geç ilk iletişimde yapılır."
+     }
+    ]
+   }
+  },
+  {
+   "id": "si_b2g",
+   "name": "Kamu Satışı ve İhale Takibi",
+   "en": "Public Sector Sales & Tenders",
+   "icon": "⌂",
+   "desc": "Kamu kurumlarına satışta hedeflenen alım usullerini, ihale ve doğrudan temin takip kaynaklarını, yeterlik belgelerini ve kamu görevlileriyle temas kurallarını belirler",
+   "guide": {
+    "purpose": "Kamuya satış ihale ve doğrudan temin süreçleriyle yürür. Bu bölüm hangi alım usullerinin hedefleneceğini, ilanların nereden izleneceğini, yeterlik ve teklif belgelerinin nasıl hazır tutulacağını ve kamu görevlileriyle temasın kurallarını belirler. Eşik tutarları ve süreler her yıl değişebildiği için metne yazılmaz; Kamu İhale Kurumu'nun güncel tebliğlerinden kontrol edilir.",
+    "criteria": [
+     "EKAP'a firma kaydı ve e-imza hazır mı?",
+     "Yeterlik belgeleri (iş deneyimi, vergi ve SGK borcu yoktur yazıları, ticaret sicil kaydı, kalite belgeleri) güncel ve tek klasörde mi?",
+     "Doğrudan temin alımları da izleniyor mu?"
+    ],
+    "pitfalls": [
+     "İhale süreci devam ederken idare görevlileriyle resmî kanal dışında temas kurmak.",
+     "Belgelerin süresinin dolduğunu teklif günü fark etmek."
+    ],
+    "resources": [
+     {
+      "title": "EKAP — Elektronik Kamu Alımları Platformu",
+      "url": "https://ekap.kik.gov.tr/",
+      "note": "İhale ve doğrudan temin ilanları, e-teklif."
+     },
+     {
+      "title": "Doğrudan Temin Yöntemiyle Yapılacak Alımlara İlişkin Tebliğ (RG 11.07.2023)",
+      "url": "https://resmigazete.gov.tr/eskiler/2023/07/20230711-10.htm",
+      "note": "Doğrudan temin alımlarının EKAP'a kaydı ve e-fiyat teklifi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "si_channel",
+   "name": "Bayi ve İş Ortağı Kanalı",
+   "en": "Channel & Partner Sales",
+   "icon": "⇆",
+   "desc": "Kanal satışında iş ortağı türlerini, iyi bir iş ortağının ölçütlerini ve aday kaydı, kanal çatışması ve fiyat kurallarını belirler",
+   "guide": {
+    "purpose": "Kanal satışında satış istihbaratı iki yönlüdür: doğru iş ortaklarını bulmak ve iş ortaklarıyla doğrudan satış ekibinin aynı müşteriye gitmesini (kanal çatışması) önlemek. Bu bölüm iş ortağı türlerini, seçim ölçütlerini ve aday kaydı, fiyat ve paylaşım kurallarını belirler.",
+    "criteria": [
+     "İş ortağının getirdiği adayı kaydettirebileceği (deal registration) ve bu kaydın ne kadar süre korunacağı belli mi?",
+     "Bayilerin satış fiyatını belirleme serbestisi korunuyor mu?"
+    ],
+    "pitfalls": [
+     "Bayilere sabit ya da asgari satış fiyatı dayatmak: rekabet hukukunda grup muafiyeti dışında kalır (Dikey Anlaşmalara İlişkin Grup Muafiyeti Tebliği 2002/2; tavsiye ve azami fiyat belirli koşullarla mümkündür).",
+     "İş ortağının getirdiği müşteriye doğrudan satış ekibiyle ayrıca gitmek."
+    ],
+    "resources": [
+     {
+      "title": "Rekabet Kurumu — Dikey Anlaşmalara İlişkin Kılavuz",
+      "url": "https://www.rekabet.gov.tr/Dosya/dikey-anlasmalara-iliskin-kilavuz-20220623145035448.pdf",
+      "note": "Yeniden satış fiyatının belirlenmesi, bölge ve müşteri kısıtlamaları."
+     }
+    ]
+   }
+  },
+  {
+   "id": "si_sellers",
+   "name": "Pazar Yeri Satıcı Kazanımı",
+   "en": "Marketplace Seller Acquisition",
+   "icon": "⊞",
+   "desc": "Pazar yerinin satıcı (arz) tarafında aday satıcıların nereden bulunacağını ve kayıttan ilk satışa kadarki adımları belirler",
+   "guide": {
+    "purpose": "Pazar yeri iki taraflıdır: alıcı gelmeden satıcı, satıcı gelmeden alıcı kalmaz. Bu bölüm satıcı adaylarının kaynaklarını ve kayıttan ilk satışa kadar destek adımlarını belirler; satıcı doğrulama ve sözleşme kuralları İş Modülleri › Pazar Yeri Modülü'ndedir.",
+    "criteria": [
+     "Hangi kategorilerde satıcı eksik?",
+     "Kayıt olan satıcıların ne kadarı ilk ürününü yükleyip ilk satışını yapıyor?"
+    ],
+    "pitfalls": [
+     "Başka pazar yerlerindeki satıcıların iletişim bilgilerini otomatik toplamak (platform kuralları ve KVKK).",
+     "Satıcı sayısını artırıp ilk satış desteğini ihmal etmek."
+    ],
+    "resources": [
+     {
+      "title": "KVKK — Üçüncü kişilerden elde edilen kişisel verilerin reklam ve pazarlama amaçlı kullanılması (21.07.2026)",
+      "url": "https://www.kvkk.gov.tr/Icerik/8830/ucuncu-kisilerden-elde-edilen-kisisel-verilerin-reklam-ve-pazarlama-amacli-kullanilmasina-iliskin-kamuoyu-duyurusu",
+      "note": "Üçüncü kişiden alınan iletişim bilgisi pazarlamada tek başına hukuki dayanak değildir; aydınlatma en geç ilk iletişimde yapılır."
+     }
+    ]
+   }
+  },
+  {
+   "id": "si_donors",
+   "name": "Bağışçı Geliştirme",
+   "en": "Donor Development",
+   "icon": "✦",
+   "desc": "STK'larda bağışçı segmentlerini ve bağış toplama ile bağışçı verisine ilişkin kuralları belirler",
+   "guide": {
+    "purpose": "Bir STK için satış istihbaratı bağışçı geliştirmedir: bireysel bağışçılar, düzenli bağışçılar, büyük bağışçılar ve kurum bağışçıları. Yardım toplama faaliyetleri 2860 sayılı Yardım Toplama Kanunu'na göre izne tabidir; dernek ve vakıf üyeliği KVKK'da özel nitelikli kişisel veridir (m. 6).",
+    "criteria": [
+     "Bağış toplama faaliyeti için gerekli izinler alındı mı (hukuk biriminin teyidiyle)?",
+     "Bağışçı verisi yalnız bağış ilişkisi için mi kullanılıyor?"
+    ],
+    "pitfalls": [
+     "Üye listesini başka amaçla pazarlamada kullanmak (özel nitelikli veri).",
+     "Bağışçılara onaysız ticari ileti göndermek."
+    ],
+    "resources": [
+     {
+      "title": "KVKK — Özel nitelikli kişisel verilerin işlenme şartları",
+      "url": "https://www.kvkk.gov.tr/Icerik/8364/Ozel-Nitelikli-Kisisel-Verilerin-Islenme-Sartlari",
+      "note": "Dernek, vakıf ve sendika üyeliği özel nitelikli veridir."
+     },
+     {
+      "title": "Sivil Toplum ile İlişkiler — Bağışçı Rehberi",
+      "url": "https://siviltoplum.gov.tr/kurumlar/siviltoplum.gov.tr/Mevzuat/Rehberler/Bagisci_Rehber_2021-Son.pdf",
+      "note": "Bağış ve yardım toplama hakkında rehber."
+     }
+    ]
+   }
+  },
+  {
+   "id": "si_playbook",
+   "name": "Satış Oyun Kitabı ve Claude Talimatları",
+   "en": "Sales Playbook & Claude Prompts",
+   "icon": "▤",
+   "desc": "Satış İstihbaratı kararlarından satış ekibi ve Claude için indirilebilir satış oyun kitabı (Markdown), rakip karşılaştırma kartları, hesap araştırma ve kişiselleştirme talimatları üretir",
+   "guide": {
+    "purpose": "Bu bölüm menüdeki kararları tek bir satış oyun kitabında toplar: kime satılacağı, hangi sinyallerin izleneceği, hangi araç ve kurallarla, hangi dizi ve şablonlarla ulaşılacağı, rakip karşılaştırma kartları ve hedef hesaplar. Ayrıca Claude'a hedef firmaları araştırtmak ve ilk cümle taslakları ürettirmek için hazır talimatlar verir; Claude'un araştırma sonucu JSON olarak hedef hesap listesine geri alınabilir.",
+    "criteria": [
+     "Oyun kitabı satış ekibinin her yeni üyesine verilecek kadar güncel mi?",
+     "Claude'un ürettiği taslaklar gönderilmeden önce bir kişi tarafından okunuyor mu?"
+    ],
+    "pitfalls": [
+     "Claude'un araştırma sonuçlarını doğrulamadan kullanmak: kaynak bağlantısı olmayan bilgi kayda alınmaz.",
+     "Claude'dan kişilerin kişisel iletişim bilgisini bulmasını istemek."
+    ],
+    "resources": [
+     {
+      "title": "KVKK — Üçüncü kişilerden elde edilen kişisel verilerin reklam ve pazarlama amaçlı kullanılması (21.07.2026)",
+      "url": "https://www.kvkk.gov.tr/Icerik/8830/ucuncu-kisilerden-elde-edilen-kisisel-verilerin-reklam-ve-pazarlama-amacli-kullanilmasina-iliskin-kamuoyu-duyurusu",
+      "note": "Üçüncü kişiden alınan iletişim bilgisi pazarlamada tek başına hukuki dayanak değildir; aydınlatma en geç ilk iletişimde yapılır."
+     }
+    ]
+   }
   }
  ],
  "sectionSet": {
@@ -297,6 +522,15 @@
       "scenario": "Rakipten müşteri kazanmak hedefse.",
       "example": "Rakip X'in sözleşmesi yenilenmek üzere olan firmalar.",
       "ruleDetail": "Rakip kullanıcısına yapılan mesajda rakip kötülenmez; karşılaştırma yalnız doğrulanabilir bilgilerle yapılır (Rakipler › Rakip Analizi)."
+     }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g"
+      ]
      }
     ]
    },
@@ -431,6 +665,17 @@
        ]
       }
      }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g",
+       "channel",
+       "nonprofit"
+      ]
+     }
     ]
    },
    {
@@ -487,6 +732,15 @@
       "example": "Tedarikçi kayıt formu ve sözleşme taslağı hazırdır.",
       "ruleDetail": "Satın alma ve hukuk birimi için tedarikçi bilgileri, sözleşme taslağı ve KVKK veri işleme sözleşmesi hazır tutulur."
      }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g"
+      ]
+     }
     ]
    },
    {
@@ -526,6 +780,104 @@
       "scenario": "Düşük fiyatlı, kısa satış döngülü ürünlerde.",
       "example": "Bütün KOBİ adaylarına aynı 4 adımlı dizi.",
       "ruleDetail": "Bütün adaylar aynı segment dizisine girer; kişiselleştirme sinyal ve sektör düzeyinde yapılır."
+     }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g",
+       "channel",
+       "nonprofit"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "si_priority",
+    "label": "Öncelik Puanı Kuralı",
+    "en": "Account Priority Rule",
+    "type": "select",
+    "agents": [
+     "poz:satis:08.01/gelir-operasyonlari/kidemli-gelir-operasyonlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g",
+       "channel",
+       "nonprofit"
+      ]
+     }
+    ],
+    "explanation": "Hedef hesap listesindeki her firmanın A / B / C önceliğinin nasıl hesaplanacağını belirler. Öncelik Hedef Hesap Listesi'nin altında kendiliğinden gösterilir; kural şeffaftır ve uyum / sinyal sütunları değiştirilerek düzeltilir.",
+    "rule": "Öncelik puanı kuralı: {label}.",
+    "scenario": "Hedef hesap listesi tutuluyorsa.",
+    "example": "40 hesabın 8'i A, 15'i B, 17'si C çıkar.",
+    "options": [
+     {
+      "value": "fit_signal",
+      "label": "Uyum + sinyal (önerilen)",
+      "explanation": "A: yüksek uyum ve sinyal var; B: yüksek uyum ya da orta uyum + sinyal; C: diğerleri.",
+      "scenario": "Sinyal izleniyorsa.",
+      "example": "Yatırım alan ve ICP'ye tam uyan firma A olur.",
+      "ruleDetail": "Hedef hesap önceliği uyum ve sinyalden hesaplanır: A = yüksek uyum + sinyal; B = yüksek uyum ya da orta uyum + sinyal; C = diğerleri. A hesaplara Sinyalden Temasa Süre içinde, B hesaplara haftalık, C hesaplara ölçekli diziyle ulaşılır."
+     },
+     {
+      "value": "fit_only",
+      "label": "Yalnız uyum",
+      "explanation": "A: yüksek, B: orta, C: düşük uyum.",
+      "scenario": "Sinyal izlenmiyorsa.",
+      "example": "ICP'ye tam uyan firmalar A.",
+      "ruleDetail": "Hedef hesap önceliği ICP uyumundan hesaplanır: yüksek = A, orta = B, düşük = C."
+     },
+     {
+      "value": "tier",
+      "label": "Katmana göre",
+      "explanation": "Tier 1 = A, Tier 2 = B, Tier 3 = C.",
+      "scenario": "Katmanlar elle belirleniyorsa.",
+      "example": "Tier 1 hesaplar A önceliğindedir.",
+      "ruleDetail": "Hedef hesap önceliği katmana eşittir: Tier 1 = A, Tier 2 = B, Tier 3 = C."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "si_signals",
+      "map": {
+       "funding": [
+        "fit_signal"
+       ],
+       "hiring": [
+        "fit_signal"
+       ],
+       "exec_change": [
+        "fit_signal"
+       ],
+       "expansion": [
+        "fit_signal"
+       ],
+       "tech_change": [
+        "fit_signal"
+       ],
+       "tender": [
+        "fit_signal"
+       ],
+       "web_visit": [
+        "fit_signal"
+       ],
+       "engagement": [
+        "fit_signal"
+       ],
+       "intent": [
+        "fit_signal"
+       ],
+       "news": [
+        "fit_signal"
+       ]
+      }
      }
     ]
    },
@@ -643,6 +995,46 @@
       ]
      },
      {
+      "id": "uyum",
+      "label": "ICP uyumu",
+      "type": "select",
+      "options": [
+       {
+        "value": "high",
+        "label": "Yüksek"
+       },
+       {
+        "value": "mid",
+        "label": "Orta"
+       },
+       {
+        "value": "low",
+        "label": "Düşük"
+       }
+      ]
+     },
+     {
+      "id": "sinyal",
+      "label": "Sinyal",
+      "type": "select",
+      "options": [
+       {
+        "value": "yes",
+        "label": "Var"
+       },
+       {
+        "value": "no",
+        "label": "Yok"
+       }
+      ]
+     },
+     {
+      "id": "kaynak",
+      "label": "Kaynak",
+      "type": "text",
+      "placeholder": "Crunchbase, Apollo.io, EKAP …"
+     },
+     {
       "id": "not",
       "label": "Not / sinyal",
       "type": "text"
@@ -652,8 +1044,118 @@
     "layout": "cards",
     "summaryCols": [
      "tier",
+     "uyum",
      "durum",
      "sahip"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g",
+       "channel",
+       "nonprofit"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "si_contacts",
+    "label": "Hedef Hesaplardaki Karar Vericiler",
+    "en": "Account Contacts",
+    "type": "records",
+    "agents": [
+     "poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g",
+       "channel",
+       "nonprofit"
+      ]
+     }
+    ],
+    "explanation": "Hedef hesaplardaki karar vericilerin listesi: hangi hesapta, unvanı, satın alma komitesindeki rolü, bilginin kaynağı ve son temas. Kişi verisidir: yalnız iş bilgisi yazılır, kaynak ve tarih tutulur, ilk temasta aydınlatma yapılır.",
+    "rule": "Hedef hesaplardaki karar vericiler: {rows}. Bu kişilerin verisi kişisel veridir; yalnız iş bilgileri tutulur, kaynağı ve alınma tarihi yazılır, ilk temasta aydınlatma yapılır.",
+    "scenario": "Tier 1 ve Tier 2 hesaplarda birden çok kişiye ulaşılacaksa.",
+    "example": "Örnek Lojistik A.Ş. | Ayşe Yılmaz | Operasyon Müdürü | İçeriden destekçi | Apollo.io.",
+    "columns": [
+     {
+      "id": "hesap",
+      "label": "Hesap (firma)",
+      "type": "text",
+      "placeholder": "Hedef Hesap Listesi'ndeki firma adı"
+     },
+     {
+      "id": "ad",
+      "label": "Ad soyad",
+      "type": "text"
+     },
+     {
+      "id": "unvan",
+      "label": "Unvan",
+      "type": "text"
+     },
+     {
+      "id": "rol",
+      "label": "Satın alma rolü",
+      "type": "select",
+      "options": [
+       {
+        "value": "economic",
+        "label": "Ekonomik karar verici"
+       },
+       {
+        "value": "champion",
+        "label": "İçeriden destekçi"
+       },
+       {
+        "value": "technical",
+        "label": "Teknik değerlendirici"
+       },
+       {
+        "value": "user",
+        "label": "Son kullanıcı"
+       },
+       {
+        "value": "procurement",
+        "label": "Satın alma / hukuk"
+       }
+      ]
+     },
+     {
+      "id": "kaynak",
+      "label": "Kaynak",
+      "type": "text",
+      "placeholder": "Firma sitesi, Apollo.io …"
+     },
+     {
+      "id": "aydinlatma",
+      "label": "Aydınlatma yapıldı",
+      "type": "boolean"
+     },
+     {
+      "id": "temas",
+      "label": "Son temas",
+      "type": "date"
+     },
+     {
+      "id": "not",
+      "label": "Not",
+      "type": "text"
+     }
+    ],
+    "addLabel": "Kişi ekle",
+    "layout": "cards",
+    "summaryCols": [
+     "hesap",
+     "unvan",
+     "rol"
     ]
    }
   ],
@@ -752,6 +1254,14 @@
       "example": "Sektörde e-fatura zorunluluğu genişledi.",
       "ruleDetail": "Haber ve düzenleme sinyalleri kaynağı belirtilerek kullanılır; düzenleme bilgisi resmî kaynaktan doğrulanır."
      }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b"
+      ]
+     }
     ]
    },
    {
@@ -764,6 +1274,12 @@
      "poz:satis:08.01/gelir-operasyonlari/lead-yonlendirme-uzmani"
     ],
     "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b"
+      ]
+     },
      {
       "field": "si_signals",
       "in": [
@@ -848,6 +1364,102 @@
       "scenario": "B2B site trafiği yeterliyse.",
       "example": "Fiyat sayfası ziyaretleri satış kanalına düşer.",
       "ruleDetail": "Firma tanıma aracı Hizmet Kaydı'na eklenir, çerez onayından sonra çerez kullanır, aydınlatma metninde belirtilir."
+     },
+     {
+      "value": "kap",
+      "label": "KAP özel durum açıklamaları",
+      "explanation": "Kamuyu Aydınlatma Platformu: halka açık şirketlerin yatırım, birleşme, yeni iş ilişkisi ve yönetim değişikliği açıklamaları.",
+      "scenario": "Hedef hesaplar arasında halka açık şirketler varsa.",
+      "example": "Yeni fabrika yatırımı açıklayan şirket.",
+      "ruleDetail": "Halka açık hedef hesapların KAP açıklamaları haftalık izlenir; açıklama yalnız firma düzeyinde sinyal olarak kullanılır."
+     },
+     {
+      "value": "resmi_gazete",
+      "label": "Resmî Gazete ve mevzuat değişiklikleri",
+      "explanation": "Sektörü etkileyen yeni yönetmelik, tebliğ ve zorunluluklar.",
+      "scenario": "Ürün bir uyum ya da düzenleme ihtiyacını karşılıyorsa.",
+      "example": "E-belge zorunluluğunu genişleten tebliğ.",
+      "ruleDetail": "Mevzuat değişiklikleri Resmî Gazete'den izlenir; mesajda düzenleme kaynağıyla anılır, hukuki tavsiye verilmez."
+     },
+     {
+      "value": "news",
+      "label": "Ekonomi ve sektör haber siteleri",
+      "explanation": "Atama, yatırım, yeni ürün ve büyüme haberleri; sektör bültenleri.",
+      "scenario": "Her sektörde.",
+      "example": "Sektör bülteninde yeni atama haberi.",
+      "ruleDetail": "Haber sinyalleri kaynak bağlantısı ve tarihiyle hesap kaydına yazılır."
+     },
+     {
+      "value": "company_pages",
+      "label": "Firmanın kendi sitesi, basın odası ve LinkedIn sayfası",
+      "explanation": "Hedef firmanın duyuruları, kariyer sayfası, blog ve şirket sayfası paylaşımları.",
+      "scenario": "Tier 1 ve Tier 2 hesaplarda.",
+      "example": "Firmanın kariyer sayfasında yeni ekip ilanları.",
+      "ruleDetail": "Hedef firmanın kendi yayınları elle izlenir; otomatik kazıma yapılmaz."
+     },
+     {
+      "value": "techdetect",
+      "label": "Teknoloji tespit araçları (BuiltWith, Wappalyzer)",
+      "explanation": "Hedef firmanın sitesinde kullandığı teknolojiler ve değişiklikleri.",
+      "scenario": "Ürün bir teknolojiyle entegre ya da onun yerine geçiyorsa.",
+      "example": "Sitesinde belirli bir e-ticaret altyapısı kullanan firmalar.",
+      "ruleDetail": "Teknoloji tespiti yalnız firmanın sitesinden ve firma düzeyinde yapılır; sonuç tahmindir ve tarihiyle kaydedilir."
+     },
+     {
+      "value": "review_intent",
+      "label": "B2B değerlendirme platformlarının alıcı niyeti verisi (G2 Buyer Intent)",
+      "explanation": "G2, Capterra, Software Advice ve GetApp'te kategorimizi, profilimizi ya da rakip karşılaştırmalarını inceleyen firmalar (firma düzeyinde).",
+      "scenario": "Yazılım ürünü satılıyor ve G2 profili varsa.",
+      "example": "Son 30 günde rakip karşılaştırma sayfasını inceleyen firmalar.",
+      "ruleDetail": "Değerlendirme platformu niyet verisi firma düzeyindedir; mesajda kişiye \"bizi araştırdığınızı gördük\" denmez."
+     },
+     {
+      "value": "traffic",
+      "label": "Site trafiği tahminleri (Similarweb)",
+      "explanation": "Hedef firmanın site trafiğindeki büyüme ya da düşüş tahmini.",
+      "scenario": "Dijital büyüme ürünleri satılıyorsa.",
+      "example": "Trafiği hızla büyüyen e-ticaret siteleri.",
+      "ruleDetail": "Trafik verisi tahmindir; kaynağı ve tarihiyle kaydedilir, kesin bilgi gibi kullanılmaz."
+     },
+     {
+      "value": "complaints",
+      "label": "Şikâyet ve yorum platformları (Şikayetvar, Google yorumları)",
+      "explanation": "Rakip ürünlerden ya da sektördeki ortak sorunlardan doğan şikâyetler.",
+      "scenario": "Pazar ve mesaj içgörüsü için.",
+      "example": "Rakip yazılımın destek sorunlarına ilişkin şikâyetler.",
+      "ruleDetail": "Şikâyet ve yorumlar pazar ve mesaj içgörüsü için toplu olarak okunur; şikâyet sahibi kişilerle bu şikâyet üzerinden temas kurulmaz."
+     },
+     {
+      "value": "trademark",
+      "label": "TÜRKPATENT Resmi Marka Bülteni",
+      "explanation": "Yeni marka başvuruları: yeni ürün, yeni iş kolu ya da genişleme işareti.",
+      "scenario": "Ürün lansmanı ya da marka işiyle ilgili hizmet satılıyorsa.",
+      "example": "Hedef hesabın yeni ürün markası başvurusu.",
+      "ruleDetail": "Marka başvuruları yalnız başvuru sahibi firmayla ilgili büyüme sinyali olarak kullanılır."
+     },
+     {
+      "value": "fairs",
+      "label": "Fuar ve etkinlik katılımcı listeleri",
+      "explanation": "Fuarlarda stand açan firmaların herkese açık listeleri.",
+      "scenario": "Fuarların önemli olduğu sektörlerde.",
+      "example": "Sektör fuarındaki sergileyiciler.",
+      "ruleDetail": "Fuar sergileyici listeleri firma düzeyinde kullanılır; kişi bilgileri yalnız stand görüşmesinde onayla alınır."
+     },
+     {
+      "value": "first_party",
+      "label": "Kendi CRM, ürün kullanımı ve e-posta etkileşimi",
+      "explanation": "Birinci taraf veri: deneme kullanıcıları, ürün kullanım artışı, içerik indirme, webinar katılımı.",
+      "scenario": "Mevcut müşteri ve deneme kullanıcısı varsa.",
+      "example": "Deneme hesabında ekip üyesi sayısı artan firma.",
+      "ruleDetail": "Birinci taraf sinyaller aydınlatma metninde belirtilen amaçlarla ve kişinin izinlerine göre kullanılır."
+     },
+     {
+      "value": "social_listening",
+      "label": "Sosyal dinleme",
+      "explanation": "Marka, rakip ve sorun anahtar kelimelerinin sosyal medyada izlenmesi.",
+      "scenario": "Hedef kitle sosyal medyada aktifse.",
+      "example": "Rakip ürünün kesintisi hakkında paylaşımlar.",
+      "ruleDetail": "Sosyal dinleme toplu içgörü için kullanılır; paylaşım sahibine yalnız herkese açık kanaldan ve kişisel veri toplanmadan yanıt verilir."
      }
     ],
     "recommend": [
@@ -855,17 +1467,27 @@
       "field": "si_signals",
       "map": {
        "funding": [
-        "crunchbase"
+        "crunchbase",
+        "kap",
+        "news"
        ],
        "hiring": [
-        "jobs"
+        "jobs",
+        "company_pages"
        ],
        "exec_change": [
         "sales_nav",
-        "gazette"
+        "gazette",
+        "kap",
+        "news"
        ],
        "expansion": [
-        "alerts"
+        "alerts",
+        "kap",
+        "news",
+        "trademark",
+        "company_pages",
+        "fairs"
        ],
        "tender": [
         "ekap"
@@ -873,14 +1495,22 @@
        "web_visit": [
         "visitor_id"
        ],
+       "engagement": [
+        "first_party"
+       ],
        "intent": [
-        "tools"
+        "tools",
+        "review_intent"
        ],
        "tech_change": [
-        "tools"
+        "tools",
+        "techdetect"
        ],
        "news": [
-        "alerts"
+        "alerts",
+        "news",
+        "resmi_gazete",
+        "social_listening"
        ]
       }
      }
@@ -895,6 +1525,12 @@
      "poz:satis:08.01/gelir-operasyonlari/lead-yonlendirme-uzmani"
     ],
     "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b"
+      ]
+     },
      {
       "field": "si_signals",
       "in": [
@@ -981,6 +1617,16 @@
       "scenario": "Az sayıda Tier 1 hesap varsa ya da araç kullanılmıyorsa.",
       "example": "30 kurumsal hesap elle araştırılır.",
       "ruleDetail": "Elle tamamlanan bilgilere kaynak adresi ve tarih yazılır."
+     }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g",
+       "channel"
+      ]
      }
     ]
    },
@@ -1126,6 +1772,16 @@
        ]
       }
      }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g",
+       "channel"
+      ]
+     }
     ]
    },
    {
@@ -1164,6 +1820,16 @@
       "scenario": "Az sayıda yüksek değerli hesap varsa.",
       "example": "Tier 1 hesaplara her mesajdan önce kontrol.",
       "ruleDetail": "Her ilk temastan önce kişinin unvanı, firması ve adresi yeniden doğrulanır."
+     }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2g",
+       "channel"
+      ]
      }
     ]
    }
@@ -1223,6 +1889,18 @@
       "example": "Sektör buluşmasına davet.",
       "ruleDetail": "Etkinlik davetleri dizinin bir adımı olarak gönderilir; katılım kaydı gelen talep olarak işlenir."
      }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2c",
+       "channel",
+       "marketplace",
+       "nonprofit"
+      ]
+     }
     ]
    },
    {
@@ -1278,6 +1956,18 @@
         "short"
        ]
       }
+     }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2c",
+       "channel",
+       "marketplace",
+       "nonprofit"
+      ]
      }
     ]
    },
@@ -1343,6 +2033,170 @@
        ]
       }
      }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2c",
+       "channel",
+       "marketplace",
+       "nonprofit"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "si_steps",
+    "label": "Dizi Adımları",
+    "en": "Sequence Steps",
+    "type": "records",
+    "agents": [
+     "poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi",
+     "poz:pazarlama:marketing_operations_crm_martech/crm-ve-lead-yonetimi-muduru/e-posta-pazarlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2c",
+       "channel",
+       "marketplace",
+       "nonprofit"
+      ]
+     }
+    ],
+    "explanation": "Standart dizinin adımları: kaçıncı gün, hangi kanal, adımın amacı ve kullanılacak şablon. Dizi yapısı kararındaki adım sayısıyla tutarlı tutun.",
+    "rule": "Dizi adımları: {rows}.",
+    "scenario": "Soğuk ya da izinli erişim dizisi kurulacaksa.",
+    "example": "1. gün e-posta — sinyale dayalı tanışma; 3. gün LinkedIn — kişisel notlu bağlantı; 7. gün e-posta — vaka çalışması.",
+    "columns": [
+     {
+      "id": "gun",
+      "label": "Gün",
+      "type": "number",
+      "unit": "gün",
+      "min": 0,
+      "max": 120
+     },
+     {
+      "id": "kanal",
+      "label": "Kanal",
+      "type": "select",
+      "options": [
+       {
+        "value": "email",
+        "label": "E-posta"
+       },
+       {
+        "value": "linkedin",
+        "label": "LinkedIn"
+       },
+       {
+        "value": "phone",
+        "label": "Telefon"
+       },
+       {
+        "value": "video",
+        "label": "Kişisel video"
+       },
+       {
+        "value": "event",
+        "label": "Etkinlik daveti"
+       }
+      ]
+     },
+     {
+      "id": "amac",
+      "label": "Amaç",
+      "type": "text",
+      "placeholder": "Tanışma, vaka, itiraz, kapanış …"
+     },
+     {
+      "id": "sablon",
+      "label": "Şablon",
+      "type": "text",
+      "placeholder": "Mesaj Şablonları'ndaki başlık"
+     }
+    ],
+    "addLabel": "Adım ekle"
+   },
+   {
+    "id": "si_templates",
+    "label": "Mesaj ve İtiraz Şablonları",
+    "en": "Message & Objection Templates",
+    "type": "records",
+    "agents": [
+     "poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi",
+     "poz:pazarlama:marketing_operations_crm_martech/crm-ve-lead-yonetimi-muduru/e-posta-pazarlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2c",
+       "channel",
+       "marketplace",
+       "nonprofit"
+      ]
+     }
+    ],
+    "explanation": "Dizilerde ve görüşmelerde kullanılacak ilk mesaj, takip, kapanış şablonları ve sık itirazlara yanıtlar; segment ve role göre.",
+    "rule": "Mesaj ve itiraz şablonları: {rows}. Şablonlarda doğrulanmamış iddia, rakibi kötüleyen ifade ve kişisel veri bulunmaz; yer tutucular dışında kişiye özel bilgi yalnız doğrulanmış sinyalden gelir.",
+    "scenario": "Satış ekibi ortak mesaj kütüphanesi kullanacaksa.",
+    "example": "İtiraz | Fiyat yüksek | Tüm roller | \"Toplam maliyeti üç kalemde karşılaştıralım …\"",
+    "columns": [
+     {
+      "id": "tur",
+      "label": "Tür",
+      "type": "select",
+      "options": [
+       {
+        "value": "first",
+        "label": "İlk mesaj"
+       },
+       {
+        "value": "follow",
+        "label": "Takip"
+       },
+       {
+        "value": "breakup",
+        "label": "Kapanış"
+       },
+       {
+        "value": "objection",
+        "label": "İtiraz yanıtı"
+       },
+       {
+        "value": "call",
+        "label": "Telefon konuşma metni"
+       }
+      ]
+     },
+     {
+      "id": "baslik",
+      "label": "Başlık / itiraz",
+      "type": "text"
+     },
+     {
+      "id": "segment",
+      "label": "Segment / rol",
+      "type": "text"
+     },
+     {
+      "id": "metin",
+      "label": "Metin",
+      "type": "text"
+     }
+    ],
+    "addLabel": "Şablon ekle",
+    "layout": "cards",
+    "summaryCols": [
+     "tur",
+     "segment"
     ]
    },
    {
@@ -1438,6 +2292,18 @@
        ]
       }
      }
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2c",
+       "channel",
+       "marketplace",
+       "nonprofit"
+      ]
+     }
     ]
    },
    {
@@ -1454,7 +2320,1388 @@
     "explanation": "Soğuk erişimden çıkması beklenen aylık toplantı sayısı. Hedef, geçmiş sonuçlarla ve ekip kapasitesiyle belirlenir.",
     "rule": "Soğuk erişimden aylık toplantı hedefi: {value}; hedef ekip kapasitesine ve geçmiş dönüşüm oranlarına göre her çeyrek güncellenir.",
     "scenario": "Satış hedefleri belirlenmişse.",
-    "example": "2 temsilci için ayda 20 toplantı."
+    "example": "2 temsilci için ayda 20 toplantı.",
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2b",
+       "b2c",
+       "channel",
+       "marketplace",
+       "nonprofit"
+      ]
+     }
+    ]
+   }
+  ],
+  "si_scope": [
+   {
+    "id": "si_audiences",
+    "label": "Satış Hedef Kitleleri",
+    "en": "Sales Audiences",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.01/gelir-operasyonlari/kidemli-gelir-operasyonlari-uzmani",
+     "poz:pazarlama:market_research_analytics/musteri-icgoruleri-muduru/segmentasyon-uzmani"
+    ],
+    "explanation": "Satışın yapıldığı kitleleri seçin; menünün diğer bölümleri bu seçime göre açılır. Ortak Bilgiler › İş Modeli'nden öneri gelir ama birden çok kitle seçilebilir.",
+    "rule": "Satış hedef kitleleri: {labels}. Satış istihbaratı, aday verisi ve temas kuralları her kitle için ayrı uygulanır.",
+    "scenario": "Satış İstihbaratı menüsünü kullanmaya başlarken ilk karar.",
+    "example": "Bir yazılım firması kurumsal müşterileri ve kamu kurumlarını seçer; tüketici bölümleri gizli kalır.",
+    "options": [
+     {
+      "value": "b2b",
+      "label": "Kurumsal müşteriler (B2B)",
+      "explanation": "Firmalara satış: hedef firmalar, karar vericiler, sinyaller, aday bulma araçları ve soğuk erişim.",
+      "scenario": "Firmalara ürün ya da hizmet satılıyorsa.",
+      "example": "Yazılım firması 50–500 çalışanlı firmalara satış yapar.",
+      "ruleDetail": "Kurumsal satışta hedef firmalar ve karar vericiler İdeal Müşteri Profili, sinyaller ve aday bulma kurallarıyla belirlenir; tacir ve esnafa ticari ileti için önceden onay aranmaz ama İYS kaydı ve ret hakkına uyulur."
+     },
+     {
+      "value": "b2c",
+      "label": "Tüketiciler (B2C)",
+      "explanation": "Bireylere satış: yalnız izinli (onaylı) veriyle çalışılır, soğuk liste kullanılmaz.",
+      "scenario": "Tüketicilere satış yapılıyorsa.",
+      "example": "Online eğitim firması bireysel öğrencilere satış yapar.",
+      "ruleDetail": "Tüketici satışında yalnız ilgili kişinin kendisinin verdiği ve ticari ileti onayı alınmış veriler kullanılır; satın alınmış ya da üçüncü taraftan alınmış liste kullanılmaz (6563 sayılı Kanun: tacir ve esnaf olmayan alıcıya ticari ileti için önceden onay şarttır)."
+     },
+     {
+      "value": "b2g",
+      "label": "Kamu kurumları (B2G)",
+      "explanation": "Kamuya satış: ihale ve doğrudan temin takibi, yeterlik belgeleri, teklif hazırlığı.",
+      "scenario": "Kamu kurumlarına satış yapılıyorsa.",
+      "example": "Yazılım firması belediyelerin ihalelerine katılır.",
+      "ruleDetail": "Kamu satışında alımlar 4734 sayılı Kamu İhale Kanunu ve ilgili tebliğlere göre izlenir; kamu görevlileriyle temas yalnız resmî kanallardan ve etik kurallarına uygun yapılır (hukuk biriminin teyidiyle)."
+     },
+     {
+      "value": "channel",
+      "label": "Bayi ve iş ortağı kanalı",
+      "explanation": "Ürünü bayiler, distribütörler, entegratörler ya da referans ortakları aracılığıyla satma.",
+      "scenario": "Satışın bir kısmı iş ortakları üzerinden yapılıyorsa (B2B2C).",
+      "example": "Donanım firması il bayileriyle satış yapar.",
+      "ruleDetail": "Kanal satışında iş ortağı kazanımı, aday paylaşımı ve kanal çatışması kuralları Bayi ve İş Ortağı Kanalı bölümünde belirlenir."
+     },
+     {
+      "value": "marketplace",
+      "label": "Pazar yeri satıcıları",
+      "explanation": "Çok satıcılı platformlarda satıcı (arz) tarafının kazanımı.",
+      "scenario": "Proje bir pazar yeri ise.",
+      "example": "Pazar yeri yeni kategoriler için satıcı arar.",
+      "ruleDetail": "Pazar yeri satıcı kazanımı Pazar Yeri Satıcı Kazanımı bölümünde, alıcı tarafı tüketici ya da kurumsal kurallarla yürür."
+     },
+     {
+      "value": "nonprofit",
+      "label": "Bağışçılar ve üyeler (STK)",
+      "explanation": "Bağışçı ve üye geliştirme: bireysel bağışçılar, büyük bağışçılar, kurum bağışçıları.",
+      "scenario": "Proje bir dernek, vakıf ya da STK ise.",
+      "example": "Vakıf kurumsal bağışçı ve bireysel düzenli bağışçı arar.",
+      "ruleDetail": "Bağışçı geliştirmede yardım toplama izinleri ve bağışçı verisinin gizliliği Bağışçı Geliştirme bölümüne göre uygulanır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "business_model",
+      "map": {
+       "b2b": [
+        "b2b"
+       ],
+       "b2c": [
+        "b2c"
+       ],
+       "b2b2c": [
+        "b2b",
+        "channel",
+        "b2c"
+       ],
+       "b2g": [
+        "b2g"
+       ],
+       "nonprofit": [
+        "nonprofit"
+       ]
+      }
+     },
+     {
+      "field": "modules_extra",
+      "map": {
+       "marketplace": [
+        "marketplace"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "si_b2c": [
+   {
+    "id": "si_b2c_capture",
+    "label": "İzin Toplama Noktaları",
+    "en": "Consent Capture Points",
+    "type": "multiselect",
+    "agents": [
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani",
+     "poz:pazarlama:marketing_operations_crm_martech/crm-ve-lead-yonetimi-muduru/e-posta-pazarlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2c"
+      ]
+     }
+    ],
+    "explanation": "Tüketicilerin iletişim izni (ticari ileti onayı) verdiği yerleri belirler. Her noktada onay ayrı, önceden işaretlenmemiş ve satın almaya şart koşulmamış olmalıdır.",
+    "rule": "Tüketici iletişim izni şu noktalarda toplanır: {labels}. Onaylar İYS'ye kaydedilir; onay metni, tarihi ve kanalı saklanır.",
+    "scenario": "Tüketici satışı yapılıyorsa.",
+    "example": "Site formu, ödeme adımı ve fuar tableti.",
+    "options": [
+     {
+      "value": "site_form",
+      "label": "Site formları",
+      "explanation": "İletişim, teklif ve kampanya formlarında ayrı izin kutusu.",
+      "scenario": "Sitede form varsa.",
+      "example": "Teklif formunun altında \"kampanyalardan haberdar olmak istiyorum\" kutusu (işaretsiz).",
+      "ruleDetail": "Formlarda ticari ileti izni ayrı, önceden işaretlenmemiş kutuyla alınır; kutu işaretlenmeden form gönderilebilir."
+     },
+     {
+      "value": "checkout",
+      "label": "Ödeme / üyelik adımı",
+      "explanation": "Satın alma ya da üyelik sırasında isteğe bağlı izin.",
+      "scenario": "E-ticaret ya da üyelik varsa.",
+      "example": "Ödeme sayfasında isteğe bağlı izin kutusu.",
+      "ruleDetail": "Ödeme ve üyelik adımında izin isteğe bağlıdır; ürün ya da hizmet alımı izne bağlanmaz."
+     },
+     {
+      "value": "lead_magnet",
+      "label": "İçerik karşılığı (rehber, indirim kodu)",
+      "explanation": "Rehber indirme, indirim kodu, çekiliş katılımı.",
+      "scenario": "İçerik pazarlaması yapılıyorsa.",
+      "example": "E-rehberi indirenler e-posta listesine katılmayı ayrıca seçer.",
+      "ruleDetail": "İçerik karşılığı toplanan iletişim bilgisi yalnız içeriği teslim etmek için kullanılır; ticari ileti için ayrıca onay alınır."
+     },
+     {
+      "value": "ad_forms",
+      "label": "Reklam formları (Meta / LinkedIn / Google)",
+      "explanation": "Platform içi form reklamlarıyla gelen talepler.",
+      "scenario": "Form reklamları kullanılıyorsa.",
+      "example": "Meta anlık formunda izin sorusu.",
+      "ruleDetail": "Reklam formlarında aydınlatma bağlantısı ve ayrı izin sorusu bulunur; izin vermeyen kişiye yalnız talebiyle ilgili dönüş yapılır."
+     },
+     {
+      "value": "store",
+      "label": "Mağaza / etkinlik / fuar",
+      "explanation": "Fiziksel noktada alınan yazılı ya da tablet üzerinden izin.",
+      "scenario": "Mağaza ya da etkinlik varsa.",
+      "example": "Fuar standında tablet formu.",
+      "ruleDetail": "Fiziksel noktada alınan izinler İYS'ye en geç üç iş günü içinde kaydedilir (İYS kuralı, hukuk biriminin teyidiyle)."
+     },
+     {
+      "value": "loyalty",
+      "label": "Sadakat programı",
+      "explanation": "Üyelik kartı, puan programı.",
+      "scenario": "Sadakat programı varsa.",
+      "example": "Puan programına katılırken izin seçimi.",
+      "ruleDetail": "Sadakat programında izin seçimi katılımdan ayrıdır; izin geri alındığında program üyeliği sürer."
+     }
+    ]
+   },
+   {
+    "id": "si_b2c_signals",
+    "label": "Tüketici Davranış Sinyalleri",
+    "en": "Consumer Behaviour Signals",
+    "type": "multiselect",
+    "agents": [
+     "poz:pazarlama:marketing_operations_crm_martech/crm-ve-lead-yonetimi-muduru/e-posta-pazarlama-uzmani",
+     "poz:satis:08.01/gelir-operasyonlari/lead-yonlendirme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2c"
+      ]
+     }
+    ],
+    "explanation": "Tüketicinin satın almaya yaklaştığını gösteren ve satış ekibine ya da otomasyona düşen davranışlar. Yalnız çerez onayı ve ticari ileti onayı olan kişilerde kullanılır.",
+    "rule": "Tüketici davranış sinyalleri: {labels}.",
+    "scenario": "Tüketici satışı yapılıyorsa.",
+    "example": "Sepeti terk eden ve geri arama isteyen üyeler satış ekibine düşer.",
+    "options": [
+     {
+      "value": "cart",
+      "label": "Sepeti terk etme",
+      "explanation": "Sepete ürün ekleyip almadan çıkma.",
+      "scenario": "E-ticaret varsa.",
+      "example": "Sepette ürün bırakan üyeye 24 saat sonra hatırlatma.",
+      "ruleDetail": "Sepet terk sinyali yalnız ticari ileti onayı ve çerez onayı olan üyelerde kullanılır."
+     },
+     {
+      "value": "revisit",
+      "label": "Ürün / fiyat sayfasına tekrar gelme",
+      "explanation": "Aynı ürün ya da fiyat sayfasını birden çok kez ziyaret.",
+      "scenario": "Satın alma kararı uzun ürünlerde.",
+      "example": "Fiyat sayfasını 3 kez açan üye satış ekibine düşer.",
+      "ruleDetail": "Tekrar ziyaret sinyali çerez onayı verilmiş ve oturum açmış kullanıcılarda kullanılır; mesajda ziyaret ayrıntısı yazılmaz."
+     },
+     {
+      "value": "price_alert",
+      "label": "Fiyat / stok alarmı",
+      "explanation": "Kullanıcının kendisinin kurduğu fiyat düşüşü ya da stok bildirimi.",
+      "scenario": "E-ticarette.",
+      "example": "Stok gelince bildirim.",
+      "ruleDetail": "Fiyat ve stok alarmı kullanıcının kendi talebidir; yalnız istenen bildirim gönderilir."
+     },
+     {
+      "value": "trial_end",
+      "label": "Deneme / abonelik bitişi",
+      "explanation": "Deneme süresi ya da aboneliğin bitmesine az kalması.",
+      "scenario": "Abonelik modelinde.",
+      "example": "Deneme bitişinden 3 gün önce arama.",
+      "ruleDetail": "Deneme ve abonelik bitiş sinyali sözleşme ilişkisi içinde bilgilendirme olarak kullanılır; yenileme teklifi için ticari ileti onayı aranır."
+     },
+     {
+      "value": "inactive",
+      "label": "Uzun süredir alışveriş yapmama",
+      "explanation": "Belirli bir süredir işlem yapmayan müşteri.",
+      "scenario": "Tekrar satın almanın önemli olduğu işlerde.",
+      "example": "6 aydır sipariş vermeyen müşteri geri kazanım dizisine girer.",
+      "ruleDetail": "Uzun süre işlem yapmayan müşteriler geri kazanım dizisine yalnız onaylarıyla alınır."
+     },
+     {
+      "value": "high_intent_form",
+      "label": "Teklif / demo / geri arama talebi",
+      "explanation": "Kişinin kendisinin geri arama ya da teklif istemesi.",
+      "scenario": "Her zaman önerilir.",
+      "example": "\"Beni arayın\" formu.",
+      "ruleDetail": "Geri arama ve teklif talepleri en yüksek önceliktir; talep kişinin kendisinden geldiği için talep konusunda iletişim kurulur."
+     }
+    ]
+   },
+   {
+    "id": "si_b2c_scoring",
+    "label": "İlgi Puanı",
+    "en": "Lead Scoring (Consumer)",
+    "type": "select",
+    "agents": [
+     "poz:satis:08.01/gelir-operasyonlari/satis-surecleri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2c"
+      ]
+     }
+    ],
+    "explanation": "Tüketici taleplerinin hangi sırayla ele alınacağını belirleyen puanlama.",
+    "rule": "Tüketici ilgi puanı: {label}.",
+    "scenario": "Talep sayısı satış ekibinin kapasitesini aşıyorsa.",
+    "example": "Form +30, fiyat sayfası +10, 50 puan eşiği.",
+    "options": [
+     {
+      "value": "rule",
+      "label": "Kural tabanlı puan (önerilen)",
+      "explanation": "Davranışlara sabit puanlar (form +30, fiyat sayfası +10 …) ve eşik.",
+      "scenario": "Az veriyle başlayan işlerde.",
+      "example": "50 puanı geçen üye satış ekibine düşer.",
+      "ruleDetail": "İlgi puanı kural tabanlıdır; puanlar ve eşik yazılıdır, her çeyrek dönüşüm verisine göre düzeltilir."
+     },
+     {
+      "value": "model",
+      "label": "Model tabanlı puan",
+      "explanation": "Geçmiş satış verisinden öğrenen tahmin modeli.",
+      "scenario": "Yeterli geçmiş satış verisi varsa.",
+      "example": "CRM'in tahmini puan özelliği.",
+      "ruleDetail": "Model tabanlı puanda kullanılan veriler ve otomatik karar etkisi aydınlatma metninde belirtilir; puan tek başına olumsuz karar için kullanılmaz."
+     },
+     {
+      "value": "none",
+      "label": "Puan yok",
+      "explanation": "Bütün talepler aynı öncelikte.",
+      "scenario": "Talep sayısı azsa.",
+      "example": "Her talep sırayla aranır.",
+      "ruleDetail": "İlgi puanı kullanılmaz; talepler geliş sırasıyla işlenir."
+     }
+    ]
+   },
+   {
+    "id": "si_b2c_retention",
+    "label": "Geri Kazanım, Tavsiye ve Ek Satış",
+    "en": "Win-back, Referral & Upsell",
+    "type": "multiselect",
+    "agents": [
+     "poz:pazarlama:marketing_operations_crm_martech/crm-ve-lead-yonetimi-muduru/e-posta-pazarlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2c"
+      ]
+     }
+    ],
+    "explanation": "Mevcut ve eski müşterilerden yeniden satış ve tavsiye almak için kullanılacak programlar.",
+    "rule": "Tüketici geri kazanım ve tavsiye programları: {labels}.",
+    "scenario": "Tekrar satın alma ya da tavsiye önemliyse.",
+    "example": "Geri kazanım dizisi ve arkadaşını davet et programı.",
+    "options": [
+     {
+      "value": "winback",
+      "label": "Geri kazanım dizisi",
+      "explanation": "Bir süredir alışveriş yapmayan müşterilere teklif dizisi.",
+      "scenario": "Tekrar satın almanın önemli olduğu işlerde.",
+      "example": "3 adımlı \"sizi özledik\" dizisi.",
+      "ruleDetail": "Geri kazanım dizisi yalnız ticari ileti onayı olan müşterilere gönderilir; her iletide ret yolu bulunur."
+     },
+     {
+      "value": "referral",
+      "label": "Tavsiye programı",
+      "explanation": "Müşterinin arkadaşını davet etmesi ve ödül.",
+      "scenario": "Ağızdan ağıza yayılan ürünlerde.",
+      "example": "Davet eden ve edilen kişiye indirim.",
+      "ruleDetail": "Tavsiye programında davet edilen kişiye platform yalnız davet eden kişinin isteğiyle ve tek seferlik ileti gönderir; davet edilenin verisi davet dışında kullanılmaz."
+     },
+     {
+      "value": "upsell",
+      "label": "Ek satış / yükseltme",
+      "explanation": "Mevcut müşteriye üst paket ya da tamamlayıcı ürün.",
+      "scenario": "Birden çok ürün ya da paket varsa.",
+      "example": "Temel paket müşterisine profesyonel paket önerisi.",
+      "ruleDetail": "Ek satış iletileri mevcut müşteri ilişkisi içinde ve ticari ileti onayına göre gönderilir."
+     },
+     {
+      "value": "review_ask",
+      "label": "Değerlendirme isteme",
+      "explanation": "Satın alma sonrası yorum isteme.",
+      "scenario": "Yorumların satışa etkisi büyükse.",
+      "example": "Teslimattan 7 gün sonra yorum daveti.",
+      "ruleDetail": "Değerlendirme davetleri bütün müşterilere eşit gönderilir; yalnız memnun müşteriler seçilmez, yorum karşılığında yanıltıcı teşvik verilmez."
+     }
+    ]
+   },
+   {
+    "id": "si_b2c_phone",
+    "label": "Tüketicilere Telefonla Satış Ekibi",
+    "en": "Consumer Telesales Team",
+    "type": "boolean",
+    "agents": [
+     "poz:satis:08.03/ic-satis/ic-satis-temsilcisi"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2c"
+      ]
+     }
+    ],
+    "explanation": "Tüketicilere telefonla satış ya da geri arama yapan bir ekip olup olmadığını belirler; \"Evet\" ise telefonla satış kuralları açılır.",
+    "rule": "Tüketicilere telefonla satış ekibi: {booltext}.",
+    "scenario": "Satış ekibi tüketicileri arıyorsa.",
+    "example": "Çağrı merkezi geri arama taleplerini ve izinli listeyi arar.",
+    "yes": {
+     "scenario": "Satış ekibi tüketicileri telefonla arıyorsa.",
+     "example": "İç satış ekibi geri arama ve deneme bitişi aramalarını yapar."
+    },
+    "no": {
+     "scenario": "Tüketicilere telefonla satış yapılmıyorsa.",
+     "example": "Tüketici satışı yalnız site ve e-postayla."
+    }
+   },
+   {
+    "id": "si_telesales",
+    "label": "Telefonla Satış Kuralları",
+    "en": "Telesales Rules",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.03/ic-satis/ic-satis-temsilcisi",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2c"
+      ]
+     },
+     {
+      "field": "si_b2c_phone",
+      "in": [
+       true
+      ]
+     }
+    ],
+    "explanation": "Tüketicilere telefonla satışta uygulanacak kurallar. Telefon, çağrı merkezi ve otomatik arama da ticari elektronik ileti kapsamındadır: tacir ya da esnaf olmayan kişiye önceden onay ve İYS kaydı olmadan arama yapılmaz.",
+    "rule": "Telefonla satış kuralları: {labels}.",
+    "scenario": "Tüketicilere telefonla satış ekibi varsa.",
+    "example": "Arama listesi İYS ile eşitlenir, görüşme başında kimlik ve amaç söylenir, ret anında işlenir.",
+    "options": [
+     {
+      "value": "consent_check",
+      "label": "Aramadan önce İYS ve onay kontrolü",
+      "explanation": "Her aramadan önce kişinin telefonla ticari ileti onayı İYS'den kontrol edilir.",
+      "scenario": "Tüketiciye telefonla satışta zorunlu.",
+      "example": "Arama listesi her sabah İYS ile eşitlenir.",
+      "ruleDetail": "Tüketiciye ticari amaçlı arama yalnız İYS'de telefon onayı bulunan numaralara yapılır; liste her arama gününden önce İYS ile eşitlenir."
+     },
+     {
+      "value": "identity",
+      "label": "Görüşmenin başında kimlik ve ticari amaç",
+      "explanation": "Arayan firma unvanını, adını ve aramanın ticari amacını görüşmenin başında söyler.",
+      "scenario": "Her aramada zorunlu.",
+      "example": "\"Ben X A.Ş.'den Ayşe, size yeni paketimizi anlatmak için arıyorum.\"",
+      "ruleDetail": "Her görüşmenin başında firmanın ticaret unvanı, arayanın adı ve aramanın ticari amacı açıkça söylenir (Mesafeli Sözleşmeler Yönetmeliği ve Ticari İletişim Yönetmeliği; madde hukuk biriminin teyidiyle)."
+     },
+     {
+      "value": "source",
+      "label": "Verinin kaynağını söyleme",
+      "explanation": "Kişi sorarsa numarasının nereden alındığı söylenir.",
+      "scenario": "Her zaman.",
+      "example": "\"Numaranızı geçen ay sitemizdeki formdan bıraktınız.\"",
+      "ruleDetail": "İlgili kişi sorduğunda numaranın hangi kanaldan ve hangi onayla alındığı söylenir; aydınlatma metninin adresi verilir."
+     },
+     {
+      "value": "reject_now",
+      "label": "Ret anında işlenir",
+      "explanation": "\"Bir daha aramayın\" diyen kişi görüşme sırasında bastırma listesine alınır.",
+      "scenario": "Her zaman.",
+      "example": "Görüşme sonu kodu \"Ret\".",
+      "ruleDetail": "Arama istemeyen kişi görüşme sırasında ret olarak kaydedilir, ret en geç üç iş günü içinde İYS'ye bildirilir ve kişi bir daha aranmaz."
+     },
+     {
+      "value": "recording",
+      "label": "Görüşme kaydı aydınlatması",
+      "explanation": "Görüşme kaydediliyorsa başta söylenir.",
+      "scenario": "Çağrı kaydı yapılıyorsa.",
+      "example": "\"Hizmet kalitesi için görüşmemiz kaydedilmektedir.\"",
+      "ruleDetail": "Görüşme kaydediliyorsa görüşmenin başında bildirilir; kayıtlar saklama süresi sonunda silinir."
+     },
+     {
+      "value": "script_review",
+      "label": "Görüşme metni hukuk onaylı",
+      "explanation": "Satış konuşma metni ve teklif bilgileri hukuk biriminden geçer.",
+      "scenario": "Telefonla sözleşme kuruluyorsa.",
+      "example": "Metinde ön bilgilendirme maddeleri.",
+      "ruleDetail": "Telefonla satış konuşma metni ve mesafeli satış ön bilgilendirmesi hukuk birimince onaylanır; telefonla kurulan sözleşmede ön bilgilendirme ve sözleşme metni tüketiciye kalıcı veri saklayıcısıyla gönderilir."
+     },
+     {
+      "value": "no_robocall",
+      "label": "Otomatik arama yok",
+      "explanation": "Otomatik arama makinesi ve kayıtlı ses kullanılmaz.",
+      "scenario": "Her zaman önerilir.",
+      "example": "Bütün aramalar temsilci tarafından yapılır.",
+      "ruleDetail": "Tüketici satışında otomatik arama makinesi ve önceden kaydedilmiş sesli ileti kullanılmaz."
+     },
+     {
+      "value": "hours",
+      "label": "Arama saati politikası",
+      "explanation": "Aramaların yapılacağı saatleri şirket politikası belirler.",
+      "scenario": "Telefonla satış ekibi varsa.",
+      "example": "Hafta içi 09.00–20.00.",
+      "ruleDetail": "Tüketici aramaları şirketin yazılı arama saati politikasına göre yapılır (ör. hafta içi 09.00–20.00); politika hukuk birimince gözden geçirilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "si_b2c_phone",
+      "map": {
+       "true": [
+        "consent_check",
+        "identity",
+        "source",
+        "reject_now",
+        "script_review",
+        "no_robocall",
+        "hours"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "si_b2g": [
+   {
+    "id": "si_b2g_methods",
+    "label": "Hedeflenen Alım Usulleri",
+    "en": "Procurement Methods",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi",
+     "poz:satis:08.01/gelir-operasyonlari/kidemli-gelir-operasyonlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2g"
+      ]
+     }
+    ],
+    "explanation": "Kamuya satışta hangi alım usullerinin izleneceğini belirler (4734 sayılı Kamu İhale Kanunu).",
+    "rule": "Hedeflenen kamu alım usulleri: {labels}.",
+    "scenario": "Kamuya satış yapılıyorsa.",
+    "example": "Açık ihale ve doğrudan temin.",
+    "options": [
+     {
+      "value": "open",
+      "label": "Açık ihale",
+      "explanation": "Bütün isteklilerin teklif verebildiği ihale.",
+      "scenario": "Kamu satışında temel usul.",
+      "example": "Belediyenin yazılım bakım ihalesi.",
+      "ruleDetail": "Açık ihaleler EKAP'tan izlenir; ihale dokümanı ve teklif takvimi CRM'de fırsat olarak açılır."
+     },
+     {
+      "value": "restricted",
+      "label": "Belli istekliler arasında ihale",
+      "explanation": "Ön yeterlikten geçen isteklilerin teklif verdiği ihale.",
+      "scenario": "Uzmanlık gerektiren işlerde.",
+      "example": "Ön yeterlik başvurusu.",
+      "ruleDetail": "Belli istekliler arasında ihalede ön yeterlik belgeleri önceden hazır tutulur."
+     },
+     {
+      "value": "negotiated",
+      "label": "Pazarlık usulü",
+      "explanation": "İdarenin isteklilerle görüşerek yaptığı ihale.",
+      "scenario": "Kanunda sayılan hâllerde.",
+      "example": "Acil ihtiyaç ihalesi.",
+      "ruleDetail": "Pazarlık usulü ihalelerde görüşmeler yalnız idarenin belirlediği resmî kanaldan yapılır."
+     },
+     {
+      "value": "direct",
+      "label": "Doğrudan temin",
+      "explanation": "İhale yapılmadan, idarenin davet ettiği isteklilerle fiyat görüşülerek yapılan alım (4734 m. 22); EKAP'a kaydedilir, e-fiyat teklifi EKAP üzerinden verilebilir.",
+      "scenario": "Küçük tutarlı ya da tek kaynaklı alımlarda.",
+      "example": "Okul için eğitim yazılımı alımı.",
+      "ruleDetail": "Doğrudan temin alımları EKAP'tan izlenir; e-fiyat teklifi EKAP üzerinden hazırlanır; güncel tutar sınırları Kamu İhale Kurumu'ndan kontrol edilir."
+     },
+     {
+      "value": "framework",
+      "label": "Çerçeve anlaşma",
+      "explanation": "Belirli süre için birden çok alımın tek anlaşmayla yapılması.",
+      "scenario": "Sürekli alımlarda.",
+      "example": "Yıllık sarf malzemesi çerçeve anlaşması.",
+      "ruleDetail": "Çerçeve anlaşmalar dönemi ve yenileme tarihleriyle takvime yazılır."
+     }
+    ]
+   },
+   {
+    "id": "si_b2g_sources",
+    "label": "Kamu Fırsatı Kaynakları",
+    "en": "Public Opportunity Sources",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.01/gelir-operasyonlari/lead-yonlendirme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2g"
+      ]
+     }
+    ],
+    "explanation": "İhale ve alım fırsatlarının izleneceği kaynaklar.",
+    "rule": "Kamu fırsatı kaynakları: {labels}.",
+    "scenario": "Kamuya satış yapılıyorsa.",
+    "example": "EKAP günlük, hedef kurum duyuruları haftalık.",
+    "options": [
+     {
+      "value": "ekap",
+      "label": "EKAP ihale ve doğrudan temin ilanları",
+      "explanation": "Kamu İhale Kurumu'nun elektronik platformu.",
+      "scenario": "Her zaman.",
+      "example": "Günlük EKAP araması.",
+      "ruleDetail": "EKAP ilanları kayıtlı aramalarla günlük kontrol edilir."
+     },
+     {
+      "value": "institutions",
+      "label": "Hedef kurumların duyuruları",
+      "explanation": "Kurumların kendi sitelerindeki satın alma duyuruları.",
+      "scenario": "Belirli kurumlar hedefse.",
+      "example": "Hedef belediyelerin duyuru sayfaları.",
+      "ruleDetail": "Hedef kurumların duyuru sayfaları haftalık kontrol edilir."
+     },
+     {
+      "value": "budget",
+      "label": "Kurum yatırım ve bütçe planları",
+      "explanation": "Kurumların yıllık yatırım programı ve stratejik planları.",
+      "scenario": "Uzun satış döngüsünde.",
+      "example": "Stratejik planda dijital dönüşüm hedefi.",
+      "ruleDetail": "Kurum stratejik planları ve yatırım programları yılda bir incelenir; ihtiyaç tahmini fırsat listesine yazılır."
+     }
+    ]
+   },
+   {
+    "id": "si_b2g_docs",
+    "label": "Hazır Tutulacak Belgeler",
+    "en": "Qualification Documents",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.01/gelir-operasyonlari/kidemli-gelir-operasyonlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2g"
+      ]
+     }
+    ],
+    "explanation": "Teklif ve yeterlik için hazır ve güncel tutulacak belgeler.",
+    "rule": "Kamu teklifleri için hazır tutulan belgeler: {labels}.",
+    "scenario": "İhalelere katılınacaksa.",
+    "example": "EKAP kaydı, iş deneyim belgeleri, vergi ve SGK yazıları.",
+    "options": [
+     {
+      "value": "ekap_reg",
+      "label": "EKAP kaydı ve e-imza",
+      "explanation": "Firmanın EKAP kaydı ve e-teklif için e-imza.",
+      "scenario": "Her zaman.",
+      "example": "Yetkili kişilerin e-imzası.",
+      "ruleDetail": "EKAP firma kaydı ve yetkililerin e-imzaları güncel tutulur."
+     },
+     {
+      "value": "experience",
+      "label": "İş deneyim belgeleri",
+      "explanation": "Benzer işlerin iş deneyim belgeleri.",
+      "scenario": "Yeterlik istenen ihalelerde.",
+      "example": "Belgeler tarih sırasıyla klasörde.",
+      "ruleDetail": "İş deneyim belgeleri ve sözleşmeleri tek klasörde ve EKAP'ta güncel tutulur."
+     },
+     {
+      "value": "tax_sgk",
+      "label": "Vergi ve SGK borcu yoktur yazıları",
+      "explanation": "Teklif ve sözleşme aşamasında istenen yazılar.",
+      "scenario": "Her zaman.",
+      "example": "Aylık güncelleme.",
+      "ruleDetail": "Vergi ve SGK borcu yoktur yazıları her ay güncellenir."
+     },
+     {
+      "value": "registry",
+      "label": "Ticaret sicil ve imza sirküleri",
+      "explanation": "Ticaret sicil kaydı, faaliyet belgesi, imza sirküleri.",
+      "scenario": "Her zaman.",
+      "example": "Güncel imza sirküleri.",
+      "ruleDetail": "Ticaret sicil, faaliyet belgesi ve imza sirküleri geçerlilik tarihleriyle izlenir."
+     },
+     {
+      "value": "quality",
+      "label": "Kalite ve yerli malı belgeleri",
+      "explanation": "ISO belgeleri, yerli malı belgesi gibi ihalede avantaj ya da şart olan belgeler.",
+      "scenario": "İhale şartnamesinde isteniyorsa.",
+      "example": "ISO 27001 belgesi.",
+      "ruleDetail": "Kalite ve yerli malı belgeleri bitiş tarihleriyle Ortak Bilgiler › Sertifikalar ve Belgeler'de tutulur."
+     }
+    ]
+   },
+   {
+    "id": "si_b2g_ethics",
+    "label": "Kamu Görevlileriyle Temas Kuralları",
+    "en": "Public Official Contact Rules",
+    "type": "multiselect",
+    "agents": [
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani",
+     "poz:satis:08.01/gelir-operasyonlari/kidemli-gelir-operasyonlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "b2g"
+      ]
+     }
+    ],
+    "explanation": "Kamu kurumları ve görevlileriyle satış temasında uyulacak kurallar.",
+    "rule": "Kamu görevlileriyle temas kuralları: {labels}.",
+    "scenario": "Kamuya satış yapılıyorsa.",
+    "example": "İhale sürecinde yalnız resmî kanal, hediye yok.",
+    "options": [
+     {
+      "value": "official_only",
+      "label": "İhale sürecinde yalnız resmî kanal",
+      "explanation": "İhale ilanından sonuçlanmaya kadar idareyle yalnız ihale dokümanındaki resmî kanaldan iletişim.",
+      "scenario": "Her zaman.",
+      "example": "Sorular EKAP üzerinden.",
+      "ruleDetail": "İhale süreci boyunca idare görevlileriyle yalnız ihale dokümanındaki resmî kanaldan iletişim kurulur."
+     },
+     {
+      "value": "no_gifts",
+      "label": "Hediye ve ağırlama yok",
+      "explanation": "Kamu görevlilerine hediye, ağırlama ve menfaat sağlanmaz.",
+      "scenario": "Her zaman.",
+      "example": "Fuarda yalnız tanıtım materyali.",
+      "ruleDetail": "Kamu görevlilerine hediye, ağırlama ve menfaat sağlanmaz; kamu görevlileri etik kurallarına uyulur (hukuk biriminin teyidiyle)."
+     },
+     {
+      "value": "conflict",
+      "label": "Çıkar çatışması kontrolü",
+      "explanation": "Kurumda yakını çalışan personel ve eski kamu görevlisi çalışanlar için kontrol.",
+      "scenario": "Kamuya düzenli satış yapılıyorsa.",
+      "example": "Satış ekibi çıkar çatışması beyanı verir.",
+      "ruleDetail": "Kamu satışında çıkar çatışması beyanı alınır; eski kamu görevlilerinin çalışma kısıtlamaları hukuk birimince kontrol edilir."
+     },
+     {
+      "value": "pre_tender",
+      "label": "İhale öncesi bilgilendirme sınırları",
+      "explanation": "İhale öncesi tanıtım genel bilgi düzeyinde kalır; şartname yazımına yönlendirme yapılmaz.",
+      "scenario": "Kurumlara tanıtım yapılıyorsa.",
+      "example": "Genel ürün sunumu.",
+      "ruleDetail": "İhale öncesi tanıtımlar genel bilgi düzeyindedir; teknik şartnamenin belirli bir ürüne yönlendirilmesi istenmez."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "si_audiences",
+      "map": {
+       "b2g": [
+        "official_only",
+        "no_gifts",
+        "conflict",
+        "pre_tender"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "si_channel": [
+   {
+    "id": "si_partner_types",
+    "label": "İş Ortağı Türleri",
+    "en": "Partner Types",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "channel"
+      ]
+     }
+    ],
+    "explanation": "Kanalda yer alacak iş ortağı türleri.",
+    "rule": "Kanal iş ortağı türleri: {labels}.",
+    "scenario": "Kanal satışı yapılıyorsa.",
+    "example": "Bayi ve çözüm ortağı.",
+    "options": [
+     {
+      "value": "reseller",
+      "label": "Bayi",
+      "explanation": "Ürünü kendi adına alıp satan firma.",
+      "scenario": "Bölgesel satışta.",
+      "example": "İl bayileri.",
+      "ruleDetail": "Bayilerin satış fiyatını belirleme serbestisi korunur; yalnız tavsiye ya da azami fiyat bildirilir."
+     },
+     {
+      "value": "distributor",
+      "label": "Distribütör",
+      "explanation": "Bayilere dağıtım yapan toptan firma.",
+      "scenario": "Çok katmanlı dağıtımda.",
+      "example": "Bölge distribütörü.",
+      "ruleDetail": "Distribütör ve bayi rolleri sözleşmede ayrılır; bölge ve müşteri kısıtlamaları hukuk birimince değerlendirilir."
+     },
+     {
+      "value": "integrator",
+      "label": "Entegratör / çözüm ortağı",
+      "explanation": "Ürünü kendi hizmetiyle birlikte kuran ve uyarlayan firma.",
+      "scenario": "Kurulum gerektiren ürünlerde.",
+      "example": "Yazılım kurulum ortağı.",
+      "ruleDetail": "Çözüm ortakları sertifika ve eğitim düzeyine göre sınıflandırılır."
+     },
+     {
+      "value": "referral",
+      "label": "Referans / tavsiye ortağı",
+      "explanation": "Müşteri yönlendirip komisyon alan ortak.",
+      "scenario": "Danışman ve ajans ağlarında.",
+      "example": "Ajansın müşterisini yönlendirmesi.",
+      "ruleDetail": "Referans ortaklarına komisyon yalnız kayıtlı ve kazanılmış satışlar için ödenir."
+     },
+     {
+      "value": "white_label",
+      "label": "Beyaz etiket ortağı",
+      "explanation": "Ürünü kendi markasıyla satan ortak.",
+      "scenario": "Platform ürünlerinde.",
+      "example": "Ajansın kendi markasıyla sattığı yazılım.",
+      "ruleDetail": "Beyaz etiket ortaklarının marka ve veri sorumluluğu sözleşmede belirlenir."
+     }
+    ]
+   },
+   {
+    "id": "si_partner_fit",
+    "label": "İş Ortağı Seçim Ölçütleri",
+    "en": "Partner Fit Criteria",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi",
+     "poz:pazarlama:market_research_analytics/musteri-icgoruleri-muduru/segmentasyon-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "channel"
+      ]
+     }
+    ],
+    "explanation": "Yeni iş ortağı adaylarının hangi ölçütlerle seçileceği (iş ortağı ICP'si).",
+    "rule": "İş ortağı seçim ölçütleri: {labels}.",
+    "scenario": "Yeni iş ortağı aranıyorsa.",
+    "example": "Hedef müşterilere erişim ve teknik yeterlik.",
+    "options": [
+     {
+      "value": "customers",
+      "label": "Hedef müşterilere erişimi",
+      "explanation": "Ortağın bizim ICP'mize uyan müşterileri olması.",
+      "scenario": "Her zaman.",
+      "example": "Ortağın 200 KOBİ müşterisi.",
+      "ruleDetail": "İş ortağı adaylarının müşteri tabanı ICP ile karşılaştırılır."
+     },
+     {
+      "value": "capability",
+      "label": "Teknik / satış yeterliği",
+      "explanation": "Ürünü satabilecek ve destekleyebilecek ekip.",
+      "scenario": "Kurulum gerektiren ürünlerde.",
+      "example": "Sertifikalı teknik personel.",
+      "ruleDetail": "İş ortaklarının teknik ve satış yeterliği eğitim ve sertifikayla doğrulanır."
+     },
+     {
+      "value": "region",
+      "label": "Bölge kapsamı",
+      "explanation": "Doğrudan satışın ulaşamadığı bölgeler.",
+      "scenario": "Bölgesel genişlemede.",
+      "example": "Doğu Anadolu bayisi.",
+      "ruleDetail": "Bölge seçimi doğrudan satış kapsamıyla çakışmayacak biçimde yapılır."
+     },
+     {
+      "value": "no_conflict",
+      "label": "Rakip ürün satmaması",
+      "explanation": "Ortağın doğrudan rakip ürün satmaması ya da bunun yönetilmesi.",
+      "scenario": "Rekabetçi pazarlarda.",
+      "example": "Rakip ürün portföyü kontrolü.",
+      "ruleDetail": "Rakip ürün satan ortaklarla münhasırlık beklentisi rekabet hukuku açısından hukuk birimince değerlendirilir."
+     }
+    ]
+   },
+   {
+    "id": "si_partner_rules",
+    "label": "Kanal Kuralları",
+    "en": "Channel Rules",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "channel"
+      ]
+     }
+    ],
+    "explanation": "Aday kaydı, kanal çatışması, fiyat ve aday paylaşımı kuralları.",
+    "rule": "Kanal kuralları: {labels}.",
+    "scenario": "Kanal satışı yapılıyorsa.",
+    "example": "Aday kaydı 90 gün korunur, fiyat dayatılmaz.",
+    "options": [
+     {
+      "value": "deal_reg",
+      "label": "Aday kaydı (deal registration)",
+      "explanation": "İş ortağı getirdiği müşteriyi kaydettirir, belirli süre korunur.",
+      "scenario": "Her kanal programında önerilir.",
+      "example": "90 gün koruma.",
+      "ruleDetail": "İş ortakları getirdikleri adayları kayıt ettirir; kayıt belirli süre korunur ve bu sürede doğrudan satış ekibi o müşteriye ayrıca gitmez."
+     },
+     {
+      "value": "rules_of_engagement",
+      "label": "Doğrudan satışla çakışma kuralları",
+      "explanation": "Hangi müşterilerin doğrudan, hangilerinin kanal ile satılacağı.",
+      "scenario": "Doğrudan satış ekibi de varsa.",
+      "example": "500+ çalışanlı firmalar doğrudan.",
+      "ruleDetail": "Doğrudan ve kanal satışının müşteri ayrımı yazılıdır; çakışmada aday kaydı önceliklidir."
+     },
+     {
+      "value": "no_rpm",
+      "label": "Satış fiyatı dayatılmaz",
+      "explanation": "Bayilerin satış fiyatını belirleme serbestisi.",
+      "scenario": "Bayi kanalı varsa zorunlu.",
+      "example": "Tavsiye fiyat listesi.",
+      "ruleDetail": "Bayilere sabit ya da asgari satış fiyatı dayatılmaz; tavsiye ya da azami fiyat baskı ve teşvikle sabit fiyata dönüştürülmez (2002/2 sayılı Tebliğ, hukuk biriminin teyidiyle)."
+     },
+     {
+      "value": "lead_sharing",
+      "label": "Aday paylaşımı",
+      "explanation": "Pazarlamanın topladığı adayların ortaklara dağıtımı.",
+      "scenario": "Pazarlama aday üretiyorsa.",
+      "example": "Bölgeye göre otomatik dağıtım.",
+      "ruleDetail": "Ortaklarla paylaşılan aday verisi veri işleme sözleşmesine ve kişinin onayına dayanır; ortak veriyi yalnız o satış için kullanır."
+     },
+     {
+      "value": "mdf",
+      "label": "Ortak pazarlama bütçesi (MDF)",
+      "explanation": "Ortakların pazarlama faaliyetlerine destek.",
+      "scenario": "Kanal büyütülüyorsa.",
+      "example": "Çeyrek başına etkinlik desteği.",
+      "ruleDetail": "Ortak pazarlama bütçesi başvuru, onay ve harcama belgesiyle yönetilir."
+     },
+     {
+      "value": "portal",
+      "label": "İş ortağı portalı",
+      "explanation": "Ortakların aday kaydı, fiyat listesi ve materyallere eriştiği panel.",
+      "scenario": "Çok sayıda ortak varsa.",
+      "example": "Bayi portalı.",
+      "ruleDetail": "İş ortağı portalında her ortak yalnız kendi kayıtlarını görür (Panel & Portal Mimarisi)."
+     },
+     {
+      "value": "targets",
+      "label": "Ortak hedefleri ve performans",
+      "explanation": "Ortak başına satış hedefi ve değerlendirme.",
+      "scenario": "Her kanal programında.",
+      "example": "Çeyreklik iş gözden geçirme.",
+      "ruleDetail": "İş ortaklarının hedefleri ve performansı çeyrek başına gözden geçirilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "si_partner_types",
+      "map": {
+       "reseller": [
+        "deal_reg",
+        "rules_of_engagement",
+        "no_rpm"
+       ],
+       "distributor": [
+        "no_rpm"
+       ],
+       "referral": [
+        "deal_reg"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "si_sellers": [
+   {
+    "id": "si_seller_sources",
+    "label": "Satıcı Adayı Kaynakları",
+    "en": "Seller Sources",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "marketplace"
+      ]
+     }
+    ],
+    "explanation": "Pazar yerine yeni satıcı bulunacak kaynaklar.",
+    "rule": "Satıcı adayı kaynakları: {labels}.",
+    "scenario": "Proje bir pazar yeri ise.",
+    "example": "Fuarlar, sektör dernekleri ve satıcı ol sayfası.",
+    "options": [
+     {
+      "value": "other_marketplaces",
+      "label": "Diğer pazar yerlerindeki mağazalar",
+      "explanation": "Başka platformlarda satış yapan firmalar.",
+      "scenario": "Kategori boşluklarında.",
+      "example": "Trendyol'da güçlü kategori mağazaları.",
+      "ruleDetail": "Diğer pazar yerlerindeki mağazalara yalnız mağazanın herkese açık kurumsal iletişim kanalından ulaşılır; otomatik veri toplama yapılmaz."
+     },
+     {
+      "value": "associations",
+      "label": "Sektör dernekleri ve odalar",
+      "explanation": "Üretici ve esnaf dernekleri, ticaret odaları.",
+      "scenario": "Yerel üreticiler hedefse.",
+      "example": "El sanatları derneği ile ortak tanıtım.",
+      "ruleDetail": "Dernek ve odalarla iş birliği resmî yazışmayla yapılır."
+     },
+     {
+      "value": "fairs",
+      "label": "Fuar ve etkinlikler",
+      "explanation": "Sektör fuarlarında satıcı adayları.",
+      "scenario": "Fuarların önemli olduğu sektörlerde.",
+      "example": "Fuar standında satıcı kaydı.",
+      "ruleDetail": "Fuarda toplanan satıcı adaylarından izin ve aydınlatmayla iletişim bilgisi alınır."
+     },
+     {
+      "value": "inbound",
+      "label": "Satıcı ol sayfası ve reklam",
+      "explanation": "Satıcıların kendilerinin başvurduğu sayfa ve reklamlar.",
+      "scenario": "Her zaman önerilir.",
+      "example": "\"Satıcımız olun\" kampanyası.",
+      "ruleDetail": "Satıcı başvuru sayfası aydınlatma metni ve başvuru şartlarını gösterir."
+     },
+     {
+      "value": "referral",
+      "label": "Satıcıdan satıcıya tavsiye",
+      "explanation": "Mevcut satıcıların yeni satıcı getirmesi.",
+      "scenario": "Topluluk güçlüyse.",
+      "example": "Tavsiye eden satıcıya komisyon indirimi.",
+      "ruleDetail": "Satıcı tavsiye programında tavsiye edilen satıcıyla ilk temas tavsiye eden aracılığıyla kurulur."
+     }
+    ]
+   },
+   {
+    "id": "si_seller_funnel",
+    "label": "Satıcı Başlangıç Adımları",
+    "en": "Seller Onboarding Funnel",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi",
+     "poz:satis:08.01/gelir-operasyonlari/satis-surecleri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "marketplace"
+      ]
+     }
+    ],
+    "explanation": "Yeni satıcının kayıttan ilk satışa kadar geçeceği ve destekleneceği adımlar.",
+    "rule": "Satıcı başlangıç adımları: {labels}.",
+    "scenario": "Proje bir pazar yeri ise.",
+    "example": "Kayıt, doğrulama, ilk ürün, ilk satış ve aylık huni raporu.",
+    "options": [
+     {
+      "value": "signup",
+      "label": "Kayıt",
+      "explanation": "Satıcı başvurusu ve hesap açılışı.",
+      "scenario": "Her zaman.",
+      "example": "Başvuru formu.",
+      "ruleDetail": "Satıcı başvurusu Pazar Yeri Modülü'ndeki doğrulama adımlarıyla yürür."
+     },
+     {
+      "value": "verify",
+      "label": "Doğrulama",
+      "explanation": "Kimlik, vergi ve ödeme hesabı doğrulaması.",
+      "scenario": "Her zaman.",
+      "example": "Belgelerin kontrolü.",
+      "ruleDetail": "Doğrulama süresi ölçülür; bekleyen başvurular haftalık takip edilir."
+     },
+     {
+      "value": "first_listing",
+      "label": "İlk ürün",
+      "explanation": "İlk ürünün yüklenmesi; şablon ve destek.",
+      "scenario": "Her zaman.",
+      "example": "İlk ürün yükleme rehberi.",
+      "ruleDetail": "Doğrulanan satıcıya ilk ürün yükleme desteği verilir; 7 gün içinde ürün yüklemeyen satıcı aranır."
+     },
+     {
+      "value": "first_sale",
+      "label": "İlk satış",
+      "explanation": "İlk satışa kadar görünürlük desteği.",
+      "scenario": "Yeni satıcılarda.",
+      "example": "Yeni satıcılara vitrin desteği.",
+      "ruleDetail": "Yeni satıcılara ilk satışa kadar görünürlük desteği verilir ve ilk satış oranı izlenir."
+     },
+     {
+      "value": "activation_kpi",
+      "label": "Aktivasyon göstergeleri",
+      "explanation": "Kayıt → doğrulama → ilk ürün → ilk satış dönüşüm oranları.",
+      "scenario": "Her zaman önerilir.",
+      "example": "Aylık satıcı hunisi raporu.",
+      "ruleDetail": "Satıcı hunisi aylık raporlanır: kayıt, doğrulama, ilk ürün, ilk satış ve ilk 90 günde aktif kalma."
+     }
+    ]
+   }
+  ],
+  "si_donors": [
+   {
+    "id": "si_donor_segments",
+    "label": "Bağışçı Segmentleri",
+    "en": "Donor Segments",
+    "type": "multiselect",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/musteri-icgoruleri-muduru/segmentasyon-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "nonprofit"
+      ]
+     }
+    ],
+    "explanation": "Geliştirilecek bağışçı grupları.",
+    "rule": "Bağışçı segmentleri: {labels}.",
+    "scenario": "Proje bir STK ise.",
+    "example": "Düzenli bağışçılar ve kurum bağışçıları.",
+    "options": [
+     {
+      "value": "individual",
+      "label": "Bireysel bağışçılar",
+      "explanation": "Tek seferlik bağış yapan kişiler.",
+      "scenario": "Her STK'da.",
+      "example": "Kampanya bağışçıları.",
+      "ruleDetail": "Bireysel bağışçılara teşekkür ve bilgilendirme bağış ilişkisi içinde; kampanya iletileri onaylarına göre gönderilir."
+     },
+     {
+      "value": "recurring",
+      "label": "Düzenli bağışçılar",
+      "explanation": "Aylık düzenli bağış yapanlar.",
+      "scenario": "Düzenli bağış programı varsa.",
+      "example": "Aylık destekçi programı.",
+      "ruleDetail": "Düzenli bağışçılara yılda en az bir kez bağışlarının nereye harcandığı raporlanır."
+     },
+     {
+      "value": "major",
+      "label": "Büyük bağışçılar",
+      "explanation": "Yüksek tutarlı bağış yapan kişiler.",
+      "scenario": "Büyük bağış hedefi varsa.",
+      "example": "Kişisel görüşmeyle bağış.",
+      "ruleDetail": "Büyük bağışçılarla ilişki bir sorumlu tarafından yürütülür; bağışçının gizlilik tercihi kayda yazılır."
+     },
+     {
+      "value": "corporate",
+      "label": "Kurum bağışçıları ve sponsorlar",
+      "explanation": "Firmalar, kurumsal sosyal sorumluluk bütçeleri.",
+      "scenario": "Kurumsal destek hedefleniyorsa.",
+      "example": "Sponsorluk paketi.",
+      "ruleDetail": "Kurum bağışçılarına ulaşırken kurumsal satış kuralları (hedef hesap, karar verici, ilk temasta aydınlatma) uygulanır."
+     },
+     {
+      "value": "foundations",
+      "label": "Hibe veren kuruluşlar",
+      "explanation": "Vakıflar, uluslararası fonlar, kamu hibeleri.",
+      "scenario": "Proje tabanlı çalışılıyorsa.",
+      "example": "AB hibe çağrısı.",
+      "ruleDetail": "Hibe çağrıları takvimde izlenir; başvuru şartları kaynağından kontrol edilir."
+     }
+    ]
+   },
+   {
+    "id": "si_donor_rules",
+    "label": "Bağış ve Bağışçı Verisi Kuralları",
+    "en": "Donation & Donor Data Rules",
+    "type": "multiselect",
+    "agents": [
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "si_audiences",
+      "in": [
+       "nonprofit"
+      ]
+     }
+    ],
+    "explanation": "Bağış toplama izni, üye verisinin gizliliği ve bağışçı iletişimi kuralları.",
+    "rule": "Bağış ve bağışçı verisi kuralları: {labels}.",
+    "scenario": "Proje bir STK ise.",
+    "example": "İzin, onaylı iletişim ve yıllık şeffaflık raporu.",
+    "options": [
+     {
+      "value": "permit",
+      "label": "Yardım toplama izni",
+      "explanation": "Bağış toplama faaliyetleri için gereken izinler.",
+      "scenario": "Bağış kampanyası yapılıyorsa.",
+      "example": "Kampanya öncesi izin kontrolü.",
+      "ruleDetail": "Yardım toplama faaliyetleri 2860 sayılı Kanun ve yönetmeliğine göre gerekli izinlerle yürütülür (hukuk biriminin teyidiyle)."
+     },
+     {
+      "value": "membership_data",
+      "label": "Üye verisi özel nitelikli",
+      "explanation": "Dernek ve vakıf üyeliği özel nitelikli kişisel veridir.",
+      "scenario": "Üyesi olan STK'larda.",
+      "example": "Üye listesi pazarlamada kullanılmaz.",
+      "ruleDetail": "Üyelik bilgisi özel nitelikli kişisel veridir (KVKK m. 6); yalnız kuruluşun faaliyet alanıyla sınırlı ve üçüncü kişilere açıklanmadan işlenir."
+     },
+     {
+      "value": "consent",
+      "label": "Bağışçı iletişimi onaylı",
+      "explanation": "Bağış dışı iletiler için onay.",
+      "scenario": "Her zaman.",
+      "example": "Bülten için ayrı onay.",
+      "ruleDetail": "Bağışçılara bağış bilgilendirmesi dışındaki iletiler (kampanya, bülten) ticari ileti onayına göre gönderilir."
+     },
+     {
+      "value": "transparency",
+      "label": "Bağış kullanım şeffaflığı",
+      "explanation": "Bağışların nereye harcandığının raporlanması.",
+      "scenario": "Her zaman önerilir.",
+      "example": "Yıllık faaliyet raporu.",
+      "ruleDetail": "Bağışların kullanımı yılda en az bir kez raporlanır."
+     },
+     {
+      "value": "anonymity",
+      "label": "Gizlilik tercihi",
+      "explanation": "Bağışçının adının açıklanıp açıklanmayacağı.",
+      "scenario": "Bağışçılar duyuruluyorsa.",
+      "example": "İsmi gizli bağışçı.",
+      "ruleDetail": "Bağışçının adı yalnız yazılı izniyle açıklanır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "si_audiences",
+      "map": {
+       "nonprofit": [
+        "permit",
+        "membership_data",
+        "consent",
+        "transparency",
+        "anonymity"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "si_playbook": [
+   {
+    "id": "si_playbook_parts",
+    "label": "Oyun Kitabının Bölümleri",
+    "en": "Playbook Sections",
+    "type": "multiselect",
+    "agents": [
+     "poz:satis:08.01/gelir-operasyonlari/kidemli-gelir-operasyonlari-uzmani",
+     "poz:satis:08.02/kurumsal-musteri-kazanimi/satis-gelistirme-temsilcisi"
+    ],
+    "explanation": "İndirilecek satış oyun kitabına (satis-oyun-kitabi-<marka>.md) hangi bölümlerin gireceğini seçin. Oyun kitabı bu bölümün rehber sayfasından indirilir; Claude için hesap araştırma ve kişiselleştirme talimatları da oradadır.",
+    "rule": "Satış oyun kitabının bölümleri: {labels}. Oyun kitabı satış ekibine ve satışa destek veren Claude oturumuna verilir; kararlar değiştikçe yeniden indirilir.",
+    "scenario": "Satış ekibi ya da Claude için ortak kılavuz isteniyorsa.",
+    "example": "Bütün bölümler; yeni satış temsilcisinin ilk gün okuduğu belge.",
+    "options": [
+     {
+      "value": "audiences",
+      "label": "Hedef kitleler ve ICP",
+      "explanation": "Kitleler, uygun müşteri ölçütleri, hedef dışı firmalar, satın alma komitesi.",
+      "scenario": "Her oyun kitabında.",
+      "example": "\"Kime satıyoruz\" bölümü.",
+      "ruleDetail": "Oyun kitabı hedef kitleleri, ICP ölçütlerini, hedef dışı firmaları ve satın alma komitesini içerir."
+     },
+     {
+      "value": "signals",
+      "label": "Sinyaller ve öncelik",
+      "explanation": "İzlenen sinyaller, kaynaklar, temas süresi, öncelik kuralı.",
+      "scenario": "Sinyal izleniyorsa.",
+      "example": "\"Ne zaman ulaşıyoruz\" bölümü.",
+      "ruleDetail": "Oyun kitabı sinyalleri, kaynaklarını, temas süresini ve öncelik kuralını içerir."
+     },
+     {
+      "value": "tools_rules",
+      "label": "Araçlar ve kişisel veri kuralları",
+      "explanation": "Aday bulma araçları, soğuk erişim ve KVKK / ticari ileti kuralları.",
+      "scenario": "Her oyun kitabında önerilir.",
+      "example": "\"Hangi kurallarla\" bölümü.",
+      "ruleDetail": "Oyun kitabı aday bulma araçlarını ve kişisel veri / ticari ileti kurallarını içerir."
+     },
+     {
+      "value": "segments",
+      "label": "Kitleye özel bölümler",
+      "explanation": "Tüketici, kamu, kanal, pazar yeri ve bağışçı kuralları.",
+      "scenario": "Birden çok kitle varsa.",
+      "example": "Kamu ihale bölümü.",
+      "ruleDetail": "Oyun kitabı seçilen kitlelerin özel bölümlerini içerir."
+     },
+     {
+      "value": "sequences",
+      "label": "Diziler ve şablonlar",
+      "explanation": "Kanallar, dizi yapısı, adımlar, mesaj ve itiraz şablonları.",
+      "scenario": "Dizi kullanılıyorsa.",
+      "example": "\"Nasıl ulaşıyoruz\" bölümü.",
+      "ruleDetail": "Oyun kitabı dizi yapısını, adımlarını, mesaj ve itiraz şablonlarını içerir."
+     },
+     {
+      "value": "battlecards",
+      "label": "Rakip karşılaştırma kartları",
+      "explanation": "Rakipler › Rakip Listesi ve Rakip Aksiyonları'ndan rakip başına kart.",
+      "scenario": "Rakip listesi varsa.",
+      "example": "Rakip başına \"farkımız\" kartı.",
+      "ruleDetail": "Oyun kitabı rakip karşılaştırma kartlarını içerir; kartlarda yalnız doğrulanabilir bilgi bulunur, rakip kötülenmez."
+     },
+     {
+      "value": "accounts",
+      "label": "Hedef hesaplar",
+      "explanation": "Tier 1 ve Tier 2 hesaplar, öncelik ve sahipleri.",
+      "scenario": "Hedef hesap listesi varsa.",
+      "example": "Hesap tablosu.",
+      "ruleDetail": "Oyun kitabı hedef hesapları öncelik ve sahipleriyle içerir; kişi bilgileri oyun kitabına yazılmaz."
+     },
+     {
+      "value": "metrics",
+      "label": "Ölçüm ve hedefler",
+      "explanation": "Göstergeler ve aylık toplantı hedefi.",
+      "scenario": "Her oyun kitabında önerilir.",
+      "example": "\"Nasıl ölçüyoruz\" bölümü.",
+      "ruleDetail": "Oyun kitabı göstergeleri ve hedefleri içerir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "si_audiences",
+      "map": {
+       "b2b": [
+        "audiences",
+        "signals",
+        "tools_rules",
+        "segments",
+        "sequences",
+        "battlecards",
+        "accounts",
+        "metrics"
+       ],
+       "b2c": [
+        "audiences",
+        "signals",
+        "tools_rules",
+        "segments",
+        "sequences",
+        "battlecards",
+        "accounts",
+        "metrics"
+       ],
+       "b2g": [
+        "audiences",
+        "signals",
+        "tools_rules",
+        "segments",
+        "sequences",
+        "battlecards",
+        "accounts",
+        "metrics"
+       ],
+       "channel": [
+        "audiences",
+        "signals",
+        "tools_rules",
+        "segments",
+        "sequences",
+        "battlecards",
+        "accounts",
+        "metrics"
+       ],
+       "marketplace": [
+        "audiences",
+        "signals",
+        "tools_rules",
+        "segments",
+        "sequences",
+        "battlecards",
+        "accounts",
+        "metrics"
+       ],
+       "nonprofit": [
+        "audiences",
+        "signals",
+        "tools_rules",
+        "segments",
+        "sequences",
+        "battlecards",
+        "accounts",
+        "metrics"
+       ]
+      }
+     }
+    ]
    }
   ]
  },
@@ -1470,6 +3717,24 @@
  "fieldDrop": {
   "ip_leads": [
    "showIf"
+  ]
+ },
+ "showIfAdd": {
+  "mk_prospect_tools": [
+   {
+    "field": "si_audiences",
+    "in": [
+     "b2b"
+    ]
+   }
+  ],
+  "mk_prospect_rules": [
+   {
+    "field": "si_audiences",
+    "in": [
+     "b2b"
+    ]
+   }
   ]
  },
  "textReplace": [

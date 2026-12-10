@@ -29,7 +29,7 @@ D, end = json.JSONDecoder().raw_decode(h, i)
 S, F, G = D['sections'], D['fields'], D['sectionGuides']
 NONE = '__yok__'
 PH = {'select': '{label}', 'multiselect': '{labels}', 'boolean': '{booltext}', 'text': '{value}', 'textarea': '{value}',
-      'url': '{value}', 'number': '{value}', 'records': '{rows}', 'accounts': '{value}'}
+      'url': '{value}', 'number': '{value}', 'records': '{rows}', 'accounts': '{value}', 'color': '{value}'}
 
 
 def fail(m):
@@ -172,6 +172,11 @@ if not UNDO:
                 fail('taşınacak alan yok: ' + fid)
             snapF(fid)
             FI[fid]['section'] = sid
+    for fid, conds in src.get('showIfAdd', {}).items():
+        if fid not in FI:
+            fail('showIfAdd: alan yok ' + fid)
+        snapF(fid)
+        FI[fid]['showIf'] = [c for c in (FI[fid].get('showIf') or []) if c['field'] not in {x['field'] for x in conds}] + copy.deepcopy(conds)
     for fid, keys in src['fieldDrop'].items():
         snapF(fid)
         for k in keys:

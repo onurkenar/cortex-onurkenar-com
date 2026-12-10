@@ -22,7 +22,7 @@ const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pa
  PER={"1w":["Haftalık",{d:7}],"2w":["2 haftada bir",{d:14}],"1m":["Aylık",{m:1}],"3m":["3 ayda bir",{m:3}],"6m":["6 ayda bir",{m:6}],"1y":["Yılda bir",{m:12}],"rel":["Her yeni sürümde",null,"rel"],"camp":["Her kampanyada",null,"camp"]},
  EVN={rel:["Yeni sürüm yayınlandı","sürüm"],camp:["Yeni kampanya başladı","kampanya"]},
  /* sıklığı kararın kendisi olan alanlar (seçilen değer → sıklık) */
- RC={kt_review:{"6m":"6m","12m":"1y",campaign:"camp"},restore_testing:{Quarterly:"3m",Biannual:"6m",Annual:"1y","Before Major Release":"rel"},
+ RC={si_refresh:{"90d":"3m","180d":"6m"},kt_review:{"6m":"6m","12m":"1y",campaign:"camp"},restore_testing:{Quarterly:"3m",Biannual:"6m",Annual:"1y","Before Major Release":"rel"},
   au_recheck:{monthly:"1m",quarterly:"3m"},
   mk_plan_period:{monthly:"1m",quarterly:"3m",half:"6m",yearly:"1y"},
   mk_comp_refresh:{monthly:"1m",quarterly:"3m",campaign:"camp"},
@@ -34,7 +34,7 @@ const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pa
   mk_post_times:{data:"1m"},mk_st_audit_freq:{weekly:"1w",monthly:"1m",release:"rel"},
   mk_gads_rival_freq:{weekly:"1w",biweekly:"2w",monthly:"1m",campaign:"camp"},mk_meta_rival_freq:{weekly:"1w",biweekly:"2w",monthly:"1m",campaign:"camp"}},
  /* metninde sıklık yazan seçenekler ("dönemsel" → 3 ay, kullanıcı kararı) */
- RO={"etbis_policy|changes_30d":"3m","etbis_policy|crossborder_annual":"1y","etbis_policy|monthly_stats":"1m","semantic_rules|review_cycle":"6m","local_listings|inventory":"3m","local_reviews|monitor":"1w","local_nap|change_list":"1y","a11y_testing|audit":"1y","a11y_testing|user_test":"1y","privacy_retention|periodic_auto":"6m","privacy_retention|archive":"6m","yz_bots_train|allow":"1y","yz_cg_claim|wait":"1m",
+ RO={"si_tiers|tiered":"3m","si_tiers|abm":"3m","si_signal_sources|kap":"1w","si_signal_sources|ekap":"1w","si_signal_sources|review_intent":"1w","si_signal_sources|news":"1w","si_b2g_sources|ekap":"1w","si_verify|bounce_feedback":"1m","etbis_policy|changes_30d":"3m","etbis_policy|crossborder_annual":"1y","etbis_policy|monthly_stats":"1m","semantic_rules|review_cycle":"6m","local_listings|inventory":"3m","local_reviews|monitor":"1w","local_nap|change_list":"1y","a11y_testing|audit":"1y","a11y_testing|user_test":"1y","privacy_retention|periodic_auto":"6m","privacy_retention|archive":"6m","yz_bots_train|allow":"1y","yz_cg_claim|wait":"1m",
   "yz_meta_ai|use":"1w","yz_meta_ai|waitlist":"1m","pentest_executor|hybrid":"1y","pentest_schedule|annual":"1y","pentest_schedule|ci_dast":"rel",
   "mt_cat_source|manual":"1m","slo_practices|error_budget":"1m","gg_gc_billing|monthly":"1m","gg_gc_iam|review":"3m","gg_gc_apis|rotate":"1y","slo_practices|capacity_review":"3m","admin_user_mgmt|periodic_review":"3m",
   "approval_roles|periodic_review":"3m","cookie_behavior|inventory":"1m","privacy_breach|response_plan":"1y","privacy_breach|drill":"1y",

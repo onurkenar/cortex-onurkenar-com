@@ -38,6 +38,8 @@ const MR=[
  ["mk_st_tools",["ahrefs","awt"],["ahrefs"]],["mk_st_tools",["semrush"],["semrush"]],["mk_st_tools",["similarweb"],["similarweb"]],["mk_st_tools",["ubersuggest"],["ubersuggest-by-neil-patel"]],
  ["mk_st_mcp",["ahrefs_mcp"],["ahrefs"]],["mk_st_mcp",["semrush_mcp"],["semrush"]],["mk_st_mcp",["similarweb_mcp"],["similarweb"]],
  ["au_access",["ga4"],["google-analytics"]],
+ ["mk_prospect_tools",["apollo"],["apollo"]],["mk_prospect_tools",["zoominfo"],["zoominfo"]],["mk_prospect_tools",["lusha"],["lusha"]],["mk_prospect_tools",["crunchbase"],["crunchbase-mcp"]],
+ ["si_signal_sources",["crunchbase"],["crunchbase-mcp"]],["si_signal_sources",["traffic"],["similarweb"]],
  ["crm_sync",["hubspot"],["hubspot"]],["crm_sync",["salesforce"],["salesforce"]],["crm_sync",["pipedrive"],["pipedrive-mcp"]],["crm_sync",["zoho"],["zoho-crm"]],
  ["sub_provider",["stripe"],["stripe"]],
  ["cs_video",["meet"],["google-calendar"]],["cs_video",["zoom"],["zoom-for-claude"]],["cs_video",["teams"],["microsoft-365"]],

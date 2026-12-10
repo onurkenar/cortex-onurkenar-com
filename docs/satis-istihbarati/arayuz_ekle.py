@@ -15,6 +15,8 @@ ROOT = __file__.rsplit("/docs/", 1)[0]
 V = ROOT + "/docs/v26/"
 CORE = open(V + "v26-salesmenu-core.js", encoding="utf-8").read().strip()
 JS = open(V + "v26-salesmenu.js", encoding="utf-8").read().strip()
+SJS = open(V + "v26-sales.js", encoding="utf-8").read().strip()
+SCSS = open(V + "v26-sales.css", encoding="utf-8").read().strip()
 ICON = "M4 8h16v11H4zM9 8V5.5h6V8M4 13h16"
 LABEL = "Satış İstihbaratı"
 SDESC = ("İdeal müşteri profili ve hedef hesaplar, satın alma sinyalleri, aday bulma araçları ve soğuk erişim kuralları, veri zenginleştirme "
@@ -26,25 +28,33 @@ GUIDE_STEP = ('\n /* 6d — Satış İstihbaratı (2026-12-10) */\n T.push({id:"
               'why:"İdeal müşteri profili, hedef hesaplar, satın alma sinyalleri, aday bulma araçları ve soğuk erişim kuralları satış ekibinin kime, ne zaman ve hangi kurallarla ulaşacağını belirler. Rakip listesinden sonra, soğuk erişim başlamadan önce yapılır.",kids:[\n'
               '  decLeaf("sales-decide","Satış İstihbaratı kararları",cnt(inArea("sales")),"ICP ve hedef hesaplar, sinyaller, aday bulma araçları ve kişisel veri kuralları, veri zenginleştirme, soğuk erişim dizileri ve ölçüm, adaylar ve şirket profilleri.")]});')
 RIV_GUIDE_OLD = 'karşı aksiyonlar ve potansiyel müşteri adayları.")]});'
+KT = 'ktmd:{k:"ktmd",t:"Marka kreatif kılavuzu",ty:"MD",'
+SAL = 'salmd:{k:"salmd",t:"Satış oyun kitabı",ty:"MD",d:"Satış İstihbaratı kararları: hedef kitleler, ideal müşteri profili, sinyaller, araç ve kişisel veri kuralları, erişim dizileri, rakip kartları ve öncelikli hesaplar; satış ekibine ve satış işini yürüten Claude oturumuna verilecek tek dosya.",name:()=>window.SAL?SAL.fname():"satis-oyun-kitabi.md",gen:()=>SAL.playbookMd(),ok:()=>has("salExportBox"),...areaRow(["sales"],"Satış İstihbaratı"),copy:true},\n '
 SRC = {
  "v26-nav-numbers.js": [('creative:9,rivals:10};', 'creative:9,rivals:10,sales:11};', 'rivals:10,sales:11};'),
                         ('["sideRivalsBtn","rivals"]]', '["sideRivalsBtn","rivals"],["sideSalesBtn","sales"]]', '["sideSalesBtn","sales"]]')],
  "v26-area-dash.js": [('creative:"Kreatif Tasarım",rivals:"Rakipler"};', 'creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"' + LABEL + '"};', 'rivals:"Rakipler",sales:"'),
                       ('karşı aksiyonlar ve potansiyel müşteri adayları."};', 'karşı aksiyonlar.",\n sales:"' + SDESC + '"};', ' sales:"İdeal müşteri')],
- "v26-todo.js": [('["creative","Kreatif Tasarım"],["rivals","Rakipler"]],', '["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","' + LABEL + '"]],', '["rivals","Rakipler"],["sales","')],
+ "v26-todo.js": [('["creative","Kreatif Tasarım"],["rivals","Rakipler"]],', '["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","' + LABEL + '"]],', '["rivals","Rakipler"],["sales","'),
+                 (' RC={kt_review:', ' RC={si_refresh:{"90d":"3m","180d":"6m"},kt_review:', 'RC={si_refresh:'),
+                 (' RO={', ' RO={"si_tiers|tiered":"3m","si_tiers|abm":"3m","si_signal_sources|kap":"1w","si_signal_sources|ekap":"1w","si_signal_sources|review_intent":"1w","si_signal_sources|news":"1w","si_b2g_sources|ekap":"1w","si_verify|bounce_feedback":"1m",', 'RO={"si_tiers|tiered"')],
  "v26-guide.js": [('rivals:["10","Rakipler"]};', 'rivals:["10","Rakipler"],sales:["11","' + LABEL + '"]};', 'sales:["11","'),
                   (RIV_GUIDE_OLD, 'karşı aksiyonlar.")]});' + GUIDE_STEP, 'id:"s-sales"')],
  "v26-noagent.js": [('"creative","rivals"];', '"creative","rivals","sales"];', '"rivals","sales"];')],
  "v26-phase-agents.js": [('claude:["project","common","marketing","creative","rivals"],prompts:["project","common","marketing","plan","google","meta","ai","creative","rivals"],marketing:["marketing","plan","creative","rivals"],',
                           'claude:["project","common","marketing","creative","rivals","sales"],prompts:["project","common","marketing","plan","google","meta","ai","creative","rivals","sales"],marketing:["marketing","plan","creative","rivals","sales"],',
                           '"creative","rivals","sales"],prompts')],
- "v26-downloads.js": [('["rivals","Rakipler"]];\nconst ', '["rivals","Rakipler"],["sales","' + LABEL + '"]];\nconst ', '["sales","' + LABEL + '"]];\nconst '),
+ "v26-downloads.js": [(KT, SAL + KT, 'salmd:{k:"salmd"'),
+                      ('"yzmd","ktmd"]},', '"yzmd","ktmd","salmd"]},', '"ktmd","salmd"]},'),
+                      ('items:["mkjson","mkprompt","ktmd","mkplan","cvics"]', 'items:["mkjson","mkprompt","ktmd","salmd","mkplan","cvics"]', '"ktmd","salmd","mkplan"'),
+                      ('["rivals","Rakipler"]];\nconst ', '["rivals","Rakipler"],["sales","' + LABEL + '"]];\nconst ', '["sales","' + LABEL + '"]];\nconst '),
                       ('Kreatif Tasarım ve Rakipler kararları', 'Kreatif Tasarım, Rakipler ve Satış İstihbaratı kararları', 'Rakipler ve Satış İstihbaratı kararları'),
                       ('"creative","rivals"],"Pazarlama"),', '"creative","rivals","sales"],"Pazarlama"),', '"rivals","sales"],"Pazarlama"),'),
                       ('areas:["marketing","plan","creative","rivals"],items:[', 'areas:["marketing","plan","creative","rivals","sales"],items:[', '"rivals","sales"],items:['),
                       ('[data-mod="rivals"]\')||rail', '[data-mod="sales"]\')||rail.querySelector(\'[data-mod="rivals"]\')||rail', '[data-mod="sales"]\')||rail'),
                       ('getElementById("sideRivalsBtn")||document.getElementById("sideCreativeBtn")', 'getElementById("sideSalesBtn")||document.getElementById("sideRivalsBtn")||document.getElementById("sideCreativeBtn")', 'getElementById("sideSalesBtn")||')],
- "v26-mcp-rec.js": [('a==="creative"||a==="rivals"}),"Pazarlama', 'a==="creative"||a==="rivals"||a==="sales"}),"Pazarlama', 'a==="rivals"||a==="sales"}),"Pazarlama'),
+ "v26-mcp-rec.js": [(' ["crm_sync",["hubspot"],["hubspot"]],', ' ["mk_prospect_tools",["apollo"],["apollo"]],["mk_prospect_tools",["zoominfo"],["zoominfo"]],["mk_prospect_tools",["lusha"],["lusha"]],["mk_prospect_tools",["crunchbase"],["crunchbase-mcp"]],\n ["si_signal_sources",["crunchbase"],["crunchbase-mcp"]],["si_signal_sources",["traffic"],["similarweb"]],\n ["crm_sync",["hubspot"],["hubspot"]],', '["mk_prospect_tools",["apollo"],["apollo"]]'),
+                    ('a==="creative"||a==="rivals"}),"Pazarlama', 'a==="creative"||a==="rivals"||a==="sales"}),"Pazarlama', 'a==="rivals"||a==="sales"}),"Pazarlama'),
                     ('a==="creative"||a==="rivals",', 'a==="creative"||a==="rivals"||a==="sales",', 'a==="rivals"||a==="sales",')],
 }
 DOC_OLD = 'SEO denetiminin rakip kontrolleri kural değildir, denetim promptuna yazılır.</p></div>'
@@ -82,7 +92,7 @@ def main():
         fail("kullanım: arayuz_ekle.py <html>")
     p = sys.argv[1]
     s = open(p, encoding="utf-8").read()
-    for t in (CORE, JS):
+    for t in (CORE, JS, SJS, SCSS):
         if "</script" in t.lower() or "<!--" in t:
             fail("kaynakta </script ya da <!-- var")
     if 'id="v26-rivalmenu"' not in s:
@@ -108,6 +118,8 @@ def main():
         open(rf, "w", encoding="utf-8").write(trs(rv))
     s = put(s, r"/\*V26-SALESMENU:BEGIN\*/.*?/\*V26-SALESMENU:END\*/\n", "/*V26-SALESMENU:BEGIN*/\n" + CORE + "\n/*V26-SALESMENU:END*/\n", "function mkRuleGroups(){")
     s = put(s, r'<script id="v26-salesmenu">.*?</script>\n', '<script id="v26-salesmenu">\n' + JS + "\n</script>\n", '<script id="v26-mobile">')
+    s = put(s, r'<script id="v26-sales">.*?</script>\n', '<script id="v26-sales">\n' + SJS + "\n</script>\n", '<script id="v26-mobile">')
+    s = put(s, r'<style id="v26-sales">.*?</style>\n', '<style id="v26-sales">\n' + SCSS + "\n</style>\n", '<style id="v26-mobile">')
     s = once(s, 's.sub==="creative"||s.sub==="rivals")?s.sub', 's.sub==="creative"||s.sub==="rivals"||s.sub==="sales")?s.sub', 's.sub==="sales")?s.sub')
     s = once(s, 'rivals:"",common:""}', 'rivals:"",sales:"",common:""}', 'sales:"",common:""}')
     s = once(s, 'rivals:"Rakipler",common:"Ortak Bilgiler"}', 'rivals:"Rakipler",sales:"' + LABEL + '",common:"Ortak Bilgiler"}', 'sales:"' + LABEL + '",common:')
