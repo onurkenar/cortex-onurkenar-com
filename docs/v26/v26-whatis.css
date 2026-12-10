@@ -1,0 +1,81 @@
+/* "Bu nedir?" açıklama paneli (2026-12-10) — docs/v26/v26-whatis.js ile birlikte; kaynak → docs/v26/bu_nedir_ekle.py */
+.wiBtn{display:inline-flex;align-items:center;gap:5px;margin-left:12px;padding:4px 10px;border:1px solid #c9d3e0;border-radius:999px;background:#f3f6fb;color:#1d4ed8;font:inherit;font-size:12.5px;font-weight:700;line-height:1.3;vertical-align:middle;cursor:pointer;white-space:nowrap}
+.wiBtn:hover{background:#e6eefb;border-color:#9fb4d8}
+.wiBtn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.wiBtn span{font-size:13px;font-weight:800}
+.fieldCrumb .wiBtn.wiCrumb{margin-left:8px}
+.singleField #fieldBox .field>h2>.wiBtn{display:none}
+#fieldBox .field>h2{scroll-margin-top:calc(var(--hdH,76px) + 12px)}
+html.wiOn{overflow:hidden}
+#wiDlg{position:fixed;inset:0 0 0 auto;margin:0;width:min(640px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid #dde3ea;background:#fff;color:#16191d;box-shadow:-18px 0 48px rgba(15,23,42,.18);display:flex;flex-direction:column;font:inherit}
+#wiDlg:not([open]){display:none}
+#wiDlg::backdrop{background:rgba(15,23,42,.38)}
+#wiDlg .wiTop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #e6eaef;flex:0 0 auto}
+#wiDlg .wiTop>b{font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5b6470}
+#wiDlg .wiTopA{display:flex;gap:8px;align-items:center}
+#wiDlg .wiGoBtn{padding:6px 12px;border:1px solid #1d4ed8;border-radius:9px;background:#1d4ed8;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#wiDlg .wiX{width:34px;height:34px;border:1px solid #dde3ea;border-radius:9px;background:#fff;color:#333;font:inherit;font-size:15px;cursor:pointer}
+#wiDlg .wiScroll{overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 40px;flex:1 1 auto}
+.wiHead .wiPath{font-size:12.5px;color:#6b727c;font-weight:600;margin-bottom:4px}
+.wiHead h2{margin:0 0 10px;font-size:22px;line-height:1.25}
+.wiN{display:inline-block;margin-right:8px;opacity:.5;font-weight:800}
+.wiChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.wiB{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef1f5;color:#3d4550;font-size:11.5px;font-weight:700;line-height:1.5;margin-left:6px;vertical-align:middle}
+.wiChips .wiB{margin-left:0}
+.wiB.sel{background:#dcfce7;color:#166534}.wiB.pr{background:#e0e7ff;color:#3730a3}.wiB.rc{background:#fef3c7;color:#92400e}
+.wiB.off{background:#f1f5f9;color:#64748b;border:1px dashed #cbd5e1}.wiB.ty{background:#e0f2fe;color:#075985}.wiB.req{background:#fee2e2;color:#991b1b}
+.wiSec{margin-top:18px;padding-top:14px;border-top:1px solid #edf0f3}
+.wiSec h3{margin:0 0 8px;font-size:15.5px}
+.wiSec p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.wiSec ul{margin:4px 0 10px;padding-left:20px;font-size:14px;line-height:1.55}
+.wiSec li{margin:2px 0}
+.wiK{display:block;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#6b727c;margin-bottom:2px}
+.wiMeta,.wiYN{margin:8px 0;padding:10px 12px;border-radius:10px;background:#f7f9fc;border:1px solid #e6ebf2}
+.wiMeta p span,.wiYN p span,.wiOpt p span{display:block;font-size:11.5px;font-weight:800;color:#6b727c;text-transform:uppercase;letter-spacing:.03em}
+.wiYN>b{display:block;margin-bottom:4px}
+.wiSecP{padding:10px 12px;border-left:3px solid #c7d2fe;background:#f8faff;border-radius:0 8px 8px 0}
+.wiRec{padding:8px 12px;border-radius:9px;background:#fffbeb;border:1px solid #fde68a}
+.wiHint{color:#6b727c;font-size:13px!important}
+.wiNote{padding:8px 12px;border-radius:9px;background:#f1f5f9}
+.wiOpts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.wiOpt{border:1px solid #e3e8ee;border-radius:10px;background:#fff}
+.wiOpt.sel{border-color:#86efac;background:#f6fef9}
+.wiOpt>summary{cursor:pointer;padding:8px 12px;font-size:14px;line-height:1.45;list-style-position:inside}
+.wiOpt>summary b{font-weight:700}
+.wiOpt>p{padding:0 12px;font-size:13.5px}
+.wiOpt>p:last-child{padding-bottom:6px}
+.wiRule{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0}
+.wiRule b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#166534;margin-bottom:4px}
+.wiRule p{margin:0;white-space:pre-line}
+.wiVal{padding:10px 12px;border-radius:10px;background:#f7f9fc;border:1px solid #e6ebf2;font-size:14px}
+.wiVal ul{margin:0}
+.wiWarn{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;font-size:14px}
+.wiLink{display:inline;padding:0;border:0;background:none;color:#1d4ed8;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.wiLink .wiN{margin-right:4px}
+.wiG{margin:6px 0;border:1px solid #e6eaef;border-radius:10px}
+.wiG>summary{cursor:pointer;padding:8px 12px;font-weight:700;font-size:14px}
+.wiG>ul{margin:0 0 8px}
+.wiG a{color:#1d4ed8}
+.wiSec small{color:#6b727c}
+@media(max-width:600px){#wiDlg{width:100vw;border-left:0}.wiBtn{margin-left:8px;padding:3px 8px;font-size:12px}#wiDlg .wiScroll{padding:14px 14px 40px}.wiHead h2{font-size:19px}}
+[data-theme="dark"] .wiBtn{background:#1a2230;border-color:#334155;color:#93c5fd}
+[data-theme="dark"] .wiBtn:hover{background:#223047}
+[data-theme="dark"] #wiDlg{background:var(--bg,#0e1013);color:var(--text,#e7e9ec);border-left-color:var(--border,#262b31)}
+[data-theme="dark"] #wiDlg .wiTop{border-bottom-color:var(--border,#262b31)}
+[data-theme="dark"] #wiDlg .wiTop>b,[data-theme="dark"] .wiHead .wiPath,[data-theme="dark"] .wiK,[data-theme="dark"] .wiHint,[data-theme="dark"] .wiSec small,
+[data-theme="dark"] .wiMeta p span,[data-theme="dark"] .wiYN p span,[data-theme="dark"] .wiOpt p span{color:var(--muted,#a2a8b0)}
+[data-theme="dark"] #wiDlg .wiX{background:var(--surface,#16191d);border-color:var(--border,#262b31);color:var(--text,#e7e9ec)}
+[data-theme="dark"] .wiSec{border-top-color:var(--border,#262b31)}
+[data-theme="dark"] .wiMeta,[data-theme="dark"] .wiYN,[data-theme="dark"] .wiVal,[data-theme="dark"] .wiNote{background:#151a21;border-color:var(--border,#262b31)}
+[data-theme="dark"] .wiSecP{background:#141a26;border-left-color:#4f46e5}
+[data-theme="dark"] .wiRec{background:#2a2110;border-color:#78591a}
+[data-theme="dark"] .wiOpt,[data-theme="dark"] .wiG{background:var(--surface,#16191d);border-color:var(--border,#262b31)}
+[data-theme="dark"] .wiOpt.sel{background:#102419;border-color:#166534}
+[data-theme="dark"] .wiRule{background:#0f2418;border-color:#166534}
+[data-theme="dark"] .wiRule b{color:#86efac}
+[data-theme="dark"] .wiWarn{background:#2a1a0c;border-color:#9a3412}
+[data-theme="dark"] .wiLink,[data-theme="dark"] .wiG a{color:#93c5fd}
+[data-theme="dark"] .wiB{background:#222831;color:#cbd2da}
+[data-theme="dark"] .wiB.sel{background:#14361f;color:#86efac}[data-theme="dark"] .wiB.pr{background:#24264a;color:#c7d2fe}
+[data-theme="dark"] .wiB.rc{background:#3a2c0c;color:#fcd34d}[data-theme="dark"] .wiB.ty{background:#0c2a3a;color:#7dd3fc}
+[data-theme="dark"] .wiB.req{background:#3b1212;color:#fca5a5}[data-theme="dark"] .wiB.off{background:#1a1f26;color:#94a3b8;border-color:#334155}
