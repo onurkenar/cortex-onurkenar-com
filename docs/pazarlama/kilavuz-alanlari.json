@@ -12997,6 +12997,269 @@
      "ruleDetail": "Aday araçlarından toplu dışa aktarma yalnız yetkili rollerde yapılır, kim, ne zaman, kaç kayıt bilgisiyle kaydedilir; dışa aktarılan dosya CRM'e alındıktan sonra silinir."
     }
    ]
+  },
+  {
+   "id": "mk_th_account",
+   "section": "mk_social",
+   "after": "mk_x_profile_setup",
+   "label": "Threads Hesap Kurulumu",
+   "en": "Threads Account Setup",
+   "type": "select",
+   "explanation": "Markanın Threads profilinin Instagram hesabıyla mı yoksa Instagram'dan bağımsız olarak mı açılacağını belirler. Threads Türkiye'de 29 Nisan 2024'te kapanmıştı; Rekabet Kurulu'nun 10.06.2026 tarihli kararıyla yeniden açılması onaylandı (Rekabet Kurumu duyurusu, 23.6.2026). Türkiye'de iki seçenek sunulur: Threads'i Instagram hesabıyla kullanmak ya da Instagram'dan bağımsız, telefon numarasıyla hesap açmak; bağımsız hesapta Instagram hesabından gelen kişisel veriler Threads verileriyle birleştirilmez.",
+   "rule": "Threads hesabı: {label}.",
+   "scenario": "Threads markanın mecraları arasındaysa, profil açılmadan önce verilir.",
+   "example": "Instagram'da zaten aktif olan bir kafe Threads'i aynı kullanıcı adıyla Instagram hesabından açar; Instagram'ı olmayan bir danışmanlık firması Threads'i telefon numarasıyla bağımsız açar.",
+   "showIf": [
+    {
+     "field": "mk_platforms",
+     "in": [
+      "threads"
+     ]
+    }
+   ],
+   "recommend": [
+    {
+     "field": "mk_platforms",
+     "map": {
+      "instagram": [
+       "instagram"
+      ]
+     }
+    }
+   ],
+   "agents": [
+    "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/threads-uzmani",
+    "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/instagram-uzmani"
+   ],
+   "options": [
+    {
+     "value": "instagram",
+     "label": "Instagram hesabıyla",
+     "explanation": "Threads profili markanın Instagram hesabıyla açılır; kullanıcı adı Instagram'daki adla aynıdır.",
+     "scenario": "Markanın aktif bir Instagram profesyonel hesabı varsa.",
+     "example": "Profil @marka adıyla iki uygulamada aynı görünür.",
+     "ruleDetail": "Threads profili Instagram profesyonel hesabıyla, aynı kullanıcı adıyla açılır; Meta › Asgari Instagram Ayarları'ndaki “Threads profili” seçeneği bu durumda geçerlidir. Instagram hesabına kimin erişebildiği Threads'e de erişim demektir; yetkiler Meta İşletme Portföyü'nde birlikte gözden geçirilir. Meta reklamlarında Threads yerleşimi Threads profiliyle ya da Instagram hesabıyla yayınlanabilir."
+    },
+    {
+     "value": "phone",
+     "label": "Instagram'dan bağımsız (telefon numarasıyla)",
+     "explanation": "Threads profili Instagram hesabı olmadan, telefon numarasıyla açılır; Türkiye'de Rekabet Kurulu kararına bağlı olarak sunulan seçenektir.",
+     "scenario": "Markanın Instagram hesabı yoksa ya da Threads'in Instagram verisinden ayrı tutulması isteniyorsa.",
+     "example": "Kurumsal hat numarasıyla açılan Threads profili Instagram'dan bağımsız yönetilir.",
+     "ruleDetail": "Threads profili Instagram'dan bağımsız olarak kurumsal bir telefon numarasıyla açılır (kişisel numara kullanılmaz; numara ve hesap sahibi şirkettir, giriş bilgileri parola yöneticisinde tutulur). Kullanıcı adı diğer mecralardaki marka adıyla aynı seçilir. Bu hesapta Instagram'dan gelen kişisel veriler Threads ile birleştirilmez (Rekabet Kurulu, 10.06.2026). Meta › Asgari Instagram Ayarları'ndaki “Threads profili” seçeneği bu durumda kullanılmaz. Profilin Meta reklam hesabına ve İşletme Portföyü'ne bağlanıp bağlanamadığı kurulumda Reklam Yöneticisi'nde kontrol edilir."
+    }
+   ]
+  },
+  {
+   "id": "mk_th_listing",
+   "section": "mk_social",
+   "after": "mk_th_account",
+   "label": "Threads'te Ürün ve Hizmet Tanıtımı",
+   "en": "Product and Service Promotion on Threads",
+   "type": "multiselect",
+   "explanation": "Markanın ürün ve hizmetlerinin Threads'te nasıl tanıtılacağını belirler. Threads'te mağaza ya da ürün kataloğu bölümü yoktur; tanıtım profil bağlantıları, bağlantılı gönderiler, konu etiketleri ve sohbetle yapılır. Profile en çok beş bağlantı eklenebilir ve profilde ya da gönderilerde paylaşılan bağlantıların ziyaret sayısı İstatistikler'de görünür (Meta, 15 Mayıs 2025). Meta'ya göre konu etiketi taşıyan gönderiler genel olarak daha çok görüntülenir; yanıt onayıyla yanıtlar herkese görünmeden önce incelenebilir (Meta, 30 Ekim 2025). Threads Türkiye'de 29 Nisan 2024'te kapanmıştı; Rekabet Kurulu'nun 10.06.2026 tarihli kararıyla yeniden açılması onaylandı (Rekabet Kurumu duyurusu, 23.6.2026).",
+   "rule": "Threads'te ürün ve hizmet tanıtımı: {labels}. Threads'te gösterilen ürün ve hizmet adları, fiyatları ve iletişim bilgileri Ortak Bilgiler ve sitedeki sayfalarla aynı tutulur; bağlantılar sitedeki ilgili sayfaya UTM'li (utm_source=threads) gider.",
+   "scenario": "Threads markanın mecraları arasındaysa ve Threads'ten siteye trafik, talep ya da satış bekleniyorsa.",
+   "example": "Bir yazılım şirketi profiline site, fiyat sayfası ve demo talebi bağlantılarını ekler; haftada iki kez ürün ipucu paylaşır, gönderilere “Verimlilik” konu etiketini koyar ve soruları yanıtlarda cevaplar.",
+   "showIf": [
+    {
+     "field": "mk_platforms",
+     "in": [
+      "threads"
+     ]
+    }
+   ],
+   "recommend": [
+    {
+     "field": "modules_extra",
+     "map": {
+      "ecommerce": [
+       "profile",
+       "posts"
+      ],
+      "booking": [
+       "profile",
+       "posts"
+      ]
+     }
+    }
+   ],
+   "agents": [
+    "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/threads-uzmani",
+    "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi",
+    "poz:pazarlama:product_solution_marketing/urun-pazarlamasi-muduru/urun-pazarlama-yoneticisi"
+   ],
+   "options": [
+    {
+     "value": "profile",
+     "label": "Profil, bio ve en çok 5 bağlantı",
+     "explanation": "Bio markanın kısa tanıtımını taşır; profile en çok beş bağlantı eklenir.",
+     "scenario": "Threads'ten siteye yönlendirme yapılacaksa her zaman.",
+     "example": "Bağlantılar: ana sayfa, ürünler, randevu, iletişim, bülten.",
+     "ruleDetail": "Bio Ortak Bilgiler › Kısa Tanıtım'dan yazılır. Profile en çok beş bağlantı eklenir: önce ana site, sonra öncelikli ürün / hizmet sayfaları ve iletişim ya da randevu sayfası; her bağlantı UTM'lidir (utm_source=threads, utm_medium=social, utm_content=profil). Bağlantıların ziyaret sayısı ayda bir İstatistikler'den kontrol edilir, işe yaramayan bağlantı değiştirilir; kapanan sayfaya giden bağlantı aynı gün kaldırılır."
+    },
+    {
+     "value": "posts",
+     "label": "Bağlantılı tanıtım gönderileri",
+     "explanation": "Ürün ve hizmetler metin, görsel, video ya da karusel gönderilerle tanıtılır; gönderideki bağlantı tıklanabilir.",
+     "scenario": "Düzenli ürün / hizmet duyurusu, kampanya ya da içerik yönlendirmesi yapılacaksa.",
+     "example": "“Yeni paketimiz: …” gönderisi tek cümlelik fayda, görsel ve UTM'li bağlantıyla paylaşılır.",
+     "ruleDetail": "Tanıtım gönderisinde ilk cümle tek başına değer verir; metin en çok 500 karakterdir (ekip standardı), görseller Platform Ölçü Tablosu'ndaki Threads ölçüsüne göre hazırlanır. Bağlantı gönderiye UTM'li eklenir (utm_content=gonderi). Satış dili ve iddia sınırları Mesaj & Metin Standardı'na uyar; fiyat ve kampanya koşulları sitedekiyle aynıdır. Tanıtım gönderileri bilgi ve sohbet gönderileriyle dengelenir, akış yalnız satış duyurusundan oluşmaz."
+    },
+    {
+     "value": "topics",
+     "label": "Konu etiketi (topic) kullanımı",
+     "explanation": "Gönderilere ilgili konu etiketi eklenir; Meta'ya göre konu etiketli gönderiler genel olarak daha çok görüntülenir.",
+     "scenario": "Gönderilerin markayı takip etmeyen ilgili kitleye de ulaşması isteniyorsa.",
+     "example": "Bir muhasebe bürosu vergi takvimi gönderisine “Vergi” konu etiketini ekler.",
+     "ruleDetail": "Her tanıtım gönderisine içeriğe uyan bir konu etiketi eklenir; marka için kullanılacak konu etiketleri bir liste olarak tutulur (ürün / hizmet grupları ve sektör konuları) ve Etiket Politikası'yla uyumlu olur. Konuyla ilgisi olmayan popüler etiket görünürlük için kullanılmaz."
+    },
+    {
+     "value": "replies",
+     "label": "Yanıtlar, alıntılar ve yanıt onayı",
+     "explanation": "Ürün soruları yanıtlarda cevaplanır; gerekirse yanıtlar herkese görünmeden önce onaylanır ya da yalnız takipçilere açılır.",
+     "scenario": "Threads'te müşteri soruları ve sohbet bekleniyorsa ya da gönderiler istenmeyen yanıt alabilecek konulardaysa.",
+     "example": "Kampanya gönderisinde yanıt onayı açılır; fiyat soruları bir iş günü içinde yanıtlanır.",
+     "ruleDetail": "Ürün ve hizmet soruları bir iş günü içinde yanıtlanır; yanıtlar sitedeki SSS ve fiyat bilgileriyle aynıdır, kişisel veri (telefon, sipariş no) herkese açık yanıtta istenmez — özel mesaja ya da iletişim formuna yönlendirilir. Tartışma çıkabilecek gönderilerde yanıt onayı açılır ya da yanıtlar yalnız takipçilere sınırlanır (Meta, 30 Ekim 2025). Satış fırsatı olan konuşmalar CRM'e kaynak “Threads” olarak kaydedilir."
+    },
+    {
+     "value": "insights",
+     "label": "İstatistikler ve bağlantı ziyaretleri",
+     "explanation": "Görüntülenme, etkileşim, takipçi ve bağlantı ziyaretleri İstatistikler'den izlenir; haftalık özet kullanılır.",
+     "scenario": "Threads'in siteye ve satışa katkısı ölçülecekse.",
+     "example": "Her ay bağlantı ziyaretleri ve en çok etkileşim alan gönderiler ölçüm raporuna yazılır.",
+     "ruleDetail": "Threads İstatistikleri ayda bir kontrol edilir: görüntülenme, etkileşim (beğeni, yanıt, alıntı, yeniden paylaşım), takipçi artışı ve dağılımı, profil ve gönderi bağlantılarının ziyaret sayısı; sonuçlar UTM'li site verisiyle (analitik aracında utm_source=threads) karşılaştırılıp Ölçüm & Raporlama'ya yazılır."
+    },
+    {
+     "value": "none",
+     "label": "Threads'te ürün ve hizmet tanıtımı yapılmayacak",
+     "explanation": "Threads yalnız marka iletişimi ve sohbet için kullanılır.",
+     "scenario": "Threads'te satış hedefi yoksa.",
+     "example": "Profilde yalnız ana site bağlantısı durur, tanıtım gönderisi paylaşılmaz.",
+     "exclusive": true,
+     "ruleDetail": "Threads'te ürün ve hizmet tanıtımı yapılmaz; profilde yalnız ana site bağlantısı bulunur."
+    }
+   ]
+  },
+  {
+   "id": "mk_th_rival",
+   "section": "mk_social",
+   "after": "mk_social_rival_li",
+   "label": "Threads'te Rakip Takibi",
+   "en": "Competitor Tracking on Threads",
+   "type": "multiselect",
+   "explanation": "Rakiplerin Threads profillerinin nasıl izleneceğini belirler. Threads'te LinkedIn'deki gibi hazır bir rakip karşılaştırma bölümü yoktur; takip profillerin elle incelenmesiyle yapılır. İzlenecek rakipler Rakipler › Rakip Listesi'nden gelir; rakiplerin Meta reklamları Meta'da Rakip Reklam Takibi kararına göre izlenir.",
+   "rule": "Threads'te rakip takibi: {labels}. Rakip profilleri yalnız elle incelenir; Threads betikle ya da otomatik araçla kazınmaz (Meta'nın otomatik veri toplama koşulları yazılı izin ister). Rakip gönderisi ya da görseli kopyalanmaz.",
+   "scenario": "Threads markanın mecraları arasındaysa ve rakipler de Threads'te etkinse.",
+   "example": "Rekabet analisti ayın ilk iş günü üç rakibin Threads profilini açar; gönderi sayısını, konularını ve en çok yanıt alan gönderilerini Rakip Analizi tablosuna yazar.",
+   "showIf": [
+    {
+     "field": "mk_platforms",
+     "in": [
+      "threads"
+     ]
+    }
+   ],
+   "agents": [
+    "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/threads-uzmani",
+    "poz:pazarlama:market_research_analytics/rekabet-ve-sektor-istihbarati-muduru/rekabet-analisti"
+   ],
+   "options": [
+    {
+     "value": "follow",
+     "label": "Rakip profillerini izleme",
+     "explanation": "Rakip Listesi'ndeki rakiplerin Threads profilleri bulunur ve izlenir.",
+     "scenario": "Rakipler Threads'te profil açmışsa.",
+     "example": "Profili olmayan rakip için “Threads profili yok” not edilir.",
+     "ruleDetail": "Rakipler › Rakip Listesi'ndeki her rakibin Threads profili aranır; bulunanların adresi rakip kaydına (Sosyal hesaplar) yazılır, bulunamayana “Threads profili yok” not edilir. Liste değişince takip de güncellenir."
+    },
+    {
+     "value": "monthly",
+     "label": "Aylık karşılaştırma",
+     "explanation": "Her ay rakiplerin gönderi sıklığı, konuları ve görünür etkileşimi kendi profilinizle karşılaştırılır.",
+     "scenario": "Threads içerik planı rakiplere göre ayarlanacaksa.",
+     "example": "Rakibin haftada beş gönderi paylaştığı, sizin iki paylaştığınız görülür.",
+     "ruleDetail": "Ayda bir, her rakip için: son 30 günün gönderi sayısı, öne çıkan konular ve konu etiketleri, gönderilerdeki görünür beğeni / yanıt / alıntı / yeniden paylaşım sayıları, tanıtım gönderisi ve bağlantı kullanımı, profildeki bağlantılar incelenir; aynı ölçüler kendi profilinizin İstatistikleri'yle karşılaştırılır."
+    },
+    {
+     "value": "record",
+     "label": "Rakip Analizi tablosuna kayıt",
+     "explanation": "Bulgular kaynak ve tarihle Rakip Analizi'ne işlenir; dikkat çeken farklar karşı aksiyona dönüşür.",
+     "scenario": "Rakip bulguları karara bağlanacaksa.",
+     "example": "Rakibin yanıtlarda hızlı müşteri desteği verdiği not edilir ve Rakip Aksiyonları'na “yanıt süresi hedefi” eklenir.",
+     "ruleDetail": "Bulgular Rakip Analizi'nin rakip tablosuna gönderi adresi, inceleme tarihi ve inceleyenle yazılır; ekran görüntüsü gerekiyorsa dosya adıyla saklanır. Önemli farklar Rakipler › Rakip Aksiyonları'na karşı aksiyon olarak aktarılır."
+    },
+    {
+     "value": "none",
+     "label": "Threads'te rakip takibi yapılmayacak",
+     "explanation": "Rakipler Threads'te izlenmez.",
+     "scenario": "Rakipler Threads'te yoksa ya da Threads markanın önceliği değilse.",
+     "example": "Rakip analizi diğer mecralarla sınırlı kalır.",
+     "exclusive": true,
+     "ruleDetail": "Threads'te rakip takibi yapılmaz; rakip listesi değişirse karar yeniden değerlendirilir."
+    }
+   ]
+  },
+  {
+   "id": "mk_meta_threads",
+   "section": "mk_meta",
+   "after": "mk_meta_creative",
+   "label": "Threads Reklam Yerleşimi",
+   "en": "Threads Ad Placement",
+   "type": "select",
+   "explanation": "Meta reklamlarının Threads akışında da gösterilip gösterilmeyeceğini belirler. Threads akışı (threads_stream) yerleşimi tek başına seçilemez, Instagram akışıyla birlikte seçilir; yalnız Bilinirlik, Trafik, Etkileşim ve Satış amaçlarıyla kullanılır. Reklam metni en çok 1.000 karakterdir (önerilen 80–160); metinde etiket (hashtag) ve adres desteklenmez. Görsel ve video 1,91:1 ile 9:16 arasında olabilir, 4:5'ten uzun olan 4:5'e kırpılır; görsel en az 500 px genişliktedir (Meta Marketing API › Threads Ads, 2026-12-11'de okundu). Meta Threads reklamlarını Ocak 2026'dan itibaren bütün pazarlara açtığını duyurmuştur; Threads Türkiye'de Haziran 2026'da yeniden açıldığı için yerleşimin hesabınızda açık olduğu Reklam Yöneticisi'nde kontrol edilir.",
+   "rule": "Threads reklam yerleşimi: {label}.",
+   "scenario": "Meta reklamları yayınlanacaksa ve kampanya amacı bilinirlik, trafik, etkileşim ya da satışsa.",
+   "example": "Bir e-ticaret markası trafik kampanyasında Instagram akışıyla birlikte Threads akışını da seçer ve dört hafta sonra yerleşim kırılımında tıklama maliyetini karşılaştırır.",
+   "showIf": [
+    {
+     "field": "mk_ads_channels",
+     "in": [
+      "meta"
+     ]
+    }
+   ],
+   "recommend": [
+    {
+     "field": "mk_platforms",
+     "map": {
+      "threads": [
+       "include",
+       "test"
+      ]
+     }
+    }
+   ],
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+    "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/threads-uzmani"
+   ],
+   "options": [
+    {
+     "value": "include",
+     "label": "Threads akışını yerleşimlere ekle",
+     "explanation": "Uygun kampanyalarda Instagram akışıyla birlikte Threads akışı da seçilir.",
+     "scenario": "Markanın kitlesi Threads'te etkinse ve kampanya amacı uygunsa.",
+     "example": "Bilinirlik ve trafik kampanyalarında Threads akışı açık tutulur.",
+     "ruleDetail": "Bilinirlik, Trafik, Etkileşim ve Satış amaçlı kampanyalarda Threads akışı Instagram akışıyla birlikte seçilir (Threads tek başına seçilemez); anlık form ve mesaj amaçlı kampanyalarda Threads yerleşimi kullanılmaz. Threads'e gidecek metin 1.000 karakteri geçmez (hedef 80–160 karakter), metne etiket ve adres yazılmaz — yönlendirme reklamın hedef adresi ve düğmesiyle yapılır. Görsel ve videolar 4:5 hazırlanır (daha uzunu 4:5'e kırpılır), görsel genişliği en az 500 px'tir. Sonuçlar yerleşim kırılımıyla izlenir; Threads'te maliyet hedefin belirgin üstündeyse yerleşim kapatılır."
+    },
+    {
+     "value": "test",
+     "label": "Önce sınırlı deneme",
+     "explanation": "Threads akışı tek bir kampanyada ya da reklam setinde sınırlı süre denenir.",
+     "scenario": "Threads kitlesinin performansı bilinmiyorsa.",
+     "example": "Bir trafik kampanyasında dört hafta Threads açık, diğerlerinde kapalı tutulur.",
+     "ruleDetail": "Threads akışı önce tek bir uygun kampanyada (Bilinirlik, Trafik, Etkileşim ya da Satış) 2–4 hafta denenir; diğer kampanyalarda Elle yerleşim seçilip Threads akışı kaldırılır. Deneme sonunda yerleşim kırılımında gösterim başı ve sonuç başı maliyet Instagram akışıyla karşılaştırılır; karar bu ayara yazılır. Threads metin ve görsel sınırları (1.000 karakter, metinde etiket ve adres yok, 4:5) deneme reklamlarında da uygulanır."
+    },
+    {
+     "value": "exclude",
+     "label": "Threads akışını hariç tut",
+     "explanation": "Threads akışında reklam gösterilmez.",
+     "scenario": "Marka Threads'te reklam vermek istemiyorsa ya da kampanya amaçları Threads'e uygun değilse.",
+     "example": "Bütün reklam setlerinde Elle yerleşim seçilir ve Threads akışı kaldırılır.",
+     "ruleDetail": "Advantage+ yerleşimlerde Threads akışı da seçili gelebileceği için her yeni reklam setinde Elle yerleşim seçilir ve Threads akışı kaldırılır; yayından önce yerleşim listesi kontrol edilir."
+    }
+   ]
   }
  ],
  "optionAdd": [
