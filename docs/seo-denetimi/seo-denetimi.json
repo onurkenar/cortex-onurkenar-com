@@ -3254,23 +3254,31 @@
           "rule": "Denetim çıktıları: {labels}.",
           "explanation": "Denetimin sonunda hangi belgelerin teslim edileceğini belirler.",
           "scenario": "Ekip bulguları bir iş takip aracına aktaracaksa bulgu tablosu; yönetime sunulacaksa yönetici özeti ekleyin.",
-          "example": "Markdown rapor ve bulgu tablosu seçilince Claude seo-denetimi/rapor.md ve seo-denetimi/bulgular.csv dosyalarını üretir.",
+          "example": "Markdown rapor ve bulgu tablosu seçilince Claude seo-denetimi/<tarih>-<marka>-rapor.md ve seo-denetimi/<tarih>-<marka>-bulgular.csv dosyalarını üretir (ör. 2026-12-11-marka-adi-rapor.md).",
           "options": [
             {
               "value": "md",
               "label": "Markdown denetim raporu (önerilen)",
               "explanation": "Bütün bulguları, kanıtları ve önerileri içeren ayrıntılı rapor.",
               "scenario": "Her denetim için temel çıktı.",
-              "example": "Rapor yönetici özeti, yöntem, bölüm bölüm bulgular ve yol haritasından oluşur.",
-              "ruleDetail": "Ayrıntılı raporu Markdown olarak yaz (Claude Code'da seo-denetimi/rapor.md): yönetici özeti, kapsam ve yöntem, bölüm bölüm bulgular, hızlı kazanımlar, doğrulanamayan kontroller ve gereken erişimler."
+              "example": "Rapor yönetici özeti, kapsam ve yöntem, kontrol durum tablosu, bölüm bölüm bulgular, hızlı kazanımlar ve gerekirse yol haritasından oluşur; dosya adı ör. 2026-12-11-marka-adi-rapor.md.",
+              "ruleDetail": "Ayrıntılı raporu Markdown olarak yaz (seo-denetimi/<tarih>-<marka>-rapor.md); başlıklar ve bölümler RAPOR DOSYALARI bölümündeki yapıya göre."
+            },
+            {
+              "value": "html",
+              "label": "HTML rapor sayfası (yazdırılabilir)",
+              "explanation": "Ayrıntılı raporun tarayıcıda açılan, tek dosyalık ve yazdırılabilir (PDF'e kaydedilebilir) sürümü.",
+              "scenario": "Rapor müşteriye ya da yönetime e-postayla gönderilecek ya da PDF olarak paylaşılacaksa.",
+              "example": "2026-12-11-marka-adi-rapor.html çift tıklanınca açılır; içindekiler bağlantılı, öncelikler renkli etiketli, yazdırınca A4'e sığar.",
+              "ruleDetail": "Raporu tek dosyalık, kendi başına açılan HTML sayfası olarak da ver (seo-denetimi/<tarih>-<marka>-rapor.html); başlık ve bölümler Markdown raporla aynı, teknik kurallar RAPOR DOSYALARI bölümündeki gibi."
             },
             {
               "value": "table",
               "label": "Bulgu tablosu (CSV)",
-              "explanation": "Her bulgunun bir satır olduğu, iş takip aracına aktarılabilir tablo.",
+              "explanation": "Her bulgunun bir satır olduğu, iş takip aracına ve Cortex › Denetim Bulguları'na aktarılabilir tablo.",
               "scenario": "Bulgular Jira, Trello, Asana gibi bir araca aktarılacaksa.",
-              "example": "Tablo kimlik, bölüm, bulgu, kanıt, öncelik, çaba, öneri ve etkilenen adres sayısı sütunlarını içerir.",
-              "ruleDetail": "Bulguları CSV tablo olarak da ver (seo-denetimi/bulgular.csv; UTF-8): Kimlik (SEO-001 …), Bölüm, Bulgu, Kanıt, Etkilenen adres sayısı, Örnek adresler, Etki, Öncelik, Çaba, Öneri, Doğrulama yöntemi."
+              "example": "Tablo id, title, section, priority, impact, effort, evidence, urls, recommendation … sütunlarını içerir; dosya Denetim Bulguları › İçe aktar'dan okunur.",
+              "ruleDetail": "Bulguları CSV tablo olarak da ver (seo-denetimi/<tarih>-<marka>-bulgular.csv); sütunlar ve biçim RAPOR DOSYALARI bölümündeki gibi — Cortex Configurator › Denetim Bulguları bu dosyayı içe aktarır."
             },
             {
               "value": "exec",
@@ -3278,15 +3286,15 @@
               "explanation": "Teknik olmayan okuyucu için en önemli 5–7 bulgu, iş etkisi ve önerilen ilk adımlar.",
               "scenario": "Sonuç yönetime ya da müşteriye sunulacaksa.",
               "example": "Özet “sitenin %40'ı dizinde değil; ilk hafta yapılacak 3 düzeltme” gibi bir girişle başlar.",
-              "ruleDetail": "Tek sayfalık yönetici özeti yaz: genel durum, en önemli 5–7 bulgu ve iş etkisi, ilk 30 günde yapılacaklar, gereken kaynak; teknik terimleri açıkla."
+              "ruleDetail": "Tek sayfalık yönetici özeti yaz (seo-denetimi/<tarih>-<marka>-yonetici-ozeti.md): genel durum, en önemli 5–7 bulgu ve iş etkisi, ilk 30 günde yapılacaklar, gereken kaynak; teknik terimleri açıkla. Başlıklar RAPOR DOSYALARI bölümündeki yapıya göre."
             },
             {
               "value": "json",
               "label": "Makine okunur bulgu listesi (JSON)",
               "explanation": "Bulguların başka bir araçta ya da sonraki denetimde karşılaştırılabilmesi için yapılandırılmış liste.",
               "scenario": "Denetimler düzenli tekrarlanacak ya da bir panoya aktarılacaksa.",
-              "example": "Sonraki denetimde aynı kimlikli bulguların kapanıp kapanmadığı otomatik karşılaştırılır.",
-              "ruleDetail": "Bulguları JSON olarak da ver (seo-denetimi/bulgular.json): her bulgu için id, bolum, baslik, kanit, oncelik, caba, oneri, adresler, durum alanları; aynı sorun sonraki denetimde aynı kimliği almalı."
+              "example": "Sonraki denetimde aynı kimlikli bulguların kapanıp kapanmadığı otomatik karşılaştırılır; puan ve ölçümler de bu dosyayla aktarılır.",
+              "ruleDetail": "Bulguları JSON olarak da ver (seo-denetimi/<tarih>-<marka>-bulgular.json); alanlar BULGU DOSYASI bölümündeki biçimde — aynı sorun sonraki denetimde aynı kimliği almalı. Cortex Configurator › Denetim Bulguları bu dosyayı içe aktarır."
             },
             {
               "value": "checklist",

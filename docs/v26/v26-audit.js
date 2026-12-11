@@ -91,22 +91,22 @@ function normP(v){let s=String(v||"").toUpperCase(),m=s.match(/P\s*([0-3])/);if(
 function normId(v,k){let s=cut(v,40).replace(/[^A-Za-z0-9._-]/g,"");return s||("SEO-"+String(k+1).padStart(3,"0"))}
 function metOf(m){if(!m||typeof m!=="object"||Array.isArray(m))return null;let o={};MET.forEach(([k,,,,ks])=>{for(let a of ks){let n=numv(m[a]);if(n!=null){o[k]=n;break}}});let c=Object.keys(o).length;if(m.period)o.per=cut(m.period,80);return c?o:null}
 function scoresOf(sc){if(!sc||typeof sc!=="object"||Array.isArray(sc))return null;let o={},c=0;Object.keys(sc).slice(0,20).forEach(k=>{let n=numv(sc[k]);if(n!=null&&n>=0&&n<=100){o[cut(k,80)]=Math.round(n);c++}});return c?o:null}
-function parse(txt){let j;try{j=JSON.parse(txt)}catch(e){throw new Error("Dosya JSON olarak okunamadı.")}
+function parse(txt,name){let j;try{j=JSON.parse(txt)}catch(e){throw new Error("Dosya JSON olarak okunamadı.")}
  if(Array.isArray(j))j={findings:j};if(!j||typeof j!=="object")throw new Error("Dosyada bulgu yok.");
  if(Array.isArray(j.fixed)&&!Array.isArray(j.findings))return {fixed:j.fixed.map(x=>normId(x,0))};
  let A=j.findings||j.bulgular;if(!Array.isArray(A))throw new Error("Dosyada “findings” listesi yok. Denetim promptunun ürettiği bulgu dosyasını seçin.");
  if(A.length>LIM.items)throw new Error("Dosyada "+A.length+" bulgu var; en çok "+LIM.items+" bulgu içe aktarılabilir.");
  let seen=new Set(),items=A.filter(o=>o&&typeof o==="object").map((o,k)=>{let id=normId(o.id||o.kimlik,k);while(seen.has(id))id=id+"-"+(k+1);seen.add(id);
-  let st=String(o.status||o.durum||"").toLowerCase();
-  return {id,t:cut(o.title||o.baslik,300),sec:cut(o.section||o.bolum,120),chk:cut(o.check||o.kontrol,160),p:(o.priority||o.oncelik)?normP(o.priority||o.oncelik):"",imp:cut(o.impact||o.etki,60),eff:cut(o.effort||o.caba,60),ev:cut(o.evidence||o.kanit),urls:(Array.isArray(o.urls||o.adresler)?(o.urls||o.adresler):[]).map(u=>cut(u,500)).filter(Boolean).slice(0,LIM.urls),n:Math.max(0,parseInt(o.count||o.sayi,10)||0),rec:cut(o.recommendation||o.oneri),ver:cut(o.verification||o.dogrulama,1500),basis:cut(o.basis||o.dayanak,600),pt:cut(o.page_type||o.sayfa_turu,120),dec:decIds(o.decisions||o.kararlar),res:/resolved|cozuldu|çözüldü|fixed|duzeldi|düzeldi/.test(st)}});
+  let st=String(o.status||o.durum||"").toLocaleLowerCase("tr").trim(),keep=/^(fixed|accepted)$|duzeltildi|düzeltildi|kabul/.test(st);
+  return {id,t:cut(o.title||o.baslik,300),sec:cut(o.section||o.bolum,120),chk:cut(o.check||o.kontrol,160),p:(o.priority||o.oncelik)?normP(o.priority||o.oncelik):"",imp:cut(o.impact||o.etki,60),eff:cut(o.effort||o.caba,60),ev:cut(o.evidence||o.kanit),urls:(Array.isArray(o.urls||o.adresler)?(o.urls||o.adresler):[]).map(u=>cut(u,500)).filter(Boolean).slice(0,LIM.urls),n:Math.max(0,parseInt(o.count||o.sayi,10)||0),rec:cut(o.recommendation||o.oneri),ver:cut(o.verification||o.dogrulama,1500),basis:cut(o.basis||o.dayanak,600),pt:cut(o.page_type||o.sayfa_turu,120),dec:decIds(o.decisions||o.kararlar),keep,res:!keep&&/resolved|verified|dogrulandi|doğrulandı|cozuldu|çözüldü|duzeldi|düzeldi/.test(st)}});
  let sc=numv(j.score);
- return {items,site:cut(j.site,300),date:isD(j.date)?j.date:"",score:sc!=null&&sc>=0&&sc<=100?Math.round(sc):null,scores:scoresOf(j.section_scores||j.scores),m:metOf(j.metrics)}}
+ return {items,site:cut(j.site,300),date:isD(j.date)?j.date:dateOf(name),score:sc!=null&&sc>=0&&sc<=100?Math.round(sc):null,scores:scoresOf(j.section_scores||j.scores),m:metOf(j.metrics)}}
 function merge(P){let D=data()||{v:1,runs:[],items:{}},d=today(),n={add:0,upd:0,res:0,reo:0,fix:0},keys=["t","sec","chk","p","imp","eff","ev","urls","n","rec","ver","basis","pt","dec"];
  if(P.fixed){P.fixed.forEach(id=>{let o=D.items[id];if(o&&o.st==="open"){o.st="fixed";o.sd=d;n.fix++}})}
  else P.items.forEach(x=>{let o=D.items[x.id];
   if(x.res){if(o){if(o.st!=="accepted"){o.st="verified";o.sd=d}o.last=d;n.res++}return}
   /* var olan bulguda yalnız dolu gelen alanlar yazılır: yeniden denetimde Claude bir alanı boş bırakırsa eski değer kalır */
-  if(o){keys.forEach(k=>{let v=x[k];if(v===""||v===0||(Array.isArray(v)&&!v.length))return;o[k]=v});o.last=d;if(o.st==="fixed"||o.st==="verified"){o.st="open";o.sd=d;o.reo=1;n.reo++}else n.upd++}
+  if(o){keys.forEach(k=>{let v=x[k];if(v===""||v===0||(Array.isArray(v)&&!v.length))return;o[k]=v});o.last=d;if((o.st==="fixed"||o.st==="verified")&&!x.keep){o.st="open";o.sd=d;o.reo=1;n.reo++}else n.upd++}
   else{if(Object.keys(D.items).length>=LIM.items)return;let y={};keys.forEach(k=>y[k]=x[k]);if(!y.p)y.p="P2";if(!y.t)y.t=x.id;D.items[x.id]=Object.assign(y,{st:"open",sd:d,first:d,last:d});n.add++}});
  if(!P.fixed){let r={d:P.date||d,site:P.site||"",n:P.items.length,add:n.add,res:n.res};if(P.score!=null)r.score=P.score;if(P.scores)r.sc=P.scores;if(P.m)r.m=P.m;r.op=openCnt(D);D.runs=(D.runs||[]).concat([r]).slice(-30)}
  state.au_findings=D;return n}
@@ -114,7 +114,7 @@ function msgOf(n){let a=[];if(n.add)a.push(n.add+" yeni bulgu");if(n.upd)a.push(
 function persist(){if(typeof save==="function")save();redraw()}
 function redraw(){let el=document.getElementById("auFind");if(el)el.outerHTML=box();let lk=document.getElementById("auFindLink");if(lk)lk.outerHTML=linkBox();let ex=document.querySelector("#auExport .mkIssues, #auExport .mkOk");if(ex&&typeof auIssues==="function"){let I=auIssues();ex.outerHTML=I.length?`<ul class="mkIssues">${I.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p class="mkOk">Eksik bilgi yok.</p>`}
  if(FOCUS){let r=document.getElementById("auf-"+FOCUS);FOCUS="";if(r){r.scrollIntoView({block:"center"});let s=r.querySelector("summary");if(s)s.focus()}}}
-function importText(txt){if(!requireProject())return;let P;try{P=parse(txt)}catch(e){MSG="⚠ "+e.message;redraw();return}let n=merge(P);MSG=msgOf(n);persist()}
+function importText(txt,name){if(!requireProject())return;let P;try{P=parse(txt,name)}catch(e){MSG="⚠ "+e.message;redraw();return}let n=merge(P);MSG=msgOf(n);persist()}
 
 /* 7 — SEO aracının site denetimi CSV'si (Ahrefs, Semrush, Screaming Frog …): sorun adına göre gruplanır, her sorun bir bulgu */
 function decodeBuf(buf){let b=new Uint8Array(buf);if(b[0]===0xFF&&b[1]===0xFE)return new TextDecoder("utf-16le").decode(b.subarray(2));if(b[0]===0xFE&&b[1]===0xFF)return new TextDecoder("utf-16be").decode(b.subarray(2));
@@ -146,6 +146,9 @@ function mergeTool(G,tool,full){let D=data()||{v:1,runs:[],items:{}},d=today(),T
   else{D.items[id]=Object.assign(x,{eff:"",pt:"",dec:[],st:"open",sd:d,first:d,last:d});n.add++}});
  if(full)Object.keys(D.items).forEach(id=>{let o=D.items[id];if(o&&o.src===nm&&!seen.has(id)&&(o.st==="open"||o.st==="fixed")){o.st="verified";o.sd=d;o.last=d;n.res++}});
  D.runs=(D.runs||[]).concat([{d,src:nm,n:G.length,add:n.add,res:n.res,op:openCnt(D)}]).slice(-30);state.au_findings=D;return n}
+function csvAny(buf,name){if(!requireProject())return;let R;try{R=csvRows(decodeBuf(buf))}catch(e){MSG="⚠ Dosya okunamadı.";redraw();return}
+ let M=R.length?cxMap(R[0]):null;if(M){let A=cxFindings(R,M);if(!A.length){MSG="⚠ Bulgu tablosunda satır yok.";redraw();return}importText(JSON.stringify({findings:A}),name);return}
+ importCsv(buf)}
 function importCsv(buf){if(!requireProject())return;let G;try{G=toolGroups(csvRows(decodeBuf(buf)))}catch(e){MSG="⚠ "+e.message;redraw();return}let tool=CSVTOOL||defTool(),n=mergeTool(G,tool,CSVFULL);MSG=(TOOLS[tool]||TOOLS.other)[0]+": "+G.length+" sorun okundu. "+msgOf(n);persist()}
 function defTool(){let s=Array.isArray(state.mk_st_tools)?state.mk_st_tools:[];return ["ahrefs","semrush","screamingfrog","seranking"].find(k=>s.includes(k))||"other"}
 
@@ -155,9 +158,9 @@ function addMet(){if(!requireProject())return;let g=id=>{let e=document.getEleme
  let D=data()||{v:1,runs:[],items:{}};D.runs=(D.runs||[]).concat([{d,src:"Elle girilen ölçüm",m,manual:1}]).sort((a,b)=>String(a.d).localeCompare(String(b.d))).slice(-30);state.au_findings=D;MSG="Ölçüm kaydedildi ("+d+").";persist()}
 
 const AUF=window.AUF={
- pick(){if(!requireProject())return;let i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=()=>{let f=i.files&&i.files[0];if(!f)return;if(f.size>LIM.file){MSG="⚠ Dosya 5 MB'tan büyük.";redraw();return}f.text().then(importText)};i.click()},
+ pick(){if(!requireProject())return;let i=document.createElement("input");i.type="file";i.accept=".json,.csv,.tsv,application/json,text/csv";i.onchange=()=>{let f=i.files&&i.files[0];if(!f)return;if(/\.(csv|tsv|txt)$/i.test(f.name)){if(f.size>LIM.csv){MSG="⚠ Dosya 30 MB'tan büyük.";redraw();return}f.arrayBuffer().then(b=>csvAny(b,f.name));return}if(f.size>LIM.file){MSG="⚠ Dosya 5 MB'tan büyük.";redraw();return}f.text().then(t=>importText(t,f.name))};i.click()},
  paste(){let t=document.getElementById("aufPaste");if(t&&t.value.trim())importText(t.value)},
- csvPick(){if(!requireProject())return;let i=document.createElement("input");i.type="file";i.accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values";i.onchange=()=>{let f=i.files&&i.files[0];if(!f)return;if(f.size>LIM.csv){MSG="⚠ Dosya 30 MB'tan büyük; aracın sorun özeti (Issues) dışa aktarımını kullanın.";redraw();return}f.arrayBuffer().then(importCsv)};i.click()},
+ csvPick(){if(!requireProject())return;let i=document.createElement("input");i.type="file";i.accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values";i.onchange=()=>{let f=i.files&&i.files[0];if(!f)return;if(f.size>LIM.csv){MSG="⚠ Dosya 30 MB'tan büyük; aracın sorun özeti (Issues) dışa aktarımını kullanın.";redraw();return}f.arrayBuffer().then(b=>csvAny(b,f.name))};i.click()},
  csvTool(v){CSVTOOL=TOOLS[v]?v:""},csvFull(on){CSVFULL=!!on},
  tab(k){TAB=k;redraw();let b=document.querySelector(`#auFind [data-auf-tab="${k}"]`);if(b)b.focus()},
  st(id,v){if(!requireProject()){redraw();return}let D=data();if(!D||!D.items[id]||!ST[v])return;D.items[id].st=v;D.items[id].sd=today();delete D.items[id].reo;persist()},
@@ -178,8 +181,8 @@ const AUF=window.AUF={
  async copy(btn,kind){let t=kind==="quick"?quickPrompt():fixPrompt(),ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}if(!ok){let a=kind==="quick"?null:document.getElementById("aufFixTxt");if(a){a.value=t;a.focus();a.select()}else{let d=document.getElementById(kind==="quick"?"aufQPrev":"aufPrev");if(d){d.open=true;let b=d.querySelector("textarea");b.value=t;b.focus();b.select()}}}if(btn){let o=btn.innerHTML;btn.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı — önizlemeden kopyalayın";setTimeout(()=>btn.innerHTML=o,ok?1200:3500)}},
  dl(kind){let b=typeof auBase==="function"?auBase():"site";if(kind==="quick")mkSave(quickPrompt(),"seo-hizli-yeniden-denetim-"+b+".md","text/markdown");else mkSave(fixPrompt(),"seo-duzeltme-"+b+".md","text/markdown")},
  prev(d,kind){if(d.open)d.querySelector("textarea").value=kind==="quick"?quickPrompt():fixPrompt()},
- csv(){let q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',L=list(),h=["Kimlik","Öncelik","Durum","Başlık","Bölüm","Kontrol","Sayfa türü","Etki","Çaba","Sorumlu","Hedef tarih","Etkilenen adres","Örnek adres","Öneri","İlgili kararlar","Kaynak","Not"];mkSave("﻿"+[h.map(q).join(";")].concat(L.map(x=>[x.id,x.p,ST[x.st]||x.st,x.t,x.sec,x.chk,x.pt||"",x.imp,x.eff,agName(ownerOf(x)),x.st==="open"?dueOf(x):"",x.n||"",(x.urls||[])[0]||"",x.rec,x.dec.map(decLab).join(", "),x.src||"Claude denetimi",x.note||""].map(q).join(";"))).join("\r\n"),"seo-bulgulari-"+(typeof auBase==="function"?auBase():"site")+".csv","text/csv")},
- report(mode){let h=reportHtml(),name="seo-denetim-raporu-"+(typeof auBase==="function"?auBase():"site")+".html";if(mode==="dl"){mkSave(h,name,"text/html");return}let u=URL.createObjectURL(new Blob([h],{type:"text/html"})),w=window.open(u,"_blank","noopener");if(!w)mkSave(h,name,"text/html");setTimeout(()=>URL.revokeObjectURL(u),60000)}
+ csv(){let q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',L=list(),h=["Kimlik","Öncelik","Durum","Başlık","Bölüm","Kontrol","Sayfa türü","Etki","Çaba","Sorumlu","Hedef tarih","Etkilenen adres","Örnek adres","Kanıt","Öneri","Doğrulama","Dayanak","İlgili kararlar","Kaynak","Not"];mkSave("﻿"+[h.map(q).join(";")].concat(L.map(x=>[x.id,x.p,ST[x.st]||x.st,x.t,x.sec,x.chk,x.pt||"",x.imp,x.eff,agName(ownerOf(x)),x.st==="open"?dueOf(x):"",x.n||"",(x.urls||[]).join(" | "),x.ev,x.rec,x.ver,x.basis,x.dec.map(decLab).join(", "),x.src||"Claude denetimi",x.note||""].map(q).join(";"))).join("\r\n"),fname("bulgular.csv",today()).replace(/^seo-denetimi\//,""),"text/csv")},
+ report(mode){let h=reportHtml(),name=fname("bulgu-raporu.html",today()).replace(/^seo-denetimi\//,"");if(mode==="dl"){mkSave(h,name,"text/html");return}let u=URL.createObjectURL(new Blob([h],{type:"text/html"})),w=window.open(u,"_blank","noopener");if(!w)mkSave(h,name,"text/html");setTimeout(()=>URL.revokeObjectURL(u),60000)}
 };
 
 function fixSet(){let L=list(),s=L.filter(x=>SEL.has(x.id));s=s.length?s:L.filter(x=>x.st==="open");if(FL.order==="qw")s=s.slice().sort((a,b)=>qws(b)-qws(a)||pri(a.p)-pri(b.p));return s}
@@ -213,6 +216,49 @@ function schemaText(){let cmp=has("au_compare")&&state.au_compare===true,sc=has(
  +(cmp?"“decisions” bulgunun ilgili olduğu proje kararlarının köşeli parantezdeki numaralarıdır (PROJE KARARLARI bölümünden, ör. [\"2.5.1.4\"]); ilgili karar yoksa boş liste. ":"“decisions” boş liste kalır. ")
  +"Kişisel veri yazma; adreslerde e-posta, telefon ya da oturum parametresi varsa maskele."}
 
+/* RAPOR DOSYALARI (2026-12-11, kullanıcı isteği): denetim çıktılarının adları ve içlerindeki başlık / bölüm yapısı.
+   Seçili çıktılara göre (Denetim Raporu Çıktıları; seçim yoksa yalnız Markdown rapor); bulgu tablosu (CSV) 4.11'in içe aktaracağı biçimde. */
+function filesBlock(prev){let fm=has("au_format")&&Array.isArray(state.au_format)&&state.au_format.length?state.au_format:["md"],on=v=>fm.includes(v),slug=brandSlug(),bn=brandName(),
+ cg=has("au_compare")&&state.au_compare===true,sc=has("au_score")&&state.au_score===true,rm=has("au_roadmap")&&state.au_roadmap===true,rc=has("au_recheck")&&state.au_recheck!=="none",ck=on("checklist"),
+ aud=has("au_audience")?state.au_audience:"mixed",snip=has("au_fix")&&state.au_fix==="snippets",js=on("json")||prev,L=[],p=x=>L.push(x);
+ p("RAPOR DOSYALARI");
+ p(`Dosya adı biçimi: seo-denetimi/<tarih>-${slug}-<dosya>. <tarih> raporu oluşturduğun günün tarihidir (YYYY-AA-GG); bir denetimin bütün dosyaları aynı tarihi taşır, aynı gün yeniden denetimde dosyanın üzerine yaz. Örnek: seo-denetimi/${today()}-${slug}-rapor.md. Dosya adlarında Türkçe karakter, boşluk ve büyük harf kullanma. Claude Code dışında çalışıyorsan her dosyayı ayrı bir kod bloğunda, bloğun üstüne dosya adını yazarak ver.`);
+ let F=[];if(on("md")||on("checklist"))F.push(["rapor.md","ayrıntılı denetim raporu (Markdown)"]);if(on("html"))F.push(["rapor.html","rapor sayfası (HTML, yazdırılabilir)"]);if(on("exec"))F.push(["yonetici-ozeti.md","yönetici özeti (Markdown)"]);if(on("table"))F.push(["bulgular.csv","bulgu tablosu (CSV)"]);if(js)F.push(["bulgular.json","bulgu dosyası (JSON)"]);
+ p("Üretilecek dosyalar:");F.forEach(([f,t])=>p(`- ${fname(f)} — ${t}`));
+ let H=[],h=(t,a)=>H.push([t,a]);
+ h("Yönetici özeti",["Genel durum (3–5 cümle)"+(sc?"; genel puan ve önceki denetimle farkı":""),"Öncelik başına açık bulgu sayısı tablosu (Öncelik | Açık bulgu)","En önemli 3–5 bulgu (kimlikleriyle) ve ilk adımlar"]);
+ h("Kapsam ve yöntem",["Denetlenen site, denetim tarihi, denetimin amacı ve ortam","İncelenen adresler; sayfa türleri ve her türden seçilen örnek adresler","Kullanılan araçlar, komutlar ve veri kaynakları","Erişilemeyen veriler ve denetimin sınırları"].concat(sc?["Puanlama yöntemi (kontrol başına Geçti / Kısmen / Kaldı ağırlıkları)"]:[]));
+ h("Kontrol durum tablosu",["Tablo: Bölüm | Kontrol | Sonuç (Geçti / Kısmen / Kaldı / Veri yok) | Bulgu kimlikleri — seçili her kontrol bir satır"]);
+ h("Bulgular",["Denetim bölümlerine göre alt başlık: ### <bölüm adı>"+(sc?" — puan":"")+"; bulgusu olmayan bölümde “Bulgu yok” yaz","Her bulgu: #### SEO-001 · P1 · <kısa başlık>; altında sırayla: Sayfa türü · Etki / çaba · Sorun · Kanıt · Etkilenen adresler (sayı ve en çok 10 örnek) · Neden önemli · Öneri"+(snip?" (örnek kod ya da yapılandırma kod bloğunda)":"")+" · Doğrulama · Dayanak"+(cg?" · İlgili proje kararı (köşeli parantezdeki numara)":""),"Bulguları öncelik sırasıyla yaz (P0 önce); kimlik, başlık, öncelik, etki ve çaba bulgu dosyalarıyla birebir aynı"]);
+ h("Hızlı kazanımlar",["Tablo: Kimlik | Bulgu | Etki | Çaba | İlk adım — etkisi yüksek, çabası düşük bulgular"]);
+ if(prev)h("Önceki bulguların durumu",["Tablo: Kimlik | Bulgu | Önceki durum | Sonuç (Düzeldi / Sürüyor / Doğrulanamadı) | Kanıt"]);
+ if(cg)h("Proje kararlarına uyum",["Tablo: Karar numarası | Kural (kısa) | Sonuç (Uyuyor / Kısmen / Uymuyor / Doğrulanamadı) | Kanıt | Bulgu kimliği"]);
+ h("Doğrulanamayan kontroller ve gereken erişimler",["Tablo: Kontrol | Neden doğrulanamadı | Gereken erişim ya da dosya"]);
+ if(rm)h("Uygulama yol haritası",["### İlk 30 gün, ### 31–60 gün, ### 61–90 gün; her işte bulgu kimliği, sorumlu rol (geliştirici, içerik, pazarlama), bağımlılık ve beklenen etki"]);
+ if(ck)h("Yeniden denetim kontrol listesi",["Her bulgu için bir satır: - [ ] SEO-001 — düzeltildiğini kanıtlayan adım (komut, araç ya da kontrol edilecek ekran)"]);
+ if(rc)h("Yeniden denetim planı",["Tarih, kapsam ve karşılaştırılacak ölçümler"]);
+ h("Ekler",["Ham çıktılar: seo-denetimi/ klasöründeki dosyaların listesi ve ne içerdikleri"].concat(aud!=="tech"?["Sözlük: raporda geçen teknik terimlerin bir cümlelik açıklaması"]:[]));
+ let md=()=>{p(`# SEO Denetim Raporu — ${bn}`);p("Başlığın altında bilgi tablosu: Site | Denetim tarihi | Denetimin amacı | Kapsam | Ortam | Hazırlayan (Claude, Cortex Configurator promptuyla).");p("## İçindekiler — aşağıdaki bölümlere bağlantılı liste");H.forEach(([t,a],i)=>{p(`## ${i+1}. ${t}`);a.forEach(x=>p("   - "+x))})};
+ if(on("md")||on("checklist")){p("");p(fname("rapor.md")+" — başlıklar ve bölümler bu sırayla:");md()}
+ if(on("html")){p("");p(fname("rapor.html")+" — rapor sayfası:");
+  [(on("md")||on("checklist")?"Markdown raporla aynı başlık, bölüm, numara ve içerik.":"Başlık ve bölümler şu sırayla: # SEO Denetim Raporu — "+bn+"; İçindekiler; "+H.map(([t],i)=>`${i+1}. ${t}`).join("; ")+" (her bölümün içeriği yukarıdaki RAPOR maddelerine göre)."),
+   "Tek dosya: <!DOCTYPE html>, <html lang=\"tr\">, <meta charset=\"utf-8\">, viewport etiketi, <title>SEO Denetim Raporu — "+bn+" — <tarih></title>; CSS <style> içinde. Dış yazı tipi, betik, CDN, izleme kodu ya da uzak görsel yok — dosya çevrim dışı açılmalı.",
+   "Başlığın altında bilgi tablosu, ardından özet kartları: açık bulgu, öncelikli (P0–P1) açık bulgu, hızlı kazanım"+(sc?", genel puan":"")+".",
+   "İçindekiler bölüm başlıklarına bağlantılı; her bölümün id'si var, her bulgu başlığının id'si kimliğidir (ör. id=\"seo-001\").",
+   "Öncelik etiketleri renkli (P0 kırmızı, P1 turuncu, P2 mavi, P3 gri) ve metinle de yazılı — renk tek başına anlam taşımaz; tabloların başlık satırı var; kod örnekleri <pre><code> içinde ve HTML kaçışlı.",
+   "Okunur ve erişilebilir: başlık seviyeleri atlanmaz, metin kontrastı en az WCAG AA, satır uzunluğu en çok ~90 karakter, sayfa 360 px genişlikte de okunur.",
+   "Yazdırma: @media print ve @page { size: A4; margin: 16mm }; tablo satırları ve bulgu kutuları sayfalar arasında bölünmez; bağlantıların adresi yazdırılan sayfada görünür."].forEach(x=>p("- "+x))}
+ if(on("exec")){p("");p(fname("yonetici-ozeti.md")+" — yönetici özeti (en çok 1–2 sayfa, teknik terimleri açıklayarak), başlıklar bu sırayla:");
+  [`# SEO Denetimi — Yönetici Özeti: ${bn}`,"Başlığın altında tek satır: site · denetim tarihi"+(sc?" · genel puan (varsa önceki puan)":""),"## Genel durum — 3–5 cümle, teknik terim kullanmadan","## Sayılarla durum — tablo: Öncelik | Açık bulgu | Ne anlama geliyor","## En önemli bulgular ve iş etkisi — 5–7 satırlık tablo: Kimlik | Bulgu | İş etkisi | Öncelik | Çaba","## Hızlı kazanımlar — en çok 5 madde","## İlk 30 günde yapılacaklar — numaralı liste, her maddede sorumlu rol","## Gereken kaynak ve kararlar — kimden ne gerekiyor (erişim, bütçe, onay)","## Sonraki adım ve yeniden denetim"].forEach(x=>p("   "+x))}
+ if(on("table")){p("");p(fname("bulgular.csv")+" — bulgu tablosu (Cortex Configurator › Denetim Bulguları › İçe aktar bu dosyayı okur):");
+  ["UTF-8 (BOM'lu), ayraç noktalı virgül (;), satır sonu CRLF. İlk satır başlıktır; sütun adlarını değiştirme, çevirme ve bu sırayla yaz:\n   "+CSVH.join(";"),
+   "Bir satır bir bulgudur — aynı sorunu adres başına tekrarlama; değerler rapordaki"+(js?" ve JSON'daki":"")+" aynı kimlikli bulguyla aynı.",
+   "priority: P0 / P1 / P2 / P3; impact ve effort: Yüksek / Orta / Düşük; count: tam sayı; status: open ya da resolved (önceki denetimin düzelen bulgusu).",
+   "urls: en çok 10 adres, “ | ” ile ayrılmış; decisions: proje kararı numaraları virgülle (ör. 2.5.1.4, 2.5.1.6) ya da boş; page_type: sayfa türü ya da “Site geneli”.",
+   "Noktalı virgül, çift tırnak ya da satır sonu içeren alanı çift tırnak içine al, içteki çift tırnağı iki kez yaz.",
+   "Örnek satır:\n   SEO-001;Ürün sayfalarında birden çok H1;Sayfa İçi SEO & İçerik;Başlık hiyerarşisi;Ürün detayı;P1;Yüksek;Düşük;\"Şablonda iki <h1> etiketi var\";https://…/urun-a | https://…/urun-b;120;Logodaki H1'i kaldırın;Ürün sayfasında tek <h1> olduğunu kontrol edin;öneri;;open"].concat(js?["Puan ve ölçümler (score, section_scores, metrics) yalnız JSON dosyasında yer alır."]:[]).forEach(x=>p("- "+x))}
+ return "\n\n"+L.join("\n")}
+
 /* 6 — hızlı yeniden denetim promptu: yalnız açık / düzeltildi bulgular ve son denetimden bu yana kritik değişiklikler */
 function lastRun(){let R=runs().filter(r=>!r.manual);return R[R.length-1]||null}
 /* son Claude denetimi (SEO aracı CSV'si ve elle ölçüm değil): promptlardaki "son denetimden bu yana" tarihi */
@@ -228,10 +274,23 @@ function quickPrompt(){let L=list().filter(x=>x.st==="open"||x.st==="fixed"),sit
  C.forEach(x=>p("- "+x));
  p("");p("YENİDEN KONTROL EDİLECEK BULGULAR");if(!L.length)p("Açık ya da düzeltildi işaretli bulgu yok; yalnız yukarıdaki kontrolleri yap.");
  L.slice(0,200).forEach(x=>p(`- ${x.id} [${x.p}] ${x.t} — durum: ${ST[x.st]}${x.sd?" ("+x.sd+")":""}${(x.urls||[])[0]?" — örnek: "+x.urls[0]:""}${x.ver?" — doğrulama: "+x.ver:""}`));if(L.length>200)p(`- … ${L.length-200} bulgu daha (önce P0–P1)`);
- p("");p("ÇIKTI");p("Önce kısa bir özet tablo ver (kimlik, sonuç, kanıt). Sonra seo-denetimi/bulgular.json dosyasını üret (Claude Code dışında çalışıyorsan içeriğini ayrı bir kod bloğunda ver); alan adlarını değiştirme:");p(schemaText());
+ p("");p("ÇIKTI");p("Önce kısa bir özet tablo ver (kimlik, sonuç, kanıt). Sonra "+fname("bulgular.json")+" dosyasını üret (<tarih> bugünün tarihi, YYYY-AA-GG; Claude Code dışında çalışıyorsan içeriğini ayrı bir kod bloğunda ver); alan adlarını değiştirme:");p(schemaText());
  return P.join("\n")}
 
 function jsonOn(){return sel("au_format","json")}
+function csvOn(){return sel("au_format","table")}
+/* 2026-12-11 (kullanıcı isteği): denetim çıktılarının adı "<tarih>-<marka>-<dosya>"; <tarih> raporun oluşturulduğu gün (YYYY-AA-GG),
+   <marka> bu projenin sitesinde marka adı (yoksa proje adı), başka sitede alan adı — Türkçe harfsiz, küçük harf, tireli (exSlug) */
+function brandSlug(){let b=own()?String(state.mk_brand_name||state.project_name||"").trim():"",sl=t=>typeof exSlug==="function"?exSlug(t):String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");let s=sl(b);if(!s)s=sl(typeof auBase==="function"?auBase():"");return s||"site"}
+const fname=(f,d)=>"seo-denetimi/"+(d||"<tarih>")+"-"+brandSlug()+"-"+f;
+const brandName=()=>own()?(String(state.mk_brand_name||state.project_name||"").trim()||auSite()):(typeof auBase==="function"?auBase():auSite());
+/* bulgu tablosunun (CSV) sütunları — JSON'daki alan adlarıyla aynı; 4.11 İçe aktar Türkçe başlıkları da tanır (Cortex'in kendi dışa aktarımı) */
+const CSVH=["id","title","section","check","page_type","priority","impact","effort","evidence","urls","count","recommendation","verification","basis","decisions","status"];
+const CC={id:["id","kimlik"],title:["title","baslik","bulgu"],section:["section","bolum"],check:["check","kontrol"],page_type:["page type","sayfa turu"],priority:["priority","oncelik"],impact:["impact","etki"],effort:["effort","caba"],evidence:["evidence","kanit"],urls:["urls","adresler","ornek adres","ornek adresler"],count:["count","sayi","etkilenen adres","etkilenen adres sayisi"],recommendation:["recommendation","oneri"],verification:["verification","dogrulama","dogrulama yontemi"],basis:["basis","dayanak"],decisions:["decisions","kararlar","ilgili kararlar"],status:["status","durum"]};
+function cxMap(H){let h=H.map(x=>nrm(x)),m={};Object.keys(CC).forEach(k=>{m[k]=-1;for(let a of CC[k]){let i=h.indexOf(a);if(i>=0){m[k]=i;break}}});return m.id>=0&&(m.title>=0||m.priority>=0)?m:null}
+function cxFindings(R,M){return R.slice(1).filter(r=>String(r[M.id]||"").trim()).map(r=>{let o={},g=k=>M[k]>=0?String(r[M[k]]==null?"":r[M[k]]).trim():"";Object.keys(CC).forEach(k=>{let v=g(k);if(v!=="")o[k]=v});
+ if(o.urls)o.urls=o.urls.split(/\s*\|\s*|\r?\n/).map(x=>x.trim()).filter(Boolean);if(o.decisions)o.decisions=o.decisions.split(/\s*[,;|]\s*|\s{2,}/).map(x=>x.trim()).filter(Boolean);return o})}
+const dateOf=n=>{let m=String(n||"").match(/(?:^|[\/\\])(\d{4}-\d{2}-\d{2})-[^\/\\]*$/);return m?m[1]:""};
 /* ---------- 4.11 görünümü ---------- */
 const TABS=[["list","Bulgular"],["matrix","Etki × çaba"],["progress","İlerleme ve ölçüm"],["prompts","Promptlar"],["import","İçe aktar"],["report","Rapor"]];
 function rowHtml(x){let u=x.urls||[],ow=ownerOf(x),O=owners();if(ow&&!O.includes(ow)&&agOk(ow))O.unshift(ow);let dO=defOwn(x),lt=late(x);
@@ -286,9 +345,9 @@ function promptsTab(){let L=list(),nO=L.filter(x=>x.st==="open").length,nF=L.fil
  <h4>Hızlı yeniden denetim promptu</h4><p>Tam denetim yerine yalnız ${nO} açık ve ${nF} düzeltildi işaretli bulguyu, robots.txt ve site haritasını ve Search Console'daki son değişiklikleri kontrol eder; yeni bulgu yalnız P0–P1 düzeyindeyse yazılır. Aylık bakım ve düzeltmelerin doğrulanması için tam denetimden daha az zaman ve kullanım harcar. Sonuç aynı bulgu dosyası biçimindedir.</p>
  <div class="mkBtns"><button type="button" class="btn dark" onclick="AUF.copy(this,'quick')">Hızlı yeniden denetim promptunu kopyala</button><button type="button" class="btn" onclick="AUF.dl('quick')">Promptu indir (.md)</button></div>
  <details class="mkHow" id="aufQPrev" ontoggle="AUF.prev(this,'quick')"><summary>Hızlı yeniden denetim promptunu önizle</summary><textarea class="mkPromptBox" readonly aria-label="Hızlı yeniden denetim promptu"></textarea></details>`}
-function importTab(empty){let hint=jsonOn()?"":`<p class="aufHint">Bulgu dosyasının üretilmesi için ${auLink("au_format","Denetim Raporu Çıktıları")}'nda “Makine okunur bulgu listesi (JSON)” seçili olmalı.</p>`,
+function importTab(empty){let hint=jsonOn()||csvOn()?"":`<p class="aufHint">Bulgu dosyasının üretilmesi için ${auLink("au_format","Denetim Raporu Çıktıları")}'nda “Makine okunur bulgu listesi (JSON)” ya da “Bulgu tablosu (CSV)” seçili olmalı (puan ve ölçümler yalnız JSON'da gelir).</p>`,
  sel0=CSVTOOL||defTool(),st=Array.isArray(state.mk_st_tools)?state.mk_st_tools:[];
- return `<h4>Claude'un bulgu dosyası</h4>${hint}<div class="mkBtns"><button type="button" class="btn${empty?" dark":""}" onclick="AUF.pick()">Bulgu dosyasını içe aktar (.json)</button></div><details class="mkHow"><summary>JSON'u yapıştırarak içe aktar</summary><textarea id="aufPaste" class="mkPromptBox" aria-label="Bulgu JSON'u" placeholder='{"findings": [{"id": "SEO-001", "title": "…", "priority": "P0", …}]}'></textarea><div class="mkBtns"><button type="button" class="btn" onclick="AUF.paste()">İçe aktar</button></div></details>
+ return `<h4>Claude'un bulgu dosyası</h4><p>Denetim sonunda üretilen <code>${E(fname("bulgular.json").replace(/^seo-denetimi\//,""))}</code> ya da <code>${E(fname("bulgular.csv").replace(/^seo-denetimi\//,""))}</code> dosyası (seo-denetimi/ klasöründe). Dosya adındaki tarih denetim tarihi olarak kaydedilir; JSON puan ve ölçümleri de taşır.</p>${hint}<div class="mkBtns"><button type="button" class="btn${empty?" dark":""}" onclick="AUF.pick()">Bulgu dosyasını içe aktar (.json / .csv)</button></div><details class="mkHow"><summary>JSON'u yapıştırarak içe aktar</summary><textarea id="aufPaste" class="mkPromptBox" aria-label="Bulgu JSON'u" placeholder='{"findings": [{"id": "SEO-001", "title": "…", "priority": "P0", …}]}'></textarea><div class="mkBtns"><button type="button" class="btn" onclick="AUF.paste()">İçe aktar</button></div></details>
  <h4>SEO aracının site denetimi (CSV)</h4><p>Ahrefs, Semrush, Screaming Frog, SE Ranking ya da Sitebulb'ın site denetimindeki sorun listesini CSV olarak dışa aktarıp buraya verin: her sorun bir bulgu olur (öncelik aracın önem derecesinden, etkilenen adresler satırlardan), Claude'un bulgularıyla aynı listede takip edilir. Dosyada sorun adı sütunu olmalı (ör. “Issue”, “Issue Name”); sütun adları araçtan araca değişir, tanınmayan dosyada sütunlar listelenir. Aynı araçtan yeniden aktarınca aynı sorun aynı kimliği alır.</p>
  <div class="aufCsv"><label>Araç <select data-native onchange="AUF.csvTool(this.value)">${Object.keys(TOOLS).map(k=>`<option value="${k}"${k===sel0?" selected":""}>${E(TOOLS[k][0])}${st.includes(k)?" (projede seçili)":""}</option>`).join("")}</select></label><label class="aufChk"><input type="checkbox" ${CSVFULL?"checked":""} onchange="AUF.csvFull(this.checked)"> Tam rapor: bu araçtan önceden aktarılıp bu dosyada olmayan sorunlar düzelmiş (Doğrulandı) sayılsın</label></div>
  <div class="mkBtns"><button type="button" class="btn" onclick="AUF.csvPick()">CSV dosyasını içe aktar</button></div>
@@ -298,7 +357,7 @@ function reportTab(L){let aud=has("au_audience")?(FI.au_audience.options.find(o=
  <div class="mkBtns"><button type="button" class="btn dark" onclick="AUF.report('open')">Rapor sayfasını aç (yazdır / PDF)</button><button type="button" class="btn" onclick="AUF.report('dl')">Rapor sayfasını indir (.html)</button><button type="button" class="btn" onclick="AUF.csv()">Bulguları CSV indir</button></div>
  <p class="aufHint2">Rapor kişisel veri içermez ama bulgu adresleri ve notlar olduğu gibi yazılır; paylaşmadan önce gözden geçirin.</p>`}
 function box(){let L=list(),R=runs(),last=lastRun(),note=MSG?`<p class="aufMsg" role="status">${E(MSG)}</p>`:"";MSG="";
- if(!L.length&&!R.length)return `<section class="gCard auFind" id="auFind"><h3>Bulgu listesi</h3><p>Claude'un denetim sonunda ürettiği bulgu dosyasını (<code>seo-denetimi/bulgular.json</code>) ya da SEO aracınızın site denetimi CSV'sini buraya aktarın: her bulgunun durumunu (Açık, Düzeltildi, Doğrulandı, Kabul edildi), sorumlusunu ve hedef tarihini takip edersiniz; etki × çaba matrisiyle hızlı kazanımları görür, seçtiğiniz bulgular için düzeltme promptu alırsınız. Yeniden denetimde önceki bulgular prompta eklenir, düzelenler kendiliğinden “Doğrulandı” olur; puan ve ölçümler denetimden denetime karşılaştırılır.</p>${note}${importTab(true)}<details class="mkHow"><summary>Başlangıç ölçümlerini şimdi gir (isteğe bağlı)</summary>${progressTab()}</details></section>`;
+ if(!L.length&&!R.length)return `<section class="gCard auFind" id="auFind"><h3>Bulgu listesi</h3><p>Claude'un denetim sonunda ürettiği bulgu dosyasını (<code>…-bulgular.json</code> ya da <code>…-bulgular.csv</code>) ya da SEO aracınızın site denetimi CSV'sini buraya aktarın: her bulgunun durumunu (Açık, Düzeltildi, Doğrulandı, Kabul edildi), sorumlusunu ve hedef tarihini takip edersiniz; etki × çaba matrisiyle hızlı kazanımları görür, seçtiğiniz bulgular için düzeltme promptu alırsınız. Yeniden denetimde önceki bulgular prompta eklenir, düzelenler kendiliğinden “Doğrulandı” olur; puan ve ölçümler denetimden denetime karşılaştırılır.</p>${note}${importTab(true)}<details class="mkHow"><summary>Başlangıç ölçümlerini şimdi gir (isteğe bağlı)</summary>${progressTab()}</details></section>`;
  if(!TABS.some(t=>t[0]===TAB))TAB="list";
  let open=L.filter(x=>x.st==="open").length,nL=L.filter(late).length,
   tabs=`<div class="aufTabs" role="tablist" aria-label="Denetim bulguları">${TABS.map(([k,t])=>`<button type="button" role="tab" class="aufTab" data-auf-tab="${k}" aria-selected="${TAB===k}" tabindex="${TAB===k?0:-1}" onclick="AUF.tab('${k}')" onkeydown="AUF.tabKey(event)">${E(t)}</button>`).join("")}</div>`,
@@ -354,25 +413,28 @@ const _iss=auIssues;window.auIssues=function(){let I=_iss.apply(this,arguments),
  if(pp==="migration"&&!has("au_old_urls"))I.push(`Site taşıma denetimi seçildi ama ${auLink("au_old_urls")} boş; Claude eski adresleri eski site haritası, Search Console ve web arşivinden bulmaya çalışır.`);
  if(sel("au_crawl_checks","staging")&&!vis("staging_url"))I.push(stgMiss("Test ortamı kontrolü","Claude yaygın alt alan adlarını dener"));
  if(sel("au_crawl_checks","alt_domains")&&!vis("oc_domains"))I.push(`Ek alan adları kontrolü seçildi ama ${auLink("oc_domains","Ortak Bilgiler › Ek Alan Adları")} boş; Claude yalnız bulabildiği alan adlarını kontrol eder.`);
- if(data()&&list().length&&!jsonOn())I.push(`Önceki bulgular takip ediliyor ama ${auLink("au_format","Denetim Raporu Çıktıları")}'nda JSON seçili değil; yeniden denetimin sonucu bulgu dosyası olmadan içe aktarılamaz (promptta bulgu dosyası yine istenir).`);
+ if(data()&&list().length&&!jsonOn()&&!csvOn())I.push(`Önceki bulgular takip ediliyor ama ${auLink("au_format","Denetim Raporu Çıktıları")}'nda JSON ya da CSV seçili değil; yeniden denetimin sonucu bulgu dosyası olmadan içe aktarılamaz (promptta bulgu dosyası yine istenir).`);
  return I};
 /* 8 — şablon örneklemesi: Sayfa Kapsamı "şablon örnekleri" iken Proje › Sayfa Türleri prompta yazılır */
 function pageTypes(){let f=FI.page_types;if(!own()||!f||!window.FT||!vis("page_types"))return [];try{return FT.rxRows(f).filter(r=>r.kind!=="panel"&&r.kind!=="email").map(r=>cut(r.name,80)).filter(Boolean)}catch(e){return []}}
 const _pr=auPrompt;window.auPrompt=function(){let t=_pr.apply(this,arguments),ins=(mark,txt)=>{let k=t.indexOf(mark);t=k<0?t+txt:t.slice(0,k)+txt+t.slice(k)};
+ t=t.split("<marka>").join(brandSlug());
+ /* ana betiğin kısa "Rapor yapısı" listesinin yerine dosya adları ve başlık / bölüm yapısı (RAPOR DOSYALARI) */
+ let prevOn=list().some(x=>x.st==="open"||x.st==="fixed");t=t.replace(/\n- Rapor yapısı:(\n   \d+\. [^\n]*)+/,"\n- Dosya adları, başlıklar ve bölümler: RAPOR DOSYALARI bölümündeki gibi.");
+ ins(t.includes("\n\nEK NOTLAR VE BİLİNEN SORUNLAR")?"\n\nEK NOTLAR VE BİLİNEN SORUNLAR":"\n\nBAŞLAMADAN ÖNCE",filesBlock(prevOn));
  let ctx=[];if((purpose()==="prelaunch"||sel("au_crawl_checks","staging"))&&own()&&vis("staging_url"))ctx.push("- Test adresi (Ortak Bilgiler › Test Adresi): "+val("staging_url"));
  if((purpose()==="migration"||sel("au_crawl_checks","alt_domains"))&&own()&&vis("oc_domains"))ctx.push("- Ek alan adları (Ortak Bilgiler › Ek Alan Adları; “alan adı | rol | hedef | not”):\n"+val("oc_domains").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>"   - "+x).join("\n"));
  if(ctx.length)ins(t.includes("\n\nSİTE HAKKINDA BİLİNENLER")?"\n\nSİTE HAKKINDA BİLİNENLER":"\n\nÇALIŞMA KURALLARI","\n"+ctx.join("\n"));
  if(has("au_pages")&&state.au_pages==="templates"){let P=pageTypes();if(P.length){let o=(FI.au_pages.options||[]).find(o=>o.value==="templates"),det=o&&o.ruleDetail||"",k=det?t.indexOf(det):-1,
-  add=` Projede tanımlı sayfa türleri (Proje › Sayfa Türleri): ${P.join(", ")}. Her türden en az bir (mümkünse 2–3) örnek sayfa seç; listede olmayan bir sayfa türü sitede varsa onu da ekle.`+(jsonOn()||list().some(x=>x.st==="open"||x.st==="fixed")?" Bulgu dosyasında her bulgunun “page_type” alanına bu adlardan birini (site genelindeyse “Site geneli”) yaz.":"");
+  add=` Projede tanımlı sayfa türleri (Proje › Sayfa Türleri): ${P.join(", ")}. Her türden en az bir (mümkünse 2–3) örnek sayfa seç; listede olmayan bir sayfa türü sitede varsa onu da ekle.`+(jsonOn()||csvOn()||list().some(x=>x.st==="open"||x.st==="fixed")?" Bulgu dosyasında her bulgunun “page_type” alanına bu adlardan birini (site genelindeyse “Site geneli”) yaz.":"");
   if(k>=0)t=t.slice(0,k+det.length)+add+t.slice(k+det.length);else ins("\n\nÇALIŞMA KURALLARI","\n- Sayfa türü örneklemesi:"+add)}}
- t=t.replace("Proje kararlarına uyum tablosu.","Proje kararlarına uyum tablosu: her kural için köşeli parantezdeki karar numarası, sonuç (Uyuyor / Kısmen / Uymuyor / Doğrulanamadı) ve kanıt.");
- let L=list().filter(x=>x.st==="open"||x.st==="fixed"),blk="";
+  let L=list().filter(x=>x.st==="open"||x.st==="fixed"),blk="";
  if(L.length){let last=lastAudit();
   blk+="\n\nÖNCEKİ DENETİMİN BULGULARI (YENİDEN DOĞRULA)\nBu site daha önce denetlendi"+(last?" (son bulgu dosyası: "+last.d+")":"")+". Aşağıdaki bulguları yeniden kontrol et: düzelmişse bulgu dosyasında aynı kimlikle \"status\": \"resolved\" yaz; sürüyorsa aynı kimlikle \"status\": \"open\" yaz ve kanıtı güncelle. Yeni bulgulara "+nextId()+" kimliğinden devam et; raporda “Önceki bulguların durumu” başlıklı bir tablo ver.\n"+L.slice(0,150).map(x=>`- ${x.id} [${x.p}] ${x.t} — durum: ${ST[x.st]}${x.sd?" ("+x.sd+")":""}${(x.urls||[])[0]?" — örnek: "+x.urls[0]:""}`).join("\n")+(L.length>150?`\n- … ${L.length-150} bulgu daha (bulgu dosyasındaki bütün açık kimlikleri kontrol et)`:"")}
- if(jsonOn()||L.length)blk+="\n\nBULGU DOSYASI (JSON)\nRaporla birlikte seo-denetimi/bulgular.json dosyasını üret (Claude Code dışında çalışıyorsan dosya içeriğini ayrı bir kod bloğunda ver). Cortex Configurator bu dosyayı içe aktarıp bulguları takip eder; alan adlarını değiştirme:\n"+schemaText();
+ if(jsonOn()||L.length)blk+="\n\nBULGU DOSYASI (JSON)\nRaporla birlikte "+fname("bulgular.json")+" dosyasını üret (adı RAPOR DOSYALARI bölümündeki biçimde; Claude Code dışında çalışıyorsan dosya içeriğini ayrı bir kod bloğunda ver). Cortex Configurator bu dosyayı içe aktarıp bulguları takip eder; alan adlarını değiştirme:\n"+schemaText();
  if(blk)ins("\n\nBAŞLAMADAN ÖNCE",blk);
  return t};
 window.auQuickPrompt=quickPrompt;window.auReportHtml=reportHtml;
 /* test kancası */
-window.AUF_T={importText,importCsv:t=>importCsv(new TextEncoder().encode(t).buffer),list,runs,fixPrompt,quickPrompt,reportHtml,defOwn,dueOf,secId,decIds};
+window.AUF_T={importText,importCsv:(t,n)=>csvAny(new TextEncoder().encode(t).buffer,n),brandSlug,filesBlock,list,runs,fixPrompt,quickPrompt,reportHtml,defOwn,dueOf,secId,decIds};
 })();
