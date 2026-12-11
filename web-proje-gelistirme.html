@@ -4929,6 +4929,12 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 [data-theme="dark"] .aufTbl th,[data-theme="dark"] .aufTbl td{border-color:var(--border)}
 [data-theme="dark"] .aufCtl input[type=date],[data-theme="dark"] .aufMet input{background:var(--bg);color:var(--text);border-color:var(--border)}
 @media(max-width:600px){.aufMxG{grid-template-columns:44px repeat(3,1fr)}.aufMxC{min-height:60px}.aufTab{padding:7px 8px;font-size:12.5px}}
+/* 2026-12-11: otomatik düzeltme promptu */
+.aufAuto{margin-top:16px;border-top:1px solid #e3e6ea;padding-top:4px}
+.aufAutoTag{font-size:11px;font-weight:700;color:#1f6b45;background:#def3e7;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.aufFixTxt{min-height:320px;max-height:60vh}
+[data-theme="dark"] .aufAuto{border-color:var(--border)}
+[data-theme="dark"] .aufAutoTag{background:#173a28;color:#8fd3b0}
 </style>
 <style id="v26-rivalmenu">
 /* 10. Rakipler (2026-12-08) — "Rakipler menüsünden gelen veriler" kartı Ortak Bilgiler kartının ocRef sınıflarını kullanır */
@@ -13442,7 +13448,7 @@ const AUF=window.AUF={
  due(id,v){if(!requireProject()){redraw();return}let D=data();if(!D||!D.items[id])return;let o=D.items[id];if(!isD(v)){delete o.due}else{let x=Object.assign({},o);delete x.due;if(v===dueOf(x))delete o.due;else o.due=v}persist()},
  note(id,v){if(!requireProject())return;let D=data();if(!D||!D.items[id])return;let t=cut(v,2000);if(t)D.items[id].note=t;else delete D.items[id].note;if(typeof save==="function")save()},
  rt(id,on){on?OPENR.add(id):OPENR.delete(id)},
- tog(id,on){on?SEL.add(id):SEL.delete(id);let b=document.getElementById("aufFixN");if(b)b.textContent=fixSet().length},
+ tog(id,on){on?SEL.add(id):SEL.delete(id);fixSync()},
  selTop(){SEL=new Set(list().filter(x=>x.st==="open"&&(x.p==="P0"||x.p==="P1")).map(x=>x.id));redraw()},
  selQw(){SEL=new Set(list().filter(x=>x.st==="open"&&QW(x)).map(x=>x.id));redraw()},
  selNone(){SEL.clear();redraw()},
@@ -13452,7 +13458,7 @@ const AUF=window.AUF={
  clear(){if(!requireProject())return;if(!confirm("Bütün denetim bulguları, denetim geçmişi ve ölçümler silinsin mi? Bu işlem geri alınamaz (önce SEO Denetimi JSON'unu indirebilirsiniz)."))return;delete state.au_findings;SEL.clear();OPENR.clear();MSG="Bulgular silindi.";persist()},
  runDel(i){if(!requireProject())return;let D=data();if(!D||!D.runs||!D.runs[i])return;if(!confirm("Bu denetim / ölçüm kaydı geçmişten silinsin mi? Bulgular değişmez."))return;D.runs.splice(i,1);persist()},
  addMet,
- async copy(btn,kind){let t=kind==="quick"?quickPrompt():fixPrompt(),ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}if(!ok){let d=document.getElementById(kind==="quick"?"aufQPrev":"aufPrev");if(d){d.open=true;let b=d.querySelector("textarea");b.value=t;b.focus();b.select()}}if(btn){let o=btn.innerHTML;btn.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı — önizlemeden kopyalayın";setTimeout(()=>btn.innerHTML=o,ok?1200:3500)}},
+ async copy(btn,kind){let t=kind==="quick"?quickPrompt():fixPrompt(),ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}if(!ok){let a=kind==="quick"?null:document.getElementById("aufFixTxt");if(a){a.value=t;a.focus();a.select()}else{let d=document.getElementById(kind==="quick"?"aufQPrev":"aufPrev");if(d){d.open=true;let b=d.querySelector("textarea");b.value=t;b.focus();b.select()}}}if(btn){let o=btn.innerHTML;btn.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı — önizlemeden kopyalayın";setTimeout(()=>btn.innerHTML=o,ok?1200:3500)}},
  dl(kind){let b=typeof auBase==="function"?auBase():"site";if(kind==="quick")mkSave(quickPrompt(),"seo-hizli-yeniden-denetim-"+b+".md","text/markdown");else mkSave(fixPrompt(),"seo-duzeltme-"+b+".md","text/markdown")},
  prev(d,kind){if(d.open)d.querySelector("textarea").value=kind==="quick"?quickPrompt():fixPrompt()},
  csv(){let q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',L=list(),h=["Kimlik","Öncelik","Durum","Başlık","Bölüm","Kontrol","Sayfa türü","Etki","Çaba","Sorumlu","Hedef tarih","Etkilenen adres","Örnek adres","Öneri","İlgili kararlar","Kaynak","Not"];mkSave("﻿"+[h.map(q).join(";")].concat(L.map(x=>[x.id,x.p,ST[x.st]||x.st,x.t,x.sec,x.chk,x.pt||"",x.imp,x.eff,agName(ownerOf(x)),x.st==="open"?dueOf(x):"",x.n||"",(x.urls||[])[0]||"",x.rec,x.dec.map(decLab).join(", "),x.src||"Claude denetimi",x.note||""].map(q).join(";"))).join("\r\n"),"seo-bulgulari-"+(typeof auBase==="function"?auBase():"site")+".csv","text/csv")},
@@ -13468,6 +13474,16 @@ function fixPrompt(){let T=fixSet(),site=auSite()||"(adres belirtilmedi)",P=[],p
  p("");p("BULGULAR");if(!T.length)p("Açık bulgu yok.");
  T.forEach(x=>{p("");p(`${x.id} [${x.p}] ${x.t}`);if(x.sec||x.chk)p("- Bölüm / kontrol: "+[x.sec,x.chk].filter(Boolean).join(" › "));if(x.pt)p("- Sayfa türü: "+x.pt);if(x.imp||x.eff)p("- Etki / çaba: "+[x.imp,x.eff].filter(Boolean).join(" / ")+(QW(x)?" (hızlı kazanım)":""));if(x.ev)p("- Kanıt: "+x.ev);let u=x.urls||[];if(u.length)p("- Etkilenen adresler"+(x.n?` (${x.n})`:"")+":\n"+u.slice(0,10).map(y=>"   - "+y).join("\n")+(u.length>10?`\n   - … ${u.length-10} adres daha`:""));if(x.rec)p("- Öneri: "+x.rec);if(x.ver)p("- Doğrulama: "+x.ver);if(x.basis)p("- Dayanak: "+x.basis);decLines(x,p);if(x.note)p("- Not: "+x.note);if(x.reo)p("- Bu bulgu daha önce düzeltildi olarak işaretlenmişti ama son denetimde yeniden görüldü.")});
  return P.join("\n")}
+/* düzeltme promptu otomatik (2026-12-11, kullanıcı isteği: "4.11'de düzeltme promptu otomatik olarak oluşmalı"):
+   Bulgular ve Promptlar sekmesinde her zaman görünen kutu; bulgu içe aktarılınca, durum / sorumlu / hedef tarih / sıralama
+   değişince (yeniden çizimle) ve bulgu işaretlenince (fixSync) kendiliğinden yeniden oluşur. */
+function fixBox(short){let T=fixSet(),sel=list().some(x=>SEL.has(x.id)),n=T.length;
+ if(!n)return `<div class="aufAuto" id="aufFixBox"><h4>Düzeltme promptu</h4><p class="aufEmpty">Açık bulgu yok; düzeltme promptu oluşmadı. Yeni bulgu içe aktarıldığında ya da bir bulgu yeniden açıldığında prompt burada kendiliğinden oluşur.</p></div>`;
+ return `<div class="aufAuto" id="aufFixBox"><h4>Düzeltme promptu <span class="aufAutoTag">otomatik</span></h4><p id="aufFixInfo">${fixInfo(sel,n)}</p>
+ <div class="mkBtns"><button type="button" class="btn dark" onclick="AUF.copy(this)">Düzeltme promptunu kopyala (<span id="aufFixN">${n}</span>)</button><button type="button" class="btn" onclick="AUF.dl()">Promptu indir (.md)</button>${short?`<button type="button" class="btn" onclick="AUF.tab('prompts')">Sıralama ve seçim seçenekleri</button>`:""}</div>
+ <textarea id="aufFixTxt" class="mkPromptBox aufFixTxt" readonly aria-label="Düzeltme promptu (otomatik)">${E(fixPrompt())}</textarea></div>`}
+function fixInfo(sel,n){return `${sel?`İşaretlediğiniz ${n} bulgu`:`Bütün açık bulgular (${n})`} ${FL.order==="qw"?"hızlı kazanımlar önce":"öncelik sırasıyla"}. Bulgu içe aktarıldığında, bir bulgunun durumu, sorumlusu ya da hedef tarihi değiştiğinde ve bulgu işaretlendiğinde kendiliğinden güncellenir; kopyalayıp Claude Code'a yapıştırın.${sel?"":" Yalnız bazı bulguları düzeltmek için soldaki kutuları işaretleyin."}`}
+function fixSync(){let T=fixSet(),n=T.length,b=document.getElementById("aufFixN");if(b)b.textContent=n;let t=document.getElementById("aufFixTxt");if(t)t.value=fixPrompt();let i=document.getElementById("aufFixInfo");if(i)i.innerHTML=fixInfo(list().some(x=>SEL.has(x.id)),n)}
 window.auFixPrompt=function(guide){return list().some(x=>x.st==="open")?fixPrompt():(guide?"":fixPrompt())};
 
 /* bulgu dosyasının biçimi: denetim promptu ve hızlı yeniden denetim aynı biçimi ister */
@@ -13520,7 +13536,7 @@ function listTab(L){let c={},pc={};L.forEach(x=>{c[x.st]=(c[x.st]||0)+1;if(x.st=
  return `<div class="aufChips" role="group" aria-label="Duruma göre süz">${chip("active","Açık + Düzeltildi",(c.open||0)+(c.fixed||0))}${chip("open","Açık",c.open||0)}${chip("fixed","Düzeltildi",c.fixed||0)}${chip("verified","Doğrulandı",c.verified||0)}${chip("accepted","Kabul edildi",c.accepted||0)}${chip("","Tümü",L.length)}</div>
  <div class="aufChips" role="group" aria-label="Önceliğe ve takvime göre süz">${PR.map(pchip).join("")}${xchip("qw","Hızlı kazanımlar",nQ)}${nL?xchip("late","Hedef tarihi geçen",nL):""}${ie?`<button type="button" class="aufChip on" aria-pressed="true" onclick="AUF.filt('ie','')">Etki ${E(LV[+ie[0]]||"?")} · çaba ${E(LV[+ie[1]]||"?")} ✕</button>`:""}</div>
  <div class="aufList">${V.slice(0,300).map(rowHtml).join("")||`<p class="aufEmpty">Bu süzgeçte bulgu yok.</p>`}${V.length>300?`<p class="aufEmpty">İlk 300 bulgu gösteriliyor; süzgeçleri daraltın.</p>`:""}</div>
- <p class="aufHint2">Açık bulgular Yapılacaklar › Karar Görevleri'nde (4. SEO Denetimi) sorumlusu ve hedef tarihiyle görev olur; orada işaretlenen bulgu “Düzeltildi” olur, hedef tarihler takvim dosyasına (.ics) girer.</p>`}
+ <p class="aufHint2">Açık bulgular Yapılacaklar › Karar Görevleri'nde (4. SEO Denetimi) sorumlusu ve hedef tarihiyle görev olur; orada işaretlenen bulgu “Düzeltildi” olur, hedef tarihler takvim dosyasına (.ics) girer.</p>${fixBox(true)}`}
 function matrixTab(L){let O=L.filter(x=>x.st==="open"),G={},unk=0;O.forEach(x=>{let i=lvl(x.imp),e=lvl(x.eff);if(i<0||e<0){unk++;return}let k=i+"-"+e;G[k]=(G[k]||0)+1});
  const Q={"2-0":"Hızlı kazanımlar","2-2":"Büyük projeler","0-0":"Küçük işler","0-2":"Sonraya bırak"};
  let cells="";[2,1,0].forEach(i=>{cells+=`<div class="aufMxH">${LV[i]}</div>`;[0,1,2].forEach(e=>{let k=i+"-"+e,n=G[k]||0,qw=(i===2&&e<=1)||(i===1&&e===0);cells+=`<button type="button" class="aufMxC${qw?" qw":""}${(i===0&&e===2)?" lo":""}" ${n?"":"disabled"} onclick="AUF.filt('ie','${k}')" aria-label="Etki ${LV[i]}, çaba ${LV[e]}: ${n} açık bulgu">${Q[k]?`<small>${Q[k]}</small>`:""}<b>${n}</b></button>`})});
@@ -13549,8 +13565,7 @@ function progressTab(){let R=runs(),A=R.filter(r=>!r.manual),M=R.filter(r=>r.m),
 function promptsTab(){let L=list(),nO=L.filter(x=>x.st==="open").length,nF=L.filter(x=>x.st==="fixed").length;
  return `<h4>Düzeltme promptu</h4><p>İşaretlediğiniz bulgular (işaret yoksa bütün açık bulgular) tek prompta dönüşür; ilgili proje kararının kuralı da bulgunun altına yazılır. Claude düzeltmeden sonra <code>{"fixed": [...]}</code> biçiminde bir JSON verir; onu İçe aktar sekmesinden aktarınca bulgular “Düzeltildi” olur, sonraki denetimde doğrulanır.</p>
  <div class="aufChips" role="group" aria-label="Sıralama"><button type="button" class="aufChip${FL.order==="p"?" on":""}" aria-pressed="${FL.order==="p"}" onclick="AUF.order('p')">Önceliğe göre</button><button type="button" class="aufChip${FL.order==="qw"?" on":""}" aria-pressed="${FL.order==="qw"}" onclick="AUF.order('qw')">Hızlı kazanımlar önce</button></div>
- <div class="mkBtns"><button type="button" class="btn" onclick="AUF.selTop()">Açık P0–P1'leri işaretle</button><button type="button" class="btn" onclick="AUF.selQw()">Hızlı kazanımları işaretle</button><button type="button" class="btn" onclick="AUF.selNone()">İşaretleri kaldır</button><button type="button" class="btn dark" onclick="AUF.copy(this)">Düzeltme promptunu kopyala (<span id="aufFixN">${fixSet().length}</span>)</button><button type="button" class="btn" onclick="AUF.dl()">Promptu indir (.md)</button></div>
- <details class="mkHow" id="aufPrev" ontoggle="AUF.prev(this)"><summary>Düzeltme promptunu önizle</summary><textarea class="mkPromptBox" readonly aria-label="Düzeltme promptu"></textarea></details>
+ <div class="mkBtns"><button type="button" class="btn" onclick="AUF.selTop()">Açık P0–P1'leri işaretle</button><button type="button" class="btn" onclick="AUF.selQw()">Hızlı kazanımları işaretle</button><button type="button" class="btn" onclick="AUF.selNone()">İşaretleri kaldır</button></div>${fixBox(false)}
  <h4>Hızlı yeniden denetim promptu</h4><p>Tam denetim yerine yalnız ${nO} açık ve ${nF} düzeltildi işaretli bulguyu, robots.txt ve site haritasını ve Search Console'daki son değişiklikleri kontrol eder; yeni bulgu yalnız P0–P1 düzeyindeyse yazılır. Aylık bakım ve düzeltmelerin doğrulanması için tam denetimden daha az zaman ve kullanım harcar. Sonuç aynı bulgu dosyası biçimindedir.</p>
  <div class="mkBtns"><button type="button" class="btn dark" onclick="AUF.copy(this,'quick')">Hızlı yeniden denetim promptunu kopyala</button><button type="button" class="btn" onclick="AUF.dl('quick')">Promptu indir (.md)</button></div>
  <details class="mkHow" id="aufQPrev" ontoggle="AUF.prev(this,'quick')"><summary>Hızlı yeniden denetim promptunu önizle</summary><textarea class="mkPromptBox" readonly aria-label="Hızlı yeniden denetim promptu"></textarea></details>`}
