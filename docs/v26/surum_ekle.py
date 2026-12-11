@@ -19,9 +19,13 @@ assert s.count(meta) == 1
 def put(tag, body, anchor):
     global s
     o = '<%s id="%s">' % (tag, body[0])
-    s = re.sub(re.escape(o) + r".*?</%s>" % tag, "", s, count=1, flags=re.S)
+    new = o + body[1] + "</%s>" % tag
+    # 2026-12-11: blok varsa yerinde yenilenir (önceden silinip anchor'ın önüne eklendiği için CSS / betik sırası değişiyordu).
+    if s.count(o) == 1:
+        s = re.sub(re.escape(o) + r".*?</%s>" % tag, lambda _: new, s, count=1, flags=re.S)
+        return
     assert s.count(anchor) == 1, anchor + " bulunamadı"
-    s = s.replace(anchor, o + body[1] + "</%s>" % tag + anchor)
+    s = s.replace(anchor, new + anchor)
 put("style", ("v26-version", css), '<style id="v26-mobile">')
 put("script", ("v26-version", js), '<script id="v26-area-dash">')
 open(H, "w", encoding="utf-8").write(s)

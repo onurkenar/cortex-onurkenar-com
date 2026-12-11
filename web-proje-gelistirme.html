@@ -4522,7 +4522,20 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 
 /* ⋯ menüsünün altındaki sürüm satırı (2026-12-01); width:0 + min-width:100% → menünün genişliğini büyütmez. */
 .moreMenu .mmVer{width:0;min-width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px 6px;border-top:1px solid var(--border-2,#e1e4e9);display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:500;line-height:1.3;color:var(--muted,#666);font-variant-numeric:tabular-nums;cursor:default}
-.moreMenu .mmVer b{font-size:13px;font-weight:700;color:var(--text,#1c2024)}</style><style id="v26-mcp-rec">/* Kararlara göre MCP önerisi (2026-12-01) — karar notu (.mrNote) ve MCP Bağlantıları şeridi (.mrBox) */
+.moreMenu .mmVer b{font-size:13px;font-weight:700;color:var(--text,#1c2024)}
+
+/* Güncel olmayan sürüm uyarısı (2026-12-11): başlığın altında, ortada; koyu temada aynı değişkenlerle. */
+.updBox{position:fixed;z-index:2147483000;top:calc(var(--hdH,76px) + 12px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--surface,#fff);color:var(--text,#1c2024);border:1px solid var(--border-2,#e1e4e9);border-left:4px solid #e5484d;box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:14px;line-height:1.45}
+.updBox .updTxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.updBox .updTxt b{font-size:15px;font-weight:700}
+.updBox .updTxt span{color:var(--muted,#60646c)}
+.updBox .updTxt i{font-style:normal;opacity:.6}
+.updBox kbd{font-family:inherit;font-size:12.5px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid var(--border-2,#d9dce1);border-bottom-width:2px;background:var(--bg,#f6f7f9);color:var(--text,#1c2024);white-space:nowrap}
+.updBox .updActs{display:flex;gap:8px;flex:0 0 auto}
+.updBox button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer;border:1px solid var(--border-2,#d9dce1);background:transparent;color:var(--text,#1c2024);white-space:nowrap}
+.updBox .updNow{background:var(--text,#1c2024);color:var(--surface,#fff);border-color:var(--text,#1c2024)}
+.updBox button:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+@media (max-width:600px){.updBox{flex-direction:column;align-items:stretch}.updBox .updActs{justify-content:flex-end}}</style><style id="v26-mcp-rec">/* Kararlara göre MCP önerisi (2026-12-01) — karar notu (.mrNote) ve MCP Bağlantıları şeridi (.mrBox) */
 .mrNote{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid #cfd9f2;border-radius:12px;background:#f4f7ff;font-size:13.5px;line-height:1.45}
 .mrNote .mrIco{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#e1e8fb;color:#2f4fa6;display:grid;place-items:center;font-weight:700}
 .mrNote .mrBody{min-width:0;flex:1}
@@ -14482,6 +14495,56 @@ window.v26SelectSearch={open:function(s){if(ok(s))open(s)},close:close,state:fun
  function mmVer(){if(!mm||mm.hidden||mm.querySelector(".mmVer"))return;var f=document.createElement("div");f.className="mmVer";f.setAttribute("role","none");f.title=el.title;f.innerHTML=el.innerHTML;mm.appendChild(f)}
  if(mm)new MutationObserver(mmVer).observe(mm,{childList:true,attributes:true,attributeFilter:["hidden"]});
  window.cortexVersion=function(){return {version:V?"v"+V:"",updated:d?d.toISOString():null,text:el.textContent}};
+})();
+/* Güncel olmayan sürüm uyarısı (2026-12-11, kullanıcı isteği: "kullanıcı cortex.onurkenar.com'da güncel olmayan bir versiyonu
+   kullanıyorsa sayfayı Ctrl+Shift+R ile (Mac'te ⌘+Shift+R) yenilemesi uyarısını çıkart").
+   yayinla.sh her yayında /cortex-surum.json yazar ({v:"26.39", build:<epoch sn>}; _headers: no-store). Sayfa kendi sürümünü
+   <title>'dan, yayın zamanını <meta name="cortex-build">'den bilir; canlıdaki daha yeniyse üstte uyarı çıkar.
+   Yalnız yayın kopyasında (meta dolu, http/https) çalışır; yerelde (file://, boş meta) hiçbir istek atılmaz.
+   Denetim: açılıştan 3 sn sonra, sekmeye dönülünce (en sık 5 dk'da bir) ve 15 dk'da bir. "Sonra" o sürüm için oturum boyunca gizler.
+   "Şimdi yenile" bekleyen proje dosyası yazımını bitirip sayfayı yeniler. Yalnız görünüm; state, kurallar, prompt değişmez. */
+(function(){
+ var m=document.querySelector('meta[name="cortex-build"]'),own=m&&/^\d+$/.test(String(m.content||"").trim())?+m.content:0;
+ if(!own||!/^https?:$/.test(location.protocol))return;
+ var tm=document.title.match(/v(\d+(?:\.\d+)?)/i),ownV=tm?tm[1]:"";
+ function nv(s){var p=String(s||"").split(".");return [+p[0]||0,+p[1]||0]}
+ function cmp(a,b){a=nv(a);b=nv(b);return a[0]-b[0]||a[1]-b[1]}
+ function fv(s){var p=nv(s);return "v"+p[0]+"."+String(p[1]).padStart(2,"0")}
+ var KEY="cortex-update-dismissed",last=0,box=null,busy=false;
+ var mac=/mac|iphone|ipad/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||"");
+ function E(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function dismissed(id){try{return sessionStorage.getItem(KEY)===id}catch(e){return false}}
+ function show(r,id){
+  if(dismissed(id))return;
+  if(!box){box=document.createElement("div");box.id="updBox";box.className="updBox";box.setAttribute("role","status");box.setAttribute("aria-live","polite");document.body.appendChild(box)}
+  var keys=mac?['<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac)','<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Windows / Linux)']:['<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Windows / Linux)','<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac)'];
+  box.innerHTML='<div class="updTxt"><b>Cortex\'in yeni sürümü yayında'+(r.v?" ("+E(fv(r.v))+")":"")+'</b>'+
+   '<span>Şu an eski bir sürüm'+(ownV?" ("+E(fv(ownV))+")":"")+' açık. Güncel sürüme geçmek için sayfayı yenileyin: '+keys[0]+' <i>·</i> '+keys[1]+'. Seçimleriniz kaybolmaz.</span></div>'+
+   '<div class="updActs"><button type="button" class="updNow" data-v26="view">Şimdi yenile</button><button type="button" class="updLater" data-v26="view">Sonra</button></div>';
+  box.querySelector(".updNow").onclick=reloadNow;
+  box.querySelector(".updLater").onclick=function(){try{sessionStorage.setItem(KEY,id)}catch(e){}box.remove();box=null};
+  box.hidden=false;
+ }
+ async function reloadNow(){
+  var b=box&&box.querySelector(".updNow");if(b){b.disabled=true;b.textContent="Yenileniyor…"}
+  try{ /* Bekleyen proje dosyası yazımı (500 ms gecikmeli) yarıda kalmasın. */
+   if(typeof pfTimer!=="undefined"&&pfTimer&&typeof pfWrite==="function"){clearTimeout(pfTimer);await pfWrite()}
+   for(var i=0;i<30&&typeof pfBusy!=="undefined"&&pfBusy;i++)await new Promise(function(r){setTimeout(r,100)});
+  }catch(e){}
+  location.reload();
+ }
+ async function check(force){
+  var now=Date.now();if(busy||(!force&&now-last<3e5))return;busy=true;last=now;
+  try{
+   var res=await fetch("/cortex-surum.json?t="+now,{cache:"no-store",credentials:"omit"});
+   if(!res.ok)return;var r=await res.json(),b=+r.build||0;
+   if(b>own||(r.v&&ownV&&cmp(r.v,ownV)>0))show(r,(r.v||"")+"@"+b);
+  }catch(e){}finally{busy=false}
+ }
+ window.cortexUpdateCheck=function(){return check(true)};
+ setTimeout(function(){check(true)},3000);
+ setInterval(function(){check(true)},9e5);
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check(false)});
 })();</script><script id="v26-mcp-rec">/* Kararlara göre MCP önerisi (2026-12-01, kullanıcı isteği: "kararlarda seçim yaptığımda MCP'ler otomatik mi işaretlenecek?" →
    "öneri yolunu yap"). Kararlar MCP'yi KENDİLİĞİNDEN İŞARETLEMEZ; yalnız önerir, ekleme her zaman kullanıcının tıklamasıyla (mcSet).
    - MR: [karar kimliği, eşleşen değerler ("*" = herhangi bir değer), [MCP katalog kimlikleri]]. Görünür (shown + navF) ve verilmiş

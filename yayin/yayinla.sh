@@ -28,6 +28,14 @@ if [ "$SIZE" -ge "$LIMIT" ]; then
   exit 1
 fi
 mv public/index.html.tmp public/index.html
+# 2026-12-11: güncel olmayan sürüm uyarısı — açık sekmeler /cortex-surum.json'u okuyup kendi sürümleriyle karşılaştırır
+# (v26-version.js). build = cortex-build meta etiketine yazılan değerin aynısı; dosya önbelleğe alınmaz (_headers: no-store).
+python3 -I -c '
+import json,os,sys
+v=json.load(open("surum.json",encoding="utf-8"))["surum"]
+json.dump({"v":v,"build":int(os.path.getmtime(sys.argv[1]))},open("public/cortex-surum.json","w",encoding="utf-8"))
+' "$SRC"
+echo "cortex-surum.json: $(cat public/cortex-surum.json)"
 echo "index.html: $SIZE bayt (sınırın %$((SIZE * 100 / LIMIT))'i; kaynak $(wc -c < "$SRC" | tr -d ' ') bayt)"
 node -e '
 const fs=require("fs"),z=require("zlib"),c=require("crypto");

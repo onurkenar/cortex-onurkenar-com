@@ -9,3 +9,16 @@
 /* ⋯ menüsünün altındaki sürüm satırı (2026-12-01); width:0 + min-width:100% → menünün genişliğini büyütmez. */
 .moreMenu .mmVer{width:0;min-width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px 6px;border-top:1px solid var(--border-2,#e1e4e9);display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:500;line-height:1.3;color:var(--muted,#666);font-variant-numeric:tabular-nums;cursor:default}
 .moreMenu .mmVer b{font-size:13px;font-weight:700;color:var(--text,#1c2024)}
+
+/* Güncel olmayan sürüm uyarısı (2026-12-11): başlığın altında, ortada; koyu temada aynı değişkenlerle. */
+.updBox{position:fixed;z-index:2147483000;top:calc(var(--hdH,76px) + 12px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--surface,#fff);color:var(--text,#1c2024);border:1px solid var(--border-2,#e1e4e9);border-left:4px solid #e5484d;box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:14px;line-height:1.45}
+.updBox .updTxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.updBox .updTxt b{font-size:15px;font-weight:700}
+.updBox .updTxt span{color:var(--muted,#60646c)}
+.updBox .updTxt i{font-style:normal;opacity:.6}
+.updBox kbd{font-family:inherit;font-size:12.5px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid var(--border-2,#d9dce1);border-bottom-width:2px;background:var(--bg,#f6f7f9);color:var(--text,#1c2024);white-space:nowrap}
+.updBox .updActs{display:flex;gap:8px;flex:0 0 auto}
+.updBox button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer;border:1px solid var(--border-2,#d9dce1);background:transparent;color:var(--text,#1c2024);white-space:nowrap}
+.updBox .updNow{background:var(--text,#1c2024);color:var(--surface,#fff);border-color:var(--text,#1c2024)}
+.updBox button:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+@media (max-width:600px){.updBox{flex-direction:column;align-items:stretch}.updBox .updActs{justify-content:flex-end}}
