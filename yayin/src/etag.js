@@ -1,1 +1,1 @@
-export const ETAG = "8baf1955cf13798e88ca94f74a9576e7";
+export const ETAG = "c72d75f60658ad92f255174e730497f6";
