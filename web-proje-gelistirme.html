@@ -4524,18 +4524,21 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 .moreMenu .mmVer{width:0;min-width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px 6px;border-top:1px solid var(--border-2,#e1e4e9);display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:500;line-height:1.3;color:var(--muted,#666);font-variant-numeric:tabular-nums;cursor:default}
 .moreMenu .mmVer b{font-size:13px;font-weight:700;color:var(--text,#1c2024)}
 
-/* Güncel olmayan sürüm uyarısı (2026-12-11): başlığın altında, ortada; koyu temada aynı değişkenlerle. */
-.updBox{position:fixed;z-index:2147483000;top:calc(var(--hdH,76px) + 12px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--surface,#fff);color:var(--text,#1c2024);border:1px solid var(--border-2,#e1e4e9);border-left:4px solid #e5484d;box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:14px;line-height:1.45}
-.updBox .updTxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
-.updBox .updTxt b{font-size:15px;font-weight:700}
-.updBox .updTxt span{color:var(--muted,#60646c)}
-.updBox .updTxt i{font-style:normal;opacity:.6}
-.updBox kbd{font-family:inherit;font-size:12.5px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid var(--border-2,#d9dce1);border-bottom-width:2px;background:var(--bg,#f6f7f9);color:var(--text,#1c2024);white-space:nowrap}
-.updBox .updActs{display:flex;gap:8px;flex:0 0 auto}
-.updBox button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer;border:1px solid var(--border-2,#d9dce1);background:transparent;color:var(--text,#1c2024);white-space:nowrap}
-.updBox .updNow{background:var(--text,#1c2024);color:var(--surface,#fff);border-color:var(--text,#1c2024)}
-.updBox button:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
-@media (max-width:600px){.updBox{flex-direction:column;align-items:stretch}.updBox .updActs{justify-content:flex-end}}</style><style id="v26-mcp-rec">/* Kararlara göre MCP önerisi (2026-12-01) — karar notu (.mrNote) ve MCP Bağlantıları şeridi (.mrBox) */
+/* Güncel olmayan sürüm uyarısı (2026-12-11): ortada açılır pencere, arka plan karartılır; koyu temada aynı değişkenlerle. */
+.updOv{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(10,12,16,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:updFade .18s ease-out}
+.updDlg{width:min(460px,100%);box-sizing:border-box;padding:28px 26px 22px;border-radius:16px;background:var(--surface,#fff);color:var(--text,#1c2024);border:1px solid var(--border-2,#e1e4e9);box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center;font-size:14.5px;line-height:1.5;animation:updPop .2s ease-out}
+.updDlg .updIco{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;background:#e5484d}
+.updDlg h2{margin:0 0 8px;font-size:19px;font-weight:700;line-height:1.3;color:var(--text,#1c2024)}
+.updDlg p{margin:0 0 16px;color:var(--muted,#60646c)}
+.updDlg .updKeys{display:flex;flex-direction:column;gap:8px;margin:0 0 20px;padding:12px;border-radius:10px;background:var(--bg,#f6f7f9);border:1px solid var(--border-2,#e1e4e9);font-size:13.5px;color:var(--muted,#60646c)}
+.updDlg kbd{font-family:inherit;font-size:13px;font-weight:700;padding:2px 7px;border-radius:5px;border:1px solid var(--border-2,#d9dce1);border-bottom-width:2px;background:var(--surface,#fff);color:var(--text,#1c2024);white-space:nowrap}
+.updDlg .updActs{display:flex;gap:10px}
+.updDlg button{flex:1 1 0;font:inherit;font-size:14px;font-weight:700;padding:11px 14px;border-radius:10px;cursor:pointer;border:1px solid var(--border-2,#d9dce1);background:transparent;color:var(--text,#1c2024);white-space:nowrap}
+.updDlg .updNow{background:var(--text,#1c2024);color:var(--surface,#fff);border-color:var(--text,#1c2024)}
+.updDlg button:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+@keyframes updFade{from{opacity:0}}
+@keyframes updPop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.updOv,.updDlg{animation:none}}</style><style id="v26-mcp-rec">/* Kararlara göre MCP önerisi (2026-12-01) — karar notu (.mrNote) ve MCP Bağlantıları şeridi (.mrBox) */
 .mrNote{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid #cfd9f2;border-radius:12px;background:#f4f7ff;font-size:13.5px;line-height:1.45}
 .mrNote .mrIco{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:#e1e8fb;color:#2f4fa6;display:grid;place-items:center;font-weight:700}
 .mrNote .mrBody{min-width:0;flex:1}
@@ -14514,16 +14517,32 @@ window.v26SelectSearch={open:function(s){if(ok(s))open(s)},close:close,state:fun
  var mac=/mac|iphone|ipad/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||"");
  function E(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
  function dismissed(id){try{return sessionStorage.getItem(KEY)===id}catch(e){return false}}
+ /* 2026-12-11 (kullanıcı isteği: "uyarıyı pop-up şeklinde çıkart"): ortada açılır pencere, arka plan karartılır.
+    Odak "Şimdi yenile"de başlar, Tab iki düğme arasında döner, Escape ve arka plana tıklama "Sonra" sayılır. */
+ var prevFocus=null;
+ function close(id){if(id){try{sessionStorage.setItem(KEY,id)}catch(e){}}if(box){box.remove();box=null}document.removeEventListener("keydown",onKey,true);if(prevFocus&&prevFocus.focus)try{prevFocus.focus()}catch(e){}prevFocus=null}
+ function onKey(e){
+  if(!box)return;
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();box.querySelector(".updLater").click();return}
+  if(e.key==="Tab"){var bs=[].slice.call(box.querySelectorAll("button:not([disabled])"));if(!bs.length)return;var i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}
+ }
  function show(r,id){
-  if(dismissed(id))return;
-  if(!box){box=document.createElement("div");box.id="updBox";box.className="updBox";box.setAttribute("role","status");box.setAttribute("aria-live","polite");document.body.appendChild(box)}
+  if(dismissed(id)||box)return;
+  prevFocus=document.activeElement;
+  box=document.createElement("div");box.id="updBox";box.className="updOv";
   var keys=mac?['<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac)','<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Windows / Linux)']:['<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Windows / Linux)','<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac)'];
-  box.innerHTML='<div class="updTxt"><b>Cortex\'in yeni sürümü yayında'+(r.v?" ("+E(fv(r.v))+")":"")+'</b>'+
-   '<span>Şu an eski bir sürüm'+(ownV?" ("+E(fv(ownV))+")":"")+' açık. Güncel sürüme geçmek için sayfayı yenileyin: '+keys[0]+' <i>·</i> '+keys[1]+'. Seçimleriniz kaybolmaz.</span></div>'+
-   '<div class="updActs"><button type="button" class="updNow" data-v26="view">Şimdi yenile</button><button type="button" class="updLater" data-v26="view">Sonra</button></div>';
+  box.innerHTML='<div class="updDlg" role="alertdialog" aria-modal="true" aria-labelledby="updT" aria-describedby="updD">'+
+   '<div class="updIco" aria-hidden="true">↻</div>'+
+   '<h2 id="updT">Cortex\'in yeni sürümü yayında'+(r.v?" ("+E(fv(r.v))+")":"")+'</h2>'+
+   '<p id="updD">Şu an eski bir sürüm'+(ownV?" ("+E(fv(ownV))+")":"")+' açık. Güncel sürüme geçmek için sayfayı yenileyin. Seçimleriniz kaybolmaz.</p>'+
+   '<div class="updKeys"><div>'+keys[0]+'</div><div>'+keys[1]+'</div></div>'+
+   '<div class="updActs"><button type="button" class="updLater" data-v26="view">Sonra</button><button type="button" class="updNow" data-v26="view">Şimdi yenile</button></div></div>';
+  document.body.appendChild(box);
   box.querySelector(".updNow").onclick=reloadNow;
-  box.querySelector(".updLater").onclick=function(){try{sessionStorage.setItem(KEY,id)}catch(e){}box.remove();box=null};
-  box.hidden=false;
+  box.querySelector(".updLater").onclick=function(){close(id)};
+  box.addEventListener("click",function(e){if(e.target===box)close(id)});
+  document.addEventListener("keydown",onKey,true);
+  box.querySelector(".updNow").focus();
  }
  async function reloadNow(){
   var b=box&&box.querySelector(".updNow");if(b){b.disabled=true;b.textContent="Yenileniyor…"}

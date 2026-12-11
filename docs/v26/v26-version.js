@@ -43,16 +43,32 @@
  var mac=/mac|iphone|ipad/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||"");
  function E(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
  function dismissed(id){try{return sessionStorage.getItem(KEY)===id}catch(e){return false}}
+ /* 2026-12-11 (kullanıcı isteği: "uyarıyı pop-up şeklinde çıkart"): ortada açılır pencere, arka plan karartılır.
+    Odak "Şimdi yenile"de başlar, Tab iki düğme arasında döner, Escape ve arka plana tıklama "Sonra" sayılır. */
+ var prevFocus=null;
+ function close(id){if(id){try{sessionStorage.setItem(KEY,id)}catch(e){}}if(box){box.remove();box=null}document.removeEventListener("keydown",onKey,true);if(prevFocus&&prevFocus.focus)try{prevFocus.focus()}catch(e){}prevFocus=null}
+ function onKey(e){
+  if(!box)return;
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();box.querySelector(".updLater").click();return}
+  if(e.key==="Tab"){var bs=[].slice.call(box.querySelectorAll("button:not([disabled])"));if(!bs.length)return;var i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}
+ }
  function show(r,id){
-  if(dismissed(id))return;
-  if(!box){box=document.createElement("div");box.id="updBox";box.className="updBox";box.setAttribute("role","status");box.setAttribute("aria-live","polite");document.body.appendChild(box)}
+  if(dismissed(id)||box)return;
+  prevFocus=document.activeElement;
+  box=document.createElement("div");box.id="updBox";box.className="updOv";
   var keys=mac?['<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac)','<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Windows / Linux)']:['<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Windows / Linux)','<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> (Mac)'];
-  box.innerHTML='<div class="updTxt"><b>Cortex\'in yeni sürümü yayında'+(r.v?" ("+E(fv(r.v))+")":"")+'</b>'+
-   '<span>Şu an eski bir sürüm'+(ownV?" ("+E(fv(ownV))+")":"")+' açık. Güncel sürüme geçmek için sayfayı yenileyin: '+keys[0]+' <i>·</i> '+keys[1]+'. Seçimleriniz kaybolmaz.</span></div>'+
-   '<div class="updActs"><button type="button" class="updNow" data-v26="view">Şimdi yenile</button><button type="button" class="updLater" data-v26="view">Sonra</button></div>';
+  box.innerHTML='<div class="updDlg" role="alertdialog" aria-modal="true" aria-labelledby="updT" aria-describedby="updD">'+
+   '<div class="updIco" aria-hidden="true">↻</div>'+
+   '<h2 id="updT">Cortex\'in yeni sürümü yayında'+(r.v?" ("+E(fv(r.v))+")":"")+'</h2>'+
+   '<p id="updD">Şu an eski bir sürüm'+(ownV?" ("+E(fv(ownV))+")":"")+' açık. Güncel sürüme geçmek için sayfayı yenileyin. Seçimleriniz kaybolmaz.</p>'+
+   '<div class="updKeys"><div>'+keys[0]+'</div><div>'+keys[1]+'</div></div>'+
+   '<div class="updActs"><button type="button" class="updLater" data-v26="view">Sonra</button><button type="button" class="updNow" data-v26="view">Şimdi yenile</button></div></div>';
+  document.body.appendChild(box);
   box.querySelector(".updNow").onclick=reloadNow;
-  box.querySelector(".updLater").onclick=function(){try{sessionStorage.setItem(KEY,id)}catch(e){}box.remove();box=null};
-  box.hidden=false;
+  box.querySelector(".updLater").onclick=function(){close(id)};
+  box.addEventListener("click",function(e){if(e.target===box)close(id)});
+  document.addEventListener("keydown",onKey,true);
+  box.querySelector(".updNow").focus();
  }
  async function reloadNow(){
   var b=box&&box.querySelector(".updNow");if(b){b.disabled=true;b.textContent="Yenileniyor…"}
