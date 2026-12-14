@@ -18,6 +18,8 @@
   "vp_retarget",
   "vp_geo_budget",
   "vp_realloc",
+  "vp_lift",
+  "vp_lp",
   "vp_aw_scope",
   "vp_aw_periods",
   "vp_aw_ads",
@@ -512,6 +514,99 @@
       "title": "Meta — Öğrenme sınırlı",
       "url": "https://www.facebook.com/business/help/269269737396981",
       "note": "Son önemli düzenlemeden sonraki hafta içinde yaklaşık 50 optimizasyon olayına ulaşamayacak reklam seti."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_lift",
+   "name": "Reklam Katkısı (Artış) Testleri",
+   "en": "Incrementality Tests",
+   "icon": "⊿",
+   "desc": "Reklamın, reklam olmasa da gerçekleşecek satışlara göre ne kadar ek sonuç getirdiğini ölçen testler: Google ve Meta lift, bölge deneyi, marka kampanyası durdurma, yeniden pazarlama kontrol grubu; plan ve sonuçlar",
+   "guide": {
+    "purpose": "Platform raporları reklamı gören ve sonra dönüşen herkesi reklama yazar; bunların bir kısmı reklam olmasa da dönüşecekti (özellikle marka araması ve yeniden pazarlama). Artış testi kontrol grubuyla reklamın gerçek ek katkısını ölçer; bütçe kararları bu sonuçla daha sağlam olur.",
+    "criteria": [
+     "Test, şartlarını (bütçe, dönüşüm hacmi, Conversions API) sağlayan kampanyada mı?",
+     "Ana ölçüt ve karar eşiği test başlamadan yazıldı mı?",
+     "Test süresince test kampanyasında değişiklik yapılmıyor mu?",
+     "Sonuç kanal hedeflerine ve bütçeye yansıtılıyor mu?"
+    ],
+    "pitfalls": [
+     "Platform içi A/B deneyini artış testi sanmak: iki ayarı karşılaştırır, reklamın toplam katkısını ölçmez.",
+     "Gücü yetersiz testten “etki yok” sonucu çıkarmak.",
+     "Test sürerken bütçe kaydırmak ya da kreatif değiştirmek.",
+     "Rakipler marka kelimesinde reklam verirken marka kampanyasını durdurup trafiği rakibe bırakmak."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Kullanıcı bazlı Conversion Lift",
+      "url": "https://support.google.com/google-ads/answer/12005564?hl=en",
+      "note": "En az 5.000 ABD doları kampanya bütçesi ve ayda en az 1.000 gözlenen dönüşüm; kampanya aynı anda tek lift çalışmasında."
+     },
+     {
+      "title": "Google Ads — Lift türlerinin karşılaştırılması",
+      "url": "https://support.google.com/google-ads/answer/14097991?hl=en",
+      "note": "Brand Lift, Search Lift ve Conversion Lift farkları."
+     },
+     {
+      "title": "Google Ads — Özel deney kurma",
+      "url": "https://support.google.com/google-ads/answer/6261395?hl=en",
+      "note": "Trafik ve bütçe paylaşılır; %50 bölme önerilir; çerez bazlı bölme; aynı anda tek deney; bölme oranı sonradan değiştirilemez."
+     },
+     {
+      "title": "Meta — Test ve öğren holdout testleri",
+      "url": "https://www.facebook.com/business/help/1575448755848995",
+      "note": "Ölçülecek her standart ya da özel olay için en az 100 olay sağlayacak bütçe."
+     },
+     {
+      "title": "Meta — Lift çalışmaları (Marketing API)",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lift-studies.md/",
+      "note": "Test ve kontrol payları toplamı %100; başlangıç gelecekte olmalı; erişim sınırlı olabilir."
+     },
+     {
+      "title": "GeoLift — Bölge bazlı artış deneyi",
+      "url": "https://facebookincubator.github.io/GeoLift/docs/About",
+      "note": "Açık kaynak; test ve kontrol bölgeleri sentetik kontrolle karşılaştırılır."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_lp",
+   "name": "Açılış Sayfaları ve Test Planı",
+   "en": "Landing Pages & Test Plan",
+   "icon": "▤",
+   "desc": "Reklam trafiğinin gittiği sayfaların kuralları, mevcut ve hedef dönüşüm oranları, test yöntemi, istatistik kuralları ve yıllık test planı",
+   "guide": {
+    "purpose": "Reklam bütçesinin sonucu yalnız kampanyaya değil, tıklamanın indiği sayfaya da bağlıdır. Dönüşüm oranındaki küçük bir artış aynı bütçeyle daha fazla sonuç demektir; Google açılış sayfası deneyimini reklam kalitesinde de değerlendirir.",
+    "criteria": [
+     "Her reklam grubu konusunun sayfasına mı gidiyor?",
+     "Reklamdaki teklif ve çağrı sayfanın ilk ekranında var mı?",
+     "Test öncesi gereken ziyaret ve süre hesaplandı mı?",
+     "Test sonuçları ve kararları kaydediliyor mu?"
+    ],
+    "pitfalls": [
+     "Tüm reklam trafiğini ana sayfaya göndermek.",
+     "İyi görünen sonucu birkaç gün sonra “kazandı” sayıp testi bitirmek.",
+     "Bir varyantta başlığı, formu ve görseli birlikte değiştirip sonucu tek değişikliğe atfetmek.",
+     "Test varyantlarını dizinde bırakıp yinelenen içerik oluşturmak."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Kalite puanıyla performansı iyileştirme",
+      "url": "https://support.google.com/google-ads/answer/6167130?hl=en",
+      "note": "Açılış sayfası deneyimi: arama niyetine uygunluk, reklamdaki teklif ve çağrının sayfada karşılığı, mobil uyum ve hız; dönüşüm oranı vekil ölçüt."
+     },
+     {
+      "title": "Google Ads — Reklam kalitesi hakkında",
+      "url": "https://support.google.com/google-ads/answer/156066?hl=en",
+      "note": "Açılış sayfası deneyimi reklam kalitesini, reklam sırasını ve tıklama başına maliyeti etkiler."
+     },
+     {
+      "title": "Google Ads — Özel deney kurma",
+      "url": "https://support.google.com/google-ads/answer/6261395?hl=en",
+      "note": "Trafik ve bütçe paylaşılır; %50 bölme önerilir; çerez bazlı bölme; aynı anda tek deney; bölme oranı sonradan değiştirilemez."
      }
     ]
    }
@@ -7075,6 +7170,923 @@
      "status"
     ],
     "addLabel": "Kaydırma ekle"
+   }
+  ],
+  "vp_lift": [
+   {
+    "id": "vp_lift_tests",
+    "label": "Artış Testi Türleri",
+    "en": "Incrementality Test Types",
+    "type": "multiselect",
+    "explanation": "Reklamın, reklam olmasa da gerçekleşecek satışlara göre ne kadar ek sonuç getirdiğini ölçen testlerden hangilerinin plana gireceğini belirler. Platform raporundaki dönüşüm, reklamı görmeden de dönüşecek kişileri içerebilir; artış testi bu farkı ölçer.",
+    "scenario": "Reklam bütçesi büyükse ya da marka kampanyası ve yeniden pazarlama gerçekten katkı veriyor mu sorusu varsa.",
+    "example": "Yılda bir Meta holdout testi, bir bölge deneyi ve marka kampanyası durdurma testi.",
+    "rule": "Reklamın artımlı katkısı şu testlerle ölçülür: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "google_lift",
+      "label": "Google Ads Conversion Lift (kullanıcı bazlı)",
+      "explanation": "Google kullanıcıları test ve kontrol grubuna böler; kontrol grubu reklamı görmez.",
+      "scenario": "Google bütçesi ve dönüşüm hacmi yüksekse.",
+      "example": "Demand Gen kampanyasının artımlı dönüşümü.",
+      "ruleDetail": "Google Ads Conversion Lift yalnız şartları sağlanan kampanyada kurulur: en az 5.000 ABD doları bütçe ve ayda en az 1.000 gözlenen dönüşüm; Video ve Demand Gen kampanyalarında doğrudan, diğer kampanya türlerinde hesap temsilcisiyle. Kurulumdan önce fizibilite (güç) tahmini %90'a ulaşmıyorsa test başlatılmaz; kampanya aynı anda yalnız bir lift çalışmasında olur."
+     },
+     {
+      "value": "meta_lift",
+      "label": "Meta Conversion Lift / holdout testi",
+      "explanation": "Meta kitlenin bir bölümünü reklamdan uzak tutar ve farkı ölçer.",
+      "scenario": "Meta bütçesi yüksek ve Conversions API kuruluysa.",
+      "example": "Lead kampanyasının artımlı lead sayısı.",
+      "ruleDetail": "Meta'da Conversion Lift ya da test ve öğren holdout testi kurulur: web olayları Conversions API ile de gönderilir, kampanya test başlamadan yayına alınmaz, ölçülen her olay için en az 100 olay sağlayacak bütçe ayrılır; Ads Manager'da gösterilen harcama alt sınırına uyulur, test erişimi yoksa hesap temsilcisine başvurulur."
+     },
+     {
+      "value": "geo",
+      "label": "Bölgeye göre açma-kapama deneyi",
+      "explanation": "Bazı bölgelerde reklam kapatılır ya da artırılır; diğer bölgeler kontrol olur.",
+      "scenario": "Birden çok bölgede satış ve bölge bazında ölçüm varsa.",
+      "example": "İki ilde Meta kapalı, benzer üç il kontrol.",
+      "ruleDetail": "Test ve kontrol bölgeleri geçmiş veriye göre benzer seçilir (GeoLift gibi sentetik kontrol yöntemi), test bölgelerinde kanal kapatılır ya da bütçe artırılır, sonuç CRM ya da GA4'ün bölge kırılımıyla ölçülür (Search Console bölge vermez). Test boyunca kontrol bölgelerinde değişiklik yapılmaz."
+     },
+     {
+      "value": "brand_pause",
+      "label": "Marka araması kampanyasını kısa süreli durdurma",
+      "explanation": "Marka kelimesine reklamın, organik sonuçların zaten getireceği trafiği ne kadar artırdığı.",
+      "scenario": "Marka araması kampanyası varsa.",
+      "example": "Bir ilde iki hafta marka kampanyası kapalı.",
+      "ruleDetail": "Marka araması kampanyası belirli bölgede ya da sürede durdurulur ve toplam marka trafiği (ücretli + organik) ile dönüşüm karşılaştırılır; rakipler marka kelimesinde reklam veriyorsa ya da marka kampanyası rakibe karşı koruma amaçlıysa test yapılmaz."
+     },
+     {
+      "value": "rt_holdout",
+      "label": "Yeniden pazarlamada dışarıda tutulan grup",
+      "explanation": "Yeniden pazarlama kitlesinin bir bölümü reklam görmez.",
+      "scenario": "Yeniden pazarlama bütçesi büyükse.",
+      "example": "Site ziyaretçilerinin %10'u kontrol.",
+      "ruleDetail": "Yeniden pazarlama kitlesinin rastgele bir bölümü reklamdan dışlanır; iki grubun dönüşüm oranı farkı yeniden pazarlamanın artımlı katkısıdır (zaten dönecek kişilere harcama ayrıca raporlanır)."
+     },
+     {
+      "value": "ab_platform",
+      "label": "Platform içi A/B deneyleri (artış ölçmez)",
+      "explanation": "Google Ads deneyleri ve Meta A/B testi iki ayarı karşılaştırır.",
+      "scenario": "Teklif stratejisi, kitle ya da kreatif karşılaştırması.",
+      "example": "Hedef ROAS ile dönüşüm değerini en üst düzeye çıkar karşılaştırması.",
+      "ruleDetail": "Google Ads özel deneyi (önerilen %50 bölme, aramada çerez bazlı bölme, kampanyada aynı anda tek deney, bölme oranı sonradan değişmez) ya da Meta A/B testi iki ayarı karşılaştırır; reklamın toplam katkısını değil hangi ayarın daha iyi olduğunu gösterir ve raporda böyle adlandırılır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "meta_ads": [
+        "meta_lift"
+       ],
+       "google_ads": [
+        "ab_platform"
+       ]
+      }
+     },
+     {
+      "field": "vp_regions",
+      "map": {
+       "budget_split": [
+        "geo"
+       ],
+       "region_report": [
+        "geo"
+       ]
+      }
+     },
+     {
+      "field": "vp_rt_audiences",
+      "map": {
+       "commercial": [
+        "rt_holdout"
+       ],
+       "abandon": [
+        "rt_holdout"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_lift_rules",
+    "label": "Artış Testi Kuralları",
+    "en": "Incrementality Test Rules",
+    "type": "multiselect",
+    "explanation": "Artış testlerinin nasıl planlanacağını ve sonuçlarının nasıl kullanılacağını belirler.",
+    "scenario": "Artış testi seçildiyse.",
+    "example": "Önce güç hesabı, ana ölçüt önceden, test süresince yapı değişmez, sonuç kanal hedeflerine yansır.",
+    "rule": "Artış testleri şu kurallarla yapılır: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_lift_tests",
+      "in": [
+       "google_lift",
+       "meta_lift",
+       "geo",
+       "brand_pause",
+       "rt_holdout",
+       "ab_platform"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "power",
+      "label": "Önce fizibilite hesabı (önerilen)",
+      "explanation": "Beklenen etki, gereken dönüşüm ve bütçe testten önce hesaplanır.",
+      "scenario": "Her testte.",
+      "example": "Gereken 1.200 dönüşüm, 4 hafta.",
+      "ruleDetail": "Test başlamadan beklenen en küçük etki, gereken dönüşüm sayısı, süre ve bütçe hesaplanır (platformun fizibilite aracı varsa onunla); güç yetersizse test yapılmaz, nedeni raporda yazılır."
+     },
+     {
+      "value": "metric",
+      "label": "Ana ölçüt önceden yazılır (önerilen)",
+      "explanation": "Artımlı dönüşüm, artımlı değer, artımlı dönüşüm başı maliyet (iCPA) ya da artımlı ROAS (iROAS).",
+      "scenario": "Her testte.",
+      "example": "Ana ölçüt iROAS.",
+      "ruleDetail": "Her testin tek ana ölçütü (artımlı dönüşüm, artımlı değer, iCPA ya da iROAS) ve karar eşiği test başlamadan yazılır; sonuç geldikten sonra ölçüt değiştirilmez."
+     },
+     {
+      "value": "one_at_time",
+      "label": "Aynı kanalda aynı anda tek test (önerilen)",
+      "explanation": "Testler birbirini etkilemesin.",
+      "scenario": "Birden çok test planlanıyorsa.",
+      "example": "Meta testi bitmeden Meta deneyi başlamaz.",
+      "ruleDetail": "Aynı kanalda ve aynı kampanyada aynı anda yalnız bir test (lift, deney ya da bölge testi) yürütülür; testler takvimde sıralanır."
+     },
+     {
+      "value": "freeze",
+      "label": "Test süresince yapı ve bütçe değişmez (önerilen)",
+      "explanation": "Test kampanyasında bütçe kaydırma, kreatif ve kitle değişikliği yapılmaz.",
+      "scenario": "Bütçe kaydırma kuralları varsa.",
+      "example": "Test ayında Meta bütçesi sabit.",
+      "ruleDetail": "Test süresince test kampanyalarında bütçe kaydırma, teklif, kitle ve kreatif değişikliği yapılmaz; Bütçe Yeniden Dağıtma Kuralları bu kampanyalara uygulanmaz."
+     },
+     {
+      "value": "apply",
+      "label": "Sonuç kanal hedeflerine ve bütçeye yansır",
+      "explanation": "Artımlı ROAS / iCPA, kanal hedeflerinin ve kaydırmanın dayanağı olur.",
+      "scenario": "Test sonucu anlamlıysa.",
+      "example": "Marka kampanyasının iROAS'ı 0,8 → bütçe azaltıldı.",
+      "ruleDetail": "Anlamlı test sonucu platform raporundaki değerin yerine ya da yanında kullanılır: artımlı ROAS ve iCPA Kanal Hedefleri'ne ve bütçe kaydırma önerisine yansıtılır, karar Artış Testi Planı'nda yazılır."
+     },
+     {
+      "value": "yearly",
+      "label": "Ana kanallarda yılda en az bir test",
+      "explanation": "Her büyük kanalın katkısı yılda bir kez sınanır.",
+      "scenario": "Birden çok büyük kanal varsa.",
+      "example": "Google ve Meta için yılda birer test.",
+      "ruleDetail": "Bütçesi en büyük iki reklam kanalında yılda en az bir artış testi planlanır; test yapılamıyorsa (bütçe, dönüşüm hacmi) nedeni yazılır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_lift_tests",
+      "map": {
+       "google_lift": [
+        "power",
+        "metric",
+        "one_at_time",
+        "freeze"
+       ],
+       "meta_lift": [
+        "power",
+        "metric",
+        "one_at_time",
+        "freeze"
+       ],
+       "geo": [
+        "power",
+        "metric",
+        "one_at_time",
+        "freeze"
+       ],
+       "brand_pause": [
+        "power",
+        "metric",
+        "one_at_time",
+        "freeze"
+       ],
+       "rt_holdout": [
+        "power",
+        "metric",
+        "one_at_time",
+        "freeze"
+       ],
+       "ab_platform": [
+        "power",
+        "metric",
+        "one_at_time",
+        "freeze"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_lift_plan",
+    "label": "Artış Testi Planı",
+    "en": "Incrementality Test Plan",
+    "type": "records",
+    "explanation": "Yıl içinde yapılacak artış testleri ve sonuçları. Claude'un reklam planındaki “artisTestleri” içe aktarılınca dolar; test bitince sonuç ve kararı yazın.",
+    "scenario": "Artış testi seçildiyse.",
+    "example": "Meta holdout — Meta Ads lead kampanyası — mart — 4 hafta — kontrol %10 — iCPA — sonuç: +%18 artımlı lead — bütçe korunur.",
+    "rule": "Artış testi planı: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_lift_tests",
+      "in": [
+       "google_lift",
+       "meta_lift",
+       "geo",
+       "brand_pause",
+       "rt_holdout",
+       "ab_platform"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "name",
+      "label": "Test",
+      "type": "text",
+      "placeholder": "ör. Meta lead kampanyası holdout"
+     },
+     {
+      "id": "type",
+      "label": "Tür",
+      "type": "select",
+      "options": [
+       {
+        "value": "google_lift",
+        "label": "Google Ads Conversion Lift (kullanıcı bazlı)"
+       },
+       {
+        "value": "meta_lift",
+        "label": "Meta Conversion Lift / holdout testi"
+       },
+       {
+        "value": "geo",
+        "label": "Bölgeye göre açma-kapama deneyi"
+       },
+       {
+        "value": "brand_pause",
+        "label": "Marka araması kampanyasını kısa süreli durdurma"
+       },
+       {
+        "value": "rt_holdout",
+        "label": "Yeniden pazarlamada dışarıda tutulan grup"
+       },
+       {
+        "value": "ab_platform",
+        "label": "Platform içi A/B deneyleri (artış ölçmez)"
+       }
+      ]
+     },
+     {
+      "id": "scope",
+      "label": "Kanal / kampanya",
+      "type": "text",
+      "placeholder": "ör. Meta Ads — Lead"
+     },
+     {
+      "id": "hypothesis",
+      "label": "Hipotez",
+      "type": "text",
+      "placeholder": "ör. Kampanya, kontrole göre en az %10 ek lead getirir"
+     },
+     {
+      "id": "metric",
+      "label": "Ana ölçüt",
+      "type": "select",
+      "options": [
+       {
+        "value": "conv",
+        "label": "Artımlı dönüşüm"
+       },
+       {
+        "value": "value",
+        "label": "Artımlı değer"
+       },
+       {
+        "value": "icpa",
+        "label": "Artımlı dönüşüm başı maliyet (iCPA)"
+       },
+       {
+        "value": "iroas",
+        "label": "Artımlı ROAS (iROAS)"
+       }
+      ]
+     },
+     {
+      "id": "month",
+      "label": "Başlangıç ayı",
+      "type": "text",
+      "placeholder": "YYYY-AA"
+     },
+     {
+      "id": "weeks",
+      "label": "Süre",
+      "type": "number",
+      "unit": "hafta",
+      "min": 1,
+      "max": 26,
+      "decimals": 0
+     },
+     {
+      "id": "holdout",
+      "label": "Kontrol payı",
+      "type": "number",
+      "unit": "%",
+      "min": 1,
+      "max": 90,
+      "decimals": 0
+     },
+     {
+      "id": "budget",
+      "label": "Test bütçesi",
+      "type": "number",
+      "min": 0,
+      "decimals": 0
+     },
+     {
+      "id": "result",
+      "label": "Sonuç",
+      "type": "text",
+      "placeholder": "ör. +%18 artımlı lead, iCPA 420"
+     },
+     {
+      "id": "decision",
+      "label": "Karar",
+      "type": "select",
+      "options": [
+       {
+        "value": "planned",
+        "label": "Planlandı"
+       },
+       {
+        "value": "running",
+        "label": "Sürüyor"
+       },
+       {
+        "value": "scale",
+        "label": "Bütçe artırılır"
+       },
+       {
+        "value": "keep",
+        "label": "Bütçe korunur"
+       },
+       {
+        "value": "cut",
+        "label": "Bütçe azaltılır"
+       },
+       {
+        "value": "inconclusive",
+        "label": "Sonuçsuz"
+       }
+      ]
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "type",
+     "month",
+     "decision"
+    ],
+    "addLabel": "Test ekle"
+   }
+  ],
+  "vp_lp": [
+   {
+    "id": "vp_lp_rules",
+    "label": "Açılış Sayfası Kuralları",
+    "en": "Landing Page Rules",
+    "type": "multiselect",
+    "explanation": "Reklam trafiğinin gittiği sayfaların uyacağı kuralları belirler. Google, açılış sayfası deneyimini reklam kalitesinin bir parçası sayar; bu da reklam sırasını ve tıklama başına maliyeti etkiler.",
+    "scenario": "Reklam kanalı seçiliyse.",
+    "example": "Her reklam grubu ilgili hizmet sayfasına gider, sayfada reklamdaki teklif var, form 4 alan, mobilde hızlı.",
+    "rule": "Açılış sayfaları şu kurallara uyar: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "match",
+      "label": "Reklamla aynı vaat ve çağrı (önerilen)",
+      "explanation": "Reklamdaki teklif, fiyat ve harekete geçirici mesaj sayfada karşılığını bulur.",
+      "scenario": "Her açılış sayfasında.",
+      "example": "Reklamda “ücretsiz keşif” → sayfanın başında ücretsiz keşif formu.",
+      "ruleDetail": "Reklamdaki teklif, fiyat ve harekete geçirici mesaj açılış sayfasının ilk ekranında karşılık bulur; sayfa arama niyetine ve reklam grubunun konusuna uygundur (aranan kelimenin sayfada birebir geçmesi gerekmez)."
+     },
+     {
+      "value": "dedicated",
+      "label": "Reklam grubu başına uygun sayfa (önerilen)",
+      "explanation": "Trafik ana sayfaya değil konunun sayfasına gider.",
+      "scenario": "Birden çok hizmet ya da ürün varsa.",
+      "example": "Her hizmetin reklam grubu kendi sayfasına.",
+      "ruleDetail": "Her kampanya ya da reklam grubu konusunun sayfasına yönlenir; uygun sayfa yoksa Fırsat Havuzu'nda yeni sayfa görevi (tür: reklam açılış sayfası) açılır."
+     },
+     {
+      "value": "speed",
+      "label": "Mobil uyum ve hız (önerilen)",
+      "explanation": "Sayfa mobilde hızlı açılır ve kullanılır.",
+      "scenario": "Her açılış sayfasında.",
+      "example": "Mobilde ilk ekran 2,5 sn içinde.",
+      "ruleDetail": "Açılış sayfaları mobilde Core Web Vitals “iyi” eşiklerini karşılar (Kararlar › Performans hedefleri); reklam trafiği yavaş sayfaya yönlendirilmez."
+     },
+     {
+      "value": "form",
+      "label": "Kısa form",
+      "explanation": "Yalnız gerekli alanlar.",
+      "scenario": "Lead ya da teklif hedefi varsa.",
+      "example": "Ad, telefon, hizmet — 3 alan.",
+      "ruleDetail": "Formda yalnız satış için gerekli alanlar bulunur; isteğe bağlı alanlar işaretlenir, ek alanın tamamlanma oranına etkisi test edilir."
+     },
+     {
+      "value": "trust",
+      "label": "Güven öğeleri",
+      "explanation": "Referans, sertifika, yorum ve iletişim bilgisi.",
+      "scenario": "Karar aşamasındaki trafik.",
+      "example": "Form yanında üç referans logosu.",
+      "ruleDetail": "Açılış sayfasında yalnız kullanım izni olan referanslar, geçerli sertifikalar ve kaynaklı metrikler (Ortak Bilgiler) gösterilir; iletişim bilgisi görünür."
+     },
+     {
+      "value": "tracking",
+      "label": "Ölçüm ve tıklama kimliği",
+      "explanation": "Dönüşüm olayı ve kaynak bilgisi sayfadan doğru çıkar.",
+      "scenario": "Her açılış sayfasında.",
+      "example": "Form gizli alanında UTM ve gclid.",
+      "ruleDetail": "Sayfada dönüşüm olayları test edilir; UTM ve tıklama kimlikleri gizli form alanlarıyla CRM'e yazılır (Plan Takibi › İlişkilendirme Kuralları)."
+     },
+     {
+      "value": "noindex",
+      "label": "Yalnız reklam için yapılan sayfalar dizine kapalı",
+      "explanation": "Kampanya sayfaları organik aramada yinelenen içerik oluşturmaz.",
+      "scenario": "Ayrı kampanya sayfası varsa.",
+      "example": "Kampanya varyantı noindex.",
+      "ruleDetail": "Yalnız reklam için yapılan sayfalar ve test varyantları dizine kapatılır (Kararlar › Dizine Kapatılacak Sayfa Türleri › reklam açılış ve kampanya sayfaları); organik sıralaması olan sayfa reklamda da kullanılıyorsa dizinde kalır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "google_ads": [
+        "match",
+        "dedicated",
+        "speed",
+        "tracking"
+       ],
+       "meta_ads": [
+        "match",
+        "speed",
+        "tracking"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_lp_pages",
+    "label": "Açılış Sayfaları",
+    "en": "Landing Pages",
+    "type": "records",
+    "explanation": "Reklam trafiğinin gittiği sayfalar, mevcut ve hedef dönüşüm oranı. Claude'un reklam planındaki “acilisSayfalari” içe aktarılınca dolar.",
+    "scenario": "Reklam kanalı seçiliyse.",
+    "example": "/hizmet-a/ — Google Arama — dönüşüm %2,1 → hedef %3 — güncellenecek.",
+    "rule": "Açılış sayfaları: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "url",
+      "label": "Sayfa",
+      "type": "text",
+      "placeholder": "ör. /hizmet-a/"
+     },
+     {
+      "id": "campaign",
+      "label": "Kanal / kampanya",
+      "type": "text",
+      "placeholder": "ör. Google Ads — Hizmet A araması"
+     },
+     {
+      "id": "cr",
+      "label": "Mevcut dönüşüm oranı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 2
+     },
+     {
+      "id": "cr_t",
+      "label": "Hedef dönüşüm oranı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 2
+     },
+     {
+      "id": "fields",
+      "label": "Form alanı",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "max": 40,
+      "decimals": 0
+     },
+     {
+      "id": "status",
+      "label": "Durum",
+      "type": "select",
+      "options": [
+       {
+        "value": "ok",
+        "label": "Uygun"
+       },
+       {
+        "value": "update",
+        "label": "Güncellenecek"
+       },
+       {
+        "value": "new",
+        "label": "Yeni sayfa gerekli"
+       }
+      ]
+     },
+     {
+      "id": "note",
+      "label": "Not",
+      "type": "text",
+      "placeholder": "ör. Reklamdaki fiyat sayfada yok"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "cr",
+     "cr_t",
+     "status"
+    ],
+    "addLabel": "Sayfa ekle"
+   },
+   {
+    "id": "vp_lp_method",
+    "label": "Açılış Sayfası Test Yöntemi",
+    "en": "Landing Page Test Method",
+    "type": "select",
+    "explanation": "Açılış sayfası varyantlarının nasıl karşılaştırılacağını belirler.",
+    "scenario": "Açılış sayfası testi yapılacaksa.",
+    "example": "Yeni sayfa ayrı adreste, Google Ads deneyiyle trafik %50 bölünür.",
+    "rule": "Açılış sayfası testleri şu yöntemle yapılır: {label}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "ad_split",
+      "label": "Ayrı adresli varyant + reklam platformunun deneyi (önerilen)",
+      "explanation": "Trafik Google Ads deneyi ya da Meta A/B testiyle bölünür; sitede ek araç gerekmez.",
+      "scenario": "Reklam trafiği yeterliyse.",
+      "example": "Hedef URL deneyi.",
+      "ruleDetail": "Varyant ayrı adreste yayımlanır (dizine kapalı) ve trafik reklam platformunun deneyiyle bölünür (Google Ads özel deneyinde son URL değişikliği, Meta'da A/B testi); sonuç platformun deney raporu ve Plan Takibi'nin esas dönüşüm kaynağıyla değerlendirilir."
+     },
+     {
+      "value": "site_tool",
+      "label": "Sitede A/B test aracı",
+      "explanation": "Özellik bayrağı ya da test aracıyla aynı adreste varyant.",
+      "scenario": "Organik ve reklam trafiği birlikte test edilecekse.",
+      "example": "Başlık varyantı özellik bayrağıyla.",
+      "ruleDetail": "Varyantlar sitede A/B test aracıyla ya da özellik bayrağıyla (Kararlar › Özellik Bayrağı Aracı) aynı adreste gösterilir; atama ziyaretçi başına sabittir, test aracı çerez onayına bağlı çalışır."
+     },
+     {
+      "value": "before_after",
+      "label": "Önce / sonra karşılaştırma (yalnız trafik azsa)",
+      "explanation": "Değişiklikten önceki ve sonraki dönem karşılaştırılır.",
+      "scenario": "Trafik A/B testine yetmiyorsa.",
+      "example": "Değişiklik öncesi 4 hafta / sonrası 4 hafta.",
+      "ruleDetail": "Trafik A/B testine yetmiyorsa değişiklik öncesi ve sonrası eşit süreli dönemler karşılaştırılır; mevsimsellik, kampanya ve bütçe farkları raporda yazılır ve sonuç “kesin değil” olarak işaretlenir."
+     }
+    ]
+   },
+   {
+    "id": "vp_lp_test_rules",
+    "label": "Açılış Sayfası Test Kuralları",
+    "en": "Landing Page Test Rules",
+    "type": "multiselect",
+    "explanation": "Açılış sayfası testlerinin istatistik ve süreç kurallarını belirler.",
+    "scenario": "Açılış sayfası testi yapılacaksa.",
+    "example": "Örneklem önceden, en az iki tam hafta, tek değişiklik, erken bitirme yok.",
+    "rule": "Açılış sayfası testleri şu kurallarla yapılır: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "sample",
+      "label": "Örneklem önceden hesaplanır (önerilen)",
+      "explanation": "Gereken ziyaret ve dönüşüm sayısı testten önce.",
+      "scenario": "Her testte.",
+      "example": "Dönüşüm %2 → %2,5 için varyant başına gereken ziyaret.",
+      "ruleDetail": "Test başlamadan mevcut dönüşüm oranı, beklenen en küçük iyileşme, %95 güven ve %80 güçle varyant başına gereken ziyaret hesaplanır; trafik bu sayıya makul sürede ulaşmıyorsa test yapılmaz."
+     },
+     {
+      "value": "duration",
+      "label": "En az iki tam hafta (önerilen)",
+      "explanation": "Hafta içi ve hafta sonu davranışı ikisinde de yer alır.",
+      "scenario": "Her testte.",
+      "example": "Pazartesi başlar, iki hafta sonra pazar biter.",
+      "ruleDetail": "Test en az iki tam hafta ve tam haftalar hâlinde sürer; kampanya dönemi, tatil ve bütçe değişikliği olan haftalar raporda belirtilir."
+     },
+     {
+      "value": "one_change",
+      "label": "Varyantta tek değişiklik",
+      "explanation": "Sonucun nedeni anlaşılsın.",
+      "scenario": "Küçük iyileştirmelerde.",
+      "example": "Yalnız başlık.",
+      "ruleDetail": "Bir varyantta tek değişiklik (başlık, form, teklif, görsel ya da düzen) test edilir; birden çok değişiklik birlikte test edilecekse sonuç tek tek değişikliklere atfedilmez."
+     },
+     {
+      "value": "no_peek",
+      "label": "Erken bitirme yok (önerilen)",
+      "explanation": "Sonuç iyi görünse de hesaplanan süre dolmadan karar verilmez.",
+      "scenario": "Her testte.",
+      "example": "Üçüncü gün “kazandı” denmez.",
+      "ruleDetail": "Test, hesaplanan örnekleme ya da süreye ulaşmadan bitirilmez; ara sonuçlara bakılarak karar verilmez."
+     },
+     {
+      "value": "srm",
+      "label": "Trafik dağılımı kontrolü",
+      "explanation": "Varyantlara düşen trafik planlanan orana uyuyor mu.",
+      "scenario": "Her testte.",
+      "example": "%50 / %50 yerine %58 / %42 → test geçersiz.",
+      "ruleDetail": "Varyantlara düşen ziyaret planlanan orandan belirgin saparsa (örneklem oranı uyumsuzluğu) test geçersiz sayılır ve nedeni (yönlendirme, bot, ölçüm) bulunur."
+     },
+     {
+      "value": "log",
+      "label": "Sonuç kaydı (önerilen)",
+      "explanation": "Kazanan, kaybeden ve sonuçsuz testler kaydedilir.",
+      "scenario": "Her testte.",
+      "example": "Test planında sonuç ve karar.",
+      "ruleDetail": "Her testin hipotezi, sonucu ve kararı Açılış Sayfası Test Planı'na yazılır; kazanan varyant uygulanır, sonuçsuz testler de kaydedilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_lp_method",
+      "map": {
+       "ad_split": [
+        "sample",
+        "duration",
+        "no_peek",
+        "log"
+       ],
+       "site_tool": [
+        "sample",
+        "duration",
+        "no_peek",
+        "srm",
+        "log"
+       ],
+       "before_after": [
+        "duration",
+        "one_change",
+        "log"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_lp_tests",
+    "label": "Açılış Sayfası Test Planı",
+    "en": "Landing Page Test Plan",
+    "type": "records",
+    "explanation": "Yıl içinde yapılacak açılış sayfası testleri ve sonuçları. Claude'un reklam planındaki “sayfaTestleri” içe aktarılınca dolar; test bitince sonuç ve kararı yazın.",
+    "scenario": "Açılış sayfası testi yapılacaksa.",
+    "example": "/hizmet-a/ — form 6 → 3 alan — ana ölçüt form gönderimi — nisan — 3 hafta — kazandı, uygulandı.",
+    "rule": "Açılış sayfası test planı: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "page",
+      "label": "Sayfa",
+      "type": "text",
+      "placeholder": "ör. /hizmet-a/"
+     },
+     {
+      "id": "hypothesis",
+      "label": "Hipotez",
+      "type": "text",
+      "placeholder": "ör. Kısa form tamamlanma oranını artırır"
+     },
+     {
+      "id": "change",
+      "label": "Değişiklik",
+      "type": "text",
+      "placeholder": "ör. Form 6 alandan 3 alana"
+     },
+     {
+      "id": "metric",
+      "label": "Ana ölçüt",
+      "type": "text",
+      "placeholder": "ör. Form gönderim oranı"
+     },
+     {
+      "id": "month",
+      "label": "Başlangıç ayı",
+      "type": "text",
+      "placeholder": "YYYY-AA"
+     },
+     {
+      "id": "weeks",
+      "label": "Süre",
+      "type": "number",
+      "unit": "hafta",
+      "min": 1,
+      "max": 26,
+      "decimals": 0
+     },
+     {
+      "id": "sample",
+      "label": "Varyant başına gereken ziyaret",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "decimals": 0
+     },
+     {
+      "id": "result",
+      "label": "Sonuç",
+      "type": "text",
+      "placeholder": "ör. %2,1 → %2,9"
+     },
+     {
+      "id": "decision",
+      "label": "Karar",
+      "type": "select",
+      "options": [
+       {
+        "value": "planned",
+        "label": "Planlandı"
+       },
+       {
+        "value": "running",
+        "label": "Sürüyor"
+       },
+       {
+        "value": "win",
+        "label": "Kazandı — uygulanır"
+       },
+       {
+        "value": "lose",
+        "label": "Kaybetti"
+       },
+       {
+        "value": "inconclusive",
+        "label": "Sonuçsuz"
+       }
+      ]
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "page",
+     "month",
+     "decision"
+    ],
+    "addLabel": "Test ekle"
    }
   ]
  }
