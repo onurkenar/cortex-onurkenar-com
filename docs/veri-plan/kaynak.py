@@ -1154,14 +1154,114 @@ _rep['guide']['purpose'] += (' LinkedIn ve TikTok kampanyaları da raporda kalı
 _kw = [x for x in SECTIONS if x['id'] == 'vp_kw'][0]
 _kw['guide']['resources'] = _kw['guide'].get('resources', []) + [SRC_BINGAI, SRC_AIFEAT]
 
-_i = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_retarget'][0]
+# ---------- 2026-12-14: bölgeye göre plan ve bütçe senaryoları (kullanıcı isteği) ----------
+SRC_BIDADJ = R('Google Ads — Teklif stratejileri ve desteklenen teklif ayarları', 'https://support.google.com/google-ads/faq/10286469?hl=en',
+               'Akıllı teklif stratejileri konum teklif ayarlarını kullanmaz; yalnız -%100 cihaz ayarı geçerlidir.')
+SRC_GSCQ = R('Search Console API — searchanalytics.query', 'https://developers.google.com/webmaster-tools/v1/searchanalytics/query',
+             'Konum boyutu yalnız ülke (country); şehir boyutu yok.')
+SRC_PPLAN = R('Google Ads — Performans Planlayıcı önerilen planlar', 'https://support.google.com/google-ads/answer/16527742',
+              'Geçmiş veriyle bütçe ve hedef senaryoları; yalnız tahmine uygun kampanyalarda.')
+SRC_SPAM = R('Google — Spam politikaları (kapı sayfaları)', 'https://developers.google.com/search/docs/essentials/spam-policies',
+             'Yalnız yer adı değiştirilmiş benzer sayfalar kapı sayfası sayılır.')
+GEO_GATE = GATE + [{'field': 'operating_region', 'in': ['local', 'city', 'region', 'national', 'national_intl']}]
+ADS4 = ['google_ads', 'meta_ads', 'linkedin_ads', 'tiktok_ads']
+SC_GATE = [{'field': 'vp_channels', 'in': ADS4}]
+F_GEO = [
+ M('vp_regions', 'Bölgeye Göre Plan', 'Regional Planning', 'multiselect',
+   'Planın bölge (il, ilçe, bölge) kırılımıyla nasıl kurulacağını belirler. Hizmet bölgeleri 1. Ortak Bilgiler › Hizmet Coğrafyası ve Hizmet Bölgesi Ayrıntısı\'ndan gelir; bölgeler ve payları aşağıdaki Plan Bölgeleri tablosuna yazılır.',
+   'Birden çok il / ilçede hizmet veriliyor ya da talep bölgeye göre farklıysa.', 'İstanbul ve Ankara ayrı: fırsatlar, lokasyon sayfaları ve reklam bütçesi bölgeye göre.',
+   'Plan bölgeye göre şu kurallarla kurulur: {labels}.', [PLAN, SEOY],
+   [O('kw_split', 'Fırsatları bölgeye göre ayır (önerilen)', 'Yer adı içeren ve “yakınımda” aramaları bölgelere göre gruplanır.', 'Birden çok bölgede hizmet.', '“… kadıköy” ve “… çankaya” ayrı fırsat.',
+      'Fırsat raporunda yer adı içeren sorgular ve “yakınımda” aramaları Plan Bölgeleri\'ne göre gruplanır. Search Console konum olarak yalnız ülke verdiği için şehir ve ilçe kırılımı sorgudaki yer adlarından, GA4\'ün şehir boyutundan ve Google Ads kullanıcı konumu raporundan çıkarılır.'),
+    O('location_pages', 'Lokasyon sayfası fırsatları', 'Hizmet × bölge kombinasyonları için ayrı sayfa.', 'Bölgeye özgü bilgisi (adres, ekip, referans) olan işletmeler.', '“Kadıköy … hizmeti” sayfası.',
+      'Arama hacmi ya da dönüşüm kanıtı olan hizmet × bölge kombinasyonlarında lokasyon sayfası önerilir (Fırsat Havuzu\'nda yeni sayfa görevi, tür “Lokasyon sayfası”). Yalnız yer adı değiştirilmiş benzer sayfalar üretilmez (Google spam politikası: kapı sayfaları); her sayfada o bölgeye özgü bilgi (adres, ekip, referans, ulaşım, bölgesel fiyat ya da süre) bulunur.'),
+    O('budget_split', 'Reklam bütçesini bölgelere böl', 'Aylık reklam bütçesi bölge paylarına göre.', 'Bölgelerin bütçesi ayrı yönetilecekse.', 'İstanbul %60, Ankara %40.',
+      'Aylık reklam bütçesi Plan Bölgeleri\'ndeki paylara göre bölünür. Akıllı teklif stratejileri (hedef EBM, hedef ROAS, dönüşüm / değer en üst düzeye) konum teklif ayarlarını kullanmadığı için bölge bütçesi ayrı kampanya (Google) ya da ayrı reklam seti (Meta) ile yönetilir.'),
+    O('local_search', 'Yerel arama ve harita sonuçları', 'İşletme Profili ve yerel sıralama plana girer.', 'Fiziksel konumu ya da hizmet bölgesi olan işletmeler.', 'Her şube için profil ve yorum planı.',
+      'Yerel niyetli kelimelerde Google İşletme Profili, yorumlar ve ad-adres-telefon tutarlılığı planın parçasıdır (2. Kararlar › Yerel SEO kararları); her bölgenin profili aylık kontrol edilir.'),
+    O('region_report', 'Bölge bazında raporlama', 'Aylık kontrolde sonuçlar bölgeye göre.', 'Bölge bütçesi ayrıysa.', 'İstanbul ROAS 3,4 · Ankara 2,1.',
+      'Aylık kontrolde dönüşüm, harcama ve ROAS bölgeye göre raporlanır (GA4 şehir, Google Ads kullanıcı konumu, Meta bölge kırılımı); payı hedefin altında kalan bölgenin bütçesi gerekçeyle değiştirilir.')],
+   gate=GEO_GATE,
+   recommend=[{'field': 'operating_region', 'map': {'local': ['kw_split', 'local_search'], 'city': ['kw_split', 'local_search'], 'region': ['kw_split', 'location_pages', 'budget_split', 'region_report'], 'national': ['kw_split'], 'national_intl': ['kw_split']}},
+              {'field': 'mk_gads_structure', 'map': {'location_service': ['budget_split', 'region_report']}}]),
+ M('vp_region_list', 'Plan Bölgeleri', 'Plan Regions', 'records',
+   'Planın bölgeleri, öncelikleri ve reklam bütçesi payları. “Hizmet Bölgesi Ayrıntısı\'ndan doldur” düğmesi 1. Ortak Bilgiler\'deki bölge listesini satırlara çevirir.',
+   'Bölgeye göre plan seçildiyse.', 'İstanbul — A — %60 · Ankara — B — %40.',
+   'Plan bölgeleri: {rows}.', [PLAN, ANAL],
+   columns=[{'id': 'name', 'label': 'Bölge (il / ilçe)', 'type': 'text', 'placeholder': 'ör. İstanbul Anadolu Yakası'},
+            {'id': 'priority', 'label': 'Öncelik', 'type': 'select', 'options': [{'value': 'A', 'label': 'A — öncelikli'}, {'value': 'B', 'label': 'B — orta'}, {'value': 'C', 'label': 'C — düşük'}]},
+            {'id': 'share', 'label': 'Reklam bütçesi payı', 'type': 'number', 'unit': '%', 'min': 0, 'max': 100, 'decimals': 0},
+            {'id': 'note', 'label': 'Not', 'type': 'text', 'placeholder': 'ör. şube açılışı mart'}],
+   layout='cards', summaryCols=['priority', 'share'], addLabel='Bölge ekle', gate=GEO_GATE + [{'field': 'vp_regions', 'in': ['kw_split', 'location_pages', 'budget_split', 'local_search', 'region_report']}]),
+ M('vp_scenarios', 'Bütçe Senaryoları', 'Budget Scenarios', 'select',
+   'Claude\'un reklam planında farklı bütçelerle beklenen sonucu tahmin edip etmeyeceğini belirler. Tahminler geçmiş veriye dayanır ve aralık olarak verilir; kesin sonuç değildir.',
+   'Bütçe kararı verilmeden önce ya da yönetime seçenek sunulacaksa.', 'Düşük (−%30), mevcut ve yüksek (+%30) bütçe; her birinde tahmini dönüşüm ve değer.',
+   'Bütçe senaryoları: {label}.', [ROI, FCST],
+   [O('three', 'Düşük, mevcut ve yüksek bütçe (önerilen)', 'Mevcut aylık bütçe ve iki yönde aynı oranda değiştirilmiş iki senaryo.', 'Bütçe görüşmesi yapılacaksa.', '7.000 / 10.000 / 13.000.',
+      'Reklam planında üç senaryo verilir: mevcut aylık bütçe ve Senaryo Aralığı kadar düşük ve yüksek bütçe; her birinde tahmini tıklama, dönüşüm, dönüşüm değeri ve ROAS aralık olarak (alt–üst) yazılır.'),
+    O('three_goal', 'Üç senaryo + hedefe ulaştıran bütçe', 'Ayrıca yıllık sayısal hedefe ulaşmak için gereken bütçe.', 'Yıllık hedefler girildiyse.', 'Hedef 1.500 dönüşüm için tahmini aylık bütçe.',
+      'Üç senaryoya ek olarak yıllık sayısal hedeflere (reklam dönüşümü, ROAS) ulaşmak için gereken aylık bütçe tahmin edilir; hedefe makul bütçeyle ulaşılamıyorsa bu açıkça yazılır.'),
+    O('none', 'Senaryo yok', 'Yalnız mevcut bütçeyle plan.', 'Bütçe sabitse.', 'Tek bütçe.',
+      'Reklam planı yalnız mevcut aylık bütçeyle kurulur; senaryo hesaplanmaz.')], gate=SC_GATE),
+ M('vp_scenario_step', 'Senaryo Aralığı', 'Scenario Step', 'number',
+   'Düşük ve yüksek senaryonun mevcut bütçeden ne kadar uzak olacağını belirler.',
+   'Bütçe senaryosu seçildiyse.', '%30 — 10.000 TL için 7.000 ve 13.000 TL.',
+   'Bütçe senaryoları mevcut aylık bütçenin {value} altı ve üstüyle kurulur.', [ROI],
+   unit='%', min=5, max=200, decimals=0, default=30, gate=SC_GATE + [{'field': 'vp_scenarios', 'in': ['three', 'three_goal']}]),
+ M('vp_forecast_basis', 'Tahminin Dayanağı', 'Forecast Basis', 'multiselect',
+   'Senaryo tahminlerinin hangi veriye ve varsayımlara dayanacağını belirler.',
+   'Bütçe senaryosu seçildiyse.', 'Geçmiş 16 ay + Performans Planlayıcı + azalan getiri.',
+   'Senaryo tahminleri şunlara dayanır: {labels}. Tahminler aralık olarak verilir ve varsayımlar yazılır; geçmiş veri yetersizse senaryo kurulmaz ve nedeni belirtilir.', [ROI, FCST],
+   [O('history', 'Geçmiş 16 ayın verisi (önerilen)', 'Kanal bazında tıklama başına maliyet, dönüşüm oranı ve değer.', 'Reklam geçmişi varsa.', 'Son 16 ayın aylık ortalaması.',
+      'Tahminler geçmiş 16 ayın kanal bazında tıklama başına maliyeti, dönüşüm oranı ve dönüşüm değerinden hesaplanır.'),
+    O('planner', 'Google Ads Performans Planlayıcı', 'Google\'ın geçmiş veriyle bütçe ve hedef tahmini (18 aya kadar).', 'Tahmine uygun Google Ads kampanyaları varsa.', 'Planlayıcının bütçe eğrisi.',
+      'Google Ads için Performans Planlayıcı\'nın tahmini kullanılır; planlayıcı yalnız tahmine uygun kampanyaları kapsar, kapsamadığı kampanyalar geçmiş veriyle tahmin edilir.'),
+    O('kwp', 'Anahtar Kelime Planlayıcı tahminleri', 'Yeni kelimeler için tıklama ve maliyet tahmini.', 'Yeni kampanya ya da kelime açılacaksa.', 'Yeni hizmet kelimelerinin tahmini.',
+      'Geçmişi olmayan yeni kelimeler için Anahtar Kelime Planlayıcı\'nın tıklama ve maliyet tahmini kullanılır ve bu tahminler ayrıca işaretlenir.'),
+    O('diminishing', 'Azalan getiri (önerilen)', 'Bütçe arttıkça tıklama başına maliyet de artar.', 'Yüksek bütçe senaryosunda.', '+%30 bütçe ≠ +%30 dönüşüm.',
+      'Bütçe arttıkça ek dönüşümün maliyetinin yükseldiği varsayılır; yüksek senaryoda dönüşüm bütçeyle aynı oranda artırılmaz, varsayılan oran yazılır.'),
+    O('seasonality', 'Mevsimsellik', 'Ay bazında talep farkı.', 'Talebi aylara göre değişen işler.', 'Kasım zirvesi.',
+      'Senaryolar aylara mevsimsellikle dağıtılır (Reklam Bütçesinin Aylara Dağıtımı kararıyla aynı eğri).'),
+    O('values', 'Dönüşüm değeriyle gelir ve ROAS', 'Dönüşüm Değeri girilmişse tahmini değer ve ROAS.', 'Dönüşüm Değeri girildiyse.', 'Tahmini ROAS 3,2 (başa baş 2,9).',
+      'Dönüşüm Değeri\'nden her senaryonun tahmini dönüşüm değeri, ROAS\'ı ve başa baş ROAS\'a göre durumu hesaplanır.')],
+   gate=SC_GATE + [{'field': 'vp_scenarios', 'in': ['three', 'three_goal']}]),
+ M('vp_scen_table', 'Senaryo Sonuçları', 'Scenario Results', 'records',
+   'Claude\'un reklam planındaki bütçe senaryoları. Plan JSON\'undaki “senaryolar” içe aktarılınca dolar; uygulanacak senaryoyu işaretleyin — Plan Takibi gerçekleşen sonuçları bu senaryoyla karşılaştırır.',
+   'Reklam planı aşamasından sonra.', 'Mevcut — 10.000 — 210 dönüşüm — ROAS 3,1 — seçilen.',
+   'Bütçe senaryoları: {rows}.', [ROI, PLAN],
+   columns=[{'id': 'name', 'label': 'Senaryo', 'type': 'text', 'placeholder': 'ör. Mevcut bütçe'},
+            {'id': 'budget', 'label': 'Aylık bütçe', 'type': 'number', 'min': 0},
+            {'id': 'clicks', 'label': 'Tahmini tıklama / ay', 'type': 'number', 'unit': 'adet', 'min': 0},
+            {'id': 'conv', 'label': 'Tahmini dönüşüm / ay', 'type': 'number', 'unit': 'adet', 'min': 0},
+            {'id': 'value', 'label': 'Tahmini dönüşüm değeri / ay', 'type': 'number', 'min': 0},
+            {'id': 'roas', 'label': 'Tahmini ROAS', 'type': 'number', 'min': 0, 'decimals': 2},
+            {'id': 'pick', 'label': 'Uygulanacak senaryo', 'type': 'boolean'},
+            {'id': 'note', 'label': 'Varsayımlar', 'type': 'text', 'placeholder': 'ör. TBM +%12, dönüşüm oranı %4,1'}],
+   layout='cards', summaryCols=['budget', 'conv', 'roas'], addLabel='Senaryo ekle',
+   gate=SC_GATE + [{'field': 'vp_scenarios', 'in': ['three', 'three_goal']}]),
+]
+GEO_SECTION = {'id': 'vp_geo_budget', 'name': 'Bölgeler ve Bütçe Senaryoları', 'en': 'Regions & Budget Scenarios', 'icon': '◩',
+  'desc': 'Planın bölgeye göre kırılımını (fırsatlar, lokasyon sayfaları, bölge bütçesi, yerel arama, bölge raporu) ve farklı bütçelerle beklenen sonucu tahmin eden bütçe senaryolarını belirler',
+  'guide': {'purpose': 'Birden çok bölgede hizmet veren işletmede talep, maliyet ve dönüşüm bölgeye göre değişir; plan bu kırılımla kurulmazsa bütçe güçlü bölgeye yığılır ya da zayıf bölgede boşa gider. Bütçe senaryoları ise “bu bütçeyle ne beklenir, daha fazlası ne getirir” sorusunu geçmiş veriyle yanıtlar; tahmin olduğu ve aralık olarak verildiği açıkça yazılır.',
+            'criteria': ['Bölge bütçe payları toplamı %100 mü?',
+                         'Lokasyon sayfaları bölgeye özgü bilgi taşıyor mu, yoksa yalnız yer adı mı değişiyor?',
+                         'Senaryolarda varsayımlar (maliyet artışı, dönüşüm oranı) yazılı mı?',
+                         'Uygulanacak senaryo işaretli mi ve Plan Takibi onunla karşılaştırılıyor mu?'],
+            'pitfalls': ['Akıllı teklifli kampanyada konum teklif ayarıyla bölge bütçesi yönetmeye çalışmak: ayar kullanılmaz.',
+                         'Yüksek bütçe senaryosunda dönüşümü bütçeyle aynı oranda artırmak.',
+                         'Search Console\'dan şehir verisi beklemek: konum yalnız ülke düzeyindedir.'],
+            'resources': [SRC_BIDADJ, SRC_GSCQ, SRC_PPLAN, SRC_SPAM]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_retarget'][0]
+SECTIONS.insert(_k + 1, GEO_SECTION)
+
+_i = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_geo_budget'][0]
 SECTIONS[_i + 1:_i + 1] = AW_SECTIONS
 
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
           'vp_pool': F_POOL, 'vp_report': F_REP}
-FIELDS.update({'vp_social_ads': F_SOCIAL_ADS, 'vp_retarget': F_RETARGET, 'vp_results': F_RESULTS})
+FIELDS.update({'vp_social_ads': F_SOCIAL_ADS, 'vp_retarget': F_RETARGET, 'vp_results': F_RESULTS, 'vp_geo_budget': F_GEO})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',

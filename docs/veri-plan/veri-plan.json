@@ -15,6 +15,7 @@
   "vp_google",
   "vp_social_ads",
   "vp_retarget",
+  "vp_geo_budget",
   "vp_aw_scope",
   "vp_aw_periods",
   "vp_aw_ads",
@@ -374,6 +375,49 @@
       "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik (RG 1.7.2026, 33297)",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm",
       "note": "m. 23/A sosyal medya etkileyicileri (“Reklam” ya da “Tanıtım” zorunlu), m. 25/A hedefli reklamcılık, m. 18/8 yapay zekâ karakterleri; 1.8.2026'da yürürlüğe girdi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_geo_budget",
+   "name": "Bölgeler ve Bütçe Senaryoları",
+   "en": "Regions & Budget Scenarios",
+   "icon": "◩",
+   "desc": "Planın bölgeye göre kırılımını (fırsatlar, lokasyon sayfaları, bölge bütçesi, yerel arama, bölge raporu) ve farklı bütçelerle beklenen sonucu tahmin eden bütçe senaryolarını belirler",
+   "guide": {
+    "purpose": "Birden çok bölgede hizmet veren işletmede talep, maliyet ve dönüşüm bölgeye göre değişir; plan bu kırılımla kurulmazsa bütçe güçlü bölgeye yığılır ya da zayıf bölgede boşa gider. Bütçe senaryoları ise “bu bütçeyle ne beklenir, daha fazlası ne getirir” sorusunu geçmiş veriyle yanıtlar; tahmin olduğu ve aralık olarak verildiği açıkça yazılır.",
+    "criteria": [
+     "Bölge bütçe payları toplamı %100 mü?",
+     "Lokasyon sayfaları bölgeye özgü bilgi taşıyor mu, yoksa yalnız yer adı mı değişiyor?",
+     "Senaryolarda varsayımlar (maliyet artışı, dönüşüm oranı) yazılı mı?",
+     "Uygulanacak senaryo işaretli mi ve Plan Takibi onunla karşılaştırılıyor mu?"
+    ],
+    "pitfalls": [
+     "Akıllı teklifli kampanyada konum teklif ayarıyla bölge bütçesi yönetmeye çalışmak: ayar kullanılmaz.",
+     "Yüksek bütçe senaryosunda dönüşümü bütçeyle aynı oranda artırmak.",
+     "Search Console'dan şehir verisi beklemek: konum yalnız ülke düzeyindedir."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Teklif stratejileri ve desteklenen teklif ayarları",
+      "url": "https://support.google.com/google-ads/faq/10286469?hl=en",
+      "note": "Akıllı teklif stratejileri konum teklif ayarlarını kullanmaz; yalnız -%100 cihaz ayarı geçerlidir."
+     },
+     {
+      "title": "Search Console API — searchanalytics.query",
+      "url": "https://developers.google.com/webmaster-tools/v1/searchanalytics/query",
+      "note": "Konum boyutu yalnız ülke (country); şehir boyutu yok."
+     },
+     {
+      "title": "Google Ads — Performans Planlayıcı önerilen planlar",
+      "url": "https://support.google.com/google-ads/answer/16527742",
+      "note": "Geçmiş veriyle bütçe ve hedef senaryoları; yalnız tahmine uygun kampanyalarda."
+     },
+     {
+      "title": "Google — Spam politikaları (kapı sayfaları)",
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "note": "Yalnız yer adı değiştirilmiş benzer sayfalar kapı sayfası sayılır."
      }
     ]
    }
@@ -4906,6 +4950,480 @@
      "ad_conv"
     ],
     "addLabel": "Ay ekle"
+   }
+  ],
+  "vp_geo_budget": [
+   {
+    "id": "vp_regions",
+    "label": "Bölgeye Göre Plan",
+    "en": "Regional Planning",
+    "type": "multiselect",
+    "explanation": "Planın bölge (il, ilçe, bölge) kırılımıyla nasıl kurulacağını belirler. Hizmet bölgeleri 1. Ortak Bilgiler › Hizmet Coğrafyası ve Hizmet Bölgesi Ayrıntısı'ndan gelir; bölgeler ve payları aşağıdaki Plan Bölgeleri tablosuna yazılır.",
+    "scenario": "Birden çok il / ilçede hizmet veriliyor ya da talep bölgeye göre farklıysa.",
+    "example": "İstanbul ve Ankara ayrı: fırsatlar, lokasyon sayfaları ve reklam bütçesi bölgeye göre.",
+    "rule": "Plan bölgeye göre şu kurallarla kurulur: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     },
+     {
+      "field": "operating_region",
+      "in": [
+       "local",
+       "city",
+       "region",
+       "national",
+       "national_intl"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "kw_split",
+      "label": "Fırsatları bölgeye göre ayır (önerilen)",
+      "explanation": "Yer adı içeren ve “yakınımda” aramaları bölgelere göre gruplanır.",
+      "scenario": "Birden çok bölgede hizmet.",
+      "example": "“… kadıköy” ve “… çankaya” ayrı fırsat.",
+      "ruleDetail": "Fırsat raporunda yer adı içeren sorgular ve “yakınımda” aramaları Plan Bölgeleri'ne göre gruplanır. Search Console konum olarak yalnız ülke verdiği için şehir ve ilçe kırılımı sorgudaki yer adlarından, GA4'ün şehir boyutundan ve Google Ads kullanıcı konumu raporundan çıkarılır."
+     },
+     {
+      "value": "location_pages",
+      "label": "Lokasyon sayfası fırsatları",
+      "explanation": "Hizmet × bölge kombinasyonları için ayrı sayfa.",
+      "scenario": "Bölgeye özgü bilgisi (adres, ekip, referans) olan işletmeler.",
+      "example": "“Kadıköy … hizmeti” sayfası.",
+      "ruleDetail": "Arama hacmi ya da dönüşüm kanıtı olan hizmet × bölge kombinasyonlarında lokasyon sayfası önerilir (Fırsat Havuzu'nda yeni sayfa görevi, tür “Lokasyon sayfası”). Yalnız yer adı değiştirilmiş benzer sayfalar üretilmez (Google spam politikası: kapı sayfaları); her sayfada o bölgeye özgü bilgi (adres, ekip, referans, ulaşım, bölgesel fiyat ya da süre) bulunur."
+     },
+     {
+      "value": "budget_split",
+      "label": "Reklam bütçesini bölgelere böl",
+      "explanation": "Aylık reklam bütçesi bölge paylarına göre.",
+      "scenario": "Bölgelerin bütçesi ayrı yönetilecekse.",
+      "example": "İstanbul %60, Ankara %40.",
+      "ruleDetail": "Aylık reklam bütçesi Plan Bölgeleri'ndeki paylara göre bölünür. Akıllı teklif stratejileri (hedef EBM, hedef ROAS, dönüşüm / değer en üst düzeye) konum teklif ayarlarını kullanmadığı için bölge bütçesi ayrı kampanya (Google) ya da ayrı reklam seti (Meta) ile yönetilir."
+     },
+     {
+      "value": "local_search",
+      "label": "Yerel arama ve harita sonuçları",
+      "explanation": "İşletme Profili ve yerel sıralama plana girer.",
+      "scenario": "Fiziksel konumu ya da hizmet bölgesi olan işletmeler.",
+      "example": "Her şube için profil ve yorum planı.",
+      "ruleDetail": "Yerel niyetli kelimelerde Google İşletme Profili, yorumlar ve ad-adres-telefon tutarlılığı planın parçasıdır (2. Kararlar › Yerel SEO kararları); her bölgenin profili aylık kontrol edilir."
+     },
+     {
+      "value": "region_report",
+      "label": "Bölge bazında raporlama",
+      "explanation": "Aylık kontrolde sonuçlar bölgeye göre.",
+      "scenario": "Bölge bütçesi ayrıysa.",
+      "example": "İstanbul ROAS 3,4 · Ankara 2,1.",
+      "ruleDetail": "Aylık kontrolde dönüşüm, harcama ve ROAS bölgeye göre raporlanır (GA4 şehir, Google Ads kullanıcı konumu, Meta bölge kırılımı); payı hedefin altında kalan bölgenin bütçesi gerekçeyle değiştirilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "operating_region",
+      "map": {
+       "local": [
+        "kw_split",
+        "local_search"
+       ],
+       "city": [
+        "kw_split",
+        "local_search"
+       ],
+       "region": [
+        "kw_split",
+        "location_pages",
+        "budget_split",
+        "region_report"
+       ],
+       "national": [
+        "kw_split"
+       ],
+       "national_intl": [
+        "kw_split"
+       ]
+      }
+     },
+     {
+      "field": "mk_gads_structure",
+      "map": {
+       "location_service": [
+        "budget_split",
+        "region_report"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_region_list",
+    "label": "Plan Bölgeleri",
+    "en": "Plan Regions",
+    "type": "records",
+    "explanation": "Planın bölgeleri, öncelikleri ve reklam bütçesi payları. “Hizmet Bölgesi Ayrıntısı'ndan doldur” düğmesi 1. Ortak Bilgiler'deki bölge listesini satırlara çevirir.",
+    "scenario": "Bölgeye göre plan seçildiyse.",
+    "example": "İstanbul — A — %60 · Ankara — B — %40.",
+    "rule": "Plan bölgeleri: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     },
+     {
+      "field": "operating_region",
+      "in": [
+       "local",
+       "city",
+       "region",
+       "national",
+       "national_intl"
+      ]
+     },
+     {
+      "field": "vp_regions",
+      "in": [
+       "kw_split",
+       "location_pages",
+       "budget_split",
+       "local_search",
+       "region_report"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "name",
+      "label": "Bölge (il / ilçe)",
+      "type": "text",
+      "placeholder": "ör. İstanbul Anadolu Yakası"
+     },
+     {
+      "id": "priority",
+      "label": "Öncelik",
+      "type": "select",
+      "options": [
+       {
+        "value": "A",
+        "label": "A — öncelikli"
+       },
+       {
+        "value": "B",
+        "label": "B — orta"
+       },
+       {
+        "value": "C",
+        "label": "C — düşük"
+       }
+      ]
+     },
+     {
+      "id": "share",
+      "label": "Reklam bütçesi payı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 0
+     },
+     {
+      "id": "note",
+      "label": "Not",
+      "type": "text",
+      "placeholder": "ör. şube açılışı mart"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "priority",
+     "share"
+    ],
+    "addLabel": "Bölge ekle"
+   },
+   {
+    "id": "vp_scenarios",
+    "label": "Bütçe Senaryoları",
+    "en": "Budget Scenarios",
+    "type": "select",
+    "explanation": "Claude'un reklam planında farklı bütçelerle beklenen sonucu tahmin edip etmeyeceğini belirler. Tahminler geçmiş veriye dayanır ve aralık olarak verilir; kesin sonuç değildir.",
+    "scenario": "Bütçe kararı verilmeden önce ya da yönetime seçenek sunulacaksa.",
+    "example": "Düşük (−%30), mevcut ve yüksek (+%30) bütçe; her birinde tahmini dönüşüm ve değer.",
+    "rule": "Bütçe senaryoları: {label}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/talep-tahminleme-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "three",
+      "label": "Düşük, mevcut ve yüksek bütçe (önerilen)",
+      "explanation": "Mevcut aylık bütçe ve iki yönde aynı oranda değiştirilmiş iki senaryo.",
+      "scenario": "Bütçe görüşmesi yapılacaksa.",
+      "example": "7.000 / 10.000 / 13.000.",
+      "ruleDetail": "Reklam planında üç senaryo verilir: mevcut aylık bütçe ve Senaryo Aralığı kadar düşük ve yüksek bütçe; her birinde tahmini tıklama, dönüşüm, dönüşüm değeri ve ROAS aralık olarak (alt–üst) yazılır."
+     },
+     {
+      "value": "three_goal",
+      "label": "Üç senaryo + hedefe ulaştıran bütçe",
+      "explanation": "Ayrıca yıllık sayısal hedefe ulaşmak için gereken bütçe.",
+      "scenario": "Yıllık hedefler girildiyse.",
+      "example": "Hedef 1.500 dönüşüm için tahmini aylık bütçe.",
+      "ruleDetail": "Üç senaryoya ek olarak yıllık sayısal hedeflere (reklam dönüşümü, ROAS) ulaşmak için gereken aylık bütçe tahmin edilir; hedefe makul bütçeyle ulaşılamıyorsa bu açıkça yazılır."
+     },
+     {
+      "value": "none",
+      "label": "Senaryo yok",
+      "explanation": "Yalnız mevcut bütçeyle plan.",
+      "scenario": "Bütçe sabitse.",
+      "example": "Tek bütçe.",
+      "ruleDetail": "Reklam planı yalnız mevcut aylık bütçeyle kurulur; senaryo hesaplanmaz."
+     }
+    ]
+   },
+   {
+    "id": "vp_scenario_step",
+    "label": "Senaryo Aralığı",
+    "en": "Scenario Step",
+    "type": "number",
+    "explanation": "Düşük ve yüksek senaryonun mevcut bütçeden ne kadar uzak olacağını belirler.",
+    "scenario": "Bütçe senaryosu seçildiyse.",
+    "example": "%30 — 10.000 TL için 7.000 ve 13.000 TL.",
+    "rule": "Bütçe senaryoları mevcut aylık bütçenin {value} altı ve üstüyle kurulur.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     },
+     {
+      "field": "vp_scenarios",
+      "in": [
+       "three",
+       "three_goal"
+      ]
+     }
+    ],
+    "unit": "%",
+    "min": 5,
+    "max": 200,
+    "decimals": 0,
+    "default": 30
+   },
+   {
+    "id": "vp_forecast_basis",
+    "label": "Tahminin Dayanağı",
+    "en": "Forecast Basis",
+    "type": "multiselect",
+    "explanation": "Senaryo tahminlerinin hangi veriye ve varsayımlara dayanacağını belirler.",
+    "scenario": "Bütçe senaryosu seçildiyse.",
+    "example": "Geçmiş 16 ay + Performans Planlayıcı + azalan getiri.",
+    "rule": "Senaryo tahminleri şunlara dayanır: {labels}. Tahminler aralık olarak verilir ve varsayımlar yazılır; geçmiş veri yetersizse senaryo kurulmaz ve nedeni belirtilir.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/talep-tahminleme-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     },
+     {
+      "field": "vp_scenarios",
+      "in": [
+       "three",
+       "three_goal"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "history",
+      "label": "Geçmiş 16 ayın verisi (önerilen)",
+      "explanation": "Kanal bazında tıklama başına maliyet, dönüşüm oranı ve değer.",
+      "scenario": "Reklam geçmişi varsa.",
+      "example": "Son 16 ayın aylık ortalaması.",
+      "ruleDetail": "Tahminler geçmiş 16 ayın kanal bazında tıklama başına maliyeti, dönüşüm oranı ve dönüşüm değerinden hesaplanır."
+     },
+     {
+      "value": "planner",
+      "label": "Google Ads Performans Planlayıcı",
+      "explanation": "Google'ın geçmiş veriyle bütçe ve hedef tahmini (18 aya kadar).",
+      "scenario": "Tahmine uygun Google Ads kampanyaları varsa.",
+      "example": "Planlayıcının bütçe eğrisi.",
+      "ruleDetail": "Google Ads için Performans Planlayıcı'nın tahmini kullanılır; planlayıcı yalnız tahmine uygun kampanyaları kapsar, kapsamadığı kampanyalar geçmiş veriyle tahmin edilir."
+     },
+     {
+      "value": "kwp",
+      "label": "Anahtar Kelime Planlayıcı tahminleri",
+      "explanation": "Yeni kelimeler için tıklama ve maliyet tahmini.",
+      "scenario": "Yeni kampanya ya da kelime açılacaksa.",
+      "example": "Yeni hizmet kelimelerinin tahmini.",
+      "ruleDetail": "Geçmişi olmayan yeni kelimeler için Anahtar Kelime Planlayıcı'nın tıklama ve maliyet tahmini kullanılır ve bu tahminler ayrıca işaretlenir."
+     },
+     {
+      "value": "diminishing",
+      "label": "Azalan getiri (önerilen)",
+      "explanation": "Bütçe arttıkça tıklama başına maliyet de artar.",
+      "scenario": "Yüksek bütçe senaryosunda.",
+      "example": "+%30 bütçe ≠ +%30 dönüşüm.",
+      "ruleDetail": "Bütçe arttıkça ek dönüşümün maliyetinin yükseldiği varsayılır; yüksek senaryoda dönüşüm bütçeyle aynı oranda artırılmaz, varsayılan oran yazılır."
+     },
+     {
+      "value": "seasonality",
+      "label": "Mevsimsellik",
+      "explanation": "Ay bazında talep farkı.",
+      "scenario": "Talebi aylara göre değişen işler.",
+      "example": "Kasım zirvesi.",
+      "ruleDetail": "Senaryolar aylara mevsimsellikle dağıtılır (Reklam Bütçesinin Aylara Dağıtımı kararıyla aynı eğri)."
+     },
+     {
+      "value": "values",
+      "label": "Dönüşüm değeriyle gelir ve ROAS",
+      "explanation": "Dönüşüm Değeri girilmişse tahmini değer ve ROAS.",
+      "scenario": "Dönüşüm Değeri girildiyse.",
+      "example": "Tahmini ROAS 3,2 (başa baş 2,9).",
+      "ruleDetail": "Dönüşüm Değeri'nden her senaryonun tahmini dönüşüm değeri, ROAS'ı ve başa baş ROAS'a göre durumu hesaplanır."
+     }
+    ]
+   },
+   {
+    "id": "vp_scen_table",
+    "label": "Senaryo Sonuçları",
+    "en": "Scenario Results",
+    "type": "records",
+    "explanation": "Claude'un reklam planındaki bütçe senaryoları. Plan JSON'undaki “senaryolar” içe aktarılınca dolar; uygulanacak senaryoyu işaretleyin — Plan Takibi gerçekleşen sonuçları bu senaryoyla karşılaştırır.",
+    "scenario": "Reklam planı aşamasından sonra.",
+    "example": "Mevcut — 10.000 — 210 dönüşüm — ROAS 3,1 — seçilen.",
+    "rule": "Bütçe senaryoları: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     },
+     {
+      "field": "vp_scenarios",
+      "in": [
+       "three",
+       "three_goal"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "name",
+      "label": "Senaryo",
+      "type": "text",
+      "placeholder": "ör. Mevcut bütçe"
+     },
+     {
+      "id": "budget",
+      "label": "Aylık bütçe",
+      "type": "number",
+      "min": 0
+     },
+     {
+      "id": "clicks",
+      "label": "Tahmini tıklama / ay",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "conv",
+      "label": "Tahmini dönüşüm / ay",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "value",
+      "label": "Tahmini dönüşüm değeri / ay",
+      "type": "number",
+      "min": 0
+     },
+     {
+      "id": "roas",
+      "label": "Tahmini ROAS",
+      "type": "number",
+      "min": 0,
+      "decimals": 2
+     },
+     {
+      "id": "pick",
+      "label": "Uygulanacak senaryo",
+      "type": "boolean"
+     },
+     {
+      "id": "note",
+      "label": "Varsayımlar",
+      "type": "text",
+      "placeholder": "ör. TBM +%12, dönüşüm oranı %4,1"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "budget",
+     "conv",
+     "roas"
+    ],
+    "addLabel": "Senaryo ekle"
    }
   ]
  }

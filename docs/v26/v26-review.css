@@ -1,0 +1,50 @@
+/* Yarım kalan maddeler uyarısı ve kontrol listesi (2026-12-14) — docs/v26/v26-review.js ile; kaynak → docs/v26/kontrol_listesi_ekle.py.
+   Liste pencereleri Çelişkiler menüsünün grCf* sınıflarını kullanır. */
+.icBtn{background:#fff6e5!important;border-color:#e6b65c!important;color:#7a4a00!important;font-weight:650;white-space:nowrap}
+.icBtn .icN{display:inline-block;min-width:20px;margin-left:2px;padding:0 6px;border-radius:999px;background:#d97706;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.rvBtn{background:#eef4ff!important;border-color:#9db7e8!important;color:#1d3f86!important;font-weight:650;white-space:nowrap}
+.rvBtn .rvN{display:inline-block;min-width:20px;margin-left:2px;padding:0 6px;border-radius:999px;background:#2b59c3;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.rvBtn .rvN.zero{background:#c3cfe6;color:#1d3f86}
+@media (max-width:1700px){.icBtn .icTxt,.rvBtn .rvTxt{display:none}}
+.icMenu .grCfK.icK{background:#fdecc8;color:#7a4a00}
+.rvMenu .grCfK.rvK{background:#e3ecfd;color:#1d3f86}
+.icMenu .naGrp,.rvMenu .naGrp{padding:12px 14px 0;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5a616b)}
+.icList .linkBtn,.rvList .linkBtn,.icBanner .linkBtn{display:inline;min-height:0;padding:0;margin:0 6px 0 0;line-height:inherit;vertical-align:baseline}
+.icList p .icGo{font-weight:600;margin:0}
+.icMore{color:var(--muted,#5a616b)}
+.icMute{color:var(--muted,#5a616b)!important}
+.icNone{padding-bottom:14px}
+.icOffBox{margin:4px 14px 12px;font-size:13px}
+.icOffBox summary{cursor:pointer;color:var(--muted,#4a5059);font-weight:600}
+.rvVal{font-size:13px}
+.rvNoteL{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.rvNoteL span{font-size:12px;font-weight:650;color:var(--muted,#5a616b)}
+.rvNoteIn{flex:1;min-width:0;padding:6px 9px;border:1px solid var(--border,#d9dde3);border-radius:8px;background:var(--surface,#fff);color:inherit;font:inherit;font-size:13px}
+.rvOk{color:#17603a!important;font-weight:650}
+/* Karar başlığındaki "Sonra kontrol et" kutusu */
+.rvChk{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:4px 10px;border:1px solid #c9d3e0;border-radius:999px;background:#fff;color:#3a4553;font:inherit;font-size:12.5px;font-weight:650;line-height:1.3;vertical-align:middle;cursor:pointer;white-space:nowrap}
+.rvChk span{font-size:15px;line-height:1}
+.rvChk:hover{border-color:#9db7e8;background:#f3f7ff}
+.rvChk.on{background:#e3ecfd;border-color:#6f93d8;color:#1d3f86}
+.rvChk:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.icWait{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;background:#fdecc8;color:#7a4a00;font-size:12px;font-weight:650;vertical-align:middle;white-space:nowrap}
+body.singleField .icWait{display:none}
+.icMx{margin:6px 0 10px;padding:8px 12px;border:1px solid #e6b65c;border-radius:10px;background:#fff8ea;color:#6b4200;font-size:13.5px;line-height:1.45}
+.icBanner{margin:0 0 16px;padding:12px 14px;border:1px solid #e6b65c;border-left:4px solid #d97706;border-radius:12px;background:#fff8ea;color:#4d3300;font-size:14px;line-height:1.5}
+.icBanner .linkBtn{margin-left:2px}
+/* Sol menü: yarım bölüm rozeti kehribar, verilmemiş kararı ◐; kontrol listesindeki karar ⚑ */
+#sideNav .menuSection.icPart .menuBadge{background:#d97706;color:#fff;border-color:#d97706}
+#sideNav .menuSection.icPart .subItem:not(.done)::after{content:"◐";margin-left:auto;flex:0 0 auto;font-size:11.5px;color:#d97706}
+#sideNav .subItem.rvOn .subText::after{content:" ⚑";color:#2b59c3;font-weight:800}
+[data-theme="dark"] .icBtn{background:#2b200d!important;border-color:#8a6420!important;color:#f3cf8c!important}
+[data-theme="dark"] .rvBtn{background:#14203a!important;border-color:#3d5a94!important;color:#b9cdf5!important}
+[data-theme="dark"] .rvBtn .rvN.zero{background:#2c3d63;color:#b9cdf5}
+[data-theme="dark"] .icMenu .grCfK.icK,[data-theme="dark"] .icWait{background:#3d2c0e;color:#f3cf8c}
+[data-theme="dark"] .rvMenu .grCfK.rvK{background:#1c2c4d;color:#b9cdf5}
+[data-theme="dark"] .rvChk{background:transparent;border-color:#3b4656;color:#c9d2dd}
+[data-theme="dark"] .rvChk:hover{background:#1a2333}
+[data-theme="dark"] .rvChk.on{background:#1c2c4d;border-color:#4f74bf;color:#c9daf9}
+[data-theme="dark"] .icMx,[data-theme="dark"] .icBanner{background:#2a2010;border-color:#8a6420;color:#f3dfb8}
+[data-theme="dark"] .rvOk{color:#8fe0b0!important}
+[data-theme="dark"] #sideNav .menuSection.icPart .menuBadge{background:#e09a2c;color:#1b1203;border-color:#e09a2c}
+[data-theme="dark"] #sideNav .subItem.rvOn .subText::after{color:#8fb0f0}
