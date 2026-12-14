@@ -72,6 +72,16 @@ function prompt(id){let f=FI[id];if(!f)return "";let h=how(f),v=valTxt(f),D=deps
  L.push("Şu an: "+(v||"karar verilmedi"));
  let n=noteTxt(id);if(n)L.push("Mevcut ek açıklama: "+n);
  return L.join("\n")}
+/* ocVal nesne değerleri (2026-12-14, kullanıcı bildirimi: "Claude uygulama promptundaki [object Object] hatasını düzelt"): ana
+   betikteki ocVal kayıt (records), tablo (matrix), palet, panel gibi nesne / boş değerleri String(v) ile yazıyordu — prompt,
+   "Bu nedir?", Ortak Bilgiler kartı ve Kontrol listesi "[object Object]" ya da "undefined" gösteriyordu. Bu alanlarda özet
+   window.recSum'dan (kayıt ve tablo özetleri: "2 persona", "Satır: değer; …"), yoksa kuralın metninden gelir. */
+if(typeof ocVal==="function"){const _ov=ocVal,own=["color","hours","accounts"];
+ ocVal=function(f){try{let v=f&&state[f.id];if(f&&isset(f)&&!own.includes(f.type)&&!(typeof noneOn==="function"&&noneOn(f))&&(v==null||(typeof v==="object"&&!(Array.isArray(v)&&v.every(x=>x==null||typeof x!=="object"))))){
+   let s="";try{s=typeof window.recSum==="function"?String(window.recSum(f)||""):""}catch(e){}
+   if(!s)try{s=strip(rule(f))}catch(e){}
+   if(s)return E(cut(s.replace(/\s+/g," ").trim(),300))}}catch(e){}
+  return _ov.apply(this,arguments)}}
 window.ftTitle=T;window.ftPrompt=prompt;
 function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).catch(()=>fb(txt));return Promise.resolve(fb(txt))}
 function fb(txt){let ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove()}
