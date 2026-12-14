@@ -2096,6 +2096,89 @@ F_AW_CONTENT.insert(_ix + 1, M('vp_offline_budget', 'Geleneksel Medya, Etkinlik 
 _aws = [x for x in SECTIONS if x['id'] == 'vp_aw_content'][0]
 _aws['guide']['criteria'] = _aws['guide']['criteria'] + ['Açık hava, etkinlik ve sponsorluk harcamaları yıllık bütçede yazılı mı ve dönemleri kampanya takvimiyle uyumlu mu?']
 
+# ---------- 2026-12-14: kampanya, indirim ve lansman takvimi (kullanıcı isteği) ----------
+# Doğrulanan (2026-12-14): Ticaret Bakanlığı duyurusu 02.09.2026 — Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği değişikliği
+# 1 Ağustos 2026'da yürürlüğe girdi: indirimden önceki fiyat = indirimli satışın başlangıcından önceki son 10 gün içinde uygulanan en düşük
+# fiyat (çabuk bozulan ürünlerde ve hizmetlerde indirimden bir önceki fiyat); şartlı satış reklamları da indirim hükümlerine tabi; ürünler,
+# başlangıç / bitiş tarihleri, stok bilgisi gösterilmeli. Google Ads dönemlik ayarlamalar (10369906): 1–7 günlük kısa etkinlikler için ideal,
+# 14 günü geçen dönemde aynı verim alınmayabilir; hedef ROAS / hedef EBM kullanan Arama, Alışveriş, Talep Yaratma, Görüntülü ve P-Max.
+# Merchant Center sale_price (6324471) ve sale_price_effective_date (6324460).
+SRC_PROMO_LAW = R('Ticaret Bakanlığı — İndirimli satış reklamları (02.09.2026)', 'https://ticaret.gov.tr/haberler/ticaret-bakanligi-tuketicilerin-ekonomik-menfaatlerinin-korunmasi-amaciyla-indirimli-satis-reklamlarina-yonelik-kapsamli-inceleme-ve-denetimlerini-kararlilikla-surduruyor',
+                  '1 Ağustos 2026\'dan beri indirimden önceki fiyat, indirimin başlangıcından önceki son 10 günün en düşük fiyatıdır; şartlı satış reklamları da kapsamda; ürünler, tarihler ve stok gösterilir.')
+SRC_SEASONADJ = R('Google Ads — Dönemlik ayarlamalar', 'https://support.google.com/google-ads/answer/10369906?hl=tr',
+                  '1–7 günlük kısa etkinlikler için idealdir; 14 günü geçen dönemde aynı verim alınmayabilir. Hedef ROAS / hedef EBM kullanan kampanyalarda.')
+SRC_SALEPRICE = R('Google Merchant Center — İndirimli fiyat ve geçerlilik tarihi', 'https://support.google.com/merchants/answer/6324460?hl=tr',
+                  'sale_price ve sale_price_effective_date ile indirim tarihleri ürün beslemesinde önceden tanımlanır.')
+PROMO_TYPES = [{'value': 'discount', 'label': 'İndirim'}, {'value': 'conditional', 'label': 'Şartlı kampanya (sepette, kuponla, al–öde)'},
+               {'value': 'gift', 'label': 'Ücretsiz kargo / hediye'}, {'value': 'launch', 'label': 'Yeni ürün / hizmet lansmanı'},
+               {'value': 'season', 'label': 'Sezon / özel gün kampanyası'}, {'value': 'price_up', 'label': 'Fiyat artışı'},
+               {'value': 'price_down', 'label': 'Kalıcı fiyat düşüşü'}]
+PROMO_CH = [{'value': 'blog', 'label': 'Blog'}, {'value': 'social', 'label': 'Sosyal medya'}, {'value': 'email', 'label': 'E-posta'},
+            {'value': 'google_ads', 'label': 'Google Ads'}, {'value': 'meta_ads', 'label': 'Meta Ads'}, {'value': 'other', 'label': 'Diğer'}]
+PROMO_ST = [{'value': 'planned', 'label': 'Planlandı'}, {'value': 'ready', 'label': 'Hazır'}, {'value': 'live', 'label': 'Yayında'},
+            {'value': 'done', 'label': 'Bitti'}, {'value': 'cancelled', 'label': 'İptal'}]
+F_PROMO = [
+ M('vp_promo_list', 'Kampanya Takvimi', 'Promotion Calendar', 'records',
+   'Yıl içindeki indirim dönemleri, şartlı kampanyalar, lansmanlar ve fiyat değişiklikleri. Ürün / hizmet adı Ürün ve Hizmet Öncelikleri\'ndekiyle aynı yazılırsa indirimli dönemin kâr marjı ve başa baş ROAS\'ı kendiliğinden hesaplanır; boş bırakılan hazırlık süresi için Standart Hazırlık Süresi kullanılır.',
+   'Yıl içinde indirim, kampanya, lansman ya da fiyat değişikliği planlanıyorsa.', 'Sezon sonu — İndirim — Hizmet A — 20–26 Kasım — %20 — Google, Meta, e-posta · Yeni paket — Lansman — 3 Mart.',
+   'Kampanya takvimi: {rows}.', [CAL, ROI, PLAN],
+   columns=[{'id': 'name', 'label': 'Kampanya', 'type': 'text', 'placeholder': 'ör. Sezon sonu indirimi'},
+            {'id': 'type', 'label': 'Tür', 'type': 'select', 'options': PROMO_TYPES},
+            {'id': 'product', 'label': 'Ürün / hizmet', 'type': 'text', 'placeholder': 'ör. Hizmet A ya da tümü'},
+            {'id': 'start', 'label': 'Başlangıç', 'type': 'date'},
+            {'id': 'end', 'label': 'Bitiş', 'type': 'date'},
+            {'id': 'discount', 'label': 'İndirim', 'type': 'number', 'unit': '%', 'min': 0, 'max': 100, 'decimals': 1},
+            {'id': 'channels', 'label': 'Kanallar', 'type': 'multiselect', 'options': PROMO_CH},
+            {'id': 'lead', 'label': 'Hazırlık', 'type': 'number', 'unit': 'gün', 'min': 0, 'max': 180},
+            {'id': 'status', 'label': 'Durum', 'type': 'select', 'options': PROMO_ST},
+            {'id': 'note', 'label': 'Not', 'type': 'text', 'placeholder': 'ör. Stok 300 adet, kupon kodu'}],
+   layout='cards', summaryCols=['type', 'start', 'discount', 'status'], addLabel='Kampanya ekle'),
+ M('vp_promo_lead', 'Standart Hazırlık Süresi', 'Standard Lead Time', 'number',
+   'Bir kampanyanın içeriği, kreatifi, açılış sayfası, e-postası ve reklam kurulumu için başlangıçtan kaç gün önce işe başlanacağı. Kampanya satırında ayrı hazırlık süresi yazılırsa o geçerlidir.',
+   'Kampanya takvimi varsa.', '21 gün: 1 Kasım\'da başlayan kampanyanın hazırlığı 11 Ekim\'de başlar.',
+   'Kampanyaların standart hazırlık süresi {value}: içerik, kreatif, açılış sayfası, e-posta ve reklam kurulumu başlangıçtan bu kadar önce başlar.', [CAL, PLAN],
+   unit='gün', min=0, max=120, default=21),
+ M('vp_promo_rules', 'Kampanyaların Plana Yansıması', 'How Promotions Shape the Plan', 'multiselect',
+   'Kampanyaların kâr marjına, reklam hedeflerine, içerik takvimine ve mevzuata nasıl yansıyacağını belirler.',
+   'Kampanya takvimi varsa.', 'İndirimli dönemde başa baş ROAS yeniden hesaplanır, kısa kampanyada dönemlik ayarlama, indirim reklamı son 10 günün en düşük fiyatıyla.',
+   'Kampanyalar plana şöyle yansır: {labels}.', [ROI, PLAN, REG],
+   [O('margin', 'İndirimli dönemde başa baş ROAS yeniden hesaplanır (önerilen)', 'İndirim kâr marjını düşürür; aynı ROAS hedefi zarar ettirebilir.', 'İndirimli kampanya varsa.', 'Marj %40, indirim %20 → indirimli marj %25, başa baş ROAS 2,5 → 4.',
+      'İndirimli dönemde kâr marjı (marj − indirim) ÷ (1 − indirim) ile yeniden hesaplanır ve kampanyanın başa baş ROAS\'ı 1 ÷ indirimli marj olur; indirim marjdan büyük ya da eşitse kampanya zararına satıştır ve yalnız bilinçli bir kararla (stok eritme, müşteri kazanımı) yapılır, gerekçesi yazılır.'),
+    O('target_adjust', 'Reklam hedefi kampanya dönemine göre ayarlanır (önerilen)', 'Kısa kampanyada dönemlik ayarlama, uzun kampanyada geçici hedef.', 'Google ya da Meta reklamı varsa.', '3 günlük kampanya → dönemlik ayarlama; 4 haftalık sezon → geçici hedef ROAS.',
+      'Google Ads\'te 1–7 günlük kampanyalarda dönemlik ayarlama (beklenen dönüşüm oranı değişimi) kullanılır; 14 günü geçen kampanyada dönemlik ayarlama yerine hedef ROAS / hedef EBM geçici olarak değiştirilir ve kampanya bitince eski hedefe dönülür. Meta\'da büyük bütçe değişikliği öğrenmeyi yeniden başlatabileceği için bütçe kampanyadan birkaç gün önce kademeli artırılır. Her değişiklik Bütçe Kaydırma Kaydı\'na ya da Plan Sürümleri\'ne yazılır.'),
+    O('lead_time', 'Hazırlık takvimi içerik ve reklam planına girer (önerilen)', 'Hazırlık işleri kampanyadan geriye doğru planlanır.', 'Her kampanyada.', '21 gün önce brief, 14 gün önce kreatif, 7 gün önce sayfa ve e-posta, 2 iş günü önce reklam kurulumu.',
+      'Her kampanya için hazırlık işleri başlangıçtan geriye doğru planlanır: brief ve teklif metni, kreatif, açılış sayfası, e-posta ve sosyal içerik; reklamlar incelemeye pay bırakmak için başlangıçtan en az 2 iş günü önce kurulup zamanlanır. Hazırlık işleri icerik-plani.md ve haftalık reklam takviminde ayrı satırdır.'),
+    O('price_law', 'İndirim reklamı mevzuata uygun (önerilen)', 'İndirimden önceki fiyat, ürünler, tarihler ve stok.', 'İndirim ya da şartlı kampanya varsa.', '“%20 indirim” → önceki fiyat son 10 günün en düşük fiyatı, 20–26 Kasım, stokla sınırlı.',
+      'İndirim reklamında indirimden önceki fiyat, indirimli satışın başlangıcından önceki son 10 gün içinde uygulanan en düşük fiyattır (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği, 1 Ağustos 2026\'dan beri; çabuk bozulan ürünlerde ve hizmetlerde indirimden bir önceki fiyat); indirimin kapsadığı ürünler, başlangıç ve bitiş tarihleri ve stok sınırı açıkça yazılır; sepette, kuponla ya da al–öde gibi şartlı kampanyalar da aynı kurallara uyar; fiyat geçmişi ispat için saklanır. Metinler yayından önce hukuk birimine gösterilir.'),
+    O('stock', 'Stok ve kapasite kontrolü', 'Talep artışı karşılanabiliyor mu?', 'Stoklu ürün ya da sınırlı kapasite varsa.', 'Stok biterse reklam durur, sayfaya “tükendi” yazılır.',
+      'Kampanya ürününün stoğu ya da hizmet kapasitesi beklenen talebe göre önceden kontrol edilir; stok biterse reklam aynı gün durdurulur ve sayfada belirtilir.'),
+    O('feed', 'Fiyat beslemesi ve sayfa aynı anda güncellenir', 'Site, ürün beslemesi, yapısal veri ve pazar yerleri.', 'Ürün beslemesi ya da pazar yeri varsa.', 'Merchant Center\'da sale_price ve sale_price_effective_date önceden.',
+      'İndirimli fiyat sitede, yapısal veride, Google Merchant Center beslemesinde (sale_price ve sale_price_effective_date ile tarihleri önceden tanımlanarak), Meta kataloğunda ve pazar yerlerinde aynı anda başlar ve biter; reklam metnindeki fiyat sayfadakiyle aynıdır.'),
+    O('no_overlap', 'Aynı ürüne çakışan kampanya yok', 'İki indirim üst üste binmez.', 'Birden çok kampanya varsa.', 'Sezon indirimi ile kupon aynı hafta aynı üründe değil.',
+      'Aynı ürün / hizmete aynı tarihlerde iki kampanya planlanmaz; zorunluysa birleşik indirim oranı marj hesabına yazılır.'),
+    O('launch', 'Lansman sırası', 'Duyuru, lansman günü, sonrası.', 'Lansman varsa.', 'Önce bekleme listesi, lansman günü e-posta + sosyal + reklam, sonra 4 hafta yeniden pazarlama.',
+      'Lansmanlarda önce duyuru içeriği ve bekleme listesi, lansman günü e-posta, sosyal medya ve reklam birlikte, sonra 4 hafta yeniden pazarlama planlanır; yeni ürünün dönüşüm geçmişi olmadığı için ilk haftalarda hedef ROAS / EBM yerine dönüşüm sayısı ya da değeri en üst düzeye çıkarılır, hedef veri birikince eklenir.'),
+    O('price_change', 'Fiyat değişikliği plana yansır', 'Fiyat artışı ya da kalıcı düşüş.', 'Yıl içinde fiyat değişecekse.', 'Nisan\'da %15 artış → ortalama sipariş tutarı ve başa baş ROAS güncellenir.',
+      'Fiyat artışı ya da kalıcı fiyat düşüşü tarihinden itibaren Dönüşüm Değeri\'ndeki ortalama tutar ve başa baş ROAS güncellenir; fiyat artışından önce mevcut müşterilere ve sayfada duyuru yapılır.'),
+    O('post_review', 'Kampanya sonrası değerlendirme (önerilen)', 'Satış, marj, ROAS ve kampanya sonrası düşüş.', 'Her kampanyada.', 'Kampanya sonrası 2 hafta satış normalin %15 altında → öne çekilen talep.',
+      'Her kampanya bitince satış, ortalama sepet, gerçekleşen marj, ROAS ve kampanyadan sonraki 2 haftadaki satış düşüşü (öne çekilen talep) raporlanır; sonuç kampanya satırının notuna ve sonraki yılın planına yazılır.')],
+   recommend=[{'field': 'vp_channels', 'map': {'google_ads': ['margin', 'target_adjust', 'lead_time', 'price_law', 'post_review'], 'meta_ads': ['margin', 'target_adjust', 'lead_time', 'price_law', 'post_review'], 'blog': ['lead_time', 'post_review'], 'social': ['lead_time', 'post_review'], 'email': ['lead_time', 'price_law', 'post_review']}}]),
+]
+PROMO_SECTION = {'id': 'vp_promos', 'name': 'Kampanya, İndirim ve Lansman Takvimi', 'en': 'Promotion, Discount & Launch Calendar', 'icon': '%',
+  'desc': 'Yıl içindeki indirim dönemleri, şartlı kampanyalar, lansmanlar ve fiyat değişiklikleri; kâr marjına, reklam hedeflerine, hazırlık takvimine ve mevzuata yansıması',
+  'guide': {'purpose': 'Mevsimsellik talebin ne zaman arttığını söyler; kampanya takvimi işletmenin o dönemde ne teklif edeceğini söyler. İndirim kâr marjını düşürdüğü için aynı reklam hedefi zarar ettirebilir; kampanya içerik ve reklam planına hazırlık süresiyle girmezse kreatif ve sayfa geç kalır.',
+            'criteria': ['Yıl içindeki indirim, lansman ve fiyat değişikliği tarihleri yazılı mı?',
+                         'İndirimli dönemin kâr marjı ve başa baş ROAS\'ı hesaplandı mı; zararına satış bilinçli mi?',
+                         'Hazırlık işleri (kreatif, sayfa, e-posta, reklam kurulumu) kampanyadan geriye doğru planlandı mı?',
+                         'İndirim reklamındaki önceki fiyat son 10 günün en düşük fiyatı mı; tarihler ve stok yazılı mı?'],
+            'pitfalls': ['İndirimli dönemde normal dönemin ROAS hedefini korumak.',
+                         'Kampanyadan bir gün önce kreatif ve açılış sayfası hazırlamak.',
+                         'Uzun (14 günü geçen) kampanyalarda dönemlik ayarlamaya güvenmek.',
+                         'Kampanyadan önce fiyatı yükseltip yüksek indirim göstermek.'],
+            'resources': [SRC_PROMO_LAW, SRC_SEASONADJ, SRC_SALEPRICE]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_products'][0]
+SECTIONS.insert(_k + 1, PROMO_SECTION)
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
@@ -2105,6 +2188,7 @@ FIELDS.update({'vp_other_ch': F_OTHER, 'vp_realloc': F_REALLOC})
 FIELDS.update({'vp_lift': F_LIFT, 'vp_lp': F_LP})
 FIELDS.update({'vp_governance': F_GOV})
 FIELDS.update({'vp_products': F_PROD})
+FIELDS.update({'vp_promos': F_PROMO})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',
