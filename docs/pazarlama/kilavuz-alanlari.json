@@ -13260,6 +13260,139 @@
      "ruleDetail": "Advantage+ yerleşimlerde Threads akışı da seçili gelebileceği için her yeni reklam setinde Elle yerleşim seçilir ve Threads akışı kaldırılır; yayından önce yerleşim listesi kontrol edilir."
     }
    ]
+  },
+  {
+   "id": "mk_gads_troas",
+   "section": "mk_gads",
+   "after": "mk_gads_bidding",
+   "label": "Hedef ROAS",
+   "en": "Target ROAS",
+   "type": "number",
+   "unit": "%",
+   "min": 1,
+   "max": 10000,
+   "decimals": 0,
+   "explanation": "Hedef ROAS stratejisinde Google'a girilecek reklam harcamasının getirisi: dönüşüm değeri ÷ reklam maliyeti × 100 (ör. %400 = 1 TL harcamaya 4 TL değer). 13. Yıllık İçerik & Reklam Planı'ndaki yıllık ROAS hedefi ve başa baş ROAS bu kararla karşılaştırılır.",
+   "rule": "Google Ads hedef ROAS: {value}. Hedef son 30 günün gerçekleşen ROAS'ına yakın başlatılır, başa baş ROAS'ın (1 / brüt kâr marjı) altına konmaz; düşürmek hacmi, yükseltmek verimliliği artırır ve her değişiklikten sonra 1–2 dönüşüm döngüsü beklenir.",
+   "scenario": "Teklif Stratejisi “Hedef ROAS” seçildiyse.",
+   "example": "%400 — 1 TL reklam harcamasına 4 TL dönüşüm değeri.",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+    "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+   ],
+   "showIf": [
+    {
+     "field": "mk_ads_channels",
+     "in": [
+      "google"
+     ]
+    },
+    {
+     "field": "mk_gads_bidding",
+     "in": [
+      "troas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mk_meta_bidding",
+   "section": "mk_meta",
+   "after": "mk_meta_form",
+   "label": "Teklif Stratejisi",
+   "en": "Bid Strategy",
+   "type": "select",
+   "explanation": "Meta'nın açık artırmada nasıl teklif vereceğini belirler. Değer optimizasyonlu stratejiler (En yüksek değer, ROAS hedefi) satın alma değeri ölçen piksel ve değer optimizasyonu uygunluğu ister.",
+   "rule": "Meta Ads teklif stratejisi: {label}.",
+   "scenario": "Meta reklamı açılırken.",
+   "example": "Satış kampanyasında ROAS hedefi 3,00.",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+    "poz:pazarlama:growth_conversion/cro-ve-deney-yonetimi-muduru"
+   ],
+   "showIf": [
+    {
+     "field": "mk_ads_channels",
+     "in": [
+      "meta"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "value": "highest_volume",
+     "label": "En yüksek hacim (Highest volume) (önerilen)",
+     "explanation": "Bütçeyle olabildiğince çok sonuç (lead, satın alma) almaya çalışır; maliyet kontrolü yoktur.",
+     "scenario": "Yeni hesaplar ve sonuç sayısının öncelikli olduğu kampanyalar.",
+     "example": "Günlük 500 TL ile en çok form doldurulması.",
+     "ruleDetail": "Kampanya bütçeyle en yüksek sonuç sayısını hedefler; sonuç başına maliyet haftalık izlenir."
+    },
+    {
+     "value": "cost_goal",
+     "label": "Sonuç başına maliyet hedefi (Cost per result goal)",
+     "explanation": "Ortalama sonuç başına maliyeti girilen hedefin çevresinde tutmaya çalışır.",
+     "scenario": "Bir lead'in en çok ne kadara mal olabileceği biliniyorsa.",
+     "example": "Lead başına 150 TL hedef.",
+     "ruleDetail": "Hedef maliyet son dönemin gerçekleşen sonuç başına maliyetine yakın girilir; çok düşük hedef dağıtımı durdurabilir."
+    },
+    {
+     "value": "highest_value",
+     "label": "En yüksek değer (Highest value)",
+     "explanation": "Bütçenin tamamını harcayarak satın alma değerini en üst düzeye çıkarmaya çalışır; ROAS hedefi girilmez.",
+     "scenario": "Satın alma değeri ölçülen satış kampanyaları.",
+     "example": "Sepet tutarı yüksek alıcılara öncelik.",
+     "ruleDetail": "Piksel ve Conversions API satın alma değerini gönderir; kampanya satın alma değerine göre optimize edilir."
+    },
+    {
+     "value": "roas_goal",
+     "label": "ROAS hedefi (ROAS goal)",
+     "explanation": "Her teklif için en düşük reklam harcamasının getirisini hedefler; hedef oran olarak girilir (ör. 1,10 = 1 TL harcamaya en az 1,10 TL satış). Hedef yüksekse bütçe tam harcanmayabilir; öğrenme döneminde hedef tutmayabilir. Kampanya kurulduktan sonra başka stratejiye geçilemez.",
+     "scenario": "Satın alma değeri ölçülen ve en düşük getiri sınırı olan satış kampanyaları.",
+     "example": "ROAS hedefi 3,00.",
+     "ruleDetail": "Hedef benzer kampanyaların ortalama ROAS'ıyla başlatılır, başa baş ROAS'ın (1 / brüt kâr marjı) altına konmaz; hedef yüksekse dağıtım durabileceği için harcama haftalık izlenir. Bu strateji kampanya kurulduktan sonra değiştirilemediği için kurulumdan önce onaylanır."
+    },
+    {
+     "value": "bid_cap",
+     "label": "Teklif sınırı (Bid cap)",
+     "explanation": "Açık artırmadaki en yüksek teklifi sınırlar.",
+     "scenario": "Teklifini kendi hesaplayan deneyimli reklamverenler.",
+     "example": "Teklif sınırı 40 TL.",
+     "ruleDetail": "Teklif sınırı her açık artırmada en yüksek teklif olarak uygulanır; dağıtım düşerse sınır gözden geçirilir."
+    }
+   ]
+  },
+  {
+   "id": "mk_meta_roas",
+   "section": "mk_meta",
+   "after": "mk_meta_bidding",
+   "label": "ROAS Hedefi",
+   "en": "ROAS Goal",
+   "type": "number",
+   "min": 0.01,
+   "max": 100,
+   "decimals": 2,
+   "explanation": "ROAS hedefi stratejisinde Meta'ya girilecek en düşük reklam harcamasının getirisi, oran olarak (1,00 = başa baş; 1,10 = 1 TL harcamaya en az 1,10 TL satış). 13. menüdeki yıllık ROAS hedefi ve başa baş ROAS bu kararla karşılaştırılır.",
+   "rule": "Meta Ads ROAS hedefi: {value}. Hedef benzer kampanyaların ortalama ROAS'ıyla başlatılır, başa baş ROAS'ın (1 / brüt kâr marjı) altına konmaz; Meta bu hedefi garanti etmez ve hedef yüksekse bütçe tam harcanmayabilir.",
+   "scenario": "Teklif Stratejisi “ROAS hedefi” seçildiyse.",
+   "example": "3,00 — 1 TL harcamaya en az 3 TL satış.",
+   "agents": [
+    "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+    "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+   ],
+   "showIf": [
+    {
+     "field": "mk_ads_channels",
+     "in": [
+      "meta"
+     ]
+    },
+    {
+     "field": "mk_meta_bidding",
+     "in": [
+      "roas_goal"
+     ]
+    }
+   ]
   }
  ],
  "optionAdd": [
@@ -14187,6 +14320,28 @@
      "scenario": "Emlak ofisi, gayrimenkul danışmanlığı, inşaat firmasının satış ofisi, ilan portalı ya da satılık / kiralık taşınmaz tanıtan bir site kuruluyorsa.",
      "example": "Ofis sitesinin altbilgisinde yetki belgesi numarası yazar; her ilanda il, ilçe, mahalle, ada / parsel ve yetki belgesi numarası görünür; satılan dairenin ilanı üç gün içinde kalkar; danışman profillerinde mesleki yeterlilik seviyesine uygun unvan kullanılır.",
      "ruleDetail": "Taşınmaz Ticareti Hakkında Yönetmelik'e uyulur: taşınmaz ticareti yalnız yetki belgeli işletme tarafından yapılır (m. 5) ve yetki belgesi numarası ile işletme adı sitede ve ilanlarda görünür; hizmet, iş sahibiyle yazılı yetkilendirme sözleşmesine dayanır (m. 15); hizmet bedeli satışta satış bedelinin KDV hariç %4'ünü, kiralamada KDV hariç bir aylık kirayı aşamaz, sitede bedel bilgisi verilirse bu sınırı aşmaz (m. 20); ilanlarda yetkilendirme sözleşmesine aykırı bilgi yer almaz, taşınmaz satılınca, kiralanınca, satıştan vazgeçilince ya da sözleşme bitince ilan üç gün içinde kaldırılır ve sözleşmeler en az beş yıl saklanır (m. 14); sorumlu emlak danışmanında Seviye 5, emlak danışmanında Seviye 4 mesleki yeterlilik belgesi aranır (m. 10), danışman profillerindeki unvanlar buna göre yazılır; taşınmaz satış bedelinin bir kısmı ya da tamamı nakit, havale veya EFT ile ödeniyorsa Bakanlığın güvenli ödeme sistemi kullanılır (ek m. 1; 1/12/2026'ya kadarki satışlarda zorunlu değildir, Bakanlık bu tarihi üç aya kadar uzatabilir — güncel durum Bakanlıktan kontrol edilir) ve sitede bu sisteme aykırı ödeme yönlendirmesi yapılmaz; internet ilanlarındaki EİDS doğrulaması ve ilan kuralları için İlan Portalı ve EİDS Doğrulaması ile Emlak ve Taşıt İlanı Mevzuatı kararları uygulanır; tapu ve kimlik bilgileri KVKK'ya uygun ve en az veriyle işlenir; mevzuat yılda bir hukuk birimiyle gözden geçirilir."
+    }
+   ]
+  },
+  {
+   "field": "mk_gads_bidding",
+   "after": "tcpa",
+   "options": [
+    {
+     "value": "max_value",
+     "label": "Dönüşüm değerini en üst düzeye çıkar",
+     "explanation": "Google bütçenin tamamını harcayarak toplam dönüşüm değerini (satış tutarı ya da lead değeri) artırmaya çalışır; hedef ROAS girilmez. Dönüşümlere değer gönderilmesi şarttır.",
+     "scenario": "Dönüşümlere değer gönderilen (e-ticaret satış tutarı ya da lead başına değer), bütçesi sabit ve önce toplam değeri artırmak isteyen hesaplar; değere göre teklif için Google son 30 günde en az 15 dönüşüm önerir.",
+     "example": "Bir e-ticaret sitesi satın alma dönüşümüyle sipariş tutarını gönderir; Google bütçeyi tutarı yüksek siparişlere yöneltir.",
+     "ruleDetail": "Dönüşümlere gerçek değer gönderilir (satışta sipariş tutarı, lead'de 13. menü › Dönüşüm Değeri'ndeki lead başına değer); değer göndermeden bu strateji seçilmez. Değerler en az 4 hafta ya da 1–2 dönüşüm döngüsü raporlandıktan sonra strateji açılır."
+    },
+    {
+     "value": "troas",
+     "label": "Hedef ROAS",
+     "explanation": "Google, belirlediğiniz reklam harcamasının getirisine (dönüşüm değeri ÷ maliyet × 100) yakın kalarak toplam dönüşüm değerini artırmaya çalışır. Haziran 2026'dan beri Google Ads'te “Hedef ROAS” adıyla görünür (eski adı “Dönüşüm değerini en üst düzeye çıkar + hedef ROAS”). Hedef yüksek tutulursa hacim düşer.",
+     "scenario": "Dönüşüm değeri ölçülen ve düzenli dönüşüm alan hesaplar; Google son 30 günde en az 15 dönüşüm önerir. Hedef yüzde olarak Hedef ROAS kararına girilir.",
+     "example": "Bir online mağaza son 30 günde 100 TL harcamaya 450 TL satış alıyor; hedef ROAS %400 ile başlar.",
+     "ruleDetail": "Dönüşümlere gerçek değer gönderilir; hedef ROAS son 30 günün gerçekleşen ROAS'ına yakın başlatılır ve başa baş ROAS'ın (1 / brüt kâr marjı) altına konmaz; hedef küçük adımlarla değiştirilir, her değişiklikten sonra 1–2 dönüşüm döngüsü beklenir."
     }
    ]
   }

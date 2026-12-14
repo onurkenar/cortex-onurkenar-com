@@ -11,7 +11,7 @@ yes / no, showIf alan ve değerleri, ajan kimliklerinin pozisyon ajanı biçimi.
 import copy, hashlib, json, sys
 
 PH = {"select": "{label}", "multiselect": "{labels}", "boolean": "{booltext}", "text": "{value}",
-      "textarea": "{value}", "url": "{value}", "color": "{value}", "accounts": "{value}"}
+      "textarea": "{value}", "url": "{value}", "color": "{value}", "accounts": "{value}", "number": "{value}"}  # number: 2026-12-14
 hp, sp = sys.argv[1:3]
 # --sync id1,id2 (2026-11-15): DATA'da zaten olan bu alanları kaynaktaki tanımla değiştirir (yeri korunur).
 SYNC = set(sys.argv[sys.argv.index('--sync') + 1].split(',')) if '--sync' in sys.argv else set()

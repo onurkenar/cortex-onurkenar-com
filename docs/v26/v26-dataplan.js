@@ -179,7 +179,7 @@ function stage(k){
   return ul([has("vp_channels","blog")&&state.mk_blog_cadence?"Blog: "+lab("mk_blog_cadence",state.mk_blog_cadence)+" (Pazarlama kararı; aşma).":"",has("vp_channels","social")&&state.mk_social_cadence?"Sosyal medya: "+lab("mk_social_cadence",state.mk_social_cadence)+" (Pazarlama kararı; aşma).":"",R("vp_mix"),R("vp_new_vs_refresh"),R("vp_clusters"),R("vp_social_from_blog"),R("vp_seasonality"),has("vp_channels","email")?"E-posta: "+(state.mk_mail_freq?lab("mk_mail_freq",state.mk_mail_freq)+" (Pazarlama › Mailing kararı; aşma)":"gönderim sıklığı seçilmedi — kullanıcıya sor")+". "+R("vp_email"):"",(()=>{let L=load();return L?"Plan dönemi ("+L.wk+" hafta) için yayın sıklığından beklenen: "+loadTxt(L)+(L.roles.some(x=>x.k)?"; 8.13 kapasitesi: "+L.roles.filter(x=>x.k).map(x=>`${x.l} ${f1(x.k)} saat`).join(", ")+" — plan bunu aşmaz, aşıyorsa sayıyı düşür ve raporda belirt.":"; 8.13 İş Gücü kapasitesi tanımlıysa plan onu aşmaz."):"8.13 İş Gücü kapasitesi tanımlıysa haftalık iş yükü onu aşmaz; aşıyorsa sayıyı düşür ve raporda belirt."})(),"Konular firsatlar.json'daki puan sırasıyla ve mevsimselliğe göre haftalara yerleşir; her içerik bir fırsat kimliği (FR-…) taşır."])
   +`\n\nÇıktılar:\n- ${DIR()}icerik-plani.md: Aylık özet (Ay | Tema | Blog | Güncelleme | Sosyal | Öne çıkan fırsatlar) ve haftalık plan (ISO hafta | Tarih | Kanal | Başlık / konu | Hedef kelime | Fırsat | Huni).\n- ${DIR()}plan-icerik.json: {"bloglar":[…],"paylasimlar":[…]${has("vp_channels","email")?',"mailing":[…]':""}} — alanlar aşağıdaki biçimde. Bu dosya Cortex › Yıllık İçerik & Reklam Planı › Uygulama Promptları › “Plan JSON'unu içe aktar” ile 8.3 / 8.4${has("vp_channels","email")?" / 8.7":""} kayıtlarına aktarılır; haftalık ve aylık görünüm 8.5 Takvim'de oluşur.`+(J.length?"\n\n"+J.join("\n\n"):"")}
  if(k==="ads"){let g=has("vp_channels","google_ads"),m=has("vp_channels","meta_ads"),li=has("vp_channels","linkedin_ads"),tt=has("vp_channels","tiktok_ads"),objs=(FI.mk_meta_objectives&&FI.mk_meta_objectives.options||[]).map(o=>o.value+" ("+String(o.label).replace(/\s*\(önerilen\)/g,"")+")").join(", ");
-  return ul([R("vp_budget_split"),g?R("vp_search"):"",g?R("vp_g_comp"):"",g?R("vp_pmax"):"",m?R("vp_meta_comp"):"",m?R("vp_meta_cat"):"",m?R("vp_meta_refresh"):"",li?R("vp_li_plan"):"",tt?R("vp_tt_plan"):"",R("vp_rt_audiences"),R("vp_rt_rules"),
+  return ul([R("vp_budget_split"),g?R("mk_gads_bidding"):"",g?R("mk_gads_troas"):"",m?R("mk_meta_bidding"):"",m?R("mk_meta_roas"):"",g?R("vp_search"):"",g?R("vp_g_comp"):"",g?R("vp_pmax"):"",m?R("vp_meta_comp"):"",m?R("vp_meta_cat"):"",m?R("vp_meta_refresh"):"",li?R("vp_li_plan"):"",tt?R("vp_tt_plan"):"",R("vp_rt_audiences"),R("vp_rt_rules"),
    valTxt()?"Bütçe kampanyalar arasında beklenen değere göre dağıtılır (dönüşüm değerleri: "+valTxt()+"); reklam panellerine dönüşüm değeri gönderilir."+(beTxt()?" "+beTxt():""):"",
    (li||tt)?"LinkedIn ve TikTok kampanyaları plan-reklam.json'a yazılmaz; reklam-plani.md'de kampanya, kitle, reklam türü ve bütçe payı tablosu olarak verilir"+(li?" (LinkedIn kampanyaları 12. LinkedIn › Uygulama Promptu'yla kurulur)":"")+".":"",
    g&&arr("vp_rt_audiences").length?"Google yeniden pazarlama kampanyaları googleAds'te tur \"remarketing\" olarak yazılır.":"",
@@ -354,7 +354,7 @@ const isOn=id=>!!(FI[id]&&shown(FI[id])&&isset(FI[id]));
 const lst=id=>isOn(id)&&Array.isArray(state[id])?state[id]:[];
 function funnel(){return isOn("mk_funnel")&&MIXR[state.mk_funnel]?state.mk_funnel:null}
 function mixSync(){let f=FI.vp_mix;if(!f||!MIX0)return;let m=funnel();f.rows=m?MIXR[m].map(([id,label])=>({id,label})):MIX0}
-const VREL=[["vp_social_from_blog","mk_derive","Sosyal paylaşımların blogdan türetilmesi"],["vp_mix","mk_funnel","Huni modeli"],
+const VREL=[["vp_targets","mk_gads_troas","Yıllık ROAS hedefi ve Google Ads hedef ROAS"],["vp_targets","mk_meta_roas","Yıllık ROAS hedefi ve Meta ROAS hedefi"],["vp_values","mk_gads_troas","Başa baş ROAS (dönüşüm değeri ve kâr marjı)"],["vp_values","mk_meta_roas","Başa baş ROAS (dönüşüm değeri ve kâr marjı)"],["vp_social_from_blog","mk_derive","Sosyal paylaşımların blogdan türetilmesi"],["vp_mix","mk_funnel","Huni modeli"],
  ["vp_clusters","semantic_rules","Konu kümeleri"],["vp_clusters","mk_st_kw","Konu kümeleri (SEO aracıyla araştırma)"],
  ["vp_seasonality","mk_topic_sources","Gündem ve sezon içerikleri"],["vp_targets","ip_ms_goals","Sayısal hedefler"],
  ["vp_goals","mk_goals","Pazarlama hedefleri"],["vp_g_comp","mk_gads_brand","Rakip marka arama kampanyası"],
@@ -515,7 +515,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 const f0=n=>n==null||!isFinite(n)?"—":Number(n).toLocaleString("tr-TR",{maximumFractionDigits:1});
 function vals(){let f=FI.vp_values;if(!f||!on("vp_values"))return[];let V=obj(state.vp_values);
  return (f.rows||[]).filter(r=>has("vp_goals",r.id)).map(r=>{let x=obj(V[r.id]),a=num2(x.amount),c=num2(x.close),m=num2(x.margin);
-  return {id:r.id,l:String(r.label),a,c,m,cur:x.currency||"TL",v:a!=null&&c!=null?a*c/100:null,be:m?Math.round(1000/m)/10:null}})}
+  return {id:r.id,l:String(r.label),a,c,m,cur:x.currency||"TL",v:a!=null&&c!=null?a*c/100:null,be:m?100/m:null}})}
 function valTxt(){return vals().filter(x=>x.v!=null).map(x=>`${x.l} ≈ ${f0(x.v)} ${x.cur} (${f0(x.a)} × %${f0(x.c)})`).join("; ")}
 function beTxt(){let L=vals().filter(x=>x.be!=null);return L.length?"Başa baş ROAS (1 / brüt kâr marjı): "+L.map(x=>`${x.l} ${f0(x.be)}`).join(", ")+"; bunun altındaki ROAS brüt kârı karşılamaz.":""}
 const PM=[["org_clicks","organik tıklama","organikTiklama"],["org_conv","organik dönüşüm","organikDonusum"],["ad_spend","reklam harcaması","reklamHarcama"],["ad_conv","reklam dönüşümü","reklamDonusum"],["ad_value","reklam dönüşüm değeri","reklamDegeri"]];
@@ -584,5 +584,29 @@ function planDash(){if(!active())return "";let P=perfSum(),I=pst().items,ids=Obj
  if(ids.length)L.push(`<li>Fırsat Havuzu: ${ids.length} fırsat${gir?` · ${gir} sıralamaya girdi`:""}${U.length?` · ${op.length} açık güncelleme görevi${late.length?` (${late.length} gecikti)`:""}`:""}</li>`);
  let w=warns().concat(x6Warns()).filter(x=>x.k!=="Öneri").length;
  return `<div class="ovBox vpAwDash vpPlanDash"><b class="k">YILLIK PLAN</b>${P?`<span class="vpAwL0">${E(P.first)} – ${E(P.last)} · ${P.n} ay kayıtlı</span>`:""}<ul class="vpAwL">${L.join("")}</ul>${w?`<span class="vpAwW">${w} uyarı</span>`:""}<button type="button" class="lk" onclick="goToField('vp_results','vp_perf')">Performans tablosu →</button>${ids.length?`<button type="button" class="lk" onclick="goToField('vp_pool','vp_pool')">Fırsat Havuzu →</button>`:""}</div>`}
-window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,awWarns,mixSync,awStage,awPeriodImp,awTrackImp,evImp,awDash,x6Warns,vals,valTxt,beTxt,perfImp,perfSum,perfTxt,planDash,updSet,rel:id=>(VR[id]||[]).map(x=>x[0])};
+/* ---------- Hedef ROAS (2026-12-14): Pazarlama › Google Ads › Teklif Stratejisi (Dönüşüm değerini en üst düzeye çıkar, Hedef ROAS)
+   + Hedef ROAS (mk_gads_troas, %), Meta Ads › Teklif Stratejisi (mk_meta_bidding) + ROAS Hedefi (mk_meta_roas, oran).
+   13.1 yıllık ROAS hedefi (vp_targets.target.roas, oran) kararın altında ipucu ve “hedefe eşitle”; başa baş ROAS (vp_values) altı uyarı. */
+const roasT=()=>FI.vp_targets&&on("vp_targets")?cell("vp_targets","target","roas"):null;
+const roasBE=()=>{let b=vals().filter(x=>x.be!=null).map(x=>x.be);return b.length?Math.max(...b):null};
+const ROASF={mk_gads_troas:{k:100,fmt:n=>"%"+f0(n*100),p:"Google Ads"},mk_meta_roas:{k:1,fmt:n=>f0(n),p:"Meta"}};
+function roasHint(id){let c=ROASF[id],t=roasT(),be=roasBE();if(!c||(t==null&&be==null))return "";let cur=num2(state[id]),L=[];
+ if(t!=null)L.push(`13. menüdeki yıllık ROAS hedefi ${f0(t)} → ${c.p} için <b>${c.fmt(t)}</b>`);if(be!=null)L.push(`başa baş ROAS ${c.fmt(be)}`);
+ return `<div class="vpRoasHint"><p>${L.join(" · ")}.</p>${t!=null&&(cur==null||Math.abs(cur-t*c.k)>1e-6)?`<button type="button" class="linkBtn" data-v26="view" onclick="vpRoasUse('${id}')">Yıllık hedefe eşitle →</button>`:""}</div>`}
+function roasDeco(root){(root||document).querySelectorAll('.field[data-field-id="mk_gads_troas"],.field[data-field-id="mk_meta_roas"]').forEach(el=>{el.querySelectorAll(":scope .vpRoasHint").forEach(x=>x.remove());let h=roasHint(el.dataset.fieldId);if(!h)return;
+ let w=document.createElement("div");w.innerHTML=h;let n=w.firstChild,r=el.querySelector(".vpRel")||el.querySelector(".fnBox");if(r&&r.parentNode)r.parentNode.insertBefore(n,r);else el.appendChild(n)})}
+{const _rf2=renderFields;renderFields=function(){let r=_rf2.apply(this,arguments);try{roasDeco(document)}catch(e){}return r};
+ const _rfd2=refreshField;refreshField=function(id){let r=_rfd2.apply(this,arguments);try{let el=document.querySelector('.field[data-field-id="'+id+'"]');if(el)roasDeco(el.parentNode)}catch(e){}return r}}
+window.vpRoasUse=id=>{if(!requireProject())return;let c=ROASF[id],t=roasT();if(!c||t==null)return;state[id]=Math.round(t*c.k*100)/100;if(typeof faAuto==="function")faAuto(id);save();renderRules();renderProgress();if(typeof refreshField==="function")refreshField(id)};
+function roasWarns(){let W=[],t="Hedef ROAS",gv=on("mk_gads_bidding")&&["max_value","troas"].includes(state.mk_gads_bidding),mv=on("mk_meta_bidding")&&["highest_value","roas_goal"].includes(state.mk_meta_bidding);
+ if(gv&&!(Array.isArray(state.mk_conversions)&&state.mk_conversions.includes("purchase"))&&!vals().some(x=>x.v!=null))W.push({id:"mk_gads_bidding",k:"Öneri",t,m:"Değere göre teklif seçildi ama dönüşümlere değer gönderildiği görünmüyor: Dönüşüm Olayları'nda satın alma yok ve 13. menüde Dönüşüm Değeri girilmedi. Lead dönüşümlerine lead başına değer verin."});
+ if(mv&&on("mk_meta_objectives")&&!(Array.isArray(state.mk_meta_objectives)&&(state.mk_meta_objectives.includes("website")||state.mk_meta_objectives.includes("catalog"))))W.push({id:"mk_meta_bidding",flag:"mk_meta_objectives",k:"Uyumsuzluk",t,m:"Meta'da değer optimizasyonlu teklif (En yüksek değer / ROAS hedefi) satın alma değerine göre optimize eden satış kampanyası ister; Kampanya Amaçları'nda web sitesi dönüşümü ya da katalog yok."});
+ let be=roasBE(),tr=on("mk_gads_troas")?num2(state.mk_gads_troas):null,mr=on("mk_meta_roas")?num2(state.mk_meta_roas):null,ty=roasT();
+ if(be!=null&&tr!=null&&tr/100<be)W.push({id:"mk_gads_troas",flag:"vp_values",k:"Uyumsuzluk",t,m:`Google Ads hedef ROAS'ı (%${f0(tr)}) başa baş ROAS'ın (%${f0(be*100)}) altında: hedef tutsa da reklam brüt kârı karşılamaz.`});
+ if(be!=null&&mr!=null&&mr<be)W.push({id:"mk_meta_roas",flag:"vp_values",k:"Uyumsuzluk",t,m:`Meta ROAS hedefi (${f0(mr)}) başa baş ROAS'ın (${f0(be)}) altında: hedef tutsa da reklam brüt kârı karşılamaz.`});
+ if(ty!=null&&tr!=null&&Math.abs(tr/100-ty)>1e-6)W.push({id:"mk_gads_troas",flag:"vp_targets",k:"Öneri",t,m:`Google Ads hedef ROAS'ı (%${f0(tr)}) 13. menüdeki yıllık ROAS hedefinden (%${f0(ty*100)}) farklı.`});
+ if(ty!=null&&mr!=null&&Math.abs(mr-ty)>1e-6)W.push({id:"mk_meta_roas",flag:"vp_targets",k:"Öneri",t,m:`Meta ROAS hedefi (${f0(mr)}) 13. menüdeki yıllık ROAS hedefinden (${f0(ty)}) farklı.`});
+ return W}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(roasWarns);
+window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,awWarns,mixSync,awStage,awPeriodImp,awTrackImp,evImp,awDash,x6Warns,vals,valTxt,beTxt,perfImp,perfSum,perfTxt,planDash,updSet,roasWarns,roasHint,rel:id=>(VR[id]||[]).map(x=>x[0])};
 })();
