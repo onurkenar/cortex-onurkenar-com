@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="cortex-build" content=""><title>Web Project Configurator v26.54</title>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="cortex-build" content=""><title>Web Project Configurator v26.55</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17191d;background:#fff}button,input,textarea{font:inherit}
 body{padding-left:310px;padding-top:76px}
@@ -16150,9 +16150,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       gerekçeli kararla doldurmalı"): Claude'dan bu maddenin seçeneklerinden en uygununu seçmesini (tipe göre: tek / çoklu seçim,
       Evet / Hayır, sayı, tablo, metin, içerik), her seçimi bağlı kararlara dayanarak gerekçelendirmesini, verilmemiş bağlı kararlar
       için de gerekçeli öneri yapmasını ve yanıtı "Seçim · Gerekçe · Ek açıklama · Oluşacak kural" başlıklarıyla vermesini ister.
-      Ardından bağlam: madde açıklaması, proje özeti, bağlı kararlar ve ortak bilgiler (menü numarası + şu anki değer), seçenek
-      listesi (≤ 24 seçenekte açıklamalı), Cortex'in kararlara göre önerisi, şu anki değer. Tek karar görünümünde açık, diğerlerinde
-      kapalı başlar; "Kopyala" kutu kapalıyken de çalışır.
+      Kısa sürüm (aynı gün, kullanıcı isteği: "promptları kısa yaz"): tek talimat paragrafı + satır satır bağlam — Proje (ad · tür ·
+      iş modeli · sektör · coğrafya), Bağlı kararlar (ilk 6, "numara ad = değer"), Ortak bilgi (ilk 3), Seçenekler (yalnız adlar, * önerilen),
+      satır / sütun / kutular, Cortex önerisi, Şu an, Mevcut ek açıklama (kararın notu, referanslar çözülmüş). Kutu sorumlu ajanın hemen
+      altında, kural kutusundan önce durur (uzun kuralda ekranın altında kalmasın). Tek karar görünümünde açık, diğerlerinde kapalı başlar;
+      "Kopyala" kutu kapalıyken de çalışır.
    Yalnız görünüm: kural, Claude promptu, kayıt ve dışa aktarma değişmez. Düğmeler data-v26="view" (kilitliyken de çalışır, seçim yapmaz).
    Kaynak docs/v26/v26-fieldtools.{js,css} → docs/v26/karar_araclari_ekle.py. Test kancaları: window.ftTitle(id), window.ftPrompt(id). */
 (function(){
@@ -16181,40 +16183,36 @@ const optsOf=f=>{try{return typeof opts==="function"?opts(f):(f.options||[])}cat
 function recVals(f){let out=[];[].concat(f.recommend||[]).forEach(m=>{let src=FI[m&&m.field];if(!src||!vis(src))return;let sv=state[m.field];
  (Array.isArray(sv)?sv:[sv]).forEach(k=>{((m.map||{})[k]||[]).forEach(x=>{if(!out.includes(x))out.push(x)})})});
  let O=optsOf(f);return out.map(x=>{let o=O.find(o=>o.value===x);return o?clean(o.label):(f.type==="boolean"?(x===true?"Evet":x===false?"Hayır":""):"")}).filter(Boolean)}
-/* Seçenek listesi: kısa listede açıklamalı, uzun listede yalnız ad */
-function optLines(f){let O=optsOf(f);if(!O.length)return [];let long=O.length>24;
- return O.map(o=>{let d=long?"":cut(String(oDesc(o)||o.scenario||"").replace(/\s+/g," ").trim(),110);
-  return `- ${clean(o.label)}${/\(önerilen\)/.test(o.label||"")?" [önerilen]":""}${o.exclusive?" [tek başına seçilir]":""}${d?` — ${d}`:""}`})}
-function how(f){let t=f.type,n=optsOf(f).length;
- if(t==="select")return {act:"aşağıdaki seçeneklerden bu projeye en uygun olanı seç",out:"Seçim: <tek seçenek adı>"};
- if(t==="multiselect")return {act:"aşağıdaki seçeneklerden bu projeye uygun olanları seç (gerekmeyenleri bilerek dışarıda bırak)",out:"Seçim: <seçenek adları, virgülle>"};
- if(t==="boolean")return {act:"bu maddenin bu projede Evet mi Hayır mı olması gerektiğine karar ver",out:"Seçim: Evet / Hayır"};
- if(t==="number")return {act:`bu madde için bu projeye uygun sayıyı belirle${f.unit?` (birim: ${f.unit})`:""}${f.min!=null||f.max!=null?` — izin verilen aralık ${f.min!=null?f.min:"…"}–${f.max!=null?f.max:"…"}`:""}${f.default!=null?`, Cortex'in önerisi ${f.default}`:""}`,out:"Değer: <sayı>"};
- if(t==="matrix")return {act:f.cols?"tablonun her satırı için sütunlardaki değerleri belirle":"tablonun her satırı için en uygun seçeneği belirle",out:"Tablo: <satır: değer> satır satır"};
- if(t==="records"||t==="accounts"||t==="hours"||t==="palette"||t==="panels")return {act:"bu maddeye girilecek içeriği bu proje için hazırla (bilmediğin gerçek veriyi uydurma, yerine <doldurulacak> yaz)",out:"İçerik: <satır satır, Cortex'e girileceği biçimde>"};
- if(t==="color")return {act:"bu madde için marka ve kullanıma uygun rengi öner",out:"Değer: <#RRGGBB>"};
- if(t==="font")return {act:"bu madde için uygun yazı tipini öner (Türkçe karakter desteği şart)",out:"Değer: <yazı tipi adı>"};
- if(t==="url")return {act:"bu maddeye girilecek adresi belirle (bilmiyorsan uydurma, nasıl bulunacağını yaz)",out:"Değer: <adres>"};
- return {act:`bu maddeye yazılacak metni bu proje için hazırla${f.words?` (yaklaşık ${f.words} kelime)`:""}`,out:"Metin: <alana yapıştırılacak metin>"}}
-function ctxLine(id){let g=FI[id];if(!g)return "";let v=valTxt(g);return `- ${T(id)}: ${v||(vis(g)?"henüz karar verilmedi":"şu an görünmüyor (koşulu kapalı)")}`}
-function prompt(id){let f=FI[id];if(!f)return "";let t=`“${T(id)}”`,h=how(f),v=valTxt(f),D=deps(f),R=refs(f).slice(0,6),rec=recVals(f),out=[];
- let s=sec(f),where=[(typeof AREA_LB!=="undefined"&&AREA_LB[area(f)])||"",s&&s.name].filter(Boolean).join(" › ");
- out.push(`Cortex'teki ${t} maddesi${where?` (${where})`:""} için ${h.act}; her seçimin ya da yazdığın her ifadenin nedenini, aşağıdaki proje bilgilerine ve bağlı kararlara dayanarak açıkla.`+
-  ` Bağlı kararlardan henüz verilmemiş olan varsa onun için de gerekçeli bir öneri yap; ${v?"mevcut kararı değerlendir, değişmesi gerekiyorsa nedeniyle söyle, ":""}emin olamadığın noktayı bana soru olarak sor.`+
-  ` Yanıtı şu başlıklarla ver: ${h.out} · Gerekçe (her seçim için bir cümle) · Ek açıklama (Cortex'teki “Ek açıklama” kutusuna yapıştırılacak 1–3 cümle) · Oluşacak kural (Claude Code'un uygulayacağı tek cümlelik kural).`);
- let P=["project_name","project_type","business_model","sector","operating_region","project_summary"].filter(k=>FI[k]&&k!==id&&has(FI[k]));
- let L=[];if(f.explanation)L.push(`Madde açıklaması: ${cut(String(f.explanation).replace(/\s+/g," "),280)}`);
- if(P.length)L.push("Proje:\n"+P.map(k=>`- ${FI[k].label}: ${valTxt(FI[k])}`).join("\n"));
- if(D.length)L.push("Bağlı kararlar:\n"+D.slice(0,8).map(ctxLine).join("\n")+(D.length>8?`\n- (ve ${D.length-8} bağlı karar daha)`:""));
- if(R.length)L.push("Bölümün kullandığı ortak bilgiler:\n"+R.map(ctxLine).join("\n"));
- let O=optLines(f);if(O.length)L.push(`Seçenekler (${O.length}):\n`+O.join("\n"));
- if(f.type==="matrix"){if(f.rows)L.push("Satırlar: "+f.rows.map(r=>r.label).join(", "));if(f.cols)L.push("Sütunlar: "+f.cols.map(c=>c.label+(c.unit?` (${c.unit})`:"")).join(", "))}
+function how(f){let t=f.type;
+ if(t==="select")return ["en uygun tek seçeneği seç","Seçim"];
+ if(t==="multiselect")return ["uygun seçenekleri seç, gereksizleri dışarıda bırak","Seçim"];
+ if(t==="boolean")return ["Evet mi Hayır mı olacağına karar ver","Seçim (Evet / Hayır)"];
+ if(t==="number")return [`uygun sayıyı belirle${f.unit?` (${f.unit})`:""}${f.min!=null||f.max!=null?`, aralık ${f.min!=null?f.min:"…"}–${f.max!=null?f.max:"…"}`:""}`,"Değer"];
+ if(t==="matrix")return ["tablonun her satırına uygun değeri ver","Tablo (satır: değer)"];
+ if(t==="records"||t==="accounts"||t==="hours"||t==="palette"||t==="panels")return ["girilecek içeriği hazırla; bilmediğin gerçek veriyi uydurma, <doldurulacak> yaz","İçerik"];
+ if(t==="color")return ["uygun rengi öner","Renk (#RRGGBB)"];
+ if(t==="font")return ["Türkçe destekli uygun yazı tipini öner","Yazı tipi"];
+ if(t==="url")return ["girilecek adresi belirle; bilmiyorsan uydurma","Adres"];
+ return [`alana yazılacak metni hazırla${f.words?` (~${f.words} kelime)`:""}`,"Metin"]}
+const sv=(g,n)=>{let v=valTxt(g);return v?cut(v,n||90):(vis(g)?"verilmedi":"koşulu kapalı")};
+function noteTxt(id){let n="";try{n=typeof fnGet==="function"?fnGet(id):((state.fieldNotes||{})[id]||"")}catch(e){}if(!n)return "";
+ try{n=typeof fnClean==="function"?fnClean(n):(typeof fnPlain==="function"?fnPlain(n):n)}catch(e){}
+ try{if(typeof xrefText==="function")n=xrefText(n)}catch(e){}return cut(String(n).replace(/\s+/g," ").trim(),240)}
+function prompt(id){let f=FI[id];if(!f)return "";let h=how(f),v=valTxt(f),D=deps(f),R=refs(f).slice(0,3),rec=recVals(f),L=[];
+ let s=sec(f);
+ L.push(`Cortex'teki “${T(id)}”${s?` (${s.name})`:""} maddesi için ${h[0]}; her kararın nedenini proje bilgilerine ve bağlı kararlara dayanarak kısaca yaz${D.length?", verilmemiş bağlı karar varsa onu da gerekçesiyle öner":""}${v?", mevcut değeri değerlendir":""}. Emin olmadığını sor. Yanıt: ${h[1]} · Gerekçe · Ek açıklama (1–2 cümle) · Kural (1 cümle).`);
+ let P=["project_name","project_type","business_model","sector","operating_region"].filter(k=>FI[k]&&k!==id&&has(FI[k])).map(k=>cut(valTxt(FI[k]),60));
+ if(P.length)L.push("Proje: "+P.join(" · "));
+ if(D.length)L.push("Bağlı: "+D.slice(0,6).map(k=>`${T(k)} = ${sv(FI[k])}`).join("; ")+(D.length>6?` (+${D.length-6})`:""));
+ if(R.length)L.push("Ortak bilgi: "+R.map(k=>`${T(k)} = ${sv(FI[k],60)}`).join("; "));
+ let O=optsOf(f);if(O.length)L.push("Seçenekler: "+O.map(o=>clean(o.label)+(/\(önerilen\)/.test(o.label||"")?"*":"")).join(", ")+(O.some(o=>/\(önerilen\)/.test(o.label||""))?" (* önerilen)":""));
+ if(f.type==="matrix"&&f.rows)L.push("Satırlar: "+f.rows.map(r=>r.label).join(", ")+(f.cols?" · Sütunlar: "+f.cols.map(c=>c.label).join(", "):""));
  if(Array.isArray(f.columns))L.push("Sütunlar: "+f.columns.map(c=>c.label).join(", "));
  if(Array.isArray(f.accounts))L.push("Kutular: "+f.accounts.map(a=>a.label).join(", "));
- if(f.placeholder&&!O.length)L.push(`Örnek biçim: ${cut(String(f.placeholder).replace(/\s+/g," "),200)}`);
- if(rec.length)L.push(`Cortex'in kararlarınıza göre önerisi: ${rec.join(", ")}`);
- L.push(`Şu anki değer: ${v||"henüz karar verilmedi"}`);
- return out.join("")+"\n\n"+L.join("\n\n")}
+ if(rec.length)L.push("Cortex önerisi: "+rec.join(", "));
+ L.push("Şu an: "+(v||"karar verilmedi"));
+ let n=noteTxt(id);if(n)L.push("Mevcut ek açıklama: "+n);
+ return L.join("\n")}
 window.ftTitle=T;window.ftPrompt=prompt;
 function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).catch(()=>fb(txt));return Promise.resolve(fb(txt))}
 function fb(txt){let ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove()}
@@ -16229,9 +16227,9 @@ function deco(){let fb=document.getElementById("fieldBox");if(!fb)return;let sin
   if(h){let b=h.querySelector(":scope>.ftCopy");if(!b){let ref=h.querySelector(":scope>.icWait,:scope>.rvChk,:scope>.wiBtn");if(ref)ref.insertAdjacentHTML("beforebegin",cpBtn(id));else h.insertAdjacentHTML("beforeend",cpBtn(id))}
    else{let tt="Başlığı kopyala: "+T(id);if(b.title!==tt){b.title=tt;b.setAttribute("aria-label",tt)}}}
   let p=el.querySelector(".ftPr");
-  if(!p){let as=el.querySelector(":scope>.v26Aside");if(as)as.insertAdjacentHTML("beforeend",prBox(id,single));
-   else{let ref=el.querySelector(":scope>.rule")||el.querySelector(":scope>.fAgents");if(ref)ref.insertAdjacentHTML("afterend",prBox(id,single));else el.insertAdjacentHTML("beforeend",prBox(id,single))}
-   p=el.querySelector(".ftPr")}
+  let as=el.querySelector(":scope>.v26Aside"),box=as||el,fa=box.querySelector(":scope>.fAgents"),ru=box.querySelector(":scope>.rule");
+  if(!p){if(fa)fa.insertAdjacentHTML("afterend",prBox(id,single));else if(ru)ru.insertAdjacentHTML("beforebegin",prBox(id,single));else box.insertAdjacentHTML("beforeend",prBox(id,single));p=el.querySelector(".ftPr")}
+  else if(fa&&p.parentElement===box&&p.previousElementSibling!==fa)fa.after(p);
   if(p){let t=p.querySelector(".ftPrT"),txt=prompt(id);if(t&&t.textContent!==txt)t.textContent=txt}})}
 let R=0;const later=()=>{if(!R)R=requestAnimationFrame(()=>{R=0;try{deco()}catch(e){console.error(e)}})};window.ftSync=()=>deco();
 ["renderProgress","renderRules","renderSideNav"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let r=o.apply(this,arguments);later();return r}});
