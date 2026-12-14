@@ -14466,6 +14466,7 @@ function issues(){let I=[],go=(id,t)=>{let f=FI[id];I.push(f?`${E(t)} <button ty
  if(!txt(state.mk_period_start))go("mk_period_start","Plan dönemi girilmedi (8.1).");
  if(!arr("vp_sources").length)go("vp_sources","Veri kaynağı seçilmedi.");
  VP.warns().filter(w=>w.k!=="Öneri").forEach(w=>go(w.id,w.m));
+ if(VP.ovWarns)VP.ovWarns().filter(w=>/^vp_/.test(w.id)).forEach(w=>go(w.id,w.m));
  if(has("vp_channels","blog")&&!state.mk_blog_cadence)go("mk_blog_cadence","Blog yayın sıklığı seçilmedi.");
  if(has("vp_channels","social")&&!state.mk_social_cadence)go("mk_social_cadence","Sosyal medya yayın sıklığı seçilmedi.");
  if(!site())go("domain_name","Canlı site adresi girilmedi.");
