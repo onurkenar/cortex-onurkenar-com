@@ -14598,7 +14598,8 @@ function poolCtx(){let I=pst().items,ids=psorted(I);if(!ids.length)return "";let
      info / brand / commercial / loyalty — model değişince girilen paylar korunur; model yoksa ticari / bilgi / marka)
    - vp_goals ← mk_goals önerisi (veri)
    - İlgili karar kutuları (.ktRel.vpRel, iki yönlü) ve uyarılar (GR_EXTRA): konu kümesi × SEO araçları, ROAS hedefi × 8.12,
-     rakip marka kampanyası × 3. Google Ads; mevsimsellik kuralına Pazarlama › Konu Kaynakları'yla uyum cümlesi.
+     rakip marka kampanyası × 3. Google Ads; B grubu (negatifler, rakip açığı, veri kaynakları, niyet, güncelleme, P-Max, Meta, plan
+     güncellemesi) yalnız bağlantı; mevsimsellik kuralına Pazarlama › Konu Kaynakları'yla uyum cümlesi.
    - Türetilen boolean kararda değer "Evet / Hayır" yazılır (ocDerivedBox sarmalanır; bütün boolean türetmeler için). */
 const MIX0=FI.vp_mix?FI.vp_mix.rows:null;
 const MIXR={fdk:[["info","F — Farkındalık (bilgi içerikleri)"],["brand","D — Değerlendirme (karşılaştırma ve güven)"],["commercial","K — Karar (ticari içerikler)"]],
@@ -14613,7 +14614,18 @@ const VREL=[["vp_social_from_blog","mk_derive","Sosyal paylaşımların blogdan 
  ["vp_clusters","semantic_rules","Konu kümeleri"],["vp_clusters","mk_st_kw","Konu kümeleri (SEO aracıyla araştırma)"],
  ["vp_seasonality","mk_topic_sources","Gündem ve sezon içerikleri"],["vp_targets","ip_ms_goals","Sayısal hedefler"],
  ["vp_goals","mk_goals","Pazarlama hedefleri"],["vp_g_comp","mk_gads_brand","Rakip marka arama kampanyası"],
- ["vp_brand_terms","mk_gads_brand","Marka sorguları ve marka kampanyası"]];
+ ["vp_brand_terms","mk_gads_brand","Marka sorguları ve marka kampanyası"],
+ /* B grubu — konu ortak, amaç farklı: yalnız bağlantı (kullanıcı isteği 2026-12-14 "B grubundaki kararlara da ilgili karar bağlantısı ekle") */
+ ["vp_search","mk_gads_brand","Negatif anahtar kelimeler"],["vp_search","gg_ads_settings","Hesap düzeyi negatif liste"],
+ ["vp_gap_methods","mk_st_comp","Rakiplerin en iyi sayfaları ve görünürlüğü"],["vp_gap_methods","au_rival_checks","Rakip içerik ve konu boşluğu"],
+ ["vp_gap_methods","mk_st_kw","Rakip kelime boşluğu"],["vp_gap_methods","mk_topic_sources","Rakip içerik boşluğu (konu kaynağı)"],
+ ["vp_sources","mk_st_tools","Kullanılan SEO araçları"],["vp_sources","au_access","Denetimde erişilebilen veri ve araçlar"],
+ ["vp_access","mk_st_mcp","Claude'un araç verisine erişimi (MCP / API)"],["vp_unit_budget","mk_st_mcp","MCP / API birim bütçesi"],
+ ["vp_intent_rules","mk_st_kw","Arama niyetine göre gruplama"],["vp_intent_rules","semantic_rules","Sayfa başına arama niyeti"],
+ ["vp_new_vs_refresh","mk_topic_sources","Eski yazıların güncellenmesi"],["vp_new_vs_refresh","semantic_rules","İçerik güncelliği gözden geçirmesi"],
+ ["vp_pmax","mk_gads_types","Maksimum Performans kampanya kuralı"],
+ ["vp_meta_cat","mk_meta_objectives","Katalog satışı kampanya amacı"],["vp_meta_comp","mk_meta_audience","Benzer kitle ve Advantage+ hedefleme"],
+ ["vp_review","mk_plan_period","Plan dönemi ve gözden geçirme"],["vp_review","mk_report_rhythm","Rapor ritmi"],["vp_review","mk_comp_refresh","Rakip analizinin güncellenmesi"]];
 const VR={};VREL.forEach(([a,b,t])=>{(VR[a]=VR[a]||[]).push([b,t]);(VR[b]=VR[b]||[]).push([a,t])});
 const where=f=>{let s=SI[f.section];return (AREA_LB[AREA(s)]||"Kararlar")+" › "+s.name};
 const fnum=id=>{try{return typeof window.fieldNum==="function"?(window.fieldNum(id)||""):""}catch(e){return""}};
