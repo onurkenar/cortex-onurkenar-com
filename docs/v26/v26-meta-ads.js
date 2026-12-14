@@ -8,7 +8,11 @@
    ip_meta_rival = {R-01: {rakip, platform, bicim, mesaj, cta, ilk, son, url, not}} (ayrıca showIf mk_meta_rival)
    Aktarım meta.{personalar, leadYeri, kitleAyarlari, onkosul, kampanyalar[{ad, amac, pay, sayfa, setler, setPay}], butce.dagilim /
    hedefLead, kreatifler[{kod, ad, birincil, baslik, aciklama, buton, gorsel}], ekPaneller (rakip reklam kaydı tablosu)} (KILAVUZ 18 ·
-   Meta Ads). Kaynak docs/v26/v26-meta-ads.{js,css} → docs/v26/meta_ads_ekle.py (docs/v26/v26-meta.js Pazarlama › Meta Servisleri modülüdür, ayrı) */
+   Meta Ads). Persona kartları bağlantısı (2026-12-14, kullanıcı isteği: "Persona kartlarını Meta Ads personalarıyla bağla"): Personalar
+   kutusunun altında Pazarlama › Hedef Kitle › Kitle Notları ve Persona Açıklaması kartlarının özeti (perMetaHtml: kartlardaki ve
+   burada olmayan personalar, kartlarda olmayanlar) ve "Persona kartlarından al" (data-perpull: kart başına "Ad | Tanım (yoksa
+   Sorun) | Ana mesaj"; aynı adlı satırın yalnız boş hücreleri doldurulur, olmayan persona eklenir, var olan satır silinmez).
+   Kaynak docs/v26/v26-meta-ads.{js,css} → docs/v26/meta_ads_ekle.py (docs/v26/v26-meta.js Pazarlama › Meta Servisleri modülüdür, ayrı) */
 (function(){
 const FB="ip_meta_base",FC="ip_meta_camps",FK="ip_meta_kr",FR="ip_meta_rival";
 if(!FI[FB]||!FI[FC]||!FI[FK]||!window.REC||!window.BL)return;
@@ -54,9 +58,18 @@ function leadSuggest(){let L=[],O=sv("mk_meta_objectives")||[],u=String(state.oc
  if(O.includes("website"))L.push(`Site formu (${u}) | Birincil | Formda aydınlatma metni bağlantısı ve ayrı, işaretsiz ticari ileti onayı; Lead olayı yalnız başarılı gönderimde.`);
  if(O.includes("instant_form"))L.push(`Anlık form (Instant Form) | ${O.includes("website")?"İkincil, test":"Birincil"} | Telefonda doldurması kolay; nitelik için ${(sv("mk_meta_form")||[]).includes("questions")?"özel sorular":"nitelendirme soruları"} ve ${(sv("mk_meta_form")||[]).includes("high_intent")?"yüksek niyet inceleme ekranı":"inceleme ekranı"} kullanılır.`);
  if(O.includes("messages"))L.push("WhatsApp / Messenger | Mesajlaşma | Mesaj alabilen numara ve yanıt sorumlusu belirlenmeden kampanya açılmaz.");return L.join("\n")}
+function perCards(){if(typeof window.perList!=="function"||!FI.mk_audience||!shown(FI.mk_audience))return null;
+ return window.perList().map((r,i)=>({ad:perClean(r.ad)||"Persona "+(i+1),tanim:perClean(r.tanim)||perClean(r.sorun),mesaj:perClean(r.mesaj)}))}
+function perMetaHtml(B){let C=perCards();if(!C)return"";let a=FI.mk_audience,go=`<button type="button" class="linkBtn" data-v26="view" onclick="goToField('${a.section}','mk_audience')">Persona kartlarına git →</button>`;
+ if(!C.length)return `<div class="maPer"><span>Pazarlama › Hedef Kitle › Kitle Notları ve Persona Açıklaması'nda henüz persona kartı yok.</span>${go}</div>`;
+ let M=lines(B.personalar).map(x=>cells(x)[0]).filter(Boolean),Mn=M.map(norm),Cn=C.map(x=>norm(x.ad)),miss=C.filter(x=>!Mn.includes(norm(x.ad))).map(x=>x.ad),extra=M.filter(x=>!Cn.includes(norm(x)));
+ return `<div class="maPer${miss.length?" maPerWarn":""}"><span>Persona kartları (Pazarlama › Hedef Kitle): <b>${E(C.map(x=>x.ad).join(", "))}</b>.${miss.length?` Burada olmayan: ${E(miss.join(", "))}.`:" Hepsi burada."}${extra.length?` Kartlarda olmayan: ${E(extra.join(", "))}.`:""}</span><button type="button" class="prAdd" data-perpull>Persona kartlarından al</button>${go}</div>`}
+function perPull(){let C=perCards()||[],B=st(FB),L=lines(B.personalar).map(cells);if(!C.length)return 0;let n=0;
+ C.forEach(c=>{let r=L.find(x=>norm(x[0]||"")===norm(c.ad));if(r){if(!r[1]&&c.tanim){r[1]=c.tanim;n++}if(!r[2]&&c.mesaj){while(r.length<2)r.push("");r[2]=c.mesaj;n++}}else{L.push([c.ad,c.tanim,c.mesaj]);n++}});
+ B.personalar=L.map(r=>{let x=r.slice();while(x.length&&!x[x.length-1])x.pop();return x.join(" | ")}).join("\n");if(!B.personalar)delete B.personalar;state[FB]=B;return n}
 function baseBox(f){let B=st(FB),P=opt("mk_meta_prereq"),ok=B.ok||{},k="b";
  let pr=P.length?`<div class="maOk">${P.map(([v,l])=>{let o=ok[v]||{};return `<div class="maOkR"><span>${E(l)}</span><select class="control" data-native data-f="${FB}" data-ok="${E(v)}" data-okp="d" aria-label="${E(l)} — durum">${DUR.map(d=>`<option${(o.d||"Yapılacak")===d?" selected":""}>${E(d)}</option>`).join("")}</select><input class="control" type="text" data-f="${FB}" data-ok="${E(v)}" data-okp="n" value="${E(o.n||"")}" placeholder="Not" aria-label="${E(l)} — not"></div>`}).join("")}</div>`:`<p class="prHint">Pazarlama › Meta Ads › Ön Koşullar seçilmemiş.</p>`;
- let a=inp(FB,k,"personalar","Personalar (her satıra: Persona | Tanım | Mesaj)","lines",B.personalar,"","KOBİ sahibi | 10–49 çalışan, süreçleri elle yürütür | “Tek rapor, 24 saatte dönüş”")+inp(FB,k,"kitle","Kitle ayarları (her satıra: Ayar | Değer)","lines",B.kitle,"","Konum | İstanbul + 40 km")+
+ let a=inp(FB,k,"personalar","Personalar (her satıra: Persona | Tanım | Mesaj)","lines",B.personalar,"","KOBİ sahibi | 10–49 çalışan, süreçleri elle yürütür | “Tek rapor, 24 saatte dönüş”")+perMetaHtml(B)+inp(FB,k,"kitle","Kitle ayarları (her satıra: Ayar | Değer)","lines",B.kitle,"","Konum | İstanbul + 40 km")+
   inp(FB,k,"leadYeri","Lead nerede toplanır? (her satıra: Yer | Rol | Not)","lines",B.leadYeri,"")+(B.leadYeri?"":`<div class="blAct"><button type="button" class="prAdd" data-lead>Kampanya amaçlarından öner</button></div>`);
  let open=P.filter(([v])=>!["Hazır","Gerekmez"].includes((ok[v]||{}).d||"Yapılacak")).length;
  return shell(f,"maBase",sec("Hedef kitle ve lead",a)+sec(`Yayın öncesi ön koşullar (${P.length} madde · ${open} açık)`,pr))}
@@ -160,6 +173,7 @@ document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest("
  if(!t.dataset.m)return;put(t.dataset.f,JSON.parse(t.dataset.r),t.dataset.m,t.value);let m=t.parentElement.querySelector(".prMeter"),p=t.dataset.m;if(m&&t.dataset.f===FK&&["birincil","baslik","aciklama"].includes(p)){let w=document.createElement("div");w.innerHTML=p==="birincil"?bmtr(t.value):mtr(t.value,p==="baslik"?40:30);m.replaceWith(w.firstChild)}},true);
 document.addEventListener("change",e=>{let t=e.target;if(t.closest&&t.closest(".maBox")&&t.matches("select[data-f]"))t.dispatchEvent(new Event("input",{bubbles:true}))},true);
 document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".maBox button");if(!b)return;if(!requireProject())return;let box=b.closest(".maBox"),fid=box.classList.contains("maCamp")?FC:box.classList.contains("maKr")?FK:box.classList.contains("maRv")?FR:FB,S=st(fid),k=JSON.parse(b.dataset.r||"null"),msg=m=>{let p=document.querySelector(`.${box.classList[2]} .maMsg`);if(p)p.textContent=m};
+ if(b.hasAttribute("data-perpull")){let n=perPull();commit(FB,FB,true);let m=document.querySelector(".maBase .maPer span");if(m&&!n)m.insertAdjacentText("beforeend"," Eklenecek ya da doldurulacak bilgi yok.");return}
  if(b.hasAttribute("data-lead")){let B=st(FB);B.leadYeri=leadSuggest();if(!B.leadYeri)delete B.leadYeri;state[FB]=B;commit(FB,FB,true)}
  else if(b.hasAttribute("data-cderive"))msg(cDerive());
  else if(b.hasAttribute("data-kprod"))msg(kProd());

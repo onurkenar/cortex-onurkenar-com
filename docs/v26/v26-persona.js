@@ -13,6 +13,9 @@
    kartların üstünde durum şeridi (.perCnt: karar, girilen persona sayısı, eksik / fazla, "Karara git"; karar yoksa girilen sayıya
    uyan seçeneği tek tıkla işaretleme), Persona Sayısı kararında kartlara bağlantı ve tanımlı persona adları (.perRelBox), kuralına
    "Kitle Notları'nda tanımlı personalar: …" cümlesi; sayı karara uymazsa iki kararda "Uyumsuzluk" (GR_EXTRA, çelişki sayacı).
+   Meta Ads bağlantısı (2026-12-14, kullanıcı isteği: "Persona kartlarını Meta Ads personalarıyla bağla"): 8.10 Meta Ads › Hedef
+   Kitle, Lead ve Ön Koşullar (ip_meta_base) görünürken kartların üstünde .perMeta notu (Meta Ads'teki personalar, kartlarda olup
+   orada olmayanlar, "Meta Ads personalarına git"); aktarma düğmesi Meta Ads tarafında (v26-meta-ads.js › perPull).
    Kaynak docs/v26/v26-persona.js → docs/v26/persona_ekle.py */
 const PER_F={mk_audience:1},PER_DRAFT={},
  PER_K=[["ad","Persona","Persona adı","input","Örn. Meşgul ebeveyn",["persona","ad","persona adi"]],
@@ -54,12 +57,16 @@ function perCntHtml(){let f=FI.mk_personas,n=perList().length,N=perNeed(),go=f?`
  if(!N){let fit=perFit(n);return `<div class="perCnt perCnt-none" aria-live="polite"><span>Persona Sayısı kararı verilmedi${n?` · kartlarda <b>${n}</b> persona tanımlı`:""}.</span>${fit?`<button type="button" class="perCntUse" data-v26="view" onclick="perUseFit()">“${E(perOptLab(fit))}” olarak işaretle</button>`:""}${go}</div>`}
  let g=perGap(n,N),st=!n?`henüz persona tanımlanmadı — ${N[0]===N[1]?"bir":"en az "+N[0]} persona kartı doldurun`:g==="less"?`${N[0]-n} persona daha ekleyin`:g==="more"?`karardaki üst sınırı (${N[1]}) aşıyor — kararı “${E(perOptLab(perFit(n)))}” yapın ya da personaları birleştirin`:"karara uygun";
  return `<div class="perCnt perCnt-${!n||g?"warn":"ok"}" aria-live="polite"><span>Persona Sayısı: <b>${E(perOptLab(state.mk_personas))}</b> · kartlarda <b>${n}</b> persona tanımlı — ${st}.</span>${go}</div>`}
+function perMetaNote(){let f=FI.ip_meta_base;if(!f||!shown(f))return"";let B=state.ip_meta_base&&typeof state.ip_meta_base==="object"?state.ip_meta_base:{},
+  M=String(B.personalar||"").split(/\r?\n/).map(x=>x.split("|")[0].trim()).filter(Boolean),Mn=M.map(norm),C=perList().map((r,i)=>perClean(r.ad)||"Persona "+(i+1)),miss=C.filter(x=>!Mn.includes(norm(x))),n=typeof window.fieldNum==="function"?window.fieldNum("ip_meta_base")||"":"";
+ return `<div class="perCnt perMeta${C.length&&miss.length?" perCnt-warn":" perCnt-none"}"><span>${n?E(n)+" ":""}Meta Ads personaları: ${M.length?`<b>${E(M.join(", "))}</b>.`:"henüz yok."}${C.length&&miss.length?` Meta Ads'te olmayan: ${E(miss.join(", "))} — orada “Persona kartlarından al” ile aktarın.`:""}</span><button type="button" class="linkBtn" data-v26="view" onclick="goToField('${f.section}','ip_meta_base')">Meta Ads personalarına git →</button></div>`}
 function perUseFit(){let fit=perFit(perList().length);if(!fit||!requireProject())return;setv("mk_personas",fit)}
 function perRelHtml(){let a=FI.mk_audience;if(!a||!shown(a))return"";let L=perList(),n=L.length,N=perNeed(),g=perGap(n,N),nm=L.map((r,i)=>perClean(r.ad)||"Persona "+(i+1));
  return `<div class="perRelBox${g?" perRel-warn":""}"><b>Persona kartları</b> <span>${n?`Kitle Notları ve Persona Açıklaması'nda <b>${n}</b> persona tanımlı: ${E(nm.join(", "))}.`:"Kitle Notları ve Persona Açıklaması'nda henüz persona tanımlanmadı."}${g==="less"?` Karara göre ${N[0]-n} persona eksik.`:g==="more"?` Karardaki üst sınırı (${N[1]}) aşıyor.`:""}</span> <button type="button" class="linkBtn" data-v26="view" onclick="goToField('${a.section}','mk_audience')">Persona kartlarına git →</button></div>`}
 function perDeco(root){(root||document).querySelectorAll('.field[data-field-id="mk_personas"]').forEach(el=>{el.querySelectorAll(":scope .perRelBox").forEach(x=>x.remove());let h=perRelHtml();if(!h)return;
   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild,o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
- document.querySelectorAll(".perBox .perCnt").forEach(x=>{let h=perCntHtml(),w=document.createElement("div");w.innerHTML=h;if(w.firstElementChild)x.replaceWith(w.firstElementChild);else x.remove()})}
+ document.querySelectorAll(".perBox .perMeta").forEach(x=>{let w=document.createElement("div");w.innerHTML=perMetaNote();if(w.firstElementChild)x.replaceWith(w.firstElementChild);else x.remove()});
+ document.querySelectorAll(".perBox .perCnt:not(.perMeta)").forEach(x=>{let h=perCntHtml(),w=document.createElement("div");w.innerHTML=h;if(w.firstElementChild)x.replaceWith(w.firstElementChild);else x.remove()})}
 {const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);try{perDeco(document)}catch(e){}return r};
  const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_personas"||id==="mk_audience")perDeco(document)}catch(e){}return r};
  const _sv=setv;setv=function(id){if(id==="mk_personas"){let d=PER_DRAFT.mk_audience;if(d&&perSer(d)===String(state.mk_audience||"").trim())delete PER_DRAFT.mk_audience}
@@ -74,7 +81,7 @@ function perCard(f,r,i){let n=i+1,q=E(JSON.stringify(f.id));
   PER_K.map(k=>{let a=`class="control perIn" data-k="${k[0]}" aria-label="Persona ${n}: ${E(k[2])}" placeholder="${E(k[4])}" oninput="perIn(${q},this)"`;
    return `<label class="perCell perC-${k[0]}"><span class="perL">${E(k[2])}</span>${k[3]==="input"?`<input type="text" autocomplete="off" ${a} value="${E(r[k[0]]||"")}">`:`<textarea rows="2" ${a}>${E(r[k[0]]||"")}</textarea>`}</label>`}).join("")+`</div></div>`}
 function perInput(f){let d=perData(f),q=E(JSON.stringify(f.id));
- return `<div class="perBox">${perCntHtml()}<label class="perGen"><span class="perL">Genel kitle notları (isteğe bağlı)</span><textarea class="control perG" rows="2" placeholder="Tek bir personaya ait olmayan notlar" oninput="perIn(${q},this)">${E(d.g||"")}</textarea></label><div class="perList">${d.L.map((r,i)=>perCard(f,r,i)).join("")}</div><button type="button" class="perAddBtn" onclick="perNew(${q})">+ Persona ekle</button></div>`}
+ return `<div class="perBox">${perCntHtml()}${perMetaNote()}<label class="perGen"><span class="perL">Genel kitle notları (isteğe bağlı)</span><textarea class="control perG" rows="2" placeholder="Tek bir personaya ait olmayan notlar" oninput="perIn(${q},this)">${E(d.g||"")}</textarea></label><div class="perList">${d.L.map((r,i)=>perCard(f,r,i)).join("")}</div><button type="button" class="perAddBtn" onclick="perNew(${q})">+ Persona ekle</button></div>`}
 function perBoxEl(id){return document.querySelector('.field[data-field-id="'+id+'"] .perBox')}
 function perRead(b){return {g:b.querySelector(".perG").value,L:[...b.querySelectorAll(".perCard")].map(c=>{let r=perEmpty();c.querySelectorAll(".perIn").forEach(x=>r[x.dataset.k]=x.value);return r})}}
 function perRule(f){let el=document.querySelector('.field[data-field-id="'+f.id+'"]');if(!el)return;let rb=el.querySelector(".rule"),r=rule(f);

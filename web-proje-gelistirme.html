@@ -4203,6 +4203,12 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 [data-theme="dark"] .maPrev{background:#242526;color:#e4e6eb;border-color:#3e4042}[data-theme="dark"] .maFt{background:#3a3b3c}[data-theme="dark"] .maBtn{background:#4e4f50}[data-theme="dark"] .maPH small,[data-theme="dark"] .maFt small,[data-theme="dark"] .maMore{color:#b0b3b8}
 [data-theme="dark"] .maImg{background:repeating-linear-gradient(45deg,#2f3031,#2f3031 10px,#36373a 10px,#36373a 20px);color:#c8ccd1}[data-theme="dark"] .maBad{color:#ff8a80}
 @media (max-width:640px){.maOkR{grid-template-columns:1fr 120px}.maOkR input{grid-column:1/-1}}
+/* persona kartları bağlantısı (2026-12-14) */
+.maPer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:-2px 0 12px;padding:10px 12px;border:1px solid #cfe3d3;border-radius:10px;background:#f1f8f2;font-size:13.5px;line-height:1.45}
+.maPer span{flex:1 1 260px}
+.maPerWarn{border-color:#f0d49b;background:#fff8e8}
+[data-theme="dark"] .maPer{background:rgba(52,168,83,.12);border-color:rgba(52,168,83,.4)}
+[data-theme="dark"] .maPerWarn{background:rgba(242,153,0,.12);border-color:rgba(242,153,0,.45)}
 </style>
 <style id="v26-svc">/* Ürün / Hizmet Listesi satır düzenleyicisi (2026-11-15). Yerleşim alanın genişliğine göre (container query): ≥ 560 px tek satır +
    sütun başlıkları, daha dar tek sütun + kutu etiketleri. Referanslar düzenleyicisiyle (v26-refs) aynı görünüm.
@@ -6568,6 +6574,9 @@ function ocTutorMig(st){let e=st.oc_eduplatforms;if(!e||typeof e!=="object")retu
    kartların üstünde durum şeridi (.perCnt: karar, girilen persona sayısı, eksik / fazla, "Karara git"; karar yoksa girilen sayıya
    uyan seçeneği tek tıkla işaretleme), Persona Sayısı kararında kartlara bağlantı ve tanımlı persona adları (.perRelBox), kuralına
    "Kitle Notları'nda tanımlı personalar: …" cümlesi; sayı karara uymazsa iki kararda "Uyumsuzluk" (GR_EXTRA, çelişki sayacı).
+   Meta Ads bağlantısı (2026-12-14, kullanıcı isteği: "Persona kartlarını Meta Ads personalarıyla bağla"): 8.10 Meta Ads › Hedef
+   Kitle, Lead ve Ön Koşullar (ip_meta_base) görünürken kartların üstünde .perMeta notu (Meta Ads'teki personalar, kartlarda olup
+   orada olmayanlar, "Meta Ads personalarına git"); aktarma düğmesi Meta Ads tarafında (v26-meta-ads.js › perPull).
    Kaynak docs/v26/v26-persona.js → docs/v26/persona_ekle.py */
 const PER_F={mk_audience:1},PER_DRAFT={},
  PER_K=[["ad","Persona","Persona adı","input","Örn. Meşgul ebeveyn",["persona","ad","persona adi"]],
@@ -6609,12 +6618,16 @@ function perCntHtml(){let f=FI.mk_personas,n=perList().length,N=perNeed(),go=f?`
  if(!N){let fit=perFit(n);return `<div class="perCnt perCnt-none" aria-live="polite"><span>Persona Sayısı kararı verilmedi${n?` · kartlarda <b>${n}</b> persona tanımlı`:""}.</span>${fit?`<button type="button" class="perCntUse" data-v26="view" onclick="perUseFit()">“${E(perOptLab(fit))}” olarak işaretle</button>`:""}${go}</div>`}
  let g=perGap(n,N),st=!n?`henüz persona tanımlanmadı — ${N[0]===N[1]?"bir":"en az "+N[0]} persona kartı doldurun`:g==="less"?`${N[0]-n} persona daha ekleyin`:g==="more"?`karardaki üst sınırı (${N[1]}) aşıyor — kararı “${E(perOptLab(perFit(n)))}” yapın ya da personaları birleştirin`:"karara uygun";
  return `<div class="perCnt perCnt-${!n||g?"warn":"ok"}" aria-live="polite"><span>Persona Sayısı: <b>${E(perOptLab(state.mk_personas))}</b> · kartlarda <b>${n}</b> persona tanımlı — ${st}.</span>${go}</div>`}
+function perMetaNote(){let f=FI.ip_meta_base;if(!f||!shown(f))return"";let B=state.ip_meta_base&&typeof state.ip_meta_base==="object"?state.ip_meta_base:{},
+  M=String(B.personalar||"").split(/\r?\n/).map(x=>x.split("|")[0].trim()).filter(Boolean),Mn=M.map(norm),C=perList().map((r,i)=>perClean(r.ad)||"Persona "+(i+1)),miss=C.filter(x=>!Mn.includes(norm(x))),n=typeof window.fieldNum==="function"?window.fieldNum("ip_meta_base")||"":"";
+ return `<div class="perCnt perMeta${C.length&&miss.length?" perCnt-warn":" perCnt-none"}"><span>${n?E(n)+" ":""}Meta Ads personaları: ${M.length?`<b>${E(M.join(", "))}</b>.`:"henüz yok."}${C.length&&miss.length?` Meta Ads'te olmayan: ${E(miss.join(", "))} — orada “Persona kartlarından al” ile aktarın.`:""}</span><button type="button" class="linkBtn" data-v26="view" onclick="goToField('${f.section}','ip_meta_base')">Meta Ads personalarına git →</button></div>`}
 function perUseFit(){let fit=perFit(perList().length);if(!fit||!requireProject())return;setv("mk_personas",fit)}
 function perRelHtml(){let a=FI.mk_audience;if(!a||!shown(a))return"";let L=perList(),n=L.length,N=perNeed(),g=perGap(n,N),nm=L.map((r,i)=>perClean(r.ad)||"Persona "+(i+1));
  return `<div class="perRelBox${g?" perRel-warn":""}"><b>Persona kartları</b> <span>${n?`Kitle Notları ve Persona Açıklaması'nda <b>${n}</b> persona tanımlı: ${E(nm.join(", "))}.`:"Kitle Notları ve Persona Açıklaması'nda henüz persona tanımlanmadı."}${g==="less"?` Karara göre ${N[0]-n} persona eksik.`:g==="more"?` Karardaki üst sınırı (${N[1]}) aşıyor.`:""}</span> <button type="button" class="linkBtn" data-v26="view" onclick="goToField('${a.section}','mk_audience')">Persona kartlarına git →</button></div>`}
 function perDeco(root){(root||document).querySelectorAll('.field[data-field-id="mk_personas"]').forEach(el=>{el.querySelectorAll(":scope .perRelBox").forEach(x=>x.remove());let h=perRelHtml();if(!h)return;
   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild,o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
- document.querySelectorAll(".perBox .perCnt").forEach(x=>{let h=perCntHtml(),w=document.createElement("div");w.innerHTML=h;if(w.firstElementChild)x.replaceWith(w.firstElementChild);else x.remove()})}
+ document.querySelectorAll(".perBox .perMeta").forEach(x=>{let w=document.createElement("div");w.innerHTML=perMetaNote();if(w.firstElementChild)x.replaceWith(w.firstElementChild);else x.remove()});
+ document.querySelectorAll(".perBox .perCnt:not(.perMeta)").forEach(x=>{let h=perCntHtml(),w=document.createElement("div");w.innerHTML=h;if(w.firstElementChild)x.replaceWith(w.firstElementChild);else x.remove()})}
 {const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);try{perDeco(document)}catch(e){}return r};
  const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_personas"||id==="mk_audience")perDeco(document)}catch(e){}return r};
  const _sv=setv;setv=function(id){if(id==="mk_personas"){let d=PER_DRAFT.mk_audience;if(d&&perSer(d)===String(state.mk_audience||"").trim())delete PER_DRAFT.mk_audience}
@@ -6629,7 +6642,7 @@ function perCard(f,r,i){let n=i+1,q=E(JSON.stringify(f.id));
   PER_K.map(k=>{let a=`class="control perIn" data-k="${k[0]}" aria-label="Persona ${n}: ${E(k[2])}" placeholder="${E(k[4])}" oninput="perIn(${q},this)"`;
    return `<label class="perCell perC-${k[0]}"><span class="perL">${E(k[2])}</span>${k[3]==="input"?`<input type="text" autocomplete="off" ${a} value="${E(r[k[0]]||"")}">`:`<textarea rows="2" ${a}>${E(r[k[0]]||"")}</textarea>`}</label>`}).join("")+`</div></div>`}
 function perInput(f){let d=perData(f),q=E(JSON.stringify(f.id));
- return `<div class="perBox">${perCntHtml()}<label class="perGen"><span class="perL">Genel kitle notları (isteğe bağlı)</span><textarea class="control perG" rows="2" placeholder="Tek bir personaya ait olmayan notlar" oninput="perIn(${q},this)">${E(d.g||"")}</textarea></label><div class="perList">${d.L.map((r,i)=>perCard(f,r,i)).join("")}</div><button type="button" class="perAddBtn" onclick="perNew(${q})">+ Persona ekle</button></div>`}
+ return `<div class="perBox">${perCntHtml()}${perMetaNote()}<label class="perGen"><span class="perL">Genel kitle notları (isteğe bağlı)</span><textarea class="control perG" rows="2" placeholder="Tek bir personaya ait olmayan notlar" oninput="perIn(${q},this)">${E(d.g||"")}</textarea></label><div class="perList">${d.L.map((r,i)=>perCard(f,r,i)).join("")}</div><button type="button" class="perAddBtn" onclick="perNew(${q})">+ Persona ekle</button></div>`}
 function perBoxEl(id){return document.querySelector('.field[data-field-id="'+id+'"] .perBox')}
 function perRead(b){return {g:b.querySelector(".perG").value,L:[...b.querySelectorAll(".perCard")].map(c=>{let r=perEmpty();c.querySelectorAll(".perIn").forEach(x=>r[x.dataset.k]=x.value);return r})}}
 function perRule(f){let el=document.querySelector('.field[data-field-id="'+f.id+'"]');if(!el)return;let rb=el.querySelector(".rule"),r=rule(f);
@@ -11044,7 +11057,11 @@ window.gaDerive=derive;window.GA={store,sorted,suggest};
    ip_meta_rival = {R-01: {rakip, platform, bicim, mesaj, cta, ilk, son, url, not}} (ayrıca showIf mk_meta_rival)
    Aktarım meta.{personalar, leadYeri, kitleAyarlari, onkosul, kampanyalar[{ad, amac, pay, sayfa, setler, setPay}], butce.dagilim /
    hedefLead, kreatifler[{kod, ad, birincil, baslik, aciklama, buton, gorsel}], ekPaneller (rakip reklam kaydı tablosu)} (KILAVUZ 18 ·
-   Meta Ads). Kaynak docs/v26/v26-meta-ads.{js,css} → docs/v26/meta_ads_ekle.py (docs/v26/v26-meta.js Pazarlama › Meta Servisleri modülüdür, ayrı) */
+   Meta Ads). Persona kartları bağlantısı (2026-12-14, kullanıcı isteği: "Persona kartlarını Meta Ads personalarıyla bağla"): Personalar
+   kutusunun altında Pazarlama › Hedef Kitle › Kitle Notları ve Persona Açıklaması kartlarının özeti (perMetaHtml: kartlardaki ve
+   burada olmayan personalar, kartlarda olmayanlar) ve "Persona kartlarından al" (data-perpull: kart başına "Ad | Tanım (yoksa
+   Sorun) | Ana mesaj"; aynı adlı satırın yalnız boş hücreleri doldurulur, olmayan persona eklenir, var olan satır silinmez).
+   Kaynak docs/v26/v26-meta-ads.{js,css} → docs/v26/meta_ads_ekle.py (docs/v26/v26-meta.js Pazarlama › Meta Servisleri modülüdür, ayrı) */
 (function(){
 const FB="ip_meta_base",FC="ip_meta_camps",FK="ip_meta_kr",FR="ip_meta_rival";
 if(!FI[FB]||!FI[FC]||!FI[FK]||!window.REC||!window.BL)return;
@@ -11090,9 +11107,18 @@ function leadSuggest(){let L=[],O=sv("mk_meta_objectives")||[],u=String(state.oc
  if(O.includes("website"))L.push(`Site formu (${u}) | Birincil | Formda aydınlatma metni bağlantısı ve ayrı, işaretsiz ticari ileti onayı; Lead olayı yalnız başarılı gönderimde.`);
  if(O.includes("instant_form"))L.push(`Anlık form (Instant Form) | ${O.includes("website")?"İkincil, test":"Birincil"} | Telefonda doldurması kolay; nitelik için ${(sv("mk_meta_form")||[]).includes("questions")?"özel sorular":"nitelendirme soruları"} ve ${(sv("mk_meta_form")||[]).includes("high_intent")?"yüksek niyet inceleme ekranı":"inceleme ekranı"} kullanılır.`);
  if(O.includes("messages"))L.push("WhatsApp / Messenger | Mesajlaşma | Mesaj alabilen numara ve yanıt sorumlusu belirlenmeden kampanya açılmaz.");return L.join("\n")}
+function perCards(){if(typeof window.perList!=="function"||!FI.mk_audience||!shown(FI.mk_audience))return null;
+ return window.perList().map((r,i)=>({ad:perClean(r.ad)||"Persona "+(i+1),tanim:perClean(r.tanim)||perClean(r.sorun),mesaj:perClean(r.mesaj)}))}
+function perMetaHtml(B){let C=perCards();if(!C)return"";let a=FI.mk_audience,go=`<button type="button" class="linkBtn" data-v26="view" onclick="goToField('${a.section}','mk_audience')">Persona kartlarına git →</button>`;
+ if(!C.length)return `<div class="maPer"><span>Pazarlama › Hedef Kitle › Kitle Notları ve Persona Açıklaması'nda henüz persona kartı yok.</span>${go}</div>`;
+ let M=lines(B.personalar).map(x=>cells(x)[0]).filter(Boolean),Mn=M.map(norm),Cn=C.map(x=>norm(x.ad)),miss=C.filter(x=>!Mn.includes(norm(x.ad))).map(x=>x.ad),extra=M.filter(x=>!Cn.includes(norm(x)));
+ return `<div class="maPer${miss.length?" maPerWarn":""}"><span>Persona kartları (Pazarlama › Hedef Kitle): <b>${E(C.map(x=>x.ad).join(", "))}</b>.${miss.length?` Burada olmayan: ${E(miss.join(", "))}.`:" Hepsi burada."}${extra.length?` Kartlarda olmayan: ${E(extra.join(", "))}.`:""}</span><button type="button" class="prAdd" data-perpull>Persona kartlarından al</button>${go}</div>`}
+function perPull(){let C=perCards()||[],B=st(FB),L=lines(B.personalar).map(cells);if(!C.length)return 0;let n=0;
+ C.forEach(c=>{let r=L.find(x=>norm(x[0]||"")===norm(c.ad));if(r){if(!r[1]&&c.tanim){r[1]=c.tanim;n++}if(!r[2]&&c.mesaj){while(r.length<2)r.push("");r[2]=c.mesaj;n++}}else{L.push([c.ad,c.tanim,c.mesaj]);n++}});
+ B.personalar=L.map(r=>{let x=r.slice();while(x.length&&!x[x.length-1])x.pop();return x.join(" | ")}).join("\n");if(!B.personalar)delete B.personalar;state[FB]=B;return n}
 function baseBox(f){let B=st(FB),P=opt("mk_meta_prereq"),ok=B.ok||{},k="b";
  let pr=P.length?`<div class="maOk">${P.map(([v,l])=>{let o=ok[v]||{};return `<div class="maOkR"><span>${E(l)}</span><select class="control" data-native data-f="${FB}" data-ok="${E(v)}" data-okp="d" aria-label="${E(l)} — durum">${DUR.map(d=>`<option${(o.d||"Yapılacak")===d?" selected":""}>${E(d)}</option>`).join("")}</select><input class="control" type="text" data-f="${FB}" data-ok="${E(v)}" data-okp="n" value="${E(o.n||"")}" placeholder="Not" aria-label="${E(l)} — not"></div>`}).join("")}</div>`:`<p class="prHint">Pazarlama › Meta Ads › Ön Koşullar seçilmemiş.</p>`;
- let a=inp(FB,k,"personalar","Personalar (her satıra: Persona | Tanım | Mesaj)","lines",B.personalar,"","KOBİ sahibi | 10–49 çalışan, süreçleri elle yürütür | “Tek rapor, 24 saatte dönüş”")+inp(FB,k,"kitle","Kitle ayarları (her satıra: Ayar | Değer)","lines",B.kitle,"","Konum | İstanbul + 40 km")+
+ let a=inp(FB,k,"personalar","Personalar (her satıra: Persona | Tanım | Mesaj)","lines",B.personalar,"","KOBİ sahibi | 10–49 çalışan, süreçleri elle yürütür | “Tek rapor, 24 saatte dönüş”")+perMetaHtml(B)+inp(FB,k,"kitle","Kitle ayarları (her satıra: Ayar | Değer)","lines",B.kitle,"","Konum | İstanbul + 40 km")+
   inp(FB,k,"leadYeri","Lead nerede toplanır? (her satıra: Yer | Rol | Not)","lines",B.leadYeri,"")+(B.leadYeri?"":`<div class="blAct"><button type="button" class="prAdd" data-lead>Kampanya amaçlarından öner</button></div>`);
  let open=P.filter(([v])=>!["Hazır","Gerekmez"].includes((ok[v]||{}).d||"Yapılacak")).length;
  return shell(f,"maBase",sec("Hedef kitle ve lead",a)+sec(`Yayın öncesi ön koşullar (${P.length} madde · ${open} açık)`,pr))}
@@ -11196,6 +11222,7 @@ document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest("
  if(!t.dataset.m)return;put(t.dataset.f,JSON.parse(t.dataset.r),t.dataset.m,t.value);let m=t.parentElement.querySelector(".prMeter"),p=t.dataset.m;if(m&&t.dataset.f===FK&&["birincil","baslik","aciklama"].includes(p)){let w=document.createElement("div");w.innerHTML=p==="birincil"?bmtr(t.value):mtr(t.value,p==="baslik"?40:30);m.replaceWith(w.firstChild)}},true);
 document.addEventListener("change",e=>{let t=e.target;if(t.closest&&t.closest(".maBox")&&t.matches("select[data-f]"))t.dispatchEvent(new Event("input",{bubbles:true}))},true);
 document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".maBox button");if(!b)return;if(!requireProject())return;let box=b.closest(".maBox"),fid=box.classList.contains("maCamp")?FC:box.classList.contains("maKr")?FK:box.classList.contains("maRv")?FR:FB,S=st(fid),k=JSON.parse(b.dataset.r||"null"),msg=m=>{let p=document.querySelector(`.${box.classList[2]} .maMsg`);if(p)p.textContent=m};
+ if(b.hasAttribute("data-perpull")){let n=perPull();commit(FB,FB,true);let m=document.querySelector(".maBase .maPer span");if(m&&!n)m.insertAdjacentText("beforeend"," Eklenecek ya da doldurulacak bilgi yok.");return}
  if(b.hasAttribute("data-lead")){let B=st(FB);B.leadYeri=leadSuggest();if(!B.leadYeri)delete B.leadYeri;state[FB]=B;commit(FB,FB,true)}
  else if(b.hasAttribute("data-cderive"))msg(cDerive());
  else if(b.hasAttribute("data-kprod"))msg(kProd());
