@@ -175,3 +175,18 @@ Sonuç: Demand Gen farkındalık değil ilgi / değerlendirme adımı; brand lif
 1. **Kararlar (yapıldı, 2026-12-14)** — beş bölüm, 20 karar, kurallar, ilgili karar bağlantıları, uyarılar, Yapılacaklar tekrarları.
 2. **Uygulama promptu ve aktarma (yapıldı, 2026-12-14)** — 13.15'te ayrı “Marka bilinirliği planı” aşaması (kampanya dönemleri, aylık farkındalık takvimi, video / PR / influencer / etkinlik planı, ölçüm başlangıç değerleri, brand lift bütçe kontrolü); plan JSON'undaki paylaşımlar 8.4'e, etkinlikler 8.8'e, Meta bilinirlik kampanyaları 8.10'a, ay değerleri 13.13 takip tablosuna; YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları yalnız raporda.
 3. **Bağlantılar (yapıldı, 2026-12-14)** — aylık kontrol aşamasında bilinirlik göstergeleri (Faz 2'de yapıldı); Dışa Aktar'da Pazarlama ve Promptlar paketlerine “Marka bilinirliği planı promptu” (`vpawmd`); 13. menü dashboard'unda “Marka bilinirliği” kutusu (son ay marka araması başlangıca göre, ses payı, erişim, yıllık hedefler, güncel / sıradaki dönem, uyarı sayısı); MCP önerisi (YouTube / Demand Gen → Google Ads, TikTok → TikTok for Business, marka araması / doğrudan trafik → Google Analytics, ses payı → Semrush / Similarweb, marka anmaları → Brand24 / Meltwater, PR → Meltwater, kreatif → Canva).
+
+## 9. Geliştirmeler (2026-12-14) — kararlar ve doğrulama
+
+Kullanıcı kararı: önerilen altı maddenin hepsi (güncelleme görevi, plan takibi, dönüşüm değeri, yapay zekâ görünürlüğü, e-posta / LinkedIn / TikTok kanalları, yeniden pazarlama).
+
+| Konu | Doğrulanan bilgi | Kaynak |
+|---|---|---|
+| Search Console ve yapay zekâ | Generative AI performance raporu ve Insights raporu; AI Overviews / AI Mode sorgu grupları ve gösterim payı (yapay zekâ yanıtlarının siteye bağlantı verme oranı). İlk taslaktaki “ayrı rapor yok” cümlesi bu sayfaya göre düzeltildi. | developers.google.com/search/docs/appearance/ai-features (son güncelleme 2026-12-02) |
+| Bing | AI Performance raporu (Copilot / Bing yapay zekâ yanıtlarında kaynak gösterilme) | blogs.bing.com, Şubat 2026 (7. menüde de kullanılıyor) |
+| Google yeniden pazarlama | Ziyaretçi segmentinde üyelik en çok 540 gün, varsayılan 30 | support.google.com/google-ads/answer/2472738 |
+| Google Müşteri Eşleştirme | Yalnız birinci taraf veri; gizlilik politikasında açıklama ve gerekli onay; 13 yaş altı veri yasak; hassas bilgi ima eden reklam yasak; 540 gün | support.google.com/adspolicy/answer/6299717 |
+| Meta | Web sitesi özel hedef kitlesi `retention_days` 1–180 | developers.facebook.com › Website Custom Audiences |
+| LinkedIn | Site kitlesi 30–180 gün; site kitlesi en az 300 eşleşen üyeyle etkinleşir | linkedin.com/help/lms/answer/a420297, a1380866 |
+| TikTok | Site trafiği kitlesinin en uzun süresi resmî sayfada bulunamadı — metne yazılmadı | — |
+

@@ -13,11 +13,14 @@
   "vp_content",
   "vp_meta",
   "vp_google",
+  "vp_social_ads",
+  "vp_retarget",
   "vp_aw_scope",
   "vp_aw_periods",
   "vp_aw_ads",
   "vp_aw_content",
   "vp_aw_measure",
+  "vp_results",
   "vp_pool",
   "vp_report"
  ],
@@ -153,6 +156,16 @@
       "title": "Google Search Central — Performans verisi süzme ve sınırlar",
       "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
       "note": "Anonimleştirilmiş sorgular ve satır sınırları neden toplamla tutmaz."
+     },
+     {
+      "title": "Bing Webmaster Tools — AI Performance",
+      "url": "https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview",
+      "note": "Copilot ve Bing yapay zekâ yanıtlarında kaynak gösterilme."
+     },
+     {
+      "title": "Google — Yapay zekâ özellikleri ve siteniz",
+      "url": "https://developers.google.com/search/docs/appearance/ai-features",
+      "note": "Search Console'da Generative AI performance raporu ve Insights raporundaki AI Overviews / AI Mode sorgu grupları ile gösterim payı (sayfa güncellemesi 2026-12-02)."
      }
     ]
    }
@@ -278,6 +291,89 @@
       "title": "Yönetmelik değişikliği (RG 28.12.2018)",
       "url": "https://www.resmigazete.gov.tr/eskiler/2018/12/20181228-10.htm",
       "note": "Karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanına yer verilemez."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_social_ads",
+   "name": "LinkedIn ve TikTok Reklam Planı",
+   "en": "LinkedIn & TikTok Ads Plan",
+   "icon": "▤",
+   "desc": "LinkedIn ve TikTok reklamlarının yıllık plana nasıl gireceğini belirler: hedef hesaplar, Lead Gen Form, doküman ve uzman reklamları; Spark Ads, içerik üretici, anlık form ve kreatif yenileme",
+   "guide": {
+    "purpose": "LinkedIn ve TikTok reklamları yıllık planın aylık bütçe tablosuna ve haftalık reklam takvimine girer. Kampanya ayrıntıları 12. LinkedIn menüsünden ve 3. Pazarlama › TikTok Ads'ten gelir; 8. menüde bu kanalların kayıt yeri olmadığı için kampanyalar raporda yazılır.",
+    "criteria": [
+     "LinkedIn kitlesi 11. Satış İstihbaratı'ndaki ICP ve hedef hesaplarla tutarlı mı?",
+     "TikTok kreatiflerinin yenileme takvimi haftalara yazıldı mı?",
+     "İçerik üretici paylaşımlarında “Reklam” ya da “Tanıtım” etiketi planlandı mı?"
+    ],
+    "pitfalls": [
+     "LinkedIn'de geniş kitleye düşük bütçeyle başlamak: B2B kitlede bütçe hedef hesaplara odaklanmalıdır.",
+     "TikTok'ta aynı videoyu haftalarca göstermek."
+    ],
+    "resources": [
+     {
+      "title": "LinkedIn — Eşleşen kitlelerle yeniden hedefleme",
+      "url": "https://www.linkedin.com/help/lms/answer/a427551",
+      "note": "Site, video, form ve şirket sayfası kitleleri."
+     },
+     {
+      "title": "TikTok — Spark Ads",
+      "url": "https://ads.tiktok.com/help/article/spark-ads",
+      "note": "Kendi organik gönderileri ya da izinle içerik üreticisi gönderileri reklam olarak."
+     },
+     {
+      "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik (RG 1.7.2026, 33297)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm",
+      "note": "m. 23/A sosyal medya etkileyicileri (“Reklam” ya da “Tanıtım” zorunlu), m. 25/A hedefli reklamcılık, m. 18/8 yapay zekâ karakterleri; 1.8.2026'da yürürlüğe girdi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_retarget",
+   "name": "Yeniden Pazarlama ve Mevcut Müşteriler",
+   "en": "Remarketing & Existing Customers",
+   "icon": "↺",
+   "desc": "Kendi site ziyaretçilerine, içerik okurlarına ve mevcut müşterilere yönelik reklamları planlar: kitleler, üyelik süresi, hariç tutma, sıklık, mesaj sırası, çerez onayı ve müşteri listesi kuralları",
+   "guide": {
+    "purpose": "Yeniden pazarlama, siteyi ziyaret etmiş ya da içerikle etkileşmiş kişilere bir sonraki adımın mesajını gösterir; mevcut müşterilere yalnız çapraz ve üst satış yapılır. Kitleler çerez onayına ve platformun süre sınırlarına bağlıdır; müşteri listesi yüklemek kişisel verinin reklam platformuna (çoğunlukla yurt dışına) aktarılması demektir.",
+    "criteria": [
+     "Dönüşüm yapanlar edinim reklamlarından hariç tutuluyor mu?",
+     "Kitle süreleri niyete göre farklı mı ve platform sınırları içinde mi?",
+     "Müşteri listesi için hukuki dayanak ve gizlilik politikası açıklaması var mı?"
+    ],
+    "pitfalls": [
+     "Aynı kişiye haftalarca aynı reklamı göstermek.",
+     "Hassas konulardaki sayfa ziyaretlerinden kitle kurmak.",
+     "Onay vermeyen ziyaretçiyi etiketlerle izlemek."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Veri segmentleri nasıl çalışır",
+      "url": "https://support.google.com/google-ads/answer/2472738?hl=en",
+      "note": "Ziyaretçi segmentinde üyelik süresi en çok 540 gün, varsayılan 30 gün."
+     },
+     {
+      "title": "Google Ads — Müşteri Eşleştirme politikası",
+      "url": "https://support.google.com/adspolicy/answer/6299717?hl=en",
+      "note": "Yalnız birinci taraf veri; gizlilik politikasında açıklama ve gerekli onay; 13 yaş altı veri yasak; üyelik en çok 540 gün."
+     },
+     {
+      "title": "Meta — Web sitesi özel hedef kitleleri",
+      "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/website-custom-audiences",
+      "note": "retention_days 1–180 gün."
+     },
+     {
+      "title": "LinkedIn — Eşleşen kitlelerde veri toplama ve saklama",
+      "url": "https://www.linkedin.com/help/lms/answer/a420297",
+      "note": "Site kitlesinde süre 30–180 gün."
+     },
+     {
+      "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik (RG 1.7.2026, 33297)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm",
+      "note": "m. 23/A sosyal medya etkileyicileri (“Reklam” ya da “Tanıtım” zorunlu), m. 25/A hedefli reklamcılık, m. 18/8 yapay zekâ karakterleri; 1.8.2026'da yürürlüğe girdi."
      }
     ]
    }
@@ -550,13 +646,44 @@
    }
   },
   {
+   "id": "vp_results",
+   "name": "Plan Takibi: Hedef ve Gerçekleşen",
+   "en": "Plan Tracking: Target vs Actual",
+   "icon": "◑",
+   "desc": "Planın her ay gerçekleşen organik ve reklam sonuçlarını tutar; yıllık hedeflerle ve dönüşüm değerleriyle karşılaştırır, 13. menü dashboard'unda özetler",
+   "guide": {
+    "purpose": "Plan, sonuçlar her ay ölçülüp hedefle karşılaştırılmadıkça düzeltilemez. Aylık kontrol aşaması Claude'a son ayın organik tıklama ve dönüşümünü, reklam harcamasını, dönüşümünü ve dönüşüm değerini çıkarttırır; sonuç bu tabloya içe aktarılır. Yıllık hedefe göre ilerleme, gerçekleşen ROAS ve başa baş ROAS buradan hesaplanır.",
+    "criteria": [
+     "Her ay aynı kaynaklardan ve aynı tanımlarla mı ölçülüyor (ör. organik dönüşüm GA4 anahtar etkinlikleri)?",
+     "Hedefe göre ilerleme kaydedilen ay sayısıyla orantılı mı?",
+     "Reklam dönüşüm değeri reklam paneliyle tutarlı mı?"
+    ],
+    "pitfalls": [
+     "Mevsimsel ayları yıl ortalamasıyla karşılaştırmak: önceki yılın aynı ayına da bakılır.",
+     "Onay vermeyen ziyaretçilerin eksik ölçüldüğünü unutmak."
+    ],
+    "resources": [
+     {
+      "title": "Google Search Central — Performans verisi süzme ve sınırlar",
+      "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+      "note": "Anonimleştirilmiş sorgular ve satır sınırları neden toplamla tutmaz."
+     },
+     {
+      "title": "Google — Yapay zekâ özellikleri ve siteniz",
+      "url": "https://developers.google.com/search/docs/appearance/ai-features",
+      "note": "Search Console'da Generative AI performance raporu ve Insights raporundaki AI Overviews / AI Mode sorgu grupları ile gösterim payı (sayfa güncellemesi 2026-12-02)."
+     }
+    ]
+   }
+  },
+  {
    "id": "vp_pool",
    "name": "Fırsat Havuzu",
    "en": "Opportunity Pool",
    "icon": "◆",
-   "desc": "Claude'un fırsat raporundaki kelime fırsatlarını ve rakip içerik açıklarını kayıt olarak tutar: durum (aday, planlandı, yayımlandı, sıralamaya girdi, vazgeçildi), aylık sıra geçmişi ve bağlı blog yazısı / reklam grubu",
+   "desc": "Claude'un fırsat raporundaki kelime fırsatlarını ve rakip içerik açıklarını kayıt olarak tutar: durum (aday, planlandı, yayımlandı, sıralamaya girdi, vazgeçildi), aylık sıra geçmişi, bağlı blog yazısı / reklam grubu ve mevcut sayfa için güncelleme görevi",
    "guide": {
-    "purpose": "Fırsat Havuzu yıllık planın dayanağıdır. Claude'un Aşama 2'de ürettiği firsatlar.json buraya içe aktarılır; her fırsatın puanı, sırası, niyeti ve önerisi tutulur. Fırsattan 8.3'te blog taslağı ya da 8.9'da reklam grubu açılabilir; aylık kontrolde güncellenen firsatlar.json yeniden içe aktarılınca sıra geçmişine o ayın sırası eklenir, sizin girdiğiniz durum ve notlar korunur.",
+    "purpose": "Fırsat Havuzu yıllık planın dayanağıdır. Claude'un Aşama 2'de ürettiği firsatlar.json buraya içe aktarılır; her fırsatın puanı, sırası, niyeti ve önerisi tutulur. Fırsattan 8.3'te blog taslağı ya da 8.9'da reklam grubu açılabilir; aylık kontrolde güncellenen firsatlar.json yeniden içe aktarılınca sıra geçmişine o ayın sırası eklenir, sizin girdiğiniz durum ve notlar korunur. Yakın sıra, düşen sayfa, düşük tıklama oranı ve kanibalizasyon fırsatlarında iş çoğu zaman mevcut sayfanın güncellenmesidir: fırsattan güncelleme görevi açılır (yapılacak değişiklik ve hedef tarih), görev Yapılacaklar'a düşer ve tamamlanınca fırsat “Yayımlandı” olur.",
     "criteria": [
      "Fırsatların puanı ve kaynağı (araç tahmini mi, gerçek veri mi) belli mi?",
      "Planlanan her içerik ya da reklam grubu bir fırsata bağlı mı?",
@@ -587,7 +714,7 @@
    "icon": "▶",
    "desc": "Menüdeki kararlardan Claude'a verilecek aşamalı uygulama promptlarını üretir (veri toplama, fırsat ve rakip açığı raporu, içerik planı, reklam planı, marka bilinirliği planı, birleştirme ve kontrol, aylık güncelleme) ve Claude'un ürettiği plan JSON'unu 8. İçerik Planlama'ya aktarır",
    "guide": {
-    "purpose": "Bu bölüm menüdeki bütün kararları sırayla çalıştırılacak en çok yedi prompta çevirir (marka bilinirliği aşaması yalnız 13.1'de “Marka bilinirliği” seçiliyse). Her aşama ayrı kopyalanır ya da indirilir; Claude her aşamanın sonunda rapor verir ve onayınızı bekler. İçerik ve reklam aşamaları planı hem Markdown rapor hem JSON olarak verir; JSON bu bölümün başındaki kutudan içe aktarılınca blog ve sosyal paylaşımlar 8.3 / 8.4'e, Google Ads ve Meta Ads kampanyaları 8.9 / 8.10'a yazılır ve haftalık / aylık görünüm 8.5 Takvim'de oluşur. Marka bilinirliği aşamasının JSON'undaki kampanya dönemleri 13.10'a, aylık bilinirlik değerleri 13.13 takip tablosuna, etkinlikler 8.8'e yazılır; YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları 8. menüde kayıt yeri olmadığı için yalnız raporda kalır.",
+    "purpose": "Bu bölüm menüdeki bütün kararları sırayla çalıştırılacak en çok yedi prompta çevirir (marka bilinirliği aşaması yalnız 13.1'de “Marka bilinirliği” seçiliyse). Her aşama ayrı kopyalanır ya da indirilir; Claude her aşamanın sonunda rapor verir ve onayınızı bekler. İçerik ve reklam aşamaları planı hem Markdown rapor hem JSON olarak verir; JSON bu bölümün başındaki kutudan içe aktarılınca blog ve sosyal paylaşımlar 8.3 / 8.4'e, Google Ads ve Meta Ads kampanyaları 8.9 / 8.10'a yazılır ve haftalık / aylık görünüm 8.5 Takvim'de oluşur. Marka bilinirliği aşamasının JSON'undaki kampanya dönemleri 13.10'a, aylık bilinirlik değerleri 13.13 takip tablosuna, etkinlikler 8.8'e yazılır; YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları 8. menüde kayıt yeri olmadığı için yalnız raporda kalır. LinkedIn ve TikTok kampanyaları da raporda kalır; aylık kontrolün performans değerleri 13 › Plan Takibi'ne, e-postalar 8.7 Mailing'e aktarılır.",
     "criteria": [
      "Promptu almadan önce eksik listesi boş mu? Eksik karar promptta boş kalır.",
      "Veriye erişim yolu hazır mı? MCP bağlantıları projeye eklendi mi, CSV dosyaları indirildi mi?",
@@ -630,7 +757,7 @@
     "label": "Plana Girecek Kanallar",
     "en": "Planned Channels",
     "type": "multiselect",
-    "explanation": "Yıllık plana girecek kanalları belirler. Bu menünün öteki kararları en az bir kanal seçilince açılır; içerik kuralları blog ya da sosyal medyada, Meta ve Google bölümleri ilgili reklam kanalında, marka bilinirliği bölümleri “Marka bilinirliği” seçilince görünür.",
+    "explanation": "Yıllık plana girecek kanalları belirler. Bu menünün öteki kararları en az bir kanal seçilince açılır; içerik kuralları blog ya da sosyal medyada, e-posta kuralları e-posta bülteninde, Meta, Google, LinkedIn ve TikTok bölümleri ilgili reklam kanalında, marka bilinirliği bölümleri “Marka bilinirliği” seçilince görünür.",
     "scenario": "Planlamaya başlarken.",
     "example": "Blog + sosyal medya + Google Ads + Meta Ads.",
     "rule": "Yıllık içerik ve reklam planı şu kanalları kapsar: {labels}.",
@@ -672,6 +799,30 @@
       "ruleDetail": ""
      },
      {
+      "value": "linkedin_ads",
+      "label": "LinkedIn Ads",
+      "explanation": "B2B lead ve hedef hesap reklamları.",
+      "scenario": "Reklam Kanalları'nda LinkedIn seçiliyse.",
+      "example": "Hedef hesaplara Lead Gen Form kampanyası.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "tiktok_ads",
+      "label": "TikTok Ads",
+      "explanation": "Kısa video reklamları ve Spark Ads.",
+      "scenario": "Reklam Kanalları'nda TikTok seçiliyse.",
+      "example": "Organik paylaşımdan Spark Ads.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "email",
+      "label": "E-posta bülteni",
+      "explanation": "İzinli abonelere bülten, içerik özeti ve kampanya e-postaları.",
+      "scenario": "Pazarlama › Mailing'de gönderim sıklığı seçiliyse.",
+      "example": "Blog yazılarından türetilen iki haftalık bülten.",
+      "ruleDetail": ""
+     },
+     {
       "value": "awareness",
       "label": "Marka bilinirliği",
       "explanation": "Farkındalık, ürün bilinirliği ve marka tanıtımı: video ve erişim reklamları, marka içerikleri, PR ve influencer, etkinlik ve açık hava.",
@@ -689,6 +840,12 @@
        ],
        "meta": [
         "meta_ads"
+       ],
+       "linkedin": [
+        "linkedin_ads"
+       ],
+       "tiktok": [
+        "tiktok_ads"
        ]
       }
      },
@@ -733,6 +890,23 @@
         "social"
        ]
       }
+     },
+     {
+      "field": "mk_mail_freq",
+      "map": {
+       "weekly": [
+        "email"
+       ],
+       "biweekly": [
+        "email"
+       ],
+       "monthly": [
+        "email"
+       ],
+       "campaign": [
+        "email"
+       ]
+      }
      }
     ]
    },
@@ -756,7 +930,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -867,7 +1044,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -914,11 +1094,110 @@
     ]
    },
    {
+    "id": "vp_values",
+    "label": "Dönüşüm Değeri",
+    "en": "Conversion Value",
+    "type": "matrix",
+    "explanation": "Her iş hedefinde bir dönüşümün işletmeye ortalama ne kazandırdığını belirler: değer = ortalama satış / sipariş tutarı × satışa dönüşme oranı. Claude fırsatları ve reklam bütçesini bu değere göre sıralar; brüt kâr marjı girilirse başa baş ROAS hesaplanır ve yıllık ROAS hedefiyle karşılaştırılır. Satırlar Planın İş Hedefi'nde seçilenlerdir.",
+    "scenario": "Satış ekibinden ya da muhasebeden ortalama tutar ve kapanma oranı alınabiliyorsa.",
+    "example": "Teklif talebi: ortalama satış 40.000, satışa dönüşme %20 → teklif başına değer 8.000; brüt kâr marjı %35 → başa baş ROAS 2,9.",
+    "rule": "Dönüşüm değerleri: {rows}. Fırsat puanında ve reklam bütçesinin dağıtımında beklenen değer (tahmini dönüşüm × dönüşüm değeri) kullanılır; değeri bilinmeyen hedefte yalnız dönüşüm sayısı kullanılır ve bu raporda belirtilir.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "lead",
+      "label": "Lead / iletişim talebi"
+     },
+     {
+      "id": "quote",
+      "label": "Teklif talebi"
+     },
+     {
+      "id": "booking",
+      "label": "Randevu / rezervasyon"
+     },
+     {
+      "id": "sale",
+      "label": "Online satış"
+     },
+     {
+      "id": "signup",
+      "label": "Kayıt / üyelik"
+     }
+    ],
+    "rowsFrom": "vp_goals",
+    "rowHead": "İş hedefi",
+    "cols": [
+     {
+      "id": "amount",
+      "label": "Ortalama satış / sipariş tutarı",
+      "type": "number",
+      "min": 0,
+      "decimals": 0
+     },
+     {
+      "id": "currency",
+      "label": "Para birimi",
+      "type": "select",
+      "options": [
+       {
+        "value": "TL",
+        "label": "TL"
+       },
+       {
+        "value": "USD",
+        "label": "USD"
+       },
+       {
+        "value": "EUR",
+        "label": "EUR"
+       }
+      ]
+     },
+     {
+      "id": "close",
+      "label": "Satışa dönüşme oranı",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "decimals": 1,
+      "unit": "%"
+     },
+     {
+      "id": "margin",
+      "label": "Brüt kâr marjı",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "decimals": 1,
+      "unit": "%"
+     }
+    ],
+    "mxNote": "Online satışta satışa dönüşme oranı %100 yazılır (sipariş zaten satıştır). Para birimi boşsa TL kabul edilir. Rakamlar işletmenin kendi kayıtlarından gelir; bilinmiyorsa boş bırakın."
+   },
+   {
     "id": "vp_budget_split",
     "label": "Reklam Bütçesinin Aylara Dağıtımı",
     "en": "Ad Budget Monthly Split",
     "type": "select",
-    "explanation": "Google Ads ve Meta Ads aylık bütçelerinin yıl içinde nasıl dağıtılacağını belirler. Toplam bütçe Pazarlama › Google Ads ve Meta Ads'teki Aylık Bütçe kararlarından gelir.",
+    "explanation": "Reklam kanallarının aylık bütçelerinin yıl içinde nasıl dağıtılacağını belirler. Toplam bütçe Pazarlama › Google Ads, Meta Ads, LinkedIn Ads ve TikTok Ads'teki Aylık Bütçe kararlarından gelir.",
     "scenario": "Reklam kanalı seçiliyse.",
     "example": "Talebin yoğun olduğu eylül–kasımda bütçe %20 artırılır, durgun aylarda azaltılır.",
     "rule": "Reklam bütçesinin aylara dağıtımı: {label}.",
@@ -931,7 +1210,9 @@
       "field": "vp_channels",
       "in": [
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -974,7 +1255,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1027,7 +1311,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1087,6 +1374,22 @@
       "scenario": "Ücretsiz rakip içerik analizi.",
       "example": "Rakibin blog konu listesi.",
       "ruleDetail": "Rakiplerin site haritası ve blog sayfaları yalnız okunarak (robots.txt'e uyarak, düşük hızla) taranır ve konu listesi çıkarılır; içerik kopyalanmaz."
+     },
+     {
+      "value": "bing_wmt",
+      "label": "Bing Webmaster Tools (AI Performance)",
+      "explanation": "Bing aramasının sorgu verisi ve Copilot / Bing yapay zekâ yanıtlarında kaynak gösterilme raporu.",
+      "scenario": "Site Bing Webmaster Tools'ta doğrulanmışsa.",
+      "example": "Copilot yanıtlarında kaynak gösterilen sayfalar.",
+      "ruleDetail": "Bing Webmaster Tools'tan sorgu verisi ve AI Performance raporundaki yapay zekâ yanıtlarında kaynak gösterilme verisi alınır."
+     },
+     {
+      "value": "ai_vis",
+      "label": "Yapay zekâ görünürlük aracı",
+      "explanation": "Semrush AI Visibility, Ahrefs Brand Radar, Peec AI, Profound gibi araçlardan marka ve rakiplerin yapay zekâ yanıtlarında anılma verisi.",
+      "scenario": "Böyle bir aracın hesabı ya da MCP bağlantısı varsa.",
+      "example": "Kategori sorularında marka ve rakiplerin anılma payı.",
+      "ruleDetail": "Yapay zekâ görünürlük aracından marka ve rakiplerin belirlenen sorulardaki anılma ve kaynak gösterilme verisi alınır; değerler aracın soru örneklemine dayanan tahmindir."
      }
     ],
     "recommend": [
@@ -1115,6 +1418,28 @@
         "kwplanner"
        ]
       }
+     },
+     {
+      "field": "yz_monitor_set",
+      "map": {
+       "bing_ai": [
+        "bing_wmt"
+       ]
+      }
+     },
+     {
+      "field": "mk_st_ai_vis",
+      "map": {
+       "brandradar": [
+        "ai_vis"
+       ],
+       "semrushai": [
+        "ai_vis"
+       ],
+       "aio": [
+        "ai_vis"
+       ]
+      }
      }
     ]
    },
@@ -1138,7 +1463,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1188,6 +1516,14 @@
      {
       "id": "kwplanner",
       "label": "Anahtar Kelime Planlayıcı"
+     },
+     {
+      "id": "bing",
+      "label": "Bing Webmaster Tools"
+     },
+     {
+      "id": "ai_tool",
+      "label": "Yapay zekâ görünürlük aracı"
      }
     ],
     "rowHead": "Kaynak",
@@ -1213,7 +1549,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1298,7 +1637,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1356,7 +1698,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1382,7 +1727,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1444,7 +1792,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1478,7 +1829,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1506,7 +1860,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1557,7 +1914,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1610,7 +1970,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1670,6 +2033,14 @@
       "scenario": "SEO aracı SERP verisi veriyorsa.",
       "example": "Soru kutusunda görünmeyen SSS.",
       "ruleDetail": "Arama sonucu özelliği bulunan kelimelerde ilgili özelliğe uygun içerik yapısı (kısa yanıt, liste, tablo) önerilir."
+     },
+     {
+      "value": "ai_answers",
+      "label": "Yapay zekâ yanıtlarında görünürlük",
+      "explanation": "Yapay zekâ yanıtlarının (Google AI Overviews ve AI Mode, Copilot, ChatGPT) siteye bağlantı vermediği ya da rakipleri kaynak gösterdiği konular.",
+      "scenario": "Search Console, Bing Webmaster Tools ya da yapay zekâ görünürlük aracı verisi varsa.",
+      "example": "“… nasıl seçilir” sorusunda rakip kaynak gösteriliyor, site yok.",
+      "ruleDetail": "Yapay zekâ yanıtlarında sitenin bağlantı almadığı ya da rakiplerin kaynak gösterildiği konular için soruya ilk paragrafta net yanıt veren, kaynaklı ve güncel içerik ya da mevcut sayfanın güncellenmesi önerilir. Google için Search Console'un Generative AI performance ve Insights raporlarındaki AI Overviews / AI Mode sorgu grupları ve gösterim payı (yapay zekâ yanıtlarının siteye bağlantı verme oranı), Copilot için Bing Webmaster Tools AI Performance, ChatGPT ve diğerleri için görünürlük aracı kullanılır; gösterim payı işletmenin ana konularında düşük olan gruplar önceliklidir."
      }
     ]
    }
@@ -1695,7 +2066,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -1761,7 +2135,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -2015,6 +2392,101 @@
       "scenario": "Kampanya odaklı planlar.",
       "example": "Q1 bütçe planlama teması.",
       "ruleDetail": "Her çeyreğe bir ana tema verilir; içerik ve reklamlar bu temayla uyumlu kurulur."
+     }
+    ]
+   },
+   {
+    "id": "vp_email",
+    "label": "E-posta Planı Kuralları",
+    "en": "Email Plan Rules",
+    "type": "multiselect",
+    "explanation": "E-posta bülteninin yıllık plana nasıl gireceğini belirler. Gönderim sıklığı, izin ve teslim edilebilirlik kuralları 3. Pazarlama › Mailing'den gelir; e-postalar 8.7 Mailing'e aktarılır.",
+    "scenario": "E-posta bülteni plana alınıyorsa.",
+    "example": "Her blog yazısından iki e-posta, ayda bir içerik özeti, kampanya dönemlerinde duyuru.",
+    "rule": "E-posta planı şu kurallarla kurulur: {labels}. Gönderim sıklığı Pazarlama › Mailing › Gönderim Sıklığı kararını aşmaz; yalnız izinli alıcılara gönderilir ve her e-postada ret bağlantısı bulunur.",
+    "agents": [
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru/icerik-yazari",
+     "poz:pazarlama:campaign_event_marketing/entegre-kampanya-yoneticisi/kampanya-takvimi-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "email"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "from_blog",
+      "label": "Blog yazılarından türetme (önerilen)",
+      "explanation": "8.7'deki “Mailing taslakları oluştur” kuralıyla: başlık grubundan tanıtım ve karar e-postası.",
+      "scenario": "Blog planlanıyorsa.",
+      "example": "Rehber yazısından tanıtım, karar yazısından teklif e-postası.",
+      "ruleDetail": "E-postalar 8.7 Mailing'in blogdan türetme kuralıyla kurulur: başlık grubunun bilgi yazısından tanıtım, karar yazısından karar e-postası."
+     },
+     {
+      "value": "digest",
+      "label": "Dönemsel içerik özeti",
+      "explanation": "Dönemin yayımlanan içeriklerinden kısa özet bülten.",
+      "scenario": "Düzenli yayın yapılıyorsa.",
+      "example": "Ayın üç yazısı ve bir vaka.",
+      "ruleDetail": "Gönderim sıklığına göre dönemin içeriklerinden özet bülten hazırlanır; her yazı tek cümle ve bağlantıyla verilir."
+     },
+     {
+      "value": "nurture",
+      "label": "Lead besleme dizisi",
+      "explanation": "Form ya da indirilebilir içerikten gelen kişiye kısa, sıralı e-posta dizisi.",
+      "scenario": "Lead hedefi varsa.",
+      "example": "Rehberi indirene üç e-postalık dizi.",
+      "ruleDetail": "Form ya da indirilebilir içerikten gelen kişiye huni sırasıyla kısa bir dizi gönderilir (bilgi → kanıt → teklif); dizi kişi dönüşünce ya da reddedince durur."
+     },
+     {
+      "value": "promo",
+      "label": "Kampanya dönemleriyle hizalı duyuru",
+      "explanation": "Reklam ve bilinirlik kampanya dönemleriyle aynı mesaj.",
+      "scenario": "Kampanya dönemleri varsa.",
+      "example": "Bahar döneminin açılış e-postası.",
+      "ruleDetail": "Kampanya ve bilinirlik dönemlerinin açılışında aynı mesaj ve teklifle duyuru e-postası planlanır; reklam ve e-posta takvimi çakışmaz."
+     },
+     {
+      "value": "segment",
+      "label": "Huni aşamasına göre segment",
+      "explanation": "Abone listesi ilgi ve aşamaya göre bölünür.",
+      "scenario": "Liste büyükse.",
+      "example": "Teklif isteyenlere ayrı segment.",
+      "ruleDetail": "Aboneler ilgi alanına ve huni aşamasına göre segmentlenir; karar aşamasındakilere teklif, diğerlerine içerik gönderilir."
+     },
+     {
+      "value": "reengage",
+      "label": "Pasif abonelerle yeniden etkileşim",
+      "explanation": "Uzun süre tıklamayan abonelere geri kazanım e-postası, ardından liste temizliği.",
+      "scenario": "Liste eskiyse.",
+      "example": "Altı aydır tıklamayanlara tek e-posta.",
+      "ruleDetail": "Uzun süre tıklamayan abonelere geri kazanım e-postası gönderilir, yanıt vermeyenler listeden çıkarılır; açılma oranı e-posta istemcilerinin gizlilik korumaları yüzünden güvenilir olmadığı için tıklama esas alınır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_mail_types",
+      "map": {
+       "blog_digest": [
+        "from_blog",
+        "digest"
+       ],
+       "newsletter": [
+        "digest"
+       ],
+       "automation": [
+        "nurture"
+       ],
+       "lead_magnet": [
+        "nurture"
+       ],
+       "campaign": [
+        "promo"
+       ]
+      }
      }
     ]
    }
@@ -3778,7 +4250,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ]
@@ -3805,7 +4280,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -3913,7 +4391,10 @@
        "blog",
        "social",
        "google_ads",
-       "meta_ads"
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
       ]
      }
     ],
@@ -3961,6 +4442,470 @@
     "unit": "adet",
     "min": 0,
     "max": 10000000
+   }
+  ],
+  "vp_social_ads": [
+   {
+    "id": "vp_li_plan",
+    "label": "LinkedIn Reklam Planı",
+    "en": "LinkedIn Ads Plan",
+    "type": "multiselect",
+    "explanation": "LinkedIn reklamlarının yıllık plana nasıl gireceğini belirler. Kampanya hedefleri, reklam türleri ve ölçüler 12. LinkedIn menüsünden gelir; LinkedIn kampanyaları 8. menüde kayıt yeri olmadığı için yalnız raporda ve 12.8 Uygulama Promptu'yla kurulur.",
+    "scenario": "LinkedIn Ads plana alınıyorsa.",
+    "example": "Hedef hesaplara Lead Gen Form kampanyası + site ziyaretçilerine vaka reklamı.",
+    "rule": "LinkedIn reklam planı: {labels}. Kampanyalar 12. LinkedIn kararlarıyla ve 12.8 Uygulama Promptu'yla kurulur; bütçe Pazarlama › LinkedIn Ads › Aylık Bütçe kararından gelir.",
+    "agents": [
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/linkedin-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "linkedin_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "icp",
+      "label": "ICP ve hedef hesaplarla hedefleme (önerilen)",
+      "explanation": "11. Satış İstihbaratı'ndaki uygun müşteri ölçütleri ve hedef hesap listesi.",
+      "scenario": "B2B satış.",
+      "example": "Hedef hesap listesinden şirket kitlesi.",
+      "ruleDetail": "Kampanya kitlesi 11. Satış İstihbaratı'ndaki uygun müşteri ölçütlerinden ve hedef hesap listesinden (şirket listesi) kurulur."
+     },
+     {
+      "value": "leadgen",
+      "label": "Lead Gen Form ve CRM aktarımı (önerilen)",
+      "explanation": "Form LinkedIn içinde doldurulur, lead CRM'e aktarılır.",
+      "scenario": "Lead hedefi varsa.",
+      "example": "Teklif formu.",
+      "ruleDetail": "Lead kampanyaları LinkedIn Lead Gen Form ile kurulur ve 12.5'teki kurallarla CRM'e aktarılır."
+     },
+     {
+      "value": "gated",
+      "label": "Rehber ve doküman reklamları",
+      "explanation": "Fırsat havuzundaki bilgi içeriklerinden indirilebilir doküman.",
+      "scenario": "Uzun satış döngüsü.",
+      "example": "Sektör rehberi doküman reklamı.",
+      "ruleDetail": "Fırsat havuzundaki yüksek puanlı bilgi içeriklerinden doküman reklamı hazırlanır; indirme Lead Gen Form ile alınır."
+     },
+     {
+      "value": "thought",
+      "label": "Uzman gönderileri (Thought Leader)",
+      "explanation": "Ekip üyelerinin gönderileri reklam olarak öne çıkarılır.",
+      "scenario": "Kişisel marka güçlü ekip.",
+      "example": "Kurucunun gönderisi.",
+      "ruleDetail": "Ekip üyelerinin izinli gönderileri Thought Leader reklamı olarak öne çıkarılır; bilinirlik planıyla birlikte planlanır."
+     },
+     {
+      "value": "retarget",
+      "label": "Ziyaretçi ve video izleyicisine yeniden hedefleme",
+      "explanation": "Site ziyaretçisi, video izleyicisi ve form açanlar.",
+      "scenario": "Insight Tag kuruluysa.",
+      "example": "Fiyat sayfası ziyaretçisine vaka reklamı.",
+      "ruleDetail": "Site ziyaretçisi ve video izleyicisi kitleleri yeniden pazarlama kurallarıyla (13 › Yeniden Pazarlama) kurulur; site kitlesinde süre 30–180 gün seçilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "ln_objectives",
+      "map": {
+       "lead_generation": [
+        "leadgen"
+       ],
+       "brand_awareness": [
+        "thought"
+       ]
+      }
+     },
+     {
+      "field": "ln_matched",
+      "map": {
+       "website": [
+        "retarget"
+       ],
+       "company_list": [
+        "icp"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_tt_plan",
+    "label": "TikTok Reklam Planı",
+    "en": "TikTok Ads Plan",
+    "type": "multiselect",
+    "explanation": "TikTok reklamlarının yıllık plana nasıl gireceğini belirler. Reklam biçimleri 3. Pazarlama › TikTok Ads'ten gelir; TikTok kampanyaları 8. menüde kayıt yeri olmadığı için yalnız raporda yer alır.",
+    "scenario": "TikTok Ads plana alınıyorsa.",
+    "example": "İyi performans gösteren organik videolar Spark Ads olarak öne çıkarılır.",
+    "rule": "TikTok reklam planı: {labels}. Bütçe Pazarlama › TikTok Ads › Aylık Bütçe kararından gelir; kampanyalar raporda yer alır.",
+    "agents": [
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/tiktok-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "tiktok_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "spark",
+      "label": "Organik paylaşımlardan Spark Ads (önerilen)",
+      "explanation": "8.4'teki TikTok paylaşımlarından iyi performans gösterenler öne çıkarılır.",
+      "scenario": "Organik TikTok hesabı varsa.",
+      "example": "En çok izlenen üç video.",
+      "ruleDetail": "8.4'teki TikTok paylaşımlarından iyi performans gösterenler Spark Ads olarak öne çıkarılır; içerik üreticinin gönderisi yalnız izniyle kullanılır."
+     },
+     {
+      "value": "creators",
+      "label": "İçerik üretici iş birlikleri",
+      "explanation": "Üretici videoları reklam olarak.",
+      "scenario": "Ürün tanıtımı.",
+      "example": "İki mikro üretici videosu.",
+      "ruleDetail": "İçerik üretici videoları reklamda kullanılır; paylaşımda “Reklam” ya da “Tanıtım” etiketi ve reklam verenin adı bulunur (Yönetmelik m. 23/A)."
+     },
+     {
+      "value": "leadform",
+      "label": "Anlık form (lead)",
+      "explanation": "Form TikTok içinde doldurulur.",
+      "scenario": "Lead hedefi varsa.",
+      "example": "Randevu formu.",
+      "ruleDetail": "Lead kampanyaları TikTok anlık formuyla kurulur; formdaki kişisel veri için aydınlatma bağlantısı verilir ve lead CRM'e aktarılır."
+     },
+     {
+      "value": "search",
+      "label": "TikTok aramasında görünme",
+      "explanation": "Reklamın TikTok arama sonuçlarında da gösterilmesi.",
+      "scenario": "Ürün araması yapılan kategoriler.",
+      "example": "Kategori aramalarında görünme.",
+      "ruleDetail": "Reklamların TikTok arama sonuçlarında da gösterilmesi açılır; fırsat havuzundaki ticari kelimeler raporda arama terimi önerisi olarak verilir."
+     },
+     {
+      "value": "refresh",
+      "label": "Kreatif yenileme takvimi",
+      "explanation": "Performansı düşen videolar düzenli yenilenir.",
+      "scenario": "Her TikTok planı.",
+      "example": "Her ay iki yeni video.",
+      "ruleDetail": "Kreatif yorgunluğu izlenir; performansı belirgin düşen videolar yenisiyle değiştirilir ve yenileme takvimi reklam planında haftalara yazılır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_tt_formats",
+      "map": {
+       "spark": [
+        "spark"
+       ],
+       "lead": [
+        "leadform"
+       ],
+       "search_smart": [
+        "search"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "vp_retarget": [
+   {
+    "id": "vp_rt_audiences",
+    "label": "Yeniden Pazarlama Kitleleri",
+    "en": "Remarketing Audiences",
+    "type": "multiselect",
+    "explanation": "Kendi sitenizi ziyaret eden, içeriğinizle etkileşen ve mevcut müşterilerinizden hangi kitlelere reklam gösterileceğini belirler. Rakibe ve kategoriye göre reklamlar 13.7 / 13.8'de, burada yalnız kendi kitleniz planlanır.",
+    "scenario": "Reklam kanalı seçiliyse.",
+    "example": "Fiyat sayfası ziyaretçisi, form terk eden, blog okuru, mevcut müşteriye üst satış.",
+    "rule": "Yeniden pazarlama kitleleri: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "commercial",
+      "label": "Ticari sayfa ziyaretçileri (önerilen)",
+      "explanation": "Hizmet, fiyat ya da ürün sayfasını görüp dönüşmeyenler.",
+      "scenario": "Her reklam planı.",
+      "example": "Fiyat sayfası ziyaretçisine teklif.",
+      "ruleDetail": "Ticari sayfaları (hizmet, fiyat, ürün) ziyaret edip dönüşmeyenlere teklif ve kanıt mesajı gösterilir."
+     },
+     {
+      "value": "abandon",
+      "label": "Form ya da sepet terk edenler (önerilen)",
+      "explanation": "İşlemi başlatıp bitirmeyenler.",
+      "scenario": "Form ya da sepet varsa.",
+      "example": "Sepeti terk edene ürün hatırlatması.",
+      "ruleDetail": "Formu ya da sepeti başlatıp tamamlamayanlara kısa süreli ve engeli kaldıran mesaj gösterilir (kargo, güvence, sık sorulan soru)."
+     },
+     {
+      "value": "readers",
+      "label": "Blog ve içerik okurları",
+      "explanation": "Bilgi içeriği okuyup ticari sayfaya geçmeyenler.",
+      "scenario": "Blog planlanıyorsa.",
+      "example": "Rehber okuruna vaka.",
+      "ruleDetail": "Bilgi içeriklerini okuyup ticari sayfaya geçmeyenlere bir sonraki huni aşamasının içeriği (karşılaştırma, vaka) gösterilir."
+     },
+     {
+      "value": "engagers",
+      "label": "Video izleyenler ve sosyal etkileşenler",
+      "explanation": "Video izleyen ya da sayfayla etkileşen kişiler.",
+      "scenario": "Video ya da sosyal medya varsa.",
+      "example": "Videonun yarısını izleyenlere teklif.",
+      "ruleDetail": "Video izleyen ve sosyal medya hesabıyla etkileşen kişilere bir sonraki aşamanın mesajı gösterilir."
+     },
+     {
+      "value": "customers",
+      "label": "Mevcut müşterilere çapraz / üst satış",
+      "explanation": "Müşteri listesiyle tamamlayıcı ürün ya da üst paket.",
+      "scenario": "Tekrar satın alma ya da paket yükseltme varsa.",
+      "example": "Temel paket müşterisine üst paket.",
+      "ruleDetail": "Mevcut müşterilere yalnız çapraz ya da üst satış mesajı gösterilir; müşteri listesi yükleme kurallarına uyulur."
+     },
+     {
+      "value": "lapsed",
+      "label": "Eski müşterileri geri kazanma",
+      "explanation": "Uzun süredir alım yapmayan müşteriler.",
+      "scenario": "Tekrar eden alım modeli.",
+      "example": "Bir yıldır sipariş vermeyene geri dönüş teklifi.",
+      "ruleDetail": "Uzun süredir alım yapmayan müşterilere geri kazanım mesajı gösterilir; müşteri listesi yükleme kurallarına uyulur."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_meta_audience",
+      "map": {
+       "visitors": [
+        "commercial"
+       ],
+       "customer_list": [
+        "customers"
+       ]
+      }
+     },
+     {
+      "field": "vp_goals",
+      "map": {
+       "sale": [
+        "abandon"
+       ],
+       "lead": [
+        "commercial"
+       ],
+       "quote": [
+        "commercial"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_rt_rules",
+    "label": "Yeniden Pazarlama Kuralları",
+    "en": "Remarketing Rules",
+    "type": "multiselect",
+    "explanation": "Kitlelerin süresini, hariç tutmayı, sıklığı, mesaj sırasını ve hukuki kuralları belirler.",
+    "scenario": "Yeniden pazarlama kitlesi seçildiyse.",
+    "example": "Dönüşenler hariç, sepet terk 14 gün, içerik okuru 90 gün, çerez onayı şart.",
+    "rule": "Yeniden pazarlama kuralları: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "windows",
+      "label": "Huni aşamasına göre üyelik süresi (önerilen)",
+      "explanation": "Kitle süresi niyete göre kısa, orta ya da uzun.",
+      "scenario": "Her yeniden pazarlama planı.",
+      "example": "Sepet terk 14 gün, içerik okuru 90 gün.",
+      "ruleDetail": "Kitle süresi niyete göre kurulur (form ve sepet terk kısa, ticari sayfa orta, içerik okuru uzun); platform üst sınırları: Google Ads 540 gün, Meta site ziyaretçisi kitlesi 180 gün, LinkedIn site kitlesi 30–180 gün; TikTok'ta süre Reklam Yöneticisi'nde kontrol edilir."
+     },
+     {
+      "value": "exclude",
+      "label": "Dönüşenleri hariç tutma (önerilen)",
+      "explanation": "Dönüşüm yapan kişi edinim reklamlarından çıkarılır.",
+      "scenario": "Her plan.",
+      "example": "Teklif isteyen kişi teklif reklamı görmez.",
+      "ruleDetail": "Dönüşüm yapan ziyaretçiler ve mevcut müşteriler edinim kampanyalarından hariç tutulur."
+     },
+     {
+      "value": "freq",
+      "label": "Sıklık sınırı",
+      "explanation": "Aynı kişiye gösterim sayısı sınırlanır.",
+      "scenario": "Küçük kitlelerde.",
+      "example": "Haftada en çok birkaç gösterim.",
+      "ruleDetail": "Yeniden pazarlama reklamlarında platformun sıklık sınırı kullanılır; sınır yoksa kitle küçüldüğünde bütçe düşürülür."
+     },
+     {
+      "value": "sequence",
+      "label": "Aşamaya göre mesaj sırası",
+      "explanation": "Kitleye göre farklı mesaj; aynı reklam haftalarca gösterilmez.",
+      "scenario": "Birden çok kitle varsa.",
+      "example": "Okura vaka, terk edene güvence.",
+      "ruleDetail": "Kitle aşamasına göre mesaj verilir: içerik okuruna kanıt ve vaka, ticari sayfa ziyaretçisine teklif, terk edene engeli kaldıran mesaj; kreatifler düzenli yenilenir."
+     },
+     {
+      "value": "consent",
+      "label": "Çerez onayı ve hedefli reklam bilgilendirmesi (önerilen)",
+      "explanation": "Etiketler yalnız onayla; hedefleme ölçütü kullanıcıya gösterilir.",
+      "scenario": "Türkiye'deki tüketicilere reklamda.",
+      "example": "Reklamda “Bu reklamı neden görüyorum?” bağlantısı.",
+      "ruleDetail": "Yeniden pazarlama etiketleri yalnız pazarlama çerezine onay verilince çalışır; hedefli reklamda reklamın hangi ölçütlerle gösterildiği ve bunların nasıl değiştirilebileceği tüketiciye sunulur, çocuk olduğu bilinen kişiye profillemeyle hedefli reklam yapılmaz (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 25/A, RG 1.7.2026)."
+     },
+     {
+      "value": "customer_list",
+      "label": "Müşteri listesi yükleme kuralları",
+      "explanation": "Müşteri e-posta / telefon listesinin reklam platformuna yüklenmesi.",
+      "scenario": "Müşteri kitlesi kullanılıyorsa.",
+      "example": "Karma (hash) e-posta listesi.",
+      "ruleDetail": "Yalnız işletmenin kendi topladığı müşteri verisi yüklenir; pazarlama amaçlı işleme ve yurt dışına aktarım için hukuki dayanak (çoğunlukla açık rıza) bulunur — hukuk biriminin teyidiyle; gizlilik politikasında reklam platformlarıyla paylaşım açıklanır; veri platformun arayüzü ya da resmî API'siyle yüklenir; Google Müşteri Eşleştirme 13 yaş altı kişilerin verisini kabul etmez; ret ya da silme talebi gelen kişi listeden çıkarılır."
+     },
+     {
+      "value": "sensitive",
+      "label": "Hassas konularda yeniden pazarlama yok",
+      "explanation": "Sağlık, finansal sıkıntı, din gibi konularda kitle kurulmaz.",
+      "scenario": "Hassas hizmetler.",
+      "example": "Tedavi sayfası ziyaretçisi kitleye alınmaz.",
+      "ruleDetail": "Sağlık, finansal sıkıntı, din ve benzeri hassas konulardaki sayfa ziyaretleri yeniden pazarlama kitlesine alınmaz; reklam metni kişinin hassas bir bilgisini bildiğini ima etmez."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_rt_audiences",
+      "map": {
+       "commercial": [
+        "windows",
+        "exclude",
+        "consent"
+       ],
+       "abandon": [
+        "windows",
+        "exclude",
+        "consent"
+       ],
+       "customers": [
+        "customer_list"
+       ],
+       "lapsed": [
+        "customer_list"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "vp_results": [
+   {
+    "id": "vp_perf",
+    "label": "Aylık Performans Takibi",
+    "en": "Monthly Performance Tracking",
+    "type": "records",
+    "explanation": "Planın her ay gerçekleşen değerlerini tutar: organik tıklama ve dönüşüm, reklam harcaması, dönüşümü ve dönüşüm değeri. Yıllık hedeflerle karşılaştırma bu tablodan hesaplanır; aylık kontrol aşamasının JSON'u (performans) içe aktarılınca dolar.",
+    "scenario": "Plan yürürlüğe girince her ay.",
+    "example": "2027-03 — organik tıklama 9.800 — organik dönüşüm 74 — reklam harcaması 60.000 — reklam dönüşümü 120 — dönüşüm değeri 310.000.",
+    "rule": "Aylık performans takibi: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "month",
+      "label": "Ay",
+      "type": "text",
+      "placeholder": "YYYY-AA"
+     },
+     {
+      "id": "org_clicks",
+      "label": "Organik tıklama",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "org_conv",
+      "label": "Organik dönüşüm",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "ad_spend",
+      "label": "Reklam harcaması",
+      "type": "number",
+      "min": 0
+     },
+     {
+      "id": "ad_conv",
+      "label": "Reklam dönüşümü",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "ad_value",
+      "label": "Reklam dönüşüm değeri",
+      "type": "number",
+      "min": 0
+     },
+     {
+      "id": "note",
+      "label": "Not",
+      "type": "text",
+      "placeholder": "ör. Kasım indirimi; site taşıma ayı"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "org_clicks",
+     "org_conv",
+     "ad_conv"
+    ],
+    "addLabel": "Ay ekle"
    }
   ]
  }

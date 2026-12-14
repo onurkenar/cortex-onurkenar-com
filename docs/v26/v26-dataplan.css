@@ -40,3 +40,14 @@
 .vpAwDash .vpAwW{display:inline-block;margin:0 8px 6px 0;padding:1px 8px;border-radius:999px;background:#fdecea;color:#a12622;font-size:12px;font-weight:700}
 [data-theme="dark"] .vpAwDash .vpAwW{background:#3a1d1b;color:#f3a29b}
 .vpAwDash .lk{margin-right:12px}
+
+/* Fırsat Havuzu: sayfa güncelleme görevi; dashboard: yıllık plan kutusu (2026-12-14) */
+.vpUpd{margin:10px 0;padding:10px 12px;border:1px dashed var(--line,#d9dde3);border-radius:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vpUpd .prHint{margin:0}.vpUpd.on{display:block;border-style:solid;background:#f7f9fc}.vpUpd.on>b{display:block;margin-bottom:6px}
+.vpUpd textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px}
+.vpUpdDone{display:flex;gap:6px;align-items:center;font-size:13px;align-self:end}
+.vpUpdChip{background:#eef3ff;color:#2848a8}
+[data-theme="dark"] .vpUpd{border-color:#2a323c}[data-theme="dark"] .vpUpd.on{background:#161c23}[data-theme="dark"] .vpUpdChip{background:#1b2a48;color:#9db8ff}
+.vpDashWrap{display:contents}
+.vpAwDash .vpAwL0{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.vpUpd .vpUpdUrl{display:block;margin:-2px 0 8px;font-size:12px;color:var(--muted)}

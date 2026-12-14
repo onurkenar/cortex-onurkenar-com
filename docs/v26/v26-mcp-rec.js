@@ -47,6 +47,8 @@ const MR=[
 ["vp_aw_metrics",["mentions"],["pending-brand24","meltwater"]],
 ["vp_aw_pr",["releases","expert","data_story"],["meltwater"]],
 ["vp_aw_creative","*",["canva"]],
+["vp_sources",["ai_vis"],["peec-ai","profound"]],
+["vp_tt_plan","*",["tiktok-for-business"]],
  ["mk_st_mcp",["ahrefs_mcp"],["ahrefs"]],["mk_st_mcp",["semrush_mcp"],["semrush"]],["mk_st_mcp",["similarweb_mcp"],["similarweb"]],
  ["au_access",["ga4"],["google-analytics"]],
  ["mk_prospect_tools",["apollo"],["apollo"]],["mk_prospect_tools",["zoominfo"],["zoominfo"]],["mk_prospect_tools",["lusha"],["lusha"]],["mk_prospect_tools",["crunchbase"],["crunchbase-mcp"]],
