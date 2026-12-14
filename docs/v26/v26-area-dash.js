@@ -10,7 +10,7 @@
    docs/v26/v26-area-dash.{js,css} → docs/v26/alan_dashboard_ekle.py */
 (function(){
 if(typeof goArea!=="function"||typeof configPage==="undefined")return;
-const LB={common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO Denetimi",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış İstihbaratı",linkedin:"LinkedIn"};
+const LB={common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO Denetimi",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış İstihbaratı",linkedin:"LinkedIn",dataplan:"Yıllık İçerik & Reklam Planı"};
 const DESC={
  common:"Marka, kurum, iletişim, işletme ve pazar, marka görünümü, eylem çağrıları, dijital hesaplar, rakipler ve hedef sorgular. Proje, pazarlama ve SEO bölümleri bu bilgileri yeniden sormadan buradan okur.",
  project:"Sitenin yapılandırma kararları: başlangıç, tasarım ve arayüz, içerik ve yönetim, iş modülleri, SEO, teknik mimari, sunucu, güvenlik, performans, geliştirme süreci ve yayın.",
@@ -22,6 +22,7 @@ const DESC={
  plan:"İçerik planının dönemi ve kayıtları: ürün ve hizmetler, blog, sosyal paylaşımlar, takvim, özel günler, mailing, etkinlikler, reklamlar ve dışa aktarım.",
  creative:"Markanın kreatif çizgisi: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk, grafik öğeler, fotoğraf, hareket ve ses kimliği, video üretimi, sosyal medya şablonları, dijital reklam, basılı uygulamalar, tasarım teslim standardı, brief ve görsel üretimi, şablon sistemi ve marka kreatif kılavuzu.",
  rivals:"Rakip listesi ve her rakibin ayrıntıları (profil, ürün, kanal, ölçek, şube, fiyat, reklam), rakip analizi, Google, Meta ve LinkedIn rakip takibi, SEO'da rakip karşılaştırması, karşı aksiyonlar.",
+ dataplan:"Yıllık içerik ve reklam planı: geçmiş 16 ayın Search Console, GA4 ve Google Ads verisiyle satın alma niyetli kelime fırsatları, rakip içerik açığı, haftalık ve aylık blog / sosyal medya planı, Meta ve Google reklam planı; seçimlerden uygulama promptları üretilir.",
  linkedin:"LinkedIn reklamları: hesap ve erişim, kampanya hedefleri ve yapısı, teklif ve bütçe, hedefleme ve eşleşen kitleler, reklam türleri ve ölçüleri, reklam metni ve kreatif, Lead Gen Form ve CRM, Insight Tag ve Conversions API, test ve optimizasyon; seçimlerden LinkedIn reklam kurulum ve uygulama promptu üretilir.",
  sales:"İdeal müşteri profili ve hedef hesaplar, satın alma sinyalleri, aday bulma araçları ve soğuk erişim kuralları, veri zenginleştirme ve doğrulama, soğuk erişim dizileri ve ölçüm, potansiyel müşteri adayları ve firmanın şirket / dizin profilleri."};
 const ad=document.createElement("div");ad.id="areaDash";ad.hidden=true;

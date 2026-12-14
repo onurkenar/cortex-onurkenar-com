@@ -15,14 +15,14 @@
    Sekmeler (2026-11-15): "Adım Adım Kılavuz" (varsayılan, window.GUIDE — docs/v26/v26-guide.js) ve "Karar Görevleri" (bu liste).
    Kaynak docs/v26/v26-todo.{js,css} → docs/v26/yapilacaklar_ekle.py */
 (()=>{
-const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO Denetimi"],["google","Google Servisleri"],["meta","Meta Servisleri"],["ai","Yapay Zekâ"],["plan","İçerik Planlama"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış İstihbaratı"],["linkedin","LinkedIn"]],
+const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO Denetimi"],["google","Google Servisleri"],["meta","Meta Servisleri"],["ai","Yapay Zekâ"],["plan","İçerik Planlama"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış İstihbaratı"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"]],
  PH=[["Proje temeli ve mimari",["Başlangıç","Teknik Mimari","Sunucu & Altyapı"]],["Tasarım ve arayüz",["Tasarım & Arayüz"]],["İçerik ve yönetim",["İçerik & Yönetim"]],["İş modülleri",["İş Modülleri"]],["SEO ve görünürlük",["SEO & Görünürlük"]],["Güvenlik ve gizlilik",["Güvenlik & Gizlilik"]],["Performans, test ve geliştirme süreci",["Performans & Test","Geliştirme Süreci"]],["Yayın ve operasyon",["Yayın & Operasyon"]]],
  ICON="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5",
  /* sıklıklar: ad, takvim aralığı (d gün / m ay) ya da olay */
  PER={"1w":["Haftalık",{d:7}],"2w":["2 haftada bir",{d:14}],"1m":["Aylık",{m:1}],"3m":["3 ayda bir",{m:3}],"6m":["6 ayda bir",{m:6}],"1y":["Yılda bir",{m:12}],"rel":["Her yeni sürümde",null,"rel"],"camp":["Her kampanyada",null,"camp"]},
  EVN={rel:["Yeni sürüm yayınlandı","sürüm"],camp:["Yeni kampanya başladı","kampanya"]},
  /* sıklığı kararın kendisi olan alanlar (seçilen değer → sıklık) */
- RC={si_refresh:{"90d":"3m","180d":"6m"},kt_review:{"6m":"6m","12m":"1y",campaign:"camp"},restore_testing:{Quarterly:"3m",Biannual:"6m",Annual:"1y","Before Major Release":"rel"},
+ RC={vp_review:{monthly_quarterly:"1m",quarterly:"3m",yearly:"1y"},vp_meta_refresh:{"2w":"2w","4w":"1m"},si_refresh:{"90d":"3m","180d":"6m"},kt_review:{"6m":"6m","12m":"1y",campaign:"camp"},restore_testing:{Quarterly:"3m",Biannual:"6m",Annual:"1y","Before Major Release":"rel"},
   au_recheck:{monthly:"1m",quarterly:"3m"},
   mk_plan_period:{monthly:"1m",quarterly:"3m",half:"6m",yearly:"1y"},
   mk_comp_refresh:{monthly:"1m",quarterly:"3m",campaign:"camp"},

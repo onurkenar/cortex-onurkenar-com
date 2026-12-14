@@ -1,0 +1,32 @@
+/* 13. Yıllık İçerik & Reklam Planı — bağlam kartı (2026-12-14). Kaynak docs/v26/v26-dataplan.css → docs/veri-plan/arayuz_ekle.py */
+.vpCtx{border:1px solid var(--line,#e3e6ea);border-radius:10px;padding:12px 14px;margin:0 0 16px;background:var(--surface,#fff)}
+.vpCtx h3{margin:0 0 4px;font-size:15px}
+.vpCtx>p{margin:0 0 10px;color:var(--muted,#5b6470);font-size:13px}
+.vpCtxRow{display:grid;grid-template-columns:minmax(150px,220px) 1fr auto;gap:4px 12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line,#eef0f3);font-size:13.5px}
+.vpCtxRow b{font-weight:600}
+.vpCtxRow .vpMiss{color:#a15c00}
+.vpCtxRow button{font:inherit;font-size:12.5px;background:none;border:0;color:var(--accent,#1d4ed8);cursor:pointer;padding:2px 0;white-space:nowrap}
+@container (max-width:560px){.vpCtxRow{grid-template-columns:1fr auto}.vpCtxRow>span{grid-column:1/-1}}
+[data-theme="dark"] .vpCtx{background:#151b22;border-color:#2a323c}
+[data-theme="dark"] .vpCtxRow{border-color:#232a33}
+[data-theme="dark"] .vpCtxRow .vpMiss{color:#f0b35c}
+.vpStages{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.vpStage{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;border:1px solid var(--line,#e3e6ea);border-radius:8px;padding:10px 12px}
+.vpStage>div:first-child{display:grid;gap:2px}.vpStage>div:first-child span{color:var(--muted,#5b6470);font-size:13px}
+.vpStage .mkBtns{margin:0}.vpStage .vpPrev{grid-column:1/-1;margin-top:4px}
+#vpImpTx{width:100%;box-sizing:border-box;font:inherit;font-size:13px;border:1px solid var(--line,#e3e6ea);border-radius:8px;padding:8px 10px;background:var(--surface,#fff);color:inherit}
+.vpImpMsg{margin:8px 0 0;font-size:13px}
+@container (max-width:640px){.vpStage{grid-template-columns:1fr}}
+[data-theme="dark"] .vpStage{border-color:#2a323c}
+[data-theme="dark"] #vpImpTx{background:#11161c;border-color:#2a323c}
+.vpSt{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef1f5;color:#3b4552;white-space:nowrap}
+.vpSt-planlandi{background:#e8f0fe;color:#1d4ed8}.vpSt-yayinlandi{background:#fff4e0;color:#8a5300}.vpSt-girdi{background:#e6f6ec;color:#16723c}.vpSt-vazgecildi{background:#f3f4f6;color:#6b7280;text-decoration:line-through}
+.vpPoolDl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px 16px;margin:4px 0 10px}
+.vpPoolDl dt{font-size:12px;color:var(--muted,#5b6470)}.vpPoolDl dd{margin:0;font-size:13.5px;overflow-wrap:anywhere}
+.vpPoolCtl{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:10px;margin-bottom:8px}
+.vpPoolFl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.vpPoolFl .control{width:auto;min-width:160px}.vpPoolFl input[type=search]{flex:1 1 220px}
+.vpPoolImp{margin:8px 0;border:1px dashed var(--line,#d9dde3);border-radius:8px;padding:8px 12px}.vpPoolImp summary{cursor:pointer;font-weight:600}
+#vpPoolTx{width:100%;box-sizing:border-box;font:inherit;font-size:13px}.vpPoolCamp{width:auto;max-width:260px}
+@container (max-width:560px){.vpPoolCtl{grid-template-columns:1fr}}
+[data-theme="dark"] .vpSt{background:#232a33;color:#c9d1db}[data-theme="dark"] .vpSt-planlandi{background:#1b2a48;color:#9db8ff}[data-theme="dark"] .vpSt-yayinlandi{background:#3a2c12;color:#f0c27a}[data-theme="dark"] .vpSt-girdi{background:#15321f;color:#7fd49e}
+[data-theme="dark"] .vpPoolImp{border-color:#2a323c}

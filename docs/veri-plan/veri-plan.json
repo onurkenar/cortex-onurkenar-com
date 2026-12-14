@@ -1,0 +1,2219 @@
+{
+ "version": "2026-12-14",
+ "area": "marketing",
+ "sub": "dataplan",
+ "group": "Yıllık İçerik & Reklam Planı",
+ "afterSub": "linkedin",
+ "order": [
+  "vp_scope",
+  "vp_data",
+  "vp_intent",
+  "vp_kw",
+  "vp_gap",
+  "vp_content",
+  "vp_meta",
+  "vp_google",
+  "vp_pool",
+  "vp_report"
+ ],
+ "sectionAdd": [
+  {
+   "id": "vp_scope",
+   "name": "Kapsam, Hedefler ve Döngü",
+   "en": "Annual Plan Scope & Goals",
+   "icon": "◎",
+   "desc": "Yıllık plana girecek kanalları, planın iş hedefini, sayısal yıllık hedefleri, reklam bütçesinin aylara dağıtımını ve planın yıl içinde nasıl güncelleneceğini belirler",
+   "guide": {
+    "purpose": "Bu menü geçmiş dönemin arama, ziyaret ve reklam verisine dayanarak bir yıllık içerik ve reklam planı kurdurur. Plan dönemi 8. İçerik Planlama › Plan & Dönem'den, içerik sıklığı Pazarlama'daki blog ve sosyal medya sıklığı kararlarından, reklam bütçesi Google Ads ve Meta Ads aylık bütçelerinden gelir; burada yalnız planın kapsamı, hedefi ve güncelleme döngüsü seçilir.",
+    "criteria": [
+     "Plan dönemi 8.1'de girildi mi? Menünün bütün çıktıları bu döneme göre haftalara ve aylara bölünür.",
+     "Hedef ölçülebilir mi? Lead, satış, randevu gibi bir dönüşüm olayına bağlanmayan hedef plan önceliğini belirleyemez.",
+     "Sayısal hedefler geçmiş veriyle tutarlı mı? Boş bırakılırsa prompt Claude'dan geçmiş veriye dayanan öneri ister, rakam uydurulmaz."
+    ],
+    "pitfalls": [
+     "Yıllık planı bir kez yapıp yıl boyunca güncellememek: sıralar, rakipler ve maliyetler değişir.",
+     "Reklam bütçesini her aya eşit bölüp talebin yoğun olduğu aylarda bütçesiz kalmak."
+    ],
+    "resources": [
+     {
+      "title": "Search Console — API ile veri dışa aktarma",
+      "url": "https://support.google.com/webmasters/answer/12919192?hl=en",
+      "note": "Performans verisi 16 ay; API'de günlük 50.000 satır / tür / mülk."
+     },
+     {
+      "title": "Google — Faydalı, güvenilir, insan odaklı içerik",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "note": "İçeriği arama motoru için değil kullanıcı için üretme ölçütleri."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_data",
+   "name": "Veri Kaynakları ve Kalite",
+   "en": "Data Sources & Quality",
+   "icon": "▤",
+   "desc": "Analizde kullanılacak veri kaynaklarını (Search Console, GA4, Google Ads, SEO araçları, Anahtar Kelime Planlayıcı, rakip site taraması), her kaynağa erişim yolunu (MCP, CSV, API) ve veri kalite kontrollerini belirler",
+   "guide": {
+    "purpose": "Cortex verinizi kendisi okumaz; bu bölüm Claude'un veriye nasıl ulaşacağını belirler. MCP bağlantısı olan kaynaklar canlı okunur, olmayanlar için prompt hangi raporun hangi süzgeç ve dönemle dışa aktarılacağını adım adım yazar. Search Console performans verisini 16 ay tutar; analiz bu pencereyle ve aynı ayların önceki yılla karşılaştırmasıyla yapılır.",
+    "criteria": [
+     "Her seçili kaynağın erişim yolu belli mi?",
+     "Search Console'da arayüzden dışa aktarım 1.000 satırla sınırlıdır; büyük sitede API ya da toplu dışa aktarım gerekir.",
+     "Marka ve marka dışı sorgular ayrılıyor mu? Marka sorguları fırsat analizini şişirir."
+    ],
+    "pitfalls": [
+     "Arayüzden indirilen 1.000 satırı bütün veri sanmak.",
+     "Search Console toplamlarının satır toplamıyla tutmamasını hata saymak: anonimleştirilmiş sorgular tabloda görünmez.",
+     "SEO aracı tahminlerini (hacim, trafik) kesin veri gibi raporlamak."
+    ],
+    "resources": [
+     {
+      "title": "Search Console — Rapordan veri dışa aktarma",
+      "url": "https://support.google.com/webmasters/answer/12919797?hl=en",
+      "note": "Arayüzden dışa aktarım en çok 1.000 satır."
+     },
+     {
+      "title": "Search Console — API ile veri dışa aktarma",
+      "url": "https://support.google.com/webmasters/answer/12919192?hl=en",
+      "note": "Performans verisi 16 ay; API'de günlük 50.000 satır / tür / mülk."
+     },
+     {
+      "title": "Search Console API — Bütün veriyi alma",
+      "url": "https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data",
+      "note": "İstek başına en çok 25.000 satır; startRow ile sayfalama."
+     },
+     {
+      "title": "Google Search Central — Performans verisi süzme ve sınırlar",
+      "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+      "note": "Anonimleştirilmiş sorgular ve satır sınırları neden toplamla tutmaz."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_intent",
+   "name": "Satın Alma Niyeti ve Puanlama",
+   "en": "Purchase Intent & Scoring",
+   "icon": "◇",
+   "desc": "Satın almayı tetikleyen kelimelerin nasıl belirleneceğini (niyet sınıfı, kalıplar, arama sonucu özellikleri, dönüşüm kanıtı) ve fırsatların hangi ağırlıklarla puanlanacağını belirler",
+   "guide": {
+    "purpose": "Planın önceliği satın almaya yakın kelimelerdir. Kelimeler işlem, ticari, bilgi ve navigasyon niyetine ayrılır; Google Ads'te dönüşüm getiren arama terimleri ve GA4'te dönüşüme giden giriş sayfalarıyla doğrulanır. Fırsat puanı burada seçilen ağırlıklarla hesaplanır ve içerik ile reklam sırası bu puana göre kurulur.",
+    "criteria": [
+     "Ağırlıkların toplamı 100 mü?",
+     "Dönüşüm kanıtı gerçek veriden mi geliyor (Ads arama terimi raporu, GA4 giriş sayfası)?",
+     "Sektöre özgü satın alma kalıpları (randevu, teklif al, fiyat …) yazıldı mı?"
+    ],
+    "pitfalls": [
+     "Yalnız aranma hacmine bakıp satın alma niyeti düşük kelimelere içerik yığmak.",
+     "Marka sorgularını fırsat listesine katmak."
+    ],
+    "resources": [
+     {
+      "title": "Google Search Central — Performans verisi süzme ve sınırlar",
+      "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+      "note": "Anonimleştirilmiş sorgular ve satır sınırları neden toplamla tutmaz."
+     },
+     {
+      "title": "Google — Faydalı, güvenilir, insan odaklı içerik",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "note": "İçeriği arama motoru için değil kullanıcı için üretme ölçütleri."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_kw",
+   "name": "Kelime Fırsatları ve Eşikler",
+   "en": "Keyword Opportunities & Thresholds",
+   "icon": "↗",
+   "desc": "Aranma trafiği yüksek ama sıralamaya giremediğiniz ya da geride kaldığınız kelimelerin eşiklerini (hacim, sıra aralığı, zorluk) ve aranacak fırsat türlerini belirler",
+   "guide": {
+    "purpose": "Bu bölüm “fırsat” sayılan kelimenin ölçütlerini sayıyla tanımlar. Önerilen değerler başlangıçtır; sektörün arama hacmine göre değiştirilir ve prompta aynen yazılır. Claude bu eşiklerle bir fırsat listesi ve analiz raporu üretir.",
+    "criteria": [
+     "En düşük hacim sektöre uygun mu? Niş B2B konularda 30–50 aramalık kelime de değerlidir.",
+     "“Geride” aralığı gerçekçi mi? 4–20. sıra çoğu sitede en hızlı kazanılan bölgedir.",
+     "Zorluk eşiği sitenin otoritesine uygun mu?"
+    ],
+    "pitfalls": [
+     "Eşikleri çok gevşek bırakıp yönetilemeyecek uzunlukta liste üretmek.",
+     "Kanibalizasyonu (aynı sorguda birden çok sayfa) yeni içerik açarak büyütmek."
+    ],
+    "resources": [
+     {
+      "title": "Search Console — API ile veri dışa aktarma",
+      "url": "https://support.google.com/webmasters/answer/12919192?hl=en",
+      "note": "Performans verisi 16 ay; API'de günlük 50.000 satır / tür / mülk."
+     },
+     {
+      "title": "Google Search Central — Performans verisi süzme ve sınırlar",
+      "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+      "note": "Anonimleştirilmiş sorgular ve satır sınırları neden toplamla tutmaz."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_gap",
+   "name": "Rakip İçerik Açığı",
+   "en": "Competitor Content Gap",
+   "icon": "⇄",
+   "desc": "Rakiplerde olup sizde olmayan ya da zayıf kalan konuların hangi yöntemlerle bulunacağını ve rakip başına incelenecek sayfa sınırını belirler; rakipler 10.1 Rakip Listesi'nden gelir",
+   "guide": {
+    "purpose": "Rakip içerik açığı; rakiplerin sıralandığı ama sizin sıralanmadığınız ya da zayıf kaldığınız konuları bulur ve bunları içerik planına çevirir. Rakip listesi 10. Rakipler › Rakip Listesi'nden alınır; araçların bulduğu ama listede olmayan organik rakipler raporda ayrı önerilir.",
+    "criteria": [
+     "10.1 Rakip Listesi dolu mu?",
+     "Rakip başına sayfa sınırı API birimi bütçesine uygun mu?",
+     "Açık konular satın alma niyetine göre önceliklendiriliyor mu?"
+    ],
+    "pitfalls": [
+     "Rakip içeriğini kopyalamak ya da yalnız yeniden yazmak: içerik kendi uzmanlığınız ve verinizle özgün üretilir.",
+     "Rakibin her konusunu açık saymak: sizin hizmetinizle ilgisiz konular plana girmez."
+    ],
+    "resources": [
+     {
+      "title": "Google — Faydalı, güvenilir, insan odaklı içerik",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "note": "İçeriği arama motoru için değil kullanıcı için üretme ölçütleri."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_content",
+   "name": "İçerik Planı Kuralları",
+   "en": "Content Plan Rules",
+   "icon": "✎",
+   "desc": "Blog ve sosyal medya planının huni dağılımını, yeni içerik / güncelleme oranını, konu kümesi yaklaşımını, sosyal paylaşımların blogdan türetilmesini ve mevsimselliği belirler; yayın sıklığı Pazarlama kararlarından gelir",
+   "guide": {
+    "purpose": "Haftalık ve aylık içerik planı bu kurallarla kurulur. Kaç içerik çıkacağı Pazarlama'daki blog ve sosyal medya sıklığı kararlarından, hangi konunun hangi haftaya gireceği fırsat puanı ve mevsimsellikten gelir. Plan 8.3 Blog Yazıları ve 8.4 Sosyal Paylaşımlar'a içe aktarılabilecek biçimde üretilir; 8.13 İş Gücü kapasitesi aşılırsa uyarı verilir.",
+    "criteria": [
+     "Huni dağılımının toplamı 100 mü?",
+     "Zirve aylar için içerik zirveden 6–8 hafta önce yayımlanıyor mu?",
+     "Mevcut sayfaların güncellenmesi planda yer alıyor mu?"
+    ],
+    "pitfalls": [
+     "Sıklığı kapasitenin üstünde planlamak.",
+     "Sosyal paylaşımı blogdan bağımsız kurup aynı konuyu iki kez araştırmak."
+    ],
+    "resources": [
+     {
+      "title": "Google — Faydalı, güvenilir, insan odaklı içerik",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "note": "İçeriği arama motoru için değil kullanıcı için üretme ölçütleri."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_meta",
+   "name": "Meta Reklam Planı",
+   "en": "Meta Ads Annual Plan",
+   "icon": "◉",
+   "desc": "Meta'da rakibe göre reklam kurgusunu (konumlama, rakip marka ilgi alanı, benzer kitle ve Advantage+, rakip adı kullanılmadan karşılaştırma), ürün / hizmet kategorisi reklamlarının yapısını ve kreatif yenileme sıklığını belirler",
+   "guide": {
+    "purpose": "Meta reklam planı rakip reklamlarının açılarına karşı konumlama ve ürün / hizmet kategorisi kampanyalarından oluşur. Plan 8.10 Meta Ads'e içe aktarılabilecek biçimde üretilir. Türkiye'de karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanı kullanılamaz (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 8, 2018 değişikliği); kıyas adsız ve ispatlanabilir yapılır.",
+    "criteria": [
+     "Rakip reklam kayıtları (10.3) güncel mi?",
+     "Her rakip marka ilgi alanı Reklam Yöneticisi'nde gerçekten seçilebiliyor mu? Meta 2025'te bazı ilgi alanlarını birleştirdi.",
+     "Karşılaştırma iddiaları bağımsız raporla ispatlanabiliyor mu?"
+    ],
+    "pitfalls": [
+     "Reklam metninde ya da görselde rakibin adını, markasını, logosunu kullanmak.",
+     "Rakibin müşterilerine doğrudan ulaşılabileceğini sanmak: Meta rakibin kitlesini vermez."
+    ],
+    "resources": [
+     {
+      "title": "Meta — Marketing API v24.0 (ilgi alanı birleştirme)",
+      "url": "https://developers.facebook.com/blog/post/2025/10/08/introducing-graph-api-v24-and-marketing-api-v24/",
+      "note": "8 Ekim 2025'ten itibaren bazı ayrıntılı hedefleme ilgi alanları birleştirildi; etkilenen seçenekler yeni kampanyada kullanılamaz."
+     },
+     {
+      "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği (RG 10.01.2015)",
+      "url": "https://resmigazete.gov.tr/eskiler/2015/01/20150110-5.htm",
+      "note": "m. 8 karşılaştırmalı reklam koşulları, m. 9 ispat külfeti."
+     },
+     {
+      "title": "Yönetmelik değişikliği (RG 28.12.2018)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2018/12/20181228-10.htm",
+      "note": "Karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanına yer verilemez."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_google",
+   "name": "Google Reklam Planı",
+   "en": "Google Ads Annual Plan",
+   "icon": "▣",
+   "desc": "Google arama reklamlarının fırsat havuzundan nasıl kurulacağını, rakip siteleri gezenlere benzer kitle hedeflemesini, rakip marka aramalarını ve Performance Max yapısını belirler",
+   "guide": {
+    "purpose": "Google reklam planı arama kampanyaları, rakip odaklı kitle kampanyaları ve Performance Max'ten oluşur ve 8.9 Google Ads'e içe aktarılabilecek biçimde üretilir. Rakibin ziyaretçisi doğrudan hedeflenemez: rakip site adresleriyle kurulan özel segment, o sitelere benzeyen siteleri gezen kitleye ulaşır ve Display, Gmail, Demand Gen ve Video kampanyalarında kullanılır; Performance Max'te yalnız kitle sinyali olur.",
+    "criteria": [
+     "Arama reklam grupları satın alma niyetli fırsatlardan mı kuruluyor?",
+     "Performance Max'te her varlık grubunun arama temaları (en çok 50) ve kitle sinyali belli mi?",
+     "Rakip marka aramalarında reklam metni rakip adı içermiyor mu?"
+    ],
+    "pitfalls": [
+     "Özel segmenti arama kampanyasında hedefleme sanmak.",
+     "Kitle sinyalini sınır sanmak: Performance Max sinyalin dışına da gösterir.",
+     "Organikte zaten ilk sıralarda olunan kelimeye ölçmeden bütçe ayırmak."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Özel segmentler",
+      "url": "https://support.google.com/google-ads/answer/9805516?hl=en",
+      "note": "Display, Gmail, Demand Gen ve Video kampanyalarında; URL ile kurulan segment benzer siteleri gezenlere ulaşır, reklam o sitelerde çıkmaz. Performance Max'te yalnız kitle sinyali."
+     },
+     {
+      "title": "Google Ads — Performance Max arama temaları",
+      "url": "https://support.google.com/google-ads/answer/14767319?hl=en",
+      "note": "Varlık grubu başına en çok 50 arama teması."
+     },
+     {
+      "title": "Yönetmelik değişikliği (RG 28.12.2018)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2018/12/20181228-10.htm",
+      "note": "Karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanına yer verilemez."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_pool",
+   "name": "Fırsat Havuzu",
+   "en": "Opportunity Pool",
+   "icon": "◆",
+   "desc": "Claude'un fırsat raporundaki kelime fırsatlarını ve rakip içerik açıklarını kayıt olarak tutar: durum (aday, planlandı, yayımlandı, sıralamaya girdi, vazgeçildi), aylık sıra geçmişi ve bağlı blog yazısı / reklam grubu",
+   "guide": {
+    "purpose": "Fırsat Havuzu yıllık planın dayanağıdır. Claude'un Aşama 2'de ürettiği firsatlar.json buraya içe aktarılır; her fırsatın puanı, sırası, niyeti ve önerisi tutulur. Fırsattan 8.3'te blog taslağı ya da 8.9'da reklam grubu açılabilir; aylık kontrolde güncellenen firsatlar.json yeniden içe aktarılınca sıra geçmişine o ayın sırası eklenir, sizin girdiğiniz durum ve notlar korunur.",
+    "criteria": [
+     "Fırsatların puanı ve kaynağı (araç tahmini mi, gerçek veri mi) belli mi?",
+     "Planlanan her içerik ya da reklam grubu bir fırsata bağlı mı?",
+     "Yayımlanan fırsatların sırası her ay güncelleniyor mu?"
+    ],
+    "pitfalls": [
+     "Havuzdaki bütün fırsatları aynı anda plana almak: kapasite ve yayın sıklığı sınırı aşılır.",
+     "Vazgeçilen fırsatları silmek: aynı kelime sonraki raporda yeniden önerilir; “vazgeçildi” durumu bunu gösterir."
+    ],
+    "resources": [
+     {
+      "title": "Search Console — API ile veri dışa aktarma",
+      "url": "https://support.google.com/webmasters/answer/12919192?hl=en",
+      "note": "Performans verisi 16 ay; API'de günlük 50.000 satır / tür / mülk."
+     },
+     {
+      "title": "Google Search Central — Performans verisi süzme ve sınırlar",
+      "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+      "note": "Anonimleştirilmiş sorgular ve satır sınırları neden toplamla tutmaz."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_report",
+   "name": "Uygulama Promptları",
+   "en": "Annual Plan Implementation Prompts",
+   "icon": "▶",
+   "desc": "Menüdeki kararlardan Claude'a verilecek aşamalı uygulama promptlarını üretir (veri toplama, fırsat ve rakip açığı raporu, içerik planı, reklam planı, birleştirme ve kontrol, aylık güncelleme) ve Claude'un ürettiği plan JSON'unu 8. İçerik Planlama'ya aktarır",
+   "guide": {
+    "purpose": "Bu bölüm menüdeki bütün kararları sırayla çalıştırılacak altı prompta çevirir. Her aşama ayrı kopyalanır ya da indirilir; Claude her aşamanın sonunda rapor verir ve onayınızı bekler. İçerik ve reklam aşamaları planı hem Markdown rapor hem JSON olarak verir; JSON bu bölümün başındaki kutudan içe aktarılınca blog ve sosyal paylaşımlar 8.3 / 8.4'e, Google Ads ve Meta Ads kampanyaları 8.9 / 8.10'a yazılır ve haftalık / aylık görünüm 8.5 Takvim'de oluşur.",
+    "criteria": [
+     "Promptu almadan önce eksik listesi boş mu? Eksik karar promptta boş kalır.",
+     "Veriye erişim yolu hazır mı? MCP bağlantıları projeye eklendi mi, CSV dosyaları indirildi mi?",
+     "Aşamalar sırayla mı yürütülüyor? Fırsat raporu veri toplama aşamasının çıktılarını, içerik ve reklam planı fırsat raporunu kullanır."
+    ],
+    "pitfalls": [
+     "Bütün aşamaları tek seferde yaptırmak: hata ayıklama ve onay noktası kalmaz.",
+     "Claude'a şifre ya da erişim jetonu vermek: MCP bağlantısı ya da kullanıcının indirdiği dosya kullanılır.",
+     "İçe aktarmadan önce JSON'u denetlememek: içe aktarma aynı kimlikteki kaydı günceller."
+    ],
+    "resources": [
+     {
+      "title": "Search Console — API ile veri dışa aktarma",
+      "url": "https://support.google.com/webmasters/answer/12919192?hl=en",
+      "note": "Performans verisi 16 ay; API'de günlük 50.000 satır / tür / mülk."
+     },
+     {
+      "title": "Search Console — Rapordan veri dışa aktarma",
+      "url": "https://support.google.com/webmasters/answer/12919797?hl=en",
+      "note": "Arayüzden dışa aktarım en çok 1.000 satır."
+     },
+     {
+      "title": "Google Ads — Özel segmentler",
+      "url": "https://support.google.com/google-ads/answer/9805516?hl=en",
+      "note": "Display, Gmail, Demand Gen ve Video kampanyalarında; URL ile kurulan segment benzer siteleri gezenlere ulaşır, reklam o sitelerde çıkmaz. Performance Max'te yalnız kitle sinyali."
+     },
+     {
+      "title": "Yönetmelik değişikliği (RG 28.12.2018)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2018/12/20181228-10.htm",
+      "note": "Karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanına yer verilemez."
+     }
+    ]
+   }
+  }
+ ],
+ "fields": {
+  "vp_scope": [
+   {
+    "id": "vp_channels",
+    "label": "Plana Girecek Kanallar",
+    "en": "Planned Channels",
+    "type": "multiselect",
+    "explanation": "Yıllık plana girecek kanalları belirler. Bu menünün öteki kararları en az bir kanal seçilince açılır; içerik kuralları blog ya da sosyal medyada, Meta ve Google bölümleri ilgili reklam kanalında görünür.",
+    "scenario": "Planlamaya başlarken.",
+    "example": "Blog + sosyal medya + Google Ads + Meta Ads.",
+    "rule": "Yıllık içerik ve reklam planı şu kanalları kapsar: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru"
+    ],
+    "options": [
+     {
+      "value": "blog",
+      "label": "Blog",
+      "explanation": "Arama niyetine göre blog ve rehber içerikleri.",
+      "scenario": "Organik arama trafiği hedefleniyorsa.",
+      "example": "Haftada 1 rehber yazısı.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "social",
+      "label": "Sosyal medya",
+      "explanation": "Instagram, LinkedIn, Facebook vb. paylaşımlar.",
+      "scenario": "Sosyal mecralar Pazarlama › Mecralar'da seçiliyse.",
+      "example": "Blogdan türetilen carousel ve Reels.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "google_ads",
+      "label": "Google Ads",
+      "explanation": "Arama, rakip odaklı kitle ve Performance Max.",
+      "scenario": "Reklam Kanalları'nda Google seçiliyse.",
+      "example": "Kategori başına arama kampanyası.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "meta_ads",
+      "label": "Meta Ads",
+      "explanation": "Rakibe göre ve kategori reklamları.",
+      "scenario": "Reklam Kanalları'nda Meta seçiliyse.",
+      "example": "Kategori başına reklam seti.",
+      "ruleDetail": ""
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_ads_channels",
+      "map": {
+       "google": [
+        "google_ads"
+       ],
+       "meta": [
+        "meta_ads"
+       ]
+      }
+     },
+     {
+      "field": "mk_blog_cadence",
+      "map": {
+       "w2_3": [
+        "blog"
+       ],
+       "w1": [
+        "blog"
+       ],
+       "m2": [
+        "blog"
+       ],
+       "m1": [
+        "blog"
+       ]
+      }
+     },
+     {
+      "field": "mk_social_cadence",
+      "map": {
+       "w1_2": [
+        "social"
+       ],
+       "w3_4": [
+        "social"
+       ],
+       "w5": [
+        "social"
+       ],
+       "daily": [
+        "social"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_goals",
+    "label": "Planın İş Hedefi",
+    "en": "Plan Business Goal",
+    "type": "multiselect",
+    "explanation": "Planın hangi dönüşüme hizmet ettiğini belirler. Fırsat puanındaki dönüşüm kanıtı ve reklam optimizasyonu bu hedeflere göre kurulur.",
+    "scenario": "Hedefi belirlerken.",
+    "example": "Teklif talebi + randevu.",
+    "rule": "Yıllık planın iş hedefi: {labels}. İçerik ve reklam önceliği bu dönüşümlere yakınlığa göre belirlenir.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "lead",
+      "label": "Lead / iletişim talebi",
+      "explanation": "Form, telefon, WhatsApp ya da e-posta ile talep.",
+      "scenario": "Hizmet satan işletmeler.",
+      "example": "İletişim formu gönderimi.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "quote",
+      "label": "Teklif talebi",
+      "explanation": "Fiyat ya da teklif isteği.",
+      "scenario": "B2B ve proje bazlı hizmetler.",
+      "example": "Teklif al formu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "booking",
+      "label": "Randevu / rezervasyon",
+      "explanation": "Takvimden randevu.",
+      "scenario": "Klinik, danışmanlık, ofis kiralama vb.",
+      "example": "Online randevu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "sale",
+      "label": "Online satış",
+      "explanation": "Sitede ödeme.",
+      "scenario": "E-ticaret.",
+      "example": "Satın alma.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "signup",
+      "label": "Kayıt / üyelik",
+      "explanation": "Etkinlik, deneme ya da üyelik kaydı.",
+      "scenario": "SaaS, eğitim, etkinlik.",
+      "example": "Ücretsiz deneme kaydı.",
+      "ruleDetail": ""
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_conversions",
+      "map": {
+       "form": [
+        "lead",
+        "quote"
+       ],
+       "phone": [
+        "lead"
+       ],
+       "whatsapp": [
+        "lead"
+       ],
+       "email": [
+        "lead"
+       ],
+       "download": [
+        "lead"
+       ],
+       "purchase": [
+        "sale"
+       ],
+       "event_register": [
+        "signup"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_targets",
+    "label": "Yıllık Sayısal Hedefler",
+    "en": "Annual Numeric Targets",
+    "type": "matrix",
+    "explanation": "Plan döneminin sayısal hedeflerini belirler. Boş bırakılan hedef için Claude geçmiş veriye dayanan bir öneri yapar ve gerekçesini yazar; rakam uydurulmaz.",
+    "scenario": "Hedefler yönetimle konuşulduysa.",
+    "example": "Organik tıklama 120.000, organik dönüşüm 900, reklam dönüşümü 1.500, ROAS 4.",
+    "rule": "Plan döneminin sayısal hedefleri: {rows}. Boş bırakılan hedefler için geçmiş 16 aylık veriye dayanan öneri yapılır ve gerekçesi yazılır.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/talep-tahminleme-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "target",
+      "label": "Yıllık hedef"
+     }
+    ],
+    "rowHead": "Hedef",
+    "cols": [
+     {
+      "id": "org_clicks",
+      "label": "Organik tıklama",
+      "type": "number",
+      "min": 0,
+      "decimals": 0,
+      "unit": "adet"
+     },
+     {
+      "id": "org_conv",
+      "label": "Organik dönüşüm",
+      "type": "number",
+      "min": 0,
+      "decimals": 0,
+      "unit": "adet"
+     },
+     {
+      "id": "ad_conv",
+      "label": "Reklam dönüşümü",
+      "type": "number",
+      "min": 0,
+      "decimals": 0,
+      "unit": "adet"
+     },
+     {
+      "id": "roas",
+      "label": "Reklam ROAS",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "decimals": 1
+     }
+    ]
+   },
+   {
+    "id": "vp_budget_split",
+    "label": "Reklam Bütçesinin Aylara Dağıtımı",
+    "en": "Ad Budget Monthly Split",
+    "type": "select",
+    "explanation": "Google Ads ve Meta Ads aylık bütçelerinin yıl içinde nasıl dağıtılacağını belirler. Toplam bütçe Pazarlama › Google Ads ve Meta Ads'teki Aylık Bütçe kararlarından gelir.",
+    "scenario": "Reklam kanalı seçiliyse.",
+    "example": "Talebin yoğun olduğu eylül–kasımda bütçe %20 artırılır, durgun aylarda azaltılır.",
+    "rule": "Reklam bütçesinin aylara dağıtımı: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "season",
+      "label": "Mevsimselliğe göre (önerilen)",
+      "explanation": "Geçmiş aranma ve dönüşüm eğrisine göre aylara ağırlık verilir; yıllık toplam korunur.",
+      "scenario": "Talebi aylara göre değişen işler.",
+      "example": "Yoğun ay +%20, durgun ay −%20.",
+      "ruleDetail": "Aylık reklam bütçeleri geçmiş 16 aylık aranma hacmi ve dönüşüm eğrisine göre aylara ağırlıklandırılır; yıllık toplam Aylık Bütçe kararlarının 12 katını geçmez, bir ayın bütçesi ortalamanın %50'sinin altına ya da %150'sinin üstüne çıkmaz (gerekçesiz)."
+     },
+     {
+      "value": "equal",
+      "label": "Eşit aylık",
+      "explanation": "Her ay aynı bütçe; plan yalnız kampanyalar arasında böler.",
+      "scenario": "Talebi yıl boyu sabit işler.",
+      "example": "Her ay aynı tutar.",
+      "ruleDetail": "Aylık reklam bütçesi her ay aynıdır; plan bütçeyi yalnız kampanyalar arasında böler."
+     }
+    ]
+   },
+   {
+    "id": "vp_review",
+    "label": "Planın Güncellenmesi",
+    "en": "Plan Review Cycle",
+    "type": "select",
+    "explanation": "Planın yıl içinde ne sıklıkla gözden geçirileceğini belirler. Seçilen döngü Yapılacaklar'a yinelenen görev olarak girer.",
+    "scenario": "Planı yürütecek ekip belliyse.",
+    "example": "Her ay sıra ve dönüşüm kontrolü, her çeyrek sonraki çeyreğin planı.",
+    "rule": "Yıllık plan şu döngüyle güncellenir: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "monthly_quarterly",
+      "label": "Aylık kontrol + çeyreklik yeniden plan (önerilen)",
+      "explanation": "Her ay sıra değişimi, dönüşüm ve bütçe sapması; her çeyrek yeni fırsatlarla sonraki çeyreğin planı.",
+      "scenario": "Çoğu proje.",
+      "example": "Her ayın ilk haftası kontrol.",
+      "ruleDetail": "Her ayın ilk haftasında sıra değişimi, organik ve reklam dönüşümleri ve bütçe sapması raporlanır; her çeyreğin son ayında yeni fırsatlarla sonraki çeyreğin planı yenilenir."
+     },
+     {
+      "value": "quarterly",
+      "label": "Yalnız çeyreklik",
+      "explanation": "Her çeyrek başında tam analiz.",
+      "scenario": "Küçük ekipler.",
+      "example": "Ocak, nisan, temmuz, ekim.",
+      "ruleDetail": "Her çeyrek başında tam analiz yapılır ve çeyreğin planı yenilenir."
+     },
+     {
+      "value": "yearly",
+      "label": "Yılda bir",
+      "explanation": "Plan bir kez yapılır.",
+      "scenario": "Çok küçük bütçeli projeler.",
+      "example": "Aralıkta yıllık plan.",
+      "ruleDetail": "Plan yılda bir kez yapılır; yıl içinde yalnız bütçe ve yayın takvimi izlenir."
+     }
+    ]
+   }
+  ],
+  "vp_data": [
+   {
+    "id": "vp_sources",
+    "label": "Kullanılacak Veri Kaynakları",
+    "en": "Data Sources",
+    "type": "multiselect",
+    "explanation": "Analizde kullanılacak kaynakları belirler. Search Console kendi sorgularınızı, GA4 dönüşüme giden sayfaları, Google Ads dönüşüm getiren arama terimlerini, SEO araçları rakip ve hacim verisini verir.",
+    "scenario": "Analize başlamadan önce.",
+    "example": "Search Console + GA4 + Google Ads + Semrush + rakip site taraması.",
+    "rule": "Yıllık plan analizinde kullanılacak veri kaynakları: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "gsc",
+      "label": "Google Search Console",
+      "explanation": "Sorgu, sayfa, gösterim, tıklama, sıra; 16 ay.",
+      "scenario": "Her sitede.",
+      "example": "Son 16 ayın sorgu–sayfa verisi.",
+      "ruleDetail": "Search Console'dan son 16 ayın sorgu ve sayfa bazında gösterim, tıklama, tıklama oranı ve ortalama sıra verisi alınır."
+     },
+     {
+      "value": "ga4",
+      "label": "Google Analytics 4",
+      "explanation": "Giriş sayfaları, dönüşümler, kanal kırılımı.",
+      "scenario": "GA4 kuruluysa.",
+      "example": "Organik giriş sayfası → dönüşüm.",
+      "ruleDetail": "GA4'ten organik ve ücretli trafiğin giriş sayfası bazında oturum, anahtar etkinlik (dönüşüm) ve gelir verisi alınır."
+     },
+     {
+      "value": "gads",
+      "label": "Google Ads",
+      "explanation": "Arama terimleri, dönüşüm, maliyet.",
+      "scenario": "Google Ads hesabı varsa.",
+      "example": "Dönüşüm getiren arama terimleri.",
+      "ruleDetail": "Google Ads'ten arama terimi, anahtar kelime ve kampanya bazında tıklama, maliyet, dönüşüm ve dönüşüm değeri alınır."
+     },
+     {
+      "value": "semrush",
+      "label": "Semrush",
+      "explanation": "Kelime açığı, rakip sayfaları, hacim, zorluk.",
+      "scenario": "Semrush hesabı / MCP varsa.",
+      "example": "Keyword Gap.",
+      "ruleDetail": "Semrush'tan kelime açığı, rakiplerin en çok trafik alan sayfaları, aranma hacmi ve zorluk alınır; değerler tahmindir."
+     },
+     {
+      "value": "ahrefs",
+      "label": "Ahrefs",
+      "explanation": "Content Gap, Top Pages, hacim, KD.",
+      "scenario": "Ahrefs hesabı / MCP varsa.",
+      "example": "Content Gap.",
+      "ruleDetail": "Ahrefs'ten içerik açığı, rakiplerin en iyi sayfaları, aranma hacmi ve KD alınır; değerler tahmindir."
+     },
+     {
+      "value": "kwplanner",
+      "label": "Google Ads Anahtar Kelime Planlayıcı",
+      "explanation": "Hacim aralığı, teklif aralığı, rakip URL'den kelime önerisi.",
+      "scenario": "Google Ads hesabı varsa.",
+      "example": "Rakip URL'den kelime fikirleri.",
+      "ruleDetail": "Anahtar Kelime Planlayıcı'dan aylık arama aralığı, sayfa üstü teklif aralığı ve rakip adresinden kelime önerileri alınır."
+     },
+     {
+      "value": "crawl",
+      "label": "Rakip sitelerin taranması",
+      "explanation": "Site haritası ve blog sayfalarından konu listesi.",
+      "scenario": "Ücretsiz rakip içerik analizi.",
+      "example": "Rakibin blog konu listesi.",
+      "ruleDetail": "Rakiplerin site haritası ve blog sayfaları yalnız okunarak (robots.txt'e uyarak, düşük hızla) taranır ve konu listesi çıkarılır; içerik kopyalanmaz."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_st_tools",
+      "map": {
+       "semrush": [
+        "semrush"
+       ],
+       "ahrefs": [
+        "ahrefs"
+       ]
+      }
+     },
+     {
+      "field": "gg_services",
+      "map": {
+       "gsc": [
+        "gsc"
+       ],
+       "ga4": [
+        "ga4"
+       ],
+       "ads": [
+        "gads",
+        "kwplanner"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_access",
+    "label": "Kaynaklara Erişim Yolu",
+    "en": "Data Access Mode",
+    "type": "matrix",
+    "explanation": "Claude'un her kaynağa nasıl ulaşacağını belirler. MCP bağlantısı varsa canlı okunur; CSV seçilirse prompt hangi raporun hangi süzgeç ve dönemle dışa aktarılacağını adım adım yazar.",
+    "scenario": "Veri kaynakları seçildikten sonra.",
+    "example": "GA4 ve Google Ads MCP, Search Console CSV, Semrush MCP.",
+    "rule": "Veri kaynaklarına erişim yolu: {rows}. Erişilemeyen kaynak için tahmin yapılmaz, raporda eksik olarak yazılır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "mcp",
+      "label": "MCP bağlantısı",
+      "explanation": "Claude veriyi bağlı MCP sunucusundan okur.",
+      "scenario": "Bağlantı projeye eklenmişse.",
+      "example": "Google Analytics MCP.",
+      "ruleDetail": "MCP bağlantısından yalnız okuma yapılır; veri değiştiren işlem yapılmaz."
+     },
+     {
+      "value": "csv",
+      "label": "CSV dışa aktarımı",
+      "explanation": "Kullanıcı raporu indirir, Claude dosyayı okur.",
+      "scenario": "Bağlantı yoksa.",
+      "example": "Search Console › Performans › Dışa aktar.",
+      "ruleDetail": "Prompt raporun yolunu, süzgeçlerini, dönemini ve dosya adını yazar; kullanıcı dosyayı veri klasörüne koyar."
+     },
+     {
+      "value": "api",
+      "label": "API",
+      "explanation": "Claude Code resmî API ile okur; kimlik bilgisi gizli değer olarak tutulur.",
+      "scenario": "Büyük sitelerde Search Console.",
+      "example": "Search Analytics API, startRow ile sayfalama.",
+      "ruleDetail": "API kimlik bilgisi yalnız ortam değişkeninde tutulur; koda ve rapora yazılmaz."
+     }
+    ],
+    "rows": [
+     {
+      "id": "gsc",
+      "label": "Search Console"
+     },
+     {
+      "id": "ga4",
+      "label": "GA4"
+     },
+     {
+      "id": "gads",
+      "label": "Google Ads"
+     },
+     {
+      "id": "seo_tool",
+      "label": "SEO aracı (Semrush / Ahrefs)"
+     },
+     {
+      "id": "kwplanner",
+      "label": "Anahtar Kelime Planlayıcı"
+     }
+    ],
+    "rowHead": "Kaynak",
+    "mxNote": "Search Console için katalogda hazır MCP yoktur; arayüzden dışa aktarım 1.000 satırla sınırlıdır, büyük sitede API seçin."
+   },
+   {
+    "id": "vp_quality",
+    "label": "Veri Kalite Kontrolleri",
+    "en": "Data Quality Checks",
+    "type": "multiselect",
+    "explanation": "Analizden önce verinin nasıl temizleneceğini ve hangi sınırlamaların raporda belirtileceğini belirler.",
+    "scenario": "Her analizde.",
+    "example": "Marka sorguları ayrıldı, aynı aylar önceki yılla karşılaştırıldı.",
+    "rule": "Analizden önce şu veri kalite kontrolleri yapılır: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "brand_split",
+      "label": "Marka / marka dışı sorgu ayrımı (önerilen)",
+      "explanation": "Marka adını içeren sorgular ayrı raporlanır.",
+      "scenario": "Her sitede.",
+      "example": "Marka adı ve yazım varyantları süzüldü.",
+      "ruleDetail": "Marka adı ve yazım varyantlarını içeren sorgular ayrılır; fırsat analizi marka dışı sorgularla yapılır."
+     },
+     {
+      "value": "yoy",
+      "label": "Aynı ay önceki yılla karşılaştırma (önerilen)",
+      "explanation": "Mevsimsellik ayın kendisiyle kıyaslanır.",
+      "scenario": "Mevsimsel talep.",
+      "example": "Kasım 2026 ↔ Kasım 2025.",
+      "ruleDetail": "Değişimler aynı ayın önceki yılıyla karşılaştırılır; ardışık ay karşılaştırması mevsimsellik içerdiği için tek başına kullanılmaz."
+     },
+     {
+      "value": "gsc_limits",
+      "label": "Search Console satır sınırları ve anonim sorgular (önerilen)",
+      "explanation": "Arayüz 1.000 satır verir; anonimleştirilmiş sorgular tabloda görünmez.",
+      "scenario": "Search Console kullanılıyorsa.",
+      "example": "Toplamla tablo farkı raporda.",
+      "ruleDetail": "Search Console verisinin hangi yolla ve kaç satır alındığı, anonimleştirilmiş sorgular yüzünden tablonun toplamla tutmadığı raporda belirtilir."
+     },
+     {
+      "value": "consent",
+      "label": "Onay modu ve eksik ölçüm notu",
+      "explanation": "Çerez reddeden ziyaretçiler GA4'te eksik ya da modellenmiş görünür.",
+      "scenario": "Çerez onayı kullanılıyorsa.",
+      "example": "Rapor notu.",
+      "ruleDetail": "GA4 ve reklam dönüşümlerinde onay vermeyen ziyaretçilerin eksik ya da modellenmiş olduğu raporda belirtilir."
+     },
+     {
+      "value": "not_set",
+      "label": "(not set) ve bot trafiği",
+      "explanation": "Tanımsız sayfa ve şüpheli trafik ayıklanır.",
+      "scenario": "GA4 kullanılıyorsa.",
+      "example": "(not set) giriş sayfaları ayrı.",
+      "ruleDetail": "(not set) giriş sayfaları ve şüpheli bot trafiği ayrılır, analizden çıkarılır ve sayısı raporlanır."
+     },
+     {
+      "value": "ads_hidden",
+      "label": "Ads arama terimi raporunun görünmeyen payı",
+      "explanation": "Google bazı arama terimlerini göstermez.",
+      "scenario": "Google Ads kullanılıyorsa.",
+      "example": "Gösterilmeyen tıklama payı raporda.",
+      "ruleDetail": "Google Ads arama terimi raporunda gösterilmeyen terimlerin tıklama ve maliyet payı ayrıca yazılır."
+     },
+     {
+      "value": "tool_estimate",
+      "label": "Araç tahmini işareti",
+      "explanation": "SEO araçlarının hacim ve trafik değerleri tahmindir.",
+      "scenario": "SEO aracı kullanılıyorsa.",
+      "example": "Sütun başlığında “(tahmin)”.",
+      "ruleDetail": "SEO araçlarından gelen hacim, trafik ve zorluk değerleri raporda “tahmin” olarak işaretlenir."
+     }
+    ]
+   }
+  ],
+  "vp_intent": [
+   {
+    "id": "vp_intent_rules",
+    "label": "Niyet Sınıflandırma Yöntemi",
+    "en": "Intent Classification",
+    "type": "multiselect",
+    "explanation": "Kelimelerin işlem, ticari, bilgi ve navigasyon niyetine nasıl ayrılacağını belirler.",
+    "scenario": "Fırsat listesi oluşturulmadan önce.",
+    "example": "Araç etiketi + kalıp listesi + dönüşüm verisiyle doğrulama.",
+    "rule": "Kelimeler işlem, ticari, bilgi ve navigasyon niyetine şu yöntemlerle ayrılır: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "patterns",
+      "label": "Kalıp listesi (önerilen)",
+      "explanation": "“fiyat, satın al, teklif, randevu, en iyi, karşılaştırma, nasıl seçilir, yakınımda” gibi kalıplar.",
+      "scenario": "Her projede.",
+      "example": "“… fiyatları” → işlem.",
+      "ruleDetail": "Kelimeler satın alma kalıplarına (fiyat, ücret, satın al, sipariş, teklif, randevu, kirala, en iyi, karşılaştırma, nasıl seçilir, yakınımda ve sektöre özel kalıplar) göre sınıflandırılır."
+     },
+     {
+      "value": "conv_check",
+      "label": "Dönüşüm verisiyle doğrulama (önerilen)",
+      "explanation": "Ads'te dönüşüm getiren arama terimleri ve GA4'te dönüşüme giden giriş sayfaları niyeti doğrular.",
+      "scenario": "Ads ya da GA4 verisi varsa.",
+      "example": "Dönüşüm getiren terim işlem niyetine yükseltilir.",
+      "ruleDetail": "Google Ads'te dönüşüm getiren arama terimleri ve GA4'te dönüşüme giden organik giriş sayfalarının sorguları “dönüşüm kanıtlı” işaretlenir ve niyet sınıfı buna göre düzeltilir."
+     },
+     {
+      "value": "tool_label",
+      "label": "SEO aracının niyet etiketi",
+      "explanation": "Semrush / Ahrefs niyet etiketi.",
+      "scenario": "Araç kullanılıyorsa.",
+      "example": "Commercial, Transactional.",
+      "ruleDetail": "SEO aracının niyet etiketi başlangıç olarak alınır; kalıp ve dönüşüm verisiyle çelişirse onlar esas alınır."
+     },
+     {
+      "value": "serp",
+      "label": "Arama sonucu özellikleri",
+      "explanation": "Alışveriş sonuçları, yerel paket, reklam yoğunluğu ticari niyeti gösterir.",
+      "scenario": "Araç SERP verisi veriyorsa.",
+      "example": "Yerel paket → yakın hizmet niyeti.",
+      "ruleDetail": "Arama sonucunda alışveriş reklamı, yerel paket ya da yoğun reklam bulunan kelimeler ticari / işlem niyetli kabul edilir."
+     }
+    ]
+   },
+   {
+    "id": "vp_triggers",
+    "label": "Sektöre Özel Satın Alma Kalıpları",
+    "en": "Industry Purchase Triggers",
+    "type": "textarea",
+    "explanation": "Sektörünüze özgü satın alma kalıplarını yazın (her satıra bir kalıp). Analiz bu kalıpları içeren kelimelere öncelik verir.",
+    "scenario": "Genel kalıplar sektörü yeterince anlatmıyorsa.",
+    "example": "kiralık, aylık ücret, hemen başla, deneme dersi, keşif",
+    "rule": "Sektöre özel satın alma kalıpları (bu kalıpları içeren kelimeler işlem niyetli sayılır): {value}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "placeholder": "Her satıra bir kalıp: ör. kiralık, randevu al, teklif iste"
+   },
+   {
+    "id": "vp_score",
+    "label": "Fırsat Puanı Ağırlıkları",
+    "en": "Opportunity Score Weights",
+    "type": "matrix",
+    "explanation": "Her fırsatın 0–100 puanını hangi etkenlerin hangi ağırlıkla oluşturacağını belirler. Ağırlıkların toplamı 100 olmalıdır.",
+    "scenario": "Fırsat listesi sıralanmadan önce.",
+    "example": "Niyet 30, dönüşüm 25, hacim 15, sıra 15, zorluk 10, mevsimsellik 5.",
+    "rule": "Fırsat puanı ağırlıkları (toplam 100): {rows}. Her etken 0–1 arasına ölçeklenir, ağırlıkla çarpılıp toplanır; puan ve etken değerleri fırsat listesinde ayrı sütunlarda yazılır.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "intent",
+      "label": "Satın alma niyeti"
+     },
+     {
+      "id": "conv",
+      "label": "Dönüşüm kanıtı"
+     },
+     {
+      "id": "volume",
+      "label": "Aranma hacmi"
+     },
+     {
+      "id": "position",
+      "label": "Sıra fırsatı (yakınlık)"
+     },
+     {
+      "id": "difficulty",
+      "label": "Zorluk (ters)"
+     },
+     {
+      "id": "season",
+      "label": "Mevsimsellik"
+     }
+    ],
+    "rowHead": "Etken",
+    "cols": [
+     {
+      "id": "w",
+      "label": "Ağırlık",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "unit": "%"
+     }
+    ]
+   },
+   {
+    "id": "vp_brand_terms",
+    "label": "Marka Sorgularını Fırsatlardan Ayır",
+    "en": "Exclude Brand Queries",
+    "type": "boolean",
+    "explanation": "Marka adını içeren sorguların fırsat listesinden çıkarılıp ayrı raporlanıp raporlanmayacağını belirler. Marka adı Ortak Bilgiler › Marka Adı'ndan alınır.",
+    "scenario": "Markanın aranma hacmi varsa.",
+    "example": "Marka sorguları ayrı tabloda.",
+    "rule": "Marka sorgularının fırsat listesinden ayrılıp ayrı raporlanması {booltext}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "yes": {
+     "scenario": "Markası aranan hemen her projede; marka sorguları fırsat analizini şişirmesin diye.",
+     "example": "Marka adını içeren sorgular ayrı tabloda; fırsat listesi yalnız marka dışı sorgulardan."
+    },
+    "no": {
+     "scenario": "Marka henüz hiç aranmıyorsa fark yaratmaz.",
+     "example": "Tek liste."
+    }
+   }
+  ],
+  "vp_kw": [
+   {
+    "id": "vp_min_volume",
+    "label": "En Düşük Aylık Aranma Hacmi",
+    "en": "Minimum Monthly Volume",
+    "type": "number",
+    "explanation": "Fırsat sayılacak kelimenin en düşük aylık aranma hacmini belirler. Dönüşüm kanıtı olan kelimeler bu eşiğin altında kalsa da listeye alınır.",
+    "scenario": "Eşikleri belirlerken.",
+    "example": "100 (niş B2B için 30).",
+    "rule": "Fırsat sayılacak kelimelerin en düşük aylık aranma hacmi {value}; dönüşüm kanıtı olan kelimeler bu eşiğin altında da listeye alınır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "unit": "adet",
+    "min": 0,
+    "max": 100000,
+    "default": 100
+   },
+   {
+    "id": "vp_behind_range",
+    "label": "“Geride Olduğum” Sıra Aralığı",
+    "en": "Behind Rank Range",
+    "type": "matrix",
+    "explanation": "Sıralamada geride kalınan kelimeler için ortalama sıra aralığını belirler. Bu aralıktaki kelimeler içerik güncellemesi ve iç bağlantıyla en hızlı kazanılanlardır.",
+    "scenario": "Eşikleri belirlerken.",
+    "example": "4–20.",
+    "rule": "“Geride olunan” kelimeler şu ortalama sıra aralığındadır: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "range",
+      "label": "Sıra aralığı"
+     }
+    ],
+    "rowHead": "Aralık",
+    "cols": [
+     {
+      "id": "from",
+      "label": "En iyi sıra",
+      "type": "number",
+      "min": 1,
+      "max": 100,
+      "decimals": 0,
+      "default": 4
+     },
+     {
+      "id": "to",
+      "label": "En kötü sıra",
+      "type": "number",
+      "min": 1,
+      "max": 100,
+      "decimals": 0,
+      "default": 20
+     }
+    ]
+   },
+   {
+    "id": "vp_not_ranking",
+    "label": "“Sıralamaya Giremediğim” Sınırı",
+    "en": "Not Ranking Threshold",
+    "type": "number",
+    "explanation": "Hangi ortalama sıranın sonrasının “sıralamaya giremedi” sayılacağını belirler. Hiç gösterimi olmayan kelimeler de bu gruba girer.",
+    "scenario": "Eşikleri belirlerken.",
+    "example": "20.",
+    "rule": "Ortalama sırası {value}'den sonra olan ya da hiç gösterim almayan kelimeler “sıralamaya giremediği” kelimeler sayılır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "min": 3,
+    "max": 100,
+    "default": 20
+   },
+   {
+    "id": "vp_max_kd",
+    "label": "En Yüksek Kelime Zorluğu",
+    "en": "Maximum Keyword Difficulty",
+    "type": "number",
+    "explanation": "SEO aracının zorluk puanına (0–100) göre plana alınacak en zor kelimeyi belirler. Daha zor kelimeler raporda “uzun vadeli” olarak ayrılır.",
+    "scenario": "SEO aracı kullanılıyorsa.",
+    "example": "60.",
+    "rule": "Zorluk puanı {value}'ın üstündeki kelimeler bu yılın planına değil “uzun vadeli” listesine alınır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_sources",
+      "in": [
+       "semrush",
+       "ahrefs"
+      ]
+     }
+    ],
+    "min": 0,
+    "max": 100,
+    "default": 60
+   },
+   {
+    "id": "vp_kw_types",
+    "label": "Aranacak Fırsat Türleri",
+    "en": "Opportunity Types",
+    "type": "multiselect",
+    "explanation": "Fırsat raporunda hangi türlerin aranacağını belirler.",
+    "scenario": "Fırsat analizi yapılırken.",
+    "example": "Yakın sıra, yüksek gösterim düşük tıklama, kanibalizasyon.",
+    "rule": "Fırsat raporu şu türleri arar: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "striking",
+      "label": "Yakın sıra (önerilen)",
+      "explanation": "“Geride” aralığındaki kelimeler.",
+      "scenario": "Her sitede.",
+      "example": "8. sıradaki ticari kelime.",
+      "ruleDetail": "Geride aralığındaki kelimeler için mevcut sayfanın güncellenmesi, iç bağlantı ve başlık / açıklama iyileştirmesi önerilir."
+     },
+     {
+      "value": "unranked",
+      "label": "Hacmi yüksek, sıralamada yok (önerilen)",
+      "explanation": "Hiç sıralanmayan ya da sınırın sonrasındaki kelimeler.",
+      "scenario": "Yeni içerik açılacaksa.",
+      "example": "Yüksek hacimli rehber konusu.",
+      "ruleDetail": "Sıralamaya giremeyen yüksek hacimli kelimeler için yeni içerik ya da yeni açılış sayfası önerilir."
+     },
+     {
+      "value": "low_ctr",
+      "label": "Yüksek gösterim, düşük tıklama oranı",
+      "explanation": "Görünen ama tıklanmayan sayfalar.",
+      "scenario": "Search Console varsa.",
+      "example": "İlk sayfada %1 tıklama oranı.",
+      "ruleDetail": "Gösterimi yüksek, tıklama oranı aynı sıradaki ortalamanın altında kalan sayfalar için başlık ve meta açıklama yenilemesi önerilir."
+     },
+     {
+      "value": "cannibal",
+      "label": "Kanibalizasyon",
+      "explanation": "Aynı sorguda birden çok sayfa.",
+      "scenario": "Çok içerikli siteler.",
+      "example": "İki yazı aynı kelimede yer değiştiriyor.",
+      "ruleDetail": "Aynı sorguda birden çok sayfası sıralanan durumlarda birleştirme, yönlendirme ya da odak ayrımı önerilir; yeni içerik açılmaz."
+     },
+     {
+      "value": "decay",
+      "label": "Düşen sayfalar",
+      "explanation": "Önceki yılın aynı dönemine göre tıklaması düşen sayfalar.",
+      "scenario": "16 aylık veri varsa.",
+      "example": "Tıklaması %40 düşen rehber.",
+      "ruleDetail": "Önceki yılın aynı dönemine göre tıklaması belirgin düşen sayfalar güncelleme listesine alınır."
+     },
+     {
+      "value": "ads_proven",
+      "label": "Reklamda dönüşüm getiren, organikte zayıf",
+      "explanation": "Ads'te kanıtlanmış ama organikte geride kalan kelimeler.",
+      "scenario": "Google Ads verisi varsa.",
+      "example": "Reklamda dönüşüm getiren hizmet kelimesi 25. sırada.",
+      "ruleDetail": "Google Ads'te dönüşüm getiren ama organikte geride ya da sıralamada olmayan kelimeler en yüksek öncelikli içerik fırsatı olarak işaretlenir."
+     },
+     {
+      "value": "serp_feat",
+      "label": "Arama sonucu özelliği fırsatları",
+      "explanation": "Öne çıkan snippet, “Diğer kullanıcılar şunları da sordu” vb.",
+      "scenario": "SEO aracı SERP verisi veriyorsa.",
+      "example": "Soru kutusunda görünmeyen SSS.",
+      "ruleDetail": "Arama sonucu özelliği bulunan kelimelerde ilgili özelliğe uygun içerik yapısı (kısa yanıt, liste, tablo) önerilir."
+     }
+    ]
+   }
+  ],
+  "vp_gap": [
+   {
+    "id": "vp_gap_methods",
+    "label": "Rakip Açığı Yöntemleri",
+    "en": "Content Gap Methods",
+    "type": "multiselect",
+    "explanation": "Rakiplerde olup sizde olmayan içeriklerin hangi yöntemlerle bulunacağını belirler. Rakipler 10.1 Rakip Listesi'nden alınır.",
+    "scenario": "Rakip listesi dolduysa.",
+    "example": "Araçla kelime açığı + rakiplerin en iyi sayfaları + organik rakip keşfi.",
+    "rule": "Rakip içerik açığı şu yöntemlerle bulunur: {labels}. Rakip içerikleri kopyalanmaz; açık konular sizin uzmanlığınız ve verinizle özgün işlenir.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/rekabet-ve-sektor-istihbarati-muduru/rekabet-analisti",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "kw_gap",
+      "label": "Araçla kelime açığı (önerilen)",
+      "explanation": "Rakiplerin sıralandığı, sizin sıralanmadığınız ya da geride kaldığınız kelimeler.",
+      "scenario": "Semrush / Ahrefs varsa.",
+      "example": "Rakipte var, bizde yok.",
+      "ruleDetail": "SEO aracının kelime / içerik açığı raporuyla “rakipte var, bizde yok” ve “rakipte üstün, bizde zayıf” kelimeler çıkarılır."
+     },
+     {
+      "value": "top_pages",
+      "label": "Rakiplerin en çok trafik alan sayfaları (önerilen)",
+      "explanation": "Rakibin trafik getiren konuları.",
+      "scenario": "SEO aracı varsa.",
+      "example": "Rakibin ilk 50 sayfası.",
+      "ruleDetail": "Rakiplerin en çok organik trafik alan sayfaları konu bazında gruplanır; sizde karşılığı olmayanlar açık sayılır."
+     },
+     {
+      "value": "crawl",
+      "label": "Site haritası ve blog taraması",
+      "explanation": "Rakibin konu listesi.",
+      "scenario": "Araç yoksa ya da ek olarak.",
+      "example": "Rakip blog başlıkları.",
+      "ruleDetail": "Rakiplerin site haritası ve blog sayfaları taranarak konu listesi çıkarılır; aranma hacmi araçtan ya da Anahtar Kelime Planlayıcı'dan eklenir."
+     },
+     {
+      "value": "content_type",
+      "label": "İçerik türü açığı",
+      "explanation": "Rehber, karşılaştırma, fiyat sayfası, araç, SSS gibi tür farkları.",
+      "scenario": "Her projede.",
+      "example": "Rakiplerde fiyat hesaplayıcı var.",
+      "ruleDetail": "Rakiplerde bulunan ama sizde olmayan içerik türleri (rehber, fiyat sayfası, hesaplayıcı, SSS, vaka çalışması) ayrıca listelenir."
+     },
+     {
+      "value": "organic_rivals",
+      "label": "Organik rakip keşfi",
+      "explanation": "Aramada karşılaşılan ama 10.1'de olmayan siteler.",
+      "scenario": "SEO aracı varsa.",
+      "example": "Listede olmayan bir rehber sitesi.",
+      "ruleDetail": "SEO aracının bulduğu ve 10.1 Rakip Listesi'nde olmayan organik rakipler raporda ayrı önerilir; listeye eklemek kullanıcıya bırakılır."
+     }
+    ]
+   },
+   {
+    "id": "vp_gap_limit",
+    "label": "Rakip Başına İncelenecek Sayfa",
+    "en": "Pages per Competitor",
+    "type": "number",
+    "explanation": "Her rakip için incelenecek en çok sayfa sayısını belirler; SEO aracının API birimi harcamasını ve tarama süresini sınırlar.",
+    "scenario": "Ücretli araç kullanılıyorsa.",
+    "example": "200.",
+    "rule": "Her rakip için en çok {value} sayfa incelenir.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/rekabet-ve-sektor-istihbarati-muduru/rekabet-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "unit": "adet",
+    "min": 20,
+    "max": 2000,
+    "default": 200
+   }
+  ],
+  "vp_content": [
+   {
+    "id": "vp_mix",
+    "label": "Huni Dağılımı",
+    "en": "Funnel Mix",
+    "type": "matrix",
+    "explanation": "İçeriklerin satın alma niyetine göre dağılımını belirler. Satın almaya yakın içerikler önceliklidir.",
+    "scenario": "İçerik planı kurulurken.",
+    "example": "Ticari / karar %50, bilgi %30, marka / güven %20.",
+    "rule": "İçerik planının huni dağılımı: {rows}.",
+    "agents": [
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "commercial",
+      "label": "Ticari / karar içerikleri"
+     },
+     {
+      "id": "info",
+      "label": "Bilgi içerikleri"
+     },
+     {
+      "id": "brand",
+      "label": "Marka / güven içerikleri"
+     }
+    ],
+    "rowHead": "İçerik türü",
+    "cols": [
+     {
+      "id": "share",
+      "label": "Pay",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "unit": "%"
+     }
+    ]
+   },
+   {
+    "id": "vp_new_vs_refresh",
+    "label": "Yeni İçerik ve Güncelleme Dengesi",
+    "en": "New vs Refresh",
+    "type": "select",
+    "explanation": "Planda yeni içerik ile mevcut sayfaların güncellenmesi arasındaki dengeyi belirler.",
+    "scenario": "İçerik planı kurulurken.",
+    "example": "%70 yeni, %30 güncelleme.",
+    "rule": "Yeni içerik ve güncelleme dengesi: {label}.",
+    "agents": [
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "balanced",
+      "label": "Dengeli: %70 yeni, %30 güncelleme (önerilen)",
+      "explanation": "Düşen ve yakın sıradaki sayfalar düzenli güncellenir.",
+      "scenario": "Çoğu site.",
+      "example": "Ayda 1 güncelleme.",
+      "ruleDetail": "Planlanan içeriklerin yaklaşık %70'i yeni, %30'u mevcut sayfa güncellemesidir; güncellemeler yakın sıra ve düşen sayfa listesinden seçilir."
+     },
+     {
+      "value": "new_first",
+      "label": "Yeni içerik ağırlıklı",
+      "explanation": "Az sayfalı yeni siteler.",
+      "scenario": "Yeni site.",
+      "example": "%90 yeni.",
+      "ruleDetail": "Plan yeni içerik ağırlıklıdır; güncelleme yalnız düşen ya da kanibalize sayfalarda yapılır."
+     },
+     {
+      "value": "refresh_first",
+      "label": "Güncelleme ağırlıklı",
+      "explanation": "Çok içerikli ama düşen siteler.",
+      "scenario": "Eski blog arşivi.",
+      "example": "%60 güncelleme.",
+      "ruleDetail": "Plan önce mevcut sayfaların güncellenmesine ayrılır; yeni içerik yalnız açık konularda açılır."
+     }
+    ]
+   },
+   {
+    "id": "vp_clusters",
+    "label": "Konu Kümesi Yaklaşımı",
+    "en": "Topic Clusters",
+    "type": "select",
+    "explanation": "İçeriklerin konu kümeleri (ana sayfa + destek yazıları) hâlinde mi, tekil yazılar olarak mı planlanacağını belirler.",
+    "scenario": "İçerik planı kurulurken.",
+    "example": "Her hizmet için bir ana rehber ve 4–6 destek yazısı.",
+    "rule": "İçerikler şu yaklaşımla planlanır: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani",
+     "poz:pazarlama:content_marketing/editoryal-yonetim-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "pillar",
+      "label": "Ana sayfa + destek yazıları (önerilen)",
+      "explanation": "Her hizmet / kategori için kapsamlı ana sayfa ve ona bağlanan destek yazıları.",
+      "scenario": "Birden çok hizmeti olan siteler.",
+      "example": "Hizmet rehberi + SSS + karşılaştırma yazıları.",
+      "ruleDetail": "Her ürün / hizmet kategorisi için bir ana içerik ve ona iç bağlantı veren destek yazıları planlanır; destek yazıları ana içerikten ve hizmet sayfasından bağlantı alır."
+     },
+     {
+      "value": "single",
+      "label": "Tekil yazılar",
+      "explanation": "Her fırsat ayrı yazı.",
+      "scenario": "Az içerikli projeler.",
+      "example": "Fırsat başına bir yazı.",
+      "ruleDetail": "Her fırsat ayrı yazı olarak planlanır; ilgili yazılar arasında iç bağlantı verilir."
+     }
+    ]
+   },
+   {
+    "id": "vp_social_from_blog",
+    "label": "Sosyal Paylaşımlar Blogdan Türesin",
+    "en": "Derive Social from Blog",
+    "type": "boolean",
+    "explanation": "Sosyal medya paylaşımlarının blog yazılarından türetilip türetilmeyeceğini belirler (8.4'teki “Paylaşım taslakları oluştur” kuralıyla).",
+    "scenario": "Blog ve sosyal medya birlikte planlanıyorsa.",
+    "example": "Her yazıdan bir carousel ve bir Reels.",
+    "rule": "Sosyal medya paylaşımlarının blog yazılarından türetilmesi {booltext}.",
+    "agents": [
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi",
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru/icerik-yazari"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog"
+      ]
+     },
+     {
+      "field": "vp_channels",
+      "in": [
+       "social"
+      ]
+     }
+    ],
+    "yes": {
+     "scenario": "Blog ve sosyal medya birlikte planlanıyorsa; aynı araştırma iki kanalda kullanılır.",
+     "example": "Her yazıdan sonraki günlerde bir carousel ve bir Reels taslağı."
+    },
+    "no": {
+     "scenario": "Sosyal medyanın dili ve konuları blogdan çok farklıysa.",
+     "example": "Ayrı sosyal medya takvimi."
+    }
+   },
+   {
+    "id": "vp_seasonality",
+    "label": "Mevsimsellik ve Takvim",
+    "en": "Seasonality",
+    "type": "multiselect",
+    "explanation": "Konuların haftalara yerleştirilmesinde mevsimselliğin nasıl kullanılacağını belirler.",
+    "scenario": "Takvim kurulurken.",
+    "example": "Zirve aydan 6–8 hafta önce yayın, 8.6 özel günleri.",
+    "rule": "Takvim şu mevsimsellik kurallarıyla kurulur: {labels}.",
+    "agents": [
+     "poz:pazarlama:campaign_event_marketing/entegre-kampanya-yoneticisi/kampanya-takvimi-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/talep-tahminleme-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "data_peaks",
+      "label": "Veriden zirve aylar (önerilen)",
+      "explanation": "16 aylık veriden kelime / kategori bazında zirve aylar.",
+      "scenario": "Her projede.",
+      "example": "Kasım zirvesi.",
+      "ruleDetail": "Her kategori için geçmiş veriden zirve aylar bulunur ve konu takvimi buna göre kurulur."
+     },
+     {
+      "value": "lead_time",
+      "label": "Zirveden 6–8 hafta önce yayın (önerilen)",
+      "explanation": "Yeni içeriğin sıralamaya girmesi zaman alır.",
+      "scenario": "Mevsimsel konular.",
+      "example": "Kasım konusu eylül ortasında.",
+      "ruleDetail": "Mevsimsel konuların içerikleri zirve ayından 6–8 hafta önce yayımlanır; güncellemeler 3–4 hafta önce yapılır."
+     },
+     {
+      "value": "special_days",
+      "label": "8.6 Özel Günler",
+      "explanation": "Plan dönemindeki özel günler takvime eklenir.",
+      "scenario": "Özel Gün Takvimi açıksa.",
+      "example": "Ramazan Bayramı paylaşımı.",
+      "ruleDetail": "8.6 Özel Günler'deki yüksek önemli günler sosyal medya takvimine ve gerekiyorsa reklam takvimine eklenir."
+     },
+     {
+      "value": "quarter_themes",
+      "label": "Çeyrek temaları",
+      "explanation": "Her çeyreğe bir ana tema.",
+      "scenario": "Kampanya odaklı planlar.",
+      "example": "Q1 bütçe planlama teması.",
+      "ruleDetail": "Her çeyreğe bir ana tema verilir; içerik ve reklamlar bu temayla uyumlu kurulur."
+     }
+    ]
+   }
+  ],
+  "vp_meta": [
+   {
+    "id": "vp_meta_comp",
+    "label": "Meta'da Rakibe Göre Reklam",
+    "en": "Meta Competitor-Based Ads",
+    "type": "multiselect",
+    "explanation": "Meta'da rakip odaklı reklam kurgusunu belirler. Türkiye'de karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanı kullanılamaz; Meta da rakibin müşteri kitlesini vermez.",
+    "scenario": "Rakip reklamları izleniyorsa.",
+    "example": "Rakip açılarına karşı konumlama + benzer kitle + adsız karşılaştırma.",
+    "rule": "Meta'da rakibe göre reklam kurgusu: {labels}. Hiçbir reklamda rakibin ürün adı, markası, logosu ya da unvanı kullanılmaz (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 8).",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:market_research_analytics/rekabet-ve-sektor-istihbarati-muduru/rekabet-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "positioning",
+      "label": "Rakip mesajına karşı konumlama (önerilen)",
+      "explanation": "10.3 rakip reklam kayıtları ve Meta Reklam Kütüphanesi incelenir, sizin farklarınız öne çıkarılır.",
+      "scenario": "Rakip reklamları kaydediliyorsa.",
+      "example": "Rakipler fiyatla konuşuyor, siz hız ve garantiyle.",
+      "ruleDetail": "Rakiplerin reklam açıları (fiyat, hız, kalite, garanti …) 10.3 kayıtlarından ve Meta Reklam Kütüphanesi'nden çıkarılır; her açıya karşı sizin ispatlanabilir farkınızı öne çıkaran kreatif üretilir, rakip anılmaz."
+     },
+     {
+      "value": "brand_interest",
+      "label": "Rakip marka ilgi alanı hedeflemesi",
+      "explanation": "Rakip markanın Meta'da ilgi alanı olarak seçilebildiği durumlarda.",
+      "scenario": "Rakip tanınmış bir markaysa.",
+      "example": "İlgi alanı olarak rakip marka.",
+      "ruleDetail": "Her rakip için Reklam Yöneticisi'nde ilgi alanı olarak seçilebilir olup olmadığı kontrol edilir (Meta 2025'te bazı ilgi alanlarını birleştirdi); seçilemiyorsa bu hedefleme atlanır ve raporda belirtilir."
+     },
+     {
+      "value": "lookalike",
+      "label": "Benzer kitle + Advantage+ kitle",
+      "explanation": "Kendi müşteri listeniz ve piksel dönüşümleri tohum kitle olur.",
+      "scenario": "Müşteri listesi ya da yeterli piksel verisi varsa.",
+      "example": "%1 benzer kitle.",
+      "ruleDetail": "Tohum kitle kendi müşteri listesi (KVKK'ya uygun, karmalanmış) ve piksel dönüşümleridir; Advantage+ kitle bu sinyallerle kurulur."
+     },
+     {
+      "value": "comparative",
+      "label": "Karşılaştırmalı reklam — rakip adı olmadan",
+      "explanation": "Adsız kıyas (“piyasadaki benzer hizmetlere göre”), objektif ve ölçülebilir özellik, bağımsız raporla ispat.",
+      "scenario": "Ölçülebilir üstünlüğünüz varsa.",
+      "example": "“Benzer hizmetlere göre 2 kat hızlı kurulum” (raporlu).",
+      "ruleDetail": "Karşılaştırma rakip adı, markası, logosu ya da unvanı kullanılmadan, aynı ihtiyaca yönelik hizmetlerin objektif ve doğrulanabilir özelliği üzerinden yapılır; iddia üniversite, akredite ya da bağımsız kuruluş raporuyla ispatlanır (m. 9), rakip kötülenmez; yayın öncesi hukuk onayı zorunludur."
+     }
+    ]
+   },
+   {
+    "id": "vp_meta_cat",
+    "label": "Kategori Reklamlarının Yapısı",
+    "en": "Meta Category Ads Structure",
+    "type": "select",
+    "explanation": "Ürün / hizmet kategorisi reklamlarının Meta'da nasıl yapılandırılacağını belirler.",
+    "scenario": "Birden çok kategori varsa.",
+    "example": "Tek kampanyada kategori başına reklam seti.",
+    "rule": "Meta kategori reklamları şu yapıyla kurulur: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "set_per_cat",
+      "label": "Tek kampanya, kategori başına reklam seti (önerilen)",
+      "explanation": "Bütçe tek kampanyada toplanır, öğrenme verisi bölünmez.",
+      "scenario": "Çoğu proje.",
+      "example": "“Hizmetler” kampanyasında 4 set.",
+      "ruleDetail": "Kategori reklamları tek kampanyada kategori başına reklam seti olarak kurulur; her setin kreatifleri ve açılış sayfası kategoriye özeldir."
+     },
+     {
+      "value": "campaign_per_cat",
+      "label": "Kategori başına kampanya",
+      "explanation": "Bütçe kategori bazında kontrol edilir.",
+      "scenario": "Kategorilerin bütçesi ayrı yönetiliyorsa.",
+      "example": "4 kampanya.",
+      "ruleDetail": "Her kategori ayrı kampanyadır; her kampanyanın haftada yeterli dönüşüm alacak bütçesi olmalıdır."
+     },
+     {
+      "value": "catalog",
+      "label": "Katalog reklamları",
+      "explanation": "Ürün kataloğuyla dinamik reklam.",
+      "scenario": "E-ticaret ve katalog kuruluysa.",
+      "example": "Advantage+ katalog reklamı.",
+      "ruleDetail": "Kategori reklamları Meta kataloğundan ürün setleriyle dinamik olarak kurulur."
+     }
+    ]
+   },
+   {
+    "id": "vp_meta_refresh",
+    "label": "Kreatif Yenileme Sıklığı",
+    "en": "Creative Refresh",
+    "type": "select",
+    "explanation": "Meta kreatiflerinin ne sıklıkla yenileneceğini belirler.",
+    "scenario": "Reklam planı kurulurken.",
+    "example": "4 haftada bir.",
+    "rule": "Meta kreatifleri {label} yenilenir.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "2w",
+      "label": "2 haftada bir",
+      "explanation": "Küçük kitleler, yüksek sıklık.",
+      "scenario": "Dar hedef kitle.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "4w",
+      "label": "4 haftada bir (önerilen)",
+      "explanation": "Çoğu kampanya.",
+      "scenario": "Orta büyüklükte kitle.",
+      "example": "—",
+      "ruleDetail": ""
+     },
+     {
+      "value": "8w",
+      "label": "8 haftada bir",
+      "explanation": "Geniş kitle, düşük sıklık.",
+      "scenario": "Geniş kitle.",
+      "example": "—",
+      "ruleDetail": ""
+     }
+    ]
+   }
+  ],
+  "vp_google": [
+   {
+    "id": "vp_search",
+    "label": "Arama Reklamları",
+    "en": "Google Search Ads Plan",
+    "type": "multiselect",
+    "explanation": "Arama reklamlarının fırsat analizinden nasıl kurulacağını belirler.",
+    "scenario": "Google Ads planlanıyorsa.",
+    "example": "Ticari fırsatlardan reklam grupları + dönüşüm getiren terimlerin genişletilmesi + negatif liste.",
+    "rule": "Google arama reklamları şu kurallarla planlanır: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "from_pool",
+      "label": "Ticari fırsatlardan reklam grupları (önerilen)",
+      "explanation": "İşlem ve ticari niyetli fırsatlar kategoriye göre reklam gruplarına ayrılır.",
+      "scenario": "Her projede.",
+      "example": "Hizmet başına reklam grubu.",
+      "ruleDetail": "İşlem ve ticari niyetli fırsatlar ürün / hizmet kategorisine göre reklam gruplarına ayrılır; her grubun açılış sayfası kategorinin hizmet sayfasıdır."
+     },
+     {
+      "value": "ads_proven",
+      "label": "Dönüşüm getiren terimleri genişletme (önerilen)",
+      "explanation": "Arama terimi raporundaki dönüşüm getiren terimler anahtar kelimeye alınır.",
+      "scenario": "Ads geçmişi varsa.",
+      "example": "Yeni tam eşleme kelimeler.",
+      "ruleDetail": "Arama terimi raporunda dönüşüm getiren terimler anahtar kelime olarak eklenir; dönüşümsüz harcayan terimler negatife alınır."
+     },
+     {
+      "value": "organic_gap",
+      "label": "Organikte zayıf kelimelerde reklam",
+      "explanation": "İçerik sıralamaya girene kadar reklam boşluğu kapatır.",
+      "scenario": "Yeni içerik açılan konular.",
+      "example": "Yeni hizmet sayfası için geçici reklam.",
+      "ruleDetail": "Organikte sıralamaya giremeyen yüksek niyetli kelimelerde, içerik sıralamaya girene kadar arama reklamı verilir; organik sıra 3'ün içine girince bütçe ölçülerek azaltılır."
+     },
+     {
+      "value": "brand_overlap_test",
+      "label": "Organikte ilk sıradaki kelimelerde ölçülü test",
+      "explanation": "Organik zaten iyiyken reklamın ek dönüşüm getirip getirmediği ölçülür.",
+      "scenario": "Bütçe büyükse.",
+      "example": "4 haftalık aç / kapat testi.",
+      "ruleDetail": "Organikte ilk 3 sırada olunan kelimelerde reklam yalnız ölçülü testle (aç / kapat dönemleri karşılaştırılarak) sürdürülür."
+     },
+     {
+      "value": "negatives",
+      "label": "Negatif liste (önerilen)",
+      "explanation": "Bilgi niyeti, iş ilanı, ücretsiz, staj vb.",
+      "scenario": "Her projede.",
+      "example": "“iş ilanı”, “maaş” negatif.",
+      "ruleDetail": "Bilgi niyetli ve ilgisiz aramalar (iş ilanı, maaş, staj, ücretsiz indir, pdf …) hesap düzeyinde negatif listeye alınır."
+     }
+    ]
+   },
+   {
+    "id": "vp_g_comp",
+    "label": "Google'da Rakip Hedeflemesi",
+    "en": "Google Competitor Targeting",
+    "type": "multiselect",
+    "explanation": "Rakip odaklı Google reklamlarını belirler. Rakibin ziyaretçisi doğrudan hedeflenemez: rakip site adresleriyle kurulan özel segment, o sitelere benzeyen siteleri gezen kitleye ulaşır; reklam rakip sitede çıkmaz.",
+    "scenario": "Rakip listesi dolduysa.",
+    "example": "Rakip URL özel segmenti Demand Gen'de, aynı segment P-Max'te sinyal.",
+    "rule": "Google'da rakip hedeflemesi: {labels}. Reklam metinlerinde rakibin ürün adı, markası, logosu ya da unvanı kullanılmaz.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:market_research_analytics/rekabet-ve-sektor-istihbarati-muduru/rekabet-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "url_segment",
+      "label": "Rakip URL özel segmenti (önerilen)",
+      "explanation": "Rakip site adresleri ve rakip marka aramalarıyla kurulan segment; Display, Gmail, Demand Gen ve Video kampanyalarında hedefleme.",
+      "scenario": "Rakipler biliniyorsa.",
+      "example": "Demand Gen kampanyası.",
+      "ruleDetail": "Rakip site adresleri (10.1) ve rakip marka arama terimleriyle özel segment kurulur; segment Display, Gmail, Demand Gen ya da Video kampanyasında hedefleme olarak kullanılır. Segment rakibin ziyaretçilerine değil, o sitelere benzeyen siteleri gezen kitleye ulaşır; arama kampanyasında kullanılmaz."
+     },
+     {
+      "value": "pmax_signal",
+      "label": "Performance Max kitle sinyali",
+      "explanation": "Aynı segment P-Max'e sinyal olarak verilir.",
+      "scenario": "P-Max kullanılıyorsa.",
+      "example": "Varlık grubuna sinyal.",
+      "ruleDetail": "Rakip URL özel segmenti Performance Max varlık gruplarına kitle sinyali olarak eklenir; sinyal sınır değildir, P-Max dışına da gösterir."
+     },
+     {
+      "value": "brand_search",
+      "label": "Rakip marka arama kampanyası",
+      "explanation": "Rakip markayı arayanlara arama reklamı; 8.9'daki Rakip kampanyasıyla birleşir.",
+      "scenario": "Rakip marka aranıyorsa.",
+      "example": "Ayrı, düşük bütçeli kampanya.",
+      "ruleDetail": "Rakip marka adları ayrı bir arama kampanyasında anahtar kelime olarak hedeflenir; reklam metninde rakip adı geçmez; marka hakkı ve haksız rekabet riski yayından önce hukuk birimiyle değerlendirilir."
+     },
+     {
+      "value": "guide_pages",
+      "label": "Karar rehberi açılış sayfaları — rakip adı olmadan",
+      "explanation": "“… nasıl seçilir / nelere bakılmalı” niyetine yönelik sayfalar.",
+      "scenario": "Karşılaştırma niyetli aramalar varsa.",
+      "example": "“Ofis kiralarken nelere bakılmalı” sayfası.",
+      "ruleDetail": "Karşılaştırma niyetli aramalar için rakip adı geçmeyen karar rehberi sayfaları planlanır; objektif ölçütler ve ispatlanabilir bilgiler kullanılır, yayın öncesi hukuk onayı alınır."
+     }
+    ]
+   },
+   {
+    "id": "vp_pmax",
+    "label": "Performance Max Yapısı",
+    "en": "Performance Max Structure",
+    "type": "select",
+    "explanation": "Performance Max kampanyalarının yapısını belirler. Her varlık grubunda en çok 50 arama teması olabilir.",
+    "scenario": "P-Max planlanıyorsa.",
+    "example": "Tek kampanya, kategori başına varlık grubu.",
+    "rule": "Performance Max yapısı: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "asset_group",
+      "label": "Kategori başına varlık grubu (önerilen)",
+      "explanation": "Tek kampanyada her kategori için ayrı varlık grubu; bütçe tek havuzda.",
+      "scenario": "Çoğu proje.",
+      "example": "4 kategori, 4 varlık grubu.",
+      "ruleDetail": "Tek Performance Max kampanyasında her ürün / hizmet kategorisi için ayrı varlık grubu kurulur; her grubun kendi metinleri, görselleri, en çok 50 arama teması ve kitle sinyali vardır."
+     },
+     {
+      "value": "campaign",
+      "label": "Kategori başına kampanya",
+      "explanation": "Bütçe kategori bazında kontrol edilir.",
+      "scenario": "Kategorilerin bütçesi ayrı yönetiliyorsa.",
+      "example": "4 kampanya.",
+      "ruleDetail": "Her kategori ayrı Performance Max kampanyasıdır; her kampanyanın yeterli dönüşüm verisi alacak bütçesi olmalıdır."
+     },
+     {
+      "value": "single_feed",
+      "label": "Tek kampanya + ürün feed'i",
+      "explanation": "Merchant Center feed'iyle tek kampanya.",
+      "scenario": "E-ticaret.",
+      "example": "Feed + tek varlık grubu.",
+      "ruleDetail": "Tek Performance Max kampanyası Merchant Center feed'iyle kurulur; ürün grupları kategoriye göre ayrılır."
+     }
+    ]
+   }
+  ],
+  "vp_pool": [
+   {
+    "id": "vp_pool",
+    "label": "Fırsat Havuzu",
+    "en": "Opportunity Pool",
+    "type": "records",
+    "explanation": "Claude'un fırsat raporundaki fırsatların kayıtları. firsatlar.json içe aktarılır; durum, not ve bağlı blog / reklam grubu sizin girişinizdir ve yeniden içe aktarmada korunur.",
+    "scenario": "Aşama 2 bittikten sonra ve her aylık kontrolde.",
+    "example": "FR-014 “… fiyatları”: puan 82, sıra 14 → 9, planlandı, 8.3 B-012.",
+    "rule": "Fırsat havuzu: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ]
+   }
+  ],
+  "vp_report": [
+   {
+    "id": "vp_stages",
+    "label": "Promptu Üretilecek Aşamalar",
+    "en": "Prompt Stages",
+    "type": "multiselect",
+    "explanation": "Uygulama promptlarının hangi aşamaları içereceğini belirler. Seçilmezse uygun aşamaların hepsi üretilir. Her aşamanın sonunda Claude rapor verir ve onay bekler.",
+    "scenario": "Promptları almadan önce.",
+    "example": "Veri toplama, fırsat raporu, içerik planı, reklam planı, birleştirme, aylık güncelleme.",
+    "rule": "Yıllık plan uygulama promptu şu aşamaları içerir: {labels}. Her aşamanın sonunda Claude rapor verir ve kullanıcı onayı olmadan sonraki aşamaya geçmez.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "collect",
+      "label": "1. Veri toplama ve kalite kontrolü (önerilen)",
+      "explanation": "Seçilen kaynaklardan 16 aylık veri; CSV adımları, kalite raporu.",
+      "scenario": "Her plan.",
+      "example": "veri/ klasörü + veri-kalite-raporu.md.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "report",
+      "label": "2. Fırsat ve rakip açığı raporu (önerilen)",
+      "explanation": "Eşikler ve puanla fırsat listesi, rakip içerik açığı, organik rakip önerisi.",
+      "scenario": "Her plan.",
+      "example": "firsat-raporu.md + firsatlar.json.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "content",
+      "label": "3. İçerik planı (önerilen)",
+      "explanation": "Haftalık ve aylık blog / sosyal medya planı; 8.3 / 8.4 JSON.",
+      "scenario": "Blog ya da sosyal medya planlanıyorsa.",
+      "example": "icerik-plani.md + plan JSON.",
+      "ruleDetail": "",
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "blog",
+         "social"
+        ]
+       }
+      ]
+     },
+     {
+      "value": "ads",
+      "label": "4. Reklam planı (önerilen)",
+      "explanation": "Meta ve Google kampanyaları, haftalık / aylık reklam ve bütçe planı; 8.9 / 8.10 JSON.",
+      "scenario": "Reklam kanalı seçiliyse.",
+      "example": "reklam-plani.md + plan JSON.",
+      "ruleDetail": "",
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "google_ads",
+         "meta_ads"
+        ]
+       }
+      ]
+     },
+     {
+      "value": "merge",
+      "label": "5. Birleştirme ve kontrol (önerilen)",
+      "explanation": "Tek plan JSON'u; tarih, sayı, bütçe, metin sınırı ve hukuk kontrolleri.",
+      "scenario": "İçerik ya da reklam planı varsa.",
+      "example": "plan.json + kontrol-raporu.md.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "review",
+      "label": "6. Aylık kontrol ve çeyreklik yeniden plan",
+      "explanation": "Sıra değişimi, dönüşüm, bütçe sapması; çeyrek sonunda yeni plan.",
+      "scenario": "Plan yürürlüğe girince her ay.",
+      "example": "aylik-kontrol-YYYY-AA.md.",
+      "ruleDetail": ""
+     }
+    ]
+   },
+   {
+    "id": "vp_env",
+    "label": "Promptların Kullanılacağı Ortam",
+    "en": "Prompt Environment",
+    "type": "select",
+    "explanation": "Promptların Claude Code'da mı, claude.ai projesinde mi çalıştırılacağını belirler. Dosya yolları ve veri yükleme adımları buna göre yazılır.",
+    "scenario": "Promptları almadan önce.",
+    "example": "Claude Code: dosyalar proje klasöründe, MCP bağlantıları açık.",
+    "rule": "Yıllık plan promptları şu ortamda çalıştırılır: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "claude_code",
+      "label": "Claude Code (önerilen)",
+      "explanation": "Dosyalar proje klasörüne yazılır; MCP bağlantıları ve CSV dosyaları yerelden okunur.",
+      "scenario": "Veri dosyaları büyükse ve MCP kullanılıyorsa.",
+      "example": "yillik-plan/ klasörü.",
+      "ruleDetail": "Çıktılar proje kökünde yillik-plan/ klasörüne, ham veri yillik-plan/veri/ klasörüne yazılır."
+     },
+     {
+      "value": "claude_ai",
+      "label": "claude.ai projesi",
+      "explanation": "CSV dosyaları sohbete ya da projeye yüklenir; çıktılar dosya olarak verilir.",
+      "scenario": "Kod ortamı yoksa.",
+      "example": "Projeye yüklenen CSV'ler.",
+      "ruleDetail": "CSV dosyaları sohbete yüklenir; Claude çıktıları indirilebilir dosya olarak verir."
+     }
+    ]
+   },
+   {
+    "id": "vp_unit_budget",
+    "label": "Aşama Başına SEO Aracı Birim Bütçesi",
+    "en": "SEO Tool Unit Budget",
+    "type": "number",
+    "explanation": "Semrush / Ahrefs gibi ücretli araçların API birimi harcamasını aşama başına sınırlar. Claude sınıra yaklaşınca durur ve sorar.",
+    "scenario": "SEO aracı MCP ya da API ile kullanılıyorsa.",
+    "example": "20.000 birim.",
+    "rule": "SEO aracı API birimi harcaması aşama başına en çok {value}; sınıra yaklaşınca Claude durur, harcamayı raporlar ve devam için onay ister.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_sources",
+      "in": [
+       "semrush",
+       "ahrefs"
+      ]
+     }
+    ],
+    "unit": "adet",
+    "min": 0,
+    "max": 10000000
+   }
+  ]
+ }
+}

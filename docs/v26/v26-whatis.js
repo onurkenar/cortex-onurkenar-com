@@ -26,7 +26,8 @@ const OUT={project:"Proje Kuralları, Claude promptu, Claude talimat dosyası (C
  creative:"Kreatif tasarım kuralları, marka kreatif kılavuzu ve pazarlama promptu",
  rivals:"Rakip analizi kuralları, Claude promptu ve pazarlama promptu",
  sales:"Satış istihbaratı kuralları, satış oyun kitabı, Claude promptu ve pazarlama promptu",
- linkedin:"LinkedIn reklam kuralları, LinkedIn reklam promptu, Claude promptu ve pazarlama promptu"};
+ linkedin:"LinkedIn reklam kuralları, LinkedIn reklam promptu, Claude promptu ve pazarlama promptu",
+ dataplan:"Yıllık içerik ve reklam planı kuralları, Claude promptu ve pazarlama promptu"};
 const OKU=/^https:\/\/[^\s"'<>]+$/i;
 const sec=f=>(typeof SI!=="undefined"&&f)?SI[f.section]:null;
 const areaOf=s=>{try{return s?AREA(s):""}catch(e){return ""}};

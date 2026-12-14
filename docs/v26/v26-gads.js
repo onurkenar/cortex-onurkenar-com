@@ -22,7 +22,7 @@ const first=s=>{let m=String(s||"").match(/^[^.!?]*[.!?]/);return (m?m[0]:String
 const slug=x=>norm(String(x||"")).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"grup";
 const TUR={search:"Arama Ağı",pmax:"Maks. Performans",remarketing:"Yeniden Pazarlama"},TK={search:"Search",pmax:"PMax",remarketing:"Remarketing"};
 /* ölçüler: [satır sınırı, en az, en çok] */
-const LIM={basliklar:[30,3,15],uzunBasliklar:[90,1,5],aciklamalar:[90,2,4],temalar:[80,0,25],callout:[25,0,20],snippetD:[25,3,10]};
+const LIM={basliklar:[30,3,15],uzunBasliklar:[90,1,5],aciklamalar:[90,2,4],temalar:[80,0,50],callout:[25,0,20],snippetD:[25,3,10]};
 const lim=(p,tur)=>p==="aciklamalar"&&tur!=="search"?[90,2,5,60]:LIM[p];
 function store(){let v=state[KEY];return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
 function types(){let t=(sv("mk_gads_types")||[]).filter(x=>TUR[x]);return t.length?t:["search"]}
@@ -93,7 +93,7 @@ function pGroup(it,loc,tur){let P=(state.ip_products||{})[it.k]||{},kw=Array.isA
  let fay=lines(P.faydalar).map(cells),bas=uniq(fit([it.ad+(loc?" "+loc:""),it.ad,P.slogan,...fay.map(x=>x[0]),c,b],30)).slice(0,15),uz=uniq(fit([P.deger,P.slogan,first(P.ozet)],90)).slice(0,5),ac=uniq(fit([first(P.ozet),...fay.map(x=>x[1]&&first(x[1])),now()],90)).slice(0,tur==="search"?4:5);
  let g={ad:it.ad+(loc?" – "+loc:""),urun:it.k,url:it.yol||"",yol:slug(it.ad).split("-").reduce((o,w)=>{let x=o.length?o[o.length-1]:"";if(o.length&&[...(x+"-"+w)].length<=15)o[o.length-1]=x+"-"+w;else if(o.length<2&&[...w].length<=15)o.push(w);return o},[]).join("/"),basliklar:bas.join("\n"),aciklamalar:ac.join("\n")};
  if(tur==="search"){let a=(pos.filter(x=>x.niyet!=="Bilgi").length?pos.filter(x=>x.niyet!=="Bilgi"):pos).map(x=>(x.tur==="Odak"||x.tur==="Marka"?"[":"\"")+lc(x.k)+L+(x.tur==="Odak"||x.tur==="Marka"?"]":"\""));if(!a.length)a=[`[${lc(it.ad)}${L}]`,`"${lc(it.ad)}${L}"`];g.anahtarlar=uniq(a).join("\n");let n=kw.filter(x=>x.tur==="Negatif").map(x=>lc(x.k));if(n.length)g.negatifler=uniq(n).join("\n")}
- else{g.uzunBasliklar=uz.join("\n");let t=pos.map(x=>lc(x.k)+L);if(!t.length)t=[lc(it.ad)+L];g.temalar=uniq(t).slice(0,25).join("\n")}
+ else{g.uzunBasliklar=uz.join("\n");let t=pos.map(x=>lc(x.k)+L);if(!t.length)t=[lc(it.ad)+L];g.temalar=uniq(t).slice(0,50).join("\n")}
  Object.keys(g).forEach(x=>{if(!g[x])delete g[x]});return g}
 function derive(){let I=items();if(!I.length)return "Önce Ortak Bilgiler › Ürün / Hizmet Listesi'ni doldurun.";let S=store(),st=sv("mk_gads_structure")||"service",L=locs(),T=types(),br=sv("mk_gads_brand")||[],b=brand(),A=sv("mk_gads_assets"),as=x=>!Array.isArray(A)||!A.length||A.includes(x),made=0,gm=0,msg=[];
  if(st==="location_service"&&!L.length){msg.push("Hizmet Bölgesi Ayrıntısı boş; hizmet bazında kuruldu");st="service"}
