@@ -114,6 +114,7 @@ function ctxMd(){
  L.push("Marka: "+(brand()||"—"),"Site: "+(site()||"—"),"Plan dönemi (8.1): "+(P||"girilmedi — kullanıcıya sor"),"Geçmiş veri penceresi: bugünden geriye 16 ay; aynı aylar önceki yılın aynı aylarıyla karşılaştırılır.");
  let ch=labs("vp_channels");if(ch.length)L.push("Planlanan kanallar: "+ch.join(", "));
  let g=labs("vp_goals");if(g.length)L.push("İş hedefi: "+g.join(", "));
+ let mg=window.REC&&REC.ip_ms_goals&&FI.ip_ms_goals&&shown(FI.ip_ms_goals)&&REC.ip_ms_goals.isset()?REC.ip_ms_goals.rule():"";if(mg)L.push("8.12 "+mg+" (plan dönemi hedefleri; yıllık hedefler bunlarla tutarlı kurulur)");
  let cv=(Array.isArray(state.mk_conversions)?state.mk_conversions:[]).map(v=>lab("mk_conversions",v));if(cv.length)L.push("Dönüşüm olayları: "+cv.join(", "));
  if(has("vp_channels","blog")&&state.mk_blog_cadence)L.push("Blog yayın sıklığı: "+lab("mk_blog_cadence",state.mk_blog_cadence));
  if(has("vp_channels","social")&&state.mk_social_cadence)L.push("Sosyal medya yayın sıklığı: "+lab("mk_social_cadence",state.mk_social_cadence));
@@ -306,5 +307,64 @@ window.vpPoolImpGo=()=>{if(!requireProject())return;let t=document.getElementByI
 window.vpPoolFile=inp=>{let f=inp.files&&inp.files[0];if(!f)return;if(f.size>5e6){pmsg("Dosya 5 MB'tan büyük.");return}f.text().then(x=>{let t=document.getElementById("vpPoolTx");if(t)t.value=x;window.vpPoolImpGo()});inp.value=""};
 function poolCtx(){let I=pst().items,ids=psorted(I);if(!ids.length)return "";let act=ids.filter(k=>I[k].st!=="vazgecildi"),vz=ids.filter(k=>I[k].st==="vazgecildi");
  return "\n\n### Fırsat havuzu (Cortex — durum, not ve bağlantılar kullanıcıya ait; var olan fırsatta aynı kimliği kullan)\n"+ul(act.slice(0,60).map(k=>{let r=I[k];return `${k} ${r.kw} — ${PST[r.st||"aday"]}${r.score!=null?", puan "+r.score:""}${r.pos!=null?", sıra "+r.pos:""}${r.blog?", blog "+r.blog:""}${r.gads?", reklam "+r.gads:""}${r.note?" · not: "+r.note:""}`}))+(act.length>60?`\n- … ve ${act.length-60} fırsat daha`:"")+(vz.length?"\n\nVazgeçilen fırsatlar (yeniden önerme): "+vz.map(k=>I[k].kw).slice(0,80).join(", "):"")}
-window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load};
+/* ---------- Diğer menülerle örtüşen kararlar (2026-12-14) ----------
+   Kullanıcı isteği "13 maddenin içerisinde olup diğer maddelerde olan alt başlıklar var mı" → "7 kararı düzelt":
+   - vp_social_from_blog ← 3. Pazarlama › İçerik Türetme Modeli, vp_clusters ← 2. Semantik SEO Uygulamaları › Konu kümeleri
+     (derive, veri: docs/veri-plan/kaynak.py; kaynak karar verilmişse değer oradan gelir ve kilitlenir)
+   - vp_mix satırları 3. Pazarlama › Huni Modeli'nin aşamalarıdır (FI.vp_mix.rows çalışırken değişir; satır kimlikleri sabit —
+     info / brand / commercial / loyalty — model değişince girilen paylar korunur; model yoksa ticari / bilgi / marka)
+   - vp_goals ← mk_goals önerisi (veri)
+   - İlgili karar kutuları (.ktRel.vpRel, iki yönlü) ve uyarılar (GR_EXTRA): konu kümesi × SEO araçları, ROAS hedefi × 8.12,
+     rakip marka kampanyası × 3. Google Ads; mevsimsellik kuralına Pazarlama › Konu Kaynakları'yla uyum cümlesi.
+   - Türetilen boolean kararda değer "Evet / Hayır" yazılır (ocDerivedBox sarmalanır; bütün boolean türetmeler için). */
+const MIX0=FI.vp_mix?FI.vp_mix.rows:null;
+const MIXR={fdk:[["info","F — Farkındalık (bilgi içerikleri)"],["brand","D — Değerlendirme (karşılaştırma ve güven)"],["commercial","K — Karar (ticari içerikler)"]],
+ aida:[["info","F — Dikkat ve İlgi (bilgi içerikleri)"],["brand","D — İstek (karşılaştırma ve güven)"],["commercial","K — Eylem (ticari içerikler)"]],
+ tofu:[["info","F — TOFU (bilgi içerikleri)"],["brand","D — MOFU (karşılaştırma ve güven)"],["commercial","K — BOFU (ticari içerikler)"]]};
+MIXR.fdks=MIXR.fdk.concat([["loyalty","S — Sadakat (mevcut müşteri içerikleri)"]]);
+const isOn=id=>!!(FI[id]&&shown(FI[id])&&isset(FI[id]));
+const lst=id=>isOn(id)&&Array.isArray(state[id])?state[id]:[];
+function funnel(){return isOn("mk_funnel")&&MIXR[state.mk_funnel]?state.mk_funnel:null}
+function mixSync(){let f=FI.vp_mix;if(!f||!MIX0)return;let m=funnel();f.rows=m?MIXR[m].map(([id,label])=>({id,label})):MIX0}
+const VREL=[["vp_social_from_blog","mk_derive","Sosyal paylaşımların blogdan türetilmesi"],["vp_mix","mk_funnel","Huni modeli"],
+ ["vp_clusters","semantic_rules","Konu kümeleri"],["vp_clusters","mk_st_kw","Konu kümeleri (SEO aracıyla araştırma)"],
+ ["vp_seasonality","mk_topic_sources","Gündem ve sezon içerikleri"],["vp_targets","ip_ms_goals","Sayısal hedefler"],
+ ["vp_goals","mk_goals","Pazarlama hedefleri"],["vp_g_comp","mk_gads_brand","Rakip marka arama kampanyası"],
+ ["vp_brand_terms","mk_gads_brand","Marka sorguları ve marka kampanyası"]];
+const VR={};VREL.forEach(([a,b,t])=>{(VR[a]=VR[a]||[]).push([b,t]);(VR[b]=VR[b]||[]).push([a,t])});
+const where=f=>{let s=SI[f.section];return (AREA_LB[AREA(s)]||"Kararlar")+" › "+s.name};
+const fnum=id=>{try{return typeof window.fieldNum==="function"?(window.fieldNum(id)||""):""}catch(e){return""}};
+function mixNote(){let m=funnel();return m?`<p class="vpRelNote">Satırlar 3. Pazarlama › İçerik Stratejisi › Huni Modeli'nden gelir: <b>${E(lab("mk_funnel",m))}</b>. Model değişirse satırlar da değişir; girilen paylar korunur.</p>`
+ :`<p class="vpRelNote">3. Pazarlama › Huni Modeli seçilmediği${state.mk_funnel==="none"?" (huni etiketi yok)":""} için satırlar ticari, bilgi ve marka / güven içerikleri. Model seçilirse satırlar onun aşamaları olur.</p>`}
+function relHtml(id){let L=(VR[id]||[]).filter(([b])=>FI[b]);if(!L.length)return"";
+ return `<div class="ktRel vpRel">${id==="vp_mix"?mixNote():""}<b>İlgili karar${L.length>1?"lar":""}</b><ul>${L.map(([b,t])=>{let f=FI[b],n=fnum(b),vis=shown(f);return `<li><span class="ktRelT">${E(t)}:</span> ${n?`<span class="navNum">${E(n)}</span> `:""}${E(f.label)} <small>${E(where(f))}${vis?"":" · şu an gizli (koşulu sağlanmıyor)"}</small> <button type="button" class="linkBtn" data-v26="view" onclick="goToField('${f.section}','${b}')">Karara git →</button></li>`}).join("")}</ul></div>`}
+function vdeco(root){(root||document).querySelectorAll('.field[data-field-id]').forEach(el=>{let id=el.dataset.fieldId;if(!VR[id])return;el.querySelectorAll(":scope .vpRel").forEach(x=>x.remove());let h=relHtml(id);if(!h)return;
+ let w=document.createElement("div");w.innerHTML=h;let n=w.firstChild,o=el.querySelector(".options"),fb=el.querySelector(".fnBox");
+ if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else if(fb&&fb.parentNode)fb.parentNode.insertBefore(n,fb);else el.appendChild(n)})}
+const _rf=renderFields;renderFields=function(){mixSync();let r=_rf.apply(this,arguments);try{vdeco(document)}catch(e){}return r};
+const _rfd=refreshField;refreshField=function(id){mixSync();let r=_rfd.apply(this,arguments);try{let el=document.querySelector('.field[data-field-id="'+id+'"]');if(el)vdeco(el.parentNode)}catch(e){}return r};
+if(typeof ocSync==="function"){const _os=ocSync;ocSync=function(){let r=_os.apply(this,arguments);mixSync();return r}}
+const _rb=ruleBase;ruleBase=function(f){if(f&&f.id==="vp_mix")mixSync();let r=_rb.apply(this,arguments);
+ if(f&&f.id==="vp_seasonality"&&r&&Array.isArray(state.vp_seasonality)&&state.vp_seasonality.includes("lead_time")&&lst("mk_topic_sources").includes("seasonal"))
+  r+=" Pazarlama › Konu Kaynakları'ndaki “sezon içeriği yayından en az iki hafta önce plana alınır” kuralı da geçerlidir: yayın zirveden 6–8 hafta önce olduğu için sezon konuları zirveden en geç 8–10 hafta önce plana alınır.";
+ return r};
+if(typeof ocDv==="function"){const _dv2=ocDv;ocDv=function(f){if(f&&/^vp_/.test(f.id)&&!shown(f))return null;return _dv2.apply(this,arguments)}}
+if(typeof ocDerivedBox==="function"){const _odb=ocDerivedBox;ocDerivedBox=function(f){let h=_odb.apply(this,arguments);if(f&&f.type==="boolean"){let v=ocDv(f);if(typeof v==="boolean")h=h.replace("<b>"+v+"</b>","<b>"+(v?"Evet":"Hayır")+"</b>")}return h}}
+const ratio=x=>{if(x==null||x==="")return null;if(typeof x==="number")return isFinite(x)?x:null;let n=parseFloat(String(x).replace(/[^\d.,-]/g,"").replace(",","."));return isNaN(n)?null:n};
+function ovWarns(){if(!active())return[];mixSync();let W=[],pair=(a,b,k,t,m)=>{W.push({id:a,flag:b,k,t,m});W.push({id:b,flag:a,k,t,m})};
+ // Konu kümesi: 13 “Tekil yazılar” × 3. SEO Araçları › Konu kümeleri (Semantik SEO kaynağı türetmeyle zaten bağlı)
+ if(isOn("vp_clusters")&&state.vp_clusters==="single"&&lst("mk_st_kw").includes("clusters"))
+  pair("vp_clusters","mk_st_kw","Uyumsuzluk","Konu kümesi yaklaşımı uyuşmuyor","13 › Konu Kümesi Yaklaşımı “Tekil yazılar”, ama 3. SEO Araçları › Anahtar Kelime Araştırması'nda “Konu kümeleri” seçili (her küme için ana sayfa + destek içerikleri). İkisini aynı yapın.");
+ // ROAS: 13 yıllık hedef × 8.12 Ölçüm hedefi (oran dönemden bağımsızdır; adet hedefleri dönem farkı yüzünden karşılaştırılmaz)
+ let rv=on("vp_targets")?ratio((state.vp_targets||{}).target&&state.vp_targets.target.roas):null;
+ if(rv!=null&&FI.ip_ms_goals&&shown(FI.ip_ms_goals)){let K=((state.ip_ms_goals||{}).kpi)||{},bad=Object.values(K).filter(r=>/roas/i.test(r.kpi||"")&&ratio(r.hedef)!=null&&Math.abs(ratio(r.hedef)-rv)>1e-9);
+  if(bad.length)pair("vp_targets","ip_ms_goals","Uyumsuzluk","ROAS hedefi iki yerde farklı",`13 › Yıllık Sayısal Hedefler'de ROAS ${String(rv).replace(".",",")}, 8.12 Ölçüm › Hedefler'de ${bad.map(r=>(r.kanal?r.kanal+": ":"")+String(r.hedef).trim()).join(", ")}. ROAS dönemden bağımsız bir orandır; iki hedefi aynı yapın ya da farkın gerekçesini not edin.`)}
+ // Rakip marka arama kampanyası: 13 › Google'da Rakip Hedeflemesi × 3. Google Ads › Marka, Rakip ve Çakışma
+ if(isOn("vp_g_comp")&&isOn("mk_gads_brand")){let a=state.vp_g_comp.includes("brand_search"),b=lst("mk_gads_brand").includes("competitor");
+  if(a!==b)pair("vp_g_comp","mk_gads_brand","Çelişki","Rakip marka kampanyası iki kararda farklı",a?"13 › Google'da Rakip Hedeflemesi'nde “Rakip marka arama kampanyası” seçili, ama 3. Google Ads › Marka, Rakip ve Çakışma'da “Rakip kampanyası” seçili değil. Kampanya kurulacaksa Google Ads kararına da ekleyin; kurulmayacaksa 13'teki seçeneği kaldırın."
+   :"3. Google Ads › Marka, Rakip ve Çakışma'da “Rakip kampanyası” seçili, ama 13 › Google'da Rakip Hedeflemesi'nde “Rakip marka arama kampanyası” yok; yıllık reklam planı bu kampanyayı içermez. İkisini aynı yapın.")}
+ return W}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(ovWarns);
+mixSync();
+window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,mixSync,rel:id=>(VR[id]||[]).map(x=>x[0])};
 })();

@@ -278,6 +278,15 @@ if not UNDO:
             for v in rc['map'].values():
                 if any(x not in mine for x in v):
                     fail('recommend değeri yok: ' + f['id'])
+        d = f.get('derive')
+        if d and f['id'].startswith('vp_'):
+            if d.get('from') not in ids:
+                fail('derive alanı yok: %s → %s' % (f['id'], d.get('from')))
+            g = FI[d['from']]
+            dsrc = [o['value'] for o in g.get('options') or []]
+            mine = [True, False] if f['type'] == 'boolean' else [o['value'] for o in f.get('options') or []]
+            if any(k not in dsrc for k in d.get('map', {})) or any(v not in mine for v in d.get('map', {}).values()):
+                fail('derive değeri yok: ' + f['id'])
     # grup ardışık mı
     seen, prev = set(), None
     for s in S:

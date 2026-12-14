@@ -453,7 +453,7 @@
     "label": "Planın İş Hedefi",
     "en": "Plan Business Goal",
     "type": "multiselect",
-    "explanation": "Planın hangi dönüşüme hizmet ettiğini belirler. Fırsat puanındaki dönüşüm kanıtı ve reklam optimizasyonu bu hedeflere göre kurulur.",
+    "explanation": "Planın hangi dönüşüme hizmet ettiğini belirler. Fırsat puanındaki dönüşüm kanıtı ve reklam optimizasyonu bu hedeflere göre kurulur. Öneri 3. Pazarlama › Pazarlama Hedefleri ve Dönüşüm Olayları kararlarından gelir.",
     "scenario": "Hedefi belirlerken.",
     "example": "Teklif talebi + randevu.",
     "rule": "Yıllık planın iş hedefi: {labels}. İçerik ve reklam önceliği bu dönüşümlere yakınlığa göre belirlenir.",
@@ -539,6 +539,21 @@
        ],
        "event_register": [
         "signup"
+       ]
+      }
+     },
+     {
+      "field": "mk_goals",
+      "map": {
+       "leads": [
+        "lead"
+       ],
+       "requests": [
+        "quote",
+        "booking"
+       ],
+       "sales": [
+        "sale"
        ]
       }
      }
@@ -1474,9 +1489,9 @@
     "label": "Huni Dağılımı",
     "en": "Funnel Mix",
     "type": "matrix",
-    "explanation": "İçeriklerin satın alma niyetine göre dağılımını belirler. Satın almaya yakın içerikler önceliklidir.",
+    "explanation": "İçeriklerin satın alma niyetine göre dağılımını belirler. Satın almaya yakın içerikler önceliklidir. Satırlar 3. Pazarlama › İçerik Stratejisi › Huni Modeli'nin aşamalarıdır (ör. F / D / K); model seçilmemişse ticari, bilgi ve marka / güven içerikleri.",
     "scenario": "İçerik planı kurulurken.",
-    "example": "Ticari / karar %50, bilgi %30, marka / güven %20.",
+    "example": "K — Karar %50, F — Farkındalık %30, D — Değerlendirme %20.",
     "rule": "İçerik planının huni dağılımı: {rows}.",
     "agents": [
      "poz:pazarlama:content_marketing/icerik-uretimi-muduru",
@@ -1572,7 +1587,7 @@
     "label": "Konu Kümesi Yaklaşımı",
     "en": "Topic Clusters",
     "type": "select",
-    "explanation": "İçeriklerin konu kümeleri (ana sayfa + destek yazıları) hâlinde mi, tekil yazılar olarak mı planlanacağını belirler.",
+    "explanation": "İçeriklerin konu kümeleri (ana sayfa + destek yazıları) hâlinde mi, tekil yazılar olarak mı planlanacağını belirler. 2. Kararlar › Semantik SEO Uygulamaları'nda “Konu kümeleri” seçiliyse bu karar oradan gelir.",
     "scenario": "İçerik planı kurulurken.",
     "example": "Her hizmet için bir ana rehber ve 4–6 destek yazısı.",
     "rule": "İçerikler şu yaklaşımla planlanır: {label}.",
@@ -1606,14 +1621,20 @@
       "example": "Fırsat başına bir yazı.",
       "ruleDetail": "Her fırsat ayrı yazı olarak planlanır; ilgili yazılar arasında iç bağlantı verilir."
      }
-    ]
+    ],
+    "derive": {
+     "from": "semantic_rules",
+     "map": {
+      "clusters": "pillar"
+     }
+    }
    },
    {
     "id": "vp_social_from_blog",
     "label": "Sosyal Paylaşımlar Blogdan Türesin",
     "en": "Derive Social from Blog",
     "type": "boolean",
-    "explanation": "Sosyal medya paylaşımlarının blog yazılarından türetilip türetilmeyeceğini belirler (8.4'teki “Paylaşım taslakları oluştur” kuralıyla).",
+    "explanation": "Sosyal medya paylaşımlarının blog yazılarından türetilip türetilmeyeceğini belirler (8.4'teki “Paylaşım taslakları oluştur” kuralıyla). 3. Pazarlama › İçerik Türetme Modeli verilmişse bu karar oradan gelir.",
     "scenario": "Blog ve sosyal medya birlikte planlanıyorsa.",
     "example": "Her yazıdan bir carousel ve bir Reels.",
     "rule": "Sosyal medya paylaşımlarının blog yazılarından türetilmesi {booltext}.",
@@ -1642,6 +1663,14 @@
     "no": {
      "scenario": "Sosyal medyanın dili ve konuları blogdan çok farklıysa.",
      "example": "Ayrı sosyal medya takvimi."
+    },
+    "derive": {
+     "from": "mk_derive",
+     "map": {
+      "hub": true,
+      "mixed": true,
+      "independent": false
+     }
     }
    },
    {
