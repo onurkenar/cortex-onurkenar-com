@@ -17,7 +17,9 @@ const OV_REL=[
  ["member_password_min","password_min_length","Parolanın en kısa uzunluğu"],
  ["cwv","cwv_targets","Core Web Vitals hedefleri"],["slo_targets","slo_numbers","Hizmet seviyesi hedefleri"],
  ["design_system","css_system","Tasarım sistemi ve CSS yaklaşımı"],["design_system","component_library","Tasarım sistemi ve bileşen kütüphanesi"],
- ["commit_standard","commit_scopes","Commit mesaj biçimi"]];
+ ["commit_standard","commit_scopes","Commit mesaj biçimi"],
+ ["mk_listen_report","vp_aw_metrics","Marka anmaları ve ses payı"],["mk_listen_tools","si_signal_sources","Sosyal dinleme"],["mk_listen_tools","mk_st_links","Bağlantısız marka anmaları"],
+ ["mk_listen_sources","mk_measure_scope","Basın yansımaları"],["mk_listen_sources","local_reviews","Müşteri yorumları"],["mk_listen_topics","mk_comp_data","Rakip bilgileri"],["mk_listen_alerts","mk_pr_spokes","Onaylı sözcüler"]];
 const REL={};OV_REL.forEach(([a,b,t])=>{(REL[a]=REL[a]||[]).push([b,t]);(REL[b]=REL[b]||[]).push([a,t])});
 const st=k=>state[k],on=k=>!!FI[k]&&shown(FI[k])&&isset(FI[k]),arr=k=>{let x=st(k);return Array.isArray(x)?x:(x==null?[]:[x])},has=(k,v)=>arr(k).includes(v);
 const where=f=>{let s=SI[f.section];return (AREA_LB[AREA(s)]||"Kararlar")+" › "+s.name};

@@ -45,6 +45,8 @@ const MR=[
 ["vp_aw_metrics",["brand_search","direct"],["google-analytics"]],
 ["vp_aw_metrics",["share_of_search"],["semrush","similarweb"]],
 ["vp_aw_metrics",["mentions"],["pending-brand24","meltwater"]],
+["mk_listen_tools",["brand24"],["pending-brand24"]],
+["mk_listen_tools",["meltwater"],["meltwater"]],
 ["vp_aw_pr",["releases","expert","data_story"],["meltwater"]],
 ["vp_aw_creative","*",["canva"]],
 ["vp_sources",["ai_vis"],["peec-ai","profound"]],
