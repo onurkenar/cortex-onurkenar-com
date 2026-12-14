@@ -5258,7 +5258,7 @@ body.singleField .icWait{display:none}
 .ftPrCopy:hover{background:#e9f0ff}
 .ftPrCopy:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .ftPrCopy.ok{color:#15803d;border-color:#86c79c;background:#ecf8f0}
-.ftPrT{margin:0;padding:0 12px 12px;font-size:14px;line-height:1.55;color:#24324a;user-select:all;-webkit-user-select:all}
+.ftPrT{margin:0 12px 12px;padding:10px 12px;max-height:340px;overflow:auto;font-size:13.5px;line-height:1.55;color:#24324a;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid #dbe3f0;border-radius:8px}
 [data-theme="dark"] .ftCopy{color:#9aa6b8}
 [data-theme="dark"] .ftCopy:hover{background:#1a2333;border-color:#3b4656;color:#93c5fd}
 [data-theme="dark"] .ftCopy.ok,[data-theme="dark"] .ftPrCopy.ok{color:#86efac;border-color:#2f6b45;background:#12261a}
@@ -5267,7 +5267,7 @@ body.singleField .icWait{display:none}
 [data-theme="dark"] .ftPr>summary::before{color:#8fa2c2}
 [data-theme="dark"] .ftPrCopy{background:transparent;border-color:#3b4b66;color:#93c5fd}
 [data-theme="dark"] .ftPrCopy:hover{background:#1c2a44}
-[data-theme="dark"] .ftPrT{color:#d5deec}
+[data-theme="dark"] .ftPrT{color:#d5deec;background:#0f1520;border-color:#2c3a52}
 @media(max-width:600px){#fieldBox .field[data-field-id]>h2>.rvChk{margin-left:0}.ftPrT{font-size:13.5px}}
 </style>
 <style id="v26-mobile">
@@ -16145,10 +16145,14 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    bağlı olarak hazırla”").
    1) Başlık: etiketin hemen arkasına "Başlığı kopyala" düğmesi (.ftCopy) — panoya "<menü numarası> <etiket>" yazar; "Sonra kontrol et"
       (.rvChk) ve "Bu nedir?" başlığın sağına yaslanır (CSS).
-   2) Her kararda katlanır "Claude uygulama promptu" kutusu (.ftPr): kararın verisinden üretilen 2–3 cümle — kararın kendisi (verilmişse
-      değeriyle uygula, verilmemişse seçenekleri değerlendir / içeriği hazırla), bağlı olduğu kararlar (görünme koşulu, öneri kaynağı,
-      türetme, seçenek / satır kaynağı) ve bölümün Ortak Bilgiler bağlantıları menü numaralarıyla, sonda teslim / rapor cümlesi.
-      Tek karar görünümünde açık, diğerlerinde kapalı başlar; "Kopyala" kutu kapalıyken de çalışır.
+   2) Her kararda katlanır "Claude uygulama promptu" kutusu (.ftPr) — 2026-12-14 ikinci sürüm (kullanıcı isteği: "prompt maddeler
+      arasındaki en uygun seçenekleri seçme / açıklama yazma / kural belirleme üzerine olmalı, nedenini belirterek ilgili alanları
+      gerekçeli kararla doldurmalı"): Claude'dan bu maddenin seçeneklerinden en uygununu seçmesini (tipe göre: tek / çoklu seçim,
+      Evet / Hayır, sayı, tablo, metin, içerik), her seçimi bağlı kararlara dayanarak gerekçelendirmesini, verilmemiş bağlı kararlar
+      için de gerekçeli öneri yapmasını ve yanıtı "Seçim · Gerekçe · Ek açıklama · Oluşacak kural" başlıklarıyla vermesini ister.
+      Ardından bağlam: madde açıklaması, proje özeti, bağlı kararlar ve ortak bilgiler (menü numarası + şu anki değer), seçenek
+      listesi (≤ 24 seçenekte açıklamalı), Cortex'in kararlara göre önerisi, şu anki değer. Tek karar görünümünde açık, diğerlerinde
+      kapalı başlar; "Kopyala" kutu kapalıyken de çalışır.
    Yalnız görünüm: kural, Claude promptu, kayıt ve dışa aktarma değişmez. Düğmeler data-v26="view" (kilitliyken de çalışır, seçim yapmaz).
    Kaynak docs/v26/v26-fieldtools.{js,css} → docs/v26/karar_araclari_ekle.py. Test kancaları: window.ftTitle(id), window.ftPrompt(id). */
 (function(){
@@ -16170,18 +16174,47 @@ function deps(f){let ids=[],add=id=>{if(id&&id!==f.id&&FI[id]&&!ids.includes(id)
  return ids.filter(id=>!(typeof navF==="function")||navF(FI[id])!==false)}
 function refs(f){let s=sec(f);if(!s||area(f)==="common")return [];return (s.refs||[]).filter(id=>FI[id]&&id!==f.id)}
 function valTxt(f){if(!has(f))return "";let v="";try{v=typeof ocVal==="function"?strip(ocVal(f)):""}catch(e){}return v?cut(v,160):""}
-const TXT={text:1,textarea:1,url:1,font:1,color:1,number:1,accounts:1,hours:1,records:1,palette:1,panels:1};
-function prompt(id){let f=FI[id];if(!f)return "";let t=`“${T(id)}”`,a=area(f),done=has(f),v=valTxt(f),text=!!TXT[f.type],out=[];
- if(f.derive&&!done){out.push(`${t} maddesi başka bir karardan türetiliyor; önce kaynak kararı netleştir, sonra bu maddenin değerini projeye uygula.`)}
- else if(a==="audit")out.push(done?`${t} maddesinde seçilen denetim kapsamını${v?` (${v})`:""} canlı sitede uygula ve bulguları kanıtıyla listele.`:`${t} maddesinin seçeneklerini sitenin durumuna göre değerlendir ve denetimde hangilerinin yapılması gerektiğini gerekçesiyle öner.`);
- else if(done)out.push(`${t} maddesinde verilen kararı${v?` (${v})`:""} projede uygula.`);
- else out.push(text?`${t} maddesinin içeriğini bu proje için hazırla ve doldurulacak değeri öner.`:`${t} maddesindeki seçenekleri değerlendir ve bu projeye en uygun olanı gerekçesiyle öner.`);
- let D=deps(f).map(T),R=refs(f).slice(0,4).map(T);
- if(D.length){let more=D.length>4?` (ve ${D.length-4} bağlı karar daha)`:"";out.push(`Bunu yaparken projenin ${list(D.slice(0,4))}${more} ${D.length>1?"maddelerindeki":"maddesindeki"} kararlara bağlı kal${R.length?`; ayrıca ${list(R)} bilgilerini kullan`:""}.`)}
- else if(R.length)out.push(`Bunu yaparken ${list(R)} bilgilerini kullan ve projedeki diğer kararlarla çelişme.`);
- else out.push(`Bunu yaparken CLAUDE-TALIMATLARI.md'deki ilgili kurala uy ve projedeki diğer kararlarla çelişme.`);
- out.push(done&&a!=="audit"?`Bitince değişen dosyaları ve nasıl doğruladığını kısaca raporla.`:`Henüz kod yazma; önerini kısa gerekçesiyle ve gerekirse bana sorulacak soruyla birlikte ver.`);
- return out.join(" ")}
+const clean=t=>String(t||"").replace(/\s*\(önerilen\)/g,"").trim();
+const oDesc=o=>{let d=(typeof DATA!=="undefined"&&DATA.descs)||{};return o.explanation||d[o.label]||d[o.value]||""};
+const optsOf=f=>{try{return typeof opts==="function"?opts(f):(f.options||[])}catch(e){return f.options||[]}};
+/* Kararlarınıza göre Cortex'in önerdiği değerler (recNote ile aynı eşleme) */
+function recVals(f){let out=[];[].concat(f.recommend||[]).forEach(m=>{let src=FI[m&&m.field];if(!src||!vis(src))return;let sv=state[m.field];
+ (Array.isArray(sv)?sv:[sv]).forEach(k=>{((m.map||{})[k]||[]).forEach(x=>{if(!out.includes(x))out.push(x)})})});
+ let O=optsOf(f);return out.map(x=>{let o=O.find(o=>o.value===x);return o?clean(o.label):(f.type==="boolean"?(x===true?"Evet":x===false?"Hayır":""):"")}).filter(Boolean)}
+/* Seçenek listesi: kısa listede açıklamalı, uzun listede yalnız ad */
+function optLines(f){let O=optsOf(f);if(!O.length)return [];let long=O.length>24;
+ return O.map(o=>{let d=long?"":cut(String(oDesc(o)||o.scenario||"").replace(/\s+/g," ").trim(),110);
+  return `- ${clean(o.label)}${/\(önerilen\)/.test(o.label||"")?" [önerilen]":""}${o.exclusive?" [tek başına seçilir]":""}${d?` — ${d}`:""}`})}
+function how(f){let t=f.type,n=optsOf(f).length;
+ if(t==="select")return {act:"aşağıdaki seçeneklerden bu projeye en uygun olanı seç",out:"Seçim: <tek seçenek adı>"};
+ if(t==="multiselect")return {act:"aşağıdaki seçeneklerden bu projeye uygun olanları seç (gerekmeyenleri bilerek dışarıda bırak)",out:"Seçim: <seçenek adları, virgülle>"};
+ if(t==="boolean")return {act:"bu maddenin bu projede Evet mi Hayır mı olması gerektiğine karar ver",out:"Seçim: Evet / Hayır"};
+ if(t==="number")return {act:`bu madde için bu projeye uygun sayıyı belirle${f.unit?` (birim: ${f.unit})`:""}${f.min!=null||f.max!=null?` — izin verilen aralık ${f.min!=null?f.min:"…"}–${f.max!=null?f.max:"…"}`:""}${f.default!=null?`, Cortex'in önerisi ${f.default}`:""}`,out:"Değer: <sayı>"};
+ if(t==="matrix")return {act:f.cols?"tablonun her satırı için sütunlardaki değerleri belirle":"tablonun her satırı için en uygun seçeneği belirle",out:"Tablo: <satır: değer> satır satır"};
+ if(t==="records"||t==="accounts"||t==="hours"||t==="palette"||t==="panels")return {act:"bu maddeye girilecek içeriği bu proje için hazırla (bilmediğin gerçek veriyi uydurma, yerine <doldurulacak> yaz)",out:"İçerik: <satır satır, Cortex'e girileceği biçimde>"};
+ if(t==="color")return {act:"bu madde için marka ve kullanıma uygun rengi öner",out:"Değer: <#RRGGBB>"};
+ if(t==="font")return {act:"bu madde için uygun yazı tipini öner (Türkçe karakter desteği şart)",out:"Değer: <yazı tipi adı>"};
+ if(t==="url")return {act:"bu maddeye girilecek adresi belirle (bilmiyorsan uydurma, nasıl bulunacağını yaz)",out:"Değer: <adres>"};
+ return {act:`bu maddeye yazılacak metni bu proje için hazırla${f.words?` (yaklaşık ${f.words} kelime)`:""}`,out:"Metin: <alana yapıştırılacak metin>"}}
+function ctxLine(id){let g=FI[id];if(!g)return "";let v=valTxt(g);return `- ${T(id)}: ${v||(vis(g)?"henüz karar verilmedi":"şu an görünmüyor (koşulu kapalı)")}`}
+function prompt(id){let f=FI[id];if(!f)return "";let t=`“${T(id)}”`,h=how(f),v=valTxt(f),D=deps(f),R=refs(f).slice(0,6),rec=recVals(f),out=[];
+ let s=sec(f),where=[(typeof AREA_LB!=="undefined"&&AREA_LB[area(f)])||"",s&&s.name].filter(Boolean).join(" › ");
+ out.push(`Cortex'teki ${t} maddesi${where?` (${where})`:""} için ${h.act}; her seçimin ya da yazdığın her ifadenin nedenini, aşağıdaki proje bilgilerine ve bağlı kararlara dayanarak açıkla.`+
+  ` Bağlı kararlardan henüz verilmemiş olan varsa onun için de gerekçeli bir öneri yap; ${v?"mevcut kararı değerlendir, değişmesi gerekiyorsa nedeniyle söyle, ":""}emin olamadığın noktayı bana soru olarak sor.`+
+  ` Yanıtı şu başlıklarla ver: ${h.out} · Gerekçe (her seçim için bir cümle) · Ek açıklama (Cortex'teki “Ek açıklama” kutusuna yapıştırılacak 1–3 cümle) · Oluşacak kural (Claude Code'un uygulayacağı tek cümlelik kural).`);
+ let P=["project_name","project_type","business_model","sector","operating_region","project_summary"].filter(k=>FI[k]&&k!==id&&has(FI[k]));
+ let L=[];if(f.explanation)L.push(`Madde açıklaması: ${cut(String(f.explanation).replace(/\s+/g," "),280)}`);
+ if(P.length)L.push("Proje:\n"+P.map(k=>`- ${FI[k].label}: ${valTxt(FI[k])}`).join("\n"));
+ if(D.length)L.push("Bağlı kararlar:\n"+D.slice(0,8).map(ctxLine).join("\n")+(D.length>8?`\n- (ve ${D.length-8} bağlı karar daha)`:""));
+ if(R.length)L.push("Bölümün kullandığı ortak bilgiler:\n"+R.map(ctxLine).join("\n"));
+ let O=optLines(f);if(O.length)L.push(`Seçenekler (${O.length}):\n`+O.join("\n"));
+ if(f.type==="matrix"){if(f.rows)L.push("Satırlar: "+f.rows.map(r=>r.label).join(", "));if(f.cols)L.push("Sütunlar: "+f.cols.map(c=>c.label+(c.unit?` (${c.unit})`:"")).join(", "))}
+ if(Array.isArray(f.columns))L.push("Sütunlar: "+f.columns.map(c=>c.label).join(", "));
+ if(Array.isArray(f.accounts))L.push("Kutular: "+f.accounts.map(a=>a.label).join(", "));
+ if(f.placeholder&&!O.length)L.push(`Örnek biçim: ${cut(String(f.placeholder).replace(/\s+/g," "),200)}`);
+ if(rec.length)L.push(`Cortex'in kararlarınıza göre önerisi: ${rec.join(", ")}`);
+ L.push(`Şu anki değer: ${v||"henüz karar verilmedi"}`);
+ return out.join("")+"\n\n"+L.join("\n\n")}
 window.ftTitle=T;window.ftPrompt=prompt;
 function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).catch(()=>fb(txt));return Promise.resolve(fb(txt))}
 function fb(txt){let ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove()}
