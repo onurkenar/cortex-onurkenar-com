@@ -2051,6 +2051,51 @@ PROD_SECTION = {'id': 'vp_products', 'name': 'Ürün ve Hizmet Öncelikleri', 'e
 _k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_scope'][0]
 SECTIONS.insert(_k + 1, PROD_SECTION)
 
+# ---------- 2026-12-14: ham veride kişisel veri kuralları ve geleneksel medya bütçesi (kullanıcı isteği) ----------
+# Dayanak: 6698 sayılı KVKK m. 4/2 (amaçla bağlantılı, sınırlı ve ölçülü işleme), m. 7 (amacı ortadan kalkan verinin silinmesi), m. 12 (veri güvenliği tedbirleri).
+SRC_KVKK = R('6698 sayılı Kişisel Verilerin Korunması Kanunu', 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf',
+             'm. 4/2 amaçla bağlantılı, sınırlı ve ölçülü işleme; m. 7 amacı ortadan kalkan verinin silinmesi; m. 12 veri güvenliği tedbirleri.')
+_fd = [x for x in SECTIONS if x['id'] == 'vp_data'][0]
+_fd['guide']['resources'] = _fd['guide'].get('resources', []) + [SRC_KVKK]
+_fd['guide']['pitfalls'] = _fd['guide'].get('pitfalls', []) + ['CRM ya da müşteri listesi dışa aktarımını ad, telefon ve e-postayla birlikte plan klasörüne indirip unutmak.']
+F_DATA.append(M('vp_data_privacy', 'Ham Veride Kişisel Veri', 'Personal Data in Raw Files', 'multiselect',
+   'Planın indirdiği ham dosyalarda (CRM dışa aktarımı, müşteri listesi, form kayıtları) kişisel verinin nasıl ele alınacağını belirler. Search Console, GA4 ve reklam raporları çoğunlukla toplu veridir; CRM ve müşteri listeleri ise ad, telefon ve e-posta içerebilir.',
+   'Plan CRM, form ya da müşteri listesi verisi kullanacaksa.', 'CRM\'den yalnız ay × kaynak × durum sayıları; kişi düzeyi gerekirse e-posta karma değerle, dosyalar ay sonunda silinir.',
+   'Ham veride kişisel veri şu kurallarla ele alınır: {labels}.', [ANAL, KVKK],
+   [O('aggregate', 'Yalnız toplu veri (önerilen)', 'Kişi düzeyi yerine ay, kanal, kaynak ve durum toplamları.', 'Her planda.', 'CRM\'den “ay | kaynak | lead | satış | değer” tablosu.',
+      'Plan için yalnız toplu veri indirilir (ay, kanal, kaynak, kampanya, durum bazında sayı ve tutar); kişi düzeyinde kayıt yalnız analiz başka yolla yapılamıyorsa ve gerekçesi yazılarak alınır.'),
+    O('minimize', 'Yalnız gereken sütunlar (önerilen)', 'Analizde kullanılmayan alan indirilmez.', 'Kişi düzeyi veri gerekiyorsa.', 'Not, adres ve doğum tarihi sütunları çıkarılır.',
+      'Kişi düzeyi dosyada yalnız analizde kullanılan sütunlar bulunur; serbest metin notları, adres, doğum tarihi gibi alanlar indirilmez.'),
+    O('mask', 'Kimlikler maskelenir (önerilen)', 'Ad, e-posta ve telefon çıkarılır ya da tek yönlü karma değere çevrilir.', 'Kişi düzeyi veri gerekiyorsa.', 'E-posta yerine SHA-256 karma değer.',
+      'Ad, e-posta ve telefon dosyaya alınmaz; birleştirme gerekiyorsa küçük harfe çevrilip boşlukları atılmış değerin SHA-256 karması ya da CRM\'in kendi kayıt numarası kullanılır.'),
+    O('no_sensitive', 'Özel nitelikli veri hiç indirilmez (önerilen)', 'Sağlık, din, etnik köken gibi veriler.', 'Her planda.', 'Hasta adayı formundaki şikâyet alanı indirilmez.',
+      'Özel nitelikli kişisel veri (sağlık, din, etnik köken, biyometrik vb.) içeren alanlar hiçbir koşulda plan dosyalarına alınmaz.'),
+    O('local_only', 'Ham dosyalar yalnız yerel klasörde (önerilen)', 'Depoya, paylaşılan klasöre ve sohbete konmaz.', 'Claude Code ile çalışılıyorsa.', 'yillik-plan/veri/ .gitignore\'da.',
+      'Ham veri yalnız yillik-plan/veri/ klasöründe tutulur; klasör .gitignore\'a eklenir, paylaşılan klasöre, e-postaya ya da sohbete kişisel veri içeren dosya konmaz; raporlara yalnız toplu sonuç yazılır.'),
+    O('retention', 'Ham dosyalar iş bitince silinir', 'Aylık kontrol ya da aşama bitince kişisel veri içeren dosyalar silinir.', 'Kişi düzeyi veri indirildiyse.', 'Ay sonu kontrolünden sonra silme.',
+      'Kişisel veri içeren ham dosyalar ilgili aşama ya da aylık kontrol bitince silinir; silme tarihi veri-kalite-raporu.md\'ye yazılır, yalnız toplu sonuçlar saklanır.'),
+    O('log', 'İndirme kaydı', 'Hangi dosya, hangi kaynaktan, ne zaman, hangi sütunlarla.', 'Her planda.', 'veri-kalite-raporu.md\'de indirme tablosu.',
+      'Her indirilen dosyanın kaynağı, tarihi, satır sayısı, sütunları ve kişisel veri içerip içermediği veri-kalite-raporu.md\'ye yazılır.')],
+   recommend=[{'field': 'vp_channels', 'map': {c: ['aggregate', 'minimize', 'mask', 'no_sensitive', 'local_only'] for c in ['blog', 'google_ads', 'meta_ads', 'email', 'linkedin_ads', 'tiktok_ads']}}]))
+
+AWG = [{'field': 'vp_channels', 'in': ['awareness']}, {'field': 'vp_aw_levers', 'in': ['offline']}]
+_ix = [k for k, f in enumerate(F_AW_CONTENT) if f['id'] == 'vp_aw_offline'][0]
+F_AW_CONTENT.insert(_ix + 1, M('vp_offline_budget', 'Geleneksel Medya, Etkinlik ve Sponsorluk Bütçesi', 'Offline Media, Events & Sponsorship Budget', 'matrix',
+   'Reklam panelleri dışındaki bilinirlik harcamalarının yıllık bütçesi ve ayları. Bu tutarlar yıllık pazarlama bütçesi tablosunda ayrı sütun olarak yer alır; reklam kanallarının aylık bütçesine ve bütçe kaydırma kurallarına karışmaz.',
+   'Açık hava, etkinlik, fuar ya da sponsorluk planlanıyorsa.', 'Fuar 150.000 TL (ekim) · açık hava 60.000 TL (mart–mayıs) · sponsorluk 40.000 TL (yıl boyu).',
+   'Geleneksel medya, etkinlik ve sponsorluk bütçesi: {rows}. Bu harcamalar yıllık pazarlama bütçesi tablosunda ayrı yazılır ve bilinirlik göstergeleriyle (marka araması, ses payı, anma) değerlendirilir.', [PLAN, SPONS],
+   rows=[{'id': 'events', 'label': 'Etkinlik ve fuar'}, {'id': 'sponsorship', 'label': 'Sponsorluk'}, {'id': 'ooh', 'label': 'Açık hava'},
+         {'id': 'print_broadcast', 'label': 'Basılı yayın, radyo, TV'}, {'id': 'local', 'label': 'Yerel tanıtım ve basılı materyal'}],
+   rowHead='Kalem',
+   cols=[{'id': 'budget', 'label': 'Yıllık bütçe', 'type': 'number', 'min': 0, 'decimals': 0},
+         {'id': 'currency', 'label': 'Para birimi', 'type': 'select', 'options': [{'value': 'TL', 'label': 'TL'}, {'value': 'USD', 'label': 'USD'}, {'value': 'EUR', 'label': 'EUR'}]},
+         {'id': 'months', 'label': 'Aylar', 'type': 'text', 'placeholder': 'ör. mart–mayıs ya da ekim'},
+         {'id': 'note', 'label': 'Not', 'type': 'text', 'placeholder': 'ör. Sektör fuarı stand'}],
+   mxNote='Kullanmayacağınız kalemleri boş bırakın. Para birimi boşsa TL kabul edilir. Ölçüm için her kalemde kampanya dönemine özel kod, kısa bağlantı ya da QR ile UTM önerilir.',
+   gate=AWG))
+_aws = [x for x in SECTIONS if x['id'] == 'vp_aw_content'][0]
+_aws['guide']['criteria'] = _aws['guide']['criteria'] + ['Açık hava, etkinlik ve sponsorluk harcamaları yıllık bütçede yazılı mı ve dönemleri kampanya takvimiyle uyumlu mu?']
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
