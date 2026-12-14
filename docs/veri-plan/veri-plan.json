@@ -384,7 +384,8 @@
      "Özel segmenti arama kampanyasında hedefleme sanmak.",
      "Kitle sinyalini sınır sanmak: Performance Max sinyalin dışına da gösterir.",
      "Organikte zaten ilk sıralarda olunan kelimeye ölçmeden bütçe ayırmak.",
-     "Reklam metnini öğe düzeyindeki tıklama oranına bakarak sık sık değiştirmek; öğeler birlikte gösterildiği için bu oranlar yalnız yön gösterir."
+     "Reklam metnini öğe düzeyindeki tıklama oranına bakarak sık sık değiştirmek; öğeler birlikte gösterildiği için bu oranlar yalnız yön gösterir.",
+     "Organikte 1. sıradayız diye marka reklamını rakip reklamlarını kontrol etmeden ve toplam tıklamayı ölçmeden kapatmak."
     ],
     "resources": [
      {
@@ -416,6 +417,11 @@
       "title": "Google Ads — Duyarlı arama reklamlarında reklam gücü",
       "url": "https://support.google.com/google-ads/answer/9921843?hl=tr",
       "note": "Reklam gücü öğe çeşitliliğini, anahtar kelime alaka düzeyini ve başlık / açıklama sayısını değerlendirir."
+     },
+     {
+      "title": "Google Ads — Ücretli ve organik arama sonuçlarını ölçme",
+      "url": "https://support.google.com/google-ads/answer/3097241?hl=tr",
+      "note": "Ücretli ve organik arama raporu için Search Console hesabı Google Ads'e bağlanmalıdır."
      }
     ]
    }
@@ -4266,6 +4272,219 @@
        "on_change": [
         "fill_max",
         "group_level"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_paid_organic",
+    "label": "Organikte Üst Sıradaki Kelimelerde Reklam",
+    "en": "Paid Ads on Top Organic Keywords",
+    "type": "select",
+    "explanation": "Organik sonuçlarda zaten üst sırada olan kelimelerde (özellikle marka aramalarında) arama reklamının sürüp sürmeyeceğini belirler. Reklam, organik tıklamanın bir kısmını üstlenebilir; ama rakip aynı kelimede reklam veriyorsa ya da sonuç sayfası reklam ve alışveriş bloklarıyla doluysa organik sonuç aşağıda kalır.",
+    "scenario": "Google arama reklamı ve organik görünürlük birlikteyse.",
+    "example": "Marka aramasında organik 1. sıra; rakip markamızda reklam vermiyor → bölge deneyiyle test, sonuca göre bütçe azaltılır.",
+    "rule": "Organikte üst sıradaki kelimelerde arama reklamı: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "test",
+      "label": "Teste göre karar (önerilen)",
+      "explanation": "Reklamın katkısı ölçülmeden kesilmez de sürdürülmez de.",
+      "scenario": "Marka ve üst sıradaki ticari kelimelerde harcama belirginse.",
+      "example": "Marka kampanyası iki hafta bazı bölgelerde durdurulur, toplam tıklama karşılaştırılır.",
+      "ruleDetail": "Organik sırası eşiğin içindeki kelimelerde reklamın katkısı Reklam Katkısı Testleri'ndeki marka kampanyasını durdurma ya da bölge deneyiyle ölçülür; reklam ve organik toplam tıklama ve dönüşümde anlamlı kayıp yoksa reklam bütçesi azaltılır, kayıp varsa reklam sürer."
+     },
+     {
+      "value": "brand_keep",
+      "label": "Marka kelimelerinde sürer, diğerlerinde azaltılır",
+      "explanation": "Marka koruması.",
+      "scenario": "Rakipler marka adında reklam veriyorsa ya da marka sonuç sayfası kalabalıksa.",
+      "example": "Marka kampanyası açık; organik 1. sıradaki ticari kelimede teklif düşürülür.",
+      "ruleDetail": "Marka kelimelerinde reklam sürer (rakip reklamlarına karşı ve sayfanın üstünü korumak için); organik sırası eşiğin içindeki marka dışı kelimelerde reklam bütçesi ya da teklif kademeli azaltılır."
+     },
+     {
+      "value": "reduce",
+      "label": "Organikte üst sıradaysa reklam azaltılır",
+      "explanation": "Organik zaten tıklama getiriyor.",
+      "scenario": "Bütçe kısıtlıysa ve rakip reklamı yoksa.",
+      "example": "Organik sıra 1–3 → teklif %50 düşürülür.",
+      "ruleDetail": "Organik sırası eşiğin içindeki kelimelerde reklam bütçesi ya da teklifi kademeli azaltılır; toplam tıklama ve dönüşüm düşerse eski düzeye dönülür."
+     },
+     {
+      "value": "keep_all",
+      "label": "Reklam sürer (sonuç sayfasını kaplama)",
+      "explanation": "Hem reklam hem organik sonuç.",
+      "scenario": "Rekabet yoğun, kâr marjı reklamı karşılıyor.",
+      "example": "Reklam ve organik sonuç aynı sayfada.",
+      "ruleDetail": "Organik sırası ne olursa olsun reklam sürer; amaç sonuç sayfasında hem reklam hem organik sonuçla görünmektir; karar yılda bir test ya da ücretli ve organik raporuyla gözden geçirilir."
+     }
+    ]
+   },
+   {
+    "id": "vp_paid_org_rank",
+    "label": "Üst Sıra Eşiği",
+    "en": "Top Organic Rank Threshold",
+    "type": "number",
+    "explanation": "Organik ortalama sırası bu sayı ve daha iyi olan kelimeler “üst sırada” sayılır. Ortalama sıra Search Console'dan, mobil ve masaüstü ayrı bakılarak alınır.",
+    "scenario": "Organikte Üst Sıradaki Kelimelerde Reklam kararı verildiyse.",
+    "example": "3: ortalama sırası 1–3 olan kelimeler.",
+    "rule": "Organik ortalama sırası {value} ve daha iyi olan kelimeler üst sırada sayılır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads"
+      ]
+     },
+     {
+      "field": "vp_paid_organic",
+      "in": [
+       "test",
+       "brand_keep",
+       "reduce"
+      ]
+     }
+    ],
+    "min": 1,
+    "max": 10,
+    "decimals": 0,
+    "default": 3
+   },
+   {
+    "id": "vp_paid_organic_rules",
+    "label": "Ücretli ve Organik Birlikte Değerlendirme",
+    "en": "Paid & Organic Evaluation Rules",
+    "type": "multiselect",
+    "explanation": "Organikte üst sıradaki kelimelerde reklam kararının nasıl verilip izleneceğini belirler.",
+    "scenario": "Organikte Üst Sıradaki Kelimelerde Reklam kararı verildiyse.",
+    "example": "Ücretli ve organik raporu, toplam tıklamayla değerlendirme, rakip kontrolü, kademeli azaltma.",
+    "rule": "Ücretli ve organik birlikte şöyle değerlendirilir: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads"
+      ]
+     },
+     {
+      "field": "vp_paid_organic",
+      "in": [
+       "test",
+       "brand_keep",
+       "reduce",
+       "keep_all"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "report",
+      "label": "Ücretli ve organik arama raporu (önerilen)",
+      "explanation": "Search Console Google Ads'e bağlanır.",
+      "scenario": "Her planda.",
+      "example": "Aynı sorguda reklam ve organik tıklamalar yan yana.",
+      "ruleDetail": "Search Console Google Ads'e bağlanır ve “Ücretli ve organik arama” raporuyla aynı sorgularda reklam ve organik tıklamalar birlikte izlenir."
+     },
+     {
+      "value": "total",
+      "label": "Karar toplam tıklama ve dönüşümle (önerilen)",
+      "explanation": "Yalnız reklam tıklamasına bakılmaz.",
+      "scenario": "Her planda.",
+      "example": "Reklam kapandı, organik tıklama arttı, toplam aynı → reklam gereksiz.",
+      "ruleDetail": "Reklamı azaltma ya da sürdürme kararı reklam ve organik toplam tıklama, dönüşüm ve değere göre verilir; yalnız reklam tıklamasının düşmesi kayıp sayılmaz."
+     },
+     {
+      "value": "competitors",
+      "label": "Rakip reklamı kontrol edilir (önerilen)",
+      "explanation": "Rakip markamızda ya da kelimemizde reklam veriyor mu?",
+      "scenario": "Rekabet varsa.",
+      "example": "Açık Artırma Bilgileri'nde rakip marka aramasında görünüyor → marka reklamı sürer.",
+      "ruleDetail": "Azaltmadan önce Açık Artırma Bilgileri ve Reklam Şeffaflık Merkezi'yle rakiplerin aynı kelimede reklam verip vermediği kontrol edilir; rakip reklamı varsa marka kelimelerinde reklam sürer."
+     },
+     {
+      "value": "serp",
+      "label": "Sonuç sayfasının görünümü kontrol edilir",
+      "explanation": "Reklam, alışveriş ve yapay zekâ blokları organiği aşağı itiyor mu?",
+      "scenario": "Ticari kelimelerde.",
+      "example": "Organik 1. sonuç ekranın altında kalıyor → reklam sürer.",
+      "ruleDetail": "Kelimenin sonuç sayfasında reklam, alışveriş, harita ya da yapay zekâ yanıtı blokları organik sonucu aşağı itiyorsa üst sıra eşiği içinde olsa da reklam sürer; kontrol mobil ve masaüstünde ayrı yapılır."
+     },
+     {
+      "value": "step_down",
+      "label": "Azaltma kademeli ve geri alınabilir (önerilen)",
+      "explanation": "Önce teklif ya da bütçe yarıya, sonra izleme.",
+      "scenario": "Azaltma seçildiyse.",
+      "example": "%50 azalt, 3 hafta izle, toplam düşmediyse devam.",
+      "ruleDetail": "Azaltma kademeli yapılır (önce teklif ya da bütçe %50), en az 3 hafta toplam tıklama ve dönüşüm izlenir; düşüş varsa eski düzeye dönülür, yoksa bir sonraki adıma geçilir; değişiklik Bütçe Kaydırma Kaydı'na yazılır."
+     },
+     {
+      "value": "brand_floor",
+      "label": "Marka kampanyası düşük bütçeyle açık kalır",
+      "explanation": "Rakip saldırısında hızlı açılmak için.",
+      "scenario": "Marka reklamı azaltılıyorsa.",
+      "example": "Günlük küçük bütçe, yalnız tam eşleme.",
+      "ruleDetail": "Marka reklamı azaltılsa da kampanya düşük bütçeyle ve yalnız tam eşlemeyle açık kalır; rakip reklamı görülünce aynı gün eski düzeye döner."
+     },
+     {
+      "value": "organic_drop",
+      "label": "Organik sıra düşerse reklam geri gelir",
+      "explanation": "Eşiğin dışına çıkan kelimede.",
+      "scenario": "Azaltma yapıldıysa.",
+      "example": "Ortalama sıra 2 → 6 → reklam eski düzeyine döner.",
+      "ruleDetail": "Organik ortalama sırası eşiğin dışına çıkan kelimede reklam eski düzeyine döndürülür; aylık kontrol bu kelimeleri listeler."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_paid_organic",
+      "map": {
+       "test": [
+        "report",
+        "total",
+        "competitors",
+        "step_down"
+       ],
+       "brand_keep": [
+        "report",
+        "total",
+        "competitors",
+        "step_down",
+        "organic_drop"
+       ],
+       "reduce": [
+        "report",
+        "total",
+        "competitors",
+        "step_down",
+        "brand_floor",
+        "organic_drop"
+       ],
+       "keep_all": [
+        "report",
+        "serp"
        ]
       }
      }

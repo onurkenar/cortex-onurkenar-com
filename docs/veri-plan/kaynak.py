@@ -2468,6 +2468,58 @@ _gs = [x for x in SECTIONS if x['id'] == 'vp_google'][0]
 _gs['guide']['resources'] = _gs['guide'].get('resources', []) + [SRC_RSA, SRC_ASSETREP, SRC_ADSTR]
 _gs['guide']['pitfalls'] = _gs['guide'].get('pitfalls', []) + ['Reklam metnini öğe düzeyindeki tıklama oranına bakarak sık sık değiştirmek; öğeler birlikte gösterildiği için bu oranlar yalnız yön gösterir.']
 
+# ---------- 2026-12-14: organikte üst sıradaki kelimelerde reklam (kullanıcı isteği) ----------
+# Doğrulanan (2026-12-14): Google Ads “Ücretli ve organik arama raporu” Search Console hesabının Google Ads'e bağlanmasını gerektirir
+# (support.google.com/google-ads/answer/3097241). Karar ölçümü 13. menü › Reklam Katkısı Testleri'ndeki “marka kampanyasını durdurma”
+# ve bölge deneyi testlerine bağlanır.
+SRC_PAIDORG = R('Google Ads — Ücretli ve organik arama sonuçlarını ölçme', 'https://support.google.com/google-ads/answer/3097241?hl=tr',
+                'Ücretli ve organik arama raporu için Search Console hesabı Google Ads\'e bağlanmalıdır.')
+F_PAIDORG = [
+ M('vp_paid_organic', 'Organikte Üst Sıradaki Kelimelerde Reklam', 'Paid Ads on Top Organic Keywords', 'select',
+   'Organik sonuçlarda zaten üst sırada olan kelimelerde (özellikle marka aramalarında) arama reklamının sürüp sürmeyeceğini belirler. Reklam, organik tıklamanın bir kısmını üstlenebilir; ama rakip aynı kelimede reklam veriyorsa ya da sonuç sayfası reklam ve alışveriş bloklarıyla doluysa organik sonuç aşağıda kalır.',
+   'Google arama reklamı ve organik görünürlük birlikteyse.', 'Marka aramasında organik 1. sıra; rakip markamızda reklam vermiyor → bölge deneyiyle test, sonuca göre bütçe azaltılır.',
+   'Organikte üst sıradaki kelimelerde arama reklamı: {label}.', [SEM, SEOM, ROI],
+   [O('test', 'Teste göre karar (önerilen)', 'Reklamın katkısı ölçülmeden kesilmez de sürdürülmez de.', 'Marka ve üst sıradaki ticari kelimelerde harcama belirginse.', 'Marka kampanyası iki hafta bazı bölgelerde durdurulur, toplam tıklama karşılaştırılır.',
+      'Organik sırası eşiğin içindeki kelimelerde reklamın katkısı Reklam Katkısı Testleri\'ndeki marka kampanyasını durdurma ya da bölge deneyiyle ölçülür; reklam ve organik toplam tıklama ve dönüşümde anlamlı kayıp yoksa reklam bütçesi azaltılır, kayıp varsa reklam sürer.'),
+    O('brand_keep', 'Marka kelimelerinde sürer, diğerlerinde azaltılır', 'Marka koruması.', 'Rakipler marka adında reklam veriyorsa ya da marka sonuç sayfası kalabalıksa.', 'Marka kampanyası açık; organik 1. sıradaki ticari kelimede teklif düşürülür.',
+      'Marka kelimelerinde reklam sürer (rakip reklamlarına karşı ve sayfanın üstünü korumak için); organik sırası eşiğin içindeki marka dışı kelimelerde reklam bütçesi ya da teklif kademeli azaltılır.'),
+    O('reduce', 'Organikte üst sıradaysa reklam azaltılır', 'Organik zaten tıklama getiriyor.', 'Bütçe kısıtlıysa ve rakip reklamı yoksa.', 'Organik sıra 1–3 → teklif %50 düşürülür.',
+      'Organik sırası eşiğin içindeki kelimelerde reklam bütçesi ya da teklifi kademeli azaltılır; toplam tıklama ve dönüşüm düşerse eski düzeye dönülür.'),
+    O('keep_all', 'Reklam sürer (sonuç sayfasını kaplama)', 'Hem reklam hem organik sonuç.', 'Rekabet yoğun, kâr marjı reklamı karşılıyor.', 'Reklam ve organik sonuç aynı sayfada.',
+      'Organik sırası ne olursa olsun reklam sürer; amaç sonuç sayfasında hem reklam hem organik sonuçla görünmektir; karar yılda bir test ya da ücretli ve organik raporuyla gözden geçirilir.')],
+   gate=G_GATE),
+ M('vp_paid_org_rank', 'Üst Sıra Eşiği', 'Top Organic Rank Threshold', 'number',
+   'Organik ortalama sırası bu sayı ve daha iyi olan kelimeler “üst sırada” sayılır. Ortalama sıra Search Console\'dan, mobil ve masaüstü ayrı bakılarak alınır.',
+   'Organikte Üst Sıradaki Kelimelerde Reklam kararı verildiyse.', '3: ortalama sırası 1–3 olan kelimeler.',
+   'Organik ortalama sırası {value} ve daha iyi olan kelimeler üst sırada sayılır.', [SEOM, SEM],
+   min=1, max=10, decimals=0, default=3, gate=G_GATE + [{'field': 'vp_paid_organic', 'in': ['test', 'brand_keep', 'reduce']}]),
+ M('vp_paid_organic_rules', 'Ücretli ve Organik Birlikte Değerlendirme', 'Paid & Organic Evaluation Rules', 'multiselect',
+   'Organikte üst sıradaki kelimelerde reklam kararının nasıl verilip izleneceğini belirler.',
+   'Organikte Üst Sıradaki Kelimelerde Reklam kararı verildiyse.', 'Ücretli ve organik raporu, toplam tıklamayla değerlendirme, rakip kontrolü, kademeli azaltma.',
+   'Ücretli ve organik birlikte şöyle değerlendirilir: {labels}.', [SEM, SEOM, ROI],
+   [O('report', 'Ücretli ve organik arama raporu (önerilen)', 'Search Console Google Ads\'e bağlanır.', 'Her planda.', 'Aynı sorguda reklam ve organik tıklamalar yan yana.',
+      'Search Console Google Ads\'e bağlanır ve “Ücretli ve organik arama” raporuyla aynı sorgularda reklam ve organik tıklamalar birlikte izlenir.'),
+    O('total', 'Karar toplam tıklama ve dönüşümle (önerilen)', 'Yalnız reklam tıklamasına bakılmaz.', 'Her planda.', 'Reklam kapandı, organik tıklama arttı, toplam aynı → reklam gereksiz.',
+      'Reklamı azaltma ya da sürdürme kararı reklam ve organik toplam tıklama, dönüşüm ve değere göre verilir; yalnız reklam tıklamasının düşmesi kayıp sayılmaz.'),
+    O('competitors', 'Rakip reklamı kontrol edilir (önerilen)', 'Rakip markamızda ya da kelimemizde reklam veriyor mu?', 'Rekabet varsa.', 'Açık Artırma Bilgileri\'nde rakip marka aramasında görünüyor → marka reklamı sürer.',
+      'Azaltmadan önce Açık Artırma Bilgileri ve Reklam Şeffaflık Merkezi\'yle rakiplerin aynı kelimede reklam verip vermediği kontrol edilir; rakip reklamı varsa marka kelimelerinde reklam sürer.'),
+    O('serp', 'Sonuç sayfasının görünümü kontrol edilir', 'Reklam, alışveriş ve yapay zekâ blokları organiği aşağı itiyor mu?', 'Ticari kelimelerde.', 'Organik 1. sonuç ekranın altında kalıyor → reklam sürer.',
+      'Kelimenin sonuç sayfasında reklam, alışveriş, harita ya da yapay zekâ yanıtı blokları organik sonucu aşağı itiyorsa üst sıra eşiği içinde olsa da reklam sürer; kontrol mobil ve masaüstünde ayrı yapılır.'),
+    O('step_down', 'Azaltma kademeli ve geri alınabilir (önerilen)', 'Önce teklif ya da bütçe yarıya, sonra izleme.', 'Azaltma seçildiyse.', '%50 azalt, 3 hafta izle, toplam düşmediyse devam.',
+      'Azaltma kademeli yapılır (önce teklif ya da bütçe %50), en az 3 hafta toplam tıklama ve dönüşüm izlenir; düşüş varsa eski düzeye dönülür, yoksa bir sonraki adıma geçilir; değişiklik Bütçe Kaydırma Kaydı\'na yazılır.'),
+    O('brand_floor', 'Marka kampanyası düşük bütçeyle açık kalır', 'Rakip saldırısında hızlı açılmak için.', 'Marka reklamı azaltılıyorsa.', 'Günlük küçük bütçe, yalnız tam eşleme.',
+      'Marka reklamı azaltılsa da kampanya düşük bütçeyle ve yalnız tam eşlemeyle açık kalır; rakip reklamı görülünce aynı gün eski düzeye döner.'),
+    O('organic_drop', 'Organik sıra düşerse reklam geri gelir', 'Eşiğin dışına çıkan kelimede.', 'Azaltma yapıldıysa.', 'Ortalama sıra 2 → 6 → reklam eski düzeyine döner.',
+      'Organik ortalama sırası eşiğin dışına çıkan kelimede reklam eski düzeyine döndürülür; aylık kontrol bu kelimeleri listeler.')],
+   gate=G_GATE + [{'field': 'vp_paid_organic', 'in': ['test', 'brand_keep', 'reduce', 'keep_all']}],
+   recommend=[{'field': 'vp_paid_organic', 'map': {'test': ['report', 'total', 'competitors', 'step_down'], 'brand_keep': ['report', 'total', 'competitors', 'step_down', 'organic_drop'], 'reduce': ['report', 'total', 'competitors', 'step_down', 'brand_floor', 'organic_drop'], 'keep_all': ['report', 'serp']}}]),
+]
+_ix = [k for k, f in enumerate(F_GOOGLE) if f['id'] == 'vp_g_refresh_rules'][0]
+F_GOOGLE[_ix + 1:_ix + 1] = F_PAIDORG
+_gs = [x for x in SECTIONS if x['id'] == 'vp_google'][0]
+_gs['guide']['resources'] = _gs['guide'].get('resources', []) + [SRC_PAIDORG]
+_gs['guide']['pitfalls'] = _gs['guide'].get('pitfalls', []) + ['Organikte 1. sıradayız diye marka reklamını rakip reklamlarını kontrol etmeden ve toplam tıklamayı ölçmeden kapatmak.']
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
