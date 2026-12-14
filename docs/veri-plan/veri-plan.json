@@ -14,8 +14,10 @@
   "vp_meta",
   "vp_google",
   "vp_social_ads",
+  "vp_other_ch",
   "vp_retarget",
   "vp_geo_budget",
+  "vp_realloc",
   "vp_aw_scope",
   "vp_aw_periods",
   "vp_aw_ads",
@@ -333,6 +335,59 @@
    }
   },
   {
+   "id": "vp_other_ch",
+   "name": "Diğer Reklam Kanalları ve YouTube",
+   "en": "Other Ad Channels & YouTube",
+   "icon": "◫",
+   "desc": "Microsoft Ads, pazar yeri ve ilan portalı reklamları, X / Pinterest / programatik reklamların bütçesi ve kuralları ile organik YouTube içerik planı",
+   "guide": {
+    "purpose": "Pazarlama › Reklam Kanalları'nda seçilen her kanal yıllık bütçeye ve plana girmelidir; girmezse toplam bütçe eksik görünür, bu kanallar ne bütçe senaryosunda ne aylık kontrolde yer alır. YouTube ise blog ve sosyal medyadan ayrı bir arama kanalıdır.",
+    "criteria": [
+     "Reklam Kanalları'nda seçilen her kanalın aylık bütçesi var mı?",
+     "Microsoft Ads'e içe aktarılan kampanyaların bütçesi Google'ınkinin kopyası mı, yoksa planlanan tutar mı?",
+     "Pazar yeri reklamlarında ürün başına reklam maliyeti oranı brüt kâr marjını aşıyor mu?",
+     "YouTube videoları içerik planındaki konularla ve sayfalarla bağlantılı mı?"
+    ],
+    "pitfalls": [
+     "Microsoft'un zamanlanmış içe aktarmasının Google bütçesini her seferinde geri yazması.",
+     "Pazar yeri reklam bedelinin hak edişten düşülüp reklam harcaması olarak hiç kaydedilmemesi.",
+     "YouTube açıklamasında 00:00 ile başlamayan ya da üçten az zaman damgası: bölümler görünmez."
+    ],
+    "resources": [
+     {
+      "title": "Microsoft Advertising — Google Ads'ten kampanya içe aktarma",
+      "url": "https://help.ads.microsoft.com/apex/index/3/en/51050",
+      "note": "Hızlı / gelişmiş içe aktarma, günlük-haftalık-aylık zamanlanmış içe aktarma; Microsoft'un en düşük teklif ve bütçesinin altındakiler varsayılan olarak yükseltilir."
+     },
+     {
+      "title": "Microsoft Advertising — 29 yeni pazar (Türkiye dahil)",
+      "url": "https://about.ads.microsoft.com/en-ca/blog/post/february-2022/microsoft-advertising-launches-in-29-new-countries",
+      "note": "Türkiye Şubat 2022'den beri pazar; Türkçe reklam dili."
+     },
+     {
+      "title": "Microsoft Advertising — Reklamın belirli sitelerde çıkmasını engelleme",
+      "url": "https://help.ads.microsoft.com/apex/index/22/en/14061",
+      "note": "Arama kampanyasında Bing, Yahoo ve AOL arama trafiği engellenemez; MSN, Microsoft Edge ve Outlook.com gibi kitle trafiği engellenebilir."
+     },
+     {
+      "title": "Microsoft Advertising — LinkedIn profil hedeflemesi",
+      "url": "https://about.ads.microsoft.com/en-ca/solutions/audience-targeting/linkedin-profile-targeting",
+      "note": "Şirket, sektör, iş işlevi; yalnız sayfada listelenen pazarları hedefleyen kampanyalarda."
+     },
+     {
+      "title": "YouTube — Üç dakikalık Shorts",
+      "url": "https://support.google.com/youtube/answer/15424877?hl=en",
+      "note": "15 Ekim 2024'ten beri kare ya da dikey, en çok 3 dakikalık videolar Shorts sayılır."
+     },
+     {
+      "title": "YouTube — Video bölümleri",
+      "url": "https://support.google.com/youtube/answer/9884579?hl=en",
+      "note": "İlk zaman damgası 00:00, artan sırada en az üç zaman damgası, her bölüm en az 10 saniye."
+     }
+    ]
+   }
+  },
+  {
    "id": "vp_retarget",
    "name": "Yeniden Pazarlama ve Mevcut Müşteriler",
    "en": "Remarketing & Existing Customers",
@@ -418,6 +473,45 @@
       "title": "Google — Spam politikaları (kapı sayfaları)",
       "url": "https://developers.google.com/search/docs/essentials/spam-policies",
       "note": "Yalnız yer adı değiştirilmiş benzer sayfalar kapı sayfası sayılır."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_realloc",
+   "name": "Bütçe Yeniden Dağıtma Kuralları",
+   "en": "Budget Reallocation Rules",
+   "icon": "⇄",
+   "desc": "Yıl içinde hedefin altında kalan kanal ya da kampanyadan bütçenin ne zaman, ne kadar ve kimin onayıyla kaydırılacağı; kanal hedefleri ve kaydırma kaydı",
+   "guide": {
+    "purpose": "Yıllık plan bütçeyi kanallara dağıtır, ama sonuçlar ay ay değişir. Kural yoksa bütçe ya hiç kaydırılmaz ya da tek kötü haftaya bakılarak öğrenme aşamasındaki kampanyalar bozulur. Bu bölüm kaydırmayı ölçülebilir eşiklere, yeterli değerlendirme süresine ve onaya bağlar.",
+    "criteria": [
+     "Her reklam kanalının ROAS ya da dönüşüm başı maliyet hedefi belli mi?",
+     "Değerlendirme tamamlanmış ve dönüşüm gecikmesi kapanmış veriyle mi yapılıyor?",
+     "Öğrenme aşamasındaki kampanyalar kaydırmanın dışında mı?",
+     "Her kaydırma gerekçesi, onaylayanı ve sonucuyla kaydediliyor mu?"
+    ],
+    "pitfalls": [
+     "Tek kötü haftaya bakarak bütçe kesmek.",
+     "Meta'da bütçeyi bir anda büyük oranda artırmak: önemli düzenleme sayılıp öğrenme aşaması yeniden başlayabilir.",
+     "Marka bilinirliği kampanyasını dönüşüm ROAS'ıyla değerlendirip kesmek.",
+     "Platform raporlarındaki dönüşümleri toplayıp kanalları karşılaştırmak: aynı dönüşüm birden çok platformda sayılabilir (Plan Takibi › Dönüşüm Verisinin Esas Kaynağı)."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Akıllı teklif öğrenmesi",
+      "url": "https://support.google.com/google-ads/answer/13020501?hl=en",
+      "note": "“Öğreniyor” en çok 7 gün; bütçe, hedef, kreatif ve hedefleme değişikliği öğrenmeyi başlatmaz; sonuç 2 dönüşüm döngüsü ya da 2 hafta (uzun olan) değerlendirilir."
+     },
+     {
+      "title": "Meta — Son önemli düzenleme",
+      "url": "https://www.facebook.com/business/help/942374239243867",
+      "note": "Bütçe ve teklif değişikliği büyüklüğüne göre önemli düzenleme sayılabilir ve öğrenme aşamasını yeniden başlatır."
+     },
+     {
+      "title": "Meta — Öğrenme sınırlı",
+      "url": "https://www.facebook.com/business/help/269269737396981",
+      "note": "Son önemli düzenlemeden sonraki hafta içinde yaklaşık 50 optimizasyon olayına ulaşamayacak reklam seti."
      }
     ]
    }
@@ -812,7 +906,7 @@
     "label": "Plana Girecek Kanallar",
     "en": "Planned Channels",
     "type": "multiselect",
-    "explanation": "Yıllık plana girecek kanalları belirler. Bu menünün öteki kararları en az bir kanal seçilince açılır; içerik kuralları blog ya da sosyal medyada, e-posta kuralları e-posta bülteninde, Meta, Google, LinkedIn ve TikTok bölümleri ilgili reklam kanalında, marka bilinirliği bölümleri “Marka bilinirliği” seçilince görünür.",
+    "explanation": "Yıllık plana girecek kanalları belirler. Bu menünün öteki kararları en az bir kanal seçilince açılır; içerik kuralları blog ya da sosyal medyada, e-posta kuralları e-posta bülteninde, Meta, Google, LinkedIn ve TikTok bölümleri ilgili reklam kanalında, marka bilinirliği bölümleri “Marka bilinirliği” seçilince görünür; Microsoft Ads, pazar yeri, diğer reklam kanalları ve YouTube kuralları “Diğer Reklam Kanalları ve YouTube” bölümünde görünür.",
     "scenario": "Planlamaya başlarken.",
     "example": "Blog + sosyal medya + Google Ads + Meta Ads.",
     "rule": "Yıllık içerik ve reklam planı şu kanalları kapsar: {labels}.",
@@ -870,6 +964,38 @@
       "ruleDetail": ""
      },
      {
+      "value": "microsoft_ads",
+      "label": "Microsoft Ads (Bing)",
+      "explanation": "Bing, Copilot ve Microsoft sitelerinde arama ve alışveriş reklamları.",
+      "scenario": "Reklam Kanalları'nda Microsoft Ads seçiliyse.",
+      "example": "Google arama kampanyalarının içe aktarılmış kopyası, ayrı bütçeyle.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "marketplace_ads",
+      "label": "Pazar yeri ve ilan portalı reklamları",
+      "explanation": "Amazon, Trendyol, Hepsiburada, N11 ve benzeri pazar yerlerinde ya da ilan portallarında ürün / mağaza reklamları.",
+      "scenario": "Reklam Kanalları'nda bir pazar yeri ya da ilan portalı seçiliyse.",
+      "example": "En çok satan ürünlerde ürün reklamı, kampanya günlerinde bütçe artışı.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "other_ads",
+      "label": "Diğer reklam kanalları (X, Pinterest, programatik)",
+      "explanation": "X Ads, Pinterest Ads, görüntülü / native / programatik reklam.",
+      "scenario": "Reklam Kanalları'nda bunlardan biri seçiliyse.",
+      "example": "Pinterest'te katalog reklamı.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "youtube",
+      "label": "YouTube (organik video)",
+      "explanation": "Kanaldaki video ve Shorts içerikleri; reklam değil.",
+      "scenario": "Mecralar'da YouTube seçiliyse.",
+      "example": "Ayda iki rehber videosu, her yazıdan bir Short.",
+      "ruleDetail": ""
+     },
+     {
       "value": "email",
       "label": "E-posta bülteni",
       "explanation": "İzinli abonelere bülten, içerik özeti ve kampanya e-postaları.",
@@ -901,6 +1027,54 @@
        ],
        "tiktok": [
         "tiktok_ads"
+       ],
+       "microsoft": [
+        "microsoft_ads"
+       ],
+       "x": [
+        "other_ads"
+       ],
+       "pinterest": [
+        "other_ads"
+       ],
+       "programmatic": [
+        "other_ads"
+       ],
+       "amazon": [
+        "marketplace_ads"
+       ],
+       "etsy": [
+        "marketplace_ads"
+       ],
+       "trendyol": [
+        "marketplace_ads"
+       ],
+       "hepsiburada": [
+        "marketplace_ads"
+       ],
+       "n11": [
+        "marketplace_ads"
+       ],
+       "ciceksepeti": [
+        "marketplace_ads"
+       ],
+       "pazarama": [
+        "marketplace_ads"
+       ],
+       "pttavm": [
+        "marketplace_ads"
+       ],
+       "idefix": [
+        "marketplace_ads"
+       ],
+       "classifieds": [
+        "marketplace_ads"
+       ],
+       "dolap": [
+        "marketplace_ads"
+       ],
+       "armut": [
+        "marketplace_ads"
        ]
       }
      },
@@ -962,6 +1136,14 @@
         "email"
        ]
       }
+     },
+     {
+      "field": "mk_platforms",
+      "map": {
+       "youtube": [
+        "youtube"
+       ]
+      }
      }
     ]
    },
@@ -988,7 +1170,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1102,7 +1288,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1171,7 +1361,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1252,7 +1446,7 @@
     "label": "Reklam Bütçesinin Aylara Dağıtımı",
     "en": "Ad Budget Monthly Split",
     "type": "select",
-    "explanation": "Reklam kanallarının aylık bütçelerinin yıl içinde nasıl dağıtılacağını belirler. Toplam bütçe Pazarlama › Google Ads, Meta Ads, LinkedIn Ads ve TikTok Ads'teki Aylık Bütçe kararlarından gelir.",
+    "explanation": "Reklam kanallarının aylık bütçelerinin yıl içinde nasıl dağıtılacağını belirler. Toplam bütçe Pazarlama › Google Ads, Meta Ads, LinkedIn Ads ve TikTok Ads'teki Aylık Bütçe kararlarından, Microsoft Ads, pazar yeri ve diğer kanalların bütçesi 13. menüdeki Diğer Reklam Kanallarının Bütçesi'nden gelir.",
     "scenario": "Reklam kanalı seçiliyse.",
     "example": "Talebin yoğun olduğu eylül–kasımda bütçe %20 artırılır, durgun aylarda azaltılır.",
     "rule": "Reklam bütçesinin aylara dağıtımı: {label}.",
@@ -1267,7 +1461,10 @@
        "google_ads",
        "meta_ads",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
       ]
      }
     ],
@@ -1313,7 +1510,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1369,7 +1570,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1521,7 +1726,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1607,7 +1816,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1695,7 +1908,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1756,7 +1973,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1785,7 +2006,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1850,7 +2075,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1887,7 +2116,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1918,7 +2151,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -1972,7 +2209,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -2028,7 +2269,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -2124,7 +2369,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -2193,7 +2442,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -4338,7 +4591,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ]
@@ -4368,7 +4625,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -4479,7 +4740,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -4720,7 +4985,9 @@
        "google_ads",
        "meta_ads",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "other_ads"
       ]
      }
     ],
@@ -4822,7 +5089,9 @@
        "google_ads",
        "meta_ads",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "other_ads"
       ]
      }
     ],
@@ -4933,7 +5202,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -4987,7 +5260,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      },
      {
@@ -5096,7 +5373,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      }
     ],
@@ -5301,7 +5582,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      },
      {
@@ -5417,7 +5702,11 @@
        "meta_ads",
        "email",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
       ]
      },
      {
@@ -5510,7 +5799,10 @@
        "google_ads",
        "meta_ads",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
       ]
      }
     ],
@@ -5560,7 +5852,10 @@
        "google_ads",
        "meta_ads",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
       ]
      },
      {
@@ -5597,7 +5892,10 @@
        "google_ads",
        "meta_ads",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
       ]
      },
      {
@@ -5679,7 +5977,10 @@
        "google_ads",
        "meta_ads",
        "linkedin_ads",
-       "tiktok_ads"
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
       ]
      },
      {
@@ -5749,6 +6050,1031 @@
      "roas"
     ],
     "addLabel": "Senaryo ekle"
+   }
+  ],
+  "vp_other_ch": [
+   {
+    "id": "vp_extra_budget",
+    "label": "Diğer Reklam Kanallarının Bütçesi",
+    "en": "Other Ad Channels Budget",
+    "type": "matrix",
+    "explanation": "Pazarlama menüsünde aylık bütçe kararı olmayan reklam kanallarının (Microsoft Ads, pazar yeri ve ilan portalı reklamları, X / Pinterest / programatik) aylık bütçesi. Satırlar Plana Girecek Kanallar'da seçilenlerden gelir; yıllık bütçe tablosuna ve senaryolara Google, Meta, LinkedIn ve TikTok bütçeleriyle birlikte girer.",
+    "scenario": "Bu kanallardan biri plana alındıysa.",
+    "example": "Microsoft Ads 3.000 TL · pazar yeri reklamları 5.000 TL.",
+    "rule": "Diğer reklam kanallarının aylık bütçesi: {rows}. Yıllık reklam bütçesi tablosunda bu kanallar ayrı sütun olarak yer alır ve toplam bütçeye eklenir.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "microsoft_ads",
+      "label": "Microsoft Ads"
+     },
+     {
+      "id": "marketplace_ads",
+      "label": "Pazar yeri ve ilan portalı reklamları"
+     },
+     {
+      "id": "other_ads",
+      "label": "Diğer reklam kanalları"
+     }
+    ],
+    "rowsFrom": "vp_channels",
+    "rowHead": "Kanal",
+    "cols": [
+     {
+      "id": "budget",
+      "label": "Aylık bütçe",
+      "type": "number",
+      "min": 0,
+      "decimals": 0
+     },
+     {
+      "id": "currency",
+      "label": "Para birimi",
+      "type": "select",
+      "options": [
+       {
+        "value": "TL",
+        "label": "TL"
+       },
+       {
+        "value": "USD",
+        "label": "USD"
+       },
+       {
+        "value": "EUR",
+        "label": "EUR"
+       }
+      ]
+     },
+     {
+      "id": "note",
+      "label": "Not",
+      "type": "text",
+      "placeholder": "ör. Trendyol 3.000 + Hepsiburada 2.000"
+     }
+    ],
+    "mxNote": "Para birimi boşsa TL kabul edilir. Pazar yerinde birden çok platform varsa toplamı yazın, dağılımı nota yazın."
+   },
+   {
+    "id": "vp_ms_plan",
+    "label": "Microsoft Ads Planı",
+    "en": "Microsoft Ads Plan",
+    "type": "multiselect",
+    "explanation": "Microsoft Ads'in yıllık plana nasıl gireceğini belirler. Microsoft Ads Türkiye'de Şubat 2022'den beri açıktır (Türkçe reklam dili); arama kampanyaları Google Ads'ten içe aktarılabilir.",
+    "scenario": "Microsoft Ads plana alınıyorsa.",
+    "example": "Google arama kampanyaları haftalık zamanlanmış içe aktarmayla taşınır, bütçe 13. menüden, UET etiketi ve aynı dönüşümler.",
+    "rule": "Microsoft Ads şu kurallarla planlanır: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "microsoft_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "import",
+      "label": "Google Ads kampanyalarını içe aktarma (önerilen)",
+      "explanation": "Microsoft Advertising'in Google içe aktarma aracı; günlük, haftalık ya da aylık zamanlanabilir.",
+      "scenario": "Google arama kampanyaları varsa.",
+      "example": "Haftalık zamanlanmış içe aktarma.",
+      "ruleDetail": "Google Ads arama kampanyaları Microsoft Advertising'in Google içe aktarma aracıyla taşınır (gelişmiş içe aktarmada yalnız seçilen kampanyalar); içe aktarma sonrası atlanan ve değiştirilen öğeler özetten kontrol edilir. Microsoft'un en düşük teklif ve bütçesinin altındaki değerler varsayılan olarak yükseltildiği için bütçe içe aktarmadan sonra 13. menüdeki tutara göre düzeltilir."
+     },
+     {
+      "value": "separate",
+      "label": "Ayrı bütçe, negatifler ve teklif (önerilen)",
+      "explanation": "İçe aktarılan kampanyanın bütçesi Google'ınkinin kopyası değildir.",
+      "scenario": "İçe aktarma kullanılıyorsa.",
+      "example": "Google 30.000, Microsoft 3.000.",
+      "ruleDetail": "Microsoft Ads bütçesi Diğer Reklam Kanallarının Bütçesi'nden gelir; zamanlanmış içe aktarmada bütçe ve teklif içe aktarılmaz (ayar kapatılır) ya da her içe aktarmadan sonra düzeltilir. Arama terimi raporundan Microsoft'a özgü negatifler eklenir."
+     },
+     {
+      "value": "uet",
+      "label": "UET etiketi ve dönüşüm hedefleri (önerilen)",
+      "explanation": "Microsoft'un site etiketi; dönüşümler Google Ads'tekiyle aynı olaylar.",
+      "scenario": "Her Microsoft Ads kurulumunda.",
+      "example": "Form gönderimi ve teklif talebi UET dönüşüm hedefi.",
+      "ruleDetail": "Sitede Microsoft UET etiketi (Ortak Bilgiler › Hesap ve Etiket Kimlikleri › Microsoft Ads UET) çerez onayına bağlı yüklenir; dönüşüm hedefleri Google Ads dönüşümleriyle aynı olaylardır ve dönüşüm sayımı Plan Takibi'nin esas kaynağıyla karşılaştırılır."
+     },
+     {
+      "value": "network",
+      "label": "Arama dışı yerleşimlerin denetimi",
+      "explanation": "Arama kampanyaları MSN, Microsoft Edge ve Outlook.com gibi kitle yerleşimlerinde de görünebilir.",
+      "scenario": "Arama kampanyası varsa.",
+      "example": "Yerleşim raporunda düşük kaliteli siteler dışlanır.",
+      "ruleDetail": "Arama kampanyalarının arama dışı (kitle) yerleşimlerdeki gösterimleri ayrı raporlanır; dönüşüm getirmeyen yerleşimler site dışlamalarıyla kapatılır (Bing, Yahoo ve AOL arama trafiği dışlanamaz)."
+     },
+     {
+      "value": "shopping",
+      "label": "Microsoft Shopping kampanyaları",
+      "explanation": "Microsoft Merchant Center ürün beslemesiyle alışveriş reklamları.",
+      "scenario": "E-ticaret varsa.",
+      "example": "Google Merchant Center beslemesinin içe aktarılması.",
+      "ruleDetail": "Ürünler Microsoft Merchant Center'a (Ortak Bilgiler › Microsoft Merchant Center mağaza kimliği) Google Merchant Center'dan içe aktarılır; alışveriş kampanyası Google'daki ürün gruplarıyla kurulur."
+     },
+     {
+      "value": "linkedin",
+      "label": "LinkedIn profil hedeflemesi (yalnız desteklenen pazarlar)",
+      "explanation": "Şirket, sektör ve iş işlevine göre hedefleme.",
+      "scenario": "Yurt dışındaki desteklenen pazarları hedefleyen B2B kampanyası varsa.",
+      "example": "Almanya hedefli kampanyada sektör hedeflemesi.",
+      "ruleDetail": "LinkedIn profil hedeflemesi (şirket, sektör, iş işlevi) yalnız Microsoft'un listelediği pazarları hedefleyen kampanyalarda kullanılır; Türkiye'yi hedefleyen kampanyada kullanılabilirliği hesapta kontrol edilir, kullanılamıyorsa seçenek uygulanmaz."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "microsoft_ads": [
+        "import",
+        "separate",
+        "uet"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_mp_plan",
+    "label": "Pazar Yeri Reklam Planı",
+    "en": "Marketplace Ads Plan",
+    "type": "multiselect",
+    "explanation": "Pazar yeri ve ilan portalı reklamlarının yıllık plana nasıl gireceğini belirler. Platforma özgü reklam türleri ve ayarlar 3. Pazarlama › Reklam › Pazar Yeri ve İlan Portalı Reklamları kararlarından gelir.",
+    "scenario": "Pazar yeri ya da ilan portalı reklamı plana alınıyorsa.",
+    "example": "Stoklu ve en çok satan 20 üründe ürün reklamı, ürün başına reklam maliyeti oranı sınırı, kampanya günlerinde bütçe artışı.",
+    "rule": "Pazar yeri reklamları şu kurallarla planlanır: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru",
+     "poz:satis:08.04/kanal-satislari/kanal-satis-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "marketplace_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "bestsellers",
+      "label": "Stoklu ve çok satan ürünlerle başlama (önerilen)",
+      "explanation": "Bütçe önce satış geçmişi ve stoğu olan ürünlere.",
+      "scenario": "Her pazar yeri planında.",
+      "example": "Son 90 günde en çok satan 20 ürün.",
+      "ruleDetail": "Reklam bütçesi önce stoğu yeterli ve satış geçmişi olan ürünlere ayrılır; yeni ürünler küçük test bütçesiyle eklenir."
+     },
+     {
+      "value": "acos",
+      "label": "Ürün bazında reklam maliyeti oranı (ACoS) sınırı (önerilen)",
+      "explanation": "Reklam harcaması ÷ reklamdan gelen satış.",
+      "scenario": "Satış hedefi varsa.",
+      "example": "Brüt kâr marjı %30 → ACoS en çok %30.",
+      "ruleDetail": "Her ürünün reklam maliyeti oranı (reklam harcaması ÷ reklam kaynaklı satış) izlenir; sınır Dönüşüm Değeri'ndeki brüt kâr marjından türetilir (başa baş ACoS = brüt kâr marjı) ve sınırı aşan ürünün teklifi düşürülür ya da reklamı durdurulur."
+     },
+     {
+      "value": "events",
+      "label": "Pazar yeri kampanya dönemlerinde bütçe artışı",
+      "explanation": "Platformun indirim günleri ve özel günler.",
+      "scenario": "Pazar yeri kampanyalarına katılınıyorsa.",
+      "example": "İndirim haftasında bütçe +%50.",
+      "ruleDetail": "Pazar yerinin kampanya takvimindeki dönemler yıllık planda işaretlenir; bu dönemlerde bütçe artışı ve indirimli ürünler önceden planlanır, artış toplam yıllık bütçe içinde kalır."
+     },
+     {
+      "value": "stock",
+      "label": "Stok bitince reklamı durdurma (önerilen)",
+      "explanation": "Stoksuz ürüne harcama yapılmaz.",
+      "scenario": "Her pazar yeri planında.",
+      "example": "Stok 5'in altına düşünce reklam duraklatılır.",
+      "ruleDetail": "Stoğu biten ya da kritik seviyeye düşen ürünün reklamı durdurulur; haftalık reklam takviminde stok kontrolü yer alır."
+     },
+     {
+      "value": "brand",
+      "label": "Mağaza ve marka reklamları",
+      "explanation": "Platform destekliyorsa mağaza / marka görünürlüğü reklamları.",
+      "scenario": "Marka bilinirliği hedefi varsa.",
+      "example": "Mağaza reklamı kategori sayfasında.",
+      "ruleDetail": "Platform destekliyorsa mağaza ve marka reklamları ürün reklamlarından ayrı bütçeyle planlanır ve dönüşüm yerine görünürlük göstergeleriyle değerlendirilir."
+     },
+     {
+      "value": "fees",
+      "label": "Reklam bedelinin hak edişten düşülmesinin takibi",
+      "explanation": "Bazı platformlar reklam bedelini satış hak edişinden düşer.",
+      "scenario": "Reklam bedeli hak edişten ödeniyorsa.",
+      "example": "Aylık ekstrede reklam kesintisi.",
+      "ruleDetail": "Reklam bedeli hak edişten düşülüyorsa harcama pazar yeri ekstresinden alınır ve Plan Takibi'ne reklam harcaması olarak yazılır; muhasebe kaydı ayrıca yapılır."
+     },
+     {
+      "value": "organic",
+      "label": "Reklam ve organik satış ayrımı",
+      "explanation": "Toplam satıştaki reklam payı.",
+      "scenario": "Raporlamada.",
+      "example": "Reklam payı %35.",
+      "ruleDetail": "Aylık kontrolde reklam kaynaklı satış ile toplam satış ayrı raporlanır; reklam durdurulan ürünlerin organik satışı izlenir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "marketplace_ads": [
+        "bestsellers",
+        "acos",
+        "stock"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_yt_freq",
+    "label": "YouTube Yayın Sıklığı",
+    "en": "YouTube Publishing Frequency",
+    "type": "select",
+    "explanation": "Kanala yüklenecek uzun videoların sıklığını belirler; Shorts bu sayıya dahil değildir. Beklenen içerik iş yükü bu sıklıkla hesaplanır.",
+    "scenario": "YouTube plana alındıysa.",
+    "example": "Ayda iki rehber videosu.",
+    "rule": "YouTube'a {label} uzun video yüklenir.",
+    "agents": [
+     "poz:pazarlama:content_marketing/multimedya-icerik-muduru/video-icerik-yapimcisi",
+     "poz:pazarlama:campaign_event_marketing/entegre-kampanya-yoneticisi/kampanya-takvimi-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "w1",
+      "label": "haftada bir",
+      "explanation": "Düzenli üretim ekibi varsa.",
+      "scenario": "Video ekibi.",
+      "example": "Her hafta bir video.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "m2",
+      "label": "ayda iki (önerilen)",
+      "explanation": "İki haftada bir.",
+      "scenario": "Çoğu işletme.",
+      "example": "Ayda iki rehber.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "m1",
+      "label": "ayda bir",
+      "explanation": "Az kaynak.",
+      "scenario": "Küçük ekip.",
+      "example": "Ayda bir vaka videosu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "q",
+      "label": "üç ayda bir",
+      "explanation": "Yalnız önemli konular.",
+      "scenario": "Video ikincil kanal.",
+      "example": "Çeyreklik ürün tanıtımı.",
+      "ruleDetail": ""
+     }
+    ]
+   },
+   {
+    "id": "vp_yt_plan",
+    "label": "YouTube İçerik Kuralları",
+    "en": "YouTube Content Rules",
+    "type": "multiselect",
+    "explanation": "Organik YouTube içeriğinin yıllık plana nasıl gireceğini belirler. Videolar içerik planında ayrı satır olarak yer alır; 8. İçerik Planlama'da video kaydı olmadığı için yalnız raporda ve takvimde tutulur.",
+    "scenario": "YouTube plana alındıysa.",
+    "example": "Her rehber yazısından bir video, her videodan iki Short, bölümlü açıklama, konu kümesine göre oynatma listesi.",
+    "rule": "YouTube içeriği şu kurallarla planlanır: {labels}.",
+    "agents": [
+     "poz:pazarlama:content_marketing/multimedya-icerik-muduru/video-icerik-yapimcisi",
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi/youtube-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "from_blog",
+      "label": "Blog yazılarından video türetme (önerilen)",
+      "explanation": "Arama hacmi yüksek rehber yazıları videoya çevrilir.",
+      "scenario": "Blog planlanıyorsa.",
+      "example": "“Nasıl seçilir?” yazısından video.",
+      "ruleDetail": "Uzun videolar fırsat havuzundaki bilgi ve karşılaştırma niyetli konulardan ve blog planındaki rehber yazılarından seçilir; video ve yazı birbirine bağlantı verir."
+     },
+     {
+      "value": "shorts",
+      "label": "Shorts",
+      "explanation": "Kare ya da dikey, en çok 3 dakikalık kısa videolar.",
+      "scenario": "Sosyal medya içeriği üretiliyorsa.",
+      "example": "Her uzun videodan iki Short.",
+      "ruleDetail": "Her uzun videodan ve sosyal paylaşımdan Shorts türetilir; kare ya da dikey, en çok 3 dakikalık videolar Shorts sayılır."
+     },
+     {
+      "value": "seo",
+      "label": "Başlık, açıklama ve bölümler (önerilen)",
+      "explanation": "Arama niyetine uygun başlık; açıklamada zaman damgalı bölümler.",
+      "scenario": "Her uzun videoda.",
+      "example": "00:00 Giriş · 01:20 Fiyatı ne belirler …",
+      "ruleDetail": "Video başlığı hedef kelimeyle başlar; açıklamanın ilk iki satırı videonun sorusunu yanıtlar ve ilgili sayfaya UTM'li bağlantı verir; açıklamada 00:00 ile başlayan, artan sırada en az üç zaman damgası (her bölüm en az 10 saniye) bulunur."
+     },
+     {
+      "value": "playlists",
+      "label": "Konu kümelerine göre oynatma listeleri",
+      "explanation": "İçerik planındaki kümeler oynatma listesi olur.",
+      "scenario": "Birden çok konu varsa.",
+      "example": "Her hizmet için bir liste.",
+      "ruleDetail": "Videolar içerik planındaki konu kümelerine göre oynatma listelerinde toplanır."
+     },
+     {
+      "value": "embed",
+      "label": "Videoları ilgili sayfalara yerleştirme",
+      "explanation": "Video blog ve hizmet sayfalarına gömülür.",
+      "scenario": "Sitede ilgili sayfa varsa.",
+      "example": "Rehber yazısının başında video.",
+      "ruleDetail": "Her video ilgili blog ya da hizmet sayfasına yerleştirilir; sayfada video yapısal verisi (VideoObject) proje kararlarına göre eklenir."
+     },
+     {
+      "value": "ad_reuse",
+      "label": "Reklam kreatif havuzu",
+      "explanation": "İyi performans gösteren videolar reklamda kullanılır.",
+      "scenario": "Video reklam varsa.",
+      "example": "İzlenme oranı yüksek Short reklama alınır.",
+      "ruleDetail": "İzlenme süresi ve etkileşimi yüksek videolar reklam ve bilinirlik kampanyalarının kreatif havuzuna eklenir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "youtube": [
+        "from_blog",
+        "seo"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "vp_realloc": [
+   {
+    "id": "vp_rl_mode",
+    "label": "Bütçe Yeniden Dağıtma",
+    "en": "Budget Reallocation",
+    "type": "select",
+    "explanation": "Yıl içinde hedefin altında kalan kanalın ya da kampanyanın bütçesinin başka bir kanala kaydırılıp kaydırılmayacağını belirler. Claude aylık kontrolde kurallara göre öneri yazar; kaydırma kullanıcı onayıyla reklam panellerinde yapılır.",
+    "scenario": "Birden çok reklam kanalı ya da kampanya varsa.",
+    "example": "İki ay üst üste hedef ROAS'ın %20 altında kalan Meta kampanyasından Google aramaya bütçenin %20'si.",
+    "rule": "Reklam bütçesinin yıl içinde yeniden dağıtılması: {label}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "rules",
+      "label": "Kurallara göre aylık öneri (önerilen)",
+      "explanation": "Aylık kontrol aşaması kurallara uyan kaydırmaları önerir.",
+      "scenario": "Çok kanallı planlar.",
+      "example": "Aylık rapor: “Meta'dan Google'a 2.000 TL”.",
+      "ruleDetail": "Aylık kontrol aşaması kanal ve kampanya sonuçlarını aşağıdaki eşik ve kurallarla değerlendirir; kurala uyan kaydırmaları gerekçesiyle önerir ve Bütçe Kaydırma Kaydı'na “önerildi” olarak yazar. Kaydırma onay verilmeden reklam panelinde yapılmaz."
+     },
+     {
+      "value": "quarterly",
+      "label": "Yalnız çeyreklik yeniden planda",
+      "explanation": "Ay içinde kaydırma yok; çeyrek sonunda planla birlikte.",
+      "scenario": "Bütçesi küçük ya da tek kanallı planlar.",
+      "example": "Nisan başında yeniden plan.",
+      "ruleDetail": "Bütçe yalnız çeyreklik yeniden planda kanal ve kampanyalar arasında yeniden dağıtılır; ay içinde kaydırma önerilmez."
+     },
+     {
+      "value": "none",
+      "label": "Kaydırma yok",
+      "explanation": "Planlanan dağılım yıl boyu korunur.",
+      "scenario": "Bütçesi kanal başına bağlıysa.",
+      "example": "Sabit kanal bütçeleri.",
+      "ruleDetail": "Kanal bütçeleri yıl boyunca planlandığı gibi kalır; sonuçlar yalnız raporlanır."
+     }
+    ]
+   },
+   {
+    "id": "vp_rl_metric",
+    "label": "Kaydırmanın Ölçütü",
+    "en": "Reallocation Metric",
+    "type": "select",
+    "explanation": "Kanalın ya da kampanyanın hedefin altında kalıp kalmadığının hangi göstergeyle ölçüleceğini belirler.",
+    "scenario": "Kurallara göre kaydırma seçildiyse.",
+    "example": "Teklif hedefinde dönüşüm başı maliyet, satış hedefinde ROAS.",
+    "rule": "Bütçe kaydırma ölçütü: {label}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_rl_mode",
+      "in": [
+       "rules"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "auto",
+      "label": "Hedef türüne göre (önerilen)",
+      "explanation": "Dönüşüm değeri bilinen hedefte ROAS, diğerlerinde dönüşüm başı maliyet.",
+      "scenario": "Değer ve adet hedefleri birlikte varsa.",
+      "example": "Satış: ROAS; teklif talebi: dönüşüm başı maliyet.",
+      "ruleDetail": "Dönüşüm değeri bilinen kampanyalar ROAS'a, bilinmeyenler dönüşüm başı maliyete göre değerlendirilir."
+     },
+     {
+      "value": "roas",
+      "label": "ROAS",
+      "explanation": "Dönüşüm değeri ÷ harcama.",
+      "scenario": "Satış ya da değer hedefi.",
+      "example": "Hedef ROAS 3.",
+      "ruleDetail": "Kanal ve kampanyalar ROAS'a göre değerlendirilir; hedef Kanal Hedefleri'nden, yoksa Google / Meta hedef ROAS kararlarından, o da yoksa Yıllık Sayısal Hedefler'deki ROAS'tan alınır."
+     },
+     {
+      "value": "cpa",
+      "label": "Dönüşüm başı maliyet",
+      "explanation": "Harcama ÷ dönüşüm.",
+      "scenario": "Lead ya da teklif hedefi.",
+      "example": "Hedef 400 TL.",
+      "ruleDetail": "Kanal ve kampanyalar dönüşüm başı maliyete göre değerlendirilir; hedef Kanal Hedefleri'nden alınır."
+     }
+    ]
+   },
+   {
+    "id": "vp_rl_targets",
+    "label": "Kanal Hedefleri",
+    "en": "Channel Targets",
+    "type": "matrix",
+    "explanation": "Kaydırma kararında her reklam kanalının ROAS ya da dönüşüm başı maliyet hedefi. Satırlar Plana Girecek Kanallar'daki reklam kanallarından gelir; boş bırakılan hedefte Google / Meta hedef ROAS kararları ve Yıllık Sayısal Hedefler kullanılır.",
+    "scenario": "Kurallara göre kaydırma seçildiyse.",
+    "example": "Google Ads ROAS 4 · Meta Ads dönüşüm başı maliyet 350.",
+    "rule": "Kanal hedefleri: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_rl_mode",
+      "in": [
+       "rules"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "google_ads",
+      "label": "Google Ads"
+     },
+     {
+      "id": "meta_ads",
+      "label": "Meta Ads"
+     },
+     {
+      "id": "linkedin_ads",
+      "label": "LinkedIn Ads"
+     },
+     {
+      "id": "tiktok_ads",
+      "label": "TikTok Ads"
+     },
+     {
+      "id": "microsoft_ads",
+      "label": "Microsoft Ads"
+     },
+     {
+      "id": "marketplace_ads",
+      "label": "Pazar yeri reklamları"
+     },
+     {
+      "id": "other_ads",
+      "label": "Diğer reklam kanalları"
+     }
+    ],
+    "rowsFrom": "vp_channels",
+    "rowHead": "Kanal",
+    "cols": [
+     {
+      "id": "roas",
+      "label": "Hedef ROAS",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "decimals": 2
+     },
+     {
+      "id": "cpa",
+      "label": "Hedef dönüşüm başı maliyet",
+      "type": "number",
+      "min": 0,
+      "decimals": 0
+     }
+    ],
+    "mxNote": "ROAS oran olarak yazılır (3 = harcanan her 1 TL'ye 3 TL değer). Google Ads hedef ROAS kararı yüzde olarak girilir (%300 = 3)."
+   },
+   {
+    "id": "vp_rl_drop",
+    "label": "Kesinti Eşiği",
+    "en": "Cut Threshold",
+    "type": "number",
+    "explanation": "Kanalın ya da kampanyanın sonucunun hedefin ne kadar altında kalınca bütçesinden kaydırma önerileceğini belirler.",
+    "scenario": "Kurallara göre kaydırma seçildiyse.",
+    "example": "%20 — hedef ROAS 3 iken 2,4'ün altı.",
+    "rule": "Sonucu hedefin {value} altında kalan kanal ya da kampanyadan kaydırma önerilir.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_rl_mode",
+      "in": [
+       "rules"
+      ]
+     }
+    ],
+    "unit": "%",
+    "min": 5,
+    "max": 100,
+    "decimals": 0,
+    "default": 20
+   },
+   {
+    "id": "vp_rl_months",
+    "label": "Üst Üste Kaç Ay",
+    "en": "Consecutive Months",
+    "type": "number",
+    "explanation": "Tek kötü ay yerine kaç ay üst üste eşiğin altında kalınca kaydırma önerileceğini belirler.",
+    "scenario": "Kurallara göre kaydırma seçildiyse.",
+    "example": "2 ay.",
+    "rule": "Kaydırma, sonuç {value} üst üste kesinti eşiğinin altında kalınca önerilir.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_rl_mode",
+      "in": [
+       "rules"
+      ]
+     }
+    ],
+    "unit": "ay",
+    "min": 1,
+    "max": 6,
+    "decimals": 0,
+    "default": 2
+   },
+   {
+    "id": "vp_rl_max",
+    "label": "Bir Seferde En Çok Kaydırma",
+    "en": "Max Shift per Step",
+    "type": "number",
+    "explanation": "Bir aylık kontrolde kaynak kanalın aylık bütçesinin en çok ne kadarının kaydırılabileceğini belirler. Büyük ve ani değişiklik Meta'da öğrenme aşamasını yeniden başlatabilir.",
+    "scenario": "Kurallara göre kaydırma seçildiyse.",
+    "example": "%20 — 10.000 TL'lik kanaldan en çok 2.000 TL.",
+    "rule": "Bir aylık kontrolde kaynak kanalın aylık bütçesinin en çok {value} kadarı kaydırılır.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_rl_mode",
+      "in": [
+       "rules"
+      ]
+     }
+    ],
+    "unit": "%",
+    "min": 5,
+    "max": 100,
+    "decimals": 0,
+    "default": 20
+   },
+   {
+    "id": "vp_rl_rules",
+    "label": "Kaydırma Kuralları",
+    "en": "Reallocation Rules",
+    "type": "multiselect",
+    "explanation": "Kaydırma önerisinin hangi durumlarda yapılmayacağını ve nasıl sınırlanacağını belirler.",
+    "scenario": "Kurallara göre kaydırma seçildiyse.",
+    "example": "Öğrenmedeki kampanyaya dokunulmaz, değerlendirme en az iki hafta, toplam bütçe aşılmaz, her kaydırma kaydedilir.",
+    "rule": "Bütçe kaydırma kuralları: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_rl_mode",
+      "in": [
+       "rules"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "learning",
+      "label": "Öğrenme aşamasındakilere dokunma (önerilen)",
+      "explanation": "Yeni ya da yapısı değişen kampanyalar henüz değerlendirilemez.",
+      "scenario": "Akıllı teklif ya da Meta optimizasyonu varsa.",
+      "example": "“Öğreniyor” durumundaki kampanya hariç.",
+      "ruleDetail": "Google'da “Öğreniyor” durumundaki teklif stratejileri (en çok 7 gün) ve yapısı ya da dönüşüm hedefi yeni değişen kampanyalar, Meta'da son önemli düzenlemeden bu yana yaklaşık 50 optimizasyon olayına ulaşmamış reklam setleri kaydırmada kaynak ya da hedef olmaz. Google'da bütçe değişikliği öğrenmeyi başlatmaz; Meta'da büyük bütçe değişikliği önemli düzenleme sayılabileceği için Meta'ya yapılan artış kademeli uygulanır."
+     },
+     {
+      "value": "window",
+      "label": "Yeterli değerlendirme süresi (önerilen)",
+      "explanation": "Tamamlanmış ve dönüşüm gecikmesi kapanmış veri.",
+      "scenario": "Her planda.",
+      "example": "Son 2 hafta değil, kapanmış önceki ay.",
+      "ruleDetail": "Değerlendirme en az iki dönüşüm döngüsü ya da iki hafta (hangisi uzunsa) ve dönüşüm gecikmesi kapanmış veriyle yapılır; içinde bulunulan ayın eksik verisi kullanılmaz."
+     },
+     {
+      "value": "cap",
+      "label": "Toplam bütçe aşılmaz (önerilen)",
+      "explanation": "Kaydırma yalnız kanallar ve kampanyalar arasında.",
+      "scenario": "Her planda.",
+      "example": "Toplam 50.000 sabit.",
+      "ruleDetail": "Kaydırma toplam aylık reklam bütçesini (uygulanan senaryo ya da aylık bütçe kararları) değiştirmez; yalnız kanallar ve kampanyalar arasında yapılır."
+     },
+     {
+      "value": "floor",
+      "label": "Kanal sıfırlanmaz",
+      "explanation": "Her kanalda öğrenmeye yetecek en düşük bütçe kalır.",
+      "scenario": "Kanal kapatmak ayrı karar ise.",
+      "example": "Meta'da haftada ~50 sonuç için gereken bütçe korunur.",
+      "ruleDetail": "Hiçbir kanalın bütçesi sıfırlanmaz; kanalın optimizasyonuna yetecek en düşük bütçe (Meta'da haftada yaklaşık 50 optimizasyon olayını karşılayacak tutar) korunur. Kanalı kapatmak çeyreklik yeniden planda ayrı karardır."
+     },
+     {
+      "value": "season",
+      "label": "Mevsimsel zirve öncesi kesinti yok",
+      "explanation": "Zirveden önceki haftalarda bütçe azaltılmaz.",
+      "scenario": "Mevsimsel talep varsa.",
+      "example": "Kasım zirvesi öncesi eylül-ekimde kesinti yok.",
+      "ruleDetail": "Mevsimsel zirveye 6–8 hafta kala ve zirve boyunca kesinti önerilmez; zirve sonrası değerlendirme yapılır."
+     },
+     {
+      "value": "awareness",
+      "label": "Bilinirlik bütçesi dönüşümle kesilmez",
+      "explanation": "Farkındalık kampanyaları kendi göstergeleriyle değerlendirilir.",
+      "scenario": "Marka bilinirliği plana alındıysa.",
+      "example": "YouTube erişim kampanyası ROAS'la değerlendirilmez.",
+      "ruleDetail": "Marka bilinirliği kampanyaları ROAS ya da dönüşüm başı maliyetle değil 13. menüdeki bilinirlik göstergeleriyle değerlendirilir ve kaydırmanın kaynağı olmaz."
+     },
+     {
+      "value": "reserve",
+      "label": "Test ve fırsat rezervi",
+      "explanation": "Yıllık bütçenin küçük bir payı yeni kanal ve kampanya denemelerine.",
+      "scenario": "Deneme yapılacaksa.",
+      "example": "Rezervden yeni kampanya testi.",
+      "ruleDetail": "Yıllık reklam bütçesinin küçük bir payı test ve fırsat rezervi olarak ayrılır (oranı reklam planında yazılır); rezerv kullanımı da Bütçe Kaydırma Kaydı'na yazılır."
+     },
+     {
+      "value": "regions",
+      "label": "Bölge payları da aynı kuralla",
+      "explanation": "Bölge bütçesi ayrıysa.",
+      "scenario": "Bölgeye göre bütçe seçildiyse.",
+      "example": "Ankara'dan İstanbul'a pay.",
+      "ruleDetail": "Plan Bölgeleri'ndeki bütçe payları da aynı eşik ve sınırlarla yeniden dağıtılır.",
+      "showIf": [
+       {
+        "field": "vp_regions",
+        "in": [
+         "budget_split"
+        ]
+       }
+      ]
+     },
+     {
+      "value": "log",
+      "label": "Her kaydırma kaydedilir (önerilen)",
+      "explanation": "Bütçe Kaydırma Kaydı.",
+      "scenario": "Her planda.",
+      "example": "2027-05: Meta → Google 2.000 TL, gerekçe, onaylayan.",
+      "ruleDetail": "Her kaydırma ay, kaynak, hedef, tutar, gerekçe, durum ve onaylayanla Bütçe Kaydırma Kaydı'na yazılır; aylık kontrol önceki kaydırmaların sonucunu da raporlar."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_rl_mode",
+      "map": {
+       "rules": [
+        "learning",
+        "window",
+        "cap",
+        "log"
+       ]
+      }
+     },
+     {
+      "field": "vp_channels",
+      "map": {
+       "awareness": [
+        "awareness"
+       ]
+      }
+     },
+     {
+      "field": "vp_seasonality",
+      "map": {
+       "data_peaks": [
+        "season"
+       ],
+       "lead_time": [
+        "season"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_rl_approval",
+    "label": "Kaydırmayı Kim Onaylar",
+    "en": "Reallocation Approval",
+    "type": "select",
+    "explanation": "Önerilen bütçe kaydırmasının reklam panelinde uygulanmadan önce kimin onayına gideceğini belirler.",
+    "scenario": "Kaydırma kurallara göre ya da çeyreklik yapılıyorsa.",
+    "example": "İşletme sahibi onaylar.",
+    "rule": "Bütçe kaydırmasını {label} onaylar; onaysız kaydırma reklam panelinde yapılmaz.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_rl_mode",
+      "in": [
+       "rules",
+       "quarterly"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "owner",
+      "label": "işletme sahibi / kullanıcı (önerilen)",
+      "explanation": "Küçük ve orta işletmeler.",
+      "scenario": "Bütçe kararını işletme sahibi veriyorsa.",
+      "example": "Kullanıcı onayı.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "manager",
+      "label": "pazarlama yöneticisi (kullanıcı bilgilendirilir)",
+      "explanation": "Pazarlama ekibi olan işletmeler.",
+      "scenario": "Ekip varsa.",
+      "example": "Yönetici onayı + bilgi e-postası.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "workflow",
+      "label": "onay akışındaki yetkili (Kararlar › İş Akışları ve Onay Mekanizmaları)",
+      "explanation": "Dört göz onay akışı kullanılıyorsa.",
+      "scenario": "Onay modülü etkinse.",
+      "example": "Hazırlayan ve onaylayan ayrı.",
+      "ruleDetail": ""
+     }
+    ]
+   },
+   {
+    "id": "vp_rl_log",
+    "label": "Bütçe Kaydırma Kaydı",
+    "en": "Budget Reallocation Log",
+    "type": "records",
+    "explanation": "Önerilen ve uygulanan bütçe kaydırmaları. Aylık kontrol aşamasının JSON'undaki “butceKaydirma” içe aktarılınca “Önerildi” olarak dolar; onay ve uygulamadan sonra durumu güncelleyin.",
+    "scenario": "Kaydırma yapılıyorsa.",
+    "example": "2027-05 — Meta Ads → Google Ads — 2.000 — iki ay ROAS 2,1 (hedef 3) — Uygulandı — işletme sahibi.",
+    "rule": "Bütçe kaydırma kaydı: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads"
+      ]
+     },
+     {
+      "field": "vp_rl_mode",
+      "in": [
+       "rules",
+       "quarterly"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "month",
+      "label": "Ay",
+      "type": "text",
+      "placeholder": "YYYY-AA"
+     },
+     {
+      "id": "from",
+      "label": "Kaynak (kanal / kampanya)",
+      "type": "text",
+      "placeholder": "ör. Meta Ads — Bilinirlik dışı lead kampanyası"
+     },
+     {
+      "id": "to",
+      "label": "Hedef (kanal / kampanya)",
+      "type": "text",
+      "placeholder": "ör. Google Ads — Hizmet araması"
+     },
+     {
+      "id": "amount",
+      "label": "Aylık tutar",
+      "type": "number",
+      "min": 0,
+      "decimals": 0
+     },
+     {
+      "id": "reason",
+      "label": "Gerekçe",
+      "type": "text",
+      "placeholder": "ör. iki ay ROAS 2,1 (hedef 3)"
+     },
+     {
+      "id": "status",
+      "label": "Durum",
+      "type": "select",
+      "options": [
+       {
+        "value": "proposed",
+        "label": "Önerildi"
+       },
+       {
+        "value": "approved",
+        "label": "Onaylandı"
+       },
+       {
+        "value": "applied",
+        "label": "Uygulandı"
+       },
+       {
+        "value": "rejected",
+        "label": "Reddedildi"
+       }
+      ]
+     },
+     {
+      "id": "approver",
+      "label": "Onaylayan",
+      "type": "text",
+      "placeholder": "ör. İşletme sahibi"
+     },
+     {
+      "id": "result",
+      "label": "Sonuç",
+      "type": "text",
+      "placeholder": "ör. Sonraki ay Google ROAS 4,2"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "month",
+     "amount",
+     "status"
+    ],
+    "addLabel": "Kaydırma ekle"
    }
   ]
  }
