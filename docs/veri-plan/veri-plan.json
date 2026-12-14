@@ -700,7 +700,8 @@
     "criteria": [
      "Her ay aynı kaynaklardan ve aynı tanımlarla mı ölçülüyor (ör. organik dönüşüm GA4 anahtar etkinlikleri)?",
      "Hedefe göre ilerleme kaydedilen ay sayısıyla orantılı mı?",
-     "Reklam dönüşüm değeri reklam paneliyle tutarlı mı?"
+     "Reklam dönüşüm değeri reklam paneliyle tutarlı mı?",
+     "Dönüşümler tek bir kaynaktan mı sayılıyor; platform raporları toplanıyorsa çift sayım belirtiliyor mu?"
     ],
     "pitfalls": [
      "Mevsimsel ayları yıl ortalamasıyla karşılaştırmak: önceki yılın aynı ayına da bakılır.",
@@ -716,6 +717,16 @@
       "title": "Google — Yapay zekâ özellikleri ve siteniz",
       "url": "https://developers.google.com/search/docs/appearance/ai-features",
       "note": "Search Console'da Generative AI performance raporu ve Insights raporundaki AI Overviews / AI Mode sorgu grupları ile gösterim payı (sayfa güncellemesi 2026-12-02)."
+     },
+     {
+      "title": "Google Analytics — İlişkilendirmeye başlarken",
+      "url": "https://support.google.com/analytics/answer/10596866?hl=en",
+      "note": "GA4 modelleri: veriye dayalı (önerilen), ücretli ve organik son tıklama, Google ücretli kanallarda son tıklama; diğer modeller Kasım 2023'te kaldırıldı."
+     },
+     {
+      "title": "Google Ads — Dönüşüm pencereleri",
+      "url": "https://support.google.com/google-ads/answer/3123169?hl=en",
+      "note": "Tıklama sonrası dönüşüm penceresi varsayılan 30 gün (1–90), görüntüleme sonrası varsayılan 1 gün."
      }
     ]
    }
@@ -4187,13 +4198,13 @@
    },
    {
     "id": "vp_aw_track",
-    "label": "Aylık Bilinirlik Takibi",
-    "en": "Monthly Awareness Tracking",
+    "label": "Aylık Bilinirlik: Hedef ve Gerçekleşen",
+    "en": "Monthly Awareness: Target vs Actual",
     "type": "records",
-    "explanation": "Her ayın bilinirlik göstergelerini tutar. Kampanya öncesi ay başlangıç değeridir. Aylık kontrol promptu bu tabloyu okur ve yeni ayın değerlerini önerir.",
+    "explanation": "Her ayın bilinirlik hedefini ve gerçekleşen değerini yan yana tutar: marka araması, ses payı, tekil erişim ve marka anması için hedef ve gerçekleşen; ortalama sıklık ve doğrudan oturum yalnız gerçekleşen. Kampanya öncesi ay başlangıç değeridir. “Yıllık hedeflerden aylık hedefleri doldur” Yıllık Bilinirlik Hedefleri'ni başlangıç ayından itibaren aylara doğrusal dağıtır (yalnız boş hedef hücrelerini doldurur); Claude'un bilinirlik planı aylık hedefleri mevsimsellik ve kampanya dönemlerine göre de verebilir. Aylık kontrol yalnız gerçekleşen değerleri yazar.",
     "scenario": "Plan yürürlüğe girince her ay.",
-    "example": "2027-03 — marka araması 4.200 — ses payı %13,5 — erişim 380.000.",
-    "rule": "Aylık bilinirlik takibi: {rows}.",
+    "example": "2027-03 — marka araması hedef 4.000 / gerçekleşen 4.200 — ses payı hedef %13 / gerçekleşen %13,5 — erişim hedef 400.000 / gerçekleşen 380.000.",
+    "rule": "Aylık bilinirlik hedef ve gerçekleşen: {rows}.",
     "agents": [
      "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
      "poz:pazarlama:social_media_marketing/sosyal-dinleme-ve-analitik-yoneticisi/sosyal-dinleme-uzmani"
@@ -4214,15 +4225,22 @@
       "placeholder": "YYYY-AA"
      },
      {
-      "id": "brand_search",
-      "label": "Marka araması",
+      "id": "brand_search_t",
+      "label": "Marka araması — hedef",
       "type": "number",
       "unit": "adet",
       "min": 0
      },
      {
-      "id": "sos",
-      "label": "Ses payı",
+      "id": "brand_search",
+      "label": "Marka araması — gerçekleşen",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "sos_t",
+      "label": "Ses payı — hedef",
       "type": "number",
       "unit": "%",
       "min": 0,
@@ -4230,8 +4248,38 @@
       "decimals": 1
      },
      {
+      "id": "sos",
+      "label": "Ses payı — gerçekleşen",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 1
+     },
+     {
+      "id": "reach_t",
+      "label": "Tekil erişim — hedef",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
       "id": "reach",
-      "label": "Tekil erişim",
+      "label": "Tekil erişim — gerçekleşen",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "mentions_t",
+      "label": "Marka anması — hedef",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "mentions",
+      "label": "Marka anması — gerçekleşen",
       "type": "number",
       "unit": "adet",
       "min": 0
@@ -4242,13 +4290,6 @@
       "type": "number",
       "min": 0,
       "decimals": 1
-     },
-     {
-      "id": "mentions",
-      "label": "Marka anması",
-      "type": "number",
-      "unit": "adet",
-      "min": 0
      },
      {
       "id": "direct",
@@ -4870,11 +4911,174 @@
   ],
   "vp_results": [
    {
+    "id": "vp_conv_source",
+    "label": "Dönüşümün Tek Doğru Kaynağı",
+    "en": "Conversion Source of Truth",
+    "type": "select",
+    "explanation": "Plan Takibi'ndeki dönüşüm ve dönüşüm değerinin hangi kaynaktan sayılacağını belirler. Google, Meta, LinkedIn ve TikTok aynı müşteriyi ayrı ayrı sahiplenebildiği için platform raporları toplanınca gerçek dönüşümden fazla çıkar.",
+    "scenario": "Birden çok reklam kanalı ya da lead hedefi varsa.",
+    "example": "CRM: aylık 46 teklif talebi, 9 satış; platform raporlarının toplamı 71 dönüşüm.",
+    "rule": "Plan Takibi'nin dönüşüm kaynağı: {label}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "crm",
+      "label": "CRM'deki lead ve satışlar (önerilen, lead hedefinde)",
+      "explanation": "Gerçek lead ve satış CRM'den; kanal UTM ve tıklama kimliğinden.",
+      "scenario": "Lead, teklif ya da randevu hedefi ve CRM varsa.",
+      "example": "CRM raporu: kanal başına lead ve kapanan satış.",
+      "ruleDetail": "Plan Takibi'ndeki dönüşüm ve değer CRM'den alınır; her kayıt bir kez sayılır, kanalı UTM ve tıklama kimliğinden (gclid, fbclid, li_fat_id, ttclid) okunur. “Reklam dönüşümü / değeri” sütunları CRM'de reklam kanallarına düşen kısımdır; platform rakamları yalnız kanal içi optimizasyon için kullanılır."
+     },
+     {
+      "value": "ga4",
+      "label": "GA4 anahtar etkinlikleri",
+      "explanation": "Tek sayım, kanal dağılımı GA4 ilişkilendirmesinden.",
+      "scenario": "E-ticaret ya da CRM'siz projeler.",
+      "example": "GA4 › Reklamcılık › ilişkilendirme raporu.",
+      "ruleDetail": "Plan Takibi'ndeki dönüşüm ve değer GA4 anahtar etkinliklerinden alınır; her dönüşüm bir kez sayılır, kanal dağılımı GA4 ilişkilendirme modeliyle (veriye dayalı ya da ücretli ve organik son tıklama) yapılır. Onay vermeyen ziyaretçiler eksik ya da modellenmiş olduğu için rapora not düşülür."
+     },
+     {
+      "value": "platform",
+      "label": "Her platformun kendi raporu",
+      "explanation": "Google, Meta, LinkedIn, TikTok raporları ayrı ayrı.",
+      "scenario": "Tek reklam kanalı varsa.",
+      "example": "Yalnız Google Ads raporu.",
+      "ruleDetail": "Plan Takibi'nde her platformun kendi raporu kullanılır; birden çok platformun dönüşümleri toplanınca aynı dönüşüm birden çok kez sayılabileceği için toplam gerçek dönüşüm sayısı olarak yazılmaz ve raporda belirtilir."
+     }
+    ]
+   },
+   {
+    "id": "vp_attr_rules",
+    "label": "İlişkilendirme Kuralları",
+    "en": "Attribution Rules",
+    "type": "multiselect",
+    "explanation": "Tek doğru kaynağın güvenilir olması için gereken ölçüm kurallarını belirler.",
+    "scenario": "Dönüşüm kaynağı seçildiyse.",
+    "example": "Bütün bağlantılarda UTM, CRM'de tıklama kimlikleri, pencereler raporda.",
+    "rule": "İlişkilendirme kuralları: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads"
+      ]
+     },
+     {
+      "field": "vp_conv_source",
+      "in": [
+       "crm",
+       "ga4",
+       "platform"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "utm",
+      "label": "Bütün kampanya bağlantılarında UTM (önerilen)",
+      "explanation": "Kaynak / ortam / kampanya her bağlantıda.",
+      "scenario": "Her plan.",
+      "example": "utm_source=meta&utm_medium=paid_social.",
+      "ruleDetail": "Bütün reklam, e-posta ve sosyal bağlantıları Pazarlama › UTM şemasına göre etiketlenir; etiketsiz trafik raporda ayrıca belirtilir."
+     },
+     {
+      "value": "click_ids",
+      "label": "Tıklama kimliklerinin CRM'e yazılması",
+      "explanation": "gclid, fbclid, li_fat_id, ttclid lead kaydında saklanır.",
+      "scenario": "CRM kaynağı seçildiyse.",
+      "example": "Form gizli alanında gclid.",
+      "ruleDetail": "Form gönderiminde tıklama kimlikleri (gclid, fbclid, li_fat_id, ttclid) ve UTM değerleri gizli alanlarla CRM kaydına yazılır; çevrimdışı dönüşüm aktarımı bu kimliklerle yapılır."
+     },
+     {
+      "value": "windows",
+      "label": "İlişkilendirme pencerelerinin rapora yazılması (önerilen)",
+      "explanation": "Platformların süreleri farklıdır.",
+      "scenario": "Birden çok platform.",
+      "example": "Google 30 gün tıklama + 1 gün görüntüleme.",
+      "ruleDetail": "Her platformun ilişkilendirme ayarı rapora yazılır (Google Ads varsayılanı tıklamada 30 gün, görüntülemede 1 gün; Meta'da reklam setindeki ilişkilendirme ayarı) ve platform rakamları bu farkla yorumlanır."
+     },
+     {
+      "value": "dedupe",
+      "label": "Yinelenen lead'lerin birleştirilmesi",
+      "explanation": "Aynı kişinin birden çok formu tek lead.",
+      "scenario": "Lead hedefi.",
+      "example": "Aynı telefonla iki form tek kayıt.",
+      "ruleDetail": "Aynı kişinin (e-posta ya da telefon) kısa sürede gönderdiği formlar CRM'de tek lead olarak sayılır."
+     },
+     {
+      "value": "lag",
+      "label": "Satışa dönüş gecikmesi",
+      "explanation": "Lead'in satışa dönmesi haftalar sürebilir.",
+      "scenario": "Uzun satış döngüsü.",
+      "example": "Ocak lead'lerinin satışı mart raporunda güncellenir.",
+      "ruleDetail": "Lead'in satışa dönüş süresi kadar önceki ayların satış ve değeri sonraki aylık kontrollerde güncellenir; son ayların değeri eksik olduğu raporda belirtilir."
+     },
+     {
+      "value": "consent",
+      "label": "Onay modu ve eksik ölçüm notu",
+      "explanation": "Çerez reddeden ziyaretçi eksik ölçülür.",
+      "scenario": "Çerez onayı varsa.",
+      "example": "Rapor notu.",
+      "ruleDetail": "Onay vermeyen ziyaretçilerin dönüşümleri eksik ya da modellenmiş olduğu için kaynaklar arasındaki fark raporda bu nedenle açıklanır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_conv_source",
+      "map": {
+       "crm": [
+        "utm",
+        "click_ids",
+        "windows",
+        "dedupe",
+        "lag"
+       ],
+       "ga4": [
+        "utm",
+        "windows",
+        "consent"
+       ],
+       "platform": [
+        "utm",
+        "windows"
+       ]
+      }
+     }
+    ]
+   },
+   {
     "id": "vp_perf",
     "label": "Aylık Performans Takibi",
     "en": "Monthly Performance Tracking",
     "type": "records",
-    "explanation": "Planın her ay gerçekleşen değerlerini tutar: organik tıklama ve dönüşüm, reklam harcaması, dönüşümü ve dönüşüm değeri. Yıllık hedeflerle karşılaştırma bu tablodan hesaplanır; aylık kontrol aşamasının JSON'u (performans) içe aktarılınca dolar.",
+    "explanation": "Planın her ay gerçekleşen değerlerini tutar: organik tıklama ve dönüşüm, reklam harcaması, dönüşümü ve dönüşüm değeri; plana alınan kanallara göre e-posta, sosyal medya, LinkedIn ve TikTok sütunları, dönüşüm kaynağı CRM ya da GA4 ise toplam dönüşüm ve değer. Yıllık hedeflerle karşılaştırma bu tablodan hesaplanır; aylık kontrol aşamasının JSON'u (performans) içe aktarılınca dolar.",
     "scenario": "Plan yürürlüğe girince her ay.",
     "example": "2027-03 — organik tıklama 9.800 — organik dönüşüm 74 — reklam harcaması 60.000 — reklam dönüşümü 120 — dönüşüm değeri 310.000.",
     "rule": "Aylık performans takibi: {rows}.",
@@ -4935,6 +5139,127 @@
       "label": "Reklam dönüşüm değeri",
       "type": "number",
       "min": 0
+     },
+     {
+      "id": "email_clicks",
+      "label": "E-posta tıklaması",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "email"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "email_conv",
+      "label": "E-posta kaynaklı dönüşüm",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "email"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "social_reach",
+      "label": "Sosyal medya erişimi",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "social"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "social_sessions",
+      "label": "Sosyal medyadan gelen oturum",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "social"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "li_conv",
+      "label": "LinkedIn dönüşümü",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "linkedin_ads"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tt_conv",
+      "label": "TikTok dönüşümü",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "tiktok_ads"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "conv_total",
+      "label": "Toplam dönüşüm (tek kaynak)",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "showIf": [
+       {
+        "field": "vp_conv_source",
+        "in": [
+         "crm",
+         "ga4"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "value_total",
+      "label": "Toplam dönüşüm değeri (tek kaynak)",
+      "type": "number",
+      "min": 0,
+      "showIf": [
+       {
+        "field": "vp_conv_source",
+        "in": [
+         "crm",
+         "ga4"
+        ]
+       }
+      ]
      },
      {
       "id": "note",

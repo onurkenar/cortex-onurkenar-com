@@ -1254,6 +1254,85 @@ GEO_SECTION = {'id': 'vp_geo_budget', 'name': 'Bölgeler ve Bütçe Senaryoları
 _k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_retarget'][0]
 SECTIONS.insert(_k + 1, GEO_SECTION)
 
+# ---------- 2026-12-14: dönüşümün tek doğru kaynağı ve kanal sütunları (kullanıcı isteği) ----------
+SRC_GA4ATTR = R('Google Analytics — İlişkilendirmeye başlarken', 'https://support.google.com/analytics/answer/10596866?hl=en',
+                'GA4 modelleri: veriye dayalı (önerilen), ücretli ve organik son tıklama, Google ücretli kanallarda son tıklama; diğer modeller Kasım 2023\'te kaldırıldı.')
+SRC_GAWIN = R('Google Ads — Dönüşüm pencereleri', 'https://support.google.com/google-ads/answer/3123169?hl=en',
+              'Tıklama sonrası dönüşüm penceresi varsayılan 30 gün (1–90), görüntüleme sonrası varsayılan 1 gün.')
+F_ATTR = [
+ M('vp_conv_source', 'Dönüşümün Tek Doğru Kaynağı', 'Conversion Source of Truth', 'select',
+   'Plan Takibi\'ndeki dönüşüm ve dönüşüm değerinin hangi kaynaktan sayılacağını belirler. Google, Meta, LinkedIn ve TikTok aynı müşteriyi ayrı ayrı sahiplenebildiği için platform raporları toplanınca gerçek dönüşümden fazla çıkar.',
+   'Birden çok reklam kanalı ya da lead hedefi varsa.', 'CRM: aylık 46 teklif talebi, 9 satış; platform raporlarının toplamı 71 dönüşüm.',
+   'Plan Takibi\'nin dönüşüm kaynağı: {label}.', [ANAL, MEAS],
+   [O('crm', 'CRM\'deki lead ve satışlar (önerilen, lead hedefinde)', 'Gerçek lead ve satış CRM\'den; kanal UTM ve tıklama kimliğinden.', 'Lead, teklif ya da randevu hedefi ve CRM varsa.', 'CRM raporu: kanal başına lead ve kapanan satış.',
+      'Plan Takibi\'ndeki dönüşüm ve değer CRM\'den alınır; her kayıt bir kez sayılır, kanalı UTM ve tıklama kimliğinden (gclid, fbclid, li_fat_id, ttclid) okunur. “Reklam dönüşümü / değeri” sütunları CRM\'de reklam kanallarına düşen kısımdır; platform rakamları yalnız kanal içi optimizasyon için kullanılır.'),
+    O('ga4', 'GA4 anahtar etkinlikleri', 'Tek sayım, kanal dağılımı GA4 ilişkilendirmesinden.', 'E-ticaret ya da CRM\'siz projeler.', 'GA4 › Reklamcılık › ilişkilendirme raporu.',
+      'Plan Takibi\'ndeki dönüşüm ve değer GA4 anahtar etkinliklerinden alınır; her dönüşüm bir kez sayılır, kanal dağılımı GA4 ilişkilendirme modeliyle (veriye dayalı ya da ücretli ve organik son tıklama) yapılır. Onay vermeyen ziyaretçiler eksik ya da modellenmiş olduğu için rapora not düşülür.'),
+    O('platform', 'Her platformun kendi raporu', 'Google, Meta, LinkedIn, TikTok raporları ayrı ayrı.', 'Tek reklam kanalı varsa.', 'Yalnız Google Ads raporu.',
+      'Plan Takibi\'nde her platformun kendi raporu kullanılır; birden çok platformun dönüşümleri toplanınca aynı dönüşüm birden çok kez sayılabileceği için toplam gerçek dönüşüm sayısı olarak yazılmaz ve raporda belirtilir.')],
+   gate=GATE),
+ M('vp_attr_rules', 'İlişkilendirme Kuralları', 'Attribution Rules', 'multiselect',
+   'Tek doğru kaynağın güvenilir olması için gereken ölçüm kurallarını belirler.',
+   'Dönüşüm kaynağı seçildiyse.', 'Bütün bağlantılarda UTM, CRM\'de tıklama kimlikleri, pencereler raporda.',
+   'İlişkilendirme kuralları: {labels}.', [MEAS, ANAL],
+   [O('utm', 'Bütün kampanya bağlantılarında UTM (önerilen)', 'Kaynak / ortam / kampanya her bağlantıda.', 'Her plan.', 'utm_source=meta&utm_medium=paid_social.',
+      'Bütün reklam, e-posta ve sosyal bağlantıları Pazarlama › UTM şemasına göre etiketlenir; etiketsiz trafik raporda ayrıca belirtilir.'),
+    O('click_ids', 'Tıklama kimliklerinin CRM\'e yazılması', 'gclid, fbclid, li_fat_id, ttclid lead kaydında saklanır.', 'CRM kaynağı seçildiyse.', 'Form gizli alanında gclid.',
+      'Form gönderiminde tıklama kimlikleri (gclid, fbclid, li_fat_id, ttclid) ve UTM değerleri gizli alanlarla CRM kaydına yazılır; çevrimdışı dönüşüm aktarımı bu kimliklerle yapılır.'),
+    O('windows', 'İlişkilendirme pencerelerinin rapora yazılması (önerilen)', 'Platformların süreleri farklıdır.', 'Birden çok platform.', 'Google 30 gün tıklama + 1 gün görüntüleme.',
+      'Her platformun ilişkilendirme ayarı rapora yazılır (Google Ads varsayılanı tıklamada 30 gün, görüntülemede 1 gün; Meta\'da reklam setindeki ilişkilendirme ayarı) ve platform rakamları bu farkla yorumlanır.'),
+    O('dedupe', 'Yinelenen lead\'lerin birleştirilmesi', 'Aynı kişinin birden çok formu tek lead.', 'Lead hedefi.', 'Aynı telefonla iki form tek kayıt.',
+      'Aynı kişinin (e-posta ya da telefon) kısa sürede gönderdiği formlar CRM\'de tek lead olarak sayılır.'),
+    O('lag', 'Satışa dönüş gecikmesi', 'Lead\'in satışa dönmesi haftalar sürebilir.', 'Uzun satış döngüsü.', 'Ocak lead\'lerinin satışı mart raporunda güncellenir.',
+      'Lead\'in satışa dönüş süresi kadar önceki ayların satış ve değeri sonraki aylık kontrollerde güncellenir; son ayların değeri eksik olduğu raporda belirtilir.'),
+    O('consent', 'Onay modu ve eksik ölçüm notu', 'Çerez reddeden ziyaretçi eksik ölçülür.', 'Çerez onayı varsa.', 'Rapor notu.',
+      'Onay vermeyen ziyaretçilerin dönüşümleri eksik ya da modellenmiş olduğu için kaynaklar arasındaki fark raporda bu nedenle açıklanır.')],
+   gate=GATE + [{'field': 'vp_conv_source', 'in': ['crm', 'ga4', 'platform']}],
+   recommend=[{'field': 'vp_conv_source', 'map': {'crm': ['utm', 'click_ids', 'windows', 'dedupe', 'lag'], 'ga4': ['utm', 'windows', 'consent'], 'platform': ['utm', 'windows']}}]),
+]
+_pf = F_RESULTS[0]
+_ix = [k for k, c in enumerate(_pf['columns']) if c['id'] == 'note'][0]
+_ch = lambda v: [{'field': 'vp_channels', 'in': v}]
+_pf['columns'][_ix:_ix] = [
+    {'id': 'email_clicks', 'label': 'E-posta tıklaması', 'type': 'number', 'unit': 'adet', 'min': 0, 'showIf': _ch(['email'])},
+    {'id': 'email_conv', 'label': 'E-posta kaynaklı dönüşüm', 'type': 'number', 'unit': 'adet', 'min': 0, 'showIf': _ch(['email'])},
+    {'id': 'social_reach', 'label': 'Sosyal medya erişimi', 'type': 'number', 'unit': 'adet', 'min': 0, 'showIf': _ch(['social'])},
+    {'id': 'social_sessions', 'label': 'Sosyal medyadan gelen oturum', 'type': 'number', 'unit': 'adet', 'min': 0, 'showIf': _ch(['social'])},
+    {'id': 'li_conv', 'label': 'LinkedIn dönüşümü', 'type': 'number', 'unit': 'adet', 'min': 0, 'showIf': _ch(['linkedin_ads'])},
+    {'id': 'tt_conv', 'label': 'TikTok dönüşümü', 'type': 'number', 'unit': 'adet', 'min': 0, 'showIf': _ch(['tiktok_ads'])},
+    {'id': 'conv_total', 'label': 'Toplam dönüşüm (tek kaynak)', 'type': 'number', 'unit': 'adet', 'min': 0, 'showIf': [{'field': 'vp_conv_source', 'in': ['crm', 'ga4']}]},
+    {'id': 'value_total', 'label': 'Toplam dönüşüm değeri (tek kaynak)', 'type': 'number', 'min': 0, 'showIf': [{'field': 'vp_conv_source', 'in': ['crm', 'ga4']}]}]
+_pf['explanation'] = ('Planın her ay gerçekleşen değerlerini tutar: organik tıklama ve dönüşüm, reklam harcaması, dönüşümü ve dönüşüm değeri; plana alınan kanallara göre '
+                      'e-posta, sosyal medya, LinkedIn ve TikTok sütunları, dönüşüm kaynağı CRM ya da GA4 ise toplam dönüşüm ve değer. Yıllık hedeflerle karşılaştırma bu tablodan '
+                      'hesaplanır; aylık kontrol aşamasının JSON\'u (performans) içe aktarılınca dolar.')
+F_RESULTS[0:0] = F_ATTR
+_rs = [x for x in SECTIONS if x['id'] == 'vp_results'][0]
+_rs['guide']['resources'] = _rs['guide']['resources'] + [SRC_GA4ATTR, SRC_GAWIN]
+_rs['guide']['criteria'] = _rs['guide']['criteria'] + ['Dönüşümler tek bir kaynaktan mı sayılıyor; platform raporları toplanıyorsa çift sayım belirtiliyor mu?']
+
+# ---------- 2026-12-14: Aylık Bilinirlik — hedef ve gerçekleşen (kullanıcı isteği) ----------
+_at = [f for f in F_AW_MEASURE if f['id'] == 'vp_aw_track'][0]
+_at['label'] = 'Aylık Bilinirlik: Hedef ve Gerçekleşen'
+_at['en'] = 'Monthly Awareness: Target vs Actual'
+_at['explanation'] = ('Her ayın bilinirlik hedefini ve gerçekleşen değerini yan yana tutar: marka araması, ses payı, tekil erişim ve marka anması için hedef ve gerçekleşen; ortalama sıklık ve doğrudan oturum yalnız gerçekleşen. '
+                      'Kampanya öncesi ay başlangıç değeridir. “Yıllık hedeflerden aylık hedefleri doldur” Yıllık Bilinirlik Hedefleri\'ni başlangıç ayından itibaren aylara doğrusal dağıtır (yalnız boş hedef hücrelerini doldurur); Claude\'un bilinirlik planı aylık hedefleri mevsimsellik ve kampanya dönemlerine göre de verebilir. Aylık kontrol yalnız gerçekleşen değerleri yazar.')
+_at['example'] = '2027-03 — marka araması hedef 4.000 / gerçekleşen 4.200 — ses payı hedef %13 / gerçekleşen %13,5 — erişim hedef 400.000 / gerçekleşen 380.000.'
+_at['rule'] = 'Aylık bilinirlik hedef ve gerçekleşen: {rows}.'
+_at['columns'] = [
+    {'id': 'month', 'label': 'Ay', 'type': 'text', 'placeholder': 'YYYY-AA'},
+    {'id': 'brand_search_t', 'label': 'Marka araması — hedef', 'type': 'number', 'unit': 'adet', 'min': 0},
+    {'id': 'brand_search', 'label': 'Marka araması — gerçekleşen', 'type': 'number', 'unit': 'adet', 'min': 0},
+    {'id': 'sos_t', 'label': 'Ses payı — hedef', 'type': 'number', 'unit': '%', 'min': 0, 'max': 100, 'decimals': 1},
+    {'id': 'sos', 'label': 'Ses payı — gerçekleşen', 'type': 'number', 'unit': '%', 'min': 0, 'max': 100, 'decimals': 1},
+    {'id': 'reach_t', 'label': 'Tekil erişim — hedef', 'type': 'number', 'unit': 'adet', 'min': 0},
+    {'id': 'reach', 'label': 'Tekil erişim — gerçekleşen', 'type': 'number', 'unit': 'adet', 'min': 0},
+    {'id': 'mentions_t', 'label': 'Marka anması — hedef', 'type': 'number', 'unit': 'adet', 'min': 0},
+    {'id': 'mentions', 'label': 'Marka anması — gerçekleşen', 'type': 'number', 'unit': 'adet', 'min': 0},
+    {'id': 'freq', 'label': 'Ortalama sıklık', 'type': 'number', 'min': 0, 'decimals': 1},
+    {'id': 'direct', 'label': 'Doğrudan oturum', 'type': 'number', 'unit': 'adet', 'min': 0},
+    {'id': 'note', 'label': 'Not', 'type': 'text', 'placeholder': 'ör. Lansman ayı; başlangıç değeri'}]
+_at['summaryCols'] = ['brand_search', 'sos', 'reach']
+
 _i = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_geo_budget'][0]
 SECTIONS[_i + 1:_i + 1] = AW_SECTIONS
 
