@@ -1792,6 +1792,72 @@ LP_SECTION = {'id': 'vp_lp', 'name': 'Açılış Sayfaları ve Test Planı', 'en
 _k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_realloc'][0]
 SECTIONS[_k + 1:_k + 1] = [LIFT_SECTION, LP_SECTION]
 
+# ---------- 2026-12-14: müşteri yaşam boyu değeri ve lead karşılama kapasitesi (kullanıcı isteği) ----------
+# Doğrulama (2026-12-14): Google Ads müşteri yaşam döngüsü hedefleri (12080169: yeni müşteri değeri — ek değer + ilk satın alma ≈ yeni
+# müşterinin yaşam boyu getirisi; yalnız değere göre teklif ve satın alma hedefiyle; lead hedefinde “yalnız yeni müşteri” modu),
+# dönüşüm değeri kuralları (10520348), reklam zamanlaması (6372656: hesap saat dilimi, kampanya başına günde en çok 6 zaman aralığı).
+SRC_CLG = R('Google Ads — Müşteri yaşam döngüsü hedefleri', 'https://support.google.com/google-ads/answer/12080169?hl=en',
+            'Yeni müşteri değeri: eklenen değer + tipik ilk satın alma ≈ yeni müşterinin yaşam boyu getirisi; değere göre teklif ve satın alma hedefi gerekir.')
+SRC_CVR = R('Google Ads — Dönüşüm değeri kuralları', 'https://support.google.com/google-ads/answer/10520348?hl=en',
+            'Değer konum, cihaz ve kitleye göre açık artırma anında ayarlanır; hedef ROAS ve dönüşüm değerini en üst düzeye çıkar bunu kullanır.')
+SRC_SCHED = R('Google Ads — Reklam zamanlaması', 'https://support.google.com/google-ads/answer/6372656?hl=en',
+              'Reklamlar yalnız seçilen gün ve saatlerde gösterilir; hesap saat dilimi; kampanya başına günde en çok 6 zaman aralığı.')
+
+_v = _F(F_SCOPE, 'vp_values')
+_ix = [k for k, c in enumerate(_v['cols']) if c['id'] == 'margin'][0]
+_v['cols'][_ix:_ix] = [
+    {'id': 'freq', 'label': 'Yılda satın alma sayısı', 'type': 'number', 'min': 0, 'max': 365, 'decimals': 1},
+    {'id': 'life', 'label': 'Müşteri olarak kalma süresi', 'type': 'number', 'unit': 'yıl', 'min': 0, 'max': 50, 'decimals': 1}]
+_v['mxNote'] = (_v['mxNote'] + ' Yılda satın alma sayısı ilk satışı da içerir (tek satış = 1). Müşteri olarak kalma süresi bilinmiyorsa yıllık elde tutma oranından tahmin edilir: 1 ÷ (1 − oran); %60 elde tutma ≈ 2,5 yıl. '
+               'Bu iki sütun yalnız Değerin Esası “ilk yıl” ya da “yaşam boyu” iken kullanılır.')
+LEADG = [{'field': 'vp_goals', 'in': ['lead', 'quote', 'booking', 'signup']}]
+_k = [k for k, f in enumerate(F_SCOPE) if f['id'] == 'vp_values'][0]
+F_SCOPE[_k + 1:_k + 1] = [
+ M('vp_value_basis', 'Değerin Esası', 'Value Basis', 'select',
+   'Dönüşüm değerinin yalnız ilk satışa mı, ilk yılın satışlarına mı, müşterinin bütün ilişkisine mi dayanacağını belirler. Tekrar satış, abonelik ya da sözleşme yenilemesi varsa ilk satış değeri müşterinin gerçek değerini düşük gösterir; reklam hedefleri gereğinden sıkı çıkar.',
+   'Müşteriler tekrar satın alıyor ya da sözleşme yeniliyorsa.', 'Ortalama sipariş 1.500, yılda 3 sipariş, müşteri 2 yıl kalıyor: ilk satış 1.500 · ilk yıl 4.500 · yaşam boyu 9.000.',
+   'Dönüşüm değerinin esası: {label}.', [ROI, ANAL],
+   [O('first', 'İlk satış', 'Yalnız ilk satış tutarı.', 'Tek seferlik satış ya da tekrar satış verisi yoksa.', 'Tek seferlik proje.',
+      'Değer ve başa baş ROAS yalnız ilk satış tutarıyla hesaplanır.'),
+    O('year1', 'İlk yılın değeri (önerilen, tekrar satış varsa)', 'İlk 12 ayın satışları: tutar × yılda satın alma sayısı.', 'Tekrar satış var ama uzun vadeli veri güvenilir değilse.', 'Yılda 3 sipariş → ilk yıl 4.500.',
+      'Değer ilk 12 ayın satışlarıyla hesaplanır (tutar × yılda satın alma sayısı; kalma süresi 1 yıldan kısaysa onunla oranlanır). Başa baş ROAS reklam panellerine ilk satış değeri gönderildiği varsayımıyla bu değere göre düşürülür; varsayım raporda yazılır.'),
+    O('ltv', 'Yaşam boyu değer', 'Tutar × yılda satın alma sayısı × müşteri olarak kalma süresi.', 'Abonelik, sözleşme yenilemesi ve güvenilir elde tutma verisi varsa.', 'Yaşam boyu 9.000.',
+      'Değer yaşam boyu değerle hesaplanır (tutar × yılda satın alma sayısı × kalma süresi). Başa baş ROAS ilk satış değeri gönderildiği varsayımıyla buna göre düşürülür; geri dönüş süresi uzadığı için nakit akışı ve elde tutma verisinin güncelliği raporda ayrıca belirtilir.')],
+   recommend=[{'field': 'modules_extra', 'map': {'subscription': ['year1'], 'ecommerce': ['year1']}},
+              {'field': 'business_model', 'map': {'b2b': ['year1']}}]),
+ M('vp_lead_cap', 'Lead Karşılama Kapasitesi', 'Lead Handling Capacity', 'matrix',
+   'Satış ekibinin ayda kaç lead, teklif ya da randevu talebini karşılayabileceğini ve ilk dönüş süresi hedefini belirler. Plan bu kapasiteyi aşan hedef koymaz; kapasite aşılırsa aşağıdaki kurallar uygulanır.',
+   'Lead, teklif ya da randevu hedefi varsa.', 'Lead: ayda 200, ilk dönüş 4 saat · teklif: ayda 40, ilk dönüş 1 iş günü (24 saat).',
+   'Lead karşılama kapasitesi: {rows}. Aylık lead hedefi bu kapasiteyi aşmaz.', [ROI, 'poz:satis:08.01/gelir-operasyonlari/lead-yonlendirme-uzmani'],
+   rows=[g for g in GOALS if g['id'] in ('lead', 'quote', 'booking', 'signup')], rowsFrom='vp_goals', rowHead='İş hedefi',
+   cols=[{'id': 'cap', 'label': 'Aylık karşılanabilecek', 'type': 'number', 'unit': 'adet', 'min': 0, 'decimals': 0},
+         {'id': 'sla', 'label': 'İlk dönüş süresi hedefi', 'type': 'number', 'unit': 'saat', 'min': 0, 'max': 720, 'decimals': 0}],
+   mxNote='Kapasite satış ekibinin gerçekten arayıp dönüş yapabileceği sayıdır (kişi sayısı × kişi başı aylık görüşme). İlk dönüş süresi çalışma saatleri içinde sayılır.',
+   gate=GATE + LEADG),
+ M('vp_lead_overflow', 'Kapasite Aşılırsa', 'When Capacity Is Exceeded', 'multiselect',
+   'Gelen lead sayısı kapasiteye yaklaşınca ya da aşınca ne yapılacağını belirler.',
+   'Lead karşılama kapasitesi girildiyse.', 'Lead kampanyalarının bütçesi düşürülür, A öncelikli lead\'ler önce aranır, reklamlar çalışma saatlerinde gösterilir.',
+   'Lead kapasitesi aşılınca: {labels}.', [ROI, PAID, SEM],
+   [O('throttle', 'Lead kampanyalarında bütçeyi düşürme (önerilen)', 'Kapasite dolarken lead kampanyalarının bütçesi azaltılır; marka ve bilinirlik kampanyalarına dokunulmaz.', 'Kapasite sık aşılıyorsa.', 'İki hafta üst üste kapasitenin üstünde → bütçe −%20.',
+      'Aylık lead hedefi kapasiteyle sınırlıdır; gelen lead sayısı iki hafta üst üste kapasitenin üstündeyse lead kampanyalarının bütçesi düşürülür (Bütçe Yeniden Dağıtma Kuralları\'nın onayıyla), marka ve bilinirlik kampanyaları bu kesintinin dışındadır.'),
+    O('prioritize', 'Lead\'leri önceliğe göre sıralama (önerilen)', 'Önce en uygun lead\'ler aranır.', 'Lead puanlaması varsa.', 'A öncelikli lead 1 saat, C öncelikli 2 iş günü.',
+      'Lead\'ler 11. Satış İstihbaratı\'ndaki öncelik puanına ya da CRM lead puanlamasına göre sıralanır; ilk dönüş süresi hedefi önce yüksek öncelikliler için tutulur.'),
+    O('schedule', 'Reklamları çalışma saatlerinde gösterme', 'Kimsenin dönemeyeceği saatlerde lead toplanmaz.', 'Telefon ya da hızlı dönüş önemliyse.', 'Hafta içi 09:00–18:00.',
+      'Lead kampanyalarının reklamları Ortak Bilgiler › Çalışma Saatleri\'ne göre zamanlanır (Google Ads reklam zamanlaması hesap saat dilimine göredir ve kampanya başına günde en çok 6 zaman aralığı alır); telefon araması reklamları yalnız açık saatlerde gösterilir.'),
+    O('qualify', 'Formda nitelendirme sorusu', 'Hizmet bölgesi, bütçe ya da zamanlama sorusu düşük nitelikli lead\'i azaltır.', 'Lead çok ama satışa dönüş düşükse.', '“Ne zaman başlamayı düşünüyorsunuz?” sorusu.',
+      'Lead formuna bir ya da iki nitelendirme sorusu eklenir (hizmet bölgesi, bütçe aralığı, zamanlama); etkisi Açılış Sayfası Test Planı\'nda test edilir.'),
+    O('auto_reply', 'Otomatik ilk yanıt', 'Lead\'e hemen otomatik e-posta ya da mesaj; ardından ekip döner.', 'İlk dönüş süresi uzun olabiliyorsa.', 'Form sonrası “en geç 4 saat içinde arıyoruz” e-postası.',
+      'Her lead\'e form gönderiminden hemen sonra otomatik ilk yanıt gider (yalnız izin verilen kanaldan); yanıtta ekibin döneceği süre yazılır ve ilk gerçek dönüş süresi CRM\'de ölçülür.'),
+    O('quality_value', 'Nitelikli lead\'e göre değer', 'Reklam platformlarına yalnız nitelikli lead ya da satış değeri bildirilir.', 'Lead çok, kalite düşükse.', 'CRM\'de nitelikli işaretlenen lead çevrimdışı dönüşüm olarak gönderilir.',
+      'Reklam platformlarının optimizasyonu ham form yerine nitelikli lead ve satış üzerinden yapılır: CRM\'deki nitelikli lead ve satışlar çevrimdışı dönüşüm olarak gönderilir, lead dönüşümünün değeri niteliğe göre ayarlanır.')],
+   gate=GATE + LEADG,
+   recommend=[{'field': 'vp_goals', 'map': {'lead': ['throttle', 'prioritize'], 'quote': ['throttle', 'prioritize'], 'booking': ['schedule']}}]),
+]
+_sc = [x for x in SECTIONS if x['id'] == 'vp_scope'][0]
+_sc['guide']['resources'] = _sc['guide'].get('resources', []) + [SRC_CLG, SRC_CVR, SRC_SCHED]
+_sc['guide']['criteria'] = _sc['guide']['criteria'] + ['Tekrar satış varsa dönüşüm değeri ilk satışla mı, ilk yılla mı, yaşam boyu değerle mi hesaplanıyor?',
+                                                       'Aylık lead hedefi satış ekibinin karşılayabileceği sayıyı aşıyor mu?']
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,

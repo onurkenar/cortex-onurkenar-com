@@ -41,7 +41,9 @@
     "criteria": [
      "Plan dönemi 8.1'de girildi mi? Menünün bütün çıktıları bu döneme göre haftalara ve aylara bölünür.",
      "Hedef ölçülebilir mi? Lead, satış, randevu gibi bir dönüşüm olayına bağlanmayan hedef plan önceliğini belirleyemez.",
-     "Sayısal hedefler geçmiş veriyle tutarlı mı? Boş bırakılırsa prompt Claude'dan geçmiş veriye dayanan öneri ister, rakam uydurulmaz."
+     "Sayısal hedefler geçmiş veriyle tutarlı mı? Boş bırakılırsa prompt Claude'dan geçmiş veriye dayanan öneri ister, rakam uydurulmaz.",
+     "Tekrar satış varsa dönüşüm değeri ilk satışla mı, ilk yılla mı, yaşam boyu değerle mi hesaplanıyor?",
+     "Aylık lead hedefi satış ekibinin karşılayabileceği sayıyı aşıyor mu?"
     ],
     "pitfalls": [
      "Yıllık planı bir kez yapıp yıl boyunca güncellememek: sıralar, rakipler ve maliyetler değişir.",
@@ -57,6 +59,21 @@
       "title": "Google — Faydalı, güvenilir, insan odaklı içerik",
       "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
       "note": "İçeriği arama motoru için değil kullanıcı için üretme ölçütleri."
+     },
+     {
+      "title": "Google Ads — Müşteri yaşam döngüsü hedefleri",
+      "url": "https://support.google.com/google-ads/answer/12080169?hl=en",
+      "note": "Yeni müşteri değeri: eklenen değer + tipik ilk satın alma ≈ yeni müşterinin yaşam boyu getirisi; değere göre teklif ve satın alma hedefi gerekir."
+     },
+     {
+      "title": "Google Ads — Dönüşüm değeri kuralları",
+      "url": "https://support.google.com/google-ads/answer/10520348?hl=en",
+      "note": "Değer konum, cihaz ve kitleye göre açık artırma anında ayarlanır; hedef ROAS ve dönüşüm değerini en üst düzeye çıkar bunu kullanır."
+     },
+     {
+      "title": "Google Ads — Reklam zamanlaması",
+      "url": "https://support.google.com/google-ads/answer/6372656?hl=en",
+      "note": "Reklamlar yalnız seçilen gün ve saatlerde gösterilir; hesap saat dilimi; kampanya başına günde en çok 6 zaman aralığı."
      }
     ]
    }
@@ -1525,6 +1542,23 @@
       "unit": "%"
      },
      {
+      "id": "freq",
+      "label": "Yılda satın alma sayısı",
+      "type": "number",
+      "min": 0,
+      "max": 365,
+      "decimals": 1
+     },
+     {
+      "id": "life",
+      "label": "Müşteri olarak kalma süresi",
+      "type": "number",
+      "unit": "yıl",
+      "min": 0,
+      "max": 50,
+      "decimals": 1
+     },
+     {
       "id": "margin",
       "label": "Brüt kâr marjı",
       "type": "number",
@@ -1534,7 +1568,277 @@
       "unit": "%"
      }
     ],
-    "mxNote": "Online satışta satışa dönüşme oranı %100 yazılır (sipariş zaten satıştır). Para birimi boşsa TL kabul edilir. Rakamlar işletmenin kendi kayıtlarından gelir; bilinmiyorsa boş bırakın."
+    "mxNote": "Online satışta satışa dönüşme oranı %100 yazılır (sipariş zaten satıştır). Para birimi boşsa TL kabul edilir. Rakamlar işletmenin kendi kayıtlarından gelir; bilinmiyorsa boş bırakın. Yılda satın alma sayısı ilk satışı da içerir (tek satış = 1). Müşteri olarak kalma süresi bilinmiyorsa yıllık elde tutma oranından tahmin edilir: 1 ÷ (1 − oran); %60 elde tutma ≈ 2,5 yıl. Bu iki sütun yalnız Değerin Esası “ilk yıl” ya da “yaşam boyu” iken kullanılır."
+   },
+   {
+    "id": "vp_value_basis",
+    "label": "Değerin Esası",
+    "en": "Value Basis",
+    "type": "select",
+    "explanation": "Dönüşüm değerinin yalnız ilk satışa mı, ilk yılın satışlarına mı, müşterinin bütün ilişkisine mi dayanacağını belirler. Tekrar satış, abonelik ya da sözleşme yenilemesi varsa ilk satış değeri müşterinin gerçek değerini düşük gösterir; reklam hedefleri gereğinden sıkı çıkar.",
+    "scenario": "Müşteriler tekrar satın alıyor ya da sözleşme yeniliyorsa.",
+    "example": "Ortalama sipariş 1.500, yılda 3 sipariş, müşteri 2 yıl kalıyor: ilk satış 1.500 · ilk yıl 4.500 · yaşam boyu 9.000.",
+    "rule": "Dönüşüm değerinin esası: {label}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "first",
+      "label": "İlk satış",
+      "explanation": "Yalnız ilk satış tutarı.",
+      "scenario": "Tek seferlik satış ya da tekrar satış verisi yoksa.",
+      "example": "Tek seferlik proje.",
+      "ruleDetail": "Değer ve başa baş ROAS yalnız ilk satış tutarıyla hesaplanır."
+     },
+     {
+      "value": "year1",
+      "label": "İlk yılın değeri (önerilen, tekrar satış varsa)",
+      "explanation": "İlk 12 ayın satışları: tutar × yılda satın alma sayısı.",
+      "scenario": "Tekrar satış var ama uzun vadeli veri güvenilir değilse.",
+      "example": "Yılda 3 sipariş → ilk yıl 4.500.",
+      "ruleDetail": "Değer ilk 12 ayın satışlarıyla hesaplanır (tutar × yılda satın alma sayısı; kalma süresi 1 yıldan kısaysa onunla oranlanır). Başa baş ROAS reklam panellerine ilk satış değeri gönderildiği varsayımıyla bu değere göre düşürülür; varsayım raporda yazılır."
+     },
+     {
+      "value": "ltv",
+      "label": "Yaşam boyu değer",
+      "explanation": "Tutar × yılda satın alma sayısı × müşteri olarak kalma süresi.",
+      "scenario": "Abonelik, sözleşme yenilemesi ve güvenilir elde tutma verisi varsa.",
+      "example": "Yaşam boyu 9.000.",
+      "ruleDetail": "Değer yaşam boyu değerle hesaplanır (tutar × yılda satın alma sayısı × kalma süresi). Başa baş ROAS ilk satış değeri gönderildiği varsayımıyla buna göre düşürülür; geri dönüş süresi uzadığı için nakit akışı ve elde tutma verisinin güncelliği raporda ayrıca belirtilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "modules_extra",
+      "map": {
+       "subscription": [
+        "year1"
+       ],
+       "ecommerce": [
+        "year1"
+       ]
+      }
+     },
+     {
+      "field": "business_model",
+      "map": {
+       "b2b": [
+        "year1"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_lead_cap",
+    "label": "Lead Karşılama Kapasitesi",
+    "en": "Lead Handling Capacity",
+    "type": "matrix",
+    "explanation": "Satış ekibinin ayda kaç lead, teklif ya da randevu talebini karşılayabileceğini ve ilk dönüş süresi hedefini belirler. Plan bu kapasiteyi aşan hedef koymaz; kapasite aşılırsa aşağıdaki kurallar uygulanır.",
+    "scenario": "Lead, teklif ya da randevu hedefi varsa.",
+    "example": "Lead: ayda 200, ilk dönüş 4 saat · teklif: ayda 40, ilk dönüş 1 iş günü (24 saat).",
+    "rule": "Lead karşılama kapasitesi: {rows}. Aylık lead hedefi bu kapasiteyi aşmaz.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:satis:08.01/gelir-operasyonlari/lead-yonlendirme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_goals",
+      "in": [
+       "lead",
+       "quote",
+       "booking",
+       "signup"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "lead",
+      "label": "Lead / iletişim talebi"
+     },
+     {
+      "id": "quote",
+      "label": "Teklif talebi"
+     },
+     {
+      "id": "booking",
+      "label": "Randevu / rezervasyon"
+     },
+     {
+      "id": "signup",
+      "label": "Kayıt / üyelik"
+     }
+    ],
+    "rowsFrom": "vp_goals",
+    "rowHead": "İş hedefi",
+    "cols": [
+     {
+      "id": "cap",
+      "label": "Aylık karşılanabilecek",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "decimals": 0
+     },
+     {
+      "id": "sla",
+      "label": "İlk dönüş süresi hedefi",
+      "type": "number",
+      "unit": "saat",
+      "min": 0,
+      "max": 720,
+      "decimals": 0
+     }
+    ],
+    "mxNote": "Kapasite satış ekibinin gerçekten arayıp dönüş yapabileceği sayıdır (kişi sayısı × kişi başı aylık görüşme). İlk dönüş süresi çalışma saatleri içinde sayılır."
+   },
+   {
+    "id": "vp_lead_overflow",
+    "label": "Kapasite Aşılırsa",
+    "en": "When Capacity Is Exceeded",
+    "type": "multiselect",
+    "explanation": "Gelen lead sayısı kapasiteye yaklaşınca ya da aşınca ne yapılacağını belirler.",
+    "scenario": "Lead karşılama kapasitesi girildiyse.",
+    "example": "Lead kampanyalarının bütçesi düşürülür, A öncelikli lead'ler önce aranır, reklamlar çalışma saatlerinde gösterilir.",
+    "rule": "Lead kapasitesi aşılınca: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_goals",
+      "in": [
+       "lead",
+       "quote",
+       "booking",
+       "signup"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "throttle",
+      "label": "Lead kampanyalarında bütçeyi düşürme (önerilen)",
+      "explanation": "Kapasite dolarken lead kampanyalarının bütçesi azaltılır; marka ve bilinirlik kampanyalarına dokunulmaz.",
+      "scenario": "Kapasite sık aşılıyorsa.",
+      "example": "İki hafta üst üste kapasitenin üstünde → bütçe −%20.",
+      "ruleDetail": "Aylık lead hedefi kapasiteyle sınırlıdır; gelen lead sayısı iki hafta üst üste kapasitenin üstündeyse lead kampanyalarının bütçesi düşürülür (Bütçe Yeniden Dağıtma Kuralları'nın onayıyla), marka ve bilinirlik kampanyaları bu kesintinin dışındadır."
+     },
+     {
+      "value": "prioritize",
+      "label": "Lead'leri önceliğe göre sıralama (önerilen)",
+      "explanation": "Önce en uygun lead'ler aranır.",
+      "scenario": "Lead puanlaması varsa.",
+      "example": "A öncelikli lead 1 saat, C öncelikli 2 iş günü.",
+      "ruleDetail": "Lead'ler 11. Satış İstihbaratı'ndaki öncelik puanına ya da CRM lead puanlamasına göre sıralanır; ilk dönüş süresi hedefi önce yüksek öncelikliler için tutulur."
+     },
+     {
+      "value": "schedule",
+      "label": "Reklamları çalışma saatlerinde gösterme",
+      "explanation": "Kimsenin dönemeyeceği saatlerde lead toplanmaz.",
+      "scenario": "Telefon ya da hızlı dönüş önemliyse.",
+      "example": "Hafta içi 09:00–18:00.",
+      "ruleDetail": "Lead kampanyalarının reklamları Ortak Bilgiler › Çalışma Saatleri'ne göre zamanlanır (Google Ads reklam zamanlaması hesap saat dilimine göredir ve kampanya başına günde en çok 6 zaman aralığı alır); telefon araması reklamları yalnız açık saatlerde gösterilir."
+     },
+     {
+      "value": "qualify",
+      "label": "Formda nitelendirme sorusu",
+      "explanation": "Hizmet bölgesi, bütçe ya da zamanlama sorusu düşük nitelikli lead'i azaltır.",
+      "scenario": "Lead çok ama satışa dönüş düşükse.",
+      "example": "“Ne zaman başlamayı düşünüyorsunuz?” sorusu.",
+      "ruleDetail": "Lead formuna bir ya da iki nitelendirme sorusu eklenir (hizmet bölgesi, bütçe aralığı, zamanlama); etkisi Açılış Sayfası Test Planı'nda test edilir."
+     },
+     {
+      "value": "auto_reply",
+      "label": "Otomatik ilk yanıt",
+      "explanation": "Lead'e hemen otomatik e-posta ya da mesaj; ardından ekip döner.",
+      "scenario": "İlk dönüş süresi uzun olabiliyorsa.",
+      "example": "Form sonrası “en geç 4 saat içinde arıyoruz” e-postası.",
+      "ruleDetail": "Her lead'e form gönderiminden hemen sonra otomatik ilk yanıt gider (yalnız izin verilen kanaldan); yanıtta ekibin döneceği süre yazılır ve ilk gerçek dönüş süresi CRM'de ölçülür."
+     },
+     {
+      "value": "quality_value",
+      "label": "Nitelikli lead'e göre değer",
+      "explanation": "Reklam platformlarına yalnız nitelikli lead ya da satış değeri bildirilir.",
+      "scenario": "Lead çok, kalite düşükse.",
+      "example": "CRM'de nitelikli işaretlenen lead çevrimdışı dönüşüm olarak gönderilir.",
+      "ruleDetail": "Reklam platformlarının optimizasyonu ham form yerine nitelikli lead ve satış üzerinden yapılır: CRM'deki nitelikli lead ve satışlar çevrimdışı dönüşüm olarak gönderilir, lead dönüşümünün değeri niteliğe göre ayarlanır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_goals",
+      "map": {
+       "lead": [
+        "throttle",
+        "prioritize"
+       ],
+       "quote": [
+        "throttle",
+        "prioritize"
+       ],
+       "booking": [
+        "schedule"
+       ]
+      }
+     }
+    ]
    },
    {
     "id": "vp_budget_split",

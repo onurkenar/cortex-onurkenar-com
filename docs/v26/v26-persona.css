@@ -1,0 +1,23 @@
+/* Persona kartları (2026-12-14). Kart içi ızgara alan genişliğine göre (container query): ≥ 720 px iki sütun, daha dar tek sütun.
+   Kaynak docs/v26/v26-persona.css → docs/v26/persona_ekle.py */
+.perBox{container-type:inline-size;display:grid;gap:12px;max-width:1100px}
+.perGen,.perCell{display:grid;gap:4px;min-width:0}
+.perL{font-size:12px;font-weight:700;color:#6b727c;padding-left:2px}
+.perBox .control{max-width:none;min-width:0;width:100%;box-sizing:border-box}
+.perBox textarea.control{min-height:64px;resize:vertical}
+.perList{display:grid;gap:12px}
+.perCard{border:1px solid #e3e6ea;border-radius:12px;padding:12px 14px 14px;display:grid;gap:10px;background:#fafbfc}
+.perTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.perNo{font-size:14px}
+.perGrid{display:grid;grid-template-columns:1fr;gap:10px}
+.perDel{padding:6px 12px;border:1px solid #dde0e4;border-radius:10px;background:#fff;color:#6b727c;font-size:13px;font-weight:600;cursor:pointer}
+.perDel:hover,.perDel:focus-visible{border-color:#d93025;color:#d93025}
+.perAddBtn{justify-self:start;padding:8px 14px;border:1px dashed #9aa3ad;border-radius:10px;background:transparent;color:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.perAddBtn:hover,.perAddBtn:focus-visible{border-color:#1f6feb;color:#1f6feb}
+@container (min-width:720px){.perGrid{grid-template-columns:1fr 1fr}.perC-ad{grid-column:1/-1}.perC-ad input{max-width:420px}}
+[data-theme="dark"] .perL{color:var(--muted)}
+[data-theme="dark"] .perCard{background:var(--surface);border-color:var(--border)}
+[data-theme="dark"] .perDel{background:var(--surface);border-color:var(--border);color:var(--muted)}
+[data-theme="dark"] .perDel:hover,[data-theme="dark"] .perDel:focus-visible{border-color:#f28b82;color:#f28b82}
+[data-theme="dark"] .perAddBtn{border-color:var(--border)}
+[data-theme="dark"] .perAddBtn:hover,[data-theme="dark"] .perAddBtn:focus-visible{border-color:#8ab4f8;color:#8ab4f8}
