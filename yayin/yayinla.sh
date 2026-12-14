@@ -10,7 +10,10 @@ LIMIT=26214400  # Cloudflare statik dosya sınırı: 25 MiB
 # tarayıcı açılışta açar (sikistir.py). Kaynak dosya değişmez; sınır yalnız yayın kopyasına uygulanır.
 PREV_ETAG=$(sed -n 's/.*"\([0-9a-f]*\)".*/\1/p' src/etag.js 2>/dev/null || true)
 # 2026-12-01: sürüm vXX.YY — kaynak içeriği son yayından beri değiştiyse YY bir artar (surum.py, kayıt surum.json).
+PREV_V=$(python3 -I -c 'import json;print(json.load(open("surum.json",encoding="utf-8"))["surum"])' 2>/dev/null || true)
 python3 -I surum.py "$SRC" surum.json
+# 2026-12-14: sürüm değiştiyse yenilikler.json'a kayıt (notlar git commit başlıklarından; elle: YENILIKLER="a | b").
+python3 -I yenilikler.py ekle surum.json yenilikler.json "$PREV_V"
 python3 -I sikistir.py "$SRC" public/index.html.tmp
 # 2026-12-01: üst şeritteki "Son güncelleme" — kaynak dosyanın değişme zamanı (epoch sn) <meta name="cortex-build">'e yazılır.
 # Şimdiki zaman değil: içerik değişmediyse ETag de değişmez (IndexNow gereksiz bildirim göndermez).
@@ -33,9 +36,11 @@ mv public/index.html.tmp public/index.html
 python3 -I -c '
 import json,os,sys
 v=json.load(open("surum.json",encoding="utf-8"))["surum"]
-json.dump({"v":v,"build":int(os.path.getmtime(sys.argv[1]))},open("public/cortex-surum.json","w",encoding="utf-8"))
+# 2026-12-14: son 30 sürümün yenilikleri — güncelleme penceresi açık sürümden yenilerini listeler.
+y=[{"v":e["v"],"tarih":e["tarih"],"notlar":e["notlar"]} for e in (json.load(open("yenilikler.json",encoding="utf-8")) if os.path.exists("yenilikler.json") else [])[:30]]
+json.dump({"v":v,"build":int(os.path.getmtime(sys.argv[1])),"yenilikler":y},open("public/cortex-surum.json","w",encoding="utf-8"),ensure_ascii=False)
 ' "$SRC"
-echo "cortex-surum.json: $(cat public/cortex-surum.json)"
+echo "cortex-surum.json: $(wc -c < public/cortex-surum.json | tr -d ' ') bayt"
 echo "index.html: $SIZE bayt (sınırın %$((SIZE * 100 / LIMIT))'i; kaynak $(wc -c < "$SRC" | tr -d ' ') bayt)"
 node -e '
 const fs=require("fs"),z=require("zlib"),c=require("crypto");

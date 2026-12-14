@@ -52,6 +52,22 @@
   if(e.key==="Escape"){e.preventDefault();e.stopPropagation();box.querySelector(".updLater").click();return}
   if(e.key==="Tab"){var bs=[].slice.call(box.querySelectorAll("button:not([disabled])"));if(!bs.length)return;var i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}
  }
+ /* Yenilikler (2026-12-14, kullanıcı isteği: "güncelleme ile birlikte gelen yenilikleri de bu ekranda göster"):
+    cortex-surum.json'daki "yenilikler" (yayinla.sh, yayin/yenilikler.json'dan son 30 sürüm) — açık sürümden yeni,
+    canlıdan eski ya da eşit sürümler, en yenisi üstte. Açık sürüm bilinmiyorsa yalnız canlı sürüm. */
+ function news(r){
+  var L=Array.isArray(r.yenilikler)?r.yenilikler.filter(function(e){
+   return e&&e.v&&Array.isArray(e.notlar)&&e.notlar.length&&(!r.v||cmp(e.v,r.v)<=0)&&(ownV?cmp(e.v,ownV)>0:cmp(e.v,r.v||e.v)===0);
+  }).sort(function(a,b){return cmp(b.v,a.v)}):[];
+  if(!L.length)return "";
+  var older=ownV&&r.yenilikler.length&&cmp(r.yenilikler[r.yenilikler.length-1].v,ownV)>0&&!r.yenilikler.some(function(e){return cmp(e.v,ownV)===0});
+  function td(t){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t||"");return m?m[3]+"."+m[2]+"."+m[1]:""}
+  return '<div class="updNews" tabindex="0" aria-label="Bu güncellemeyle gelen yenilikler"><h3>Yenilikler</h3>'+
+   L.map(function(e){
+    return '<div class="updVer">'+(L.length>1||td(e.tarih)?'<div class="updVh"><b>'+E(fv(e.v))+'</b>'+(td(e.tarih)?'<span>'+E(td(e.tarih))+'</span>':'')+'</div>':'')+
+     '<ul>'+e.notlar.slice(0,12).map(function(n){return '<li>'+E(n)+'</li>'}).join("")+'</ul></div>';
+   }).join("")+(older?'<p class="updOlder">Daha eski güncellemeler de var.</p>':'')+'</div>';
+ }
  function show(r,id){
   if(dismissed(id)||box)return;
   prevFocus=document.activeElement;
@@ -61,6 +77,7 @@
    '<div class="updIco" aria-hidden="true">↻</div>'+
    '<h2 id="updT">Cortex\'in yeni sürümü yayında'+(r.v?" ("+E(fv(r.v))+")":"")+'</h2>'+
    '<p id="updD">Şu an eski bir sürüm'+(ownV?" ("+E(fv(ownV))+")":"")+' açık. Güncel sürüme geçmek için sayfayı yenileyin. Seçimleriniz kaybolmaz.</p>'+
+   news(r)+
    '<div class="updKeys"><div>'+keys[0]+'</div><div>'+keys[1]+'</div></div>'+
    '<div class="updActs"><button type="button" class="updLater" data-v26="view">Sonra</button><button type="button" class="updNow" data-v26="view">Şimdi yenile</button></div></div>';
   document.body.appendChild(box);
