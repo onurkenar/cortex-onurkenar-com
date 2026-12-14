@@ -6,6 +6,7 @@
  "afterSub": "linkedin",
  "order": [
   "vp_scope",
+  "vp_products",
   "vp_data",
   "vp_intent",
   "vp_kw",
@@ -48,7 +49,8 @@
     ],
     "pitfalls": [
      "Yıllık planı bir kez yapıp yıl boyunca güncellememek: sıralar, rakipler ve maliyetler değişir.",
-     "Reklam bütçesini her aya eşit bölüp talebin yoğun olduğu aylarda bütçesiz kalmak."
+     "Reklam bütçesini her aya eşit bölüp talebin yoğun olduğu aylarda bütçesiz kalmak.",
+     "Yüksek enflasyonda TL bütçeyi yıl boyu sabit tutup ikinci yarıdaki düşük sonucu kampanyaya bağlamak."
     ],
     "resources": [
      {
@@ -75,6 +77,42 @@
       "title": "Google Ads — Reklam zamanlaması",
       "url": "https://support.google.com/google-ads/answer/6372656?hl=en",
       "note": "Reklamlar yalnız seçilen gün ve saatlerde gösterilir; hesap saat dilimi; kampanya başına günde en çok 6 zaman aralığı."
+     },
+     {
+      "title": "TÜİK — Tüketici Fiyat Endeksi",
+      "url": "https://www.tuik.gov.tr/",
+      "note": "Aylık TÜFE bülteni her ayın 3'ünde 10:00'da yayımlanır (hafta sonuysa sonraki iş günü); 2026'dan beri 2025=100."
+     },
+     {
+      "title": "TCMB — Piyasa Katılımcıları Anketi",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES",
+      "note": "Yıl sonu, 12 ay ve 24 ay sonrası TÜFE beklentileri; plan varsayımının dayanağı olarak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_products",
+   "name": "Ürün ve Hizmet Öncelikleri",
+   "en": "Product & Service Priorities",
+   "icon": "★",
+   "desc": "Planın hangi ürün ve hizmetleri öne çıkaracağı: öncelik, marj, kapasite ve sezon; fırsatlara, içeriğe ve bütçeye yansıması",
+   "guide": {
+    "purpose": "Kelime ve kanal bazlı plan, bütçeyi en çok aranan ürüne yönlendirir; bu ürün en kârlı ya da teslim edilebilir olan olmayabilir. Ürün önceliği, kâr marjı ve kapasite planın neyi satmaya çalıştığını belirler.",
+    "criteria": [
+     "A öncelikli ürünler ve marjları belli mi?",
+     "Kapasitesi dolu ürüne reklam harcanıyor mu?",
+     "Fırsatlar ürünlere bağlanıyor mu?"
+    ],
+    "pitfalls": [
+     "En çok aranan ürünü en öncelikli saymak.",
+     "Marjı düşük ürüne yüksek marjlı ürünle aynı ROAS hedefini vermek."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Dönüşüm değeri kuralları",
+      "url": "https://support.google.com/google-ads/answer/10520348?hl=en",
+      "note": "Değer konum, cihaz ve kitleye göre açık artırma anında ayarlanır; hedef ROAS ve dönüşüm değerini en üst düzeye çıkar bunu kullanır."
      }
     ]
    }
@@ -1916,6 +1954,255 @@
       "scenario": "Talebi yıl boyu sabit işler.",
       "example": "Her ay aynı tutar.",
       "ruleDetail": "Aylık reklam bütçesi her ay aynıdır; plan bütçeyi yalnız kampanyalar arasında böler."
+     }
+    ]
+   },
+   {
+    "id": "vp_infl_mode",
+    "label": "Enflasyon Ayarlaması",
+    "en": "Inflation Adjustment",
+    "type": "select",
+    "explanation": "Yıl içinde fiyatlar ve reklam maliyetleri arttıkça TL bütçenin nasıl ayarlanacağını belirler. Sabit TL bütçe yüksek enflasyonda yılın ikinci yarısında daha az tıklama ve gösterim getirir.",
+    "scenario": "Plan dönemi boyunca maliyetlerin artması bekleniyorsa.",
+    "example": "Beklenen yıllık %25 ile ocak 40.000 TL, aralık ~47.700 TL.",
+    "rule": "Reklam bütçesinin enflasyon ayarlaması: {label}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "planned",
+      "label": "Beklenen orana göre aylık artış (önerilen)",
+      "explanation": "Aylık bütçe beklenen yıllık orana göre ay ay artırılır.",
+      "scenario": "Enflasyon yüksek ve öngörülebilirse.",
+      "example": "Ay i bütçesi = ilk ay × (1 + oran)^(i/12).",
+      "ruleDetail": "Pazarlama'daki aylık bütçeler plan döneminin ilk ayının tutarıdır; sonraki aylar Beklenen Yıllık Maliyet Artışı'na göre (1 + oran)^(ay / 12) ile artırılır ve yıllık toplam buna göre hesaplanır. Varsayım planda yazılır."
+     },
+     {
+      "value": "quarterly",
+      "label": "Çeyreklik TÜFE güncellemesi",
+      "explanation": "Her çeyrek başında bütçe son çeyreğin gerçekleşen TÜFE'siyle güncellenir.",
+      "scenario": "Önceden oran varsaymak istenmiyorsa.",
+      "example": "Nisan başında son üç ayın TÜFE artışı kadar.",
+      "ruleDetail": "Bütçe her çeyrek başında son çeyreğin gerçekleşen TÜFE artışı (TÜİK) kadar güncellenir; güncelleme Plan Sürümleri'ne yazılır."
+     },
+     {
+      "value": "fx",
+      "label": "Döviz cinsinden planlama",
+      "explanation": "Bütçe döviz olarak planlanır, TL karşılığı aylık kurla.",
+      "scenario": "Bütçe döviz bazlı onaylanıyorsa ya da harcamanın çoğu dövizliyse.",
+      "example": "Ayda 1.000 USD, TL o ayın kuruyla.",
+      "ruleDetail": "Reklam bütçesi Planlama Kuru'yla döviz cinsinden planlanır; her ayın TL bütçesi o ayın kuruyla hesaplanır ve kur sapması raporlanır."
+     },
+     {
+      "value": "none",
+      "label": "Ayarlama yok",
+      "explanation": "TL bütçe yıl boyu sabit.",
+      "scenario": "Plan dönemi kısa ya da enflasyon düşükse.",
+      "example": "Her ay 40.000 TL.",
+      "ruleDetail": "Aylık TL bütçe yıl boyu sabittir; maliyet artışı nedeniyle düşen tıklama ve gösterim aylık kontrolde ayrıca belirtilir."
+     }
+    ]
+   },
+   {
+    "id": "vp_infl_rate",
+    "label": "Beklenen Yıllık Maliyet Artışı",
+    "en": "Expected Annual Cost Increase",
+    "type": "number",
+    "explanation": "Plan döneminde beklenen yıllık fiyat / maliyet artışı. Kaynak olarak TCMB Piyasa Katılımcıları Anketi'ndeki 12 ay sonrası TÜFE beklentisi ya da geçmiş 16 ayda ölçülen tıklama başı maliyet artışı kullanılabilir; oran sizin varsayımınızdır.",
+    "scenario": "Beklenen orana göre artış seçildiyse.",
+    "example": "%25.",
+    "rule": "Plan döneminde beklenen yıllık maliyet artışı {value}; aylık bütçe ve maliyet tahminleri bu varsayımla hesaplanır.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/talep-tahminleme-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_infl_mode",
+      "in": [
+       "planned"
+      ]
+     }
+    ],
+    "unit": "%",
+    "min": 0,
+    "max": 500,
+    "decimals": 1
+   },
+   {
+    "id": "vp_fx_rate",
+    "label": "Planlama Kuru",
+    "en": "Planning Exchange Rate",
+    "type": "number",
+    "explanation": "Döviz cinsinden planlamada ya da dövizle faturalanan reklam hesabı ve araçlarda kullanılacak varsayılan kur (1 birim döviz = ? TL).",
+    "scenario": "Bütçe dövizle planlanıyor ya da dövizli harcama varsa.",
+    "example": "1 USD = 45 TL.",
+    "rule": "Planlama kuru: 1 birim döviz = {value} TL; gerçek kur bu varsayımdan saparsa aylık kontrolde TL karşılığı ve sapma raporlanır.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_infl_mode",
+      "in": [
+       "fx"
+      ]
+     }
+    ],
+    "min": 0,
+    "decimals": 2
+   },
+   {
+    "id": "vp_infl_rules",
+    "label": "Enflasyon ve Kur Kuralları",
+    "en": "Inflation & FX Rules",
+    "type": "multiselect",
+    "explanation": "Enflasyon ve kurun hedeflere ve raporlamaya nasıl yansıyacağını belirler.",
+    "scenario": "Enflasyon ayarlaması seçildiyse.",
+    "example": "Değer hedefleri reel, TBM artışı geçmiş veriden ölçülür, aylık kontrolde gerçek TÜFE ile sapma.",
+    "rule": "Enflasyon ve kur: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_infl_mode",
+      "in": [
+       "planned",
+       "quarterly",
+       "fx"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "real_targets",
+      "label": "Değer hedefleri reel izlenir (önerilen)",
+      "explanation": "TL dönüşüm değeri hedefi enflasyondan arındırılarak da raporlanır.",
+      "scenario": "Değer ya da gelir hedefi varsa.",
+      "example": "Nominal +%30, reel +%2.",
+      "ruleDetail": "TL cinsinden değer ve gelir hedefleri hem nominal hem TÜFE ile arındırılmış (reel) olarak raporlanır; dönüşüm adedi ve ROAS hedefleri enflasyondan etkilenmez."
+     },
+     {
+      "value": "cpc_trend",
+      "label": "Tıklama başı maliyet artışı ölçülür (önerilen)",
+      "explanation": "Geçmiş 16 ayın aylık TBM değişimi plan varsayımına girer.",
+      "scenario": "Reklam geçmişi varsa.",
+      "example": "Arama TBM yıllık +%38.",
+      "ruleDetail": "Geçmiş 16 ayın kanal bazında tıklama başı maliyet artışı ölçülür; genel enflasyondan hızlı artıyorsa senaryolar ve dönüşüm tahminleri bu artışla hesaplanır."
+     },
+     {
+      "value": "fx_billing",
+      "label": "Dövizli harcamalar ayrı izlenir",
+      "explanation": "Dövizle faturalanan reklam hesapları, araç abonelikleri.",
+      "scenario": "Dövizli fatura varsa.",
+      "example": "SEO aracı aboneliği USD.",
+      "ruleDetail": "Dövizle faturalanan reklam hesapları ve araç abonelikleri ayrı listelenir; TL bütçesi Planlama Kuru'yla hesaplanır, kur sapması aylık kontrolde raporlanır."
+     },
+     {
+      "value": "price_update",
+      "label": "Ürün fiyat güncellemeleri dönüşüm değerine yansır",
+      "explanation": "Fiyat artınca Dönüşüm Değeri güncellenir.",
+      "scenario": "Satış fiyatları yıl içinde değişiyorsa.",
+      "example": "Nisan fiyat artışı → ortalama sipariş 1.500 → 1.800.",
+      "ruleDetail": "Satış fiyatları değiştiğinde Dönüşüm Değeri'ndeki ortalama tutar güncellenir; başa baş ROAS ve hedefler yeni değerle hesaplanır."
+     },
+     {
+      "value": "monthly_check",
+      "label": "Aylık kontrolde gerçek TÜFE ve kur",
+      "explanation": "Varsayım gerçekleşenle karşılaştırılır.",
+      "scenario": "Her ayarlama türünde.",
+      "example": "Varsayım %25, gerçekleşen yıllık %30 → bütçe güncellemesi önerisi.",
+      "ruleDetail": "Aylık kontrolde son TÜFE (TÜİK, her ayın 3'ünde yayımlanır) ve kur gerçekleşmesi plan varsayımıyla karşılaştırılır; sapma büyükse bütçe ya da hedef güncellemesi önerilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_infl_mode",
+      "map": {
+       "planned": [
+        "real_targets",
+        "cpc_trend",
+        "monthly_check"
+       ],
+       "quarterly": [
+        "real_targets",
+        "monthly_check"
+       ],
+       "fx": [
+        "fx_billing",
+        "monthly_check"
+       ]
+      }
      }
     ]
    },
@@ -8948,6 +9235,217 @@
      "status"
     ],
     "addLabel": "Sürüm ekle"
+   }
+  ],
+  "vp_products": [
+   {
+    "id": "vp_prod_list",
+    "label": "Ürün / Hizmet Öncelikleri",
+    "en": "Product / Service Priorities",
+    "type": "records",
+    "explanation": "Planın hangi ürün ve hizmetleri öne çıkaracağı: öncelik, brüt kâr marjı, kapasite ve sezon. “Ürün / Hizmet Listesi'nden doldur” düğmesi 1. Ortak Bilgiler'deki listeyi satırlara çevirir; önceliği ve marjı siz girersiniz.",
+    "scenario": "Birden çok ürün ya da hizmet varsa.",
+    "example": "Hizmet A — A — marj %45 — kapasite açık — sezon mart–haziran · Hizmet B — C — marj %15 — kapasite dolu.",
+    "rule": "Ürün / hizmet öncelikleri: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:product_solution_marketing/urun-pazarlamasi-muduru/urun-pazarlama-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "name",
+      "label": "Ürün / hizmet",
+      "type": "text",
+      "placeholder": "ör. Hizmet A"
+     },
+     {
+      "id": "priority",
+      "label": "Öncelik",
+      "type": "select",
+      "options": [
+       {
+        "value": "A",
+        "label": "A — öncelikli"
+       },
+       {
+        "value": "B",
+        "label": "B — orta"
+       },
+       {
+        "value": "C",
+        "label": "C — düşük"
+       }
+      ]
+     },
+     {
+      "id": "margin",
+      "label": "Brüt kâr marjı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 1
+     },
+     {
+      "id": "capacity",
+      "label": "Kapasite",
+      "type": "select",
+      "options": [
+       {
+        "value": "open",
+        "label": "Açık"
+       },
+       {
+        "value": "limited",
+        "label": "Sınırlı"
+       },
+       {
+        "value": "full",
+        "label": "Dolu"
+       }
+      ]
+     },
+     {
+      "id": "season",
+      "label": "Sezon",
+      "type": "text",
+      "placeholder": "ör. mart–haziran"
+     },
+     {
+      "id": "note",
+      "label": "Not",
+      "type": "text",
+      "placeholder": "ör. Yeni lansman, stratejik"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "priority",
+     "margin",
+     "capacity"
+    ],
+    "addLabel": "Ürün / hizmet ekle"
+   },
+   {
+    "id": "vp_prod_rules",
+    "label": "Önceliğin Plana Yansıması",
+    "en": "How Priorities Shape the Plan",
+    "type": "multiselect",
+    "explanation": "Ürün / hizmet önceliğinin fırsatlara, içeriğe ve bütçeye nasıl yansıyacağını belirler.",
+    "scenario": "Ürün / hizmet öncelikleri girildiyse.",
+    "example": "A ürünlerinin fırsatları önce, bütçenin çoğu A'ya, kapasitesi dolu ürünün reklamı durur, sezon dışında azaltılır.",
+    "rule": "Ürün / hizmet öncelikleri plana şöyle yansır: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "score",
+      "label": "Fırsatlar ürüne göre etiketlenir ve ağırlıklandırılır (önerilen)",
+      "explanation": "Her fırsat bir ürün / hizmete bağlanır; puan önceliğe göre ağırlıklanır.",
+      "scenario": "Her planda.",
+      "example": "A ürününün fırsatı aynı puanda önce.",
+      "ruleDetail": "firsatlar.json'da her fırsat ilgili ürün / hizmetle etiketlenir (urun); fırsat puanı önceliğe göre ağırlıklandırılır (A > B > C) ve C öncelikli ürünün fırsatı yalnız puanı yüksekse plana girer."
+     },
+     {
+      "value": "budget",
+      "label": "Reklam bütçesi önceliğe göre (önerilen)",
+      "explanation": "Bütçenin büyük kısmı A ürünlerine.",
+      "scenario": "Reklam varsa.",
+      "example": "A %60, B %30, C %10.",
+      "ruleDetail": "Reklam bütçesi ürün önceliğine göre dağıtılır: önce A, sonra B; C öncelikli ürünler yalnız ROAS hedefini tutturuyorsa reklam alır. Dağılım reklam planında ürün bazında tablo olarak yazılır."
+     },
+     {
+      "value": "content",
+      "label": "İçerik takvimi önceliğe göre",
+      "explanation": "Rehber ve vaka içerikleri önce A ürünleri için.",
+      "scenario": "İçerik planlanıyorsa.",
+      "example": "Her ay en az iki A ürünü içeriği.",
+      "ruleDetail": "İçerik takviminde A öncelikli ürünlerin konuları önce ve daha sık planlanır; C ürünleri yalnız arama talebi yüksekse yer alır."
+     },
+     {
+      "value": "capacity",
+      "label": "Kapasitesi dolu ürünün reklamı durur (önerilen)",
+      "explanation": "Teslim edilemeyecek ürüne talep toplanmaz.",
+      "scenario": "Kapasite sınırlı ürün varsa.",
+      "example": "Kapasite dolu → reklam durur, içerik devam eder.",
+      "ruleDetail": "Kapasitesi “dolu” ürünün reklamı durdurulur, “sınırlı” ürünün bütçesi azaltılır; organik içerik devam eder ve kapasite açılınca reklam yeniden başlar."
+     },
+     {
+      "value": "season",
+      "label": "Sezon dışında azaltma",
+      "explanation": "Ürünün sezonu dışında bütçe ve içerik azalır.",
+      "scenario": "Sezonluk ürün varsa.",
+      "example": "Mart–haziran dışında %30 bütçe.",
+      "ruleDetail": "Sezonu yazılı ürünün reklam bütçesi ve içerik sıklığı sezon dışında azaltılır; sezondan 6–8 hafta önce içerik yayına alınır (Mevsimsellik kararıyla)."
+     },
+     {
+      "value": "margin",
+      "label": "Ürün bazında başa baş ROAS",
+      "explanation": "Marjı düşük ürünün ROAS hedefi daha yüksek.",
+      "scenario": "Marjları farklı ürünler varsa.",
+      "example": "Marj %15 → başa baş ROAS 6,7.",
+      "ruleDetail": "Her ürünün başa baş ROAS'ı kendi brüt kâr marjından hesaplanır (1 ÷ marj); ürün kampanyalarının hedefi bunun altına inmez."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "google_ads": [
+        "score",
+        "budget",
+        "capacity"
+       ],
+       "meta_ads": [
+        "score",
+        "budget",
+        "capacity"
+       ],
+       "blog": [
+        "score",
+        "content"
+       ]
+      }
+     }
+    ]
    }
   ]
  }

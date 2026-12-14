@@ -1955,6 +1955,102 @@ GOV_SECTION = {'id': 'vp_governance', 'name': 'Plan Onayı ve Değişiklik Kayd�
 _k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_results'][0]
 SECTIONS.insert(_k + 1, GOV_SECTION)
 
+# ---------- 2026-12-14: ürün / hizmet öncelikleri ve enflasyon / kur ayarlaması (kullanıcı isteği) ----------
+# Doğrulama (2026-12-14): TÜİK TÜFE haber bülteni her ayın 3'ünde 10:00'da (hafta sonuysa sonraki iş günü), 2026'dan beri 2025=100;
+# TCMB Piyasa Katılımcıları Anketi yıl sonu ve 12 / 24 ay sonrası TÜFE beklentisi. Oranlar metne yazılmaz (değişir).
+SRC_TUFE = R('TÜİK — Tüketici Fiyat Endeksi', 'https://www.tuik.gov.tr/',
+             'Aylık TÜFE bülteni her ayın 3\'ünde 10:00\'da yayımlanır (hafta sonuysa sonraki iş günü); 2026\'dan beri 2025=100.')
+SRC_PKA = R('TCMB — Piyasa Katılımcıları Anketi', 'https://www.tcmb.gov.tr/wps/wcm/connect/085d78c0-9809-4b33-a6b6-21e0a22a6405/PKA_Rapor.pdf?MOD=AJPERES',
+            'Yıl sonu, 12 ay ve 24 ay sonrası TÜFE beklentileri; plan varsayımının dayanağı olarak.')
+F_INFL = [
+ M('vp_infl_mode', 'Enflasyon Ayarlaması', 'Inflation Adjustment', 'select',
+   'Yıl içinde fiyatlar ve reklam maliyetleri arttıkça TL bütçenin nasıl ayarlanacağını belirler. Sabit TL bütçe yüksek enflasyonda yılın ikinci yarısında daha az tıklama ve gösterim getirir.',
+   'Plan dönemi boyunca maliyetlerin artması bekleniyorsa.', 'Beklenen yıllık %25 ile ocak 40.000 TL, aralık ~47.700 TL.',
+   'Reklam bütçesinin enflasyon ayarlaması: {label}.', [ROI, PLAN],
+   [O('planned', 'Beklenen orana göre aylık artış (önerilen)', 'Aylık bütçe beklenen yıllık orana göre ay ay artırılır.', 'Enflasyon yüksek ve öngörülebilirse.', 'Ay i bütçesi = ilk ay × (1 + oran)^(i/12).',
+      'Pazarlama\'daki aylık bütçeler plan döneminin ilk ayının tutarıdır; sonraki aylar Beklenen Yıllık Maliyet Artışı\'na göre (1 + oran)^(ay / 12) ile artırılır ve yıllık toplam buna göre hesaplanır. Varsayım planda yazılır.'),
+    O('quarterly', 'Çeyreklik TÜFE güncellemesi', 'Her çeyrek başında bütçe son çeyreğin gerçekleşen TÜFE\'siyle güncellenir.', 'Önceden oran varsaymak istenmiyorsa.', 'Nisan başında son üç ayın TÜFE artışı kadar.',
+      'Bütçe her çeyrek başında son çeyreğin gerçekleşen TÜFE artışı (TÜİK) kadar güncellenir; güncelleme Plan Sürümleri\'ne yazılır.'),
+    O('fx', 'Döviz cinsinden planlama', 'Bütçe döviz olarak planlanır, TL karşılığı aylık kurla.', 'Bütçe döviz bazlı onaylanıyorsa ya da harcamanın çoğu dövizliyse.', 'Ayda 1.000 USD, TL o ayın kuruyla.',
+      'Reklam bütçesi Planlama Kuru\'yla döviz cinsinden planlanır; her ayın TL bütçesi o ayın kuruyla hesaplanır ve kur sapması raporlanır.'),
+    O('none', 'Ayarlama yok', 'TL bütçe yıl boyu sabit.', 'Plan dönemi kısa ya da enflasyon düşükse.', 'Her ay 40.000 TL.',
+      'Aylık TL bütçe yıl boyu sabittir; maliyet artışı nedeniyle düşen tıklama ve gösterim aylık kontrolde ayrıca belirtilir.')]),
+ M('vp_infl_rate', 'Beklenen Yıllık Maliyet Artışı', 'Expected Annual Cost Increase', 'number',
+   'Plan döneminde beklenen yıllık fiyat / maliyet artışı. Kaynak olarak TCMB Piyasa Katılımcıları Anketi\'ndeki 12 ay sonrası TÜFE beklentisi ya da geçmiş 16 ayda ölçülen tıklama başı maliyet artışı kullanılabilir; oran sizin varsayımınızdır.',
+   'Beklenen orana göre artış seçildiyse.', '%25.',
+   'Plan döneminde beklenen yıllık maliyet artışı {value}; aylık bütçe ve maliyet tahminleri bu varsayımla hesaplanır.', [ROI, FCST],
+   unit='%', min=0, max=500, decimals=1, gate=GATE + [{'field': 'vp_infl_mode', 'in': ['planned']}]),
+ M('vp_fx_rate', 'Planlama Kuru', 'Planning Exchange Rate', 'number',
+   'Döviz cinsinden planlamada ya da dövizle faturalanan reklam hesabı ve araçlarda kullanılacak varsayılan kur (1 birim döviz = ? TL).',
+   'Bütçe dövizle planlanıyor ya da dövizli harcama varsa.', '1 USD = 45 TL.',
+   'Planlama kuru: 1 birim döviz = {value} TL; gerçek kur bu varsayımdan saparsa aylık kontrolde TL karşılığı ve sapma raporlanır.', [ROI],
+   min=0, decimals=2, gate=GATE + [{'field': 'vp_infl_mode', 'in': ['fx']}]),
+ M('vp_infl_rules', 'Enflasyon ve Kur Kuralları', 'Inflation & FX Rules', 'multiselect',
+   'Enflasyon ve kurun hedeflere ve raporlamaya nasıl yansıyacağını belirler.',
+   'Enflasyon ayarlaması seçildiyse.', 'Değer hedefleri reel, TBM artışı geçmiş veriden ölçülür, aylık kontrolde gerçek TÜFE ile sapma.',
+   'Enflasyon ve kur: {labels}.', [ROI, ANAL],
+   [O('real_targets', 'Değer hedefleri reel izlenir (önerilen)', 'TL dönüşüm değeri hedefi enflasyondan arındırılarak da raporlanır.', 'Değer ya da gelir hedefi varsa.', 'Nominal +%30, reel +%2.',
+      'TL cinsinden değer ve gelir hedefleri hem nominal hem TÜFE ile arındırılmış (reel) olarak raporlanır; dönüşüm adedi ve ROAS hedefleri enflasyondan etkilenmez.'),
+    O('cpc_trend', 'Tıklama başı maliyet artışı ölçülür (önerilen)', 'Geçmiş 16 ayın aylık TBM değişimi plan varsayımına girer.', 'Reklam geçmişi varsa.', 'Arama TBM yıllık +%38.',
+      'Geçmiş 16 ayın kanal bazında tıklama başı maliyet artışı ölçülür; genel enflasyondan hızlı artıyorsa senaryolar ve dönüşüm tahminleri bu artışla hesaplanır.'),
+    O('fx_billing', 'Dövizli harcamalar ayrı izlenir', 'Dövizle faturalanan reklam hesapları, araç abonelikleri.', 'Dövizli fatura varsa.', 'SEO aracı aboneliği USD.',
+      'Dövizle faturalanan reklam hesapları ve araç abonelikleri ayrı listelenir; TL bütçesi Planlama Kuru\'yla hesaplanır, kur sapması aylık kontrolde raporlanır.'),
+    O('price_update', 'Ürün fiyat güncellemeleri dönüşüm değerine yansır', 'Fiyat artınca Dönüşüm Değeri güncellenir.', 'Satış fiyatları yıl içinde değişiyorsa.', 'Nisan fiyat artışı → ortalama sipariş 1.500 → 1.800.',
+      'Satış fiyatları değiştiğinde Dönüşüm Değeri\'ndeki ortalama tutar güncellenir; başa baş ROAS ve hedefler yeni değerle hesaplanır.'),
+    O('monthly_check', 'Aylık kontrolde gerçek TÜFE ve kur', 'Varsayım gerçekleşenle karşılaştırılır.', 'Her ayarlama türünde.', 'Varsayım %25, gerçekleşen yıllık %30 → bütçe güncellemesi önerisi.',
+      'Aylık kontrolde son TÜFE (TÜİK, her ayın 3\'ünde yayımlanır) ve kur gerçekleşmesi plan varsayımıyla karşılaştırılır; sapma büyükse bütçe ya da hedef güncellemesi önerilir.')],
+   gate=GATE + [{'field': 'vp_infl_mode', 'in': ['planned', 'quarterly', 'fx']}],
+   recommend=[{'field': 'vp_infl_mode', 'map': {'planned': ['real_targets', 'cpc_trend', 'monthly_check'], 'quarterly': ['real_targets', 'monthly_check'], 'fx': ['fx_billing', 'monthly_check']}}]),
+]
+_k = [k for k, f in enumerate(F_SCOPE) if f['id'] == 'vp_budget_split'][0]
+F_SCOPE[_k + 1:_k + 1] = F_INFL
+_sc = [x for x in SECTIONS if x['id'] == 'vp_scope'][0]
+_sc['guide']['resources'] = _sc['guide'].get('resources', []) + [SRC_TUFE, SRC_PKA]
+_sc['guide']['pitfalls'] = _sc['guide'].get('pitfalls', []) + ['Yüksek enflasyonda TL bütçeyi yıl boyu sabit tutup ikinci yarıdaki düşük sonucu kampanyaya bağlamak.']
+
+PRIO = [{'value': 'A', 'label': 'A — öncelikli'}, {'value': 'B', 'label': 'B — orta'}, {'value': 'C', 'label': 'C — düşük'}]
+F_PROD = [
+ M('vp_prod_list', 'Ürün / Hizmet Öncelikleri', 'Product / Service Priorities', 'records',
+   'Planın hangi ürün ve hizmetleri öne çıkaracağı: öncelik, brüt kâr marjı, kapasite ve sezon. “Ürün / Hizmet Listesi\'nden doldur” düğmesi 1. Ortak Bilgiler\'deki listeyi satırlara çevirir; önceliği ve marjı siz girersiniz.',
+   'Birden çok ürün ya da hizmet varsa.', 'Hizmet A — A — marj %45 — kapasite açık — sezon mart–haziran · Hizmet B — C — marj %15 — kapasite dolu.',
+   'Ürün / hizmet öncelikleri: {rows}.', [ROI, P + 'product_solution_marketing/urun-pazarlamasi-muduru/urun-pazarlama-yoneticisi'],
+   columns=[{'id': 'name', 'label': 'Ürün / hizmet', 'type': 'text', 'placeholder': 'ör. Hizmet A'},
+            {'id': 'priority', 'label': 'Öncelik', 'type': 'select', 'options': PRIO},
+            {'id': 'margin', 'label': 'Brüt kâr marjı', 'type': 'number', 'unit': '%', 'min': 0, 'max': 100, 'decimals': 1},
+            {'id': 'capacity', 'label': 'Kapasite', 'type': 'select', 'options': [{'value': 'open', 'label': 'Açık'}, {'value': 'limited', 'label': 'Sınırlı'}, {'value': 'full', 'label': 'Dolu'}]},
+            {'id': 'season', 'label': 'Sezon', 'type': 'text', 'placeholder': 'ör. mart–haziran'},
+            {'id': 'note', 'label': 'Not', 'type': 'text', 'placeholder': 'ör. Yeni lansman, stratejik'}],
+   layout='cards', summaryCols=['priority', 'margin', 'capacity'], addLabel='Ürün / hizmet ekle'),
+ M('vp_prod_rules', 'Önceliğin Plana Yansıması', 'How Priorities Shape the Plan', 'multiselect',
+   'Ürün / hizmet önceliğinin fırsatlara, içeriğe ve bütçeye nasıl yansıyacağını belirler.',
+   'Ürün / hizmet öncelikleri girildiyse.', 'A ürünlerinin fırsatları önce, bütçenin çoğu A\'ya, kapasitesi dolu ürünün reklamı durur, sezon dışında azaltılır.',
+   'Ürün / hizmet öncelikleri plana şöyle yansır: {labels}.', [ROI, PLAN],
+   [O('score', 'Fırsatlar ürüne göre etiketlenir ve ağırlıklandırılır (önerilen)', 'Her fırsat bir ürün / hizmete bağlanır; puan önceliğe göre ağırlıklanır.', 'Her planda.', 'A ürününün fırsatı aynı puanda önce.',
+      'firsatlar.json\'da her fırsat ilgili ürün / hizmetle etiketlenir (urun); fırsat puanı önceliğe göre ağırlıklandırılır (A > B > C) ve C öncelikli ürünün fırsatı yalnız puanı yüksekse plana girer.'),
+    O('budget', 'Reklam bütçesi önceliğe göre (önerilen)', 'Bütçenin büyük kısmı A ürünlerine.', 'Reklam varsa.', 'A %60, B %30, C %10.',
+      'Reklam bütçesi ürün önceliğine göre dağıtılır: önce A, sonra B; C öncelikli ürünler yalnız ROAS hedefini tutturuyorsa reklam alır. Dağılım reklam planında ürün bazında tablo olarak yazılır.'),
+    O('content', 'İçerik takvimi önceliğe göre', 'Rehber ve vaka içerikleri önce A ürünleri için.', 'İçerik planlanıyorsa.', 'Her ay en az iki A ürünü içeriği.',
+      'İçerik takviminde A öncelikli ürünlerin konuları önce ve daha sık planlanır; C ürünleri yalnız arama talebi yüksekse yer alır.'),
+    O('capacity', 'Kapasitesi dolu ürünün reklamı durur (önerilen)', 'Teslim edilemeyecek ürüne talep toplanmaz.', 'Kapasite sınırlı ürün varsa.', 'Kapasite dolu → reklam durur, içerik devam eder.',
+      'Kapasitesi “dolu” ürünün reklamı durdurulur, “sınırlı” ürünün bütçesi azaltılır; organik içerik devam eder ve kapasite açılınca reklam yeniden başlar.'),
+    O('season', 'Sezon dışında azaltma', 'Ürünün sezonu dışında bütçe ve içerik azalır.', 'Sezonluk ürün varsa.', 'Mart–haziran dışında %30 bütçe.',
+      'Sezonu yazılı ürünün reklam bütçesi ve içerik sıklığı sezon dışında azaltılır; sezondan 6–8 hafta önce içerik yayına alınır (Mevsimsellik kararıyla).'),
+    O('margin', 'Ürün bazında başa baş ROAS', 'Marjı düşük ürünün ROAS hedefi daha yüksek.', 'Marjları farklı ürünler varsa.', 'Marj %15 → başa baş ROAS 6,7.',
+      'Her ürünün başa baş ROAS\'ı kendi brüt kâr marjından hesaplanır (1 ÷ marj); ürün kampanyalarının hedefi bunun altına inmez.')],
+   recommend=[{'field': 'vp_channels', 'map': {'google_ads': ['score', 'budget', 'capacity'], 'meta_ads': ['score', 'budget', 'capacity'], 'blog': ['score', 'content']}}]),
+]
+PROD_SECTION = {'id': 'vp_products', 'name': 'Ürün ve Hizmet Öncelikleri', 'en': 'Product & Service Priorities', 'icon': '★',
+  'desc': 'Planın hangi ürün ve hizmetleri öne çıkaracağı: öncelik, marj, kapasite ve sezon; fırsatlara, içeriğe ve bütçeye yansıması',
+  'guide': {'purpose': 'Kelime ve kanal bazlı plan, bütçeyi en çok aranan ürüne yönlendirir; bu ürün en kârlı ya da teslim edilebilir olan olmayabilir. Ürün önceliği, kâr marjı ve kapasite planın neyi satmaya çalıştığını belirler.',
+            'criteria': ['A öncelikli ürünler ve marjları belli mi?',
+                         'Kapasitesi dolu ürüne reklam harcanıyor mu?',
+                         'Fırsatlar ürünlere bağlanıyor mu?'],
+            'pitfalls': ['En çok aranan ürünü en öncelikli saymak.',
+                         'Marjı düşük ürüne yüksek marjlı ürünle aynı ROAS hedefini vermek.'],
+            'resources': [SRC_CVR]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_scope'][0]
+SECTIONS.insert(_k + 1, PROD_SECTION)
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
@@ -1963,6 +2059,7 @@ FIELDS.update({'vp_social_ads': F_SOCIAL_ADS, 'vp_retarget': F_RETARGET, 'vp_res
 FIELDS.update({'vp_other_ch': F_OTHER, 'vp_realloc': F_REALLOC})
 FIELDS.update({'vp_lift': F_LIFT, 'vp_lp': F_LP})
 FIELDS.update({'vp_governance': F_GOV})
+FIELDS.update({'vp_products': F_PROD})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',
