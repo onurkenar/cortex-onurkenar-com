@@ -13,6 +13,11 @@
   "vp_content",
   "vp_meta",
   "vp_google",
+  "vp_aw_scope",
+  "vp_aw_periods",
+  "vp_aw_ads",
+  "vp_aw_content",
+  "vp_aw_measure",
   "vp_pool",
   "vp_report"
  ],
@@ -278,6 +283,273 @@
    }
   },
   {
+   "id": "vp_aw_scope",
+   "name": "Marka Bilinirliği: Hedef, Mesaj ve Bütçe",
+   "en": "Brand Awareness: Goals, Message & Budget",
+   "icon": "✦",
+   "refs": [
+    "mk_brand_name",
+    "oc_tagline",
+    "oc_key_message",
+    "brand_tone",
+    "brand_personality",
+    "brand_address"
+   ],
+   "desc": "Farkındalık çalışmalarının hedefini, kullanılacak kaldıraçları (video ve erişim reklamları, marka içerikleri, PR ve influencer, etkinlik ve açık hava), reklam bütçesindeki farkındalık payını, yıl içindeki ritmi ve mesajın kaynağını belirler",
+   "guide": {
+    "purpose": "Menünün öteki bölümleri müşterinin aradığı ve rakibin yaptığı üzerine kuruludur; bu bölüm talebi yaratan tarafı ekler: markayı ve ürünü henüz aramayan kitleye tanıtmak. Mesaj Ortak Bilgiler'deki ana marka mesajı, ses tonu ve kişilikten gelir; burada yalnız hedef, kaldıraçlar, bütçe payı ve ritim seçilir.",
+    "criteria": [
+     "Farkındalık hedefi ölçülebilir mi? Marka araması, ses payı ya da brand lift gibi bir göstergeye bağlanmayan hedef yıl sonunda değerlendirilemez.",
+     "Bütçe payı bilinçli mi? Farkındalık reklamları kısa vadede satış getirmez; payı performans kampanyalarından ayrı izlenir.",
+     "Ana marka mesajı Ortak Bilgiler'de yazılı mı? Bütün dönemler aynı ana mesaja bağlanır."
+    ],
+    "pitfalls": [
+     "Farkındalık kampanyasını satış ya da tıklama sayısıyla değerlendirip erken kapatmak.",
+     "Her dönemde farklı bir ana mesaj kullanmak: hatırlanma tekrarla oluşur.",
+     "Farkındalık bütçesini performans bütçesinden ayırmadan aynı kampanyada karıştırmak."
+    ],
+    "resources": [
+     {
+      "title": "IPA — Share of Search",
+      "url": "https://ipa.co.uk/news/binet-presents-fast-cheap-predictive-share-of-search-metric",
+      "note": "Markanın organik aramalarının kategorideki bütün marka aramalarına oranı; pazar payının öncü göstergesi."
+     },
+     {
+      "title": "Google Ads — Video erişim kampanyaları",
+      "url": "https://support.google.com/google-ads/answer/10581234?hl=en",
+      "note": "Verimli erişim (bumper + atlanabilir), atlanamaz erişim (15 sn; 30 sn ağırlıkla bağlı TV) ve hedef sıklık alt türleri."
+     },
+     {
+      "title": "Meta — Kampanya amaçları ve performans hedefleri",
+      "url": "https://www.facebook.com/business/help/1438417719786914",
+      "note": "Marka bilinirliği → reklam hatırlanma artışı; erişim → erişim ya da gösterim; video → ThruPlay ya da 2 sn sürekli izlenme."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_aw_periods",
+   "name": "Kampanya Dönemleri ve Temalar",
+   "en": "Awareness Campaign Periods & Themes",
+   "icon": "◷",
+   "desc": "Yıl boyu süren görünürlüğün yanında yılda 2–4 büyük farkındalık kampanyasının dönemini, temasını, ana fikrini, kaldıraçlarını ve bütçe payını tutar",
+   "guide": {
+    "purpose": "Sürekli görünürlük yıl boyu düşük yoğunlukta sürer; büyük kampanya dönemleri lansman, sezon ya da marka için önemli tarihlere yerleştirilir. Her dönemin bir teması ve tek bir ana fikri olur; bütün kaldıraçlar (video, içerik, PR, influencer, etkinlik) o temayla aynı dönemde çalışır.",
+    "criteria": [
+     "Dönemler talebin zirvesinden önce mi? Farkındalık, satın alma döneminden birkaç hafta önce başlar.",
+     "Her dönemin ölçülebilir bir hedefi var mı?",
+     "Dönem payları toplamı farkındalık bütçesini aşmıyor mu?"
+    ],
+    "pitfalls": [
+     "Kampanya dönemini zirve satış haftasına koymak: farkındalık geç kalır.",
+     "Bir dönemde bütün kaldıraçları açıp ölçümü ayıramamak."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Hedef sıklık",
+      "url": "https://support.google.com/google-ads/answer/12400225?hl=en",
+      "note": "Haftalık 2–7, aylık 4–12 hedef; sıklık sınırı değildir."
+     },
+     {
+      "title": "Meta — Rezervasyon (eski erişim ve sıklık)",
+      "url": "https://www.facebook.com/business/help/251123081984768",
+      "note": "200.000 kişiden büyük kitle; 6 aya kadar önceden, sabit BGM ile; teslim %100 garanti değil."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_aw_ads",
+   "name": "Video ve Erişim Reklamları",
+   "en": "Video & Reach Ads",
+   "icon": "▷",
+   "desc": "Farkındalık reklamlarının platformlarını (YouTube, Demand Gen, Meta, LinkedIn, TikTok), sıklık yönetimini, kreatif kurallarını ve hedeflemesini belirler",
+   "guide": {
+    "purpose": "Farkındalık reklamı satışa değil, kitlenin markayı görmesine ve hatırlamasına göre kurulur: erişim, sıklık, video izlenme ve reklam hatırlanması ölçülür. Google'da YouTube video erişim kampanyaları farkındalık içindir; Demand Gen ise erişim hedefi sunmaz, ilgi ve değerlendirme adımına girer. Meta'da Bilinirlik amacı, LinkedIn'de Marka bilinirliği, TikTok'ta Erişim amacı kullanılır.",
+    "criteria": [
+     "Her platformda farkındalık amacı mı seçili? Trafik ya da dönüşüm amaçlı kampanya farkındalık değildir.",
+     "Sıklık yönetimi belli mi? Aynı kişiye haftada birkaç kez ulaşmak hatırlanmayı artırır, çok fazlası bıktırır.",
+     "Videoda marka ve ana mesaj ilk saniyelerde mi?",
+     "Hedefli reklamda tüketiciye hedefleme ölçütleri sunuluyor mu, çocuklara profillemeyle reklam yapılmıyor mu (Yönetmelik m. 25/A)?"
+    ],
+    "pitfalls": [
+     "Demand Gen'i erişim kampanyası sanmak: teklif yalnız tıklama ve dönüşüme göredir, sıklık sınırı yoktur.",
+     "Hedef sıklığı sıklık sınırı sanmak: hedef sıklık ortalamayı hedefler, üst sınır koymaz.",
+     "Yatay tek videoyu dikey yerleşimlerde (Shorts, Reels, TikTok) kırpılmış göstermek."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Video erişim kampanyaları",
+      "url": "https://support.google.com/google-ads/answer/10581234?hl=en",
+      "note": "Verimli erişim (bumper + atlanabilir), atlanamaz erişim (15 sn; 30 sn ağırlıkla bağlı TV) ve hedef sıklık alt türleri."
+     },
+     {
+      "title": "Google Ads — Video reklam biçimleri",
+      "url": "https://support.google.com/google-ads/answer/2375464?hl=en",
+      "note": "Bumper 6 sn; atlanabilir reklam 5 sn sonra geçilir; atlanamaz reklam 15–60 sn."
+     },
+     {
+      "title": "Google Ads — Hedef sıklık",
+      "url": "https://support.google.com/google-ads/answer/12400225?hl=en",
+      "note": "Haftalık 2–7, aylık 4–12 hedef; sıklık sınırı değildir."
+     },
+     {
+      "title": "Google Ads — Sıklık sınırı",
+      "url": "https://support.google.com/google-ads/answer/6034106?hl=en",
+      "note": "Video kampanyalarında kampanya düzeyinde; Demand Gen kampanyalarında desteklenmez."
+     },
+     {
+      "title": "Google Ads — Demand Gen kampanyaları",
+      "url": "https://support.google.com/google-ads/answer/13695777?hl=en",
+      "note": "YouTube, Discover, Gmail ve Görüntülü Reklam Ağı; teklif tıklama, dönüşüm ya da dönüşüm değeri — erişim hedefi yok."
+     },
+     {
+      "title": "Meta — Kampanya amaçları ve performans hedefleri",
+      "url": "https://www.facebook.com/business/help/1438417719786914",
+      "note": "Marka bilinirliği → reklam hatırlanma artışı; erişim → erişim ya da gösterim; video → ThruPlay ya da 2 sn sürekli izlenme."
+     },
+     {
+      "title": "Meta — Rezervasyon (eski erişim ve sıklık)",
+      "url": "https://www.facebook.com/business/help/251123081984768",
+      "note": "200.000 kişiden büyük kitle; 6 aya kadar önceden, sabit BGM ile; teslim %100 garanti değil."
+     },
+     {
+      "title": "LinkedIn — Marka bilinirliği amacı",
+      "url": "https://www.linkedin.com/help/lms/answer/a424570",
+      "note": "Erişim için optimize edilir."
+     },
+     {
+      "title": "LinkedIn — Thought Leader reklamları",
+      "url": "https://www.linkedin.com/help/lms/answer/a1399568",
+      "note": "Çalışan, üye ya da içerik üreticisi gönderisi, gönderi sahibinin izniyle tanıtılır."
+     },
+     {
+      "title": "TikTok — Erişim ve Sıklık",
+      "url": "https://ads.tiktok.com/help/article/reach-frequency-ad-buying-type?lang=en",
+      "note": "Önceden rezervasyon; sıklık sınırı ya da hedef sıklık; hesapta yoksa satış temsilcisi."
+     },
+     {
+      "title": "TikTok — Spark Ads",
+      "url": "https://ads.tiktok.com/help/article/spark-ads",
+      "note": "Kendi organik gönderileri ya da izinle içerik üreticisi gönderileri reklam olarak."
+     },
+     {
+      "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik (RG 1.7.2026, 33297)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm",
+      "note": "m. 23/A sosyal medya etkileyicileri (“Reklam” ya da “Tanıtım” zorunlu), m. 25/A hedefli reklamcılık, m. 18/8 yapay zekâ karakterleri; 1.8.2026'da yürürlüğe girdi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_aw_content",
+   "name": "Marka İçerikleri, PR, Influencer ve Etkinlik",
+   "en": "Brand Content, PR, Influencers & Events",
+   "icon": "❖",
+   "refs": [
+    "oc_proof",
+    "oc_metrics"
+   ],
+   "desc": "Blog ve sosyal medya takviminde marka içeriklerinin temalarını ve payını, PR ve medya çalışmalarını, influencer ve içerik üretici iş birliklerini ve etkinlik, sponsorluk ve açık hava çalışmalarını belirler",
+   "guide": {
+    "purpose": "Arama odaklı içerik planına marka içerikleri eklenir: marka hikâyesi, uzmanlık, ekip, müşteri hikâyeleri. PR, influencer ve etkinlikler aynı kampanya dönemlerine bağlanır. Influencer paylaşımlarında 1 Ağustos 2026'dan beri Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 23/A geçerlidir: “Reklam” ya da “Tanıtım” ifadesi ve reklam verenin adı zorunludur.",
+    "criteria": [
+     "Marka içeriklerinin payı takvimde belli mi?",
+     "Her influencer iş birliğinde yazılı sözleşme ve reklam etiketi yükümlülüğü var mı?",
+     "Etkinlik, sponsorluk ve açık hava çalışmalarında ölçüm (QR, UTM, kişiye özel kod) kurulu mu?"
+    ],
+    "pitfalls": [
+     "Influencer paylaşımında yalnız #işbirliği ya da #sponsor gibi etiket kullanmak: yönetmelik “Reklam” ya da “Tanıtım” ifadesini ister.",
+     "Hediye ürünü reklam saymamak: ücretsiz ürün de reklam ilişkisidir.",
+     "Müşteri hikâyesini izinsiz yayımlamak."
+    ],
+    "resources": [
+     {
+      "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik (RG 1.7.2026, 33297)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm",
+      "note": "m. 23/A sosyal medya etkileyicileri (“Reklam” ya da “Tanıtım” zorunlu), m. 25/A hedefli reklamcılık, m. 18/8 yapay zekâ karakterleri; 1.8.2026'da yürürlüğe girdi."
+     },
+     {
+      "title": "Ticaret Bakanlığı — Sosyal medya etkileyicileri kılavuzu (2021)",
+      "url": "https://ticaret.gov.tr/haberler/ticaret-bakanligi-sosyal-medya-etkileyicileri-icin-kilavuz-yayimladi",
+      "note": "Reklam Kurulu ilke kararı (4.5.2021): reklam veren, ajans ve etkileyici ayrı ayrı sorumlu. 1.8.2026'dan beri yönetmeliğin 23/A maddesi esas."
+     },
+     {
+      "title": "LinkedIn — Thought Leader reklamları",
+      "url": "https://www.linkedin.com/help/lms/answer/a1399568",
+      "note": "Çalışan, üye ya da içerik üreticisi gönderisi, gönderi sahibinin izniyle tanıtılır."
+     },
+     {
+      "title": "TikTok — Spark Ads",
+      "url": "https://ads.tiktok.com/help/article/spark-ads",
+      "note": "Kendi organik gönderileri ya da izinle içerik üreticisi gönderileri reklam olarak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_aw_measure",
+   "name": "Bilinirlik Ölçümü ve Takip",
+   "en": "Awareness Measurement & Tracking",
+   "icon": "◔",
+   "desc": "Bilinirliğin nasıl ölçüleceğini (marka araması, ses payı, erişim, brand lift, anma, doğrudan trafik), yıllık bilinirlik hedeflerini ve aylık takip tablosunu tutar",
+   "guide": {
+    "purpose": "Bilinirlik satışla değil öncü göstergelerle ölçülür. Marka araması Search Console ve Google Ads'te, ses payı markanın aramalarının kategorideki bütün marka aramalarına oranıyla (share of search), erişim ve sıklık reklam panellerinden, anmalar sosyal dinlemeyle izlenir. Brand lift çalışmaları ücretsiz ama asgari harcama ister ve her hesapta açık değildir.",
+    "criteria": [
+     "Başlangıç değerleri (kampanya öncesi marka araması ve ses payı) kayıtlı mı?",
+     "Ses payı hesabında aynı rakip ve aynı kategori kelimeleri her ay kullanılıyor mu?",
+     "Brand lift için bütçe platformun asgari tutarını karşılıyor mu?"
+    ],
+    "pitfalls": [
+     "Kampanya öncesi ölçüm almadan kampanyayı başlatmak: artış ölçülemez.",
+     "Marka aramasındaki mevsimsel değişimi kampanya etkisi sanmak: önceki yılın aynı ayıyla karşılaştırılır.",
+     "Brand lift asgari bütçesini karşılamayan çalışmayı planlamak."
+    ],
+    "resources": [
+     {
+      "title": "IPA — Share of Search",
+      "url": "https://ipa.co.uk/news/binet-presents-fast-cheap-predictive-share-of-search-metric",
+      "note": "Markanın organik aramalarının kategorideki bütün marka aramalarına oranı; pazar payının öncü göstergesi."
+     },
+     {
+      "title": "Google Ads — Brand Lift",
+      "url": "https://support.google.com/google-ads/answer/9049825?hl=en",
+      "note": "Ücretsiz; her hesapta açık değil (hesap temsilcisi). En çok 3 ölçüt: reklam hatırlanması, bilinirlik, değerlendirme, beğeni, satın alma niyeti."
+     },
+     {
+      "title": "Google Ads — Brand Lift bütçe şartları",
+      "url": "https://support.google.com/google-ads/answer/9049373?hl=en",
+      "note": "10 günlük en az bütçe ülke grubuna göre; Türkiye için tek soru 5.000 $, iki soru 10.000 $, üç soru 20.000 $ karşılığı."
+     },
+     {
+      "title": "Google Ads — Search Lift",
+      "url": "https://support.google.com/google-ads/answer/14716878?hl=en",
+      "note": "Reklamların YouTube ve Google aramasında marka / ürün aranma olasılığına etkisi; her hesapta açık değil."
+     },
+     {
+      "title": "Meta — Brand Lift testleri",
+      "url": "https://www.facebook.com/business/help/1693381447650068",
+      "note": "Test ve kontrol grubu; hesap temsilcisiyle ya da Deneyler'de marka anketi testi olarak kurulur."
+     },
+     {
+      "title": "Meta — Brand Lift asgari bütçeleri",
+      "url": "https://www.facebook.com/business/help/417527072254206",
+      "note": "15 Eylül 2026 itibarıyla; listede olmayan ülkeler (Türkiye dahil) için en az 15.000 $."
+     },
+     {
+      "title": "LinkedIn — Brand Lift testleri",
+      "url": "https://www.linkedin.com/help/lms/answer/a461474",
+      "note": "Tek soru için 60.000 $, iki soru 90.000 $, her ek soru +45.000 $; 14–90 gün."
+     },
+     {
+      "title": "TikTok — Brand Lift çalışmaları",
+      "url": "https://ads.tiktok.com/resources/help/article/tiktok-brand-lift-studies?lang=en",
+      "note": "Yalnız hesap yöneticisi kurar; asgari tutar yayımlanmıyor."
+     }
+    ]
+   }
+  },
+  {
    "id": "vp_pool",
    "name": "Fırsat Havuzu",
    "en": "Opportunity Pool",
@@ -313,9 +585,9 @@
    "name": "Uygulama Promptları",
    "en": "Annual Plan Implementation Prompts",
    "icon": "▶",
-   "desc": "Menüdeki kararlardan Claude'a verilecek aşamalı uygulama promptlarını üretir (veri toplama, fırsat ve rakip açığı raporu, içerik planı, reklam planı, birleştirme ve kontrol, aylık güncelleme) ve Claude'un ürettiği plan JSON'unu 8. İçerik Planlama'ya aktarır",
+   "desc": "Menüdeki kararlardan Claude'a verilecek aşamalı uygulama promptlarını üretir (veri toplama, fırsat ve rakip açığı raporu, içerik planı, reklam planı, marka bilinirliği planı, birleştirme ve kontrol, aylık güncelleme) ve Claude'un ürettiği plan JSON'unu 8. İçerik Planlama'ya aktarır",
    "guide": {
-    "purpose": "Bu bölüm menüdeki bütün kararları sırayla çalıştırılacak altı prompta çevirir. Her aşama ayrı kopyalanır ya da indirilir; Claude her aşamanın sonunda rapor verir ve onayınızı bekler. İçerik ve reklam aşamaları planı hem Markdown rapor hem JSON olarak verir; JSON bu bölümün başındaki kutudan içe aktarılınca blog ve sosyal paylaşımlar 8.3 / 8.4'e, Google Ads ve Meta Ads kampanyaları 8.9 / 8.10'a yazılır ve haftalık / aylık görünüm 8.5 Takvim'de oluşur.",
+    "purpose": "Bu bölüm menüdeki bütün kararları sırayla çalıştırılacak en çok yedi prompta çevirir (marka bilinirliği aşaması yalnız 13.1'de “Marka bilinirliği” seçiliyse). Her aşama ayrı kopyalanır ya da indirilir; Claude her aşamanın sonunda rapor verir ve onayınızı bekler. İçerik ve reklam aşamaları planı hem Markdown rapor hem JSON olarak verir; JSON bu bölümün başındaki kutudan içe aktarılınca blog ve sosyal paylaşımlar 8.3 / 8.4'e, Google Ads ve Meta Ads kampanyaları 8.9 / 8.10'a yazılır ve haftalık / aylık görünüm 8.5 Takvim'de oluşur. Marka bilinirliği aşamasının JSON'undaki kampanya dönemleri 13.10'a, aylık bilinirlik değerleri 13.13 takip tablosuna, etkinlikler 8.8'e yazılır; YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları 8. menüde kayıt yeri olmadığı için yalnız raporda kalır.",
     "criteria": [
      "Promptu almadan önce eksik listesi boş mu? Eksik karar promptta boş kalır.",
      "Veriye erişim yolu hazır mı? MCP bağlantıları projeye eklendi mi, CSV dosyaları indirildi mi?",
@@ -358,7 +630,7 @@
     "label": "Plana Girecek Kanallar",
     "en": "Planned Channels",
     "type": "multiselect",
-    "explanation": "Yıllık plana girecek kanalları belirler. Bu menünün öteki kararları en az bir kanal seçilince açılır; içerik kuralları blog ya da sosyal medyada, Meta ve Google bölümleri ilgili reklam kanalında görünür.",
+    "explanation": "Yıllık plana girecek kanalları belirler. Bu menünün öteki kararları en az bir kanal seçilince açılır; içerik kuralları blog ya da sosyal medyada, Meta ve Google bölümleri ilgili reklam kanalında, marka bilinirliği bölümleri “Marka bilinirliği” seçilince görünür.",
     "scenario": "Planlamaya başlarken.",
     "example": "Blog + sosyal medya + Google Ads + Meta Ads.",
     "rule": "Yıllık içerik ve reklam planı şu kanalları kapsar: {labels}.",
@@ -398,6 +670,14 @@
       "scenario": "Reklam Kanalları'nda Meta seçiliyse.",
       "example": "Kategori başına reklam seti.",
       "ruleDetail": ""
+     },
+     {
+      "value": "awareness",
+      "label": "Marka bilinirliği",
+      "explanation": "Farkındalık, ürün bilinirliği ve marka tanıtımı: video ve erişim reklamları, marka içerikleri, PR ve influencer, etkinlik ve açık hava.",
+      "scenario": "Markayı henüz aramayan kitleye tanıtmak gerekiyorsa.",
+      "example": "Yıl boyu görünürlük + üç kampanya dönemi.",
+      "ruleDetail": ""
      }
     ],
     "recommend": [
@@ -409,6 +689,14 @@
        ],
        "meta": [
         "meta_ads"
+       ]
+      }
+     },
+     {
+      "field": "mk_goals",
+      "map": {
+       "awareness": [
+        "awareness"
        ]
       }
      },
@@ -2054,6 +2342,1421 @@
     ]
    }
   ],
+  "vp_aw_scope": [
+   {
+    "id": "vp_aw_goal",
+    "label": "Farkındalık Hedefi",
+    "en": "Awareness Goal",
+    "type": "multiselect",
+    "explanation": "Farkındalık çalışmalarının neyi amaçladığını belirler. Ölçüm ve kreatif bu hedefe göre kurulur.",
+    "scenario": "Farkındalık planına başlarken.",
+    "example": "Yeni ürünün lansmanı + kategori içinde akla gelen marka olmak.",
+    "rule": "Farkındalık çalışmalarının hedefi: {labels}.",
+    "agents": [
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru",
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru/marka-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "brand_intro",
+      "label": "Markayı tanıtmak (yeni ya da az bilinen marka)",
+      "explanation": "Marka adının ve ne yaptığının bilinmesi.",
+      "scenario": "Yeni marka ya da yeni pazar.",
+      "example": "Marka adı ve tek cümlelik vaat.",
+      "ruleDetail": "Ölçüm marka araması ve reklam hatırlanmasıyla yapılır; her içerikte marka adı ve ne yaptığı tek cümleyle yer alır."
+     },
+     {
+      "value": "product",
+      "label": "Ürün / hizmet bilinirliği",
+      "explanation": "Belirli bir ürün ya da hizmetin tanınması.",
+      "scenario": "Marka biliniyor ama ürün bilinmiyorsa.",
+      "example": "Yeni hizmetin tanıtım serisi.",
+      "ruleDetail": "Her dönemde öne çıkarılacak ürün / hizmet Ortak Bilgiler › Ürün / Hizmet Listesi'nden seçilir; ölçüm ürün adıyla yapılan aramalarla da yapılır."
+     },
+     {
+      "value": "launch",
+      "label": "Lansman",
+      "explanation": "Belirli bir tarihte yeni ürün, şube ya da marka.",
+      "scenario": "Lansman takvimi varsa.",
+      "example": "Lansmandan 4 hafta önce başlayan kampanya.",
+      "ruleDetail": "Lansman dönemi kampanya dönemleri tablosunda ayrı satırdır; lansmandan önce merak, lansman haftasında yoğun erişim, sonrasında hatırlatma planlanır."
+     },
+     {
+      "value": "top_of_mind",
+      "label": "Kategoride akla gelen ilk marka olmak",
+      "explanation": "Kategori aramalarında ve ihtiyaç anında hatırlanma.",
+      "scenario": "Rekabetin yoğun olduğu kategoriler.",
+      "example": "Ses payının yıllık artışı.",
+      "ruleDetail": "Ana gösterge ses payıdır (markanın aramalarının kategorideki bütün marka aramalarına oranı); aynı mesaj yıl boyu tekrar edilir."
+     },
+     {
+      "value": "reposition",
+      "label": "Yeniden konumlama",
+      "explanation": "Markanın algısını yeni bir yöne taşımak.",
+      "scenario": "Hizmet kapsamı ya da hedef kitle değiştiyse.",
+      "example": "Kurumsal hizmet algısından KOBİ'lere açılma.",
+      "ruleDetail": "Yeni konum Ortak Bilgiler › Ana Marka Mesajı'na yazılır; eski mesajla çelişen içerikler güncellenir; ölçüm brand lift ya da anket ile yapılır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_goals",
+      "map": {
+       "awareness": [
+        "brand_intro",
+        "top_of_mind"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_levers",
+    "label": "Farkındalık Kaldıraçları",
+    "en": "Awareness Levers",
+    "type": "multiselect",
+    "explanation": "Farkındalık planına girecek kaldıraçları belirler. Bu bölümdeki ayrıntı kararları seçilen kaldıraçlara göre açılır.",
+    "scenario": "Farkındalık planına başlarken.",
+    "example": "Video erişim reklamları + marka içerikleri + mikro influencer.",
+    "rule": "Farkındalık planı şu kaldıraçlarla kurulur: {labels}.",
+    "agents": [
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "video_reach",
+      "label": "Video ve erişim reklamları (önerilen)",
+      "explanation": "YouTube, Meta, LinkedIn ve TikTok'ta erişim, sıklık ve video izlenme amaçlı reklamlar.",
+      "scenario": "Farkındalık için reklam bütçesi ayrılıyorsa.",
+      "example": "Çeyrek başında YouTube ve Reels video erişim kampanyası.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "brand_content",
+      "label": "Marka içerikleri (organik)",
+      "explanation": "Blog ve sosyal medya takvimine marka hikâyesi, uzmanlık ve ekip içerikleri.",
+      "scenario": "Her projede.",
+      "example": "Ayda iki uzmanlık yazısı ve bir kurucu videosu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "pr_influencer",
+      "label": "PR, medya ve influencer",
+      "explanation": "Basın, röportaj, influencer ve içerik üretici iş birlikleri.",
+      "scenario": "Haber değeri olan gelişmeler ya da güven gerektiren kategoriler.",
+      "example": "Lansman haftasında basın bülteni ve üç mikro influencer paylaşımı.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "offline",
+      "label": "Etkinlik, sponsorluk, açık hava",
+      "explanation": "Fuar, webinar, sponsorluk, açık hava ve topluluk etkinlikleri.",
+      "scenario": "Yerel ya da sektörel görünürlük önemliyse.",
+      "example": "Sektör fuarına stand + şehir içi açık hava.",
+      "ruleDetail": ""
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_pr_on",
+      "map": {
+       "true": [
+        "pr_influencer"
+       ]
+      }
+     },
+     {
+      "field": "mk_evt_on",
+      "map": {
+       "true": [
+        "offline"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_split",
+    "label": "Reklam Bütçesinde Farkındalık Payı",
+    "en": "Awareness Share of Ad Budget",
+    "type": "number",
+    "explanation": "Reklam bütçesinin yüzde kaçının farkındalık kampanyalarına ayrılacağını belirler. Toplam bütçe Pazarlama'daki Google Ads, Meta Ads, LinkedIn ve TikTok aylık bütçelerinden gelir; plan aylara dağıtırken bu oranı korur.",
+    "scenario": "Video ve erişim reklamları seçiliyse.",
+    "example": "%30 farkındalık, %70 performans.",
+    "rule": "Reklam bütçesinin {value} kadarı farkındalık kampanyalarına, kalanı performans kampanyalarına ayrılır; oran aylara dağıtımda da korunur ve iki bütçe ayrı raporlanır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "video_reach"
+      ]
+     }
+    ],
+    "unit": "%",
+    "min": 0,
+    "max": 100,
+    "default": 30
+   },
+   {
+    "id": "vp_aw_rhythm",
+    "label": "Farkındalık Ritmi",
+    "en": "Awareness Rhythm",
+    "type": "select",
+    "explanation": "Farkındalık çalışmalarının yıl içinde nasıl dağılacağını belirler.",
+    "scenario": "Farkındalık planına başlarken.",
+    "example": "Yıl boyu düşük yoğunlukta görünürlük + yılda üç kampanya dönemi.",
+    "rule": "Farkındalık ritmi: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:campaign_event_marketing/entegre-kampanya-yoneticisi/kampanya-takvimi-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "always_on_bursts",
+      "label": "Sürekli görünürlük + dönemsel kampanyalar (önerilen)",
+      "explanation": "Yıl boyu düşük yoğunluk; yılda 2–4 yoğun dönem.",
+      "scenario": "Çoğu marka.",
+      "example": "Her ay küçük erişim bütçesi + üç büyük dönem.",
+      "ruleDetail": "Farkındalık bütçesinin yaklaşık %40'ı yıl boyu sürekli görünürlüğe, %60'ı kampanya dönemlerine ayrılır; dönemler Kampanya Dönemleri tablosundan alınır."
+     },
+     {
+      "value": "bursts_only",
+      "label": "Yalnız dönemsel kampanyalar",
+      "explanation": "Lansman, sezon ya da özel günlerde yoğun dönemler.",
+      "scenario": "Bütçe sınırlı ya da sezonluk iş.",
+      "example": "Yılda iki lansman kampanyası.",
+      "ruleDetail": "Farkındalık bütçesi yalnız kampanya dönemlerinde harcanır; dönemler arasında marka içerikleri organik olarak sürer."
+     },
+     {
+      "value": "always_on",
+      "label": "Yalnız sürekli görünürlük",
+      "explanation": "Bütçe yıl boyu eşit dağılır.",
+      "scenario": "Sezonsuz işler.",
+      "example": "Her ay aynı erişim bütçesi.",
+      "ruleDetail": "Farkındalık bütçesi aylara eşit dağıtılır; içerik temaları aylık değişir."
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_message",
+    "label": "Mesajın Kaynağı",
+    "en": "Message Source",
+    "type": "multiselect",
+    "explanation": "Farkındalık içeriklerinin ve reklamlarının mesajının nereden alınacağını belirler. Ana mesaj, ses tonu ve kişilik Ortak Bilgiler'den gelir; burada yalnız kullanılacak kaynaklar seçilir.",
+    "scenario": "Kreatif üretiminden önce.",
+    "example": "Ana marka mesajı + ses tonu + dönem teması.",
+    "rule": "Farkındalık mesajı şu kaynaklardan alınır: {labels}.",
+    "agents": [
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru/marka-yoneticisi",
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru/icerik-yazari"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "key_message",
+      "label": "Ortak Bilgiler › Ana Marka Mesajı (önerilen)",
+      "explanation": "Bütün dönemlerde aynı ana mesaj.",
+      "scenario": "Her projede.",
+      "example": "Tek cümlelik marka vaadi.",
+      "ruleDetail": "Bütün farkındalık içerikleri Ortak Bilgiler › Ana Marka Mesajı'na bağlanır; mesaj dönemden döneme değişmez, yalnız anlatım değişir."
+     },
+     {
+      "value": "tone",
+      "label": "Ses tonu, kişilik ve hitap (önerilen)",
+      "explanation": "Ortak Bilgiler'deki marka ses tonu, kişilik ve hitap şekli.",
+      "scenario": "Her projede.",
+      "example": "Samimi, uzman, “siz” hitabı.",
+      "ruleDetail": "Metinler Ortak Bilgiler › Marka Ses Tonu, Marka Kişiliği ve Hitap Şekli'ne uyar."
+     },
+     {
+      "value": "period_theme",
+      "label": "Dönem teması (önerilen)",
+      "explanation": "Her kampanya döneminin teması ve ana fikri.",
+      "scenario": "Dönemsel kampanya varsa.",
+      "example": "Q2 teması: “yeni başlayanlar için”.",
+      "ruleDetail": "Her kampanya döneminin teması ve ana fikri Kampanya Dönemleri tablosundan alınır; tema ana marka mesajıyla çelişmez."
+     },
+     {
+      "value": "proof",
+      "label": "Kanıtlar (referanslar ve başarı metrikleri)",
+      "explanation": "Ortak Bilgiler › Referanslar ve Başarı Metrikleri.",
+      "scenario": "Güven gerektiren kategoriler.",
+      "example": "“500+ işletme” gibi kaynaklı rakam.",
+      "ruleDetail": "Kanıt olarak yalnız Ortak Bilgiler › Referanslar (logo izni “Var” olanlar) ve Başarı Metrikleri (kaynağıyla) kullanılır."
+     }
+    ]
+   }
+  ],
+  "vp_aw_periods": [
+   {
+    "id": "vp_aw_campaigns",
+    "label": "Kampanya Dönemleri",
+    "en": "Campaign Periods",
+    "type": "records",
+    "explanation": "Yıl içindeki büyük farkındalık kampanyalarını tutar: dönem, tarih, tema ve ana fikir, kaldıraçlar, bütçe payı ve dönemin hedefi. Boş bırakılırsa Claude geçmiş veriden zirve aylarını bulup dönem önerir.",
+    "scenario": "Dönemsel kampanya planlanıyorsa.",
+    "example": "Q1 Lansman — 1 Şubat–15 Mart — “ilk adım” — video + PR — %35.",
+    "rule": "Farkındalık kampanya dönemleri: {rows}. Boş bırakılan dönemler için Claude geçmiş 16 aylık veriden zirve aylarını bulup öneri yapar.",
+    "agents": [
+     "poz:pazarlama:campaign_event_marketing/entegre-kampanya-yoneticisi/kampanya-takvimi-uzmani",
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_rhythm",
+      "in": [
+       "always_on_bursts",
+       "bursts_only"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "name",
+      "label": "Dönem",
+      "type": "text",
+      "placeholder": "ör. Bahar lansmanı"
+     },
+     {
+      "id": "start",
+      "label": "Başlangıç",
+      "type": "date"
+     },
+     {
+      "id": "end",
+      "label": "Bitiş",
+      "type": "date"
+     },
+     {
+      "id": "theme",
+      "label": "Tema / ana fikir",
+      "type": "text",
+      "placeholder": "ör. Yeni başlayanlar için kolaylık"
+     },
+     {
+      "id": "levers",
+      "label": "Kaldıraçlar",
+      "type": "multiselect",
+      "options": [
+       {
+        "value": "video_reach",
+        "label": "Video ve erişim reklamları"
+       },
+       {
+        "value": "brand_content",
+        "label": "Marka içerikleri (organik)"
+       },
+       {
+        "value": "pr_influencer",
+        "label": "PR, medya ve influencer"
+       },
+       {
+        "value": "offline",
+        "label": "Etkinlik, sponsorluk, açık hava"
+       }
+      ]
+     },
+     {
+      "id": "share",
+      "label": "Bütçe payı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "id": "goal",
+      "label": "Dönemin hedefi",
+      "type": "text",
+      "placeholder": "ör. Marka araması +%20"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "start",
+     "end",
+     "theme"
+    ],
+    "addLabel": "Dönem ekle"
+   }
+  ],
+  "vp_aw_ads": [
+   {
+    "id": "vp_aw_platforms",
+    "label": "Farkındalık Reklam Platformları",
+    "en": "Awareness Ad Platforms",
+    "type": "multiselect",
+    "explanation": "Farkındalık reklamlarının hangi platformlarda ve hangi kampanya türüyle verileceğini belirler. LinkedIn ve TikTok ayrıntıları 12. LinkedIn ve Pazarlama › TikTok Ads kararlarındadır.",
+    "scenario": "Video ve erişim reklamları seçiliyse.",
+    "example": "YouTube video erişim + Meta Bilinirlik.",
+    "rule": "Farkındalık reklamları şu platformlarda verilir: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "video_reach"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "youtube",
+      "label": "Google: YouTube video erişim (önerilen)",
+      "explanation": "Verimli erişim, atlanamaz erişim ya da hedef sıklık kampanyası.",
+      "scenario": "Video kreatifi varsa.",
+      "example": "Bumper + atlanabilir reklam, haftada 3 hedef sıklık.",
+      "ruleDetail": "YouTube video erişim kampanyası kurulur: verimli erişim (6 sn bumper + atlanabilir reklam; çoklu biçimde akış ve Shorts), atlanamaz erişim (15 sn; 30 sn ağırlıkla bağlı TV) ya da hedef sıklık (haftada 2–7 ya da ayda 4–12). Video görüntüleme kampanyası (hedef görüntüleme başı maliyet) yalnız izlenme hedefinde kullanılır."
+     },
+     {
+      "value": "demand_gen",
+      "label": "Google: Demand Gen (ilgi ve değerlendirme)",
+      "explanation": "YouTube, Discover, Gmail ve Görüntülü Reklam Ağı.",
+      "scenario": "Farkındalıktan sonraki adım için.",
+      "example": "Video izleyenlere Demand Gen.",
+      "ruleDetail": "Demand Gen erişim hedefi sunmaz (teklif tıklama, dönüşüm ya da dönüşüm değeri) ve sıklık sınırı desteklemez; farkındalık kampanyasının ikinci adımı olarak video izleyen ve siteyi ziyaret eden kitleye ilgi / değerlendirme amacıyla kullanılır."
+     },
+     {
+      "value": "meta",
+      "label": "Meta: Bilinirlik (önerilen)",
+      "explanation": "Facebook, Instagram ve Threads'te erişim, reklam hatırlanması ve video izlenme.",
+      "scenario": "Meta kullanılıyorsa.",
+      "example": "Reels ağırlıklı erişim kampanyası.",
+      "ruleDetail": "Meta'da Bilinirlik amacı kullanılır: performans hedefi reklam hatırlanma artışı, erişim ya da video (ThruPlay / 2 sn sürekli izlenme). Sıklık sınırı yalnız erişim ve ThruPlay hedeflerinde verilir. 200.000 kişiden büyük kitlede sabit BGM ile önceden Rezervasyon yapılabilir."
+     },
+     {
+      "value": "linkedin",
+      "label": "LinkedIn: Marka bilinirliği",
+      "explanation": "Erişim için optimize edilen B2B kampanyası; Thought Leader reklamları.",
+      "scenario": "B2B ve işveren markası.",
+      "example": "Kurucunun gönderisi Thought Leader reklamı.",
+      "ruleDetail": "LinkedIn'de Marka bilinirliği amacı (erişime göre optimize) kullanılır; çalışan ya da uzman gönderileri sahibinin izniyle Thought Leader reklamı olarak tanıtılır. Ayrıntılar 12. LinkedIn menüsündeki kararlara uyar."
+     },
+     {
+      "value": "tiktok",
+      "label": "TikTok: Erişim",
+      "explanation": "Erişim amacı ya da Erişim ve Sıklık rezervasyonu; Spark Ads.",
+      "scenario": "Genç kitle ve kısa video.",
+      "example": "İçerik üreticisi videosu Spark Ads ile.",
+      "ruleDetail": "TikTok'ta Erişim amacı (açık artırma) kullanılır; Erişim ve Sıklık rezervasyonu hesapta yoksa satış temsilcisiyle açılır. Organik ya da izinli içerik üreticisi videoları Spark Ads olarak tanıtılır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_ads_channels",
+      "map": {
+       "google": [
+        "youtube"
+       ],
+       "meta": [
+        "meta"
+       ],
+       "linkedin": [
+        "linkedin"
+       ],
+       "tiktok": [
+        "tiktok"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_freq",
+    "label": "Sıklık Yönetimi",
+    "en": "Frequency Management",
+    "type": "select",
+    "explanation": "Aynı kişiye ne sıklıkla ulaşılacağını belirler. Hatırlanma tekrarla oluşur, ama fazla tekrar bıktırır.",
+    "scenario": "Video ve erişim reklamları seçiliyse.",
+    "example": "Haftada 2–3 gösterim hedefi.",
+    "rule": "Farkındalık reklamlarında sıklık: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "video_reach"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "target",
+      "label": "Hedef sıklık: haftada 2–3 (önerilen)",
+      "explanation": "Ortalama haftalık gösterim hedefi.",
+      "scenario": "Çoğu farkındalık kampanyası.",
+      "example": "YouTube hedef sıklık 3.",
+      "ruleDetail": "YouTube'da hedef sıklık kampanyası haftada 2–3 hedefle kurulur (hedef sıklık sıklık sınırı değildir); öteki platformlarda haftada 3 gösterim üst sınırı uygulanır."
+     },
+     {
+      "value": "cap",
+      "label": "Sıklık sınırı: haftada en çok 5",
+      "explanation": "Kişi başına üst sınır.",
+      "scenario": "Küçük kitle ya da uzun kampanya.",
+      "example": "Haftada en çok 5 gösterim.",
+      "ruleDetail": "Video kampanyalarında, Meta erişim / ThruPlay hedeflerinde, LinkedIn ve TikTok'ta kişi başına haftada en çok 5 gösterim sınırı konur; Demand Gen'de sıklık sınırı yoktur."
+     },
+     {
+      "value": "platform",
+      "label": "Platform yönetsin",
+      "explanation": "Sıklık platformun otomatik ayarına bırakılır.",
+      "scenario": "Kısa süreli kampanya.",
+      "example": "Varsayılan ayar.",
+      "ruleDetail": "Sıklık platformların otomatik ayarına bırakılır; ortalama sıklık haftalık raporlanır, haftada 7'yi aşarsa kreatif yenilenir ya da kitle genişletilir."
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_creative",
+    "label": "Farkındalık Kreatif Kuralları",
+    "en": "Awareness Creative Rules",
+    "type": "multiselect",
+    "explanation": "Farkındalık videolarının ve görsellerinin nasıl hazırlanacağını belirler. Genel video reklam standardı Pazarlama › Reklam Ortak Kuralları'ndadır.",
+    "scenario": "Video ve erişim reklamları seçiliyse.",
+    "example": "Marka ilk 5 saniyede, altyazılı, dikey sürüm.",
+    "rule": "Farkındalık kreatiflerinde şu kurallar uygulanır: {labels}.",
+    "agents": [
+     "poz:pazarlama:content_marketing/multimedya-icerik-muduru/video-icerik-yapimcisi",
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru/marka-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "video_reach"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "brand_first",
+      "label": "Marka ve ana mesaj ilk 5 saniyede (önerilen)",
+      "explanation": "Atlanabilir reklam 5 saniyeden sonra geçilebilir.",
+      "scenario": "Her video.",
+      "example": "Logo ve vaat ilk sahnede.",
+      "ruleDetail": "Marka adı ya da logosu ve ana mesaj videonun ilk 5 saniyesinde görünür; atlanabilir reklam 5 saniye sonra geçilebildiği için asıl mesaj sona bırakılmaz."
+     },
+     {
+      "value": "sound_off",
+      "label": "Sesi kapalı izlemeye uygun (önerilen)",
+      "explanation": "Altyazı ve ekran yazısı.",
+      "scenario": "Sosyal akış videoları.",
+      "example": "Altyazılı Reels.",
+      "ruleDetail": "Videolar sessiz izlemeye uygun hazırlanır: altyazı ve ana mesajı taşıyan ekran yazısı bulunur."
+     },
+     {
+      "value": "vertical",
+      "label": "Dikey (9:16) sürüm (önerilen)",
+      "explanation": "Shorts, Reels ve TikTok için ayrı sürüm.",
+      "scenario": "Dikey yerleşimler kullanılıyorsa.",
+      "example": "16:9 ve 9:16 ayrı kurgu.",
+      "ruleDetail": "Her video için dikey 9:16 sürüm ayrı kurgulanır; yatay video dikey yerleşimde kırpılarak kullanılmaz."
+     },
+     {
+      "value": "bumper",
+      "label": "6 saniyelik kısa kesim",
+      "explanation": "Bumper reklam için.",
+      "scenario": "YouTube verimli erişim ve hedef sıklık.",
+      "example": "Ana videodan 6 sn kesim.",
+      "ruleDetail": "Ana videodan tek mesajlı 6 saniyelik bumper kesimi hazırlanır."
+     },
+     {
+      "value": "series",
+      "label": "Seri ve tekrar eden format",
+      "explanation": "Aynı formatın farklı bölümleri.",
+      "scenario": "Sürekli görünürlük.",
+      "example": "“60 saniyede ipucu” serisi.",
+      "ruleDetail": "Sürekli görünürlük içerikleri tanınır bir seri formatında (aynı açılış, aynı görsel dil) üretilir."
+     },
+     {
+      "value": "ai_label",
+      "label": "Yapay zekâ karakteri etiketlenir (önerilen)",
+      "explanation": "Ticari Reklam Yönetmeliği m. 18/8 (1.8.2026).",
+      "scenario": "Yapay zekâ ile üretilen insan benzeri karakter ya da ses varsa.",
+      "example": "“Bu videodaki karakter yapay zekâ ile üretilmiştir.”",
+      "ruleDetail": "Reklamda yapay zekâ ile üretilmiş, insandan ayırt edilemeyen dijital karakter ya da yazılım kullanılıyorsa bu durum açık, anlaşılır ve ayırt edilebilir biçimde belirtilir (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 18/8, 1.8.2026; uygulaması hukuk birimiyle teyit edilir)."
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_targeting",
+    "label": "Farkındalık Hedeflemesi",
+    "en": "Awareness Targeting",
+    "type": "multiselect",
+    "explanation": "Farkındalık reklamlarının kime gösterileceğini belirler. Farkındalık için geniş kitle esastır; dar hedefleme maliyeti artırır.",
+    "scenario": "Video ve erişim reklamları seçiliyse.",
+    "example": "Geniş kitle + mevcut müşteriler hariç + video izleyenlere ikinci adım.",
+    "rule": "Farkındalık hedeflemesi: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "video_reach"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "broad",
+      "label": "Geniş kitle: konum ve yaş (önerilen)",
+      "explanation": "Ayrıntılı hedefleme olmadan.",
+      "scenario": "Çoğu farkındalık kampanyası.",
+      "example": "Türkiye, 25–54.",
+      "ruleDetail": "Farkındalık kampanyaları konum ve yaşla sınırlanan geniş kitleye verilir; ayrıntılı ilgi alanı hedeflemesi yalnız kategori net değilse eklenir."
+     },
+     {
+      "value": "interests",
+      "label": "İlgi alanı ve yaşam olayları",
+      "explanation": "Kategoriyle ilgili ilgi alanları.",
+      "scenario": "Niş kategoriler.",
+      "example": "Yeni iş kuranlar.",
+      "ruleDetail": "İlgi alanı ve yaşam olayı hedeflemesi kategoriyle doğrudan ilgili seçeneklerle sınırlanır; her platformda seçeneğin hâlâ geçerli olduğu kampanya kurulurken kontrol edilir."
+     },
+     {
+      "value": "lookalike",
+      "label": "Benzer kitle",
+      "explanation": "Mevcut müşterilere benzeyen kitle.",
+      "scenario": "Rızalı müşteri listesi ya da onaylı piksel olayı varsa.",
+      "example": "Müşteri listesinden benzer kitle.",
+      "ruleDetail": "Benzer kitle kaynağı olarak yalnız hukuki dayanağı olan müşteri listeleri ya da onaylı piksel olayları kullanılır."
+     },
+     {
+      "value": "exclude_customers",
+      "label": "Mevcut müşteriler hariç (önerilen)",
+      "explanation": "Farkındalık bütçesi yeni kitleye harcanır.",
+      "scenario": "Müşteri listesi varsa.",
+      "example": "Satın alanlar hariç.",
+      "ruleDetail": "Mevcut müşteri listesi ve son 90 günde dönüşen ziyaretçiler farkındalık kampanyalarından hariç tutulur."
+     },
+     {
+      "value": "next_step",
+      "label": "Video izleyenlere ikinci adım (önerilen)",
+      "explanation": "İzleyenler ilgi / değerlendirme kampanyasına alınır.",
+      "scenario": "Video erişim kampanyası varsa.",
+      "example": "Videonun %50'sini izleyenlere Demand Gen.",
+      "ruleDetail": "Farkındalık videolarını izleyenler (YouTube'da izleyici, Meta'da ThruPlay kitlesi) ilgi / değerlendirme kampanyasına ve 13.7–13.8 reklam planlarına girdi olur; kitleler yalnız çerez onayı veren ziyaretçilerden oluşur."
+     },
+     {
+      "value": "targeted_ad_law",
+      "label": "Hedefli reklam bilgilendirmesi ve çocuk koruması (önerilen)",
+      "explanation": "Ticari Reklam Yönetmeliği m. 25/A (1.8.2026).",
+      "scenario": "Kişisel veriye dayalı hedefleme yapılıyorsa.",
+      "example": "Sitedeki kişiselleştirilmiş reklam alanında “Bu reklamı neden görüyorum” bilgisi.",
+      "ruleDetail": "Kişisel veriye dayalı hedefli reklamda reklamın hangi ölçütlerle gösterildiği ve bunların nasıl değiştirilebileceği tüketiciye doğrudan ve kolay erişilebilir biçimde sunulur (platformların “bu reklamı neden görüyorum” bilgisi açık tutulur, sitedeki kişiselleştirilmiş alanlarda ayrıca açıklanır); çocuk olduğu bilinen ya da makul olarak bilinmesi gereken kişilere profillemeyle hedefli reklam yapılmaz (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 25/A, 1.8.2026; hukuk birimiyle teyit edilir)."
+     }
+    ]
+   }
+  ],
+  "vp_aw_content": [
+   {
+    "id": "vp_aw_pillars",
+    "label": "Marka İçerik Temaları",
+    "en": "Brand Content Pillars",
+    "type": "multiselect",
+    "explanation": "Blog ve sosyal medya takvimine girecek marka içeriklerinin temalarını belirler. Bu içerikler arama fırsatından değil marka tanıtımından gelir.",
+    "scenario": "Marka içerikleri seçiliyse.",
+    "example": "Uzmanlık + ekip + müşteri hikâyeleri.",
+    "rule": "Marka içerikleri şu temalardan oluşur: {labels}.",
+    "agents": [
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru/marka-yoneticisi",
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru",
+     "poz:pazarlama:social_media_marketing/kanal-yonetimi-yoneticisi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "brand_content"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "story",
+      "label": "Marka hikâyesi ve değerler",
+      "explanation": "Neden kurulduğu, neye inandığı.",
+      "scenario": "Yeni markalar.",
+      "example": "Kuruluş hikâyesi videosu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "expertise",
+      "label": "Uzmanlık ve düşünce liderliği (önerilen)",
+      "explanation": "Sektöre dair görüş, rehber ve öngörü.",
+      "scenario": "B2B ve uzmanlık gerektiren hizmetler.",
+      "example": "Sektör raporu yorumu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "people",
+      "label": "Kurucu ve ekip",
+      "explanation": "İnsan yüzü; çalışan ve kurucu içerikleri.",
+      "scenario": "Güven gerektiren kategoriler.",
+      "example": "Ekipten bir gün.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "customers",
+      "label": "Müşteri hikâyeleri",
+      "explanation": "İzinli müşteri deneyimleri.",
+      "scenario": "Referansı olan işletmeler.",
+      "example": "Müşteri röportajı.",
+      "ruleDetail": "Müşteri hikâyeleri yalnız yazılı izinle ve Ortak Bilgiler › Referanslar'daki izin durumuna göre yayımlanır."
+     },
+     {
+      "value": "product_education",
+      "label": "Ürün / hizmet tanıtımı ve kullanım",
+      "explanation": "Ürünün ne işe yaradığı ve nasıl kullanıldığı.",
+      "scenario": "Ürün bilinirliği hedefi varsa.",
+      "example": "60 saniyede kullanım.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "behind",
+      "label": "Kamera arkası",
+      "explanation": "Üretim, hazırlık, süreç.",
+      "scenario": "Süreci ilgi çeken işler.",
+      "example": "Üretim hattından kısa video.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "impact",
+      "label": "Sosyal sorumluluk",
+      "explanation": "Topluluğa ve çevreye katkı.",
+      "scenario": "Somut bir çalışma varsa.",
+      "example": "Gönüllülük günü.",
+      "ruleDetail": "Sosyal sorumluluk ve çevre beyanları yalnız belgelenebilen çalışmalar için yapılır; çevresel beyanlarda Ticari Reklam Yönetmeliği'ndeki kurallara uyulur."
+     },
+     {
+      "value": "community",
+      "label": "Topluluk ve kullanıcı içeriği",
+      "explanation": "Kullanıcıların paylaşımları.",
+      "scenario": "Aktif topluluk varsa.",
+      "example": "Kullanıcı paylaşımlarının derlemesi.",
+      "ruleDetail": "Kullanıcı içerikleri yalnız sahibinin izniyle ve kaynağı belirtilerek paylaşılır."
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_brand_share",
+    "label": "Takvimde Marka İçeriklerinin Payı",
+    "en": "Brand Content Share",
+    "type": "number",
+    "explanation": "Blog ve sosyal medya takviminde marka içeriklerinin yüzde kaç yer alacağını belirler. Kalan pay arama fırsatlarından gelen içeriklerdir.",
+    "scenario": "Marka içerikleri seçiliyse.",
+    "example": "%25.",
+    "rule": "Blog ve sosyal medya takviminde içeriklerin {value} kadarı marka içeriği, kalanı arama fırsatlarından gelen içeriktir; oran haftalık plana uygulanır.",
+    "agents": [
+     "poz:pazarlama:content_marketing/icerik-uretimi-muduru",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "brand_content"
+      ]
+     }
+    ],
+    "unit": "%",
+    "min": 0,
+    "max": 100,
+    "default": 25
+   },
+   {
+    "id": "vp_aw_pr",
+    "label": "PR ve Medya Çalışmaları",
+    "en": "PR & Media",
+    "type": "multiselect",
+    "explanation": "Farkındalık için yapılacak PR ve medya çalışmalarını belirler. Basın bülteni biçimi ve basın iletişimi Pazarlama › Basın Bülteni & Medya İlişkileri'ndedir.",
+    "scenario": "PR, medya ve influencer seçiliyse.",
+    "example": "Lansman bülteni + uzman yorumu + sektör podcast konukluğu.",
+    "rule": "PR ve medya çalışmaları: {labels}; her çalışma bir kampanya dönemine bağlanır.",
+    "agents": [
+     "poz:kurumsal-iletisim:10.02/basin-ve-medya-iliskileri/kidemli-medya-iliskileri-uzmani",
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "pr_influencer"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "releases",
+      "label": "Basın bültenleri (önerilen)",
+      "explanation": "Lansman, yatırım, ortaklık, rakam.",
+      "scenario": "Haber değeri olan gelişme varsa.",
+      "example": "Lansman bülteni.",
+      "ruleDetail": "Basın bültenleri kampanya dönemlerinin başında yayımlanır; biçim ve dağıtım Pazarlama › Basın Bülteni & Medya İlişkileri kararlarına uyar."
+     },
+     {
+      "value": "expert",
+      "label": "Uzman yorumu ve röportaj",
+      "explanation": "Gazetecilere uzman görüşü sunmak.",
+      "scenario": "Uzmanlık markası.",
+      "example": "Sektör haberine yorum.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "data_story",
+      "label": "Veri ya da araştırma haberi",
+      "explanation": "Kendi verisinden ya da anketinden haber.",
+      "scenario": "Veri sahibi işletmeler.",
+      "example": "Yıllık sektör anketi.",
+      "ruleDetail": "Araştırma haberlerinde yöntem, örneklem ve tarih açıkça yazılır; kişisel veri paylaşılmaz."
+     },
+     {
+      "value": "awards",
+      "label": "Ödül başvuruları",
+      "explanation": "Sektör ödülleri.",
+      "scenario": "Başarı hikâyesi varsa.",
+      "example": "Yılın girişimi başvurusu.",
+      "ruleDetail": ""
+     },
+     {
+      "value": "guest",
+      "label": "Podcast ve etkinlik konukluğu",
+      "explanation": "Başka yayınlarda konuşmacılık.",
+      "scenario": "Uzmanlık markası.",
+      "example": "Sektör podcastine konukluk.",
+      "ruleDetail": ""
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_pr_on",
+      "map": {
+       "true": [
+        "releases"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_influencer",
+    "label": "Influencer ve İçerik Üretici İş Birlikleri",
+    "en": "Influencer & Creator Partnerships",
+    "type": "multiselect",
+    "explanation": "Influencer ve içerik üretici iş birliklerinin biçimini belirler. Bütün iş birliklerinde Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 23/A geçerlidir.",
+    "scenario": "PR, medya ve influencer seçiliyse.",
+    "example": "Mikro influencer + UGC içerik üreticileri.",
+    "rule": "Influencer ve içerik üretici iş birlikleri: {labels}.",
+    "agents": [
+     "poz:pazarlama:social_media_marketing/influencer-ve-icerik-ureticileri-yoneticisi/influencer-pazarlama-uzmani",
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "pr_influencer"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "micro",
+      "label": "Mikro / niş influencer (önerilen)",
+      "explanation": "Sektöre özgü, görece küçük ama ilgili kitle.",
+      "scenario": "Çoğu marka.",
+      "example": "Sektörde güvenilen beş hesap.",
+      "ruleDetail": "Mikro influencer seçiminde kitle uyumu, etkileşim oranı ve takipçi kalitesi kontrol edilir; her dönem birden çok hesapla çalışılır."
+     },
+     {
+      "value": "macro",
+      "label": "Makro / ünlü",
+      "explanation": "Geniş erişimli hesaplar.",
+      "scenario": "Büyük kampanya dönemleri.",
+      "example": "Lansman yüzü.",
+      "ruleDetail": "Makro influencer yalnız büyük kampanya dönemlerinde, yazılı sözleşme ve hukuk onayıyla çalışılır."
+     },
+     {
+      "value": "ugc",
+      "label": "İçerik üretici (UGC) ve uzmanlar",
+      "explanation": "Marka hesabında ya da reklamda kullanılacak içerik üretimi; B2B'de sektör uzmanları.",
+      "scenario": "Reklam kreatifi gerekiyorsa.",
+      "example": "UGC videoları reklamda.",
+      "ruleDetail": "Üretilen içeriğin marka hesabında ve reklamda kullanım hakkı, süresi ve kanalları sözleşmede yazılır."
+     },
+     {
+      "value": "none",
+      "label": "Influencer kullanılmayacak",
+      "explanation": "PR ve medya ilişkileriyle sınırlı.",
+      "scenario": "Kategori ya da bütçe uygun değilse.",
+      "example": "—",
+      "ruleDetail": "Influencer ve içerik üretici iş birliği yapılmaz.",
+      "exclusive": true
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_influencer_rules",
+    "label": "Influencer İş Birliği Kuralları",
+    "en": "Influencer Rules",
+    "type": "multiselect",
+    "explanation": "Influencer iş birliklerinde uygulanacak kuralları belirler. Reklam etiketi 1 Ağustos 2026'dan beri yönetmelikle zorunludur.",
+    "scenario": "Influencer ile çalışılıyorsa.",
+    "example": "Reklam etiketi + yazılı sözleşme + reklam yetkisi.",
+    "rule": "Influencer iş birliklerinde şu kurallar uygulanır: {labels}.",
+    "agents": [
+     "poz:pazarlama:social_media_marketing/influencer-ve-icerik-ureticileri-yoneticisi/influencer-pazarlama-uzmani",
+     "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/mevzuat-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "pr_influencer"
+      ]
+     },
+     {
+      "field": "vp_aw_influencer",
+      "in": [
+       "micro",
+       "macro",
+       "ugc"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "ad_label",
+      "label": "“Reklam” ya da “Tanıtım” etiketi (önerilen)",
+      "explanation": "Ticari Reklam Yönetmeliği m. 23/A (1.8.2026).",
+      "scenario": "Her iş birliği.",
+      "example": "“Reklam · @marka tarafından sağlandı.”",
+      "ruleDetail": "Her paylaşımda “Reklam” ya da “Tanıtım” ifadesi ve reklam verenin adı / ticaret unvanı ya da “@[reklam veren] tarafından sağlandı.” gibi açıklama yer alır; etiket ilk karşılaşmada, ekranı kaydırmadan görülür, öteki etiketlerden önce gelir, renk ve fondan ayırt edilir; içerik birden çok paylaşıma yayılırsa her birinde bulunur; yalnız sesli paylaşımda yayının başında ve reklamdan önce “[reklam veren] hakkında reklam/tanıtım içerir.” denir (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 23/A). #işbirliği, #sponsor gibi etiketler tek başına yetmez."
+     },
+     {
+      "value": "contract",
+      "label": "Yazılı sözleşme (önerilen)",
+      "explanation": "Etiket yükümlülüğü, içerik onayı, kullanım hakkı.",
+      "scenario": "Her iş birliği.",
+      "example": "Standart iş birliği sözleşmesi.",
+      "ruleDetail": "Her iş birliği yazılı sözleşmeyle yapılır: reklam etiketi yükümlülüğü, içerik onay süreci, yasak ifadeler, kullanım hakkı ve süresi, ödeme ve iptal şartları yazılır. Reklam veren, ajans ve influencer ayrı ayrı sorumludur; reklam veren uyumu denetler."
+     },
+     {
+      "value": "gifts",
+      "label": "Hediye ürün de reklamdır (önerilen)",
+      "explanation": "Ücretsiz ya da indirimli ürün karşılığı paylaşım.",
+      "scenario": "Ürün gönderimi yapılıyorsa.",
+      "example": "“Ürünleri gönderdiği için @markaya teşekkürler.”",
+      "ruleDetail": "Ücretsiz ya da indirimli ürün, çekiliş, etkinlik daveti karşılığı yapılan paylaşımlar da reklam etiketi taşır; hediye ürün kendi satın alınmış gibi gösterilmez."
+     },
+     {
+      "value": "ad_rights",
+      "label": "Reklam yetkisi (Spark Ads, iş ortaklığı reklamı, Thought Leader)",
+      "explanation": "Influencer gönderisinin reklam olarak tanıtılması.",
+      "scenario": "Başarılı paylaşımlar reklamda kullanılacaksa.",
+      "example": "TikTok Spark Ads kodu.",
+      "ruleDetail": "Influencer gönderileri yalnız yazılı izinle reklam olarak tanıtılır (TikTok Spark Ads, Meta iş ortaklığı reklamı, LinkedIn Thought Leader); izin süresi sözleşmede yazılır."
+     },
+     {
+      "value": "tracking",
+      "label": "Kişiye özel UTM ya da kod",
+      "explanation": "Her influencer için ayrı ölçüm.",
+      "scenario": "Etkiyi karşılaştırmak için.",
+      "example": "utm_content=influencer-adi.",
+      "ruleDetail": "Her influencer için ayrı UTM ve gerekiyorsa ayrı indirim kodu kullanılır; erişim, etkileşim ve marka araması değişimi dönem sonunda karşılaştırılır."
+     },
+     {
+      "value": "vetting",
+      "label": "Kitle uyumu ve sahte takipçi kontrolü",
+      "explanation": "Seçim ölçütleri.",
+      "scenario": "Her yeni influencer.",
+      "example": "Etkileşim oranı ve kitle ülkesi kontrolü.",
+      "ruleDetail": "Influencer seçilmeden önce kitlenin ülkesi, yaşı, etkileşim oranı ve geçmiş iş birlikleri kontrol edilir; rakip markayla eş zamanlı iş birliği sözleşmede düzenlenir."
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_offline",
+    "label": "Etkinlik, Sponsorluk ve Açık Hava",
+    "en": "Events, Sponsorship & OOH",
+    "type": "multiselect",
+    "explanation": "Çevrim dışı farkındalık çalışmalarını belirler. Etkinlik ayrıntıları 8.8 Etkinlikler'de, açık hava kreatifleri 9. Kreatif Tasarım › Açık Hava'dadır.",
+    "scenario": "Etkinlik, sponsorluk, açık hava seçiliyse.",
+    "example": "Sektör fuarı + webinar serisi + şehir içi açık hava.",
+    "rule": "Çevrim dışı farkındalık çalışmaları: {labels}; hepsinde QR kod ve UTM ile ölçüm yapılır.",
+    "agents": [
+     "poz:pazarlama:campaign_event_marketing/etkinlik-pazarlamasi-yoneticisi",
+     "poz:kurumsal-iletisim:10.07/sponsorluk-yonetimi"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_levers",
+      "in": [
+       "offline"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "events",
+      "label": "Webinar ve kendi etkinlikleri (önerilen)",
+      "explanation": "Markanın düzenlediği etkinlikler.",
+      "scenario": "Uzmanlık markası.",
+      "example": "Çeyrekte bir webinar.",
+      "ruleDetail": "Kendi etkinlikleri kampanya dönemlerine yerleştirilir ve 8.8 Etkinlikler'e kayıt olarak girer."
+     },
+     {
+      "value": "fairs",
+      "label": "Fuar ve konferans",
+      "explanation": "Sektör fuarlarında stand ya da konuşmacılık.",
+      "scenario": "B2B ve sektörel ürünler.",
+      "example": "Yıllık sektör fuarı.",
+      "ruleDetail": "Fuar ve konferans katılımında ziyaretçi verisi yalnız aydınlatma yapılmış ve izin alınmış formla toplanır."
+     },
+     {
+      "value": "sponsorship",
+      "label": "Sponsorluk",
+      "explanation": "Etkinlik, takım, yayın ya da topluluk sponsorluğu.",
+      "scenario": "Hedef kitlenin toplandığı bir alan varsa.",
+      "example": "Sektör ödül törenine sponsorluk.",
+      "ruleDetail": "Sponsorluk anlaşmasında marka görünürlüğü (logo, konuşma, stand), ölçüm yöntemi ve hak süresi yazılır."
+     },
+     {
+      "value": "ooh",
+      "label": "Açık hava (outdoor)",
+      "explanation": "Billboard, raket, toplu taşıma, dijital ekran.",
+      "scenario": "Yerel ya da şehir odaklı işler.",
+      "example": "Şehir içi dijital ekranlar.",
+      "ruleDetail": "Açık hava kreatifleri 9. Kreatif Tasarım › Açık Hava ve Büyük Format kurallarına uyar; ölçüm QR kod, kısa adres ve bölgesel marka araması değişimiyle yapılır."
+     },
+     {
+      "value": "local",
+      "label": "Topluluk ve yerel etkinlikler",
+      "explanation": "Mahalle, okul, dernek etkinlikleri.",
+      "scenario": "Yerel işletmeler.",
+      "example": "Yerel festivalde stand.",
+      "ruleDetail": ""
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_evt_on",
+      "map": {
+       "true": [
+        "events"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "vp_aw_measure": [
+   {
+    "id": "vp_aw_metrics",
+    "label": "Bilinirlik Göstergeleri",
+    "en": "Awareness Metrics",
+    "type": "multiselect",
+    "explanation": "Bilinirliğin hangi göstergelerle ölçüleceğini belirler. Aylık takip tablosu ve aylık kontrol promptu bu göstergeleri kullanır.",
+    "scenario": "Farkındalık planı kurulurken.",
+    "example": "Marka araması + ses payı + erişim + brand lift.",
+    "rule": "Bilinirlik şu göstergelerle ölçülür: {labels}; her gösterge kampanya öncesi başlangıç değeriyle ve önceki yılın aynı ayıyla karşılaştırılır.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:social_media_marketing/sosyal-dinleme-ve-analitik-yoneticisi/sosyal-dinleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "brand_search",
+      "label": "Marka araması (önerilen)",
+      "explanation": "Search Console ve Google Ads'te marka adı içeren sorgular.",
+      "scenario": "Her projede.",
+      "example": "Aylık marka sorgusu gösterimi.",
+      "ruleDetail": "Marka araması Search Console'da marka adını içeren sorguların aylık gösterimi ve Google Ads'te marka kelimelerinin aranma hacmiyle ölçülür; marka sorguları 13.3'teki marka ayrımıyla aynı listeden alınır."
+     },
+     {
+      "value": "share_of_search",
+      "label": "Ses payı — share of search (önerilen)",
+      "explanation": "Marka aramalarının kategorideki bütün marka aramalarına oranı.",
+      "scenario": "Rakipler biliniyorsa.",
+      "example": "Marka %12, üç rakip toplam %88.",
+      "ruleDetail": "Ses payı, markanın aylık aranma hacminin kendisi ve 10.1 Rakip Listesi'ndeki markaların toplam aranma hacmine oranıdır; her ay aynı rakip listesi ve aynı kaynakla (Anahtar Kelime Planlayıcı ya da Google Trends) hesaplanır."
+     },
+     {
+      "value": "reach",
+      "label": "Erişim, sıklık ve video izlenme",
+      "explanation": "Reklam ve organik erişim, ortalama sıklık, izlenme oranları.",
+      "scenario": "Video ve erişim reklamları varsa.",
+      "example": "Aylık tekil erişim ve %75 izlenme.",
+      "ruleDetail": "Erişim tekil kişi olarak raporlanır ve dönemler arasında toplanmaz; video izlenme %25 / %50 / %75 / %100 ile raporlanır."
+     },
+     {
+      "value": "brand_lift",
+      "label": "Brand lift çalışması",
+      "explanation": "Reklam hatırlanması ve bilinirlik artışı anketi.",
+      "scenario": "Bütçe platformun asgarisini karşılıyorsa.",
+      "example": "Q2 kampanyasında Brand Lift.",
+      "ruleDetail": "Brand lift çalışmaları büyük kampanya dönemlerinde, Brand Lift Çalışmaları kararındaki platformlarda yapılır; sonuç kontrol grubuna göre artış olarak raporlanır."
+     },
+     {
+      "value": "mentions",
+      "label": "Marka anmaları",
+      "explanation": "Sosyal medyada ve basında marka adının geçtiği içerikler.",
+      "scenario": "PR ve influencer çalışılıyorsa.",
+      "example": "Aylık anma sayısı ve duygu.",
+      "ruleDetail": "Marka anmaları sosyal dinleme ve basın takibiyle aylık sayılır; olumlu / olumsuz dağılımı ayrıca yazılır."
+     },
+     {
+      "value": "direct",
+      "label": "Doğrudan ve marka kaynaklı trafik",
+      "explanation": "GA4'te doğrudan trafik ve marka aramasından gelen ziyaretler.",
+      "scenario": "Her projede.",
+      "example": "Aylık doğrudan oturum.",
+      "ruleDetail": "GA4'te doğrudan trafik ve organik marka aramasından gelen oturumlar aylık izlenir; kampanya dönemlerinde önceki yılın aynı dönemiyle karşılaştırılır."
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_lift",
+    "label": "Brand Lift Çalışmaları",
+    "en": "Brand Lift Studies",
+    "type": "multiselect",
+    "explanation": "Brand lift çalışmasının hangi platformlarda yapılacağını belirler. Çalışmalar ücretsizdir ama asgari harcama ister ve her hesapta açık değildir.",
+    "scenario": "Brand lift göstergesi seçiliyse.",
+    "example": "YouTube kampanyasında Google Brand Lift.",
+    "rule": "Brand lift çalışmaları: {labels}; çalışma bütçesi platformun asgari tutarını karşılamıyorsa yapılmaz ve yerine marka araması ile ses payı esas alınır.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_aw_metrics",
+      "in": [
+       "brand_lift"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "google",
+      "label": "Google Brand Lift / Search Lift",
+      "explanation": "Video ve Demand Gen kampanyalarında; hesap temsilcisiyle.",
+      "scenario": "YouTube erişim kampanyası varsa.",
+      "example": "Reklam hatırlanması + bilinirlik.",
+      "ruleDetail": "Google Brand Lift en çok 3 soruyla (reklam hatırlanması, bilinirlik, değerlendirme, beğeni, satın alma niyeti) kurulur; Türkiye için 10 günlük en az bütçe tek soruda 5.000 $, iki soruda 10.000 $, üç soruda 20.000 $ karşılığıdır ve gerçekleşen harcama da bunu tutmalıdır. Search Lift reklamın marka aramasına etkisini ölçer; ikisi de her hesapta açık değildir (hesap temsilcisi)."
+     },
+     {
+      "value": "meta",
+      "label": "Meta Brand Lift",
+      "explanation": "Hesap temsilcisiyle ya da Deneyler'de marka anketi testi.",
+      "scenario": "Meta Bilinirlik kampanyası varsa.",
+      "example": "Reklam hatırlanması sorusu.",
+      "ruleDetail": "Meta Brand Lift en çok 3 soruyla, reklam hatırlanması sorusu zorunlu olarak ve tek dilde (Türkçe destekli) kurulur; Türkiye için en az bütçe 15.000 $ karşılığıdır (15 Eylül 2026 itibarıyla). Test süresince aynı marka için başka kampanya çalışmaz, kreatif ve bütçe değiştirilmez."
+     },
+     {
+      "value": "linkedin",
+      "label": "LinkedIn Brand Lift",
+      "explanation": "Kendi kurulum; 14–90 gün.",
+      "scenario": "LinkedIn marka bilinirliği kampanyası varsa.",
+      "example": "Bilinirlik sorusu.",
+      "ruleDetail": "LinkedIn Brand Lift testi kampanya yöneticisi yetkisiyle kurulur; tek soru için en az 60.000 $, iki soru için 90.000 $, her ek soru için 45.000 $ bütçe ve 14–90 gün süre gerekir."
+     },
+     {
+      "value": "tiktok",
+      "label": "TikTok Brand Lift",
+      "explanation": "Yalnız hesap yöneticisiyle.",
+      "scenario": "TikTok erişim kampanyası varsa.",
+      "example": "Reklam hatırlanması.",
+      "ruleDetail": "TikTok Brand Lift yalnız hesap yöneticisiyle kurulur; asgari tutar yayımlanmadığı için kampanya planlanırken hesap yöneticisinden alınır."
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_targets",
+    "label": "Yıllık Bilinirlik Hedefleri",
+    "en": "Annual Awareness Targets",
+    "type": "matrix",
+    "explanation": "Plan döneminin bilinirlik hedeflerini belirler. Boş bırakılan hedef için Claude başlangıç değerine ve geçmiş veriye dayanan öneri yapar; rakam uydurulmaz.",
+    "scenario": "Farkındalık planı kurulurken.",
+    "example": "Marka araması +%25, ses payı %15, aylık tekil erişim 400.000.",
+    "rule": "Plan döneminin bilinirlik hedefleri: {rows}. Boş bırakılan hedefler için başlangıç değerine ve geçmiş veriye dayanan öneri yapılır ve gerekçesi yazılır.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:marketing_strategy_brand/marka-yonetimi-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "target",
+      "label": "Yıllık hedef"
+     }
+    ],
+    "rowHead": "Hedef",
+    "cols": [
+     {
+      "id": "brand_search",
+      "label": "Marka araması artışı",
+      "type": "number",
+      "min": 0,
+      "max": 1000,
+      "decimals": 0,
+      "unit": "%"
+     },
+     {
+      "id": "sos",
+      "label": "Ses payı",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "decimals": 1,
+      "unit": "%"
+     },
+     {
+      "id": "reach",
+      "label": "Aylık tekil erişim",
+      "type": "number",
+      "min": 0,
+      "decimals": 0,
+      "unit": "adet"
+     },
+     {
+      "id": "lift",
+      "label": "Reklam hatırlanma artışı",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "decimals": 1,
+      "unit": "%"
+     }
+    ]
+   },
+   {
+    "id": "vp_aw_track",
+    "label": "Aylık Bilinirlik Takibi",
+    "en": "Monthly Awareness Tracking",
+    "type": "records",
+    "explanation": "Her ayın bilinirlik göstergelerini tutar. Kampanya öncesi ay başlangıç değeridir. Aylık kontrol promptu bu tabloyu okur ve yeni ayın değerlerini önerir.",
+    "scenario": "Plan yürürlüğe girince her ay.",
+    "example": "2027-03 — marka araması 4.200 — ses payı %13,5 — erişim 380.000.",
+    "rule": "Aylık bilinirlik takibi: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:social_media_marketing/sosyal-dinleme-ve-analitik-yoneticisi/sosyal-dinleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "awareness"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "month",
+      "label": "Ay",
+      "type": "text",
+      "placeholder": "YYYY-AA"
+     },
+     {
+      "id": "brand_search",
+      "label": "Marka araması",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "sos",
+      "label": "Ses payı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 1
+     },
+     {
+      "id": "reach",
+      "label": "Tekil erişim",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "freq",
+      "label": "Ortalama sıklık",
+      "type": "number",
+      "min": 0,
+      "decimals": 1
+     },
+     {
+      "id": "mentions",
+      "label": "Marka anması",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "direct",
+      "label": "Doğrudan oturum",
+      "type": "number",
+      "unit": "adet",
+      "min": 0
+     },
+     {
+      "id": "note",
+      "label": "Not",
+      "type": "text",
+      "placeholder": "ör. Lansman ayı; başlangıç değeri"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "brand_search",
+     "sos",
+     "reach"
+    ],
+    "addLabel": "Ay ekle"
+   }
+  ],
   "vp_pool": [
    {
     "id": "vp_pool",
@@ -2089,7 +3792,7 @@
     "type": "multiselect",
     "explanation": "Uygulama promptlarının hangi aşamaları içereceğini belirler. Seçilmezse uygun aşamaların hepsi üretilir. Her aşamanın sonunda Claude rapor verir ve onay bekler.",
     "scenario": "Promptları almadan önce.",
-    "example": "Veri toplama, fırsat raporu, içerik planı, reklam planı, birleştirme, aylık güncelleme.",
+    "example": "Veri toplama, fırsat raporu, içerik planı, reklam planı, marka bilinirliği planı, birleştirme, aylık güncelleme.",
     "rule": "Yıllık plan uygulama promptu şu aşamaları içerir: {labels}. Her aşamanın sonunda Claude rapor verir ve kullanıcı onayı olmadan sonraki aşamaya geçmez.",
     "agents": [
      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
@@ -2109,7 +3812,7 @@
     "options": [
      {
       "value": "collect",
-      "label": "1. Veri toplama ve kalite kontrolü (önerilen)",
+      "label": "Veri toplama ve kalite kontrolü (önerilen)",
       "explanation": "Seçilen kaynaklardan 16 aylık veri; CSV adımları, kalite raporu.",
       "scenario": "Her plan.",
       "example": "veri/ klasörü + veri-kalite-raporu.md.",
@@ -2117,7 +3820,7 @@
      },
      {
       "value": "report",
-      "label": "2. Fırsat ve rakip açığı raporu (önerilen)",
+      "label": "Fırsat ve rakip açığı raporu (önerilen)",
       "explanation": "Eşikler ve puanla fırsat listesi, rakip içerik açığı, organik rakip önerisi.",
       "scenario": "Her plan.",
       "example": "firsat-raporu.md + firsatlar.json.",
@@ -2125,7 +3828,7 @@
      },
      {
       "value": "content",
-      "label": "3. İçerik planı (önerilen)",
+      "label": "İçerik planı (önerilen)",
       "explanation": "Haftalık ve aylık blog / sosyal medya planı; 8.3 / 8.4 JSON.",
       "scenario": "Blog ya da sosyal medya planlanıyorsa.",
       "example": "icerik-plani.md + plan JSON.",
@@ -2142,7 +3845,7 @@
      },
      {
       "value": "ads",
-      "label": "4. Reklam planı (önerilen)",
+      "label": "Reklam planı (önerilen)",
       "explanation": "Meta ve Google kampanyaları, haftalık / aylık reklam ve bütçe planı; 8.9 / 8.10 JSON.",
       "scenario": "Reklam kanalı seçiliyse.",
       "example": "reklam-plani.md + plan JSON.",
@@ -2158,8 +3861,24 @@
       ]
      },
      {
+      "value": "awareness",
+      "label": "Marka bilinirliği planı (önerilen)",
+      "explanation": "Kampanya dönemleri, aylık farkındalık takvimi, video / PR / influencer / etkinlik planı, başlangıç değerleri ve brand lift uygunluğu.",
+      "scenario": "Marka bilinirliği planlanıyorsa.",
+      "example": "marka-bilinirligi-plani.md + plan-bilinirlik.json.",
+      "ruleDetail": "",
+      "showIf": [
+       {
+        "field": "vp_channels",
+        "in": [
+         "awareness"
+        ]
+       }
+      ]
+     },
+     {
       "value": "merge",
-      "label": "5. Birleştirme ve kontrol (önerilen)",
+      "label": "Birleştirme ve kontrol (önerilen)",
       "explanation": "Tek plan JSON'u; tarih, sayı, bütçe, metin sınırı ve hukuk kontrolleri.",
       "scenario": "İçerik ya da reklam planı varsa.",
       "example": "plan.json + kontrol-raporu.md.",
@@ -2167,7 +3886,7 @@
      },
      {
       "value": "review",
-      "label": "6. Aylık kontrol ve çeyreklik yeniden plan",
+      "label": "Aylık kontrol ve çeyreklik yeniden plan",
       "explanation": "Sıra değişimi, dönüşüm, bütçe sapması; çeyrek sonunda yeni plan.",
       "scenario": "Plan yürürlüğe girince her ay.",
       "example": "aylik-kontrol-YYYY-AA.md.",

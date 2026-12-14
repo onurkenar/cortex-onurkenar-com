@@ -34,6 +34,7 @@ function ctx(){
  let LD=load();if(LD)row("Beklenen içerik iş yükü (plan dönemi)",loadTxt(LD)+(LD.roles.some(x=>x.k)?" · kapasite "+LD.roles.filter(x=>x.k).map(x=>`${x.l} ${f1(x.k)} saat`).join(", "):""),FI.ip_lb_plan&&shown(FI.ip_lb_plan)?"ip_lb_plan":(has("vp_channels","blog")?"mk_blog_cadence":"mk_social_cadence"));
  let rv=typeof ocRivals==="function"?ocRivals().length:0;
  row("Rakip Listesi (10.1)",rv?rv+" rakip":"","oc_competitors");
+ if(has("vp_channels","awareness"))row("Ana Marka Mesajı (Ortak Bilgiler)",txt(state.oc_key_message).slice(0,90),"oc_key_message");
  return R}
 /* ---------- Faz 4: beklenen içerik iş yükü (2026-12-14) ----------
    Pazarlama › blog / sosyal sıklık × plan dönemi (8.1, BL.period) → beklenen yazı / paylaşım sayısı; süre ve rol 8.13 İş Gücü
@@ -99,12 +100,16 @@ const env=()=>state.vp_env==="claude_ai"?"claude_ai":"claude_code";
 const DIR=()=>env()==="claude_ai"?"":"yillik-plan/";
 const fname=()=>"yillik-plan-"+((typeof exSlug==="function"&&exSlug(brand()))||"proje")+".md";
 const STAGES=[
- {k:"collect",t:"Aşama 1 — Veri toplama ve kalite kontrolü",d:"Seçilen kaynaklardan 16 aylık veri, CSV / API / MCP adımları ve veri kalite raporu."},
- {k:"report",t:"Aşama 2 — Fırsat ve rakip açığı raporu",d:"Eşikler ve puanla fırsat listesi, rakip içerik açığı, organik rakip önerileri; firsatlar.json."},
- {k:"content",t:"Aşama 3 — İçerik planı (haftalık ve aylık)",d:"Blog ve sosyal medya planı; 8.3 / 8.4'e aktarılacak JSON.",need:()=>has("vp_channels","blog")||has("vp_channels","social")},
- {k:"ads",t:"Aşama 4 — Reklam planı (haftalık ve aylık)",d:"Meta ve Google kampanyaları, mevsimsel bütçe, haftalık reklam işleri; 8.9 / 8.10'a aktarılacak JSON.",need:()=>has("vp_channels","google_ads")||has("vp_channels","meta_ads")},
- {k:"merge",t:"Aşama 5 — Birleştirme ve kontrol",d:"Tek plan JSON'u; tarih, sayı, bütçe, metin sınırı ve hukuk kontrolleri.",need:()=>STAGES[2].need()||STAGES[3].need()},
- {k:"review",t:"Aşama 6 — Aylık kontrol ve çeyreklik yeniden plan",d:"Sıra değişimi, dönüşüm, bütçe sapması; çeyrek sonunda sonraki çeyreğin planı."}];
+ {k:"collect",t:"Veri toplama ve kalite kontrolü",d:"Seçilen kaynaklardan 16 aylık veri, CSV / API / MCP adımları ve veri kalite raporu."},
+ {k:"report",t:"Fırsat ve rakip açığı raporu",d:"Eşikler ve puanla fırsat listesi, rakip içerik açığı, organik rakip önerileri; firsatlar.json."},
+ {k:"content",t:"İçerik planı (haftalık ve aylık)",d:"Blog ve sosyal medya planı; 8.3 / 8.4'e aktarılacak JSON.",need:()=>has("vp_channels","blog")||has("vp_channels","social")},
+ {k:"ads",t:"Reklam planı (haftalık ve aylık)",d:"Meta ve Google kampanyaları, mevsimsel bütçe, haftalık reklam işleri; 8.9 / 8.10'a aktarılacak JSON.",need:()=>has("vp_channels","google_ads")||has("vp_channels","meta_ads")},
+ {k:"awareness",t:"Marka bilinirliği planı",d:"Kampanya dönemleri, aylık farkındalık takvimi, video / PR / influencer / etkinlik planı, başlangıç değerleri ve brand lift uygunluğu; 13.10 / 13.13 / 8.4 / 8.8 / 8.10'a aktarılacak JSON.",need:()=>has("vp_channels","awareness")},
+ {k:"merge",t:"Birleştirme ve kontrol",d:"Tek plan JSON'u; tarih, sayı, bütçe, metin sınırı ve hukuk kontrolleri.",need:()=>["content","ads","awareness"].some(k=>{let x=STAGES.find(y=>y.k===k);return x&&x.need()})},
+ {k:"review",t:"Aylık kontrol ve çeyreklik yeniden plan",d:"Sıra değişimi, dönüşüm, bütçe sapması; çeyrek sonunda sonraki çeyreğin planı."}];
+/* Aşama numarası görünen (koşulu sağlanan) aşamalara göre verilir; seçimden (vp_stages) bağımsızdır. */
+const sn=k=>{let L=STAGES.filter(x=>!x.need||x.need()),i=L.findIndex(x=>x.k===k);return i<0?"":String(i+1)};
+const ttl=S=>"Aşama "+sn(S.k)+" — "+S.t;
 function stages(){let sel=arr("vp_stages");return STAGES.filter(x=>(!x.need||x.need())&&(!sel.length||sel.includes(x.k)))}
 const ul=a=>a.filter(Boolean).map(x=>"- "+x).join("\n");
 const ol=a=>a.filter(Boolean).map((x,i)=>(i+1)+". "+x).join("\n");
@@ -122,6 +127,8 @@ function ctxMd(){
  if(has("vp_channels","meta_ads"))L.push("Meta Ads aylık bütçe: "+(money(state.mk_meta_budget)||"girilmedi"));
  if(typeof mkAud==="function"){let a="";try{a=mkAud()}catch(e){}if(a)L.push("Hedef kitle: "+a)}
  let sv=lines(state.oc_services).slice(0,40),kw=lines(state.oc_keywords).slice(0,60),rv=rivals();
+ if(has("vp_channels","awareness")){[["oc_key_message","Ana marka mesajı"],["oc_tagline","Kısa tanıtım"],["brand_tone","Marka ses tonu"],["brand_personality","Marka kişiliği"],["brand_address","Hitap şekli"]].forEach(([id,l])=>{let v=labs(id).join(", ");if(v)L.push(l+" (Ortak Bilgiler): "+v.slice(0,400))});
+  ["mk_gads_budget","mk_meta_budget","mk_li_budget","mk_tt_budget"].forEach((id,i)=>{let v=money(state[id]);if(v&&!(i<2&&has("vp_channels",["google_ads","meta_ads"][i])))L.push(["Google Ads","Meta Ads","LinkedIn Ads","TikTok Ads"][i]+" aylık bütçe: "+v)})}
  let o="## Bağlam\n"+ul(L);
  if(sv.length)o+="\n\n### Ürün / hizmetler (Ortak Bilgiler › “Ad | sayfa adresi”)\n"+ul(sv);
  if(kw.length)o+="\n\n### Mevcut hedef sorgular (Ortak Bilgiler)\n"+ul(kw);
@@ -173,30 +180,33 @@ function stage(k){
   +`\n\nÇıktılar:\n- ${DIR()}reklam-plani.md: aylık bütçe tablosu (Ay | Google | Meta | Toplam | Gerekçe — aylık bütçe kararlarının 12 katı korunur), haftalık reklam takvimi (ISO hafta | Kanal | Kampanya | İş: açılış / test / kreatif yenileme / bütçe değişimi), kampanya yapısı, hukuk onayı listesi.\n- ${DIR()}plan-reklam.json (yalnız JSON; olmayan kanalın anahtarını yazma):\n{`
   +(g?`\n  "googleAds": {"kampanyalar":[{"id":"K-01 (yalnız var olanı güncellerken)","tur":"search|pmax|remarketing","konu":"…","ad":"(boşsa Cortex önerir)","pay":"yüzde, sayı","gerekce":"…","negatifler":["…"],"gruplar":[{"ad":"…","url":"açılış sayfası","yol":"parca1/parca2 (her biri ≤ 15)","basliklar":["≤ 30 karakter, 3–15 adet"],"aciklamalar":["≤ 90 karakter; arama 2–4, PMax 2–5 ve en az biri ≤ 60"],"uzunBasliklar":["≤ 90, yalnız PMax / yeniden pazarlama, 1–5"],"anahtarlar":["[tam eşleme]","\\"sıralı eşleme\\""],"temalar":["PMax arama teması ≤ 80, en çok 50"],"negatifler":["…"]}]}],"negatifler":["hesap düzeyi negatif"]}${m?",":""}`:"")
   +(m?`\n  "metaAds": {"kampanyalar":[{"amac":"şu değerlerden biri: ${objs}","konu":"…","ad":"(boşsa Cortex önerir)","pay":"yüzde","sayfa":"açılış sayfası","gerekce":"…","setler":[{"ad":"…","kitle":"…","pay":"yüzde"}]}],"kreatifler":[{"ad":"…","kampanya":"kampanyanın ad ya da konusu","birincil":"birincil metin (ilk 125 karakter akışta görünür)","baslik":"≤ 40","aciklama":"≤ 30","buton":"Teklif Al | Daha Fazla Bilgi Al | Kaydol | Bize Ulaşın | Şimdi Ara | Mesaj Gönder | WhatsApp Mesajı Gönder | İndir | Şimdi Başvur | Rezervasyon Yap | Alışveriş Yap","gorsel":"görsel / video brief'i","olcu":"p45 | sq | v916 | carousel | v45 | collection"}]}`:"")+"\n}"}
- if(k==="merge")return ol(["Önceki aşamaların JSON'larını tek dosyada birleştir: "+DIR()+"plan.json = {\"bloglar\", \"paylasimlar\", \"googleAds\", \"metaAds\"} (olmayan anahtarı yazma).","Tarihler plan dönemi içinde mi, aynı gün aynı kanalda çakışma var mı?","Haftalık ve aylık içerik sayıları Pazarlama'daki sıklık kararlarını aşıyor mu?","Aylık reklam bütçeleri toplamı yıllık bütçeyi (aylık bütçe × 12) aşıyor mu, kampanya payları %100 ediyor mu?","Google başlık ≤ 30, açıklama ≤ 90, tema ≤ 80; Meta başlık ≤ 40, açıklama ≤ 30 sınırları tutuyor mu?","Reklam metinlerinde rakip adı, markası ya da logosu geçiyor mu? Geçiyorsa çıkar.","Hukuk onayı gereken kalemler işaretli mi?"])+`\n\nÇıktı: ${DIR()}kontrol-raporu.md (bulunan ve düzeltilen sorunlar). Ardından kullanıcıya plan.json'u Cortex › Yıllık İçerik & Reklam Planı › Uygulama Promptları › “Plan JSON'unu içe aktar” kutusuna yüklemesini söyle.`;
- if(k==="review")return ul([R("vp_review"),"Bu ayın verisini Aşama 1'deki yollarla al (yalnız son ay ve önceki yılın aynı ayı).","firsatlar.json'daki her fırsatın sırasını güncelle: sıralamaya giren, yükselen, düşen; yayımlanan içeriklerin ilk 4 haftalık sonucu.",R("vp_targets")?"Yıllık hedeflere göre ilerleme: "+R("vp_targets"):"Yıllık hedef tanımlanmadıysa önceki yılın aynı dönemine göre ilerleme yaz.","Reklam: bütçe sapması, sonuç başına maliyet, kreatif yorgunluğu; değişiklik önerilerini gerekçesiyle yaz (uygulama kullanıcı onayıyla).","Çeyreğin son ayındaysan yeni fırsatlarla sonraki çeyreğin içerik ve reklam planını Aşama 3–5 biçiminde yenile."])+`\n\nÇıktı: ${DIR()}aylik-kontrol-YYYY-AA.md ve güncellenmiş firsatlar.json (tarih: kontrol günü; kullanıcı Fırsat Havuzu'na içe aktarır — sıra geçmişine o ay eklenir, durumlar korunur).`;
+ if(k==="awareness")return awStage();
+ if(k==="merge")return ol(["Önceki aşamaların JSON'larını tek dosyada birleştir: "+DIR()+"plan.json = {\"bloglar\", \"paylasimlar\", \"googleAds\", \"metaAds\""+(has("vp_channels","awareness")?", \"donemler\", \"etkinlikler\", \"takip\"":"")+"} (olmayan anahtarı yazma; aynı tarihte aynı kanalda içerik ve marka paylaşımı çakışıyorsa birini kaydır).","Tarihler plan dönemi içinde mi, aynı gün aynı kanalda çakışma var mı?","Haftalık ve aylık içerik sayıları Pazarlama'daki sıklık kararlarını aşıyor mu?","Aylık reklam bütçeleri toplamı yıllık bütçeyi (aylık bütçe × 12) aşıyor mu, kampanya payları %100 ediyor mu?","Google başlık ≤ 30, açıklama ≤ 90, tema ≤ 80; Meta başlık ≤ 40, açıklama ≤ 30 sınırları tutuyor mu?","Reklam metinlerinde rakip adı, markası ya da logosu geçiyor mu? Geçiyorsa çıkar.","Hukuk onayı gereken kalemler işaretli mi?",has("vp_channels","awareness")?"Marka bilinirliği: kampanya dönemlerinin bütçe payları toplamı %100'ü aşıyor mu, farkındalık ve performans bütçeleri toplamı aylık bütçe kararlarını aşıyor mu, influencer paylaşımlarında “Reklam” ya da “Tanıtım” etiketi ve reklam verenin adı var mı (Yönetmelik m. 23/A), yapay zekâ karakteri etiketlendi mi (m. 18/8)?":""])+`\n\nÇıktı: ${DIR()}kontrol-raporu.md (bulunan ve düzeltilen sorunlar). Ardından kullanıcıya plan.json'u Cortex › Yıllık İçerik & Reklam Planı › Uygulama Promptları › “Plan JSON'unu içe aktar” kutusuna yüklemesini söyle.`;
+ if(k==="review")return ul([R("vp_review"),"Bu ayın verisini Aşama "+sn("collect")+"'deki yollarla al (yalnız son ay ve önceki yılın aynı ayı).","firsatlar.json'daki her fırsatın sırasını güncelle: sıralamaya giren, yükselen, düşen; yayımlanan içeriklerin ilk 4 haftalık sonucu.",R("vp_targets")?"Yıllık hedeflere göre ilerleme: "+R("vp_targets"):"Yıllık hedef tanımlanmadıysa önceki yılın aynı dönemine göre ilerleme yaz.","Reklam: bütçe sapması, sonuç başına maliyet, kreatif yorgunluğu; değişiklik önerilerini gerekçesiyle yaz (uygulama kullanıcı onayıyla).",has("vp_channels","awareness")?"Bilinirlik: seçilen göstergeleri ("+(labs("vp_aw_metrics").join(", ")||"marka araması, ses payı, erişim")+") bu ay için hesapla, başlangıç değeri ve önceki yılın aynı ayıyla karşılaştır; plan-bilinirlik.json {\"takip\":[…]} biçiminde ver (kullanıcı 13.13 takip tablosuna aktarır). Kampanya dönemi bittiyse dönem raporu yaz (erişim, sıklık, video izlenme, marka araması değişimi, brand lift sonucu).":"",
+   "Çeyreğin son ayındaysan yeni fırsatlarla sonraki çeyreğin içerik, reklam"+(has("vp_channels","awareness")?" ve marka bilinirliği":"")+" planını Aşama "+[sn("content")||sn("ads")||sn("awareness"),sn("merge")].filter(Boolean).join("–")+" biçiminde yenile."])+`\n\nÇıktı: ${DIR()}aylik-kontrol-YYYY-AA.md ve güncellenmiş firsatlar.json (tarih: kontrol günü; kullanıcı Fırsat Havuzu'na içe aktarır — sıra geçmişine o ay eklenir, durumlar korunur).`;
  return ""}
 const HEAD=()=>`# Yıllık içerik ve reklam planı — uygulama promptları\n\n> Cortex Configurator ile üretildi · ${new Date().toISOString().slice(0,10)}\n`;
-function stageMd(k){let S=STAGES.find(x=>x.k===k);return S?[HEAD(),ctxMd(),rulesMd(),workMd(),"## "+S.t+"\n"+S.d+"\n\n"+stage(k)].join("\n\n"):""}
-function md(){let L=stages();return [HEAD(),"Aşamaları sırayla yürüt; her aşamanın sonunda rapor ver ve onay bekle.\n\n"+ol(L.map(x=>x.t)),ctxMd(),rulesMd(),workMd(),...L.map(S=>"## "+S.t+"\n"+S.d+"\n\n"+stage(S.k))].join("\n\n")}
+function stageMd(k){let S=STAGES.find(x=>x.k===k);return S?[HEAD(),ctxMd(),rulesMd(),workMd(),"## "+ttl(S)+"\n"+S.d+"\n\n"+stage(k)].join("\n\n"):""}
+function md(){let L=stages();return [HEAD(),"Aşamaları sırayla yürüt; her aşamanın sonunda rapor ver ve onay bekle.\n\n"+ol(L.map(x=>ttl(x))),ctxMd(),rulesMd(),workMd(),...L.map(S=>"## "+ttl(S)+"\n"+S.d+"\n\n"+stage(S.k))].join("\n\n")}
 function issues(){let I=[],go=(id,t)=>{let f=FI[id];I.push(f?`${E(t)} <button type="button" class="linkBtn" data-v26="view" onclick="goToField('${f.section}','${id}')">Karara git →</button>`:E(t))};
  if(!active()){go("vp_channels","Plana girecek kanal seçilmedi.");return I}
  if(!txt(state.mk_period_start))go("mk_period_start","Plan dönemi girilmedi (8.1).");
  if(!arr("vp_sources").length)go("vp_sources","Veri kaynağı seçilmedi.");
  VP.warns().filter(w=>w.k!=="Öneri").forEach(w=>go(w.id,w.m));
  if(VP.ovWarns)VP.ovWarns().filter(w=>/^vp_/.test(w.id)).forEach(w=>go(w.id,w.m));
+ if(VP.awWarns)VP.awWarns().filter(w=>w.k!=="Öneri").forEach(w=>go(w.id,w.m));
  if(has("vp_channels","blog")&&!state.mk_blog_cadence)go("mk_blog_cadence","Blog yayın sıklığı seçilmedi.");
  if(has("vp_channels","social")&&!state.mk_social_cadence)go("mk_social_cadence","Sosyal medya yayın sıklığı seçilmedi.");
  if(!site())go("domain_name","Canlı site adresi girilmedi.");
  return I}
 function box(){let I=issues(),L=stages();
- const row=S=>`<li class="vpStage"><div><b>${E(S.t)}</b><span>${E(S.d)}</span></div><div class="mkBtns"><button type="button" class="btn" data-v26="view" onclick="vpCopy(this,'${S.k}')">Kopyala</button><button type="button" class="btn" data-v26="view" onclick="vpDl('${S.k}')">İndir</button><button type="button" class="btn" data-v26="view" aria-expanded="false" onclick="vpPrev(this,'${S.k}')">Önizle</button></div><pre class="lnPrevBox vpPrev" data-k="${S.k}" hidden></pre></li>`;
+ const row=S=>`<li class="vpStage"><div><b>${E(ttl(S))}</b><span>${E(S.d)}</span></div><div class="mkBtns"><button type="button" class="btn" data-v26="view" onclick="vpCopy(this,'${S.k}')">Kopyala</button><button type="button" class="btn" data-v26="view" onclick="vpDl('${S.k}')">İndir</button><button type="button" class="btn" data-v26="view" aria-expanded="false" onclick="vpPrev(this,'${S.k}')">Önizle</button></div><pre class="lnPrevBox vpPrev" data-k="${S.k}" hidden></pre></li>`;
  return `<section class="gCard mkExport vpExport" id="vpExport"><h3>Uygulama promptları</h3><p>Kararlarınızdan aşama başına bir prompt üretilir. Sırayla Claude'a verin; her aşamanın sonunda Claude rapor verip onayınızı bekler. Bütün aşamalar tek dosya olarak da indirilebilir: <code>${E(fname())}</code>.</p>${I.length?`<ul class="mkIssues">${I.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p class="mkOk">Eksik bilgi yok.</p>`}<ol class="vpStages">${L.map(row).join("")}</ol><div class="mkBtns"><button type="button" class="btn dark" data-v26="view" onclick="vpCopy(this)">Bütün aşamaları kopyala</button><button type="button" class="btn" data-v26="view" onclick="vpDl()">Tek dosya indir (.md)</button></div></section>`
-  +`<section class="gCard mkExport vpImport" id="vpImport"><h3>Plan JSON'unu içe aktar</h3><p>Claude'un Aşama 2–5'te ürettiği JSON'u (<code>plan.json</code>, <code>plan-icerik.json</code> ya da <code>plan-reklam.json</code>) yapıştırın ya da dosyadan seçin. <b>bloglar</b> 8.3'e, <b>paylasimlar</b> 8.4'e, <b>googleAds</b> 8.9'a, <b>metaAds</b> 8.10'a, <b>firsatlar</b> Fırsat Havuzu'na yazılır; aynı kimlikli ya da aynı konulu kayıt güncellenir.</p><textarea id="vpImpTx" rows="6" data-v26="view" placeholder='{"bloglar":[…],"paylasimlar":[…],"googleAds":{…},"metaAds":{…}}'></textarea><div class="mkBtns"><button type="button" class="btn dark" data-v26="view" onclick="vpImpGo()">İçe aktar</button><button type="button" class="btn" data-v26="view" onclick="document.getElementById('vpImpF').click()">Dosyadan seç</button><input type="file" id="vpImpF" accept=".json,application/json" hidden onchange="vpImpFile(this)"></div><p class="vpImpMsg" id="vpImpMsg" role="status"></p></section>`}
+  +`<section class="gCard mkExport vpImport" id="vpImport"><h3>Plan JSON'unu içe aktar</h3><p>Claude'un Aşama 2–${sn("merge")||sn("report")}'da ürettiği JSON'u (<code>plan.json</code>, <code>plan-icerik.json</code>, <code>plan-reklam.json</code> ya da <code>plan-bilinirlik.json</code>) yapıştırın ya da dosyadan seçin. <b>bloglar</b> 8.3'e, <b>paylasimlar</b> 8.4'e, <b>googleAds</b> 8.9'a, <b>metaAds</b> 8.10'a, <b>firsatlar</b> Fırsat Havuzu'na${has("vp_channels","awareness")?`, <b>donemler</b> 13.10 Kampanya Dönemleri'ne, <b>takip</b> 13.13 takip tablosuna, <b>etkinlikler</b> 8.8'e`:""} yazılır; aynı kimlikli ya da aynı konulu kayıt güncellenir.</p><textarea id="vpImpTx" rows="6" data-v26="view" placeholder='{"bloglar":[…],"paylasimlar":[…],"googleAds":{…},"metaAds":{…}}'></textarea><div class="mkBtns"><button type="button" class="btn dark" data-v26="view" onclick="vpImpGo()">İçe aktar</button><button type="button" class="btn" data-v26="view" onclick="document.getElementById('vpImpF').click()">Dosyadan seç</button><input type="file" id="vpImpF" accept=".json,application/json" hidden onchange="vpImpFile(this)"></div><p class="vpImpMsg" id="vpImpMsg" role="status"></p></section>`}
 window.vpExportBox=box;
 const _gh2=guideHtml;guideHtml=function(s){let h=_gh2.apply(this,arguments);if(s&&s.id===REP&&SI[REP])h=h.replace(/^(<div class="guide">)/,"$1"+box());return h};
 const gen=k=>k?stageMd(k):md();
-const dlName=k=>k?fname().replace(/\.md$/,"-"+(STAGES.findIndex(x=>x.k===k)+1)+"-"+k+".md"):fname();
+const dlName=k=>k?fname().replace(/\.md$/,"-"+sn(k)+"-"+k+".md"):fname();
 window.vpDl=k=>mkSave(gen(k),dlName(k),"text/markdown");
 window.vpPrev=function(b,k){let p=b.closest("li").querySelector(".vpPrev");if(!p)return;let o=p.hidden;p.hidden=!o;if(o)p.textContent=gen(k);b.setAttribute("aria-expanded",o)};
 window.vpCopy=async function(b,k){let t=gen(k),ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}if(b){let o=b.textContent;b.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı — Önizle'den seçin";setTimeout(()=>b.textContent=o,ok?1200:3500)}};
@@ -236,8 +246,12 @@ function imp(t){let d;try{d=JSON.parse(String(t||"").trim())}catch(e){return "JS
  if(d.googleAds)out.push(gImp(obj(d.googleAds)));
  if(d.metaAds)out.push(mImp(obj(d.metaAds)));
  if(Array.isArray(d.firsatlar))out.push(FI[PFID]?poolImp(d):"Fırsat Havuzu bulunamadı.");
- if(!out.length)return "Tanınan anahtar yok: bloglar, paylasimlar, googleAds, metaAds ya da firsatlar bekleniyor.";
- save();renderRules();renderProgress();if(Array.isArray(d.firsatlar)&&typeof refreshField==="function"&&document.querySelector('[data-field-id="vp_pool"]'))refreshField("vp_pool");return out.join(" ")}
+ if(Array.isArray(d.donemler))out.push(awPeriodImp(d.donemler));
+ if(Array.isArray(d.takip))out.push(awTrackImp(d.takip));
+ if(Array.isArray(d.etkinlikler))out.push(evImp(d.etkinlikler));
+ if(!out.length)return "Tanınan anahtar yok: bloglar, paylasimlar, googleAds, metaAds, firsatlar, donemler, takip ya da etkinlikler bekleniyor.";
+ save();renderRules();renderProgress();if(Array.isArray(d.firsatlar)&&typeof refreshField==="function"&&document.querySelector('[data-field-id="vp_pool"]'))refreshField("vp_pool");
+ ["vp_aw_campaigns","vp_aw_track"].forEach(id=>{if(typeof refreshField==="function"&&document.querySelector('[data-field-id="'+id+'"]'))refreshField(id)});return out.join(" ")}
 window.vpImport=imp;
 window.vpImpGo=function(){if(!requireProject())return;let t=document.getElementById("vpImpTx"),m=document.getElementById("vpImpMsg"),r=imp(t?t.value:"");if(m)m.textContent=r};
 window.vpImpFile=function(inp){if(!requireProject())return;let f=inp.files&&inp.files[0];if(!f)return;if(f.size>5e6){let m=document.getElementById("vpImpMsg");if(m)m.textContent="Dosya 5 MB'tan büyük.";return}f.text().then(t=>{let x=document.getElementById("vpImpTx");if(x)x.value=t;window.vpImpGo()});inp.value=""};
@@ -343,7 +357,16 @@ const VREL=[["vp_social_from_blog","mk_derive","Sosyal paylaşımların blogdan 
  ["vp_new_vs_refresh","mk_topic_sources","Eski yazıların güncellenmesi"],["vp_new_vs_refresh","semantic_rules","İçerik güncelliği gözden geçirmesi"],
  ["vp_pmax","mk_gads_types","Maksimum Performans kampanya kuralı"],
  ["vp_meta_cat","mk_meta_objectives","Katalog satışı kampanya amacı"],["vp_meta_comp","mk_meta_audience","Benzer kitle ve Advantage+ hedefleme"],
- ["vp_review","mk_plan_period","Plan dönemi ve gözden geçirme"],["vp_review","mk_report_rhythm","Rapor ritmi"],["vp_review","mk_comp_refresh","Rakip analizinin güncellenmesi"]];
+ ["vp_review","mk_plan_period","Plan dönemi ve gözden geçirme"],["vp_review","mk_report_rhythm","Rapor ritmi"],["vp_review","mk_comp_refresh","Rakip analizinin güncellenmesi"],
+ /* Marka bilinirliği (2026-12-14) */
+ ["vp_aw_goal","mk_goals","Pazarlama hedefleri (marka bilinirliği)"],["vp_aw_split","mk_ads_split","Kanallar arası bütçe dağılımı"],
+ ["vp_aw_platforms","mk_gads_yt","YouTube video formatları"],["vp_aw_platforms","mk_meta_objectives","Meta kampanya amaçları"],
+ ["vp_aw_platforms","ln_objectives","LinkedIn kampanya hedefleri"],["vp_aw_platforms","mk_tt_formats","TikTok reklam formatları"],
+ ["vp_aw_creative","mk_ads_video","Video reklam standardı"],["vp_aw_targeting","mk_meta_audience","Meta kitle"],
+ ["vp_aw_pr","mk_pr_types","Basın bülteni türleri"],["vp_aw_influencer_rules","mk_tt_spark","TikTok Spark Ads kaynağı"],
+ ["vp_aw_offline","mk_evt_types","Etkinlik türleri"],["vp_aw_offline","kt_ooh","Açık hava kreatifleri"],
+ ["vp_aw_metrics","mk_measure_scope","Ölçülecek veriler"],["vp_aw_metrics","vp_brand_terms","Marka sorgularının ayrılması"],
+ ["vp_aw_pillars","mk_topic_sources","Konu kaynakları"],["vp_aw_brand_share","vp_mix","Huni dağılımı"]];
 const VR={};VREL.forEach(([a,b,t])=>{(VR[a]=VR[a]||[]).push([b,t]);(VR[b]=VR[b]||[]).push([a,t])});
 const where=f=>{let s=SI[f.section];return (AREA_LB[AREA(s)]||"Kararlar")+" › "+s.name};
 const fnum=id=>{try{return typeof window.fieldNum==="function"?(window.fieldNum(id)||""):""}catch(e){return""}};
@@ -378,6 +401,70 @@ function ovWarns(){if(!active())return[];mixSync();let W=[],pair=(a,b,k,t,m)=>{W
    :"3. Google Ads › Marka, Rakip ve Çakışma'da “Rakip kampanyası” seçili, ama 13 › Google'da Rakip Hedeflemesi'nde “Rakip marka arama kampanyası” yok; yıllık reklam planı bu kampanyayı içermez. İkisini aynı yapın.")}
  return W}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(ovWarns);
+/* Marka bilinirliği uyarıları (2026-12-14) */
+const AW_CH={youtube:"google",demand_gen:"google",meta:"meta",linkedin:"linkedin",tiktok:"tiktok"},AW_CHN={google:"Google",meta:"Meta",linkedin:"LinkedIn",tiktok:"TikTok"};
+const AW_BUD={google:"mk_gads_budget",meta:"mk_meta_budget",linkedin:"mk_li_budget",tiktok:"mk_tt_budget"};
+function awWarns(){if(!(Array.isArray(state.vp_channels)&&state.vp_channels.includes("awareness")))return[];let W=[],t="Yıllık plan · bilinirlik";
+ let C=Array.isArray(state.vp_aw_campaigns)?state.vp_aw_campaigns:[],tot=C.reduce((a,r)=>a+(ratio(r&&r.share)||0),0);
+ if(isOn("vp_aw_campaigns")&&tot>100)W.push({id:"vp_aw_campaigns",k:"Uyumsuzluk",t,m:`Kampanya dönemlerinin bütçe payları toplamı %${tot}; farkındalık bütçesinin %100'ünü aşamaz.`});
+ let P=lst("vp_aw_platforms"),ch=Array.isArray(state.mk_ads_channels)?state.mk_ads_channels:[],miss=[...new Set(P.map(x=>AW_CH[x]).filter(c=>c&&!ch.includes(c)))];
+ if(miss.length)W.push({id:"vp_aw_platforms",k:"Eksik bilgi",t,m:`Farkındalık reklamı ${miss.map(c=>AW_CHN[c]).join(", ")} için planlandı ama Pazarlama › Reklam Kanalları'nda seçili değil; o kanalın bütçe ve ölçüm kararları açılmaz.`});
+ if(isOn("vp_aw_split")&&ratio(state.vp_aw_split)>0){let nb=[...new Set(P.map(x=>AW_CH[x]))].filter(c=>c&&ch.includes(c)&&!txt(state[AW_BUD[c]]));
+  if(nb.length)W.push({id:"vp_aw_split",k:"Eksik bilgi",t,m:`Farkındalık payı reklam bütçesinden ayrılıyor ama ${nb.map(c=>AW_CHN[c]).join(", ")} aylık bütçesi girilmedi.`})}
+ let inf=lst("vp_aw_influencer").filter(x=>x!=="none");
+ if(inf.length&&isOn("vp_aw_influencer_rules")&&!lst("vp_aw_influencer_rules").includes("ad_label"))W.push({id:"vp_aw_influencer_rules",k:"Uyumsuzluk",t,m:"Influencer ile çalışılıyor ama “Reklam” ya da “Tanıtım” etiketi kuralı seçili değil; 1 Ağustos 2026'dan beri Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 23/A ile zorunludur."});
+ if(inf.length&&!(state.mk_legal_on===true||state.mk_flow==="legal"||state.mk_flow_legal_required===true))W.push({id:"vp_aw_influencer",k:"Öneri",t,m:"Influencer iş birlikleri için hukuk onay akışı yok (Pazarlama › Hukuk ya da Onay Akışı); sözleşme ve reklam etiketi yayından önce kontrol edilmeli."});
+ if(lst("vp_aw_metrics").includes("share_of_search")&&!(typeof ocRivals==="function"&&ocRivals().length))W.push({id:"vp_aw_metrics",k:"Eksik bilgi",t,m:"Ses payı seçildi ama 10.1 Rakip Listesi boş; ses payı markanın aramalarının rakiplerle birlikte toplam marka aramalarına oranıdır."});
+ if(lst("vp_aw_message").includes("key_message")&&!txt(state.oc_key_message))W.push({id:"vp_aw_message",k:"Eksik bilgi",t,m:"Mesaj Ortak Bilgiler › Ana Marka Mesajı'ndan alınacak ama o karar boş."});
+ return W}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(awWarns);
+
 mixSync();
-window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,mixSync,rel:id=>(VR[id]||[]).map(x=>x[0])};
+
+/* ---------- Marka bilinirliği — Faz 2: aşama promptu ve içe aktarma (2026-12-14) ----------
+   Aşama 5 “Marka bilinirliği planı” (yalnız vp_channels ∋ awareness): marka-bilinirligi-plani.md + plan-bilinirlik.json
+   {donemler, paylasimlar, etkinlikler, metaAds, takip}. İçe aktarma: donemler → vp_aw_campaigns (ada göre), takip → vp_aw_track
+   (aya göre), etkinlikler → 8.8 ip_events (kimlik ya da ad + tarih), paylasimlar → 8.4 (spImport), metaAds → 8.10 (mImp; yalnız
+   Kampanya Amaçları'ndaki değerler — bilinirlik için “video”). YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları yalnız raporda. */
+const LEVK=["video_reach","brand_content","pr_influencer","offline"];
+function awStage(){const R2=id=>R(id),a=has;let L=[R2("vp_aw_goal"),R2("vp_aw_levers"),R2("vp_aw_split"),R2("vp_aw_rhythm"),R2("vp_aw_message"),
+  R2("vp_aw_campaigns")||(on("vp_aw_campaigns")?"Kampanya dönemi girilmedi: Aşama "+sn("collect")+" verisinden marka ve kategori aramalarının zirve aylarını bul; zirveden 4–8 hafta önce başlayan 2–4 dönem öner (tema, ana fikir, kaldıraçlar, bütçe payı, hedef).":""),
+  R2("vp_aw_platforms"),R2("vp_aw_freq"),R2("vp_aw_creative"),R2("vp_aw_targeting"),R2("vp_aw_pillars"),R2("vp_aw_brand_share"),R2("vp_aw_pr"),R2("vp_aw_influencer"),R2("vp_aw_influencer_rules"),R2("vp_aw_offline"),
+  R2("vp_aw_metrics"),R2("vp_aw_lift"),R2("vp_aw_targets"),R2("vp_aw_track"),
+  "Başlangıç değerleri: Aşama "+sn("collect")+" verisinden son 12 ayın aylık marka araması (Search Console'da 13.3'teki marka sorguları), ses payı (markanın ve 10.1 rakiplerinin aylık aranma hacmi, aynı kaynakla), doğrudan trafik ve varsa marka anması; kampanya öncesi son ay başlangıç değeridir, mevsimsellik önceki yılın aynı ayıyla ayrılır.",
+  on("vp_aw_split")&&state.vp_aw_split!=null&&state.vp_aw_split!==""?"Bütçe: farkındalık bütçesi = aylık reklam bütçeleri × %"+state.vp_aw_split+"; sürekli görünürlük ve kampanya dönemi payları aylara dağıtılır; farkındalık + performans toplamı aylık bütçe kararlarını aşmaz"+(sn("ads")?" ve Aşama "+sn("ads")+"'teki performans bütçesiyle çakışmaz":"")+".":"",
+  lst("vp_aw_metrics").includes("brand_lift")?"Brand lift uygunluğu: her dönemin platform bütçesini asgari tutarla karşılaştır (Google Türkiye: 10 günde tek soru 5.000 $, iki soru 10.000 $, üç soru 20.000 $; Meta Türkiye: 15.000 $; LinkedIn: tek soru 60.000 $; TikTok: hesap yöneticisinden). Tutmuyorsa çalışma önerme, yerine marka araması ve ses payı kullan; hesapta Brand Lift açık değilse hesap temsilcisine sorulacağını yaz.":"",
+  a("vp_channels","blog")||a("vp_channels","social")?"Marka içerikleri Aşama "+sn("content")+"'teki içerik takvimine Takvimde Marka İçeriklerinin Payı oranında yerleşir; aynı gün aynı kanalda arama fırsatı içeriğiyle çakışmaz.":"",
+  "PR, influencer ve etkinlikler kampanya dönemlerine bağlanır; her influencer paylaşımında “Reklam” ya da “Tanıtım” etiketi ve reklam verenin adı yer alır (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 23/A, 1.8.2026). Influencer adı ya da hesabı uydurma; yalnız seçim ölçütlerini ve aranacak profil türünü yaz.",
+  "YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları 8. menüde kayıt yeri olmadığından yalnız raporda yazılır (tür, hedef, sıklık, kreatif ihtiyacı, bütçe, dönem). Meta'da yalnız video izlenme amaçlı kampanyalar metaAds'e girer; erişim ve reklam hatırlanması kampanyaları raporda kalır."];
+ let ev=lst("vp_aw_offline").includes("events")&&FI.ip_events_rec,meta=lst("vp_aw_platforms").includes("meta")&&lst("mk_ads_channels").includes("meta"),soc=lst("vp_aw_levers").includes("brand_content")&&typeof window.spPrompt==="function";
+ let ET=(FI.mk_evt_types&&FI.mk_evt_types.options||[]).map(o=>o.value).join(" | ");
+ let J=`{\n  "donemler": [{"ad":"…","baslangic":"YYYY-AA-GG","bitis":"YYYY-AA-GG","tema":"tema / ana fikir","kaldiraclar":["${LEVK.join('","')}"],"pay":30,"hedef":"ör. marka araması +%20"}],`
+  +(soc?`\n  "paylasimlar": [],`:"")
+  +(ev?`\n  "etkinlikler": [{"ad":"…","tur":"${ET||"…"}","d":"YYYY-AA-GG","bas":"SS:DD","bit":"SS:DD","format":"online | yuz_yuze | hibrit","ozet":"…","hedefKitle":"…"}],`:"")
+  +(meta?`\n  "metaAds": {"kampanyalar":[{"amac":"video","konu":"…","pay":"yüzde","gerekce":"…","setler":[{"ad":"…","kitle":"…","pay":"yüzde"}]}],"kreatifler":[{"ad":"…","kampanya":"…","birincil":"…","baslik":"≤ 40","aciklama":"≤ 30","gorsel":"video brief'i","olcu":"v916 | v45 | sq"}]},`:"")
+  +`\n  "takip": [{"ay":"YYYY-AA","markaArama":0,"sesPayi":0,"erisim":0,"siklik":0,"anma":0,"dogrudan":0,"not":"başlangıç değeri"}]\n}`;
+ return ul(L)+`\n\nÇıktılar:\n- ${DIR()}marka-bilinirligi-plani.md: hedef ve başlangıç değerleri; kampanya dönemleri (tema, ana fikir, kaldıraçlar, bütçe, hedef); aylık farkındalık takvimi (Ay | Dönem / sürekli | Video ve erişim | Marka içerikleri | PR / influencer | Etkinlik / açık hava | Bütçe); platform başına kampanya yapısı; influencer seçim ölçütleri, sözleşme ve etiket kontrol listesi; ölçüm planı ve brand lift uygunluğu.\n- ${DIR()}plan-bilinirlik.json (yalnız JSON; olmayan anahtarı yazma; tarihler plan dönemi içinde):\n${J}`
+  +(soc?"\n\npaylasimlar dizisi marka içeriği paylaşımlarıdır; her öğe 8.4 Sosyal Paylaşımlar biçimindedir:\n"+window.spPrompt():"")}
+const num2=x=>{if(x==null||x==="")return null;if(typeof x==="number")return isFinite(x)?x:null;let n=parseFloat(String(x).replace(/\s/g,"").replace(",","."));return isNaN(n)?null:n};
+const DRE2=/^\d{4}-\d{2}-\d{2}$/;
+function awPeriodImp(A){let rows=Array.isArray(state.vp_aw_campaigns)?JSON.parse(JSON.stringify(state.vp_aw_campaigns)):[],a=0,u=0,sk=0;
+ A.slice(0,20).forEach(x=>{x=obj(x);let ad=clip(x.ad,120);if(!ad){sk++;return}let r=rows.find(y=>same(y&&y.name,ad));if(r)u++;else{r={name:ad};rows.push(r);a++}
+  if(DRE2.test(x.baslangic||""))r.start=x.baslangic;if(DRE2.test(x.bitis||""))r.end=x.bitis;if(x.tema)r.theme=clip(x.tema,300);if(x.hedef)r.goal=clip(x.hedef,200);
+  let lv=(Array.isArray(x.kaldiraclar)?x.kaldiraclar:[]).filter(v=>LEVK.includes(v));if(lv.length)r.levers=lv;let p=num2(x.pay);if(p!=null&&p>=0&&p<=100)r.share=p});
+ if(a||u)state.vp_aw_campaigns=rows;return `Kampanya dönemleri: ${a} eklendi, ${u} güncellendi${sk?`, ${sk} atlandı (adsız)`:""}.`+(FI.vp_aw_campaigns&&!shown(FI.vp_aw_campaigns)?" Not: 13.10 şu an kapalı (Farkındalık Ritmi dönemsel değil).":"")}
+function awTrackImp(A){let rows=Array.isArray(state.vp_aw_track)?JSON.parse(JSON.stringify(state.vp_aw_track)):[],a=0,u=0,sk=0;
+ const M={markaArama:"brand_search",sesPayi:"sos",erisim:"reach",siklik:"freq",anma:"mentions",dogrudan:"direct"};
+ A.slice(0,60).forEach(x=>{x=obj(x);let ay=String(x.ay||"").trim();if(!/^\d{4}-\d{2}$/.test(ay)){sk++;return}let r=rows.find(y=>y&&y.month===ay);if(r)u++;else{r={month:ay};rows.push(r);a++}
+  Object.keys(M).forEach(k=>{let n=num2(x[k]);if(n!=null&&n>=0)r[M[k]]=n});if(x.not)r.note=clip(x.not,200)});
+ rows.sort((p,q)=>String(p.month||"").localeCompare(String(q.month||"")));
+ if(a||u)state.vp_aw_track=rows;return `Bilinirlik takibi: ${a} ay eklendi, ${u} güncellendi${sk?`, ${sk} atlandı (ay YYYY-AA olmalı)`:""}.`}
+function evImp(A){if(!FI.ip_events_rec)return "Etkinlikler aktarılamadı: 8.8 bulunamadı.";let S=JSON.parse(JSON.stringify(obj(state.ip_events))),a=0,u=0,sk=0,
+  TY=(FI.mk_evt_types&&FI.mk_evt_types.options||[]).map(o=>o.value),TR=/^([01]\d|2[0-3]):[0-5]\d$/;
+ A.slice(0,50).forEach(x=>{x=obj(x);let ad=clip(x.ad,160),d=DRE2.test(x.d||"")?x.d:"";if(!ad){sk++;return}
+  let id=x.id&&S[x.id]?x.id:Object.keys(S).find(k=>same(S[k].ad,ad)&&(!d||S[k].d===d));if(id)u++;else{let n=Object.keys(S).map(k=>+((k.match(/^E-(\d+)$/)||[])[1]||0)).reduce((p,q)=>Math.max(p,q),0);id="E-"+String(n+1).padStart(2,"0");S[id]={};a++}
+  let r=S[id];r.ad=ad;if(d)r.d=d;if(TR.test(x.bas||""))r.bas=x.bas;if(TR.test(x.bit||""))r.bit=x.bit;if(TY.includes(x.tur))r.tur=x.tur;
+  ["format","ozet","hedefKitle","konular","notlar"].forEach(k=>{if(x[k])r[k]=clip(x[k],k==="ozet"||k==="notlar"?1500:300)})});
+ if(a||u)state.ip_events=S;return `Etkinlikler (8.8): ${a} eklendi, ${u} güncellendi${sk?`, ${sk} atlandı (adsız)`:""}.`+(!shown(FI.ip_events_rec)?" Not: 8.8 şu an kapalı (Pazarlama › Etkinlikler kapalı).":"")}
+window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,awWarns,mixSync,awStage,awPeriodImp,awTrackImp,evImp,rel:id=>(VR[id]||[]).map(x=>x[0])};
 })();

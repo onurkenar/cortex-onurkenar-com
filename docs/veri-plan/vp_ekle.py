@@ -110,6 +110,8 @@ if not UNDO:
                 fail('rehber eksik %s.%s' % (a['id'], k))
         obj = {'id': a['id'], 'code': '', 'name': a['name'], 'desc': a['desc'], 'en': a['en'], 'icon': a['icon'],
                'group': grp, 'area': area, 'sub': sub}
+        if a.get('refs'):
+            obj['refs'] = list(a['refs'])
         S.append(obj)
         SI[a['id']] = obj
         ADD_S.add(a['id'])
@@ -287,6 +289,11 @@ if not UNDO:
             mine = [True, False] if f['type'] == 'boolean' else [o['value'] for o in f.get('options') or []]
             if any(k not in dsrc for k in d.get('map', {})) or any(v not in mine for v in d.get('map', {}).values()):
                 fail('derive değeri yok: ' + f['id'])
+    for s in S:
+        if s.get('sub') == sub:
+            for r in s.get('refs') or []:
+                if r not in ids or SI.get(FI[r]['section'], {}).get('area') != 'common':
+                    fail('refs Ortak Bilgiler alanı değil: %s → %s' % (s['id'], r))
     # grup ardışık mı
     seen, prev = set(), None
     for s in S:

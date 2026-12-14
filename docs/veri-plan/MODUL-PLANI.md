@@ -118,3 +118,60 @@ Ortak çalışma kuralları: veri yoksa tahmin etme, araç verisi tahmindir diye
 4. **Bağlantılar ve doğrulama** — Yapılacaklar, Dışa Aktar, dashboard, MCP önerisi, uyarılar; üretilen JSON'ların 8. menüye ve şablonun `dogrula.mjs`'ine girişi; başsız Chrome testleri, boş projede promptların eski sürümle bayt bayt aynılığı.
 
 Kısıt: kaynak sayfa 25 MiB sınırına yakın; yayın kopyası `sikistir.py` ile küçülüyor, ama yeni veri küçük tutulmalı.
+
+---
+
+## 6. Marka bilinirliği eklentisi — kararlar (2026-12-14)
+
+Kullanıcı isteği: “Şu ana kadar yaptıklarımız müşteri aramaları ve rakip taktikleri üzerine kurgulanmış bir yapıydı; bu modülün içinde farkındalık yaratmaya yönelik, ürün bilinirliğini ve marka tanıtımını öne çıkaracak menüler de ekle.” Soru-cevapla belirlenen kararlar:
+
+| Konu | Karar |
+|---|---|
+| Kaldıraçlar | Hepsi: video ve erişim reklamları; marka içerikleri (organik); PR, medya ve influencer; etkinlik, sponsorluk, açık hava |
+| Ölçüm | Hepsi: marka araması ve ses payı (share of search); erişim, frekans, video izlenme; brand lift anketi; marka anmaları ve doğrudan trafik |
+| Bütçe | Farkındalık / performans oranla bölünür (oranı kullanıcı girer; aylara dağıtımda korunur) |
+| Takvim | Sürekli (always-on) görünürlük + yılda 2–4 dönemsel kampanya |
+| Reklam platformları | Google (YouTube + Demand Gen), Meta (erişim ve video), LinkedIn, TikTok |
+| Mesaj | Ortak Bilgiler'deki ana marka mesajı, ses tonu, kişilik + her kampanya dönemi için tema / ana fikir |
+| Influencer | Seçenekler: mikro / niş, makro / ünlü, içerik üretici (UGC) ve uzmanlar, “kullanılmayacak” (tek başına seçilir) |
+| Çıktı | Ayrı “Marka bilinirliği planı” aşaması + 8. menüye aktarma (8.4 paylaşım, 8.8 etkinlik, 8.10 Meta) + 13'te aylık takip tablosu. 8.9 Google Ads yalnız arama / P-Max / yeniden pazarlama tuttuğu için YouTube ve Demand Gen; LinkedIn ve TikTok (8. menüde kayıt ekranı yok) yalnız raporda |
+| Yerleşim | 13.8 Google Reklam Planı'ndan sonra; Fırsat Havuzu ve Uygulama Promptları numaraları kayar |
+| Kapı | 13.1 Plana Girecek Kanallar'a “Marka bilinirliği” seçeneği; seçilmezse bölümler gizli, mevcut projeler etkilenmez |
+| Sıra | Önce platform bilgileri resmî kaynaklardan doğrulanır (§7), sonra Faz 1 |
+
+### Önerilen bölümler
+
+1. **Marka Bilinirliği: Hedef, Mesaj ve Bütçe** — kaldıraçlar, bütçe oranı, platformlar, takvim yapısı; mesaj Ortak Bilgiler'den.
+2. **Kampanya Dönemleri ve Temalar** — tablo: dönem, tarih, tema / ana fikir, kaldıraçlar, bütçe payı.
+3. **Video ve Erişim Reklamları** — platform başına kampanya türü, frekans sınırı, kreatif kuralları.
+4. **Marka İçerikleri, PR, Influencer ve Etkinlik** — içerik temaları, PR, influencer biçimleri (reklam etiketi kuralı), etkinlik / sponsorluk / açık hava.
+5. **Bilinirlik Ölçümü ve Takip** — ölçüm yöntemleri, brand lift, aylık takip tablosu (marka araması, ses payı, erişim, anma, doğrudan trafik).
+6. **Uygulama Promptları** — ayrı aşama ve içe aktarma.
+
+## 7. Marka bilinirliği — doğrulama sonuçları
+
+Resmî sayfalardan, 2026-12-14. Meta yardım sayfaları gövdeyi JavaScript'le çizdiği için başsız Chrome ile okundu; Resmî Gazete metni ayrıca doğrudan okundu.
+
+| Konu | Doğrulanan bilgi | Kaynak |
+|---|---|---|
+| YouTube video erişim | Üç alt tür: verimli erişim (bumper + atlanabilir; çoklu biçimde akış ve Shorts), atlanamaz erişim (15 sn; 30 sn ağırlıkla bağlı TV), hedef sıklık. Video görüntüleme (hedef görüntüleme başı maliyet) ayrı alt tür. | support.google.com/google-ads/answer/10581234, /13982458 |
+| Video biçimleri | Bumper 6 sn; atlanabilir reklam 5 sn sonra geçilir; atlanamaz 15–60 sn (alt türe göre); Shorts < 60 sn önerilir. Video action kampanyaları Nisan 2026'ya kadar Demand Gen'e taşındı (yalnız arama özetinden). | /2375464, /15110871 |
+| Sıklık | Video kampanyasında sıklık sınırı kampanya düzeyinde (gün / hafta / ay); Demand Gen'de sıklık sınırı yok. Hedef sıklık haftada 2–7, ayda 4–12; sıklık sınırı değildir. | /6034106, /12400225 |
+| Demand Gen | YouTube (Shorts, akış, ana sayfa), Discover, Gmail, Görüntülü Reklam Ağı; teklif yalnız tıklama, dönüşüm, dönüşüm değeri — erişim hedefi yok. Görüntülü kampanyalar Haziran 2026'dan itibaren Demand Gen'e taşınıyor. | /13695777 |
+| Google Brand Lift | Ücretsiz; her hesapta açık değil (hesap temsilcisi); en çok 3 ölçüt (reklam hatırlanması, bilinirlik, ilişkilendirme, değerlendirme, beğeni, satın alma niyeti). 10 günlük en az bütçe Türkiye (A grubu): 1 soru 5.000 $, 2 soru 10.000 $, 3 soru 20.000 $; gerçekleşen harcama da tutmalı. Search Lift: reklamın marka aramasına etkisi, her hesapta açık değil. | /9049825, /9049373, /14716878 |
+| Meta bilinirlik | Marka bilinirliği → reklam hatırlanma artışı; erişim → erişim / gösterim; video → ThruPlay ya da 2 sn. Sıklık sınırı yalnız erişim ve ThruPlay hedefinde (1–90 gün). Rezervasyon (eski erişim ve sıklık): 200.000+ kişilik kitle, 6 aya kadar önceden, sabit BGM, teslim %100 garanti değil. | facebook.com/business/help/1438417719786914, /1629235777115312, /251123081984768; Marketing API ad-campaign |
+| Meta Brand Lift | Test ve kontrol grubu; hesap temsilcisiyle ya da Deneyler'de marka anketi testi; en çok 3 soru, reklam hatırlanması zorunlu, Türkçe destekli. En az bütçe 15 Eylül 2026 itibarıyla; Türkiye listede yok → varsayılan 15.000 $. | /1693381447650068, /530214117535893, /417527072254206 |
+| LinkedIn | Marka bilinirliği erişim için optimize edilir; biçimler tek görsel, carousel, video, etkinlik, metin, spotlight, takipçi, belge, makale / bülten, Thought Leader, sohbet. Thought Leader: çalışan / üye / içerik üreticisi gönderisi, sahibinden izin. Sıklık sınırı 7 günde 3–30 gösterim (bağlı TV'de tam, diğerlerinde kademeli). Brand Lift kendi kurulum: 1 soru 60.000 $, 2 soru 90.000 $, +45.000 $; 14–90 gün. | linkedin.com/help/lms/answer/a424570, a422880, a1399568, a461474; learn.microsoft.com/linkedin |
+| TikTok | Erişim amacı (açık artırma) ya da Erişim ve Sıklık (rezervasyon; açık değilse satış temsilcisi); sıklık sınırı ya da hedef sıklık. Brand Lift yalnız hesap yöneticisiyle, asgari tutar yayımlanmıyor. Spark Ads: kendi ya da izinle içerik üreticisi gönderisi. | ads.tiktok.com/help/article/reach-frequency-ad-buying-type, about-frequency-cap, tiktok-brand-lift-studies, spark-ads |
+| Influencer (TR) | **RG 1.7.2026 / 33297, yürürlük 1.8.2026:** Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 23/A — “Reklam” ya da “Tanıtım” ifadesi zorunlu + reklam verenin adı / ticaret unvanı ya da “@[reklam veren] tarafından sağlandı.” gibi açıklama; ilk karşılaşmada, ekranı kaydırmadan, diğer etiketlerden önce, renk ve fondan ayırt edilebilir; içerik birden çok paylaşıma yayılırsa her birinde; yalnız sesli paylaşımda yayının başında ve reklamdan önce “[reklam veren] hakkında reklam/tanıtım içerir.” 2021 Reklam Kurulu kılavuzundaki #Sponsor, #İşbirliği gibi etiketler tek başına yetmez. Kılavuz: reklam veren, ajans ve etkileyici ayrı ayrı sorumlu; hediye ürün kendi satın almış gibi gösterilemez. | resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm; ticaret.gov.tr kılavuz haberi (7.5.2021) |
+| Hedefli reklam (TR) | Aynı yönetmelik m. 25/A: hedefli reklamda reklamın hangi ölçütlerle gösterildiği ve bunların nasıl değiştirilebileceği tüketiciye doğrudan sunulur; çocuk olduğu bilinen ya da makul olarak bilinmesi gereken kişiye profillemeyle hedefli reklam yapılamaz. m. 18/8: insandan ayırt edilemeyen yapay zekâ karakteri ya da yazılım kullanımı açıkça belirtilir. m. 8'deki değişiklik yalnız gıda fıkrası; rakip adı kuralı aynı. | aynı RG |
+| Influencer kaydı | Etkileyiciler için resmî kayıt / lisans doğrulanamadı; vergi değişiklikleri yalnız haber kaynaklarında — metne yazılmaz. | — |
+| Ses payı | Les Binet, IPA EffWorks 2020: markanın organik aramalarının kategorideki bütün marka aramalarına oranı; pazar payının öncü göstergesi, kusursuz değil. | ipa.co.uk (14.10.2020) |
+
+Sonuç: Demand Gen farkındalık değil ilgi / değerlendirme adımı; brand lift eşikleri bütçeyle karşılaştırılıp uyarı verilir; influencer kuralı 2021 kılavuzu yerine yönetmelik m. 23/A'ya göre yazılır.
+
+## 8. Marka bilinirliği — fazlar
+
+1. **Kararlar (yapıldı, 2026-12-14)** — beş bölüm, 20 karar, kurallar, ilgili karar bağlantıları, uyarılar, Yapılacaklar tekrarları.
+2. **Uygulama promptu ve aktarma (yapıldı, 2026-12-14)** — 13.15'te ayrı “Marka bilinirliği planı” aşaması (kampanya dönemleri, aylık farkındalık takvimi, video / PR / influencer / etkinlik planı, ölçüm başlangıç değerleri, brand lift bütçe kontrolü); plan JSON'undaki paylaşımlar 8.4'e, etkinlikler 8.8'e, Meta bilinirlik kampanyaları 8.10'a, ay değerleri 13.13 takip tablosuna; YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları yalnız raporda.
+3. **Bağlantılar** — aylık kontrol aşamasına bilinirlik göstergeleri, Dışa Aktar ve dashboard özetleri, MCP önerisi.
