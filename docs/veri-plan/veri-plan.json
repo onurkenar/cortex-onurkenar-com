@@ -29,6 +29,7 @@
   "vp_aw_measure",
   "vp_results",
   "vp_governance",
+  "vp_risk",
   "vp_pool",
   "vp_report"
  ],
@@ -1051,6 +1052,44 @@
       "title": "Meta — Reklamların etkinlik geçmişi",
       "url": "https://www.facebook.com/business/help/289211751238030",
       "note": "Ads Manager'da kampanya, reklam seti ve reklam değişikliklerinin kim tarafından ne zaman yapıldığı."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_risk",
+   "name": "Riskler ve B Planı",
+   "en": "Risks & Contingency Plans",
+   "icon": "⚠",
+   "desc": "Planı bozabilecek olaylar: tetik eşikleri, ilk 48 saatte yapılacaklar, B planları, sorumlular ve olay kaydı",
+   "guide": {
+    "purpose": "Yıllık plan normal koşullar için yazılır; organik trafiğin bir güncellemeyle düşmesi, reklam hesabının askıya alınması ya da ölçümün kopması planı haftalarca yanlış yöne götürebilir. Riskleri önceden tanımlamak, olay anında panik değişiklik yerine hazır adımlarla hareket etmeyi sağlar.",
+    "criteria": [
+     "Planı en çok etkileyebilecek riskler seçildi mi?",
+     "Her riskin tetik eşiği, ilk 48 saatte yapılacaklar, B planı ve sorumlusu yazılı mı?",
+     "Olay anında bütçe ve hedef değişikliği için kural var mı?",
+     "Reklam hesaplarında birden çok yönetici ve yedek ödeme yöntemi var mı?"
+    ],
+    "pitfalls": [
+     "Google temel güncellemesi sırasında sitede büyük değişiklik yapmak.",
+     "Askıya alınan reklam hesabının yerine yeni hesap açmak.",
+     "Ölçüm koptuğunda akıllı teklif kampanyalarının hedefini değiştirmek."
+    ],
+    "resources": [
+     {
+      "title": "Google Arama — Temel güncellemeler",
+      "url": "https://developers.google.com/search/updates/core-updates?hl=tr",
+      "note": "Güncelleme tamamlandıktan sonra en az bir hafta bekleyip önceki haftayla karşılaştırın; iyileşmenin görünmesi aylar sürebilir."
+     },
+     {
+      "title": "Google Search Status Dashboard",
+      "url": "https://status.search.google.com/",
+      "note": "Temel güncellemelerin ve arama kesintilerinin başlangıç ve bitiş tarihleri."
+     },
+     {
+      "title": "Google Ads — Hesabın askıya alınması",
+      "url": "https://support.google.com/google-ads/answer/2375414?hl=tr",
+      "note": "İtirazlar tek tek gönderilir; askıya alınan hesap yeniden etkinleştirilmeden açılan yeni hesaplar da askıya alınabilir."
      }
     ]
    }
@@ -10092,6 +10131,755 @@
       }
      }
     ]
+   }
+  ],
+  "vp_risk": [
+   {
+    "id": "vp_risks",
+    "label": "İzlenecek Riskler",
+    "en": "Risks to Monitor",
+    "type": "multiselect",
+    "explanation": "Planı bozabilecek olaylardan hangilerinin izleneceğini belirler. Her riskin tetik eşiği, ilk 48 saatte yapılacaklar ve B planı kurala yazılır; Risk Planı tablosunda sorumlu ve kontrol sıklığı girilir.",
+    "scenario": "Her planda.",
+    "example": "Organik düşüş, reklam hesabının askıya alınması, ölçüm kopması, stok.",
+    "rule": "Plan şu risklere karşı izlenir: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "organic_drop",
+      "label": "Organik trafik düşüşü (Google temel güncellemesi dahil)",
+      "explanation": "Organik tıklamanın beklenmedik düşüşü.",
+      "scenario": "Blog ya da SEO planı varsa.",
+      "example": "Haftalık organik tıklama geçen yılın aynı haftasından %25 düşük.",
+      "ruleDetail": "Organik trafik düşüşü (Google temel güncellemesi dahil): tetik — haftalık organik tıklama önceki yılın aynı haftasına göre Risk Eşikleri'ndeki orandan fazla düşer; ilk 48 saat — Search Console ve GA4'te düşüş sayfa, sorgu, cihaz ve ülkeye göre ayrılır; Google Search Status Dashboard'da güncelleme ya da kesinti var mı bakılır; teknik kontrol (robots.txt, noindex, yönlendirme, sunucu hataları, son site yayını) yapılır; B planı — teknik hata varsa hemen düzeltilir; yoksa temel güncelleme tamamlanıp en az bir hafta geçene kadar büyük içerik ve site değişikliği yapılmaz, sonra önceki haftayla karşılaştırılır; kaybedilen ticari sorgularda arama reklamı geçici olarak artırılabilir ve düşen sayfalar Fırsat Havuzu'nda güncelleme görevi olur",
+      "trig": "haftalık organik tıklama önceki yılın aynı haftasına göre Risk Eşikleri'ndeki orandan fazla düşer",
+      "first": "Search Console ve GA4'te düşüş sayfa, sorgu, cihaz ve ülkeye göre ayrılır; Google Search Status Dashboard'da güncelleme ya da kesinti var mı bakılır; teknik kontrol (robots.txt, noindex, yönlendirme, sunucu hataları, son site yayını) yapılır",
+      "planb": "teknik hata varsa hemen düzeltilir; yoksa temel güncelleme tamamlanıp en az bir hafta geçene kadar büyük içerik ve site değişikliği yapılmaz, sonra önceki haftayla karşılaştırılır; kaybedilen ticari sorgularda arama reklamı geçici olarak artırılabilir ve düşen sayfalar Fırsat Havuzu'nda güncelleme görevi olur"
+     },
+     {
+      "value": "ad_suspension",
+      "label": "Reklam hesabının askıya alınması ya da reklam reddi",
+      "explanation": "Hesap ya da önemli reklamlar durur.",
+      "scenario": "Google, Meta ya da diğer reklam kanalı varsa.",
+      "example": "Google Ads hesabı politika gerekçesiyle askıya alındı.",
+      "ruleDetail": "Reklam hesabının askıya alınması ya da reklam reddi: tetik — reklam hesabı askıya alınır, ödeme ya da doğrulama nedeniyle kısıtlanır veya bir kampanyanın reklamlarının çoğu reddedilir; ilk 48 saat — bildirimdeki politika okunur, sorun düzeltilir ve tek bir itiraz gönderilir (Google çok sayıda itirazı işlemeyebilir); reddedilen reklam ve açılış sayfası politikaya uygun hâle getirilir; B planı — askıya alma kaldırılmadan yeni hesap açılmaz (Google yeni hesapları da askıya alabilir); bütçe Bütçe Yeniden Dağıtma onayıyla diğer kanallara kaydırılır, e-posta ve organik içerik öne çekilir",
+      "trig": "reklam hesabı askıya alınır, ödeme ya da doğrulama nedeniyle kısıtlanır veya bir kampanyanın reklamlarının çoğu reddedilir",
+      "first": "bildirimdeki politika okunur, sorun düzeltilir ve tek bir itiraz gönderilir (Google çok sayıda itirazı işlemeyebilir); reddedilen reklam ve açılış sayfası politikaya uygun hâle getirilir",
+      "planb": "askıya alma kaldırılmadan yeni hesap açılmaz (Google yeni hesapları da askıya alabilir); bütçe Bütçe Yeniden Dağıtma onayıyla diğer kanallara kaydırılır, e-posta ve organik içerik öne çekilir"
+     },
+     {
+      "value": "tracking_break",
+      "label": "Ölçüm kopması (etiket, onay modu, Conversions API)",
+      "explanation": "Dönüşümler kaydedilmez ya da çift sayılır.",
+      "scenario": "Reklam ya da dönüşüm hedefi varsa.",
+      "example": "Site yayınından sonra dönüşümler 24 saattir sıfır.",
+      "ruleDetail": "Ölçüm kopması (etiket, onay modu, Conversions API): tetik — dönüşüm sayısı Risk Eşikleri'ndeki süre boyunca sıfırdır ya da günlük ortalamanın yarısının altına iner / iki katına çıkar; ilk 48 saat — son site yayını, Google etiketi / Etiket Yöneticisi önizlemesi, Meta Test Olayları ve onay penceresi kontrol edilir; reklam panelindeki dönüşümler CRM ya da sipariş kayıtlarıyla karşılaştırılır; B planı — sorun sürerken dönüşüme ya da değere göre teklif veren kampanyalarda büyük bütçe ve hedef değişikliği yapılmaz; Google Ads'te sorunlu günler için veri hariç tutma değerlendirilir; düzeltme sonrası eksik dönem raporda işaretlenir",
+      "trig": "dönüşüm sayısı Risk Eşikleri'ndeki süre boyunca sıfırdır ya da günlük ortalamanın yarısının altına iner / iki katına çıkar",
+      "first": "son site yayını, Google etiketi / Etiket Yöneticisi önizlemesi, Meta Test Olayları ve onay penceresi kontrol edilir; reklam panelindeki dönüşümler CRM ya da sipariş kayıtlarıyla karşılaştırılır",
+      "planb": "sorun sürerken dönüşüme ya da değere göre teklif veren kampanyalarda büyük bütçe ve hedef değişikliği yapılmaz; Google Ads'te sorunlu günler için veri hariç tutma değerlendirilir; düzeltme sonrası eksik dönem raporda işaretlenir"
+     },
+     {
+      "value": "stock_out",
+      "label": "Stok ya da kapasitenin bitmesi",
+      "explanation": "Talep karşılanamaz.",
+      "scenario": "Stoklu ürün ya da sınırlı kapasite varsa.",
+      "example": "En çok satan ürün tükendi.",
+      "ruleDetail": "Stok ya da kapasitenin bitmesi: tetik — öncelikli bir ürünün stoğu biter ya da hizmet kapasitesi dolar; ilk 48 saat — ürünün reklamı aynı gün durdurulur, sayfada “tükendi” ya da bekleme listesi gösterilir, ürün beslemesi güncellenir; B planı — bütçe aynı ihtiyacı karşılayan diğer A öncelikli ürünlere kaydırılır; içerik ve e-posta planında ürünün yerine alternatif konur",
+      "trig": "öncelikli bir ürünün stoğu biter ya da hizmet kapasitesi dolar",
+      "first": "ürünün reklamı aynı gün durdurulur, sayfada “tükendi” ya da bekleme listesi gösterilir, ürün beslemesi güncellenir",
+      "planb": "bütçe aynı ihtiyacı karşılayan diğer A öncelikli ürünlere kaydırılır; içerik ve e-posta planında ürünün yerine alternatif konur"
+     },
+     {
+      "value": "competitor_price",
+      "label": "Rakibin fiyat kırması ya da agresif teklif",
+      "explanation": "Rekabet aniden sertleşir.",
+      "scenario": "Fiyat hassas pazar ya da arama reklamı varsa.",
+      "example": "Rakip %30 indirim başlattı, gösterim payımız düştü.",
+      "ruleDetail": "Rakibin fiyat kırması ya da agresif teklif: tetik — gösterim payı ya da tıklama başı maliyet Risk Eşikleri'nden fazla değişir veya açık artırma bilgilerinde yeni bir rakip öne çıkar; ilk 48 saat — Google Ads Açık Artırma Bilgileri, Reklam Şeffaflık Merkezi ve Meta Reklam Kütüphanesi'nden rakibin teklifi ve süresi doğrulanır; B planı — fiyat savaşına girilmez, hedef ROAS korunur; yanıt değer önerisiyle verilir (garanti, hizmet, teslim süresi); marj izin veriyorsa Kampanya Takvimi'ne kısa süreli kampanya eklenir",
+      "trig": "gösterim payı ya da tıklama başı maliyet Risk Eşikleri'nden fazla değişir veya açık artırma bilgilerinde yeni bir rakip öne çıkar",
+      "first": "Google Ads Açık Artırma Bilgileri, Reklam Şeffaflık Merkezi ve Meta Reklam Kütüphanesi'nden rakibin teklifi ve süresi doğrulanır",
+      "planb": "fiyat savaşına girilmez, hedef ROAS korunur; yanıt değer önerisiyle verilir (garanti, hizmet, teslim süresi); marj izin veriyorsa Kampanya Takvimi'ne kısa süreli kampanya eklenir"
+     },
+     {
+      "value": "cpc_spike",
+      "label": "Reklam maliyetinin ani artışı",
+      "explanation": "Aynı bütçeyle daha az tıklama.",
+      "scenario": "Reklam varsa.",
+      "example": "Arama TBM bir haftada %40 arttı.",
+      "ruleDetail": "Reklam maliyetinin ani artışı: tetik — tıklama başı maliyet önceki dört haftanın ortalamasına göre Risk Eşikleri'ndeki orandan fazla artar; ilk 48 saat — artışın kampanya, kelime ve cihaz kırılımı, açık artırma rakipleri ve kalite puanı incelenir; B planı — düşük dönüşümlü kelimeler ve yerleşimler daraltılır, bütçe en kârlı kampanyalarda toplanır; artış kalıcıysa senaryolar ve hedefler Plan Sürümleri'yle güncellenir",
+      "trig": "tıklama başı maliyet önceki dört haftanın ortalamasına göre Risk Eşikleri'ndeki orandan fazla artar",
+      "first": "artışın kampanya, kelime ve cihaz kırılımı, açık artırma rakipleri ve kalite puanı incelenir",
+      "planb": "düşük dönüşümlü kelimeler ve yerleşimler daraltılır, bütçe en kârlı kampanyalarda toplanır; artış kalıcıysa senaryolar ve hedefler Plan Sürümleri'yle güncellenir"
+     },
+     {
+      "value": "site_down",
+      "label": "Site kesintisi ya da ciddi yavaşlama",
+      "explanation": "Ziyaretçi siteye ulaşamaz.",
+      "scenario": "Her planda.",
+      "example": "Ödeme sayfası 30 dakikadır hata veriyor.",
+      "ruleDetail": "Site kesintisi ya da ciddi yavaşlama: tetik — site ya da ödeme / form sayfası Risk Eşikleri'ndeki süreden uzun erişilemez ya da ciddi yavaşlar; ilk 48 saat — çalışma süresi izleme aracı ve sunucu kayıtlarıyla kesintinin kapsamı belirlenir, yazılım ekibine bildirilir; B planı — kesinti sürerken açılış sayfası çalışmayan reklamlar duraklatılır, planlı paylaşım ve e-postalar ertelenir; kesinti bitince reklamlar yeniden açılır ve kayıp dönem raporda işaretlenir",
+      "trig": "site ya da ödeme / form sayfası Risk Eşikleri'ndeki süreden uzun erişilemez ya da ciddi yavaşlar",
+      "first": "çalışma süresi izleme aracı ve sunucu kayıtlarıyla kesintinin kapsamı belirlenir, yazılım ekibine bildirilir",
+      "planb": "kesinti sürerken açılış sayfası çalışmayan reklamlar duraklatılır, planlı paylaşım ve e-postalar ertelenir; kesinti bitince reklamlar yeniden açılır ve kayıp dönem raporda işaretlenir"
+     },
+     {
+      "value": "social_reach",
+      "label": "Sosyal medya erişiminin düşmesi (algoritma ya da politika)",
+      "explanation": "Paylaşımlar eskisi kadar görünmez.",
+      "scenario": "Sosyal medya planı varsa.",
+      "example": "Instagram erişimi bir ayda yarıya indi.",
+      "ruleDetail": "Sosyal medya erişiminin düşmesi (algoritma ya da politika): tetik — aylık sosyal erişim ya da etkileşim önceki üç ayın ortalamasına göre belirgin düşer; ilk 48 saat — hesapta kısıtlama ya da topluluk kuralı uyarısı var mı, hangi format düştü kontrol edilir; B planı — erişimi koruyan formatlara ağırlık verilir, en iyi paylaşımlar ücretli tanıtımla desteklenir, kitle e-posta listesine taşınır",
+      "trig": "aylık sosyal erişim ya da etkileşim önceki üç ayın ortalamasına göre belirgin düşer",
+      "first": "hesapta kısıtlama ya da topluluk kuralı uyarısı var mı, hangi format düştü kontrol edilir",
+      "planb": "erişimi koruyan formatlara ağırlık verilir, en iyi paylaşımlar ücretli tanıtımla desteklenir, kitle e-posta listesine taşınır"
+     },
+     {
+      "value": "reputation",
+      "label": "İtibar krizi ya da olumsuz yorum dalgası",
+      "explanation": "Marka hakkında olumsuz gündem.",
+      "scenario": "Her planda.",
+      "example": "Bir ürün sorunu sosyal medyada yayıldı.",
+      "ruleDetail": "İtibar krizi ya da olumsuz yorum dalgası: tetik — olumsuz anma ya da yorum sayısı olağan düzeyin belirgin üstüne çıkar; ilk 48 saat — planlı paylaşım, e-posta ve reklamlar durdurulur; olay doğrulanır, onaylı sözcü ve açıklama metni hazırlanır; B planı — yanıtlar onaylı açıklamaya göre verilir, kriz bitene kadar kampanya ve tanıtım içerikleri ertelenir; kriz sonrası değerlendirme yapılır",
+      "trig": "olumsuz anma ya da yorum sayısı olağan düzeyin belirgin üstüne çıkar",
+      "first": "planlı paylaşım, e-posta ve reklamlar durdurulur; olay doğrulanır, onaylı sözcü ve açıklama metni hazırlanır",
+      "planb": "yanıtlar onaylı açıklamaya göre verilir, kriz bitene kadar kampanya ve tanıtım içerikleri ertelenir; kriz sonrası değerlendirme yapılır"
+     },
+     {
+      "value": "payment",
+      "label": "Ödeme sorunu nedeniyle reklamların durması",
+      "explanation": "Kart limiti ya da süresi dolar.",
+      "scenario": "Reklam varsa.",
+      "example": "Kartın süresi doldu, Meta reklamları durdu.",
+      "ruleDetail": "Ödeme sorunu nedeniyle reklamların durması: tetik — reklam hesabında ödeme başarısız olur; ilk 48 saat — ödeme yöntemi güncellenir, borç kapatılır; B planı — reklam hesaplarına yedek ödeme yöntemi tanımlanır; ödeme bilgisi yalnız yetkili kişide tutulur",
+      "trig": "reklam hesabında ödeme başarısız olur",
+      "first": "ödeme yöntemi güncellenir, borç kapatılır",
+      "planb": "reklam hesaplarına yedek ödeme yöntemi tanımlanır; ödeme bilgisi yalnız yetkili kişide tutulur"
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "blog": [
+        "organic_drop",
+        "tracking_break",
+        "site_down",
+        "reputation"
+       ],
+       "social": [
+        "social_reach",
+        "reputation"
+       ],
+       "google_ads": [
+        "ad_suspension",
+        "tracking_break",
+        "cpc_spike",
+        "competitor_price",
+        "payment",
+        "site_down"
+       ],
+       "meta_ads": [
+        "ad_suspension",
+        "tracking_break",
+        "cpc_spike",
+        "payment",
+        "site_down"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_risk_limits",
+    "label": "Risk Eşikleri",
+    "en": "Risk Thresholds",
+    "type": "matrix",
+    "explanation": "Riskin “olay” sayılacağı eşikler. Aylık kontrol ve uyarılar bu sayılarla çalışır; boş bırakılan eşik için önerilen değer kullanılır.",
+    "scenario": "Riskler seçildiyse.",
+    "example": "Organik düşüş %25, dönüşüm düşüşü %30, TBM artışı %30, dönüşüm sıfır 24 saat, kesinti 15 dakika.",
+    "rule": "Risk eşikleri: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_risks",
+      "in": [
+       "organic_drop",
+       "ad_suspension",
+       "tracking_break",
+       "stock_out",
+       "competitor_price",
+       "cpc_spike",
+       "site_down",
+       "social_reach",
+       "reputation",
+       "payment"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "limit",
+      "label": "Eşik"
+     }
+    ],
+    "rowHead": "Eşik",
+    "cols": [
+     {
+      "id": "org_drop",
+      "label": "Organik tıklama düşüşü",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": 25
+     },
+     {
+      "id": "conv_drop",
+      "label": "Dönüşüm düşüşü",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 0,
+      "default": 30
+     },
+     {
+      "id": "cpc_up",
+      "label": "TBM artışı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 500,
+      "decimals": 0,
+      "default": 30
+     },
+     {
+      "id": "zero_h",
+      "label": "Dönüşümsüz süre",
+      "type": "number",
+      "unit": "saat",
+      "min": 1,
+      "max": 720,
+      "decimals": 0,
+      "default": 24
+     },
+     {
+      "id": "down_min",
+      "label": "Kesinti süresi",
+      "type": "number",
+      "unit": "dk",
+      "min": 1,
+      "max": 1440,
+      "decimals": 0,
+      "default": 15
+     }
+    ],
+    "mxNote": "Organik düşüş önceki yılın aynı haftasına, dönüşüm düşüşü ve TBM artışı önceki dört haftanın ortalamasına göre ölçülür. Boş hücrede önerilen değer (gri) kullanılır."
+   },
+   {
+    "id": "vp_risk_plan",
+    "label": "Risk Planı",
+    "en": "Risk Plan",
+    "type": "records",
+    "explanation": "Her risk için sorumlu, kontrol sıklığı ve son kontrol tarihi; tetik, ilk 48 saat ve B planı metni projeye göre düzenlenebilir. “Önerilen risk planını doldur” seçili risklerin eksik satırlarını hazır metinlerle ekler.",
+    "scenario": "Riskler seçildiyse.",
+    "example": "Ölçüm kopması — sorumlu: dijital ölçümleme — günlük — son kontrol 10.12.",
+    "rule": "Risk planı: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_risks",
+      "in": [
+       "organic_drop",
+       "ad_suspension",
+       "tracking_break",
+       "stock_out",
+       "competitor_price",
+       "cpc_spike",
+       "site_down",
+       "social_reach",
+       "reputation",
+       "payment"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "risk",
+      "label": "Risk",
+      "type": "select",
+      "options": [
+       {
+        "value": "organic_drop",
+        "label": "Organik trafik düşüşü (Google temel güncellemesi dahil)"
+       },
+       {
+        "value": "ad_suspension",
+        "label": "Reklam hesabının askıya alınması ya da reklam reddi"
+       },
+       {
+        "value": "tracking_break",
+        "label": "Ölçüm kopması (etiket, onay modu, Conversions API)"
+       },
+       {
+        "value": "stock_out",
+        "label": "Stok ya da kapasitenin bitmesi"
+       },
+       {
+        "value": "competitor_price",
+        "label": "Rakibin fiyat kırması ya da agresif teklif"
+       },
+       {
+        "value": "cpc_spike",
+        "label": "Reklam maliyetinin ani artışı"
+       },
+       {
+        "value": "site_down",
+        "label": "Site kesintisi ya da ciddi yavaşlama"
+       },
+       {
+        "value": "social_reach",
+        "label": "Sosyal medya erişiminin düşmesi (algoritma ya da politika)"
+       },
+       {
+        "value": "reputation",
+        "label": "İtibar krizi ya da olumsuz yorum dalgası"
+       },
+       {
+        "value": "payment",
+        "label": "Ödeme sorunu nedeniyle reklamların durması"
+       },
+       {
+        "value": "other",
+        "label": "Diğer"
+       }
+      ]
+     },
+     {
+      "id": "trigger",
+      "label": "Tetik",
+      "type": "text",
+      "placeholder": "ör. Dönüşüm 24 saat sıfır"
+     },
+     {
+      "id": "first48",
+      "label": "İlk 48 saat",
+      "type": "text",
+      "placeholder": "ör. Etiket ve son yayın kontrolü"
+     },
+     {
+      "id": "planb",
+      "label": "B planı",
+      "type": "text",
+      "placeholder": "ör. Bütçe değişikliği dondurulur"
+     },
+     {
+      "id": "owner",
+      "label": "Sorumlu",
+      "type": "text",
+      "placeholder": "ör. Dijital ölçümleme sorumlusu"
+     },
+     {
+      "id": "check",
+      "label": "Kontrol",
+      "type": "select",
+      "options": [
+       {
+        "value": "daily",
+        "label": "Günlük"
+       },
+       {
+        "value": "weekly",
+        "label": "Haftalık"
+       },
+       {
+        "value": "monthly",
+        "label": "Aylık"
+       }
+      ]
+     },
+     {
+      "id": "last",
+      "label": "Son kontrol",
+      "type": "date"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "owner",
+     "check",
+     "last"
+    ],
+    "addLabel": "Risk ekle"
+   },
+   {
+    "id": "vp_risk_rules",
+    "label": "Olay Yönetimi Kuralları",
+    "en": "Incident Handling Rules",
+    "type": "multiselect",
+    "explanation": "Bir risk gerçekleştiğinde ekibin nasıl çalışacağını belirler.",
+    "scenario": "Riskler seçildiyse.",
+    "example": "Panel uyarıları açık, olay kaydı tutulur, temel güncellemede bir hafta beklenir, reklam hesaplarında iki yönetici ve yedek ödeme.",
+    "rule": "Olay yönetimi: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_risks",
+      "in": [
+       "organic_drop",
+       "ad_suspension",
+       "tracking_break",
+       "stock_out",
+       "competitor_price",
+       "cpc_spike",
+       "site_down",
+       "social_reach",
+       "reputation",
+       "payment"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "alerts",
+      "label": "Otomatik uyarılar açık (önerilen)",
+      "explanation": "Eşik aşılınca e-posta ya da bildirim gelir.",
+      "scenario": "Her planda.",
+      "example": "Google Ads otomatik kuralları, GA4 özel analizleri, çalışma süresi izleme.",
+      "ruleDetail": "Risk Eşikleri'ne göre panel uyarıları kurulur (Google Ads kuralları ve uyarıları, GA4 özel analizleri, Meta otomatik kuralları, çalışma süresi izleme); uyarı Risk Planı'ndaki sorumluya gider."
+     },
+     {
+      "value": "wait_core",
+      "label": "Temel güncellemede acele değişiklik yok (önerilen)",
+      "explanation": "Güncelleme bitip bir hafta geçmeden büyük değişiklik yapılmaz.",
+      "scenario": "Organik trafik izleniyorsa.",
+      "example": "Düşüş güncelleme sırasında başladı → bekle, sonra karşılaştır.",
+      "ruleDetail": "Organik düşüş bir Google temel güncellemesine denk geliyorsa güncelleme tamamlanıp en az bir hafta geçene kadar büyük içerik ve site değişikliği yapılmaz; sonra güncellemeden önceki haftayla sayfa ve sorgu bazında karşılaştırılır (Google Arama Merkezi önerisi)."
+     },
+     {
+      "value": "one_appeal",
+      "label": "Askıya almada tek itiraz, yeni hesap yok (önerilen)",
+      "explanation": "Google'ın itiraz kuralı.",
+      "scenario": "Reklam varsa.",
+      "example": "Önce sorun düzeltilir, sonra tek itiraz.",
+      "ruleDetail": "Reklam hesabı askıya alınırsa önce sorun düzeltilir, sonra tek itiraz gönderilir; askıya alma kaldırılmadan yeni reklam hesabı açılmaz (Google yeni hesapları da askıya alabilir)."
+     },
+     {
+      "value": "access",
+      "label": "Reklam hesaplarında en az iki yönetici ve yedek ödeme (önerilen)",
+      "explanation": "Tek kişiye bağlı erişim ve ödeme riski.",
+      "scenario": "Reklam varsa.",
+      "example": "İşletme sahibi + pazarlama sorumlusu yönetici; ikinci kart tanımlı.",
+      "ruleDetail": "Her reklam hesabında ve İşletme Portföyü'nde en az iki yönetici (biri işletmeden) ve yedek ödeme yöntemi bulunur; ayrılan çalışanın erişimi aynı gün kaldırılır."
+     },
+     {
+      "value": "freeze",
+      "label": "Olay sürerken bütçe ve hedef dondurulur",
+      "explanation": "Ölçüm ya da site sorunu çözülmeden büyük değişiklik yok.",
+      "scenario": "Akıllı teklif kullanılıyorsa.",
+      "example": "Ölçüm kopukken hedef ROAS değiştirilmez.",
+      "ruleDetail": "Ölçüm ya da site olayı sürerken bütçe ve hedeflerde büyük değişiklik yapılmaz; yalnız çalışmayan açılış sayfasına giden reklamlar duraklatılır."
+     },
+     {
+      "value": "log",
+      "label": "Olay kaydı tutulur (önerilen)",
+      "explanation": "Her olay tarih, etki ve yapılanlarla yazılır.",
+      "scenario": "Her planda.",
+      "example": "Olay Kaydı tablosu.",
+      "ruleDetail": "Her olay Olay Kaydı'na tarih, risk, ne olduğu, etkisi, yapılanlar ve durumuyla yazılır; kapanışta öğrenilen ders eklenir."
+     },
+     {
+      "value": "comms",
+      "label": "İletişim şablonu hazır",
+      "explanation": "Müşteri, ekip ve yönetim için hazır metin.",
+      "scenario": "Site, ödeme ya da itibar riski varsa.",
+      "example": "Kesinti duyurusu, gecikme e-postası.",
+      "ruleDetail": "Kesinti, gecikme ve kriz için müşteri, ekip ve yönetim iletişim şablonları önceden hazırlanır ve onaylanır."
+     },
+     {
+      "value": "review",
+      "label": "Olay sonrası değerlendirme",
+      "explanation": "Kök neden ve önlem.",
+      "scenario": "Olay yaşandıysa.",
+      "example": "Ölçüm kopması → yayın öncesi etiket kontrol listesi.",
+      "ruleDetail": "Kapanan her olay için kök neden ve tekrarını önleyecek önlem yazılır; gerekiyorsa Risk Planı ve eşikler güncellenir."
+     },
+     {
+      "value": "drill",
+      "label": "Yılda bir masa başı tatbikat",
+      "explanation": "B planları kâğıt üzerinde denenir.",
+      "scenario": "Büyük reklam bütçesi ya da kritik kanal varsa.",
+      "example": "Senaryo: Google Ads hesabı askıya alındı.",
+      "ruleDetail": "Yılda bir kez seçilen bir risk senaryosu ekiple masa başında denenir; eksik görülen adımlar Risk Planı'na yazılır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_risks",
+      "map": {
+       "organic_drop": [
+        "alerts",
+        "wait_core",
+        "log"
+       ],
+       "ad_suspension": [
+        "one_appeal",
+        "access",
+        "log"
+       ],
+       "tracking_break": [
+        "alerts",
+        "freeze",
+        "log"
+       ],
+       "payment": [
+        "access"
+       ],
+       "site_down": [
+        "alerts",
+        "freeze",
+        "comms"
+       ],
+       "reputation": [
+        "comms",
+        "log",
+        "review"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_risk_log",
+    "label": "Olay Kaydı",
+    "en": "Incident Log",
+    "type": "records",
+    "explanation": "Gerçekleşen risk olayları: tarih, risk, ne oldu, etkisi, yapılanlar ve durum. Aylık kontrol promptu tetiklenen riskleri “riskOlaylari” olarak verir; Plan JSON'unu içe aktar bunları buraya ekler.",
+    "scenario": "Bir risk gerçekleştiyse.",
+    "example": "05.03 — Ölçüm kopması — site yayınından sonra form dönüşümü sıfır — 2 gün veri yok — etiket düzeltildi, veri hariç tutma — Kapandı.",
+    "rule": "Olay kaydı: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_risks",
+      "in": [
+       "organic_drop",
+       "ad_suspension",
+       "tracking_break",
+       "stock_out",
+       "competitor_price",
+       "cpc_spike",
+       "site_down",
+       "social_reach",
+       "reputation",
+       "payment"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "date",
+      "label": "Tarih",
+      "type": "date"
+     },
+     {
+      "id": "risk",
+      "label": "Risk",
+      "type": "select",
+      "options": [
+       {
+        "value": "organic_drop",
+        "label": "Organik trafik düşüşü (Google temel güncellemesi dahil)"
+       },
+       {
+        "value": "ad_suspension",
+        "label": "Reklam hesabının askıya alınması ya da reklam reddi"
+       },
+       {
+        "value": "tracking_break",
+        "label": "Ölçüm kopması (etiket, onay modu, Conversions API)"
+       },
+       {
+        "value": "stock_out",
+        "label": "Stok ya da kapasitenin bitmesi"
+       },
+       {
+        "value": "competitor_price",
+        "label": "Rakibin fiyat kırması ya da agresif teklif"
+       },
+       {
+        "value": "cpc_spike",
+        "label": "Reklam maliyetinin ani artışı"
+       },
+       {
+        "value": "site_down",
+        "label": "Site kesintisi ya da ciddi yavaşlama"
+       },
+       {
+        "value": "social_reach",
+        "label": "Sosyal medya erişiminin düşmesi (algoritma ya da politika)"
+       },
+       {
+        "value": "reputation",
+        "label": "İtibar krizi ya da olumsuz yorum dalgası"
+       },
+       {
+        "value": "payment",
+        "label": "Ödeme sorunu nedeniyle reklamların durması"
+       },
+       {
+        "value": "other",
+        "label": "Diğer"
+       }
+      ]
+     },
+     {
+      "id": "what",
+      "label": "Ne oldu",
+      "type": "text",
+      "placeholder": "ör. Form dönüşümü sıfıra indi"
+     },
+     {
+      "id": "impact",
+      "label": "Etki",
+      "type": "text",
+      "placeholder": "ör. 2 gün veri yok"
+     },
+     {
+      "id": "actions",
+      "label": "Yapılanlar",
+      "type": "text",
+      "placeholder": "ör. Etiket düzeltildi"
+     },
+     {
+      "id": "status",
+      "label": "Durum",
+      "type": "select",
+      "options": [
+       {
+        "value": "open",
+        "label": "Açık"
+       },
+       {
+        "value": "closed",
+        "label": "Kapandı"
+       }
+      ]
+     },
+     {
+      "id": "lesson",
+      "label": "Öğrenilen",
+      "type": "text",
+      "placeholder": "ör. Yayın öncesi etiket kontrolü"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "date",
+     "risk",
+     "status"
+    ],
+    "addLabel": "Olay ekle"
    }
   ]
  }
