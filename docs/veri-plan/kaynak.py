@@ -2317,6 +2317,107 @@ RISK_SECTION = {'id': 'vp_risk', 'name': 'Riskler ve B Planı', 'en': 'Risks & C
 _k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_governance'][0]
 SECTIONS.insert(_k + 1, RISK_SECTION)
 
+# ---------- 2026-12-14: kanal sorumluları ve dış kaynak (kullanıcı isteği) ----------
+# Doğrulanan (2026-12-14): Google Ads yönetici hesapları (6139186) — reklam hesabında yönetim erişimi olan kullanıcı yönetici hesabıyla
+# (ajans MM) bağlantıyı istediği zaman kaldırabilir; erişim düzeyleri 7476552. KVKK m. 12/2: veri sorumlusu, verileri kendi adına işleyenlerle
+# güvenlik tedbirlerinden müştereken sorumludur (SRC_KVKK).
+SRC_MCC = R('Google Ads — Yönetici hesapları (MM)', 'https://support.google.com/google-ads/answer/6139186?hl=tr',
+            'Reklam hesabında yönetim erişimi olan kullanıcı, ajansın yönetici hesabıyla bağlantıyı istediği zaman kaldırabilir.')
+SRC_GAUSER = R('Google Analytics — Kullanıcı ekleme ve rolleri', 'https://support.google.com/analytics/answer/9305788?hl=tr',
+               'Ajans ve çalışanlar mülke kendi kullanıcı hesabıyla, gereken en düşük rolle eklenir.')
+EXEC = [{'value': 'internal', 'label': 'İç ekip'}, {'value': 'agency', 'label': 'Ajans'}, {'value': 'freelancer', 'label': 'Serbest çalışan'},
+        {'value': 'claude', 'label': 'Claude ile üretim + iç onay'}]
+OWN_COLS = [{'id': 'exec', 'label': 'Kim yürütür', 'type': 'select', 'options': EXEC},
+            {'id': 'who', 'label': 'Yürüten (kişi / rol)', 'type': 'text', 'placeholder': 'ör. İçerik sorumlusu'},
+            {'id': 'approver', 'label': 'Onaylayan', 'type': 'text', 'placeholder': 'ör. Pazarlama yöneticisi'},
+            {'id': 'informed', 'label': 'Haber verilen', 'type': 'text', 'placeholder': 'ör. Satış ekibi'},
+            {'id': 'deputy', 'label': 'Yedek kişi', 'type': 'text', 'placeholder': 'ör. Sosyal medya sorumlusu'}]
+_ch = [f for f in F_SCOPE if f['id'] == 'vp_channels'][0]
+CH_ROWS = [{'id': o['value'], 'label': o['label'].replace(' (önerilen)', '')} for o in _ch['options']]
+OUTS = ['agency', 'freelancer', 'mixed']
+F_OWN = [
+ M('vp_channel_owners', 'Kanal Sorumluları', 'Channel Owners', 'matrix',
+   'Plana giren her kanalı kimin yürüteceğini (iç ekip, ajans, serbest çalışan ya da Claude ile üretip iç onay), kimin onaylayacağını, kime haber verileceğini ve yedek kişiyi belirler. Satırlar Plana Girecek Kanallar\'dan gelir.',
+   'Plana kanal seçildiyse.', 'Blog — İç ekip — içerik sorumlusu — pazarlama yöneticisi · Google Ads — Ajans — ajans hesap yöneticisi — işletme sahibi.',
+   'Kanal sorumluları: {rows}.', [PLAN, ROI],
+   rows=CH_ROWS, rowsFrom='vp_channels', rowHead='Kanal', cols=OWN_COLS,
+   mxNote='Kişi adı yerine rol yazabilirsiniz (ör. pazarlama yöneticisi). Ücretli reklamda yürüten ile onaylayan farklı kişi olmalıdır.'),
+ M('vp_core_owners', 'Ortak İşlerin Sorumluları', 'Shared Task Owners', 'matrix',
+   'Kanallardan bağımsız işlerin sorumluları: ölçüm ve etiketler, aylık rapor, bütçe onayı, hukuk onayı, veri ve CRM.',
+   'Plana kanal seçildiyse.', 'Ölçüm — Serbest çalışan — analitik uzmanı · Aylık rapor — Claude ile üretim + iç onay — pazarlama yöneticisi.',
+   'Ortak işlerin sorumluları: {rows}.', [PLAN, MEAS],
+   rows=[{'id': 'measurement', 'label': 'Ölçüm ve etiketler'}, {'id': 'reporting', 'label': 'Aylık rapor'}, {'id': 'budget', 'label': 'Bütçe onayı'},
+         {'id': 'legal', 'label': 'Hukuk onayı (iddia, indirim, karşılaştırma)'}, {'id': 'data', 'label': 'Veri ve CRM'}],
+   rowHead='İş', cols=OWN_COLS),
+ M('vp_owner_rules', 'Sorumluluk Kuralları', 'Ownership Rules', 'multiselect',
+   'Ekibin birlikte nasıl çalışacağını belirler.',
+   'Plana kanal seçildiyse.', 'Her kanalın tek sorumlusu, yedek kişi, haftalık kısa toplantı, aylık değerlendirme.',
+   'Sorumluluk kuralları: {labels}.', [PLAN],
+   [O('one_owner', 'Her kanalın tek sorumlusu (önerilen)', 'Bir kanalın sonucundan tek kişi sorumludur.', 'Her planda.', 'Google Ads sonucu ajans hesap yöneticisinde, onay işletme sahibinde.',
+      'Her kanalın sonucundan Kanal Sorumluları\'nda “Yürüten” olarak yazılan tek kişi ya da rol sorumludur; birden çok kişi çalışsa da hesap verecek kişi tektir.'),
+    O('four_eyes', 'Ücretli reklamda yürüten ve onaylayan farklı (önerilen)', 'Bütçe ve kampanya değişikliği ikinci göz ister.', 'Reklam varsa.', 'Ajans kurar, işletme sahibi onaylar.',
+      'Ücretli reklam kanallarında kampanya açma, bütçe ve hedef değişikliğini yürüten ile onaylayan farklı kişidir; onay Plan Onayı ve Bütçe Yeniden Dağıtma kurallarıyla verilir.'),
+    O('deputy', 'Her kanalın yedek kişisi', 'İzin ve ayrılışta iş durmaz.', 'Ekip birden çok kişiyse.', 'Yedek kişi hesaplara erişebilir ve haftalık işleri bilir.',
+      'Her kanalın yedek kişisi vardır; yedek, kanalın hesaplarına erişebilir ve haftalık işleri bilir; sorumlu ayrılınca devir yazılı yapılır.'),
+    O('weekly_sync', 'Haftalık kısa toplantı', 'Bu haftanın içerik, reklam ve sorunları.', 'Birden çok kişi ya da ajans varsa.', 'Pazartesi 30 dakika.',
+      'Haftada bir kısa toplantıda bu haftanın içerik ve reklam işleri, açık risk olayları ve onay bekleyen işler konuşulur; kararlar yazılır.'),
+    O('monthly_review', 'Aylık değerlendirme (önerilen)', 'Aylık kontrol raporu sorumlularla birlikte okunur.', 'Her planda.', 'Ayın ilk haftası, aylık kontrol raporu üzerinden.',
+      'Aylık kontrol raporu her kanalın sorumlusuyla birlikte değerlendirilir; her sorumluya o kanalın yapılacaklar listesi verilir.'),
+    O('access_review', 'Erişimler 3 ayda bir gözden geçirilir', 'Kim hangi hesaba erişiyor?', 'Birden çok kişi ya da dış kaynak varsa.', 'Ayrılan çalışan ve bitmiş ajans erişimi kaldırılır.',
+      'Reklam, analitik, Search Console, etiket yöneticisi, sosyal medya ve CRM erişimleri 3 ayda bir gözden geçirilir; ayrılan kişinin ve sözleşmesi biten dış kaynağın erişimi aynı gün kaldırılır.'),
+    O('capacity', 'İş yükü kapasiteyle karşılaştırılır', '8.13 İş Gücü\'ndeki saatlerle.', 'İç ekip yürütüyorsa.', 'Haftalık iş yükü rol kapasitesini aşıyorsa iş dış kaynağa ya da sonraki haftaya.',
+      'İç ekibin yürüttüğü kanalların iş yükü 8.13 İş Gücü kapasitesiyle karşılaştırılır; aşılıyorsa iş dış kaynağa verilir ya da plan sıklığı düşürülür.')],
+   recommend=[{'field': 'vp_channels', 'map': {c: ['one_owner', 'monthly_review'] for c in ['blog', 'social', 'email', 'youtube']}},
+              {'field': 'vp_channels', 'map': {c: ['one_owner', 'four_eyes', 'monthly_review', 'access_review'] for c in ['google_ads', 'meta_ads', 'linkedin_ads', 'tiktok_ads', 'microsoft_ads']}}]),
+ M('vp_outsource', 'Dış Kaynak Kullanımı', 'Outsourcing', 'select',
+   'Planın bir kısmının ajans ya da serbest çalışanlara verilip verilmeyeceği. Dış kaynak seçilirse sözleşme ve erişim kuralları açılır.',
+   'Plana kanal seçildiyse.', 'Reklamlar ajansta, içerik serbest çalışanda.',
+   'Dış kaynak kullanımı: {label}.', [PLAN],
+   [O('none', 'Kullanılmayacak', 'Bütün işler iç ekipte.', 'Ekip yeterliyse.', 'Bütün kanallar iç ekipte.', 'Planın bütün işleri iç ekip tarafından yürütülür.'),
+    O('agency', 'Ajans', 'Bir ya da birden çok kanal ajansa verilir.', 'Reklam ya da içerik ajansla yürütülecekse.', 'Google ve Meta reklamları ajansta.', 'Planın bazı kanalları ajans tarafından yürütülür; ajans yalnız Kanal Sorumluları\'nda “Ajans” yazan işleri yapar.'),
+    O('freelancer', 'Serbest çalışan', 'Tek tek işler serbest çalışanlara.', 'İçerik, tasarım ya da ölçüm işi dışarıdan alınacaksa.', 'Blog yazıları serbest yazarda.', 'Planın bazı işleri serbest çalışanlar tarafından yürütülür.'),
+    O('mixed', 'Ajans ve serbest çalışan', 'İkisi birlikte.', 'Birden çok dış kaynak varsa.', 'Reklam ajansta, tasarım serbest çalışanda.', 'Planın bazı kanalları ajans, bazı işleri serbest çalışanlar tarafından yürütülür; iş bölümü Kanal Sorumluları\'ndadır.')]),
+ M('vp_agency_rules', 'Dış Kaynak Sözleşmesi ve Erişim Kuralları', 'Outsourcing Contract & Access Rules', 'multiselect',
+   'Ajans ya da serbest çalışanla yapılacak sözleşmede ve hesap erişiminde uyulacak kurallar. Hukuki metin değildir; sözleşme hukuk birimiyle yazılır.',
+   'Ajans ya da serbest çalışan kullanılacaksa.', 'Hesaplar işletmede, ajans kullanıcı olarak eklenir; sözleşme bitince veri ve kaynak dosyalar iade.',
+   'Dış kaynakla çalışırken: {labels}.', [PLAN, REG],
+   [O('ownership', 'Hesaplar işletmenin (önerilen)', 'Reklam, analitik, Search Console, etiket ve sosyal hesaplar işletme adına.', 'Her dış kaynakta.', 'Google Ads hesabı işletmenin, ajans yönetici hesabıyla bağlı.',
+      'Reklam hesapları, Google Analytics, Search Console, etiket yöneticisi, Meta İşletme Portföyü ve sosyal medya hesapları işletme adına açılır ve işletmede kalır; dış kaynak bunlara kendi kullanıcısıyla, iş ortağı ya da Google Ads yönetici hesabı (MM) bağlantısıyla erişir. İşletmede yönetici erişimi olan kişi bağlantıyı istediği zaman kaldırabilir.'),
+    O('least_access', 'Gereken en düşük yetki (önerilen)', 'Dış kaynak yalnız işine yetecek rolle eklenir.', 'Her dış kaynakta.', 'İçerik yazarı yalnız CMS\'te yazar rolünde.',
+      'Dış kaynak her hesaba yalnız işini yapmaya yetecek en düşük rolle eklenir; yönetici yetkisi ve ödeme bilgisi işletmede kalır.'),
+    O('separate_billing', 'Hizmet ücreti ve reklam harcaması ayrı', 'Reklam harcaması doğrudan işletmenin ödeme yöntemiyle.', 'Ajans reklam yönetiyorsa.', 'Ajans faturası yalnız hizmet bedeli.',
+      'Reklam harcaması işletmenin reklam hesabındaki ödeme yönteminden ödenir; ajans hizmet bedeli ayrı faturalanır ve aylık raporda harcama ile hizmet bedeli ayrı gösterilir.'),
+    O('budget_approval', 'Bütçe ve hedef değişikliği yazılı onayla (önerilen)', 'Dış kaynak bütçeyi kendi başına artırmaz.', 'Ajans reklam yönetiyorsa.', 'Plan Onayı eşiğini aşan değişiklik onaysız yapılmaz.',
+      'Dış kaynak bütçe, hedef ROAS / EBM ve yeni kampanya kararlarını Plan Onayı ve Bütçe Yeniden Dağıtma kurallarına göre yazılı onayla uygular.'),
+    O('reporting', 'Aylık rapor biçimi ve tarihi', 'Rapor aylık kontrol biçiminde ve günde gelir.', 'Her dış kaynakta.', 'Her ayın 5\'ine kadar, plan-performans.json alanlarıyla.',
+      'Dış kaynak her ayın belirlenen gününe kadar bu menünün aylık kontrol biçiminde (plan-performans.json alanları dahil) rapor verir; ham veri işletmenin hesaplarında kalır.'),
+    O('ip', 'İçerik ve kreatif hakları işletmede', 'Telif ve kullanım hakları, kaynak dosyalar.', 'İçerik ya da kreatif dışarıda üretilecekse.', 'Tasarımların açık kaynak dosyaları teslim edilir.',
+      'Dış kaynağın ürettiği metin, görsel, video ve kreatiflerin kullanım hakları işletmeye geçer; kaynak dosyalar teslim edilir; lisanslı içerikte (stok görsel, müzik, yazı tipi) lisans sahibi ve süresi yazılır.'),
+    O('data_return', 'Sözleşme bitince devir', 'Veri, rapor, besleme ve erişim devri.', 'Her dış kaynakta.', 'Kampanya yapısı, negatif listeler, raporlar ve kaynak dosyalar teslim.',
+      'Sözleşme bitince kampanya yapısı, negatif listeler, ürün beslemesi, raporlar, içerik ve kaynak dosyalar teslim edilir; dış kaynağın erişimleri aynı gün kaldırılır.'),
+    O('kvkk', 'Kişisel veri işleme sözleşmesi', 'Dış kaynak kişisel veri görüyorsa.', 'CRM, müşteri listesi ya da form verisi paylaşılacaksa.', 'Müşteri listesi yükleyen ajansla veri işleme sözleşmesi.',
+      'Dış kaynak kişisel veriye erişiyorsa veri işleyen olarak sözleşme yapılır; işletme, verinin kendi adına işlenmesinde güvenlik tedbirlerinden dış kaynakla birlikte sorumludur (KVKK m. 12/2); dış kaynak yurt dışındaysa aktarım kuralları uygulanır.'),
+    O('sla', 'Yanıt süresi', 'Normal işte ve olay anında.', 'Ajans reklam ya da site yönetiyorsa.', 'Olay anında 4 saat, normal işte 1 iş günü.',
+      'Dış kaynağın normal işlerde ve risk olaylarında yanıt süresi sözleşmede yazılır; Riskler ve B Planı\'ndaki ilk 48 saat adımlarına dış kaynak da uyar.'),
+    O('no_subcontract', 'Onaysız alt yüklenici yok', 'İş başka kişiye devredilmez.', 'Her dış kaynakta.', 'Ajans içeriği başka bir serbest yazara veremez.',
+      'Dış kaynak işletmenin yazılı onayı olmadan işi başkasına devretmez; devrederse aynı kurallar alt yükleniciye de uygulanır.')],
+   gate=GATE + [{'field': 'vp_outsource', 'in': OUTS}],
+   recommend=[{'field': 'vp_outsource', 'map': {'agency': ['ownership', 'least_access', 'separate_billing', 'budget_approval', 'reporting', 'data_return'], 'freelancer': ['ownership', 'least_access', 'ip', 'data_return'], 'mixed': ['ownership', 'least_access', 'separate_billing', 'budget_approval', 'reporting', 'ip', 'data_return']}}]),
+]
+OWN_SECTION = {'id': 'vp_owners', 'name': 'Kanal Sorumluları ve Dış Kaynak', 'en': 'Channel Owners & Outsourcing', 'icon': '☺',
+  'desc': 'Her kanalı kimin yürüteceği, kimin onaylayacağı, kime haber verileceği; ajans ya da serbest çalışanla sözleşme ve erişim kuralları',
+  'guide': {'purpose': 'Plan, her işin bir sahibi olduğunda uygulanır. Kanalın sorumlusu, onaylayanı ve yedeği yazılı değilse işler araya düşer; ajans kullanılıyorsa hesapların ve verinin kimde kalacağı baştan belirlenmezse ayrılıkta kampanya geçmişi ve erişim kaybedilir.',
+            'criteria': ['Plana giren her kanalın yürüteni ve onaylayanı yazılı mı?',
+                         'Ücretli reklamda yürüten ile onaylayan farklı kişi mi?',
+                         'Reklam, analitik ve sosyal hesaplar işletmenin adına mı, dış kaynak kendi kullanıcısıyla mı erişiyor?',
+                         'Sözleşme bitince veri, kaynak dosya ve erişim devri tanımlı mı?'],
+            'pitfalls': ['Reklam hesabının ajansın adına açılması.',
+                         'Bütün kanalları tek kişiye verip kapasiteyi hesaba katmamak.',
+                         'Ayrılan çalışanın ya da bitmiş ajansın erişimini kaldırmayı unutmak.'],
+            'resources': [SRC_MCC, SRC_GAUSER, SRC_KVKK]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_risk'][0]
+SECTIONS.insert(_k + 1, OWN_SECTION)
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
@@ -2328,6 +2429,7 @@ FIELDS.update({'vp_governance': F_GOV})
 FIELDS.update({'vp_products': F_PROD})
 FIELDS.update({'vp_promos': F_PROMO})
 FIELDS.update({'vp_risk': F_RISK})
+FIELDS.update({'vp_owners': F_OWN})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',

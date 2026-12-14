@@ -30,6 +30,7 @@
   "vp_results",
   "vp_governance",
   "vp_risk",
+  "vp_owners",
   "vp_pool",
   "vp_report"
  ],
@@ -1090,6 +1091,44 @@
       "title": "Google Ads — Hesabın askıya alınması",
       "url": "https://support.google.com/google-ads/answer/2375414?hl=tr",
       "note": "İtirazlar tek tek gönderilir; askıya alınan hesap yeniden etkinleştirilmeden açılan yeni hesaplar da askıya alınabilir."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_owners",
+   "name": "Kanal Sorumluları ve Dış Kaynak",
+   "en": "Channel Owners & Outsourcing",
+   "icon": "☺",
+   "desc": "Her kanalı kimin yürüteceği, kimin onaylayacağı, kime haber verileceği; ajans ya da serbest çalışanla sözleşme ve erişim kuralları",
+   "guide": {
+    "purpose": "Plan, her işin bir sahibi olduğunda uygulanır. Kanalın sorumlusu, onaylayanı ve yedeği yazılı değilse işler araya düşer; ajans kullanılıyorsa hesapların ve verinin kimde kalacağı baştan belirlenmezse ayrılıkta kampanya geçmişi ve erişim kaybedilir.",
+    "criteria": [
+     "Plana giren her kanalın yürüteni ve onaylayanı yazılı mı?",
+     "Ücretli reklamda yürüten ile onaylayan farklı kişi mi?",
+     "Reklam, analitik ve sosyal hesaplar işletmenin adına mı, dış kaynak kendi kullanıcısıyla mı erişiyor?",
+     "Sözleşme bitince veri, kaynak dosya ve erişim devri tanımlı mı?"
+    ],
+    "pitfalls": [
+     "Reklam hesabının ajansın adına açılması.",
+     "Bütün kanalları tek kişiye verip kapasiteyi hesaba katmamak.",
+     "Ayrılan çalışanın ya da bitmiş ajansın erişimini kaldırmayı unutmak."
+    ],
+    "resources": [
+     {
+      "title": "Google Ads — Yönetici hesapları (MM)",
+      "url": "https://support.google.com/google-ads/answer/6139186?hl=tr",
+      "note": "Reklam hesabında yönetim erişimi olan kullanıcı, ajansın yönetici hesabıyla bağlantıyı istediği zaman kaldırabilir."
+     },
+     {
+      "title": "Google Analytics — Kullanıcı ekleme ve rolleri",
+      "url": "https://support.google.com/analytics/answer/9305788?hl=tr",
+      "note": "Ajans ve çalışanlar mülke kendi kullanıcı hesabıyla, gereken en düşük rolle eklenir."
+     },
+     {
+      "title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf",
+      "note": "m. 4/2 amaçla bağlantılı, sınırlı ve ölçülü işleme; m. 7 amacı ortadan kalkan verinin silinmesi; m. 12 veri güvenliği tedbirleri."
      }
     ]
    }
@@ -10880,6 +10919,610 @@
      "status"
     ],
     "addLabel": "Olay ekle"
+   }
+  ],
+  "vp_owners": [
+   {
+    "id": "vp_channel_owners",
+    "label": "Kanal Sorumluları",
+    "en": "Channel Owners",
+    "type": "matrix",
+    "explanation": "Plana giren her kanalı kimin yürüteceğini (iç ekip, ajans, serbest çalışan ya da Claude ile üretip iç onay), kimin onaylayacağını, kime haber verileceğini ve yedek kişiyi belirler. Satırlar Plana Girecek Kanallar'dan gelir.",
+    "scenario": "Plana kanal seçildiyse.",
+    "example": "Blog — İç ekip — içerik sorumlusu — pazarlama yöneticisi · Google Ads — Ajans — ajans hesap yöneticisi — işletme sahibi.",
+    "rule": "Kanal sorumluları: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "blog",
+      "label": "Blog"
+     },
+     {
+      "id": "social",
+      "label": "Sosyal medya"
+     },
+     {
+      "id": "google_ads",
+      "label": "Google Ads"
+     },
+     {
+      "id": "meta_ads",
+      "label": "Meta Ads"
+     },
+     {
+      "id": "linkedin_ads",
+      "label": "LinkedIn Ads"
+     },
+     {
+      "id": "tiktok_ads",
+      "label": "TikTok Ads"
+     },
+     {
+      "id": "microsoft_ads",
+      "label": "Microsoft Ads (Bing)"
+     },
+     {
+      "id": "marketplace_ads",
+      "label": "Pazar yeri ve ilan portalı reklamları"
+     },
+     {
+      "id": "other_ads",
+      "label": "Diğer reklam kanalları (X, Pinterest, programatik)"
+     },
+     {
+      "id": "youtube",
+      "label": "YouTube (organik video)"
+     },
+     {
+      "id": "email",
+      "label": "E-posta bülteni"
+     },
+     {
+      "id": "awareness",
+      "label": "Marka bilinirliği"
+     }
+    ],
+    "rowsFrom": "vp_channels",
+    "rowHead": "Kanal",
+    "cols": [
+     {
+      "id": "exec",
+      "label": "Kim yürütür",
+      "type": "select",
+      "options": [
+       {
+        "value": "internal",
+        "label": "İç ekip"
+       },
+       {
+        "value": "agency",
+        "label": "Ajans"
+       },
+       {
+        "value": "freelancer",
+        "label": "Serbest çalışan"
+       },
+       {
+        "value": "claude",
+        "label": "Claude ile üretim + iç onay"
+       }
+      ]
+     },
+     {
+      "id": "who",
+      "label": "Yürüten (kişi / rol)",
+      "type": "text",
+      "placeholder": "ör. İçerik sorumlusu"
+     },
+     {
+      "id": "approver",
+      "label": "Onaylayan",
+      "type": "text",
+      "placeholder": "ör. Pazarlama yöneticisi"
+     },
+     {
+      "id": "informed",
+      "label": "Haber verilen",
+      "type": "text",
+      "placeholder": "ör. Satış ekibi"
+     },
+     {
+      "id": "deputy",
+      "label": "Yedek kişi",
+      "type": "text",
+      "placeholder": "ör. Sosyal medya sorumlusu"
+     }
+    ],
+    "mxNote": "Kişi adı yerine rol yazabilirsiniz (ör. pazarlama yöneticisi). Ücretli reklamda yürüten ile onaylayan farklı kişi olmalıdır."
+   },
+   {
+    "id": "vp_core_owners",
+    "label": "Ortak İşlerin Sorumluları",
+    "en": "Shared Task Owners",
+    "type": "matrix",
+    "explanation": "Kanallardan bağımsız işlerin sorumluları: ölçüm ve etiketler, aylık rapor, bütçe onayı, hukuk onayı, veri ve CRM.",
+    "scenario": "Plana kanal seçildiyse.",
+    "example": "Ölçüm — Serbest çalışan — analitik uzmanı · Aylık rapor — Claude ile üretim + iç onay — pazarlama yöneticisi.",
+    "rule": "Ortak işlerin sorumluları: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "measurement",
+      "label": "Ölçüm ve etiketler"
+     },
+     {
+      "id": "reporting",
+      "label": "Aylık rapor"
+     },
+     {
+      "id": "budget",
+      "label": "Bütçe onayı"
+     },
+     {
+      "id": "legal",
+      "label": "Hukuk onayı (iddia, indirim, karşılaştırma)"
+     },
+     {
+      "id": "data",
+      "label": "Veri ve CRM"
+     }
+    ],
+    "rowHead": "İş",
+    "cols": [
+     {
+      "id": "exec",
+      "label": "Kim yürütür",
+      "type": "select",
+      "options": [
+       {
+        "value": "internal",
+        "label": "İç ekip"
+       },
+       {
+        "value": "agency",
+        "label": "Ajans"
+       },
+       {
+        "value": "freelancer",
+        "label": "Serbest çalışan"
+       },
+       {
+        "value": "claude",
+        "label": "Claude ile üretim + iç onay"
+       }
+      ]
+     },
+     {
+      "id": "who",
+      "label": "Yürüten (kişi / rol)",
+      "type": "text",
+      "placeholder": "ör. İçerik sorumlusu"
+     },
+     {
+      "id": "approver",
+      "label": "Onaylayan",
+      "type": "text",
+      "placeholder": "ör. Pazarlama yöneticisi"
+     },
+     {
+      "id": "informed",
+      "label": "Haber verilen",
+      "type": "text",
+      "placeholder": "ör. Satış ekibi"
+     },
+     {
+      "id": "deputy",
+      "label": "Yedek kişi",
+      "type": "text",
+      "placeholder": "ör. Sosyal medya sorumlusu"
+     }
+    ]
+   },
+   {
+    "id": "vp_owner_rules",
+    "label": "Sorumluluk Kuralları",
+    "en": "Ownership Rules",
+    "type": "multiselect",
+    "explanation": "Ekibin birlikte nasıl çalışacağını belirler.",
+    "scenario": "Plana kanal seçildiyse.",
+    "example": "Her kanalın tek sorumlusu, yedek kişi, haftalık kısa toplantı, aylık değerlendirme.",
+    "rule": "Sorumluluk kuralları: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "one_owner",
+      "label": "Her kanalın tek sorumlusu (önerilen)",
+      "explanation": "Bir kanalın sonucundan tek kişi sorumludur.",
+      "scenario": "Her planda.",
+      "example": "Google Ads sonucu ajans hesap yöneticisinde, onay işletme sahibinde.",
+      "ruleDetail": "Her kanalın sonucundan Kanal Sorumluları'nda “Yürüten” olarak yazılan tek kişi ya da rol sorumludur; birden çok kişi çalışsa da hesap verecek kişi tektir."
+     },
+     {
+      "value": "four_eyes",
+      "label": "Ücretli reklamda yürüten ve onaylayan farklı (önerilen)",
+      "explanation": "Bütçe ve kampanya değişikliği ikinci göz ister.",
+      "scenario": "Reklam varsa.",
+      "example": "Ajans kurar, işletme sahibi onaylar.",
+      "ruleDetail": "Ücretli reklam kanallarında kampanya açma, bütçe ve hedef değişikliğini yürüten ile onaylayan farklı kişidir; onay Plan Onayı ve Bütçe Yeniden Dağıtma kurallarıyla verilir."
+     },
+     {
+      "value": "deputy",
+      "label": "Her kanalın yedek kişisi",
+      "explanation": "İzin ve ayrılışta iş durmaz.",
+      "scenario": "Ekip birden çok kişiyse.",
+      "example": "Yedek kişi hesaplara erişebilir ve haftalık işleri bilir.",
+      "ruleDetail": "Her kanalın yedek kişisi vardır; yedek, kanalın hesaplarına erişebilir ve haftalık işleri bilir; sorumlu ayrılınca devir yazılı yapılır."
+     },
+     {
+      "value": "weekly_sync",
+      "label": "Haftalık kısa toplantı",
+      "explanation": "Bu haftanın içerik, reklam ve sorunları.",
+      "scenario": "Birden çok kişi ya da ajans varsa.",
+      "example": "Pazartesi 30 dakika.",
+      "ruleDetail": "Haftada bir kısa toplantıda bu haftanın içerik ve reklam işleri, açık risk olayları ve onay bekleyen işler konuşulur; kararlar yazılır."
+     },
+     {
+      "value": "monthly_review",
+      "label": "Aylık değerlendirme (önerilen)",
+      "explanation": "Aylık kontrol raporu sorumlularla birlikte okunur.",
+      "scenario": "Her planda.",
+      "example": "Ayın ilk haftası, aylık kontrol raporu üzerinden.",
+      "ruleDetail": "Aylık kontrol raporu her kanalın sorumlusuyla birlikte değerlendirilir; her sorumluya o kanalın yapılacaklar listesi verilir."
+     },
+     {
+      "value": "access_review",
+      "label": "Erişimler 3 ayda bir gözden geçirilir",
+      "explanation": "Kim hangi hesaba erişiyor?",
+      "scenario": "Birden çok kişi ya da dış kaynak varsa.",
+      "example": "Ayrılan çalışan ve bitmiş ajans erişimi kaldırılır.",
+      "ruleDetail": "Reklam, analitik, Search Console, etiket yöneticisi, sosyal medya ve CRM erişimleri 3 ayda bir gözden geçirilir; ayrılan kişinin ve sözleşmesi biten dış kaynağın erişimi aynı gün kaldırılır."
+     },
+     {
+      "value": "capacity",
+      "label": "İş yükü kapasiteyle karşılaştırılır",
+      "explanation": "8.13 İş Gücü'ndeki saatlerle.",
+      "scenario": "İç ekip yürütüyorsa.",
+      "example": "Haftalık iş yükü rol kapasitesini aşıyorsa iş dış kaynağa ya da sonraki haftaya.",
+      "ruleDetail": "İç ekibin yürüttüğü kanalların iş yükü 8.13 İş Gücü kapasitesiyle karşılaştırılır; aşılıyorsa iş dış kaynağa verilir ya da plan sıklığı düşürülür."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "blog": [
+        "one_owner",
+        "monthly_review"
+       ],
+       "social": [
+        "one_owner",
+        "monthly_review"
+       ],
+       "email": [
+        "one_owner",
+        "monthly_review"
+       ],
+       "youtube": [
+        "one_owner",
+        "monthly_review"
+       ]
+      }
+     },
+     {
+      "field": "vp_channels",
+      "map": {
+       "google_ads": [
+        "one_owner",
+        "four_eyes",
+        "monthly_review",
+        "access_review"
+       ],
+       "meta_ads": [
+        "one_owner",
+        "four_eyes",
+        "monthly_review",
+        "access_review"
+       ],
+       "linkedin_ads": [
+        "one_owner",
+        "four_eyes",
+        "monthly_review",
+        "access_review"
+       ],
+       "tiktok_ads": [
+        "one_owner",
+        "four_eyes",
+        "monthly_review",
+        "access_review"
+       ],
+       "microsoft_ads": [
+        "one_owner",
+        "four_eyes",
+        "monthly_review",
+        "access_review"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_outsource",
+    "label": "Dış Kaynak Kullanımı",
+    "en": "Outsourcing",
+    "type": "select",
+    "explanation": "Planın bir kısmının ajans ya da serbest çalışanlara verilip verilmeyeceği. Dış kaynak seçilirse sözleşme ve erişim kuralları açılır.",
+    "scenario": "Plana kanal seçildiyse.",
+    "example": "Reklamlar ajansta, içerik serbest çalışanda.",
+    "rule": "Dış kaynak kullanımı: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "none",
+      "label": "Kullanılmayacak",
+      "explanation": "Bütün işler iç ekipte.",
+      "scenario": "Ekip yeterliyse.",
+      "example": "Bütün kanallar iç ekipte.",
+      "ruleDetail": "Planın bütün işleri iç ekip tarafından yürütülür."
+     },
+     {
+      "value": "agency",
+      "label": "Ajans",
+      "explanation": "Bir ya da birden çok kanal ajansa verilir.",
+      "scenario": "Reklam ya da içerik ajansla yürütülecekse.",
+      "example": "Google ve Meta reklamları ajansta.",
+      "ruleDetail": "Planın bazı kanalları ajans tarafından yürütülür; ajans yalnız Kanal Sorumluları'nda “Ajans” yazan işleri yapar."
+     },
+     {
+      "value": "freelancer",
+      "label": "Serbest çalışan",
+      "explanation": "Tek tek işler serbest çalışanlara.",
+      "scenario": "İçerik, tasarım ya da ölçüm işi dışarıdan alınacaksa.",
+      "example": "Blog yazıları serbest yazarda.",
+      "ruleDetail": "Planın bazı işleri serbest çalışanlar tarafından yürütülür."
+     },
+     {
+      "value": "mixed",
+      "label": "Ajans ve serbest çalışan",
+      "explanation": "İkisi birlikte.",
+      "scenario": "Birden çok dış kaynak varsa.",
+      "example": "Reklam ajansta, tasarım serbest çalışanda.",
+      "ruleDetail": "Planın bazı kanalları ajans, bazı işleri serbest çalışanlar tarafından yürütülür; iş bölümü Kanal Sorumluları'ndadır."
+     }
+    ]
+   },
+   {
+    "id": "vp_agency_rules",
+    "label": "Dış Kaynak Sözleşmesi ve Erişim Kuralları",
+    "en": "Outsourcing Contract & Access Rules",
+    "type": "multiselect",
+    "explanation": "Ajans ya da serbest çalışanla yapılacak sözleşmede ve hesap erişiminde uyulacak kurallar. Hukuki metin değildir; sözleşme hukuk birimiyle yazılır.",
+    "scenario": "Ajans ya da serbest çalışan kullanılacaksa.",
+    "example": "Hesaplar işletmede, ajans kullanıcı olarak eklenir; sözleşme bitince veri ve kaynak dosyalar iade.",
+    "rule": "Dış kaynakla çalışırken: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/mevzuat-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     },
+     {
+      "field": "vp_outsource",
+      "in": [
+       "agency",
+       "freelancer",
+       "mixed"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "ownership",
+      "label": "Hesaplar işletmenin (önerilen)",
+      "explanation": "Reklam, analitik, Search Console, etiket ve sosyal hesaplar işletme adına.",
+      "scenario": "Her dış kaynakta.",
+      "example": "Google Ads hesabı işletmenin, ajans yönetici hesabıyla bağlı.",
+      "ruleDetail": "Reklam hesapları, Google Analytics, Search Console, etiket yöneticisi, Meta İşletme Portföyü ve sosyal medya hesapları işletme adına açılır ve işletmede kalır; dış kaynak bunlara kendi kullanıcısıyla, iş ortağı ya da Google Ads yönetici hesabı (MM) bağlantısıyla erişir. İşletmede yönetici erişimi olan kişi bağlantıyı istediği zaman kaldırabilir."
+     },
+     {
+      "value": "least_access",
+      "label": "Gereken en düşük yetki (önerilen)",
+      "explanation": "Dış kaynak yalnız işine yetecek rolle eklenir.",
+      "scenario": "Her dış kaynakta.",
+      "example": "İçerik yazarı yalnız CMS'te yazar rolünde.",
+      "ruleDetail": "Dış kaynak her hesaba yalnız işini yapmaya yetecek en düşük rolle eklenir; yönetici yetkisi ve ödeme bilgisi işletmede kalır."
+     },
+     {
+      "value": "separate_billing",
+      "label": "Hizmet ücreti ve reklam harcaması ayrı",
+      "explanation": "Reklam harcaması doğrudan işletmenin ödeme yöntemiyle.",
+      "scenario": "Ajans reklam yönetiyorsa.",
+      "example": "Ajans faturası yalnız hizmet bedeli.",
+      "ruleDetail": "Reklam harcaması işletmenin reklam hesabındaki ödeme yönteminden ödenir; ajans hizmet bedeli ayrı faturalanır ve aylık raporda harcama ile hizmet bedeli ayrı gösterilir."
+     },
+     {
+      "value": "budget_approval",
+      "label": "Bütçe ve hedef değişikliği yazılı onayla (önerilen)",
+      "explanation": "Dış kaynak bütçeyi kendi başına artırmaz.",
+      "scenario": "Ajans reklam yönetiyorsa.",
+      "example": "Plan Onayı eşiğini aşan değişiklik onaysız yapılmaz.",
+      "ruleDetail": "Dış kaynak bütçe, hedef ROAS / EBM ve yeni kampanya kararlarını Plan Onayı ve Bütçe Yeniden Dağıtma kurallarına göre yazılı onayla uygular."
+     },
+     {
+      "value": "reporting",
+      "label": "Aylık rapor biçimi ve tarihi",
+      "explanation": "Rapor aylık kontrol biçiminde ve günde gelir.",
+      "scenario": "Her dış kaynakta.",
+      "example": "Her ayın 5'ine kadar, plan-performans.json alanlarıyla.",
+      "ruleDetail": "Dış kaynak her ayın belirlenen gününe kadar bu menünün aylık kontrol biçiminde (plan-performans.json alanları dahil) rapor verir; ham veri işletmenin hesaplarında kalır."
+     },
+     {
+      "value": "ip",
+      "label": "İçerik ve kreatif hakları işletmede",
+      "explanation": "Telif ve kullanım hakları, kaynak dosyalar.",
+      "scenario": "İçerik ya da kreatif dışarıda üretilecekse.",
+      "example": "Tasarımların açık kaynak dosyaları teslim edilir.",
+      "ruleDetail": "Dış kaynağın ürettiği metin, görsel, video ve kreatiflerin kullanım hakları işletmeye geçer; kaynak dosyalar teslim edilir; lisanslı içerikte (stok görsel, müzik, yazı tipi) lisans sahibi ve süresi yazılır."
+     },
+     {
+      "value": "data_return",
+      "label": "Sözleşme bitince devir",
+      "explanation": "Veri, rapor, besleme ve erişim devri.",
+      "scenario": "Her dış kaynakta.",
+      "example": "Kampanya yapısı, negatif listeler, raporlar ve kaynak dosyalar teslim.",
+      "ruleDetail": "Sözleşme bitince kampanya yapısı, negatif listeler, ürün beslemesi, raporlar, içerik ve kaynak dosyalar teslim edilir; dış kaynağın erişimleri aynı gün kaldırılır."
+     },
+     {
+      "value": "kvkk",
+      "label": "Kişisel veri işleme sözleşmesi",
+      "explanation": "Dış kaynak kişisel veri görüyorsa.",
+      "scenario": "CRM, müşteri listesi ya da form verisi paylaşılacaksa.",
+      "example": "Müşteri listesi yükleyen ajansla veri işleme sözleşmesi.",
+      "ruleDetail": "Dış kaynak kişisel veriye erişiyorsa veri işleyen olarak sözleşme yapılır; işletme, verinin kendi adına işlenmesinde güvenlik tedbirlerinden dış kaynakla birlikte sorumludur (KVKK m. 12/2); dış kaynak yurt dışındaysa aktarım kuralları uygulanır."
+     },
+     {
+      "value": "sla",
+      "label": "Yanıt süresi",
+      "explanation": "Normal işte ve olay anında.",
+      "scenario": "Ajans reklam ya da site yönetiyorsa.",
+      "example": "Olay anında 4 saat, normal işte 1 iş günü.",
+      "ruleDetail": "Dış kaynağın normal işlerde ve risk olaylarında yanıt süresi sözleşmede yazılır; Riskler ve B Planı'ndaki ilk 48 saat adımlarına dış kaynak da uyar."
+     },
+     {
+      "value": "no_subcontract",
+      "label": "Onaysız alt yüklenici yok",
+      "explanation": "İş başka kişiye devredilmez.",
+      "scenario": "Her dış kaynakta.",
+      "example": "Ajans içeriği başka bir serbest yazara veremez.",
+      "ruleDetail": "Dış kaynak işletmenin yazılı onayı olmadan işi başkasına devretmez; devrederse aynı kurallar alt yükleniciye de uygulanır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_outsource",
+      "map": {
+       "agency": [
+        "ownership",
+        "least_access",
+        "separate_billing",
+        "budget_approval",
+        "reporting",
+        "data_return"
+       ],
+       "freelancer": [
+        "ownership",
+        "least_access",
+        "ip",
+        "data_return"
+       ],
+       "mixed": [
+        "ownership",
+        "least_access",
+        "separate_billing",
+        "budget_approval",
+        "reporting",
+        "ip",
+        "data_return"
+       ]
+      }
+     }
+    ]
    }
   ]
  }
