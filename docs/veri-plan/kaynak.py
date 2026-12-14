@@ -2418,6 +2418,56 @@ OWN_SECTION = {'id': 'vp_owners', 'name': 'Kanal Sorumluları ve Dış Kaynak', 
 _k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_risk'][0]
 SECTIONS.insert(_k + 1, OWN_SECTION)
 
+# ---------- 2026-12-14: Google reklam metinlerinin yenilenmesi (kullanıcı isteği) ----------
+# Doğrulanan (2026-12-14, Türkçe Google Ads yardım sayfaları): duyarlı arama reklamında en çok 15 başlık ve 4 açıklama (7684791, 9921843);
+# her reklamda görünmesi gereken metin Başlık 1, Başlık 2 ya da Açıklama 1'e sabitlenir (7684791); öğe raporunda “Performans etiketi” sütununun
+# desteği sonlandırıldı, yerine tam istatistikler var; performans öğe düzeyinde değil öğe grubu / kampanya düzeyinde değerlendirilir, öğe
+# düzeyindeki TO / TBM / EBM / ROAS yalnız yön gösterir; öğeleri değiştirmeden önce en çok sayıda çeşitli öğeyle “Mükemmel” reklam gücü hedeflenir (9564897).
+SRC_RSA = R('Google Ads — Duyarlı arama ağı reklamları', 'https://support.google.com/google-ads/answer/7684791?hl=tr',
+            'En çok 15 başlık ve 4 açıklama; her reklamda görünmesi gereken metin Başlık 1, Başlık 2 ya da Açıklama 1\'e sabitlenir.')
+SRC_ASSETREP = R('Google Ads — Reklam düzeyinde öğe raporu', 'https://support.google.com/google-ads/answer/9564897?hl=tr',
+                 '“Performans etiketi” sütunu kalktı; öğe grubu / kampanya düzeyinde değerlendirin, öğe düzeyindeki oranlar yalnız yön gösterir; önce “Mükemmel” reklam gücü.')
+SRC_ADSTR = R('Google Ads — Duyarlı arama reklamlarında reklam gücü', 'https://support.google.com/google-ads/answer/9921843?hl=tr',
+              'Reklam gücü öğe çeşitliliğini, anahtar kelime alaka düzeyini ve başlık / açıklama sayısını değerlendirir.')
+F_GREFRESH = [
+ M('vp_g_refresh', 'Reklam Metni Yenileme Sıklığı', 'Ad Copy Refresh', 'select',
+   'Google arama ve Performance Max reklamlarının başlık, açıklama ve görsellerinin ne sıklıkla gözden geçirilip yenileneceğini belirler. Meta\'daki Kreatif Yenileme Sıklığı\'nın Google karşılığıdır.',
+   'Google Ads planlanıyorsa.', 'Üç ayda bir gözden geçirme; kampanya dönemlerinde dönemsel başlıklar.',
+   'Google reklam metinleri {label} gözden geçirilir.', [SEM, PERF],
+   [O('monthly', 'Ayda bir', 'Yüksek bütçe, çok kampanya ya da hızlı değişen teklifler.', 'Aylık harcama yüksek, teklifler sık değişiyor.', 'Her ayın ilk haftası.',
+      'Her ay öğe grubu ve kampanya düzeyindeki sonuçlar gözden geçirilir; değişiklik yalnız yeterli veri birikmiş reklamlarda yapılır.'),
+    O('quarterly', 'Üç ayda bir (önerilen)', 'Çoğu hesap için.', 'Orta bütçe, sabit teklif.', 'Ocak, nisan, temmuz, ekim.',
+      'Üç ayda bir öğe grubu ve kampanya düzeyindeki sonuçlar gözden geçirilir; en zayıf öğeler değiştirilir, yeni teklif ve kanıtlar eklenir.'),
+    O('on_change', 'Yalnız teklif, fiyat ya da sayfa değişince', 'Düzenli yenileme yok.', 'Küçük bütçe, az veri.', 'Fiyat değişince başlıklar güncellenir.',
+      'Reklam metinleri düzenli yenilenmez; fiyat, teklif, ürün ya da açılış sayfası değişince aynı gün güncellenir.')],
+   gate=G_GATE),
+ M('vp_g_refresh_rules', 'Reklam Metni Yenileme Kuralları', 'Ad Copy Refresh Rules', 'multiselect',
+   'Google reklam metinlerinin nasıl değerlendirilip yenileneceğini belirler. Google öğe raporundaki “Performans etiketi” (Düşük / İyi / En iyi) sütununu kaldırdı; değerlendirme tam istatistiklerle ve reklam / kampanya düzeyinde yapılır.',
+   'Google Ads planlanıyorsa.', 'Önce 15 başlık ve 4 açıklamaya tamamla, kampanya düzeyinde değerlendir, bir seferde en çok 2–3 öğe değiştir.',
+   'Google reklam metinleri şu kurallarla yenilenir: {labels}.', [SEM, PERF],
+   [O('fill_max', 'Önce öğe sayısı tamamlanır (önerilen)', '15 başlık ve 4 açıklama, “Mükemmel” reklam gücü.', 'Her arama kampanyasında.', '9 başlıklı reklama 6 yeni ve farklı başlık eklenir.',
+      'Öğe değiştirmeden önce duyarlı arama reklamı en çok 15 başlık ve 4 açıklamaya, birbirinden farklı mesajlarla tamamlanır ve “Mükemmel” reklam gücü hedeflenir (Google önerisi).'),
+    O('group_level', 'Değerlendirme reklam ve kampanya düzeyinde (önerilen)', 'Öğe düzeyindeki oranlar yalnız yön gösterir.', 'Her kampanyada.', 'Başlık değişikliğinin etkisi reklam grubunun dönüşümüne bakılarak ölçülür.',
+      'Yenileme kararı öğe tek başına değil reklam, öğe grubu ve kampanya düzeyindeki dönüşüm ve değere bakılarak verilir; öğe düzeyindeki tıklama oranı, TBM, EBM ve ROAS yalnız yön gösterir çünkü öğeler birlikte gösterilir.'),
+    O('few_at_once', 'Bir seferde en çok 2–3 öğe', 'Değişikliğin etkisi ölçülebilsin.', 'Her yenilemede.', 'Aynı ay içinde en çok 3 başlık değişir.',
+      'Bir yenilemede bir reklamda en çok 2–3 öğe değiştirilir; değişiklik tarihi kaydedilir ve etkisi en az iki hafta sonra önceki dönemle karşılaştırılır.'),
+    O('pin_min', 'Sabitleme yalnız zorunlu metinde', 'Marka adı, yasal ifade gibi.', 'Zorunlu ifade varsa.', 'Yasal uyarı Açıklama 1\'e sabitlenir, diğerleri serbest.',
+      'Yalnız her reklamda görünmesi zorunlu metin (yasal ifade, zorunlu marka adı) Başlık 1, Başlık 2 ya da Açıklama 1\'e sabitlenir; diğer başlık ve açıklamalar serbest bırakılır.'),
+    O('seasonal', 'Dönemsel başlıklar kampanya takvimine göre', 'Kampanya ve özel gün başlıkları eklenir, bitince kaldırılır.', 'Kampanya takvimi ya da özel gün varsa.', 'Sezon indirimi başlığı 20–26 Kasım arası.',
+      'Kampanya Takvimi ve özel günler için dönemsel başlık ve açıklamalar kampanya başlamadan eklenir (gerekirse geri sayım ya da dönemsel reklam), kampanya bitince aynı gün kaldırılır; indirim ifadeleri indirim reklamı kurallarına uyar.'),
+    O('pmax_assets', 'Performance Max görselleri ve videoları da yenilenir', 'Öğe gruplarının görsel ve videoları aynı sıklıkla.', 'Performance Max varsa.', 'Her çeyrek yeni ürün görseli ve kısa video.',
+      'Performance Max öğe gruplarının metin, görsel ve videoları aynı sıklıkla gözden geçirilir; değerlendirme öğe grubu düzeyindeki dönüşüm ve değere göre yapılır.'),
+    O('from_winners', 'Yeni metinler kazanan mesajlardan türetilir', 'Arama terimleri, en iyi açılış sayfası ve sosyal kanıttan.', 'Reklam geçmişi varsa.', 'Dönüşüm getiren arama terimi başlığa alınır.',
+      'Yeni başlık ve açıklamalar dönüşüm getiren arama terimlerinden, en iyi çalışan açılış sayfası mesajından, yorum ve kanıtlardan türetilir; rakip adı ve kanıtsız üstünlük iddiası kullanılmaz.')],
+   gate=G_GATE,
+   recommend=[{'field': 'vp_g_refresh', 'map': {'monthly': ['fill_max', 'group_level', 'few_at_once', 'seasonal'], 'quarterly': ['fill_max', 'group_level', 'few_at_once', 'seasonal'], 'on_change': ['fill_max', 'group_level']}}]),
+]
+_ix = [k for k, f in enumerate(F_GOOGLE) if f['id'] == 'vp_pmax'][0]
+F_GOOGLE[_ix + 1:_ix + 1] = F_GREFRESH
+_gs = [x for x in SECTIONS if x['id'] == 'vp_google'][0]
+_gs['guide']['resources'] = _gs['guide'].get('resources', []) + [SRC_RSA, SRC_ASSETREP, SRC_ADSTR]
+_gs['guide']['pitfalls'] = _gs['guide'].get('pitfalls', []) + ['Reklam metnini öğe düzeyindeki tıklama oranına bakarak sık sık değiştirmek; öğeler birlikte gösterildiği için bu oranlar yalnız yön gösterir.']
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,

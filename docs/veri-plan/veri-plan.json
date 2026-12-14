@@ -383,7 +383,8 @@
     "pitfalls": [
      "Özel segmenti arama kampanyasında hedefleme sanmak.",
      "Kitle sinyalini sınır sanmak: Performance Max sinyalin dışına da gösterir.",
-     "Organikte zaten ilk sıralarda olunan kelimeye ölçmeden bütçe ayırmak."
+     "Organikte zaten ilk sıralarda olunan kelimeye ölçmeden bütçe ayırmak.",
+     "Reklam metnini öğe düzeyindeki tıklama oranına bakarak sık sık değiştirmek; öğeler birlikte gösterildiği için bu oranlar yalnız yön gösterir."
     ],
     "resources": [
      {
@@ -400,6 +401,21 @@
       "title": "Yönetmelik değişikliği (RG 28.12.2018)",
       "url": "https://www.resmigazete.gov.tr/eskiler/2018/12/20181228-10.htm",
       "note": "Karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanına yer verilemez."
+     },
+     {
+      "title": "Google Ads — Duyarlı arama ağı reklamları",
+      "url": "https://support.google.com/google-ads/answer/7684791?hl=tr",
+      "note": "En çok 15 başlık ve 4 açıklama; her reklamda görünmesi gereken metin Başlık 1, Başlık 2 ya da Açıklama 1'e sabitlenir."
+     },
+     {
+      "title": "Google Ads — Reklam düzeyinde öğe raporu",
+      "url": "https://support.google.com/google-ads/answer/9564897?hl=tr",
+      "note": "“Performans etiketi” sütunu kalktı; öğe grubu / kampanya düzeyinde değerlendirin, öğe düzeyindeki oranlar yalnız yön gösterir; önce “Mükemmel” reklam gücü."
+     },
+     {
+      "title": "Google Ads — Duyarlı arama reklamlarında reklam gücü",
+      "url": "https://support.google.com/google-ads/answer/9921843?hl=tr",
+      "note": "Reklam gücü öğe çeşitliliğini, anahtar kelime alaka düzeyini ve başlık / açıklama sayısını değerlendirir."
      }
     ]
    }
@@ -4101,6 +4117,157 @@
       "scenario": "E-ticaret.",
       "example": "Feed + tek varlık grubu.",
       "ruleDetail": "Tek Performance Max kampanyası Merchant Center feed'iyle kurulur; ürün grupları kategoriye göre ayrılır."
+     }
+    ]
+   },
+   {
+    "id": "vp_g_refresh",
+    "label": "Reklam Metni Yenileme Sıklığı",
+    "en": "Ad Copy Refresh",
+    "type": "select",
+    "explanation": "Google arama ve Performance Max reklamlarının başlık, açıklama ve görsellerinin ne sıklıkla gözden geçirilip yenileneceğini belirler. Meta'daki Kreatif Yenileme Sıklığı'nın Google karşılığıdır.",
+    "scenario": "Google Ads planlanıyorsa.",
+    "example": "Üç ayda bir gözden geçirme; kampanya dönemlerinde dönemsel başlıklar.",
+    "rule": "Google reklam metinleri {label} gözden geçirilir.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "monthly",
+      "label": "Ayda bir",
+      "explanation": "Yüksek bütçe, çok kampanya ya da hızlı değişen teklifler.",
+      "scenario": "Aylık harcama yüksek, teklifler sık değişiyor.",
+      "example": "Her ayın ilk haftası.",
+      "ruleDetail": "Her ay öğe grubu ve kampanya düzeyindeki sonuçlar gözden geçirilir; değişiklik yalnız yeterli veri birikmiş reklamlarda yapılır."
+     },
+     {
+      "value": "quarterly",
+      "label": "Üç ayda bir (önerilen)",
+      "explanation": "Çoğu hesap için.",
+      "scenario": "Orta bütçe, sabit teklif.",
+      "example": "Ocak, nisan, temmuz, ekim.",
+      "ruleDetail": "Üç ayda bir öğe grubu ve kampanya düzeyindeki sonuçlar gözden geçirilir; en zayıf öğeler değiştirilir, yeni teklif ve kanıtlar eklenir."
+     },
+     {
+      "value": "on_change",
+      "label": "Yalnız teklif, fiyat ya da sayfa değişince",
+      "explanation": "Düzenli yenileme yok.",
+      "scenario": "Küçük bütçe, az veri.",
+      "example": "Fiyat değişince başlıklar güncellenir.",
+      "ruleDetail": "Reklam metinleri düzenli yenilenmez; fiyat, teklif, ürün ya da açılış sayfası değişince aynı gün güncellenir."
+     }
+    ]
+   },
+   {
+    "id": "vp_g_refresh_rules",
+    "label": "Reklam Metni Yenileme Kuralları",
+    "en": "Ad Copy Refresh Rules",
+    "type": "multiselect",
+    "explanation": "Google reklam metinlerinin nasıl değerlendirilip yenileneceğini belirler. Google öğe raporundaki “Performans etiketi” (Düşük / İyi / En iyi) sütununu kaldırdı; değerlendirme tam istatistiklerle ve reklam / kampanya düzeyinde yapılır.",
+    "scenario": "Google Ads planlanıyorsa.",
+    "example": "Önce 15 başlık ve 4 açıklamaya tamamla, kampanya düzeyinde değerlendir, bir seferde en çok 2–3 öğe değiştir.",
+    "rule": "Google reklam metinleri şu kurallarla yenilenir: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "fill_max",
+      "label": "Önce öğe sayısı tamamlanır (önerilen)",
+      "explanation": "15 başlık ve 4 açıklama, “Mükemmel” reklam gücü.",
+      "scenario": "Her arama kampanyasında.",
+      "example": "9 başlıklı reklama 6 yeni ve farklı başlık eklenir.",
+      "ruleDetail": "Öğe değiştirmeden önce duyarlı arama reklamı en çok 15 başlık ve 4 açıklamaya, birbirinden farklı mesajlarla tamamlanır ve “Mükemmel” reklam gücü hedeflenir (Google önerisi)."
+     },
+     {
+      "value": "group_level",
+      "label": "Değerlendirme reklam ve kampanya düzeyinde (önerilen)",
+      "explanation": "Öğe düzeyindeki oranlar yalnız yön gösterir.",
+      "scenario": "Her kampanyada.",
+      "example": "Başlık değişikliğinin etkisi reklam grubunun dönüşümüne bakılarak ölçülür.",
+      "ruleDetail": "Yenileme kararı öğe tek başına değil reklam, öğe grubu ve kampanya düzeyindeki dönüşüm ve değere bakılarak verilir; öğe düzeyindeki tıklama oranı, TBM, EBM ve ROAS yalnız yön gösterir çünkü öğeler birlikte gösterilir."
+     },
+     {
+      "value": "few_at_once",
+      "label": "Bir seferde en çok 2–3 öğe",
+      "explanation": "Değişikliğin etkisi ölçülebilsin.",
+      "scenario": "Her yenilemede.",
+      "example": "Aynı ay içinde en çok 3 başlık değişir.",
+      "ruleDetail": "Bir yenilemede bir reklamda en çok 2–3 öğe değiştirilir; değişiklik tarihi kaydedilir ve etkisi en az iki hafta sonra önceki dönemle karşılaştırılır."
+     },
+     {
+      "value": "pin_min",
+      "label": "Sabitleme yalnız zorunlu metinde",
+      "explanation": "Marka adı, yasal ifade gibi.",
+      "scenario": "Zorunlu ifade varsa.",
+      "example": "Yasal uyarı Açıklama 1'e sabitlenir, diğerleri serbest.",
+      "ruleDetail": "Yalnız her reklamda görünmesi zorunlu metin (yasal ifade, zorunlu marka adı) Başlık 1, Başlık 2 ya da Açıklama 1'e sabitlenir; diğer başlık ve açıklamalar serbest bırakılır."
+     },
+     {
+      "value": "seasonal",
+      "label": "Dönemsel başlıklar kampanya takvimine göre",
+      "explanation": "Kampanya ve özel gün başlıkları eklenir, bitince kaldırılır.",
+      "scenario": "Kampanya takvimi ya da özel gün varsa.",
+      "example": "Sezon indirimi başlığı 20–26 Kasım arası.",
+      "ruleDetail": "Kampanya Takvimi ve özel günler için dönemsel başlık ve açıklamalar kampanya başlamadan eklenir (gerekirse geri sayım ya da dönemsel reklam), kampanya bitince aynı gün kaldırılır; indirim ifadeleri indirim reklamı kurallarına uyar."
+     },
+     {
+      "value": "pmax_assets",
+      "label": "Performance Max görselleri ve videoları da yenilenir",
+      "explanation": "Öğe gruplarının görsel ve videoları aynı sıklıkla.",
+      "scenario": "Performance Max varsa.",
+      "example": "Her çeyrek yeni ürün görseli ve kısa video.",
+      "ruleDetail": "Performance Max öğe gruplarının metin, görsel ve videoları aynı sıklıkla gözden geçirilir; değerlendirme öğe grubu düzeyindeki dönüşüm ve değere göre yapılır."
+     },
+     {
+      "value": "from_winners",
+      "label": "Yeni metinler kazanan mesajlardan türetilir",
+      "explanation": "Arama terimleri, en iyi açılış sayfası ve sosyal kanıttan.",
+      "scenario": "Reklam geçmişi varsa.",
+      "example": "Dönüşüm getiren arama terimi başlığa alınır.",
+      "ruleDetail": "Yeni başlık ve açıklamalar dönüşüm getiren arama terimlerinden, en iyi çalışan açılış sayfası mesajından, yorum ve kanıtlardan türetilir; rakip adı ve kanıtsız üstünlük iddiası kullanılmaz."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_g_refresh",
+      "map": {
+       "monthly": [
+        "fill_max",
+        "group_level",
+        "few_at_once",
+        "seasonal"
+       ],
+       "quarterly": [
+        "fill_max",
+        "group_level",
+        "few_at_once",
+        "seasonal"
+       ],
+       "on_change": [
+        "fill_max",
+        "group_level"
+       ]
+      }
      }
     ]
    }
