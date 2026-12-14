@@ -466,5 +466,32 @@ function evImp(A){if(!FI.ip_events_rec)return "Etkinlikler aktarılamadı: 8.8 b
   let r=S[id];r.ad=ad;if(d)r.d=d;if(TR.test(x.bas||""))r.bas=x.bas;if(TR.test(x.bit||""))r.bit=x.bit;if(TY.includes(x.tur))r.tur=x.tur;
   ["format","ozet","hedefKitle","konular","notlar"].forEach(k=>{if(x[k])r[k]=clip(x[k],k==="ozet"||k==="notlar"?1500:300)})});
  if(a||u)state.ip_events=S;return `Etkinlikler (8.8): ${a} eklendi, ${u} güncellendi${sk?`, ${sk} atlandı (adsız)`:""}.`+(!shown(FI.ip_events_rec)?" Not: 8.8 şu an kapalı (Pazarlama › Etkinlikler kapalı).":"")}
-window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,awWarns,mixSync,awStage,awPeriodImp,awTrackImp,evImp,rel:id=>(VR[id]||[]).map(x=>x[0])};
+
+/* ---------- Marka bilinirliği — Faz 3: 13. menü dashboard'unda özet (2026-12-14) ----------
+   #areaDash (alan dashboard'u) “dataplan” iken sağ sütuna (.ovSide) “MARKA BİLİNİRLİĞİ” kutusu: takip tablosundaki ilk ay
+   (başlangıç) ile son ay arasında marka araması değişimi, son ses payı ve erişim, yıllık hedefler, süren / sıradaki kampanya
+   dönemi; takip tablosuna ve dönemlere bağlantı. Yalnız görünüm. Test kancası window.vpAwDash(). */
+const fmtN=n=>n==null?"—":Number(n).toLocaleString("tr-TR",{maximumFractionDigits:1});
+function awDash(){if(!(Array.isArray(state.vp_channels)&&state.vp_channels.includes("awareness")))return "";
+ let T=(Array.isArray(state.vp_aw_track)?state.vp_aw_track:[]).filter(r=>r&&/^\d{4}-\d{2}$/.test(r.month||"")).slice().sort((p,q)=>p.month.localeCompare(q.month));
+ let f=T[0],l=T[T.length-1],L=[];
+ if(l){let bs=f&&l!==f&&ratio(f.brand_search)>0&&ratio(l.brand_search)!=null?Math.round((ratio(l.brand_search)/ratio(f.brand_search)-1)*1000)/10:null;
+  L.push(`<li><b>${E(l.month)}</b> · marka araması ${fmtN(ratio(l.brand_search))}${bs!=null?` (başlangıca göre ${bs>=0?"+":""}%${fmtN(bs)})`:""}${ratio(l.sos)!=null?` · ses payı %${fmtN(ratio(l.sos))}`:""}${ratio(l.reach)!=null?` · erişim ${fmtN(ratio(l.reach))}`:""}</li>`)}
+ else L.push(`<li>Takip tablosunda ay yok: kampanya öncesi ayı başlangıç değeri olarak girin.</li>`);
+ let tg=(state.vp_aw_targets||{}).target||{},tp=[["brand_search","marka araması +%"],["sos","ses payı %"],["reach","aylık erişim "],["lift","hatırlanma artışı %"]].filter(([k])=>ratio(tg[k])!=null).map(([k,t])=>t+fmtN(ratio(tg[k])));
+ if(tp.length)L.push(`<li>Yıllık hedef: ${E(tp.join(", "))}</li>`);
+ let td=new Date(),today=td.getFullYear()+"-"+String(td.getMonth()+1).padStart(2,"0")+"-"+String(td.getDate()).padStart(2,"0"),
+  C=(Array.isArray(state.vp_aw_campaigns)?state.vp_aw_campaigns:[]).filter(r=>r&&r.name),cur=C.find(r=>r.start&&r.end&&r.start<=today&&today<=r.end),nx=C.filter(r=>r.start&&r.start>today).sort((p,q)=>p.start.localeCompare(q.start))[0];
+ if(cur)L.push(`<li>Süren dönem: <b>${E(cur.name)}</b> (${E(cur.start)} – ${E(cur.end)})</li>`);else if(nx)L.push(`<li>Sıradaki dönem: <b>${E(nx.name)}</b> (${E(nx.start)})</li>`);else if(C.length)L.push(`<li>${C.length} kampanya dönemi tanımlı</li>`);
+ let w=awWarns().filter(x=>x.k!=="Öneri").length;
+ return `<div class="ovBox vpAwDash"><b class="k">MARKA BİLİNİRLİĞİ</b><ul class="vpAwL">${L.join("")}</ul>${w?`<span class="vpAwW">${w} uyarı</span>`:""}<button type="button" class="lk" onclick="goToField('vp_aw_measure','vp_aw_track')">Takip tablosu →</button>${C.length||isOn("vp_aw_rhythm")?`<button type="button" class="lk" onclick="goToField('vp_aw_periods','vp_aw_campaigns')">Kampanya dönemleri →</button>`:""}</div>`}
+window.vpAwDash=awDash;
+function awDashPut(){let ad=document.getElementById("areaDash"),st=typeof adState==="function"?adState():null;if(!ad||ad.hidden||!st||!st.on||st.area!=="dataplan")return;
+ let side=ad.querySelector(".ovSide");if(!side)return;let h=awDash(),old=side.querySelector(".vpAwDash");if(old){if(old.dataset.sig===String(h.length))return;old.remove()}if(!h)return;
+ side.insertAdjacentHTML("afterbegin",h);let n=side.querySelector(".vpAwDash");if(n)n.dataset.sig=String(h.length)}
+let awBusy=0;const awObs=()=>{if(awBusy)return;awBusy=1;requestAnimationFrame(()=>{awBusy=0;try{awDashPut()}catch(e){}})};
+function awAttach(){let el=document.getElementById("areaDash");if(el&&!el.dataset.vpAw){el.dataset.vpAw="1";new MutationObserver(awObs).observe(el,{childList:true})}awObs()}
+window.vpAwDash=awDashPut;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",awAttach);else setTimeout(awAttach,0);
+window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,awWarns,mixSync,awStage,awPeriodImp,awTrackImp,evImp,awDash,rel:id=>(VR[id]||[]).map(x=>x[0])};
 })();

@@ -27,6 +27,9 @@ GUIDE_STEP = ('\n /* 6f — Yıllık İçerik & Reklam Planı (2026-12-14) */\n 
               'why:"Geçmiş dönemin arama, ziyaret ve reklam verisiyle satın almaya yakın kelimeler, rakip içerik açıkları ve sıralamada geride kalınan konular bulunur; blog, sosyal medya ve reklam planı haftalık ve aylık kurulur. Pazarlama kararları (yayın sıklığı, bütçe, dönüşüm olayları) ve 8.1 plan dönemi önce verilir.",kids:[\n'
               '  decLeaf("dataplan-decide","Yıllık plan kararları",cnt(inArea("dataplan")),"Kapsam ve hedefler, veri kaynakları ve erişim, satın alma niyeti ve puanlama, kelime fırsatı eşikleri, rakip içerik açığı, içerik planı kuralları, Meta ve Google reklam planı.")]});')
 LN_GUIDE_END = 'Son bölümden LinkedIn reklam promptunu indirin.")]});'
+VPAW = ('vpawmd:{k:"vpawmd",t:"Marka bilinirliği planı promptu",ty:"MD",d:"Yıllık planın marka bilinirliği aşaması tek başına: hedef ve başlangıç değerleri, kampanya dönemleri, aylık farkındalık takvimi, video / PR / influencer / etkinlik planı, brand lift uygunluğu ve 13.10 / 13.13 / 8.4 / 8.8 / 8.10\'a aktarılacak JSON.",'
+        'name:()=>window.VP?VP.fname().replace(/\\.md$/,"-bilinirlik.md"):"yillik-plan-bilinirlik.md",gen:()=>VP.stageMd("awareness"),ok:()=>has("vpExportBox"),'
+        'ok0:()=>Array.isArray(state.vp_channels)&&state.vp_channels.includes("awareness"),why:()=>"13.1 Plana Girecek Kanallar\'da “Marka bilinirliği” seçilmedi.",fix:{t:"Marka bilinirliğini aç",go:()=>goToField("vp_scope","vp_channels")},copy:true},\n ')
 VPMD = ('vpmd:{k:"vpmd",t:"Yıllık plan uygulama promptları",ty:"MD",d:"Yıllık İçerik & Reklam Planı kararlarından aşamalı uygulama promptları: veri toplama, '
         'fırsat ve rakip açığı raporu, haftalık / aylık içerik planı, reklam planı, birleştirme ve aylık kontrol; Claude Code ya da claude.ai\'a sırayla verilecek tek dosya.",'
         'name:()=>window.VP?VP.fname():"yillik-plan.md",gen:()=>VP.md(),ok:()=>has("vpExportBox"),...areaRow(["dataplan"],"' + LABEL + '"),copy:true},\n ')
@@ -50,10 +53,14 @@ SRC = {
                       ('areas:["marketing","plan","creative","rivals","sales","linkedin"],items:[', 'areas:["marketing","plan","creative","rivals","sales","linkedin","dataplan"],items:[', '"linkedin","dataplan"],items:['),
                       ('[data-mod="linkedin"]\')||rail', '[data-mod="dataplan"]\')||rail.querySelector(\'[data-mod="linkedin"]\')||rail', '[data-mod="dataplan"]\')||rail'),
                       ('lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",', VPMD + 'lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",', 'vpmd:{k:"vpmd"'),
-                      ('"salmd","lnmd"]},', '"salmd","lnmd","vpmd"]},', '"lnmd","vpmd"]},'),
-                      ('"salmd","lnmd","mkplan","cvics"]', '"salmd","lnmd","vpmd","mkplan","cvics"]', '"lnmd","vpmd","mkplan"'),
+                      ('lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",', VPAW + 'lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",', 'vpawmd:{k:"vpawmd"'),
+                      ('"salmd","lnmd"]},', '"salmd","lnmd","vpmd"]},', '"lnmd","vpmd"'),
+                      ('"lnmd","vpmd"]},', '"lnmd","vpmd","vpawmd"]},', '"vpmd","vpawmd"]},'),
+                      ('"salmd","lnmd","mkplan","cvics"]', '"salmd","lnmd","vpmd","mkplan","cvics"]', '"lnmd","vpmd",'),
+                      ('"lnmd","vpmd","mkplan","cvics"]', '"lnmd","vpmd","vpawmd","mkplan","cvics"]', '"vpmd","vpawmd","mkplan"'),
                       ('getElementById("sideLinkedinBtn")||document.getElementById("sideSalesBtn")', 'getElementById("sideDataplanBtn")||document.getElementById("sideLinkedinBtn")||document.getElementById("sideSalesBtn")', 'getElementById("sideDataplanBtn")||')],
  "v26-mcp-rec.js": [('["mk_st_tools",["ubersuggest"],["ubersuggest-by-neil-patel"]],', '["mk_st_tools",["ubersuggest"],["ubersuggest-by-neil-patel"]],\n["vp_sources",["ga4"],["google-analytics"]],\n["vp_sources",["gads","kwplanner"],["google-ads"]],\n["vp_sources",["semrush"],["semrush"]],\n["vp_sources",["ahrefs"],["ahrefs"]],', '["vp_sources",["ga4"],["google-analytics"]]'),
+                    ('["vp_sources",["ahrefs"],["ahrefs"]],', '["vp_sources",["ahrefs"],["ahrefs"]],\n["vp_aw_platforms",["youtube","demand_gen"],["google-ads"]],\n["vp_aw_platforms",["tiktok"],["tiktok-for-business"]],\n["vp_aw_metrics",["brand_search","direct"],["google-analytics"]],\n["vp_aw_metrics",["share_of_search"],["semrush","similarweb"]],\n["vp_aw_metrics",["mentions"],["pending-brand24","meltwater"]],\n["vp_aw_pr",["releases","expert","data_story"],["meltwater"]],\n["vp_aw_creative","*",["canva"]],', '["vp_aw_platforms",["youtube","demand_gen"]'),
                     ('a==="sales"||a==="linkedin"}),"Pazarlama', 'a==="sales"||a==="linkedin"||a==="dataplan"}),"Pazarlama', 'a==="linkedin"||a==="dataplan"}),"Pazarlama'),
                     ('a==="sales"||a==="linkedin",', 'a==="sales"||a==="linkedin"||a==="dataplan",', 'a==="linkedin"||a==="dataplan",')],
  "v26-whatis.js": [(' linkedin:"LinkedIn reklam kuralları, LinkedIn reklam promptu, Claude promptu ve pazarlama promptu"};',

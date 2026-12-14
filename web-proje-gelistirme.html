@@ -5164,6 +5164,12 @@ html.wiOn{overflow:hidden}
 /* İlgili karar kutusundaki not (2026-12-14) */
 .vpRel .vpRelNote{margin:0 0 6px;font-size:13px;color:var(--muted)}
 .vpRel .vpRelNote b{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;margin:0;color:var(--text)}
+
+/* Dashboard: marka bilinirliği kutusu (2026-12-14) */
+.vpAwDash .vpAwL{margin:6px 0 8px;padding-left:18px;font-size:13px;line-height:1.45}.vpAwDash .vpAwL li{margin:2px 0}
+.vpAwDash .vpAwW{display:inline-block;margin:0 8px 6px 0;padding:1px 8px;border-radius:999px;background:#fdecea;color:#a12622;font-size:12px;font-weight:700}
+[data-theme="dark"] .vpAwDash .vpAwW{background:#3a1d1b;color:#f3a29b}
+.vpAwDash .lk{margin-right:12px}
 </style>
 <style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
@@ -8790,6 +8796,7 @@ const R={
  registry:{k:"registry",t:"Ajan Kaydı",ty:"ZIP",d:"AGENT_REGISTRY, SKILL_REGISTRY ve AGENT_ORGANIZATION_MAP dosyaları; paketin köküne açılır.",name:()=>slug()+"-ajan-kaydi.zip",yol:()=>"AGENT_REGISTRY.json · SKILL_REGISTRY.json · AGENT_ORGANIZATION_MAP.json",files:()=>Object.entries(rgFiles()).map(([name,data])=>({name,data})),ok:()=>has("rgFiles")&&!!state.registry,why:()=>"Ajan Kaydı oluşturulmadı.",fix:{t:"Ajan Kaydı'nı aç",go:()=>{showPage("agents");ksGo("registry")}}},
  mkjson:{k:"mkjson",t:"Pazarlama Kararları",ty:"JSON",d:"Pazarlama, Google, Meta, Yapay Zekâ, İçerik Planlama, Kreatif Tasarım, Rakipler, Satış İstihbaratı, LinkedIn ve Yıllık İçerik & Reklam Planı kararları, kuralları ve pazarlama promptu.",name:()=>exName("marketing"),gen:()=>J(exData("marketing")),ok:()=>has("exData"),...areaRow(["marketing","google","meta","ai","plan","creative","rivals","sales","linkedin","dataplan"],"Pazarlama"),copy:true},
  vpmd:{k:"vpmd",t:"Yıllık plan uygulama promptları",ty:"MD",d:"Yıllık İçerik & Reklam Planı kararlarından aşamalı uygulama promptları: veri toplama, fırsat ve rakip açığı raporu, haftalık / aylık içerik planı, reklam planı, birleştirme ve aylık kontrol; Claude Code ya da claude.ai'a sırayla verilecek tek dosya.",name:()=>window.VP?VP.fname():"yillik-plan.md",gen:()=>VP.md(),ok:()=>has("vpExportBox"),...areaRow(["dataplan"],"Yıllık İçerik & Reklam Planı"),copy:true},
+ vpawmd:{k:"vpawmd",t:"Marka bilinirliği planı promptu",ty:"MD",d:"Yıllık planın marka bilinirliği aşaması tek başına: hedef ve başlangıç değerleri, kampanya dönemleri, aylık farkındalık takvimi, video / PR / influencer / etkinlik planı, brand lift uygunluğu ve 13.10 / 13.13 / 8.4 / 8.8 / 8.10'a aktarılacak JSON.",name:()=>window.VP?VP.fname().replace(/\.md$/,"-bilinirlik.md"):"yillik-plan-bilinirlik.md",gen:()=>VP.stageMd("awareness"),ok:()=>has("vpExportBox"),ok0:()=>Array.isArray(state.vp_channels)&&state.vp_channels.includes("awareness"),why:()=>"13.1 Plana Girecek Kanallar'da “Marka bilinirliği” seçilmedi.",fix:{t:"Marka bilinirliğini aç",go:()=>goToField("vp_scope","vp_channels")},copy:true},
  lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",d:"LinkedIn kararları: kampanya planı, hedefleme, seçilen reklam türlerinin ölçüleri ve metin sınırları, Campaign Manager kurulum adımları, reklam metni üretim görevi ve sitedeki Insight Tag / Conversions API işleri; reklamları kuran ya da reklam metnini yazan Claude oturumuna verilecek tek dosya.",name:()=>window.LN?LN.fname():"linkedin-reklam.md",gen:()=>LN.md(),ok:()=>has("lnExportBox"),...areaRow(["linkedin"],"LinkedIn"),copy:true},
  salmd:{k:"salmd",t:"Satış oyun kitabı",ty:"MD",d:"Satış İstihbaratı kararları: hedef kitleler, ideal müşteri profili, sinyaller, araç ve kişisel veri kuralları, erişim dizileri, rakip kartları ve öncelikli hesaplar; satış ekibine ve satış işini yürüten Claude oturumuna verilecek tek dosya.",name:()=>window.SAL?SAL.fname():"satis-oyun-kitabi.md",gen:()=>SAL.playbookMd(),ok:()=>has("salExportBox"),...areaRow(["sales"],"Satış İstihbaratı"),copy:true},
  ktmd:{k:"ktmd",t:"Marka kreatif kılavuzu",ty:"MD",d:"Kreatif Tasarım kuralları; renk, font, logo, görsel dil ve teslim kararlarıyla birlikte tasarımcıya, ajansa ve içerik üreten Claude oturumuna verilecek tek kılavuz.",name:()=>ktFile(),gen:()=>ktSetupMd(),ok:()=>has("ktSetupMd"),...areaRow(["creative"],"Kreatif Tasarım"),copy:true},
@@ -8810,8 +8817,8 @@ const R={
 const PK=[
  {k:"claude",t:"Claude Code proje paketi",d:"Siteyi geliştirecek Claude oturumu için talimat dosyası, promptlar, proje kararları, ajan ve skill dosyaları; projede seçildiyse MCP, tasarım ve panel yapılandırmaları.",note:"Nasıl kullanılır: CLAUDE-TALIMATLARI.md'yi proje köküne koyun, başlatma promptunu Claude'a yapıştırın. Claude her fazın sonunda rapor verir ve onayınızı bekler.",dir:"1-claude-code",zip:"claude-code",areas:["project","common"],items:["md","todo","ics","start","master","project","agents","skills","mcp","dsjson","dscss","panels","registry"]},
  {k:"design",t:"Claude Design paketi",d:"Arayüz tasarımı için tasarım kararları ve CSS token'ları. Aynı dosyalar Claude Code paketinde de vardır.",zip:"claude-design",fields:designFields,items:["dsjson","dscss","ktmd"]},
- {k:"prompts",t:"Promptlar",d:"Projenin ürettiği bütün promptlar ve talimatlar bir arada: kopyalayıp ilgili Claude oturumuna yapıştırın. Dosyalar kendi paketlerinde de vardır.",zip:"promptlar",items:["start","master","md","mkprompt","auprompt","ggmd","mtmd","yzmd","ktmd","salmd","lnmd","vpmd"]},
- {k:"marketing",t:"Pazarlama paketi",d:"Pazarlama kararlarının dosyası, içerik üretimi için pazarlama promptu ve içerik ve reklam planının veri dosyası.",dir:"2-pazarlama",zip:"pazarlama",areas:["marketing","plan","creative","rivals","sales","linkedin","dataplan"],items:["mkjson","mkprompt","ktmd","salmd","lnmd","vpmd","mkplan","cvics"]},
+ {k:"prompts",t:"Promptlar",d:"Projenin ürettiği bütün promptlar ve talimatlar bir arada: kopyalayıp ilgili Claude oturumuna yapıştırın. Dosyalar kendi paketlerinde de vardır.",zip:"promptlar",items:["start","master","md","mkprompt","auprompt","ggmd","mtmd","yzmd","ktmd","salmd","lnmd","vpmd","vpawmd"]},
+ {k:"marketing",t:"Pazarlama paketi",d:"Pazarlama kararlarının dosyası, içerik üretimi için pazarlama promptu ve içerik ve reklam planının veri dosyası.",dir:"2-pazarlama",zip:"pazarlama",areas:["marketing","plan","creative","rivals","sales","linkedin","dataplan"],items:["mkjson","mkprompt","ktmd","salmd","lnmd","vpmd","vpawmd","mkplan","cvics"]},
  {k:"audit",t:"SEO Denetimi paketi",d:"Yayındaki siteyi denetleyecek Claude oturumu için denetim promptu ve kararlar.",dir:"3-seo-denetimi",zip:"seo-denetimi",areas:["audit"],items:["aujson","auprompt"]},
  {k:"google",t:"Google Servisleri paketi",d:"Tag Manager, Analytics 4, Consent Mode, Search Console, Ads, Merchant Center, İşletme Profili ve Looker Studio kurulumu.",dir:"4-google",zip:"google",areas:["google"],items:["ggmd","ggjson"]},
  {k:"meta",t:"Meta Servisleri paketi",d:"İşletme portföyü, Facebook Sayfası, Instagram, WhatsApp, Meta Pikseli / Conversions API, reklam hesabı ve katalog kurulumu.",dir:"5-meta",zip:"meta",areas:["meta"],items:["mtmd","mtjson"]},
@@ -14748,7 +14755,34 @@ function evImp(A){if(!FI.ip_events_rec)return "Etkinlikler aktarılamadı: 8.8 b
   let r=S[id];r.ad=ad;if(d)r.d=d;if(TR.test(x.bas||""))r.bas=x.bas;if(TR.test(x.bit||""))r.bit=x.bit;if(TY.includes(x.tur))r.tur=x.tur;
   ["format","ozet","hedefKitle","konular","notlar"].forEach(k=>{if(x[k])r[k]=clip(x[k],k==="ozet"||k==="notlar"?1500:300)})});
  if(a||u)state.ip_events=S;return `Etkinlikler (8.8): ${a} eklendi, ${u} güncellendi${sk?`, ${sk} atlandı (adsız)`:""}.`+(!shown(FI.ip_events_rec)?" Not: 8.8 şu an kapalı (Pazarlama › Etkinlikler kapalı).":"")}
-window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,awWarns,mixSync,awStage,awPeriodImp,awTrackImp,evImp,rel:id=>(VR[id]||[]).map(x=>x[0])};
+
+/* ---------- Marka bilinirliği — Faz 3: 13. menü dashboard'unda özet (2026-12-14) ----------
+   #areaDash (alan dashboard'u) “dataplan” iken sağ sütuna (.ovSide) “MARKA BİLİNİRLİĞİ” kutusu: takip tablosundaki ilk ay
+   (başlangıç) ile son ay arasında marka araması değişimi, son ses payı ve erişim, yıllık hedefler, süren / sıradaki kampanya
+   dönemi; takip tablosuna ve dönemlere bağlantı. Yalnız görünüm. Test kancası window.vpAwDash(). */
+const fmtN=n=>n==null?"—":Number(n).toLocaleString("tr-TR",{maximumFractionDigits:1});
+function awDash(){if(!(Array.isArray(state.vp_channels)&&state.vp_channels.includes("awareness")))return "";
+ let T=(Array.isArray(state.vp_aw_track)?state.vp_aw_track:[]).filter(r=>r&&/^\d{4}-\d{2}$/.test(r.month||"")).slice().sort((p,q)=>p.month.localeCompare(q.month));
+ let f=T[0],l=T[T.length-1],L=[];
+ if(l){let bs=f&&l!==f&&ratio(f.brand_search)>0&&ratio(l.brand_search)!=null?Math.round((ratio(l.brand_search)/ratio(f.brand_search)-1)*1000)/10:null;
+  L.push(`<li><b>${E(l.month)}</b> · marka araması ${fmtN(ratio(l.brand_search))}${bs!=null?` (başlangıca göre ${bs>=0?"+":""}%${fmtN(bs)})`:""}${ratio(l.sos)!=null?` · ses payı %${fmtN(ratio(l.sos))}`:""}${ratio(l.reach)!=null?` · erişim ${fmtN(ratio(l.reach))}`:""}</li>`)}
+ else L.push(`<li>Takip tablosunda ay yok: kampanya öncesi ayı başlangıç değeri olarak girin.</li>`);
+ let tg=(state.vp_aw_targets||{}).target||{},tp=[["brand_search","marka araması +%"],["sos","ses payı %"],["reach","aylık erişim "],["lift","hatırlanma artışı %"]].filter(([k])=>ratio(tg[k])!=null).map(([k,t])=>t+fmtN(ratio(tg[k])));
+ if(tp.length)L.push(`<li>Yıllık hedef: ${E(tp.join(", "))}</li>`);
+ let td=new Date(),today=td.getFullYear()+"-"+String(td.getMonth()+1).padStart(2,"0")+"-"+String(td.getDate()).padStart(2,"0"),
+  C=(Array.isArray(state.vp_aw_campaigns)?state.vp_aw_campaigns:[]).filter(r=>r&&r.name),cur=C.find(r=>r.start&&r.end&&r.start<=today&&today<=r.end),nx=C.filter(r=>r.start&&r.start>today).sort((p,q)=>p.start.localeCompare(q.start))[0];
+ if(cur)L.push(`<li>Süren dönem: <b>${E(cur.name)}</b> (${E(cur.start)} – ${E(cur.end)})</li>`);else if(nx)L.push(`<li>Sıradaki dönem: <b>${E(nx.name)}</b> (${E(nx.start)})</li>`);else if(C.length)L.push(`<li>${C.length} kampanya dönemi tanımlı</li>`);
+ let w=awWarns().filter(x=>x.k!=="Öneri").length;
+ return `<div class="ovBox vpAwDash"><b class="k">MARKA BİLİNİRLİĞİ</b><ul class="vpAwL">${L.join("")}</ul>${w?`<span class="vpAwW">${w} uyarı</span>`:""}<button type="button" class="lk" onclick="goToField('vp_aw_measure','vp_aw_track')">Takip tablosu →</button>${C.length||isOn("vp_aw_rhythm")?`<button type="button" class="lk" onclick="goToField('vp_aw_periods','vp_aw_campaigns')">Kampanya dönemleri →</button>`:""}</div>`}
+window.vpAwDash=awDash;
+function awDashPut(){let ad=document.getElementById("areaDash"),st=typeof adState==="function"?adState():null;if(!ad||ad.hidden||!st||!st.on||st.area!=="dataplan")return;
+ let side=ad.querySelector(".ovSide");if(!side)return;let h=awDash(),old=side.querySelector(".vpAwDash");if(old){if(old.dataset.sig===String(h.length))return;old.remove()}if(!h)return;
+ side.insertAdjacentHTML("afterbegin",h);let n=side.querySelector(".vpAwDash");if(n)n.dataset.sig=String(h.length)}
+let awBusy=0;const awObs=()=>{if(awBusy)return;awBusy=1;requestAnimationFrame(()=>{awBusy=0;try{awDashPut()}catch(e){}})};
+function awAttach(){let el=document.getElementById("areaDash");if(el&&!el.dataset.vpAw){el.dataset.vpAw="1";new MutationObserver(awObs).observe(el,{childList:true})}awObs()}
+window.vpAwDash=awDashPut;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",awAttach);else setTimeout(awAttach,0);
+window.VP={warns,ctx,sum,md,stageMd,stages,issues,fname,imp,poolImp,pst,pRule,load,ovWarns,awWarns,mixSync,awStage,awPeriodImp,awTrackImp,evImp,awDash,rel:id=>(VR[id]||[]).map(x=>x[0])};
 })();
 </script>
 <script id="v26-mobile">
@@ -15130,6 +15164,13 @@ const MR=[
 ["vp_sources",["gads","kwplanner"],["google-ads"]],
 ["vp_sources",["semrush"],["semrush"]],
 ["vp_sources",["ahrefs"],["ahrefs"]],
+["vp_aw_platforms",["youtube","demand_gen"],["google-ads"]],
+["vp_aw_platforms",["tiktok"],["tiktok-for-business"]],
+["vp_aw_metrics",["brand_search","direct"],["google-analytics"]],
+["vp_aw_metrics",["share_of_search"],["semrush","similarweb"]],
+["vp_aw_metrics",["mentions"],["pending-brand24","meltwater"]],
+["vp_aw_pr",["releases","expert","data_story"],["meltwater"]],
+["vp_aw_creative","*",["canva"]],
  ["mk_st_mcp",["ahrefs_mcp"],["ahrefs"]],["mk_st_mcp",["semrush_mcp"],["semrush"]],["mk_st_mcp",["similarweb_mcp"],["similarweb"]],
  ["au_access",["ga4"],["google-analytics"]],
  ["mk_prospect_tools",["apollo"],["apollo"]],["mk_prospect_tools",["zoominfo"],["zoominfo"]],["mk_prospect_tools",["lusha"],["lusha"]],["mk_prospect_tools",["crunchbase"],["crunchbase-mcp"]],
