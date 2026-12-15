@@ -77,11 +77,11 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
   kids:secsOf("common").map(s=>{let c=cnt(x=>x.id===s.id);return c.a?decLeaf("common-"+s.id,s.name,c):null}).filter(Boolean)});
  /* 3 — Kararlar */
  T.push({id:"s-project",sh:"Kararlar",t:"Kararlar'ı verin",mod:"project",why:"Sitenin teknik ve tasarım kararları. “Proje” bölümündeki tür ve modül seçimleri sonraki soruların hangilerinin sorulacağını belirlediği için önce o doldurulur. Gruplar, Claude'un siteyi kuracağı fazlarla aynı sıradadır.",
-  kids:PHG.map(([t,gs],i)=>{let c=cnt(s=>AREA(s)==="project"&&gs.includes(s.group));return c.a?decLeaf("proj-"+(i+1),t,c,i===0?"Proje tanımı, tür, modüller, teknoloji yığını, mimari, alan adı ve sunucu.":""):null}).filter(Boolean)});
+  kids:PHG.map(([t,gs],i)=>{let c=cnt(s=>KIND(s)==="project"&&gs.includes(s.group));return c.a?decLeaf("proj-"+(i+1),t,c,i===0?"Proje tanımı, tür, modüller, teknoloji yığını, mimari, alan adı ve sunucu.":""):null}).filter(Boolean)});
  /* 4 — Pazarlama */
- let mg=[];secsOf("marketing").forEach(s=>{if(!mg.includes(s.group))mg.push(s.group)});
+ let mg=[];S.filter(s=>KIND(s)==="marketing").forEach(s=>{if(!mg.includes(s.group))mg.push(s.group)});
  T.push({id:"s-mk",sh:"Pazarlama",t:"Pazarlama kararlarını verin",mod:"marketing",why:"Hedef kitle, mesaj, kanallar, dönüşüm olayları ve reklam kampanya türleri burada belirlenir. Google ve Meta kurulum talimatları bu seçimleri kullandığı için Pazarlama, servislerden önce gelir.",
-  kids:mg.map(gn=>{let c=cnt(s=>AREA(s)==="marketing"&&s.group===gn);return c.a?decLeaf("mk-"+slugT(gn),gn,c):null}).filter(Boolean)});
+  kids:mg.map(gn=>{let c=cnt(s=>KIND(s)==="marketing"&&s.group===gn);return c.a?decLeaf("mk-"+slugT(gn),gn,c):null}).filter(Boolean)});
  /* 5 — Google, Meta, Yapay Zekâ */
  T.push({id:"s-svc",sh:"Google · Meta · Yapay Zekâ",t:"Google, Meta ve Yapay Zekâ kararlarını verin",mod:["google","meta","ai"],why:"Ölçüm ve reklam altyapısı. Google önce gelir: Tag Manager ve Onay Modu, Meta Pikseli dahil diğer etiketlerin de taşıyıcısıdır. Meta, Google'dan sonra; Yapay Zekâ görünürlüğü ise Search Console, Merchant Center ve İşletme Profili gibi kayıtlara dayandığı için en son.",kids:[
   decLeaf("svc-google","Google Servisleri kararları",cnt(inArea("google")),"Tag Manager, Analytics 4, Onay Modu, Search Console, Ads, Merchant Center, İşletme Profili. Kullanmayacağınız servisi kapsam bölümünde kapatın."),
@@ -107,7 +107,7 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
   decLeaf("plan-decide","İçerik Planlama kararları",cnt(s=>AREA(s)==="plan"&&s.id!=="mk_planfile"))]});
  /* 7 — Mevcut site ön denetimi (yalnız yenilemede) */
  if(ex==="yes")T.push({id:"s-base",sh:"Mevcut site ön denetimi",t:"Mevcut sitenin ön denetimini yapın",mod:"audit",why:"Yenileme öncesi mevcut durumun kaydı: eski adresler, en çok ziyaret alan sayfalar ve sıralamalar. Claude yeni siteyi kurarken bu rapora bakarak doğru yönlendirmeleri kurar, değerli içerikleri korur.",kids:[
-  decLeaf("base-decide","SEO Denetimi kararlarını verin",cnt(inArea("audit")),"“Denetlenecek site” olarak mevcut sitenizi seçin."),
+  decLeaf("base-decide","SEO Denetimi kararlarını verin",cnt(AU),"“Denetlenecek site” olarak mevcut sitenizi seçin."),
   {id:"base-run",t:"Ön denetim promptunu Claude'a verin",h:`<p>VS Code'da <b>Dosya › Klasör Aç</b> (File › Open Folder) ile proje klasörünüzü açın, Claude panelini açın ve promptu yapıştırıp ${kbd("Enter")}'a basın. Claude raporu proje klasörüne <code>MEVCUT-SITE-DENETIMI.md</code> adıyla kaydeder.</p><p class="gdActs">${copyB("base","Ön denetim promptunu kopyala")}</p>${pv("base")}`},
   {id:"base-check",t:"Raporun proje klasörüne kaydedildiğini kontrol edin",h:`<p>Proje klasöründe <code>MEVCUT-SITE-DENETIMI.md</code> dosyasını görün. Bu dosya kurulum sırasında klasörde kalmalı; Claude yeni siteyi kurarken ona bakacak.</p>`}]});
  /* 8 — Claude Code ile kurulum */
@@ -137,7 +137,7 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
  T.push({id:"s-build",sh:"Claude Code ile kurulum",t:"Siteyi Claude Code ile kurun",tag:"Kararlar · Pazarlama altyapısı · Google · Meta · Yapay Zekâ",why:"Verdiğiniz bütün kararlar tek bir talimat dosyasında fazlara bölünür: önce proje temeli, tasarım, içerik, modüller, SEO, güvenlik, performans ve yayın; ardından pazarlama altyapısı, Google, Meta ve Yapay Zekâ kurulumu. Claude her fazı bitirince onayınızı bekler.",kids:B});
  /* 9 — SEO Denetimi (yayındaki site) */
  T.push({id:"s-audit",sh:"SEO Denetimi",t:"Yayındaki siteyi denetleyin",mod:"audit",why:"SEO Denetimi yayındaki siteyi inceler; bu yüzden numarası 4 olsa da uygulamada kurulumdan sonra gelir. Bulgular düzeltilir, ardından düzenli aralıklarla yeniden denetlenir.",kids:[
-  ex==="yes"?{id:"audit-decide",t:"SEO Denetimi kararlarını yeni site için güncelleyin",h:`<p>Ön denetimde mevcut siteyi seçtiyseniz “Denetlenecek site”yi bu projenin canlı sitesi yapın.</p><p class="gdActs">${link(`data-gd-sec="au_scope"`,"Denetim Kapsamı'nı aç →")}</p>`}:decLeaf("audit-decide","SEO Denetimi kararlarını verin",cnt(inArea("audit"))),
+  ex==="yes"?{id:"audit-decide",t:"SEO Denetimi kararlarını yeni site için güncelleyin",h:`<p>Ön denetimde mevcut siteyi seçtiyseniz “Denetlenecek site”yi bu projenin canlı sitesi yapın.</p><p class="gdActs">${link(`data-gd-sec="au_scope"`,"Denetim Kapsamı'nı aç →")}</p>`}:decLeaf("audit-decide","SEO Denetimi kararlarını verin",cnt(AU)),
   {id:"audit-run",t:"Denetim promptunu Claude'a verin",h:`<p>Claude panelinde yeni bir sohbet açın (sağ üstteki <b>+</b>), promptu yapıştırın. Claude siteyi denetler ve öncelikli bulgu raporu hazırlar.</p><p class="gdActs">${copyB("audit","Denetim promptunu kopyala")}</p>${pv("audit")}`},
   {id:"audit-fix",t:"Bulguları Claude'a düzelttirin",h:`<p>Raporu okuyun; ardından düzeltme promptunu aynı sohbete yapıştırın. Claude önce en kritik (P0, P1) bulguları düzeltir. Bulgu dosyasını SEO Denetimi › Denetim Bulguları bölümüne aktardıysanız prompt açık bulguları kimlikleriyle listeler.</p><p class="gdActs">${copyB("fix","Düzeltme promptunu kopyala")}</p>${pv("fix")}`},
   {id:"audit-recheck",t:"Yeniden denetimi takvime bağlayın",h:`<p>Yeniden denetim sıklığı SEO Denetimi › Denetim Raporu'ndaki seçiminizden gelir ve <b>Karar Görevleri</b> sekmesinde yinelenen görev olarak durur. Takvim dosyasını indirip takviminize ekleyebilirsiniz.</p><p class="gdActs">${link(`data-gd-tab="tasks"`,"Karar Görevleri'ni aç →")}</p>`}]});
@@ -164,7 +164,7 @@ function walk(T){let L=[],P=[];
  return {L,cur}}
 
 /* ---------- çizim ---------- */
-const MODN={common:["1","Ortak Bilgiler"],project:["2","Kararlar"],marketing:["3","Pazarlama"],audit:["4","SEO Denetimi"],google:["5","Google"],meta:["6","Meta"],ai:["7","Yapay Zekâ"],plan:["8","İçerik Planlama"],creative:["9","Kreatif Tasarım"],rivals:["10","Rakipler"],sales:["11","Satış İstihbaratı"],linkedin:["12","LinkedIn"],dataplan:["13","Yıllık İçerik & Reklam Planı"]};
+const MODN={common:["1","Ortak Bilgiler"],project:["2","Kararlar"],marketing:["3","Pazarlama"],audit:["4","SEO"],google:["5","Google"],meta:["6","Meta"],ai:["7","Yapay Zekâ"],plan:["8","İçerik Planlama"],creative:["9","Kreatif Tasarım"],rivals:["10","Rakipler"],sales:["11","Satış İstihbaratı"],linkedin:["12","LinkedIn"],dataplan:["13","Yıllık İçerik & Reklam Planı"]};
 function modTag(m){if(!m)return "";let L=Array.isArray(m)?m:[m];return L.map(k=>MODN[k]?`<span class="gdMod">Menü ${MODN[k][0]} · ${E(MODN[k][1])}</span>`:"").join("")}
 function stLbl(x){if(x.st==="done")return `<span class="gdSt done">Yapıldı${G0().done&&typeof G0().done[x.id]==="string"?" · "+E(G0().done[x.id]):""}</span>`;if(x.st==="skip")return `<span class="gdSt skip">Atlandı</span>`;if(x.cur)return `<span class="gdSt cur">Sıradaki adım</span>`;return ""}
 function leafHtml(x){let dis=x.lock?" disabled":"",

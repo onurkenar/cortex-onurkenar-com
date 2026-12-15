@@ -71,7 +71,7 @@ const openCnt=D=>{let c={P0:0,P1:0,P2:0,P3:0};Object.values(D.items).forEach(o=>
 function nextId(){let max=list().reduce((m,x)=>{let r=String(x.id).match(/^SEO-(\d+)$/);return r?Math.max(m,+r[1]):m},0);return "SEO-"+String(max+1).padStart(3,"0")}
 
 /* sorumlu ve hedef tarih: varsayılan sorumlu bulgunun denetim bölümündeki kontrol listesinin ajanı, hedef tarih önceliğe göre */
-const AUS=()=>S.filter(s=>typeof AREA==="function"&&AREA(s)==="audit"&&!["au_scope","au_report",FSID].includes(s.id));
+const AUS=()=>S.filter(s=>AU(s)&&!["au_scope","au_report",FSID].includes(s.id));
 function secId(x){let v=String(x.sec||"").trim();if(/^au_[a-z_]+$/.test(v)&&SI[v])return v;let n=nrm(v);if(!n)return "";let A=AUS();let s=A.find(s=>nrm(s.name)===n)||A.find(s=>{let m=nrm(s.name);return n.includes(m)||m.includes(n)});return s?s.id:""}
 const agOk=id=>{try{return !!agGet(id)}catch(e){return false}},agName=id=>{try{let a=agGet(id);return a?a.name:""}catch(e){return ""}};
 function defOwn(x){let sid=secId(x)||"au_report",f=F.find(f=>f.section===sid&&f.type==="multiselect")||F.find(f=>f.section===sid),L=[];try{L=f?faGet(f):[]}catch(e){}return L[0]||""}
@@ -319,7 +319,7 @@ function listTab(L){let c={},pc={};L.forEach(x=>{c[x.st]=(c[x.st]||0)+1;if(x.st=
  return `<div class="aufChips" role="group" aria-label="Duruma göre süz">${chip("active","Açık + Düzeltildi",(c.open||0)+(c.fixed||0))}${chip("open","Açık",c.open||0)}${chip("fixed","Düzeltildi",c.fixed||0)}${chip("verified","Doğrulandı",c.verified||0)}${chip("accepted","Kabul edildi",c.accepted||0)}${chip("","Tümü",L.length)}</div>
  <div class="aufChips" role="group" aria-label="Önceliğe ve takvime göre süz">${PR.map(pchip).join("")}${xchip("qw","Hızlı kazanımlar",nQ)}${nL?xchip("late","Hedef tarihi geçen",nL):""}${ie?`<button type="button" class="aufChip on" aria-pressed="true" onclick="AUF.filt('ie','')">Etki ${E(LV[+ie[0]]||"?")} · çaba ${E(LV[+ie[1]]||"?")} ✕</button>`:""}</div>
  <div class="aufList">${V.slice(0,300).map(rowHtml).join("")||`<p class="aufEmpty">Bu süzgeçte bulgu yok.</p>`}${V.length>300?`<p class="aufEmpty">İlk 300 bulgu gösteriliyor; süzgeçleri daraltın.</p>`:""}</div>
- <p class="aufHint2">Açık bulgular Yapılacaklar › Karar Görevleri'nde (4. SEO Denetimi) sorumlusu ve hedef tarihiyle görev olur; orada işaretlenen bulgu “Düzeltildi” olur, hedef tarihler takvim dosyasına (.ics) girer.</p>${fixBox(true)}`}
+ <p class="aufHint2">Açık bulgular Yapılacaklar › Karar Görevleri'nde (SEO › Denetim) sorumlusu ve hedef tarihiyle görev olur; orada işaretlenen bulgu “Düzeltildi” olur, hedef tarihler takvim dosyasına (.ics) girer.</p>${fixBox(true)}`}
 function matrixTab(L){let O=L.filter(x=>x.st==="open"),G={},unk=0;O.forEach(x=>{let i=lvl(x.imp),e=lvl(x.eff);if(i<0||e<0){unk++;return}let k=i+"-"+e;G[k]=(G[k]||0)+1});
  const Q={"2-0":"Hızlı kazanımlar","2-2":"Büyük projeler","0-0":"Küçük işler","0-2":"Sonraya bırak"};
  let cells="";[2,1,0].forEach(i=>{cells+=`<div class="aufMxH">${LV[i]}</div>`;[0,1,2].forEach(e=>{let k=i+"-"+e,n=G[k]||0,qw=(i===2&&e<=1)||(i===1&&e===0);cells+=`<button type="button" class="aufMxC${qw?" qw":""}${(i===0&&e===2)?" lo":""}" ${n?"":"disabled"} onclick="AUF.filt('ie','${k}')" aria-label="Etki ${LV[i]}, çaba ${LV[e]}: ${n} açık bulgu">${Q[k]?`<small>${Q[k]}</small>`:""}<b>${n}</b></button>`})});

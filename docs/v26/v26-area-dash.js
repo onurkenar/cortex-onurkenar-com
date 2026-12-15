@@ -10,12 +10,12 @@
    docs/v26/v26-area-dash.{js,css} → docs/v26/alan_dashboard_ekle.py */
 (function(){
 if(typeof goArea!=="function"||typeof configPage==="undefined")return;
-const LB={common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO Denetimi",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış İstihbaratı",linkedin:"LinkedIn",dataplan:"Yıllık İçerik & Reklam Planı"};
+const LB={common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış İstihbaratı",linkedin:"LinkedIn",dataplan:"Yıllık İçerik & Reklam Planı"};
 const DESC={
  common:"Marka, kurum, iletişim, işletme ve pazar, marka görünümü, eylem çağrıları, dijital hesaplar, rakipler ve hedef sorgular. Proje, pazarlama ve SEO bölümleri bu bilgileri yeniden sormadan buradan okur.",
  project:"Sitenin yapılandırma kararları: başlangıç, tasarım ve arayüz, içerik ve yönetim, iş modülleri, SEO, teknik mimari, sunucu, güvenlik, performans, geliştirme süreci ve yayın.",
- marketing:"Pazarlama stratejisi, içerik ve mesaj standartları, satış dokümanları, kanallar, reklam, ölçüm, SEO araçları ile süreç ve ekip kararları.",
- audit:"SEO denetiminin kapsamı; tarama, sayfa içi SEO, yapısal veri, performans, uluslararası ve yerel SEO, AI arama görünürlüğü, otorite ve ölçüm kararları ile denetim promptu.",
+ marketing:"Pazarlama stratejisi, içerik ve mesaj standartları, satış dokümanları, kanallar, reklam, ölçüm ile süreç ve ekip kararları (SEO araçları SEO › Kurulum altında).",
+ audit:"Kurulum: sitenin SEO kuralları (SEO / Semantik, yapısal veri, AI arama, yerel SEO) ve SEO araçlarının kurulumu. Denetim: yayındaki sitenin denetim kapsamı, kontrolleri, denetim promptu ve bulguları.",
  google:"Google hesapları ve erişim, Cloud projesi, Onay Modu, Tag Manager, Analytics 4, Search Console, Ads, Merchant Center, İşletme Profili ve Looker Studio kurulum kararları.",
  meta:"Meta İşletme Portföyü ve erişim, rıza, Piksel ve Conversions API, Facebook, Instagram, WhatsApp Business, reklam hesabı ve katalog kurulum kararları.",
  ai:"Yapay zekâ servislerinde işletme görünürlüğü: ChatGPT, reklamlar, ürün beslemeleri, diğer yapay zekâ platformları, tarayıcı izinleri, sitedeki asistan ve ölçüm.",
@@ -41,7 +41,7 @@ function render(a){CUR=a;
   A=(window.MT_NUM||{})[a],secs=S.filter(s=>AREA(s)===a),groups=[];
  /* Sol menüyle birebir: koşula bağlı olarak menüde gösterilmeyen bölüm (ör. kapalı İçerik Planlama › Etkinlikler) dashboard'da da yok; numaralar menüyle aynı kalır */
  let inNav=new Set([...sideNav.querySelectorAll(".menuSection[data-section]")].map(x=>x.dataset.section));if(secs.some(s=>inNav.has(s.id)))secs=secs.filter(s=>inNav.has(s.id));
- secs.forEach(s=>{let g=groups[groups.length-1];if(!g||g.t!==(s.group||""))groups.push(g={t:s.group||"",list:[]});g.list.push(s)});
+ secs.forEach(s=>{let t=GRP(s),g=groups.find(x=>x.t===t);if(!g)groups.push(g={t,list:[]});g.list.push(s)});
  let many=groups.length>1,st={done:0,doing:0,todo:0,rec:0},last=LAST[a]&&SI[LAST[a]]&&AREA(SI[LAST[a]])===a?SI[LAST[a]]:null;
  let card=(s,gi,si)=>{let fs=secF(s.id),d=fs.filter(isset).length,k=fs.length,no=num(a,s.id,gi,si,many),
    lb=!k?"Kayıt ve liste":d===k?"Tamamlandı":d?"Devam ediyor":"Başlanmadı";

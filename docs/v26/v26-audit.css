@@ -104,3 +104,6 @@
 .option.aufAlw{cursor:default}.option.aufAlw:hover{transform:none}
 .aufAlwNote{display:block;margin-top:6px;font-size:12px;font-weight:600;color:#1f6b45}
 [data-theme="dark"] .aufAlwNote{color:#8fd3b0}
+/* 2026-12-15: 4. SEO iki gruplu (Kurulum, Denetim) — grup başlıkları görünür, aramada önek "SEO · " */
+#sideNav:not(.searching) .navGroup[data-area="audit"] .navGroupTitle:not(.v26Hidden){display:block}
+#sideNav.searching .navGroup[data-area="audit"] .navGroupTitle:before{content:"SEO · "}

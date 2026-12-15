@@ -15,7 +15,7 @@ const PR_FILE="CLAUDE-TALIMATLARI.md",PR_LOG="CLAUDE-ILERLEME.md",
  PR_DONE="Bu fazdaki kurallar uygulandı ya da uygulanamayanlar gerekçesiyle raporlandı; ilgili testler ve kontroller çalıştırıldı; önceki fazlarda çalışan özellikler bozulmadı; kullanıcı onayı alındı.",
  PR_CT=["Kod yazmadan önce repository'yi ve mevcut mimariyi incele.","Bu dosyadaki kararları bağlayıcı kabul et.","Çalışan özellikleri ve onaylanmış arayüzü izinsiz kaldırma.","En küçük güvenli değişiklik setini uygula.","Güvenlik, erişilebilirlik, SEO / GEO / AIO, performans ve veri bütünlüğünü kontrol et.","Test, type-check, lint ve build kontrollerini çalıştır.","Sonuçları ve açık riskleri raporla."];
 const n=L=>L.map((x,i)=>`${i+1}. ${x}`).join("\n"),day=()=>new Date().toLocaleDateString("sv-SE"),pname=()=>String(state.project_name||"").trim()||"Proje";
-function groups(area){return S.filter(s=>AREA(s)===area).map(s=>({s,rs:F.filter(f=>f.section===s.id&&isset(f)&&shown(f)).map(ruleAg).filter(Boolean)})).filter(g=>g.rs.length)}
+function groups(area){return S.filter(s=>KIND(s)===area).map(s=>({s,rs:F.filter(f=>f.section===s.id&&isset(f)&&shown(f)).map(ruleAg).filter(Boolean)})).filter(g=>g.rs.length)}
 function secMd(g){return `### ${g.s.code} — ${g.s.name}\n${n(g.rs)}`}
 function plain(t){return String(t||"").replace(/^\s+/,"").replace(/\s+$/,"")}
 function phases(){let P=groups("project"),used=new Set(),out=[];PR_PH.forEach(p=>{let G=P.filter(g=>p.g.includes(g.s.group));G.forEach(g=>used.add(g.s.id));let ds=p.ds&&typeof dsActive==="function"&&dsActive(),pz=p.pz&&typeof pzActive==="function"&&pzActive();if(G.length||ds||pz)out.push({t:p.t,a:p.a,G,ds,pz})});

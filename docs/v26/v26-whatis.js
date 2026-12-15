@@ -100,7 +100,7 @@ function howHtml(f){let t=f.type,v=state[f.id],a=[],rc=recVals(f);
 function effectHtml(f){let a=[],s=sec(f),ar=areaOf(s),r="";try{r=has(f)?rule(f):""}catch(e){}
  if(f.whatis&&f.whatis.effect)a.push(P(f.whatis.effect));
  if(r)a.push(`<div class="wiRule"><b>Şu anki kural</b><p>${E(r)}</p></div>`);
- else if(f.rule&&ar!=="audit")a.push(`<div class="wiRule"><b>Karar verilince yazılacak kural kalıbı</b><p>${E(String(f.rule).replace(/\{[a-z]+\}/gi,"[seçiminiz]"))}</p></div>`);
+ else if(f.rule&&!AU(s))a.push(`<div class="wiRule"><b>Karar verilince yazılacak kural kalıbı</b><p>${E(String(f.rule).replace(/\{[a-z]+\}/gi,"[seçiminiz]"))}</p></div>`);
  if(OUT[ar])a.push(`<p><span class="wiK">Kuralın gittiği yerler</span>${E(OUT[ar])}</p>`);
  if(ar==="common"){let u=S.filter(x=>(x.refs||[]).includes(f.id));if(u.length)a.push(`<p><span class="wiK">Bu bilgiyi kullanan bölümler (${u.length})</span>${E(u.slice(0,14).map(x=>x.name).join(", "))}${u.length>14?" …":""}</p>`)}
  let opens=[],optOpens=[];F.forEach(g=>{if(g===f)return;[...(g.showIf||[]).map(c=>[c]),...(g.showIfAny||[])].forEach(grp=>{(Array.isArray(grp)?grp:[grp]).forEach(c=>{if(c&&c.field===f.id)opens.push([g,c])})});
@@ -110,7 +110,7 @@ function effectHtml(f){let a=[],s=sec(f),ar=areaOf(s),r="";try{r=has(f)?rule(f):
  let recs=F.filter(g=>g!==f&&[].concat(g.recommend||[]).some(m=>m.field===f.id));
  if(recs.length)a.push(`<p><span class="wiK">Öneri ürettiği kararlar (${recs.length})</span>Seçiminize göre şu kararlarda “Öneri” notu çıkar (yalnız “Öneriyi uygula” ile uygulanır):</p>`+ul(recs.slice(0,30).map(g=>fLink(g))));
  let der=F.filter(g=>g.derive&&g.derive.from===f.id);if(der.length)a.push(`<p><span class="wiK">Bu karardan türetilenler</span></p>`+ul(der.map(g=>fLink(g))));
- if(ar!=="audit"){let ag=[];try{ag=faGet(f).map(id=>agGet(id))}catch(e){}
+ if(!AU(s)){let ag=[];try{ag=faGet(f).map(id=>agGet(id))}catch(e){}
   if(ag.length)a.push(`<p><span class="wiK">Sorumlu ajan</span>${ag.map(x=>`${E(x.name)}${x.on?"":" <small>(projede değil)</small>"}`).join(", ")} — kuralın sonuna “(Sorumlu ajan: …)” olarak yazılır ve uygulamayı bu ajan üstlenir.</p>`)}
  return a.join("")}
 /* ---- 3) Bu karar neye bağlı ---- */
@@ -145,7 +145,7 @@ function wiHtml(id){let f=FI[id];if(!f)return "";let s=sec(f),g=s?(DATA.sectionG
   (f.scenario?`<div class="wiMeta"><p><span>Ne zaman önemli</span>${E(f.scenario)}</p></div>`:""),
   g.purpose?`<p class="wiSecP"><span class="wiK">Bölümün amacı (${E(s.name)})</span>${E(g.purpose)}</p>`:""].join("");
  return `<div class="wiHead"><div class="wiPath">${E(path(f))}</div><h2>${n?`<span class="wiN">${E(n)}</span>`:""}${E(f.label)}</h2>
-  <div class="wiChips"><span class="wiB ty">${E(TYPE[f.type]||f.type)}</span>${st}${f.required?'<span class="wiB req">Zorunlu</span>':""}${ar==="audit"?'<span class="wiB">Denetim seçimi</span>':""}</div></div>
+  <div class="wiChips"><span class="wiB ty">${E(TYPE[f.type]||f.type)}</span>${st}${f.required?'<span class="wiB req">Zorunlu</span>':""}${AU(s)?'<span class="wiB">Denetim seçimi</span>':""}</div></div>
   <div class="wiBody">${box("Bu karar ne için?",purpose)}${box(f.type==="select"||f.type==="multiselect"||f.type==="boolean"?"Nasıl seçilmeli?":"Nasıl doldurulmalı?",howHtml(f))}
   ${box("Seçiminize bağlı olarak neler olur?",effectHtml(f))}${box("Bu karar neye bağlı?",depHtml(f))}${box("Şu anki durum",nowHtml(f))}${box("Bölüm rehberinden",guideHtml2(f),"wiGuide")}</div>`}
 /* ---- Panel ---- */

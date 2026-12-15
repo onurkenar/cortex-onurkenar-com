@@ -100,7 +100,7 @@ const SN=s=>{let n=snum(s.id);return (n?n+" ":"")+s.name};
 const secFields=s=>F.filter(f=>f.section===s.id&&nav(f));
 function grpOf(s){let a="";try{a=AREA(s)}catch(e){}let n=snum(s.id),parts=n.split(".").filter(Boolean),M=(window.MT_NUM||{})[a],AL=a==="project"?"Kararlar":((typeof AREA_LB!=="undefined"&&AREA_LB[a])||a);
  let secs=DATA.sections.filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}});
- if(parts.length>=3){let g=secs.filter(x=>x.group===s.group);return {kind:"grup",num:parts.slice(0,2).join(".")+".",name:s.group||AL,area:(M?M+". ":"")+AL,secs:g}}
+ if(parts.length>=3){let g=secs.filter(x=>GRP(x)===GRP(s));return {kind:"grup",num:parts.slice(0,2).join(".")+".",name:GRP(s)||AL,area:(M?M+". ":"")+AL,secs:g}}
  return {kind:"menü",num:M?M+".":"",name:AL,area:"",secs}}
 function condTxt(f){let c=(f.showIf||[]).map(x=>{let g=FI[x.field];if(!g)return "";let vs=(x.in||[]).map(v=>g.type==="boolean"?(v===true?"Evet":v===false?"Hayır":String(v)):(()=>{let o=optsOf(g).find(o=>o.value===v);return o?clean(o.label):String(v)})());return `${T(x.field)} = ${vs.join(" / ")}`}).filter(Boolean);
  if(Array.isArray(f.showIfAny)&&f.showIfAny.length)c.push("ya da başka bir koşul");return c.join(" ve ")||"başka bir karara bağlı"}
@@ -144,7 +144,7 @@ const OPEN_TXT="Verilmiş kararlar bu promptta yok; “Bağlı” satırlarında
 const pickF=open=>f=>vis(f)&&(!open||!has(f));
 const grouped=s=>snum(s.id).split(".").filter(Boolean).length>=3;
 const grpNum=s=>snum(s.id).split(".").filter(Boolean).slice(0,2).join(".")+".";
-function groupsOf(secs){let gs=[];secs.forEach(s=>{let g=gs.find(x=>x.g===s.group);if(!g)gs.push(g={g:s.group,secs:[]});g.secs.push(s)});return gs}
+function groupsOf(secs){let gs=[];secs.forEach(s=>{let g=gs.find(x=>x.g===GRP(s));if(!g)gs.push(g={g:GRP(s),secs:[]});g.secs.push(s)});return gs}
 const cntOf=(secs,open)=>secs.reduce((n,s)=>n+secFields(s).filter(pickF(open)).length,0);
 function build(secs,scope,open,part,only){let all=[];secs.forEach(s=>all.push(...secFields(s).filter(f=>!only||only.has(f.id))));let ids=new Set(all.map(f=>f.id)),pk=pickF(open),pick=f=>pk(f)&&(!only||only.has(f.id)),P=all.filter(pick);if(!P.length)return "";
  let gs=groupsOf(secs),G=gs.length>1&&grouped(secs[0]),M=secs.length>1;
@@ -176,7 +176,7 @@ function grpPrompt(sid,open,k){return promptOf("grp",sid,!!open,k)}
 function info(sid){let s=SI[sid];if(!s)return null;let g=grpOf(s),c=(x,o)=>cntOf(x,o);return {sec:SN(s),secN:c([s]),secOpen:c([s],true),grp:(g.num+" "+g.name).trim(),grpKind:g.kind,grpSecs:g.secs.length,grpN:c(g.secs),grpOpen:c(g.secs,true)}}
 function areaLab(a){return a==="project"?"Kararlar":((typeof AREA_LB!=="undefined"&&AREA_LB[a])||a)}
 function areaSecs(a){return DATA.sections.filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}})}
-function areaInfo(a){let secs=areaSecs(a),M=(window.MT_NUM||{})[a],g=[];secs.forEach(s=>{if(!g.includes(s.group))g.push(s.group)});
+function areaInfo(a){let secs=areaSecs(a),M=(window.MT_NUM||{})[a],g=[];secs.forEach(s=>{if(!g.includes(GRP(s)))g.push(GRP(s))});
  return {area:a,name:(M?M+". ":"")+areaLab(a),secs:secs.length,groups:secs[0]&&grouped(secs[0])?g.length:1,n:cntOf(secs,false),open:cntOf(secs,true)}}
 function areaPrompt(a,open,k){return promptOf("area",a,!!open,k)}
 function areaParts(a,open){return partsOf(areaSecs(a),!!open).map((p,i)=>({k:i,n:p.n,from:snum(p.secs[0].id),to:snum(p.secs[p.secs.length-1].id)}))}

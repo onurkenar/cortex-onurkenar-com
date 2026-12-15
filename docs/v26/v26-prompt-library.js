@@ -157,7 +157,7 @@ const PJ_CRIT={seo:["Rapordaki her bulgu kanıtla (adres, ekran görüntüsü, �
  ai:["Talimattaki her ayar için durum (yapıldı / kullanıcıya bırakıldı / engel) ve kanıt raporlanır.","Türkiye'de sunulmayan platform özelliği kullanıcıya bildirilir."]};
 const PJ_GEN={seo:"auPrompt",marketing:"mkMarketingPrompt",google:"ggSetupMd",meta:"mtSetupMd",ai:"yzSetupMd"};
 const pjAvail=x=>typeof window[PJ_GEN[x.k]]==="function";
-function pjF(a){return F.filter(f=>shown(f)&&navF(f)&&AREA(SI[f.section])===a)}
+function pjF(a){return F.filter(f=>shown(f)&&navF(f)&&KIND(SI[f.section])===a)}
 function pjName(){return String(state.project_name||state.mk_brand_name||"").trim()||"Proje"}
 function pjId(x){return "proje-"+x.k+"-"+(plSlug(pjName())||"proje")}
 function pjText(x){try{return String(x.g()||"").trim()}catch(e){console.error("proje promptu",x.k,e);return ""}}
