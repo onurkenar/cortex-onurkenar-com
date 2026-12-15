@@ -60,3 +60,16 @@
 .kcDlChips{flex:1 1 100%;margin-top:4px}
 .kcDlChips .kcSrcChip small{font-weight:600;color:#6b727c}
 [data-theme="dark"] .kcDlChips .kcSrcChip small{color:var(--muted)}
+/* Yayın Sıklığı ↔ İçerik Kategorileri (2026-12-15) */
+.kcShRow{display:grid;grid-template-columns:minmax(120px,180px) 110px 1fr;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.7)}
+.kcShIn{display:flex;align-items:center;gap:6px}
+.kcShIn .control{width:76px;max-width:none;min-width:0;padding:6px 8px;height:36px}
+.kcShIn .control[aria-invalid="true"]{border-color:#c77800}
+.kcShCalc{font-size:13px;color:#3b4049}
+.kcShMuted{color:#6b727c}
+.kcShFoot{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px;font-size:13.5px}
+.kcShTot{flex:1 1 220px}
+@media (max-width:600px){.kcShRow{grid-template-columns:1fr 100px}.kcShCalc{grid-column:1/-1}}
+[data-theme="dark"] .kcShRow{background:rgba(255,255,255,.04)}
+[data-theme="dark"] .kcShCalc{color:var(--text)}
+[data-theme="dark"] .kcShMuted{color:var(--muted)}

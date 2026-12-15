@@ -22,7 +22,7 @@ const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pa
  PER={"1w":["Haftalık",{d:7}],"2w":["2 haftada bir",{d:14}],"1m":["Aylık",{m:1}],"3m":["3 ayda bir",{m:3}],"6m":["6 ayda bir",{m:6}],"1y":["Yılda bir",{m:12}],"rel":["Her yeni sürümde",null,"rel"],"camp":["Her kampanyada",null,"camp"]},
  EVN={rel:["Yeni sürüm yayınlandı","sürüm"],camp:["Yeni kampanya başladı","kampanya"]},
  /* sıklığı kararın kendisi olan alanlar (seçilen değer → sıklık) */
- RC={vp_review:{monthly_quarterly:"1m",quarterly:"3m",yearly:"1y"},vp_meta_refresh:{"2w":"2w","4w":"1m"},vp_g_refresh:{monthly:"1m",quarterly:"3m"},si_refresh:{"90d":"3m","180d":"6m"},kt_review:{"6m":"6m","12m":"1y",campaign:"camp"},restore_testing:{Quarterly:"3m",Biannual:"6m",Annual:"1y","Before Major Release":"rel"},
+ RC={vp_review:{monthly_quarterly:"1m",quarterly:"3m",yearly:"1y"},vp_meta_refresh:{"2w":"2w","4w":"1m"},vp_g_refresh:{monthly:"1m",quarterly:"3m"},vp_prune_cycle:{yearly:"1y",half:"6m",quarterly:"3m"},si_refresh:{"90d":"3m","180d":"6m"},kt_review:{"6m":"6m","12m":"1y",campaign:"camp"},restore_testing:{Quarterly:"3m",Biannual:"6m",Annual:"1y","Before Major Release":"rel"},
   au_recheck:{monthly:"1m",quarterly:"3m"},
   mk_plan_period:{monthly:"1m",quarterly:"3m",half:"6m",yearly:"1y"},
   mk_comp_refresh:{monthly:"1m",quarterly:"3m",campaign:"camp"},

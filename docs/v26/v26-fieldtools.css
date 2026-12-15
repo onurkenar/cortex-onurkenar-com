@@ -42,3 +42,78 @@
 .ftAreaBox .ftPr{margin-top:8px}
 .ftAreaBox .ftPrH{text-transform:none;letter-spacing:0;font-size:13px}
 .ftAreaBox .ftPrT{max-height:320px;font-size:12.5px}
+/* Claude yanıtını içe aktarma (2026-12-15) */
+.ftImpRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.ftImpRow span{font-size:13px;color:#5b6577}
+.ftAreaBox .ftImpBtn{padding:4px 12px;font-size:12.5px;border-radius:999px}
+dialog.ftImp{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #cfd9ea;border-radius:14px;background:#fff;color:#1d2433;overflow:auto}
+dialog.ftImp::backdrop{background:rgba(15,20,30,.45)}
+.ftImpHead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #e3e8f0;background:inherit}
+.ftImpHead h2{margin:0;font-size:18px}
+.ftImpX{width:34px;height:34px;border:1px solid #d5dce8;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.ftImpX:focus-visible,.ftImpTb input:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.ftImp>p,.ftImp>textarea,.ftImp>.ftImpBar,#ftImpR{margin:12px 18px}
+.ftImpD{font-size:14px;color:#4b5565}
+#ftImpT{width:calc(100% - 36px);box-sizing:border-box;display:block;font-size:13px;line-height:1.45;resize:vertical}
+.ftImpBar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ftImpBar label{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.ftImpHint{font-size:12.5px;color:#5b6577}
+.ftImpSum{font-size:14px}.ftImpSum .bad{color:#b42318}
+.ftImpErr{padding:10px 12px;border:1px solid #f0b8b0;border-radius:8px;background:#fff4f2;color:#8a1c12;font-size:14px}
+.ftImpDone{padding:10px 12px;border:1px solid #86c79c;border-radius:8px;background:#ecf8f0;color:#14532d;font-size:14px}
+.ftImpTW{max-height:52dvh;overflow:auto;border:1px solid #e3e8f0;border-radius:10px}
+.ftImpTb{width:100%;border-collapse:collapse;font-size:13px}
+.ftImpTb th{position:sticky;top:0;background:#f3f6fb;text-align:left;font-weight:700;padding:8px 10px;border-bottom:1px solid #e3e8f0}
+.ftImpTb td{padding:8px 10px;border-bottom:1px solid #eef2f7;vertical-align:top;overflow-wrap:anywhere}
+.ftImpTb td small{display:block;margin-top:3px;color:#5b6577;font-size:12px}
+.ftImpTb td small.warn{color:#a15c00}
+.ftImpTb tr.st-skip td{color:#8b93a1}
+.ftImpS{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.ftImpS.ok{background:#e6f4ea;color:#166534}.ftImpS.warn{background:#fff4e0;color:#8a4b00}.ftImpS.same{background:#eef1f6;color:#4b5565}.ftImpS.bad{background:#fdecea;color:#a1251b}
+[data-theme="dark"] .ftImpRow span,[data-theme="dark"] .ftImpD,[data-theme="dark"] .ftImpHint,[data-theme="dark"] .ftImpTb td small{color:#9aa6b8}
+[data-theme="dark"] dialog.ftImp{background:#121926;color:#e3e8f0;border-color:#2c3a52}
+[data-theme="dark"] .ftImpHead,[data-theme="dark"] .ftImpTW,[data-theme="dark"] .ftImpTb td{border-color:#2c3a52}
+[data-theme="dark"] .ftImpX{border-color:#3b4656}
+[data-theme="dark"] .ftImpTb th{background:#1a2333;border-color:#2c3a52}
+[data-theme="dark"] .ftImpErr{background:#2a1513;border-color:#6b2a22;color:#fca5a5}
+[data-theme="dark"] .ftImpDone{background:#12261a;border-color:#2f6b45;color:#86efac}
+[data-theme="dark"] .ftImpS.ok{background:#12261a;color:#86efac}[data-theme="dark"] .ftImpS.warn{background:#2b2110;color:#fcd38a}[data-theme="dark"] .ftImpS.same{background:#1f2735;color:#b6c0d0}[data-theme="dark"] .ftImpS.bad{background:#2a1513;color:#fca5a5}
+@media(max-width:640px){.ftImpTb thead{display:none}.ftImpTb tr{display:grid;grid-template-columns:28px 1fr;border-bottom:1px solid #e3e8f0;padding:6px 0}.ftImpTb td{border:0;padding:3px 8px}.ftImpTb td:first-child{grid-row:span 4}}
+/* Toplu prompt: yalnız verilmemişler anahtarı, parçalar, içe aktarma geçmişi, Claude'dan çipi (2026-12-15) */
+.ftBulkTop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.ftOpenSw{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border:1px solid #c9d3e0;border-radius:999px;background:#fff;color:#24324a;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ftOpenSw:focus-visible,.ftLnk:focus-visible,.ftParts summary:focus-visible,.ftImpLog summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.ftSw{position:relative;width:30px;height:18px;border-radius:999px;background:#c3cbd8;transition:background .15s;flex:0 0 auto}
+.ftSw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.ftOpenSw[aria-checked="true"]{border-color:#1d4ed8;color:#1d4ed8}
+.ftOpenSw[aria-checked="true"] .ftSw{background:#1d4ed8}
+.ftOpenSw[aria-checked="true"] .ftSw::after{transform:translateX(12px)}
+.ftBulkPr.off>summary{cursor:default;opacity:.7}
+.ftParts{margin-top:8px;border:1px dashed #c9d3e0;border-radius:10px;padding:8px 12px;font-size:13px}
+.ftParts summary{cursor:pointer;font-weight:700;color:#334a74}
+.ftParts ol{margin:8px 0 4px;padding:0;list-style:none;display:grid;gap:6px}
+.ftParts li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.ftParts p{margin:6px 0 0;color:#5b6577;font-size:12.5px}
+.ftPrImp{margin-left:6px}
+.ftLnk{border:0;background:none;padding:2px 4px;color:#1d4ed8;font:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;white-space:nowrap}
+.ftImpNew{margin:12px 18px;padding:10px 12px;border:1px solid #f3cd8a;border-radius:8px;background:#fff8eb;font-size:13.5px}
+.ftImpNew ul,.ftLogE ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.ftImpNew li,.ftLogE li{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:6px 10px}
+.ftImpNew li small,.ftLogE li small{display:block;color:#5b6577;font-size:12px}
+.ftLogE li small.warn{color:#a15c00}
+.ftImpLog{margin:4px 18px 18px;border-top:1px solid #e3e8f0;padding-top:10px}
+.ftImpLog summary{cursor:pointer;font-weight:700;font-size:14px}
+.ftLogE{margin-top:10px;padding:10px 12px;border:1px solid #e3e8f0;border-radius:10px;font-size:13px}
+.ftLogH{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ftLogH span{color:#5b6577}.ftLogH .btn{margin-left:auto;padding:4px 12px;font-size:12.5px}
+.ftFromAi{display:inline-flex;align-items:center;margin-left:6px;padding:1px 8px;border-radius:999px;background:#eef0ff;color:#4338ca;font-size:11.5px;font-weight:700;letter-spacing:.02em;vertical-align:middle}
+[data-theme="dark"] .ftOpenSw{background:transparent;border-color:#3b4b66;color:#d5deec}
+[data-theme="dark"] .ftSw{background:#3b4656}
+[data-theme="dark"] .ftOpenSw[aria-checked="true"]{border-color:#93c5fd;color:#93c5fd}
+[data-theme="dark"] .ftOpenSw[aria-checked="true"] .ftSw{background:#3b82f6}
+[data-theme="dark"] .ftParts{border-color:#3b4b66}[data-theme="dark"] .ftParts summary{color:#a9bde0}[data-theme="dark"] .ftParts p{color:#9aa6b8}
+[data-theme="dark"] .ftLnk{color:#93c5fd}
+[data-theme="dark"] .ftImpNew{background:#2b2110;border-color:#6b4a14;color:#f5deb3}
+[data-theme="dark"] .ftImpNew li small,[data-theme="dark"] .ftLogE li small,[data-theme="dark"] .ftLogH span{color:#9aa6b8}
+[data-theme="dark"] .ftImpLog,[data-theme="dark"] .ftLogE{border-color:#2c3a52}
+[data-theme="dark"] .ftFromAi{background:#24224a;color:#c4b5fd}

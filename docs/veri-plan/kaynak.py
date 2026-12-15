@@ -2868,6 +2868,175 @@ _co['showIf'] = [{'field': 'vp_channels', 'in': ['blog', 'social', 'email', 'you
 _co['explanation'] = 'Haftalık ve aylık blog, sosyal medya, e-posta, YouTube, SMS / WhatsApp, İşletme Profili ve bağlantı / dijital PR planı; 8.3 / 8.4 / 8.7 JSON.'
 _co['scenario'] = 'Blog, sosyal medya ya da başka bir içerik kanalı planlanıyorsa.'
 
+# ---------- 2026-12-15: içerik budama ve birleştirme (kullanıcı isteği) ----------
+# Google (2026-12-15 okundu): 301 / 308 kalıcı, 302 / 307 geçici; tarayıcı en çok 10 yönlendirme adımı izler; 4xx dönen adres dizine alınmaz;
+# noindex robots.txt ile engellenmemeli; “yalnız siteyi taze göstermek için çok sayıda eski içeriği kaldırmak ya da tarihleri değiştirmek” sıralamaya yardım etmez.
+SRC_REDIR = R('Google Arama — Yönlendirmeler ve Google Arama', 'https://developers.google.com/search/docs/crawling-indexing/301-redirects',
+              'Kalıcı yönlendirme 301 / 308 (arama sonucunda hedef gösterilir), geçici 302 / 307; sunucu tarafı yönlendirme tercih edilir.')
+SRC_HTTPERR = R('Google Arama — HTTP durum kodları ve ağ hataları', 'https://developers.google.com/search/docs/crawling-indexing/http-network-errors',
+                'Google tarayıcıları en çok 10 yönlendirme adımı izler; 4xx dönen adresler dizine alınmaz, tarama sıklığı zamanla azalır.')
+SRC_HELPFUL = R('Google Arama — Yararlı, güvenilir, kullanıcı odaklı içerik oluşturma', 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content',
+                'Yalnız siteyi “taze” göstermek için çok sayıda yeni içerik eklemek ya da eski içeriği kaldırmak sıralamaya yardım etmez; içerik esaslı değişmeden tarih değiştirilmez.')
+SRC_NOINDEX = R('Google Arama — noindex ile dizine eklemeyi engelleme', 'https://developers.google.com/search/docs/crawling-indexing/block-indexing',
+                'noindex meta etiketi ya da X-Robots-Tag başlığıyla; sayfa robots.txt ile engellenirse noindex görülmez.')
+PR_GATE = [{'field': 'vp_channels', 'in': ['blog']}]
+F_PRUNE = [
+ M('vp_prune_cycle', 'İçerik Denetimi Sıklığı', 'Content Audit Frequency', 'select',
+   'Var olan içeriklerin ne sıklıkla taranıp her biri için karar verileceği.', 'Sitede 30\'dan fazla içerik sayfası varsa.', 'Yılda iki kez, ocak ve temmuzda.',
+   'Var olan içeriklerin denetim sıklığı: {label}.', [SEOY, CSEO],
+   [O('yearly', 'Yılda bir (önerilen)', 'Küçük ve orta siteler için.', 'Yılda 100\'den az yeni içerik.', 'Her ocak.', 'Denetim yılda bir, önceki 12 ayın verisiyle yapılır.'),
+    O('half', 'Altı ayda bir', 'Sık içerik yayımlayan siteler.', 'Ayda 10\'dan fazla yeni içerik.', 'Ocak ve temmuz.', 'Denetim altı ayda bir yapılır; karar için yine son 12 ayın verisi kullanılır (mevsimsel sayfalar yanlış değerlendirilmesin).'),
+    O('quarterly', 'Üç ayda bir', 'Çok büyük içerik arşivleri.', 'Binlerce sayfa.', 'Her çeyrek başı.', 'Denetim üç ayda bir, her seferinde arşivin bir bölümü için yapılır; karar için son 12 ayın verisi kullanılır.')],
+   gate=PR_GATE),
+ M('vp_prune_limits', 'Zayıf İçerik Eşikleri', 'Weak Content Thresholds', 'matrix',
+   'Bir sayfanın “zayıf” sayılıp karar listesine girmesi için son 12 ayın eşikleri. Eşiğin altında kalmak tek başına silme sebebi değildir; sayfa yalnız incelemeye alınır.',
+   'İçerik denetimi yapılacaksa.', 'Son 12 ayda 10\'dan az organik tıklama, 0 dönüşüm, 0 referans alan adı, 12 aydan eski.',
+   'Zayıf içerik eşikleri (son 12 ay): {rows}.', [SEOY, ANAL],
+   rows=[{'id': 'clicks', 'label': 'Organik tıklama (en çok)'}, {'id': 'impressions', 'label': 'Gösterim (en çok)'}, {'id': 'conversions', 'label': 'Dönüşüm (en çok)'}, {'id': 'ref_domains', 'label': 'Referans veren alan adı (en çok)'}, {'id': 'age', 'label': 'Sayfanın yaşı (en az, ay)'}],
+   rowHead='Ölçüt',
+   cols=[{'id': 'limit', 'label': 'Eşik', 'type': 'number', 'min': 0, 'decimals': 0}],
+   mxNote='Önerilen başlangıç: tıklama 10, gösterim 100, dönüşüm 0, referans alan adı 0, yaş 12 ay. Bütün eşiklerin altında kalan sayfa incelemeye alınır; bir ölçütü aşan sayfa (ör. bağlantı alan ya da dönüşüm getiren) korunur.',
+   gate=PR_GATE),
+ M('vp_prune_actions', 'Budama Kararları', 'Pruning Decisions', 'multiselect',
+   'İncelemeye alınan sayfalar için kullanılacak karar türleri. Her sayfa için tek karar verilir ve gerekçesi yazılır.',
+   'İçerik denetimi yapılacaksa.', 'Güncelle, birleştir + 301, noindex, kaldır (410).',
+   'Zayıf içerik için kullanılacak kararlar: {labels}.', [SEOY, CSEO, LSEO],
+   [O('update', 'Güncelle (önerilen)', 'Konu değerli, içerik eski ya da yetersiz.', 'Arama talebi olan, sıralaması düşen sayfalar.', 'Fiyat rehberi 2027 verileriyle yenilenir.', 'Konusu hâlâ aranan ama içeriği eskimiş sayfa esaslı olarak güncellenir (bilgi, örnek, kaynak); yalnız tarih değiştirilmez.'),
+    O('merge', 'Birleştir ve kalıcı yönlendir (301) (önerilen)', 'Aynı niyete yanıt veren birden çok sayfa.', 'Benzer konulu kısa yazılar.', 'Üç kısa yazı tek kapsamlı rehberde.', 'Aynı arama niyetindeki sayfalar en güçlü adreste (en çok tıklama ve bağlantı) birleştirilir; diğerlerinin işe yarar içeriği aktarılır ve eski adresler 301 / 308 ile bu adrese yönlendirilir.'),
+    O('redirect', 'Yalnız yönlendir (301)', 'İçeriğin karşılığı başka bir sayfada var.', 'Kaldırılan ürün / hizmetin yerine yenisi.', 'Eski hizmet sayfası yeni hizmete.', 'İçeriğin yerini tutan bir sayfa varsa eski adres doğrudan oraya 301 / 308 ile yönlendirilir; karşılığı olmayan sayfa ilgisiz bir sayfaya ya da ana sayfaya yönlendirilmez.'),
+    O('noindex', 'Sitede kalsın, dizine kapat (noindex)', 'Kullanıcıya gerekli ama aramada değersiz.', 'Arşiv, etiket, kampanya şartları.', 'Eski kampanya koşulları sayfası.', 'Kullanıcılar için gerekli ama aramada değeri olmayan sayfa sitede kalır ve noindex ile dizin dışı tutulur; bu sayfa robots.txt ile engellenmez ve site haritasından çıkarılır.'),
+    O('remove', 'Kaldır (404 / 410)', 'Değersiz, karşılığı olmayan içerik.', 'Trafiği, bağlantısı ve dönüşümü olmayan eski duyurular.', 'Etkinliği geçmiş kısa duyuru.', 'Hiçbir ölçütte değeri olmayan ve karşılığı bulunmayan sayfa kaldırılır ve 404 ya da 410 döner; iç bağlantıları temizlenir, site haritasından çıkarılır.'),
+    O('keep', 'Dokunma (korunan içerik)', 'Ölçütlere takılsa da tutulacak sayfalar.', 'Yasal, mevsimsel, marka sayfaları.', 'KVKK aydınlatma metni.', 'Korunan içerik türlerindeki sayfalar eşiklerin altında kalsa da değiştirilmez.')],
+   gate=PR_GATE,
+   recommend=[{'field': 'vp_prune_cycle', 'map': {v: ['update', 'merge', 'noindex', 'remove', 'keep'] for v in ['yearly', 'half', 'quarterly']}}]),
+ M('vp_prune_protect', 'Korunan İçerik Türleri', 'Protected Content Types', 'multiselect',
+   'Eşiklerin altında kalsa da budanmayacak içerik türleri.', 'İçerik denetimi yapılacaksa.', 'Yasal metinler, mevsimsel kampanya sayfaları, bağlantı alan sayfalar.',
+   'Budanmayacak içerik türleri: {labels}.', [SEOY, REG],
+   [O('legal', 'Yasal ve zorunlu metinler (önerilen)', 'Aydınlatma, sözleşme, iade koşulları.', 'Her sitede.', 'KVKK aydınlatma metni.', 'Yasal ve zorunlu metinler budama kapsamı dışındadır.'),
+    O('seasonal', 'Mevsimsel ve özel gün sayfaları (önerilen)', 'Yalnız belli dönemde trafik alan sayfalar.', 'Mevsimsel talep varsa.', 'Sezon kampanyası sayfası.', 'Mevsimsel sayfalar son 12 ayın tamamına bakılarak değerlendirilir; dönem dışı düşük trafik yüzünden budanmaz.'),
+    O('linked', 'Dış bağlantı alan sayfalar (önerilen)', 'Referans veren alan adı olan sayfalar.', 'Bağlantı kazanımı yapılıyorsa.', 'Haberde kaynak gösterilen rapor.', 'Dış bağlantı alan sayfa kaldırılmaz; güncellenir ya da birleştirilip 301 ile yönlendirilir.'),
+    O('brand', 'Kurumsal ve marka sayfaları', 'Hakkımızda, iletişim, kariyer.', 'Her sitede.', 'Hakkımızda.', 'Kurumsal ve marka sayfaları budama kapsamı dışındadır.'),
+    O('docs', 'Ürün belgeleri ve kullanım kılavuzları', 'Mevcut müşterinin ihtiyaç duyduğu içerik.', 'Ürün / hizmet desteği varsa.', 'Kurulum rehberi.', 'Mevcut müşterilerin kullandığı belge ve kılavuzlar organik trafiği düşük olsa da korunur.'),
+    O('press', 'Basın ve haber arşivi', 'Şirket tarihçesi ve basın kayıtları.', 'Basın bülteni yayımlanıyorsa.', '2024 yatırım duyurusu.', 'Basın ve haber arşivi korunur; gerekiyorsa noindex ile dizin dışı tutulur.'),
+    O('converting', 'Dönüşüm getiren sayfalar', 'Organik trafiği düşük ama satış / lead getiren.', 'Reklam açılış sayfaları, kampanya sayfaları.', 'Reklam açılış sayfası.', 'Herhangi bir kanaldan dönüşüm getiren sayfa budanmaz.')],
+   gate=PR_GATE),
+ M('vp_prune_rules', 'Budama Kuralları', 'Pruning Rules', 'multiselect',
+   'Budamanın güvenli yapılması için kurallar. Budama kullanıcı ve içerik kalitesi için yapılır; Google, yalnız siteyi taze göstermek için eski içerik kaldırmanın sıralamaya yardım etmeyeceğini yazar.',
+   'İçerik denetimi yapılacaksa.', 'Karar listesi onaydan geçer, aşamalı uygulanır, 3 ay sonra etkisi ölçülür.',
+   'İçerik budamada: {labels}.', [SEOY, LSEO, CSEO],
+   [O('approval', 'Karar listesi onaydan geçer (önerilen)', 'Uygulamadan önce kontrol.', 'Her denetimde.', 'İçerik sorumlusu listeyi onaylar.', 'Claude\'un önerdiği karar listesi (sayfa, ölçütler, karar, hedef adres, gerekçe) uygulanmadan önce içerik sorumlusunun onayından geçer.'),
+    O('no_chain', 'Yönlendirme zinciri yok, iç bağlantılar güncellenir (önerilen)', 'Eski adres doğrudan son adrese.', 'Birleştirme ve yönlendirmede.', 'A → C (A → B → C değil).', 'Yönlendirmeler doğrudan son adrese gider (zincir yok; Google en çok 10 adım izler); sitedeki iç bağlantılar ve menüler yeni adrese güncellenir.'),
+    O('no_home', 'İlgisiz sayfaya ya da ana sayfaya toplu yönlendirme yok (önerilen)', 'Yönlendirme yalnız karşılığı olan sayfaya.', 'Kaldırma ve yönlendirmede.', 'Karşılığı yoksa 404 / 410.', 'Yönlendirme yalnız içeriğin gerçek karşılığına yapılır; karşılığı olmayan sayfa ana sayfaya ya da ilgisiz bir sayfaya yönlendirilmez, 404 / 410 döner.'),
+    O('sitemap', 'Site haritası ve iç arama güncellenir', 'Kaldırılan ve noindex sayfalar haritadan çıkar.', 'Her denetimde.', 'Site haritasında yalnız 200 dönen sayfalar.', 'Kaldırılan, yönlendirilen ve noindex yapılan sayfalar site haritasından ve iç arama dizininden çıkarılır.'),
+    O('staged', 'Aşamalı uygulama', 'Toplu silme yerine gruplar hâlinde.', 'Çok sayfalı arşivlerde.', 'Ayda en çok 50 sayfa.', 'Kararlar gruplar hâlinde uygulanır; her grubun etkisi görülmeden sonraki gruba geçilmez.'),
+    O('backup', 'Yedek ve geri alma kaydı', 'Silinen içerik geri getirilebilir.', 'Kaldırma ve birleştirmede.', 'Eski metin arşivde saklanır.', 'Kaldırılan ve birleştirilen sayfaların metni ve adresi arşivlenir; yönlendirme haritası (eski adres → yeni adres, tarih, karar) saklanır.'),
+    O('measure', 'Etki 3 ay sonra ölçülür (önerilen)', 'Önce / sonra karşılaştırma.', 'Her denetimde.', 'Birleştirilen rehberin tıklaması.', 'Budamadan 3 ay sonra birleştirilen ve güncellenen sayfaların ve sitenin organik tıklama ve dönüşümü önceki dönemle karşılaştırılır; olumsuz etki varsa karar geri alınır.'),
+    O('no_fresh', 'Taze görünmek için silme ve tarih değiştirme yok', 'Google\'ın yararlı içerik ilkesi.', 'Her denetimde.', 'Yalnız tarih güncellemesi yapılmaz.', 'İçerik yalnız siteyi taze göstermek için toplu olarak kaldırılmaz; esaslı değişiklik yapılmadan güncelleme tarihi değiştirilmez.')],
+   gate=PR_GATE,
+   recommend=[{'field': 'vp_prune_actions', 'map': {'merge': ['no_chain', 'backup'], 'redirect': ['no_chain', 'no_home'], 'remove': ['no_home', 'sitemap', 'backup'], 'noindex': ['sitemap'], 'update': ['no_fresh']}},
+              {'field': 'vp_prune_cycle', 'map': {v: ['approval', 'measure'] for v in ['yearly', 'half', 'quarterly']}}]),
+]
+PRUNE_SECTION = {'id': 'vp_prune', 'name': 'İçerik Budama ve Birleştirme', 'en': 'Content Pruning & Consolidation', 'icon': '✂',
+  'desc': 'Var olan içeriklerin düzenli denetimi: zayıf içerik eşikleri, güncelle / birleştir / yönlendir / noindex / kaldır kararları, korunan içerikler ve güvenli uygulama kuralları',
+  'guide': {'purpose': 'Zamanla eskiyen, birbirini tekrar eden ya da hiç okunmayan içerikler sitenin kalitesini düşürür. Bu bölüm her içeriğe gerekçeli bir karar verdirir: çoğu güncellenir ya da birleştirilir, yalnız gerçekten değersiz olanlar kaldırılır.',
+            'criteria': ['Denetim sıklığı ve eşikler belli mi?',
+                         'Mevsimsel, yasal ve bağlantı alan sayfalar korunuyor mu?',
+                         'Birleştirmede eski adresler doğrudan yeni adrese 301 ile yönleniyor mu?',
+                         'Etki 3 ay sonra ölçülüyor mu?'],
+            'pitfalls': ['Yalnız siteyi “taze” göstermek için toplu içerik silmek ya da tarihleri değiştirmek.',
+                         'Kaldırılan sayfaları ana sayfaya yönlendirmek.',
+                         'Mevsimsel sayfaları dönem dışı düşük trafik yüzünden silmek.'],
+            'resources': [SRC_HELPFUL, SRC_REDIR, SRC_HTTPERR, SRC_NOINDEX]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_content'][0]
+SECTIONS.insert(_k + 1, PRUNE_SECTION)
+
+# ---------- 2026-12-15: mevcut müşteri ve sadakat planı (kullanıcı isteği) ----------
+# Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik (RG 15.7.2015 / 29417; değişiklik RG 4.1.2020 / 30998), 2026-12-15 okundu:
+# m. 6/1 alınan mal / hizmetin değişiklik, kullanım ve bakımına yönelik iletilere ayrıca onay gerekmez; m. 6/2 abonelik, tahsilat, teslimat gibi
+# bilgilendirmelerde onay gerekmez ama tanıtım yapılamaz; m. 10 ret talebinden sonra gönderim 3 iş günü içinde durur; m. 9/6 (2020) ret 3 iş günü içinde İYS'ye bildirilir.
+SRC_TEI = R('Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik (RG 15.7.2015 / 29417)', 'https://resmigazete.gov.tr/eskiler/2015/07/20150715-4.htm',
+            'm. 6/1: alınan mal / hizmetin değişiklik, kullanım ve bakımına yönelik iletilere ayrıca onay gerekmez; m. 6/2: abonelik, tahsilat, teslimat gibi bilgilendirmelerde onay gerekmez ama tanıtım yapılamaz; m. 10: ret sonrası gönderim 3 iş günü içinde durur.')
+SRC_TEI20 = R('Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelikte Değişiklik (RG 4.1.2020 / 30998)', 'https://www.resmigazete.gov.tr/eskiler/2020/01/20200104-2.htm',
+              'İYS düzenlemeleri; ret bildirimleri 3 iş günü içinde İYS\'ye bildirilir (m. 9/6).')
+_ch = [f for f in F_SCOPE if f['id'] == 'vp_channels'][0]
+_il = [k for k, o in enumerate(_ch['options']) if o['value'] == 'links'][0]
+_ch['options'].insert(_il + 1, O('customers', 'Mevcut müşteri ve sadakat', 'Var olan müşterilerle tekrar satın alma, çapraz satış, yenileme ve sadakat çalışmaları.', 'Tekrar satın alma, abonelik ya da sözleşme yenilemesi varsa.', 'Yeniden satın alma hatırlatması, sadakat programı.',
+  'Mevcut müşteri ve sadakat çalışmaları yıllık plana girer; hedefler, programlar ve izin kuralları Mevcut Müşteri ve Sadakat Planı bölümündedir.'))
+ALL.append('customers')
+_rc = _ch.get('recommend') or []
+if isinstance(_rc, dict):
+    _rc = [_rc]
+_rc.append({'field': 'vp_value_basis', 'map': {'ltv': ['customers'], 'year1': ['customers']}})
+_ch['recommend'] = _rc
+CU_GATE = [{'field': 'vp_channels', 'in': ['customers']}]
+CRMM = 'poz:pazarlama:product_solution_marketing/musteri-pazarlamasi-yoneticisi/musteri-referans-programlari-uzmani'
+F_CUST = [
+ M('vp_cust_goals', 'Mevcut Müşteri Hedefleri', 'Existing Customer Goals', 'matrix',
+   'Başlangıç değeri ve yıl sonu hedefi. Veri CRM, e-ticaret ya da muhasebe sisteminden gelir; Search Console ya da GA4 bu göstergeleri vermez.',
+   'Mevcut müşteri çalışmaları planlanıyorsa.', 'Elde tutma %55 → %62, tekrar satın alma %28 → %35.',
+   'Mevcut müşteri hedefleri: {rows}.', [ROI, ANAL],
+   rows=[{'id': 'retention', 'label': 'Yıllık elde tutma oranı (%)'}, {'id': 'repeat', 'label': 'Tekrar satın alma oranı (%)'}, {'id': 'freq', 'label': 'Müşteri başına yılda satın alma'}, {'id': 'churn', 'label': 'Aylık kayıp (churn) oranı (%) — abonelikte'}, {'id': 'nps', 'label': 'NPS'}],
+   rowHead='Gösterge',
+   cols=[{'id': 'base', 'label': 'Başlangıç', 'type': 'number', 'decimals': 1},
+         {'id': 'target', 'label': 'Yıl sonu hedefi', 'type': 'number', 'decimals': 1}],
+   mxNote='Başlangıç bilinmiyorsa boş bırakın; Claude son 12 ayın müşteri verisinden (toplu ya da maskeli) hesaplar. Dönüşüm Değeri\'ndeki yılda satın alma sayısı ve müşteri olarak kalma süresi bu hedeflerle tutarlı olmalı.',
+   gate=CU_GATE),
+ M('vp_cust_segments', 'Müşteri Segmentleri', 'Customer Segments', 'multiselect',
+   'Mevcut müşterilerin hangi ölçütlerle gruplanacağı.', 'Mevcut müşteri çalışmaları planlanıyorsa.', 'Yaşam döngüsü + son alım / sıklık / tutar.',
+   'Mevcut müşteri segmentleri: {labels}.', [ANAL, CRMM],
+   [O('lifecycle', 'Yaşam döngüsü: yeni, aktif, riskli, kayıp (önerilen)', 'Son alımdan geçen süreye göre.', 'Her işte.', '90 gündür alım yapmayan “riskli”.', 'Müşteriler son satın alma ya da kullanımdan geçen süreye göre yeni, aktif, riskli ve kayıp olarak gruplanır; süreler ürünün doğal satın alma aralığına göre belirlenir.'),
+    O('rfm', 'Son alım, sıklık ve tutar (RFM)', 'Değere göre sıralama.', 'Yeterli satış geçmişi varsa.', 'En değerli %20.', 'Müşteriler son alım, satın alma sıklığı ve toplam tutara göre puanlanır; en değerli grup ayrıca izlenir.'),
+    O('product', 'Satın aldığı ürün / hizmet', 'Çapraz satış için.', 'Birden çok ürün varsa.', 'Ürün A alanlara ürün B.', 'Müşteriler aldıkları ürün / hizmete göre gruplanır; çapraz satış önerileri bu gruplara göre yapılır.'),
+    O('tier', 'Değer katmanı / sadakat seviyesi', 'Sadakat programı seviyeleri.', 'Sadakat programı varsa.', 'Gümüş, altın, platin.', 'Müşteriler sadakat programı seviyesine ya da yıllık harcamaya göre katmanlanır.'),
+    O('accounts', 'Kurumsal hesaplar ve sözleşme dönemi', 'B2B müşteriler.', 'Sözleşmeli kurumsal müşteriler varsa.', 'Sözleşmesi 90 gün içinde bitenler.', 'Kurumsal müşteriler sözleşme bitiş tarihine ve hesap büyüklüğüne göre gruplanır; yenileme çalışması bitişten önce başlar.')],
+   gate=CU_GATE,
+   recommend=[{'field': 'business_model', 'map': {'b2b': ['lifecycle', 'accounts', 'product'], 'b2c': ['lifecycle', 'rfm', 'product'], 'b2b2c': ['lifecycle', 'rfm', 'accounts']}}]),
+ M('vp_cust_programs', 'Mevcut Müşteri Programları', 'Existing Customer Programs', 'multiselect',
+   'Yıl boyunca mevcut müşterilere yönelik çalışmalar. Tanıtım içerenler ticari ileti iznine tabidir; kullanım ve bilgilendirme iletileri ayrıdır.',
+   'Mevcut müşteri çalışmaları planlanıyorsa.', 'Hoş geldin serisi, yeniden satın alma hatırlatması, çapraz satış, kayıp müşteriyi geri kazanma.',
+   'Mevcut müşteri programları: {labels}.', [CRMM, ROI],
+   [O('onboarding', 'Hoş geldin ve ilk kullanım serisi (önerilen)', 'Satın almadan sonra kullanım rehberi.', 'Her işte.', 'Kurulum rehberi, ipuçları.', 'Satın almadan sonra ürün / hizmetin kullanımına yönelik bir ileti serisi gönderilir; bu iletiler kullanım odaklıdır, tanıtım içerirse ticari ileti izni aranır.'),
+    O('repurchase', 'Yeniden satın alma hatırlatması', 'Tüketim süresine göre.', 'Tekrar alınan ürünlerde.', 'Ürün bitmeden 1 hafta önce hatırlatma.', 'Tekrar alınan ürünlerde tahmini bitiş zamanına göre hatırlatma gönderilir; teklif içeriyorsa ticari ileti izni aranır.'),
+    O('cross_sell', 'Çapraz ve üst satış', 'Tamamlayıcı ürün ya da üst paket.', 'Birden çok ürün / paket varsa.', 'Temel paketten profesyonel pakete.', 'Satın alınanı tamamlayan ürün ya da üst paket önerilir; öneri yalnız ticari ileti izni olan müşterilere iletiyle, diğerlerine site / panel içinde gösterilir.'),
+    O('renewal', 'Yenileme ve abonelik bitiş hatırlatması', 'Sözleşme / abonelik bitmeden önce.', 'Abonelik ya da süreli sözleşme varsa.', 'Bitişten 30 gün önce.', 'Abonelik ve sözleşme bitişinden önce yenileme hatırlatması gönderilir; yalnız bilgilendirme içeren hatırlatma tanıtım içermez.'),
+    O('winback', 'Riskli ve kayıp müşteriyi geri kazanma', 'Uzun süredir alım yapmayanlar.', 'Kayıp oranı yüksekse.', '180 gündür alım yok → geri dönüş teklifi.', 'Riskli ve kayıp müşterilere geri kazanma teklifi yalnız ticari ileti izni varsa gönderilir; yanıt vermeyenler bir süre sonra listeden çıkarılır.'),
+    O('loyalty', 'Sadakat / puan programı', 'Puan, seviye, ayrıcalık.', 'Tekrar satın alma sıksa.', 'Her 100 TL\'ye 5 puan.', 'Sadakat programının koşulları (puan kazanma ve kullanma, değeri, son kullanma süresi, programın değiştirilmesi ve sona ermesi) yazılı olarak yayımlanır.'),
+    O('vip', 'En değerli müşteri ayrıcalıkları', 'Öncelikli destek, erken erişim.', 'Değer katmanı varsa.', 'Yeni ürüne erken erişim.', 'En değerli müşteri grubuna öncelikli destek ve erken erişim gibi ayrıcalıklar tanınır.'),
+    O('feedback', 'Memnuniyet anketi ve yorum isteme', 'NPS, değerlendirme.', 'Anket ya da yorum toplanıyorsa.', 'Teslimattan 7 gün sonra anket.', 'Satın almadan sonra memnuniyet anketi gönderilir; yorum isteme karşılığında ödül verilmez ve olumlu yorum seçilerek istenmez.'),
+    O('content', 'Müşteri içerikleri ve bülten', 'Kullanım rehberi, ipuçları, yenilikler.', 'Her işte.', 'Aylık müşteri bülteni.', 'Mevcut müşterilere kullanım rehberi, ipucu ve yenilik içerikleri hazırlanır; bülten tanıtım içeriyorsa ticari ileti izni aranır.'),
+    O('community', 'Müşteri topluluğu ve etkinlikleri', 'Kullanıcı grubu, webinar.', 'Kullanıcı topluluğu kurulabiliyorsa.', 'Çeyreklik kullanıcı buluşması.', 'Müşteri topluluğu ve etkinlikleri yıllık takvime yerleştirilir (8.8 Etkinlikler).')],
+   gate=CU_GATE,
+   recommend=[{'field': 'vp_cust_segments', 'map': {'lifecycle': ['onboarding', 'winback'], 'rfm': ['vip'], 'product': ['cross_sell'], 'tier': ['loyalty', 'vip'], 'accounts': ['renewal']}}]),
+ M('vp_cust_rules', 'İleti ve İzin Kuralları', 'Message & Consent Rules', 'multiselect',
+   'Mevcut müşterilere gönderilen iletilerde tanıtım ile bilgilendirme ayrımı, ret ve kişisel veri kuralları. Hukuki metin değildir; hukuk birimiyle teyit edilir.',
+   'Mevcut müşteri çalışmaları planlanıyorsa.', 'Tanıtım izinli, bilgilendirmede tanıtım yok, ret 3 iş günü içinde.',
+   'Mevcut müşteri iletilerinde: {labels}.', [CRMM, REG, KVKK],
+   [O('promo_consent', 'Tanıtım içeren ileti yalnız ticari ileti izniyle (önerilen)', 'Çapraz satış, teklif, geri kazanma.', 'Tanıtım içeren program varsa.', 'İYS\'de izni olmayan müşteriye teklif gönderilmez.', 'Tanıtım içeren iletiler (teklif, çapraz satış, geri kazanma, sadakat kampanyası) yalnız ticari elektronik ileti izni olan ve İYS\'de reddetmemiş müşterilere gönderilir; tacir / esnaf alıcılarda önceden onay gerekmez ama ret hakkı geçerlidir.'),
+    O('info_no_promo', 'Bilgilendirme iletilerinde tanıtım yok (önerilen)', 'Sipariş, teslimat, abonelik, tahsilat.', 'Her işte.', 'Kargo bildirimine indirim eklenmez.', 'Abonelik, tahsilat, sipariş ve teslimat gibi bilgilendirme iletileri izin gerektirmez ama bunlarda ürün / hizmet tanıtımı yapılmaz (Yönetmelik m. 6/2).'),
+    O('usage_ok', 'Kullanım ve bakım iletileri kullanım odaklı', 'Alınan ürünün değişiklik, kullanım ve bakımı.', 'Hoş geldin ve rehber iletilerinde.', 'Kurulum ipuçları.', 'Alınan mal / hizmetin değişiklik, kullanım ve bakımına yönelik iletiler (Yönetmelik m. 6/1) yalnız bu konuyla sınırlı tutulur; yeni ürün tanıtımı eklenmez.'),
+    O('optout', 'Ret 3 iş günü içinde uygulanır (önerilen)', 'Ret talebinin işlenmesi.', 'Ticari ileti gönderiliyorsa.', 'Ret → İYS\'ye bildirim ve gönderim durur.', 'Ret talebinden sonra en geç 3 iş günü içinde ticari ileti gönderimi durdurulur ve ret İYS\'ye bildirilir (Yönetmelik m. 10, m. 9/6).'),
+    O('frequency', 'Ortak frekans sınırı', 'Bütün kanallarda toplam.', 'Birden çok kanal varsa.', 'Haftada en çok 2 tanıtım iletisi.', 'Bir müşteriye bütün kanallardan (e-posta, SMS, WhatsApp, bildirim) giden tanıtım iletilerinin toplamı ortak bir sınırla tutulur.'),
+    O('privacy', 'Segmentlemede kişisel veri kuralları', 'Aydınlatma, en az veri, özel nitelikli veri yok.', 'Kişisel veriyle segmentleme yapılıyorsa.', 'Sağlık verisiyle hedefleme yapılmaz.', 'Segmentleme ve kişiselleştirme aydınlatma metninde anlatılan amaçlarla sınırlı tutulur; özel nitelikli kişisel veri kullanılmaz; profilleme için açık rıza gerekip gerekmediği hukuk birimiyle teyit edilir.'),
+    O('loyalty_terms', 'Sadakat ve ödül koşulları yazılı', 'Puan, ödül ve çekiliş koşulları.', 'Sadakat programı ya da ödüllü kampanya varsa.', 'Puanlar 12 ay geçerli.', 'Sadakat programı ve ödüllü kampanyaların koşulları önceden yazılı yayımlanır; çekiliş ya da ikramiyeli kampanya yapılacaksa mevzuattaki izin şartı hukuk birimiyle teyit edilir.')],
+   gate=CU_GATE,
+   recommend=[{'field': 'vp_cust_programs', 'map': {'cross_sell': ['promo_consent'], 'winback': ['promo_consent', 'optout'], 'repurchase': ['promo_consent'], 'renewal': ['info_no_promo'], 'onboarding': ['usage_ok'], 'loyalty': ['loyalty_terms', 'promo_consent'], 'content': ['promo_consent']}},
+              {'field': 'vp_channels', 'map': {'customers': ['promo_consent', 'info_no_promo', 'optout']}}]),
+]
+CUST_SECTION = {'id': 'vp_customers', 'name': 'Mevcut Müşteri ve Sadakat Planı', 'en': 'Existing Customer & Loyalty Plan', 'icon': '♡',
+  'desc': 'Mevcut müşterilerle yıllık çalışma: elde tutma ve tekrar satın alma hedefleri, segmentler, hoş geldin / yeniden satın alma / çapraz satış / yenileme / geri kazanma / sadakat programları ve ileti izin kuralları',
+  'guide': {'purpose': 'Yeni müşteri kazanmak çoğu işte mevcut müşteriyi tutmaktan pahalıdır. Bu bölüm mevcut müşteriye yönelik çalışmaları yıllık takvime bağlar ve tanıtım ile bilgilendirme iletileri arasındaki yasal ayrımı kural olarak yazar.',
+            'criteria': ['Elde tutma ve tekrar satın alma için başlangıç ve hedef var mı?',
+                         'Tanıtım içeren iletiler yalnız izinli müşterilere mi gidiyor?',
+                         'Bilgilendirme iletileri tanıtımdan ayrı mı?',
+                         'Dönüşüm Değeri\'ndeki yaşam boyu değer varsayımları bu hedeflerle tutarlı mı?'],
+            'pitfalls': ['Kargo ya da fatura bildirimine indirim, yeni ürün tanıtımı eklemek.',
+                         'Ret talebini sistemde geç işlemek.',
+                         'Bütün müşterilere aynı teklifi göndermek.'],
+            'resources': [SRC_TEI, SRC_TEI20]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_retarget'][0]
+SECTIONS.insert(_k + 1, CUST_SECTION)
+_co['showIf'][0]['in'].append('customers')
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
@@ -2882,6 +3051,8 @@ FIELDS.update({'vp_risk': F_RISK})
 FIELDS.update({'vp_owners': F_OWN})
 FIELDS.update({'vp_partners': F_AFF})
 FIELDS.update({'vp_links': F_LINKS})
+FIELDS.update({'vp_prune': F_PRUNE})
+FIELDS.update({'vp_customers': F_CUST})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',

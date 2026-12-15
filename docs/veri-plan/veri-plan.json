@@ -14,12 +14,14 @@
   "vp_gap",
   "vp_links",
   "vp_content",
+  "vp_prune",
   "vp_meta",
   "vp_google",
   "vp_social_ads",
   "vp_other_ch",
   "vp_partners",
   "vp_retarget",
+  "vp_customers",
   "vp_geo_budget",
   "vp_realloc",
   "vp_lift",
@@ -387,6 +389,49 @@
    }
   },
   {
+   "id": "vp_prune",
+   "name": "İçerik Budama ve Birleştirme",
+   "en": "Content Pruning & Consolidation",
+   "icon": "✂",
+   "desc": "Var olan içeriklerin düzenli denetimi: zayıf içerik eşikleri, güncelle / birleştir / yönlendir / noindex / kaldır kararları, korunan içerikler ve güvenli uygulama kuralları",
+   "guide": {
+    "purpose": "Zamanla eskiyen, birbirini tekrar eden ya da hiç okunmayan içerikler sitenin kalitesini düşürür. Bu bölüm her içeriğe gerekçeli bir karar verdirir: çoğu güncellenir ya da birleştirilir, yalnız gerçekten değersiz olanlar kaldırılır.",
+    "criteria": [
+     "Denetim sıklığı ve eşikler belli mi?",
+     "Mevsimsel, yasal ve bağlantı alan sayfalar korunuyor mu?",
+     "Birleştirmede eski adresler doğrudan yeni adrese 301 ile yönleniyor mu?",
+     "Etki 3 ay sonra ölçülüyor mu?"
+    ],
+    "pitfalls": [
+     "Yalnız siteyi “taze” göstermek için toplu içerik silmek ya da tarihleri değiştirmek.",
+     "Kaldırılan sayfaları ana sayfaya yönlendirmek.",
+     "Mevsimsel sayfaları dönem dışı düşük trafik yüzünden silmek."
+    ],
+    "resources": [
+     {
+      "title": "Google Arama — Yararlı, güvenilir, kullanıcı odaklı içerik oluşturma",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "note": "Yalnız siteyi “taze” göstermek için çok sayıda yeni içerik eklemek ya da eski içeriği kaldırmak sıralamaya yardım etmez; içerik esaslı değişmeden tarih değiştirilmez."
+     },
+     {
+      "title": "Google Arama — Yönlendirmeler ve Google Arama",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/301-redirects",
+      "note": "Kalıcı yönlendirme 301 / 308 (arama sonucunda hedef gösterilir), geçici 302 / 307; sunucu tarafı yönlendirme tercih edilir."
+     },
+     {
+      "title": "Google Arama — HTTP durum kodları ve ağ hataları",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/http-network-errors",
+      "note": "Google tarayıcıları en çok 10 yönlendirme adımı izler; 4xx dönen adresler dizine alınmaz, tarama sıklığı zamanla azalır."
+     },
+     {
+      "title": "Google Arama — noindex ile dizine eklemeyi engelleme",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+      "note": "noindex meta etiketi ya da X-Robots-Tag başlığıyla; sayfa robots.txt ile engellenirse noindex görülmez."
+     }
+    ]
+   }
+  },
+  {
    "id": "vp_meta",
    "name": "Meta Reklam Planı",
    "en": "Meta Ads Annual Plan",
@@ -641,6 +686,39 @@
       "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik (RG 1.7.2026, 33297)",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm",
       "note": "m. 23/A sosyal medya etkileyicileri (“Reklam” ya da “Tanıtım” zorunlu), m. 25/A hedefli reklamcılık, m. 18/8 yapay zekâ karakterleri; 1.8.2026'da yürürlüğe girdi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_customers",
+   "name": "Mevcut Müşteri ve Sadakat Planı",
+   "en": "Existing Customer & Loyalty Plan",
+   "icon": "♡",
+   "desc": "Mevcut müşterilerle yıllık çalışma: elde tutma ve tekrar satın alma hedefleri, segmentler, hoş geldin / yeniden satın alma / çapraz satış / yenileme / geri kazanma / sadakat programları ve ileti izin kuralları",
+   "guide": {
+    "purpose": "Yeni müşteri kazanmak çoğu işte mevcut müşteriyi tutmaktan pahalıdır. Bu bölüm mevcut müşteriye yönelik çalışmaları yıllık takvime bağlar ve tanıtım ile bilgilendirme iletileri arasındaki yasal ayrımı kural olarak yazar.",
+    "criteria": [
+     "Elde tutma ve tekrar satın alma için başlangıç ve hedef var mı?",
+     "Tanıtım içeren iletiler yalnız izinli müşterilere mi gidiyor?",
+     "Bilgilendirme iletileri tanıtımdan ayrı mı?",
+     "Dönüşüm Değeri'ndeki yaşam boyu değer varsayımları bu hedeflerle tutarlı mı?"
+    ],
+    "pitfalls": [
+     "Kargo ya da fatura bildirimine indirim, yeni ürün tanıtımı eklemek.",
+     "Ret talebini sistemde geç işlemek.",
+     "Bütün müşterilere aynı teklifi göndermek."
+    ],
+    "resources": [
+     {
+      "title": "Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik (RG 15.7.2015 / 29417)",
+      "url": "https://resmigazete.gov.tr/eskiler/2015/07/20150715-4.htm",
+      "note": "m. 6/1: alınan mal / hizmetin değişiklik, kullanım ve bakımına yönelik iletilere ayrıca onay gerekmez; m. 6/2: abonelik, tahsilat, teslimat gibi bilgilendirmelerde onay gerekmez ama tanıtım yapılamaz; m. 10: ret sonrası gönderim 3 iş günü içinde durur."
+     },
+     {
+      "title": "Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelikte Değişiklik (RG 4.1.2020 / 30998)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2020/01/20200104-2.htm",
+      "note": "İYS düzenlemeleri; ret bildirimleri 3 iş günü içinde İYS'ye bildirilir (m. 9/6)."
      }
     ]
    }
@@ -1465,6 +1543,14 @@
       "ruleDetail": "Bağlantı kazanımı ve dijital PR yıllık plana girer; taktikler, hedefler ve kurallar Bağlantı ve Dijital PR Planı bölümündedir."
      },
      {
+      "value": "customers",
+      "label": "Mevcut müşteri ve sadakat",
+      "explanation": "Var olan müşterilerle tekrar satın alma, çapraz satış, yenileme ve sadakat çalışmaları.",
+      "scenario": "Tekrar satın alma, abonelik ya da sözleşme yenilemesi varsa.",
+      "example": "Yeniden satın alma hatırlatması, sadakat programı.",
+      "ruleDetail": "Mevcut müşteri ve sadakat çalışmaları yıllık plana girer; hedefler, programlar ve izin kuralları Mevcut Müşteri ve Sadakat Planı bölümündedir."
+     },
+     {
       "value": "awareness",
       "label": "Marka bilinirliği",
       "explanation": "Farkındalık, ürün bilinirliği ve marka tanıtımı: video ve erişim reklamları, marka içerikleri, PR ve influencer, etkinlik ve açık hava.",
@@ -1654,6 +1740,17 @@
         "links"
        ]
       }
+     },
+     {
+      "field": "vp_value_basis",
+      "map": {
+       "ltv": [
+        "customers"
+       ],
+       "year1": [
+        "customers"
+       ]
+      }
      }
     ]
    },
@@ -1690,7 +1787,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -1814,7 +1912,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -1893,7 +1992,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -2019,7 +2119,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -2104,7 +2205,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -2192,7 +2294,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -2353,7 +2456,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -2425,7 +2529,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -2472,7 +2577,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -2518,7 +2624,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -2626,7 +2733,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -2692,7 +2800,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -2854,7 +2963,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -2950,7 +3060,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3046,7 +3157,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3193,7 +3305,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3264,7 +3377,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3303,7 +3417,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3378,7 +3493,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3425,7 +3541,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3466,7 +3583,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3530,7 +3648,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3596,7 +3715,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3702,7 +3822,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -3781,7 +3902,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -6691,7 +6813,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ]
@@ -6731,7 +6854,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -6770,7 +6894,8 @@
          "sms",
          "whatsapp",
          "gbp",
-         "links"
+         "links",
+         "customers"
         ]
        }
       ]
@@ -6874,7 +6999,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -6930,7 +7056,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -7141,7 +7268,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -7617,7 +7745,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -7681,7 +7810,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -7800,7 +7930,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -8015,7 +8146,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -8141,7 +8273,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -10661,7 +10794,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -10732,7 +10866,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -10835,7 +10970,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -10884,7 +11020,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -11011,7 +11148,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -11123,7 +11261,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -11235,7 +11374,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -11421,7 +11561,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -11464,7 +11605,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -11621,7 +11763,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -11803,7 +11946,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -11917,7 +12061,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -12078,7 +12223,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -12240,7 +12386,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -12399,7 +12546,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -12539,7 +12687,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -12648,7 +12797,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -12801,7 +12951,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -12873,7 +13024,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      },
      {
@@ -13456,7 +13608,8 @@
        "gbp",
        "affiliate",
        "referral",
-       "links"
+       "links",
+       "customers"
       ]
      }
     ],
@@ -13981,6 +14134,821 @@
       "label": "Dağılım",
       "type": "text",
       "placeholder": "ör. veri çalışması, bülten dağıtımı, sponsorluk"
+     }
+    ]
+   }
+  ],
+  "vp_prune": [
+   {
+    "id": "vp_prune_cycle",
+    "label": "İçerik Denetimi Sıklığı",
+    "en": "Content Audit Frequency",
+    "type": "select",
+    "explanation": "Var olan içeriklerin ne sıklıkla taranıp her biri için karar verileceği.",
+    "scenario": "Sitede 30'dan fazla içerik sayfası varsa.",
+    "example": "Yılda iki kez, ocak ve temmuzda.",
+    "rule": "Var olan içeriklerin denetim sıklığı: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "yearly",
+      "label": "Yılda bir (önerilen)",
+      "explanation": "Küçük ve orta siteler için.",
+      "scenario": "Yılda 100'den az yeni içerik.",
+      "example": "Her ocak.",
+      "ruleDetail": "Denetim yılda bir, önceki 12 ayın verisiyle yapılır."
+     },
+     {
+      "value": "half",
+      "label": "Altı ayda bir",
+      "explanation": "Sık içerik yayımlayan siteler.",
+      "scenario": "Ayda 10'dan fazla yeni içerik.",
+      "example": "Ocak ve temmuz.",
+      "ruleDetail": "Denetim altı ayda bir yapılır; karar için yine son 12 ayın verisi kullanılır (mevsimsel sayfalar yanlış değerlendirilmesin)."
+     },
+     {
+      "value": "quarterly",
+      "label": "Üç ayda bir",
+      "explanation": "Çok büyük içerik arşivleri.",
+      "scenario": "Binlerce sayfa.",
+      "example": "Her çeyrek başı.",
+      "ruleDetail": "Denetim üç ayda bir, her seferinde arşivin bir bölümü için yapılır; karar için son 12 ayın verisi kullanılır."
+     }
+    ]
+   },
+   {
+    "id": "vp_prune_limits",
+    "label": "Zayıf İçerik Eşikleri",
+    "en": "Weak Content Thresholds",
+    "type": "matrix",
+    "explanation": "Bir sayfanın “zayıf” sayılıp karar listesine girmesi için son 12 ayın eşikleri. Eşiğin altında kalmak tek başına silme sebebi değildir; sayfa yalnız incelemeye alınır.",
+    "scenario": "İçerik denetimi yapılacaksa.",
+    "example": "Son 12 ayda 10'dan az organik tıklama, 0 dönüşüm, 0 referans alan adı, 12 aydan eski.",
+    "rule": "Zayıf içerik eşikleri (son 12 ay): {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "clicks",
+      "label": "Organik tıklama (en çok)"
+     },
+     {
+      "id": "impressions",
+      "label": "Gösterim (en çok)"
+     },
+     {
+      "id": "conversions",
+      "label": "Dönüşüm (en çok)"
+     },
+     {
+      "id": "ref_domains",
+      "label": "Referans veren alan adı (en çok)"
+     },
+     {
+      "id": "age",
+      "label": "Sayfanın yaşı (en az, ay)"
+     }
+    ],
+    "rowHead": "Ölçüt",
+    "cols": [
+     {
+      "id": "limit",
+      "label": "Eşik",
+      "type": "number",
+      "min": 0,
+      "decimals": 0
+     }
+    ],
+    "mxNote": "Önerilen başlangıç: tıklama 10, gösterim 100, dönüşüm 0, referans alan adı 0, yaş 12 ay. Bütün eşiklerin altında kalan sayfa incelemeye alınır; bir ölçütü aşan sayfa (ör. bağlantı alan ya da dönüşüm getiren) korunur."
+   },
+   {
+    "id": "vp_prune_actions",
+    "label": "Budama Kararları",
+    "en": "Pruning Decisions",
+    "type": "multiselect",
+    "explanation": "İncelemeye alınan sayfalar için kullanılacak karar türleri. Her sayfa için tek karar verilir ve gerekçesi yazılır.",
+    "scenario": "İçerik denetimi yapılacaksa.",
+    "example": "Güncelle, birleştir + 301, noindex, kaldır (410).",
+    "rule": "Zayıf içerik için kullanılacak kararlar: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "update",
+      "label": "Güncelle (önerilen)",
+      "explanation": "Konu değerli, içerik eski ya da yetersiz.",
+      "scenario": "Arama talebi olan, sıralaması düşen sayfalar.",
+      "example": "Fiyat rehberi 2027 verileriyle yenilenir.",
+      "ruleDetail": "Konusu hâlâ aranan ama içeriği eskimiş sayfa esaslı olarak güncellenir (bilgi, örnek, kaynak); yalnız tarih değiştirilmez."
+     },
+     {
+      "value": "merge",
+      "label": "Birleştir ve kalıcı yönlendir (301) (önerilen)",
+      "explanation": "Aynı niyete yanıt veren birden çok sayfa.",
+      "scenario": "Benzer konulu kısa yazılar.",
+      "example": "Üç kısa yazı tek kapsamlı rehberde.",
+      "ruleDetail": "Aynı arama niyetindeki sayfalar en güçlü adreste (en çok tıklama ve bağlantı) birleştirilir; diğerlerinin işe yarar içeriği aktarılır ve eski adresler 301 / 308 ile bu adrese yönlendirilir."
+     },
+     {
+      "value": "redirect",
+      "label": "Yalnız yönlendir (301)",
+      "explanation": "İçeriğin karşılığı başka bir sayfada var.",
+      "scenario": "Kaldırılan ürün / hizmetin yerine yenisi.",
+      "example": "Eski hizmet sayfası yeni hizmete.",
+      "ruleDetail": "İçeriğin yerini tutan bir sayfa varsa eski adres doğrudan oraya 301 / 308 ile yönlendirilir; karşılığı olmayan sayfa ilgisiz bir sayfaya ya da ana sayfaya yönlendirilmez."
+     },
+     {
+      "value": "noindex",
+      "label": "Sitede kalsın, dizine kapat (noindex)",
+      "explanation": "Kullanıcıya gerekli ama aramada değersiz.",
+      "scenario": "Arşiv, etiket, kampanya şartları.",
+      "example": "Eski kampanya koşulları sayfası.",
+      "ruleDetail": "Kullanıcılar için gerekli ama aramada değeri olmayan sayfa sitede kalır ve noindex ile dizin dışı tutulur; bu sayfa robots.txt ile engellenmez ve site haritasından çıkarılır."
+     },
+     {
+      "value": "remove",
+      "label": "Kaldır (404 / 410)",
+      "explanation": "Değersiz, karşılığı olmayan içerik.",
+      "scenario": "Trafiği, bağlantısı ve dönüşümü olmayan eski duyurular.",
+      "example": "Etkinliği geçmiş kısa duyuru.",
+      "ruleDetail": "Hiçbir ölçütte değeri olmayan ve karşılığı bulunmayan sayfa kaldırılır ve 404 ya da 410 döner; iç bağlantıları temizlenir, site haritasından çıkarılır."
+     },
+     {
+      "value": "keep",
+      "label": "Dokunma (korunan içerik)",
+      "explanation": "Ölçütlere takılsa da tutulacak sayfalar.",
+      "scenario": "Yasal, mevsimsel, marka sayfaları.",
+      "example": "KVKK aydınlatma metni.",
+      "ruleDetail": "Korunan içerik türlerindeki sayfalar eşiklerin altında kalsa da değiştirilmez."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_prune_cycle",
+      "map": {
+       "yearly": [
+        "update",
+        "merge",
+        "noindex",
+        "remove",
+        "keep"
+       ],
+       "half": [
+        "update",
+        "merge",
+        "noindex",
+        "remove",
+        "keep"
+       ],
+       "quarterly": [
+        "update",
+        "merge",
+        "noindex",
+        "remove",
+        "keep"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_prune_protect",
+    "label": "Korunan İçerik Türleri",
+    "en": "Protected Content Types",
+    "type": "multiselect",
+    "explanation": "Eşiklerin altında kalsa da budanmayacak içerik türleri.",
+    "scenario": "İçerik denetimi yapılacaksa.",
+    "example": "Yasal metinler, mevsimsel kampanya sayfaları, bağlantı alan sayfalar.",
+    "rule": "Budanmayacak içerik türleri: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/mevzuat-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "legal",
+      "label": "Yasal ve zorunlu metinler (önerilen)",
+      "explanation": "Aydınlatma, sözleşme, iade koşulları.",
+      "scenario": "Her sitede.",
+      "example": "KVKK aydınlatma metni.",
+      "ruleDetail": "Yasal ve zorunlu metinler budama kapsamı dışındadır."
+     },
+     {
+      "value": "seasonal",
+      "label": "Mevsimsel ve özel gün sayfaları (önerilen)",
+      "explanation": "Yalnız belli dönemde trafik alan sayfalar.",
+      "scenario": "Mevsimsel talep varsa.",
+      "example": "Sezon kampanyası sayfası.",
+      "ruleDetail": "Mevsimsel sayfalar son 12 ayın tamamına bakılarak değerlendirilir; dönem dışı düşük trafik yüzünden budanmaz."
+     },
+     {
+      "value": "linked",
+      "label": "Dış bağlantı alan sayfalar (önerilen)",
+      "explanation": "Referans veren alan adı olan sayfalar.",
+      "scenario": "Bağlantı kazanımı yapılıyorsa.",
+      "example": "Haberde kaynak gösterilen rapor.",
+      "ruleDetail": "Dış bağlantı alan sayfa kaldırılmaz; güncellenir ya da birleştirilip 301 ile yönlendirilir."
+     },
+     {
+      "value": "brand",
+      "label": "Kurumsal ve marka sayfaları",
+      "explanation": "Hakkımızda, iletişim, kariyer.",
+      "scenario": "Her sitede.",
+      "example": "Hakkımızda.",
+      "ruleDetail": "Kurumsal ve marka sayfaları budama kapsamı dışındadır."
+     },
+     {
+      "value": "docs",
+      "label": "Ürün belgeleri ve kullanım kılavuzları",
+      "explanation": "Mevcut müşterinin ihtiyaç duyduğu içerik.",
+      "scenario": "Ürün / hizmet desteği varsa.",
+      "example": "Kurulum rehberi.",
+      "ruleDetail": "Mevcut müşterilerin kullandığı belge ve kılavuzlar organik trafiği düşük olsa da korunur."
+     },
+     {
+      "value": "press",
+      "label": "Basın ve haber arşivi",
+      "explanation": "Şirket tarihçesi ve basın kayıtları.",
+      "scenario": "Basın bülteni yayımlanıyorsa.",
+      "example": "2024 yatırım duyurusu.",
+      "ruleDetail": "Basın ve haber arşivi korunur; gerekiyorsa noindex ile dizin dışı tutulur."
+     },
+     {
+      "value": "converting",
+      "label": "Dönüşüm getiren sayfalar",
+      "explanation": "Organik trafiği düşük ama satış / lead getiren.",
+      "scenario": "Reklam açılış sayfaları, kampanya sayfaları.",
+      "example": "Reklam açılış sayfası.",
+      "ruleDetail": "Herhangi bir kanaldan dönüşüm getiren sayfa budanmaz."
+     }
+    ]
+   },
+   {
+    "id": "vp_prune_rules",
+    "label": "Budama Kuralları",
+    "en": "Pruning Rules",
+    "type": "multiselect",
+    "explanation": "Budamanın güvenli yapılması için kurallar. Budama kullanıcı ve içerik kalitesi için yapılır; Google, yalnız siteyi taze göstermek için eski içerik kaldırmanın sıralamaya yardım etmeyeceğini yazar.",
+    "scenario": "İçerik denetimi yapılacaksa.",
+    "example": "Karar listesi onaydan geçer, aşamalı uygulanır, 3 ay sonra etkisi ölçülür.",
+    "rule": "İçerik budamada: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "approval",
+      "label": "Karar listesi onaydan geçer (önerilen)",
+      "explanation": "Uygulamadan önce kontrol.",
+      "scenario": "Her denetimde.",
+      "example": "İçerik sorumlusu listeyi onaylar.",
+      "ruleDetail": "Claude'un önerdiği karar listesi (sayfa, ölçütler, karar, hedef adres, gerekçe) uygulanmadan önce içerik sorumlusunun onayından geçer."
+     },
+     {
+      "value": "no_chain",
+      "label": "Yönlendirme zinciri yok, iç bağlantılar güncellenir (önerilen)",
+      "explanation": "Eski adres doğrudan son adrese.",
+      "scenario": "Birleştirme ve yönlendirmede.",
+      "example": "A → C (A → B → C değil).",
+      "ruleDetail": "Yönlendirmeler doğrudan son adrese gider (zincir yok; Google en çok 10 adım izler); sitedeki iç bağlantılar ve menüler yeni adrese güncellenir."
+     },
+     {
+      "value": "no_home",
+      "label": "İlgisiz sayfaya ya da ana sayfaya toplu yönlendirme yok (önerilen)",
+      "explanation": "Yönlendirme yalnız karşılığı olan sayfaya.",
+      "scenario": "Kaldırma ve yönlendirmede.",
+      "example": "Karşılığı yoksa 404 / 410.",
+      "ruleDetail": "Yönlendirme yalnız içeriğin gerçek karşılığına yapılır; karşılığı olmayan sayfa ana sayfaya ya da ilgisiz bir sayfaya yönlendirilmez, 404 / 410 döner."
+     },
+     {
+      "value": "sitemap",
+      "label": "Site haritası ve iç arama güncellenir",
+      "explanation": "Kaldırılan ve noindex sayfalar haritadan çıkar.",
+      "scenario": "Her denetimde.",
+      "example": "Site haritasında yalnız 200 dönen sayfalar.",
+      "ruleDetail": "Kaldırılan, yönlendirilen ve noindex yapılan sayfalar site haritasından ve iç arama dizininden çıkarılır."
+     },
+     {
+      "value": "staged",
+      "label": "Aşamalı uygulama",
+      "explanation": "Toplu silme yerine gruplar hâlinde.",
+      "scenario": "Çok sayfalı arşivlerde.",
+      "example": "Ayda en çok 50 sayfa.",
+      "ruleDetail": "Kararlar gruplar hâlinde uygulanır; her grubun etkisi görülmeden sonraki gruba geçilmez."
+     },
+     {
+      "value": "backup",
+      "label": "Yedek ve geri alma kaydı",
+      "explanation": "Silinen içerik geri getirilebilir.",
+      "scenario": "Kaldırma ve birleştirmede.",
+      "example": "Eski metin arşivde saklanır.",
+      "ruleDetail": "Kaldırılan ve birleştirilen sayfaların metni ve adresi arşivlenir; yönlendirme haritası (eski adres → yeni adres, tarih, karar) saklanır."
+     },
+     {
+      "value": "measure",
+      "label": "Etki 3 ay sonra ölçülür (önerilen)",
+      "explanation": "Önce / sonra karşılaştırma.",
+      "scenario": "Her denetimde.",
+      "example": "Birleştirilen rehberin tıklaması.",
+      "ruleDetail": "Budamadan 3 ay sonra birleştirilen ve güncellenen sayfaların ve sitenin organik tıklama ve dönüşümü önceki dönemle karşılaştırılır; olumsuz etki varsa karar geri alınır."
+     },
+     {
+      "value": "no_fresh",
+      "label": "Taze görünmek için silme ve tarih değiştirme yok",
+      "explanation": "Google'ın yararlı içerik ilkesi.",
+      "scenario": "Her denetimde.",
+      "example": "Yalnız tarih güncellemesi yapılmaz.",
+      "ruleDetail": "İçerik yalnız siteyi taze göstermek için toplu olarak kaldırılmaz; esaslı değişiklik yapılmadan güncelleme tarihi değiştirilmez."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_prune_actions",
+      "map": {
+       "merge": [
+        "no_chain",
+        "backup"
+       ],
+       "redirect": [
+        "no_chain",
+        "no_home"
+       ],
+       "remove": [
+        "no_home",
+        "sitemap",
+        "backup"
+       ],
+       "noindex": [
+        "sitemap"
+       ],
+       "update": [
+        "no_fresh"
+       ]
+      }
+     },
+     {
+      "field": "vp_prune_cycle",
+      "map": {
+       "yearly": [
+        "approval",
+        "measure"
+       ],
+       "half": [
+        "approval",
+        "measure"
+       ],
+       "quarterly": [
+        "approval",
+        "measure"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "vp_customers": [
+   {
+    "id": "vp_cust_goals",
+    "label": "Mevcut Müşteri Hedefleri",
+    "en": "Existing Customer Goals",
+    "type": "matrix",
+    "explanation": "Başlangıç değeri ve yıl sonu hedefi. Veri CRM, e-ticaret ya da muhasebe sisteminden gelir; Search Console ya da GA4 bu göstergeleri vermez.",
+    "scenario": "Mevcut müşteri çalışmaları planlanıyorsa.",
+    "example": "Elde tutma %55 → %62, tekrar satın alma %28 → %35.",
+    "rule": "Mevcut müşteri hedefleri: {rows}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "customers"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "retention",
+      "label": "Yıllık elde tutma oranı (%)"
+     },
+     {
+      "id": "repeat",
+      "label": "Tekrar satın alma oranı (%)"
+     },
+     {
+      "id": "freq",
+      "label": "Müşteri başına yılda satın alma"
+     },
+     {
+      "id": "churn",
+      "label": "Aylık kayıp (churn) oranı (%) — abonelikte"
+     },
+     {
+      "id": "nps",
+      "label": "NPS"
+     }
+    ],
+    "rowHead": "Gösterge",
+    "cols": [
+     {
+      "id": "base",
+      "label": "Başlangıç",
+      "type": "number",
+      "decimals": 1
+     },
+     {
+      "id": "target",
+      "label": "Yıl sonu hedefi",
+      "type": "number",
+      "decimals": 1
+     }
+    ],
+    "mxNote": "Başlangıç bilinmiyorsa boş bırakın; Claude son 12 ayın müşteri verisinden (toplu ya da maskeli) hesaplar. Dönüşüm Değeri'ndeki yılda satın alma sayısı ve müşteri olarak kalma süresi bu hedeflerle tutarlı olmalı."
+   },
+   {
+    "id": "vp_cust_segments",
+    "label": "Müşteri Segmentleri",
+    "en": "Customer Segments",
+    "type": "multiselect",
+    "explanation": "Mevcut müşterilerin hangi ölçütlerle gruplanacağı.",
+    "scenario": "Mevcut müşteri çalışmaları planlanıyorsa.",
+    "example": "Yaşam döngüsü + son alım / sıklık / tutar.",
+    "rule": "Mevcut müşteri segmentleri: {labels}.",
+    "agents": [
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti",
+     "poz:pazarlama:product_solution_marketing/musteri-pazarlamasi-yoneticisi/musteri-referans-programlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "customers"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "lifecycle",
+      "label": "Yaşam döngüsü: yeni, aktif, riskli, kayıp (önerilen)",
+      "explanation": "Son alımdan geçen süreye göre.",
+      "scenario": "Her işte.",
+      "example": "90 gündür alım yapmayan “riskli”.",
+      "ruleDetail": "Müşteriler son satın alma ya da kullanımdan geçen süreye göre yeni, aktif, riskli ve kayıp olarak gruplanır; süreler ürünün doğal satın alma aralığına göre belirlenir."
+     },
+     {
+      "value": "rfm",
+      "label": "Son alım, sıklık ve tutar (RFM)",
+      "explanation": "Değere göre sıralama.",
+      "scenario": "Yeterli satış geçmişi varsa.",
+      "example": "En değerli %20.",
+      "ruleDetail": "Müşteriler son alım, satın alma sıklığı ve toplam tutara göre puanlanır; en değerli grup ayrıca izlenir."
+     },
+     {
+      "value": "product",
+      "label": "Satın aldığı ürün / hizmet",
+      "explanation": "Çapraz satış için.",
+      "scenario": "Birden çok ürün varsa.",
+      "example": "Ürün A alanlara ürün B.",
+      "ruleDetail": "Müşteriler aldıkları ürün / hizmete göre gruplanır; çapraz satış önerileri bu gruplara göre yapılır."
+     },
+     {
+      "value": "tier",
+      "label": "Değer katmanı / sadakat seviyesi",
+      "explanation": "Sadakat programı seviyeleri.",
+      "scenario": "Sadakat programı varsa.",
+      "example": "Gümüş, altın, platin.",
+      "ruleDetail": "Müşteriler sadakat programı seviyesine ya da yıllık harcamaya göre katmanlanır."
+     },
+     {
+      "value": "accounts",
+      "label": "Kurumsal hesaplar ve sözleşme dönemi",
+      "explanation": "B2B müşteriler.",
+      "scenario": "Sözleşmeli kurumsal müşteriler varsa.",
+      "example": "Sözleşmesi 90 gün içinde bitenler.",
+      "ruleDetail": "Kurumsal müşteriler sözleşme bitiş tarihine ve hesap büyüklüğüne göre gruplanır; yenileme çalışması bitişten önce başlar."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "business_model",
+      "map": {
+       "b2b": [
+        "lifecycle",
+        "accounts",
+        "product"
+       ],
+       "b2c": [
+        "lifecycle",
+        "rfm",
+        "product"
+       ],
+       "b2b2c": [
+        "lifecycle",
+        "rfm",
+        "accounts"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_cust_programs",
+    "label": "Mevcut Müşteri Programları",
+    "en": "Existing Customer Programs",
+    "type": "multiselect",
+    "explanation": "Yıl boyunca mevcut müşterilere yönelik çalışmalar. Tanıtım içerenler ticari ileti iznine tabidir; kullanım ve bilgilendirme iletileri ayrıdır.",
+    "scenario": "Mevcut müşteri çalışmaları planlanıyorsa.",
+    "example": "Hoş geldin serisi, yeniden satın alma hatırlatması, çapraz satış, kayıp müşteriyi geri kazanma.",
+    "rule": "Mevcut müşteri programları: {labels}.",
+    "agents": [
+     "poz:pazarlama:product_solution_marketing/musteri-pazarlamasi-yoneticisi/musteri-referans-programlari-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "customers"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "onboarding",
+      "label": "Hoş geldin ve ilk kullanım serisi (önerilen)",
+      "explanation": "Satın almadan sonra kullanım rehberi.",
+      "scenario": "Her işte.",
+      "example": "Kurulum rehberi, ipuçları.",
+      "ruleDetail": "Satın almadan sonra ürün / hizmetin kullanımına yönelik bir ileti serisi gönderilir; bu iletiler kullanım odaklıdır, tanıtım içerirse ticari ileti izni aranır."
+     },
+     {
+      "value": "repurchase",
+      "label": "Yeniden satın alma hatırlatması",
+      "explanation": "Tüketim süresine göre.",
+      "scenario": "Tekrar alınan ürünlerde.",
+      "example": "Ürün bitmeden 1 hafta önce hatırlatma.",
+      "ruleDetail": "Tekrar alınan ürünlerde tahmini bitiş zamanına göre hatırlatma gönderilir; teklif içeriyorsa ticari ileti izni aranır."
+     },
+     {
+      "value": "cross_sell",
+      "label": "Çapraz ve üst satış",
+      "explanation": "Tamamlayıcı ürün ya da üst paket.",
+      "scenario": "Birden çok ürün / paket varsa.",
+      "example": "Temel paketten profesyonel pakete.",
+      "ruleDetail": "Satın alınanı tamamlayan ürün ya da üst paket önerilir; öneri yalnız ticari ileti izni olan müşterilere iletiyle, diğerlerine site / panel içinde gösterilir."
+     },
+     {
+      "value": "renewal",
+      "label": "Yenileme ve abonelik bitiş hatırlatması",
+      "explanation": "Sözleşme / abonelik bitmeden önce.",
+      "scenario": "Abonelik ya da süreli sözleşme varsa.",
+      "example": "Bitişten 30 gün önce.",
+      "ruleDetail": "Abonelik ve sözleşme bitişinden önce yenileme hatırlatması gönderilir; yalnız bilgilendirme içeren hatırlatma tanıtım içermez."
+     },
+     {
+      "value": "winback",
+      "label": "Riskli ve kayıp müşteriyi geri kazanma",
+      "explanation": "Uzun süredir alım yapmayanlar.",
+      "scenario": "Kayıp oranı yüksekse.",
+      "example": "180 gündür alım yok → geri dönüş teklifi.",
+      "ruleDetail": "Riskli ve kayıp müşterilere geri kazanma teklifi yalnız ticari ileti izni varsa gönderilir; yanıt vermeyenler bir süre sonra listeden çıkarılır."
+     },
+     {
+      "value": "loyalty",
+      "label": "Sadakat / puan programı",
+      "explanation": "Puan, seviye, ayrıcalık.",
+      "scenario": "Tekrar satın alma sıksa.",
+      "example": "Her 100 TL'ye 5 puan.",
+      "ruleDetail": "Sadakat programının koşulları (puan kazanma ve kullanma, değeri, son kullanma süresi, programın değiştirilmesi ve sona ermesi) yazılı olarak yayımlanır."
+     },
+     {
+      "value": "vip",
+      "label": "En değerli müşteri ayrıcalıkları",
+      "explanation": "Öncelikli destek, erken erişim.",
+      "scenario": "Değer katmanı varsa.",
+      "example": "Yeni ürüne erken erişim.",
+      "ruleDetail": "En değerli müşteri grubuna öncelikli destek ve erken erişim gibi ayrıcalıklar tanınır."
+     },
+     {
+      "value": "feedback",
+      "label": "Memnuniyet anketi ve yorum isteme",
+      "explanation": "NPS, değerlendirme.",
+      "scenario": "Anket ya da yorum toplanıyorsa.",
+      "example": "Teslimattan 7 gün sonra anket.",
+      "ruleDetail": "Satın almadan sonra memnuniyet anketi gönderilir; yorum isteme karşılığında ödül verilmez ve olumlu yorum seçilerek istenmez."
+     },
+     {
+      "value": "content",
+      "label": "Müşteri içerikleri ve bülten",
+      "explanation": "Kullanım rehberi, ipuçları, yenilikler.",
+      "scenario": "Her işte.",
+      "example": "Aylık müşteri bülteni.",
+      "ruleDetail": "Mevcut müşterilere kullanım rehberi, ipucu ve yenilik içerikleri hazırlanır; bülten tanıtım içeriyorsa ticari ileti izni aranır."
+     },
+     {
+      "value": "community",
+      "label": "Müşteri topluluğu ve etkinlikleri",
+      "explanation": "Kullanıcı grubu, webinar.",
+      "scenario": "Kullanıcı topluluğu kurulabiliyorsa.",
+      "example": "Çeyreklik kullanıcı buluşması.",
+      "ruleDetail": "Müşteri topluluğu ve etkinlikleri yıllık takvime yerleştirilir (8.8 Etkinlikler)."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_cust_segments",
+      "map": {
+       "lifecycle": [
+        "onboarding",
+        "winback"
+       ],
+       "rfm": [
+        "vip"
+       ],
+       "product": [
+        "cross_sell"
+       ],
+       "tier": [
+        "loyalty",
+        "vip"
+       ],
+       "accounts": [
+        "renewal"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_cust_rules",
+    "label": "İleti ve İzin Kuralları",
+    "en": "Message & Consent Rules",
+    "type": "multiselect",
+    "explanation": "Mevcut müşterilere gönderilen iletilerde tanıtım ile bilgilendirme ayrımı, ret ve kişisel veri kuralları. Hukuki metin değildir; hukuk birimiyle teyit edilir.",
+    "scenario": "Mevcut müşteri çalışmaları planlanıyorsa.",
+    "example": "Tanıtım izinli, bilgilendirmede tanıtım yok, ret 3 iş günü içinde.",
+    "rule": "Mevcut müşteri iletilerinde: {labels}.",
+    "agents": [
+     "poz:pazarlama:product_solution_marketing/musteri-pazarlamasi-yoneticisi/musteri-referans-programlari-uzmani",
+     "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/mevzuat-uyum-uzmani",
+     "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "customers"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "promo_consent",
+      "label": "Tanıtım içeren ileti yalnız ticari ileti izniyle (önerilen)",
+      "explanation": "Çapraz satış, teklif, geri kazanma.",
+      "scenario": "Tanıtım içeren program varsa.",
+      "example": "İYS'de izni olmayan müşteriye teklif gönderilmez.",
+      "ruleDetail": "Tanıtım içeren iletiler (teklif, çapraz satış, geri kazanma, sadakat kampanyası) yalnız ticari elektronik ileti izni olan ve İYS'de reddetmemiş müşterilere gönderilir; tacir / esnaf alıcılarda önceden onay gerekmez ama ret hakkı geçerlidir."
+     },
+     {
+      "value": "info_no_promo",
+      "label": "Bilgilendirme iletilerinde tanıtım yok (önerilen)",
+      "explanation": "Sipariş, teslimat, abonelik, tahsilat.",
+      "scenario": "Her işte.",
+      "example": "Kargo bildirimine indirim eklenmez.",
+      "ruleDetail": "Abonelik, tahsilat, sipariş ve teslimat gibi bilgilendirme iletileri izin gerektirmez ama bunlarda ürün / hizmet tanıtımı yapılmaz (Yönetmelik m. 6/2)."
+     },
+     {
+      "value": "usage_ok",
+      "label": "Kullanım ve bakım iletileri kullanım odaklı",
+      "explanation": "Alınan ürünün değişiklik, kullanım ve bakımı.",
+      "scenario": "Hoş geldin ve rehber iletilerinde.",
+      "example": "Kurulum ipuçları.",
+      "ruleDetail": "Alınan mal / hizmetin değişiklik, kullanım ve bakımına yönelik iletiler (Yönetmelik m. 6/1) yalnız bu konuyla sınırlı tutulur; yeni ürün tanıtımı eklenmez."
+     },
+     {
+      "value": "optout",
+      "label": "Ret 3 iş günü içinde uygulanır (önerilen)",
+      "explanation": "Ret talebinin işlenmesi.",
+      "scenario": "Ticari ileti gönderiliyorsa.",
+      "example": "Ret → İYS'ye bildirim ve gönderim durur.",
+      "ruleDetail": "Ret talebinden sonra en geç 3 iş günü içinde ticari ileti gönderimi durdurulur ve ret İYS'ye bildirilir (Yönetmelik m. 10, m. 9/6)."
+     },
+     {
+      "value": "frequency",
+      "label": "Ortak frekans sınırı",
+      "explanation": "Bütün kanallarda toplam.",
+      "scenario": "Birden çok kanal varsa.",
+      "example": "Haftada en çok 2 tanıtım iletisi.",
+      "ruleDetail": "Bir müşteriye bütün kanallardan (e-posta, SMS, WhatsApp, bildirim) giden tanıtım iletilerinin toplamı ortak bir sınırla tutulur."
+     },
+     {
+      "value": "privacy",
+      "label": "Segmentlemede kişisel veri kuralları",
+      "explanation": "Aydınlatma, en az veri, özel nitelikli veri yok.",
+      "scenario": "Kişisel veriyle segmentleme yapılıyorsa.",
+      "example": "Sağlık verisiyle hedefleme yapılmaz.",
+      "ruleDetail": "Segmentleme ve kişiselleştirme aydınlatma metninde anlatılan amaçlarla sınırlı tutulur; özel nitelikli kişisel veri kullanılmaz; profilleme için açık rıza gerekip gerekmediği hukuk birimiyle teyit edilir."
+     },
+     {
+      "value": "loyalty_terms",
+      "label": "Sadakat ve ödül koşulları yazılı",
+      "explanation": "Puan, ödül ve çekiliş koşulları.",
+      "scenario": "Sadakat programı ya da ödüllü kampanya varsa.",
+      "example": "Puanlar 12 ay geçerli.",
+      "ruleDetail": "Sadakat programı ve ödüllü kampanyaların koşulları önceden yazılı yayımlanır; çekiliş ya da ikramiyeli kampanya yapılacaksa mevzuattaki izin şartı hukuk birimiyle teyit edilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_cust_programs",
+      "map": {
+       "cross_sell": [
+        "promo_consent"
+       ],
+       "winback": [
+        "promo_consent",
+        "optout"
+       ],
+       "repurchase": [
+        "promo_consent"
+       ],
+       "renewal": [
+        "info_no_promo"
+       ],
+       "onboarding": [
+        "usage_ok"
+       ],
+       "loyalty": [
+        "loyalty_terms",
+        "promo_consent"
+       ],
+       "content": [
+        "promo_consent"
+       ]
+      }
+     },
+     {
+      "field": "vp_channels",
+      "map": {
+       "customers": [
+        "promo_consent",
+        "info_no_promo",
+        "optout"
+       ]
+      }
      }
     ]
    }

@@ -295,3 +295,164 @@ function kcBtAll(k,on){if(!requireProject())return;let S=kcBtSel().map(s=>s[0]),
   g.off.length?`8.3 Blog'da eşlemede olmayan kategori ve tür bileşiminde yazılar var: ${g.off.join("; ")}.`:"",
   g.sale.length?`“Satış mesajı yok” türündeki kategoriye satış odaklı yazı türü atanmış: ${g.sale.join("; ")}.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_blog_types",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_blog_types",k:"Öneri",t,m}]:[]});
+/* Hizmet Odaklı Yazı Modülleri ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Hizmet odaklı yazı modülleri kararını
+   içerik kategorileriyle bağla"). Hizmet Odaklı Yazı Modülleri (mk_blog_service_modules, multiselect; yalnız Yazı Türleri ∋ service)
+   kararının altında "Kategorilere göre hizmet yazısı modülleri" tablosu (.kcMdBox, aynı çip sınıfları): satırlar — Kategorilere göre
+   yazı türleri eşlemesi (mk_cat_types) kullanılıyorsa yalnız "Hizmet tanıtım odaklı yazı" atanmış kategoriler, kullanılmıyorsa bütün
+   kategoriler; sütunlar kararda seçili modüller. Kayıt state.mk_cat_modules = {norm(kategori adı): [modül değerleri]} (Pazarlama
+   Kararları JSON'u). Eşleme varsa kurala "Kategorilere göre hizmet yazısı modülleri: Ad — Modül, Modül; …". Kategori düzenleyicisinde
+   .kcStat.kcMdStat. Öneri (GR_EXTRA, başlık "Hizmet yazısı modülü"): eşleme başlamış ama modülü atanmamış (hizmet yazısı olan)
+   kategori; seçili ama hiçbir kategoriye atanmamış modül; modül atanmış ama yazı türleri eşlemesinde hizmet türü olmayan kategori;
+   "Referanslar ve başarı hikâyeleri" modülü atanmış ama Ortak Bilgiler › Referanslar boş. Eşleme yoksa kural eki ve uyarı yok. */
+const KC_MDK="mk_cat_modules";
+function kcMdLinkOn(){let a=FI.mk_blog_service_modules,b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b))}
+function kcMdSel(){let v=state.mk_blog_service_modules;if(!Array.isArray(v))return [];let O=typeof opts==="function"?opts(FI.mk_blog_service_modules):FI.mk_blog_service_modules.options||[];return O.filter(o=>v.includes(o.value)).map(o=>[o.value,String(o.label).replace(/\s*\(önerilen\)\s*/i,"").trim()])}
+function kcMdMap(){let m=state[KC_MDK];return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}
+function kcMdOf(x){let S=kcMdSel().map(s=>s[0]),a=kcMdMap()[kcSrcKey(x)];return Array.isArray(a)?a.filter(v=>S.includes(v)):[]}
+function kcMdLab(v){let o=kcMdSel().find(s=>s[0]===v);return o?o[1]:v}
+function kcMdTypeOn(){return typeof kcBtUsed==="function"&&kcBtLinkOn()&&kcBtUsed()}
+function kcMdIsSvc(x){return kcMdTypeOn()?kcBtOf(x).includes("service"):true}
+function kcMdRows(){return kcCats().filter(kcMdIsSvc)}
+function kcMdUsed(){return kcCats().some(x=>kcMdOf(x).length)}
+function kcMdText(){return kcCats().map(x=>{let a=kcMdOf(x);return a.length?kcClean(x.name)+" — "+a.map(kcMdLab).join(", "):""}).filter(Boolean).join("; ")}
+function kcMdProofEmpty(){let f=FI.oc_proof,v=state.oc_proof;return !!f&&!(typeof v==="string"&&v.trim())&&!(typeof noneOn==="function"&&noneOn(f))}
+function kcMdGaps(){let z={noM:[],unused:[],stray:[],proof:[]};if(!kcMdLinkOn()||!kcMdUsed())return z;let R=kcMdRows(),S=kcMdSel(),C=kcCats(),used=new Set(C.flatMap(kcMdOf));
+ z.noM=R.filter(x=>!kcMdOf(x).length).map(x=>kcClean(x.name));z.unused=S.filter(s=>!used.has(s[0])).map(s=>s[1]);
+ if(kcMdTypeOn())z.stray=C.filter(x=>kcMdOf(x).length&&!kcMdIsSvc(x)).map(x=>kcClean(x.name));
+ if(kcMdProofEmpty())z.proof=C.filter(x=>kcMdOf(x).includes("cases")).map(x=>kcClean(x.name));return z}
+function kcMdBoxHtml(){if(!kcMdLinkOn())return "";let C=kcCats(),R=kcMdRows(),S=kcMdSel(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ if(!C.length||!S.length||!R.length)return `<div class="kcRel kcMdBox"><b>Kategorilere göre hizmet yazısı modülleri</b> <span>${!C.length?"İçerik Kategorileri girilince her kategorinin hizmet yazılarında hangi modüllerin kullanılacağını burada seçebilirsiniz.":!S.length?"Yukarıdan en az bir modül seçin; sonra modülleri kategorilere atayın.":"Yazı Türleri'ndeki kategori eşlemesinde hiçbir kategoriye “Hizmet tanıtım odaklı yazı” atanmamış."}</span>${!C.length?go:kcGo("mk_blog_types","Yazı Türleri kararına git →")}</div>`;
+ let g=kcMdGaps(),warn=g.noM.length||g.unused.length||g.stray.length||g.proof.length,
+  rows=R.map(x=>{let a=kcMdOf(x),k=kcSrcKey(x),kq=E(JSON.stringify(k)),nm=kcClean(x.name);
+   return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} hizmet yazısı modülleri"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
+    S.map(([v,l])=>`<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("md|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcMdToggle(${kq},${E(JSON.stringify(v))})">${E(l)}</button>`).join("")+
+    `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("md|"+k+"|*")}" data-v26="view" onclick="kcMdAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("md|"+k+"|-")}" data-v26="view" onclick="kcMdAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
+ let lead=kcMdTypeOn()?"Satırlar, Yazı Türleri'nde “Hizmet tanıtım odaklı yazı” atanan kategorilerdir. ":"",
+  note=!kcMdUsed()?lead+"Her kategorinin hizmet yazılarında hangi modüllerin kullanılacağını seçin (isteğe bağlı)."
+  :lead+([g.noM.length?`Modülü atanmamış kategori: ${E(g.noM.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış modül: ${E(g.unused.join(", "))}.`:"",g.stray.length?`Hizmet yazısı türü olmadığı hâlde modül atanmış: ${E(g.stray.join(", "))}.`:"",g.proof.length?`Referans modülü seçili ama Ortak Bilgiler › Referanslar boş.`:""].filter(Boolean).join(" ")||"Bütün kategorilere modül atandı.");
+ return `<div class="kcRel kcMdBox${warn?" kcRel-warn":""}"><b>Kategorilere göre hizmet yazısı modülleri</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
+function kcMdStatHtml(){if(!kcMdLinkOn()||!kcCats().length)return "";let S=kcMdSel();if(!S.length&&!kcMdUsed())return "";let R=kcMdRows(),n=R.filter(x=>kcMdOf(x).length).length,g=kcMdGaps(),go=kcGo("mk_blog_service_modules","Hizmet Odaklı Yazı Modülleri kararına git →");
+ let m=!S.length?"Hizmet Odaklı Yazı Modülleri'nde modül seçilmedi.":!kcMdUsed()?`${S.length} modül seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`modül atanan kategori: ${n} / ${R.length}.`+(g.noM.length?` Modülü olmayan: ${E(g.noM.join(", "))}.`:"");
+ let w=g.noM.length||g.unused.length||g.stray.length||g.proof.length;return `<div class="kcStat kcMdStat kcStat-${kcMdUsed()&&w?"warn":kcMdUsed()?"ok":"none"}" aria-live="polite"><span>Hizmet yazısı modülleri: ${m}</span>${go}</div>`}
+function kcMdWrite(k,a){let ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null;let m=Object.assign({},kcMdMap());if(a.length)m[k]=a;else delete m[k];if(Object.keys(m).length)state[KC_MDK]=m;else delete state[KC_MDK];save();renderRules();renderProgress();kcSync();
+ try{if(!fk)return;let L=[...document.querySelectorAll(".kcMdBox [data-fk]")],t=L.find(x=>x.dataset.fk===fk)||L.find(x=>x.dataset.fk.startsWith(fk.split("|").slice(0,2).join("|")+"|"));if(t)t.focus()}catch(e){}}
+function kcMdToggle(k,v){if(!requireProject())return;let a=(kcMdMap()[k]||[]).slice(),i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);let S=kcMdSel().map(s=>s[0]);kcMdWrite(k,S.filter(x=>a.includes(x)).concat(a.filter(x=>!S.includes(x))))}
+function kcMdAll(k,on){if(!requireProject())return;let S=kcMdSel().map(s=>s[0]),keep=(kcMdMap()[k]||[]).filter(x=>!S.includes(x));kcMdWrite(k,on?S.concat(keep):keep)}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);
+  (root||document).querySelectorAll('.field[data-field-id="mk_blog_service_modules"]').forEach(el=>{let old=el.querySelector(".kcMdBox"),h=kcMdBoxHtml();if(!h){if(old)old.remove();return}
+   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){old.replaceWith(n);return}let o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcMdStat").forEach(x=>x.remove());let h=kcMdStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+   let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})};
+ const _ks=kcSync;kcSync=function(){_ks.apply(this,arguments);try{let f=FI.mk_blog_service_modules;if(f&&document.querySelector('.field[data-field-id="mk_blog_service_modules"] .rule'))kcRule(f)}catch(e){}};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_blog_service_modules")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_blog_service_modules")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_blog_service_modules"&&r&&kcMdLinkOn()){let t=kcMdText();if(t)r+=" Kategorilere göre hizmet yazısı modülleri: "+t+"."}return r}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcMdGaps(),t="Hizmet yazısı modülü",m=[g.noM.length?`Kategorilere göre hizmet yazısı modülleri eşlemesinde modülü atanmamış kategori var: ${g.noM.join(", ")}.`:"",
+  g.unused.length?`Hizmet Odaklı Yazı Modülleri'nde seçili ama hiçbir kategoriye atanmamış modül var: ${g.unused.join(", ")}.`:"",
+  g.stray.length?`Yazı Türleri eşlemesinde “Hizmet tanıtım odaklı yazı” atanmamış kategoriye modül atanmış: ${g.stray.join(", ")}.`:"",
+  g.proof.length?`“Referanslar ve başarı hikâyeleri” modülü ${g.proof.join(", ")} kategorisine atanmış ama Ortak Bilgiler › Referanslar boş.`:""].filter(Boolean).join(" ");
+ return m?[{id:"mk_blog_service_modules",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_blog_service_modules",k:"Öneri",t,m}]:[]});
+/* Huni Modeli ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Huni modeli kararını içerik kategorileriyle bağla").
+   Huni Modeli (mk_funnel, select; "Huni etiketi yok" dışında) kararının altında "Kategorilere göre huni aşamaları" tablosu (.kcFnBox,
+   aynı çip sınıfları): satırlar kategoriler, sütunlar modelin aşamaları (BL.hunis(): F / D / K, sadakatli modelde S; AIDA ve TOFU da
+   F / D / K anahtarlarıyla); çipte 8.3 Blog + 8.4 Sosyal Paylaşımlar'da o kategori ve aşamadaki kayıt sayısı. Kayıt
+   state.mk_cat_funnel = {norm(kategori adı): [aşama anahtarları]} (Pazarlama Kararları JSON'u; model değişince yalnız modelin aşamaları
+   okunur, kayıt silinmez). Eşleme varsa kurala "Kategorilere göre huni aşamaları: Ad — Farkındalık, Değerlendirme; …"; kategori
+   düzenleyicisinde .kcStat.kcFnStat. Öneri (GR_EXTRA, başlık "Huni aşaması"): eşleme başlamış ama aşaması atanmamış kategori; hiçbir
+   kategoriye atanmamış aşama (o aşamada içerik üretilmez); 8.3 / 8.4'te eşlemede olmayan kategori + aşama bileşimindeki kayıtlar;
+   "Satış mesajı yok" kategorisinde Karar (K) aşaması. Eşleme yoksa kural eki ve uyarı yok. */
+const KC_FNK="mk_cat_funnel";
+function kcFnStages(){let v=state.mk_funnel;if(!v||v==="none"||!window.BL||typeof window.BL.hunis!=="function")return [];let h=window.BL.hunis()||[];return h.map(([k,l])=>[k,String(l).replace(/^[A-Z]\s*—\s*/,"").trim()])}
+function kcFnLinkOn(){let a=FI.mk_funnel,b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b)&&kcFnStages().length)}
+function kcFnMap(){let m=state[KC_FNK];return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}
+function kcFnOf(x){let S=kcFnStages().map(s=>s[0]),a=kcFnMap()[kcSrcKey(x)];return Array.isArray(a)?a.filter(v=>S.includes(v)):[]}
+function kcFnLab(v){let o=kcFnStages().find(s=>s[0]===v);return o?o[1]:v}
+function kcFnUsed(){return kcCats().some(x=>kcFnOf(x).length)}
+function kcFnCount(x,st){let k=kcBtKey(x);if(!k)return 0;let c=id=>{let v=state[id];return v&&typeof v==="object"&&!Array.isArray(v)?Object.values(v).filter(r=>r&&r.kategori===k&&r.huni===st).length:0};return c("ip_blogs")+c("ip_posts")}
+function kcFnText(){return kcCats().map(x=>{let a=kcFnOf(x);return a.length?kcClean(x.name)+" — "+a.map(kcFnLab).join(", "):""}).filter(Boolean).join("; ")}
+function kcFnGaps(){let z={noS:[],unused:[],off:[],sale:[]};if(!kcFnLinkOn()||!kcFnUsed())return z;let C=kcCats(),S=kcFnStages(),used=new Set(C.flatMap(kcFnOf));
+ z.noS=C.filter(x=>!kcFnOf(x).length).map(x=>kcClean(x.name));z.unused=S.filter(s=>!used.has(s[0])).map(s=>s[1]);
+ C.forEach(x=>{let a=kcFnOf(x);S.forEach(([v,l])=>{let n=kcFnCount(x,v);if(n&&!a.includes(v))z.off.push(`${kcClean(x.name)} › ${l} (${n})`)});if(kcIsNoSale(x)&&a.includes("K"))z.sale.push(kcClean(x.name))});return z}
+function kcFnBoxHtml(){if(!kcFnLinkOn())return "";let C=kcCats(),S=kcFnStages(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ if(!C.length)return `<div class="kcRel kcFnBox"><b>Kategorilere göre huni aşamaları</b> <span>İçerik Kategorileri girilince her kategorinin hangi huni aşamalarına hizmet ettiğini burada seçebilirsiniz.</span>${go}</div>`;
+ let g=kcFnGaps(),warn=g.noS.length||g.unused.length||g.off.length||g.sale.length,
+  rows=C.map(x=>{let a=kcFnOf(x),k=kcSrcKey(x),kq=E(JSON.stringify(k)),nm=kcClean(x.name);
+   return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} huni aşamaları"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
+    S.map(([v,l])=>{let n=kcFnCount(x,v);return `<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("fn|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcFnToggle(${kq},${E(JSON.stringify(v))})">${E(l)}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+
+    `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("fn|"+k+"|*")}" data-v26="view" onclick="kcFnAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("fn|"+k+"|-")}" data-v26="view" onclick="kcFnAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
+ let note=!kcFnUsed()?"Her kategorinin hangi huni aşamalarına hizmet ettiğini seçin (isteğe bağlı). Çipteki sayı 8.3 Blog ve 8.4 Sosyal Paylaşımlar'daki kayıtlardır."
+  :[g.noS.length?`Aşaması atanmamış kategori: ${E(g.noS.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış aşama: ${E(g.unused.join(", "))} — bu aşamada içerik üretilmeyecek.`:"",g.off.length?`8.3 / 8.4'te eşlemede olmayan kayıtlar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde Karar aşaması: ${E(g.sale.join(", "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere aşama atandı; her aşamada en az bir kategori var.";
+ return `<div class="kcRel kcFnBox${warn?" kcRel-warn":""}"><b>Kategorilere göre huni aşamaları</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
+function kcFnStatHtml(){if(!kcFnLinkOn()||!kcCats().length)return "";let C=kcCats(),n=C.filter(x=>kcFnOf(x).length).length,g=kcFnGaps(),go=kcGo("mk_funnel","Huni Modeli kararına git →");
+ let m=!kcFnUsed()?"kategorilere henüz huni aşaması atanmadı (isteğe bağlı).":`huni aşaması atanan kategori: ${n} / ${C.length}.`+(g.unused.length?` Kategorisi olmayan aşama: ${E(g.unused.join(", "))}.`:"");
+ let w=g.noS.length||g.unused.length||g.off.length||g.sale.length;return `<div class="kcStat kcFnStat kcStat-${kcFnUsed()&&w?"warn":kcFnUsed()?"ok":"none"}" aria-live="polite"><span>Huni: ${m}</span>${go}</div>`}
+function kcFnWrite(k,a){let ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null;let m=Object.assign({},kcFnMap());if(a.length)m[k]=a;else delete m[k];if(Object.keys(m).length)state[KC_FNK]=m;else delete state[KC_FNK];save();renderRules();renderProgress();kcSync();
+ try{if(!fk)return;let L=[...document.querySelectorAll(".kcFnBox [data-fk]")],t=L.find(x=>x.dataset.fk===fk)||L.find(x=>x.dataset.fk.startsWith(fk.split("|").slice(0,2).join("|")+"|"));if(t)t.focus()}catch(e){}}
+function kcFnToggle(k,v){if(!requireProject())return;let a=(kcFnMap()[k]||[]).slice(),i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);let S=kcFnStages().map(s=>s[0]);kcFnWrite(k,S.filter(x=>a.includes(x)).concat(a.filter(x=>!S.includes(x))))}
+function kcFnAll(k,on){if(!requireProject())return;let S=kcFnStages().map(s=>s[0]),keep=(kcFnMap()[k]||[]).filter(x=>!S.includes(x));kcFnWrite(k,on?S.concat(keep):keep)}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);
+  (root||document).querySelectorAll('.field[data-field-id="mk_funnel"]').forEach(el=>{let old=el.querySelector(".kcFnBox"),h=kcFnBoxHtml();if(!h){if(old)old.remove();return}
+   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){old.replaceWith(n);return}let o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcFnStat").forEach(x=>x.remove());let h=kcFnStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+   let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})};
+ const _ks=kcSync;kcSync=function(){_ks.apply(this,arguments);try{let f=FI.mk_funnel;if(f&&document.querySelector('.field[data-field-id="mk_funnel"] .rule'))kcRule(f)}catch(e){}};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_funnel")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_funnel")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_funnel"&&r&&kcFnLinkOn()){let t=kcFnText();if(t)r+=" Kategorilere göre huni aşamaları: "+t+"."}return r}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcFnGaps(),t="Huni aşaması",m=[g.noS.length?`Kategorilere göre huni aşamaları eşlemesinde aşaması atanmamış kategori var: ${g.noS.join(", ")}.`:"",
+  g.unused.length?`Huni modelindeki şu aşamalara hiçbir kategori atanmamış; bu aşamada içerik üretilmeyecek: ${g.unused.join(", ")}.`:"",
+  g.off.length?`8.3 Blog / 8.4 Sosyal Paylaşımlar'da eşlemede olmayan kategori ve aşama bileşiminde kayıtlar var: ${g.off.join("; ")}.`:"",
+  g.sale.length?`“Satış mesajı yok” türündeki kategoriye Karar aşaması atanmış: ${g.sale.join(", ")} — Karar aşaması genellikle teklif ve CTA içerir.`:""].filter(Boolean).join(" ");
+ return m?[{id:"mk_funnel",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_funnel",k:"Öneri",t,m}]:[]});
+/* Yayın Sıklığı ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Yayın sıklığı kararını içerik kategorileriyle bağla").
+   Blog Yayın Sıklığı (mk_blog_cadence; "Blog yok" dışında) ve Sosyal Medya Yayın Sıklığı (mk_social_cadence) kararlarının altında
+   "Kategorilere göre blog / paylaşım payı" tablosu (.kcShBox): her kategori bir satır, yüzde kutusu (0–100), plan döneminde beklenen
+   içerik sayısı (haftalık sayı × dönem haftası × pay; haftalık sayılar 13. menünün iş yükü hesabıyla aynı — KC_WK), 8.3 Blog / 8.4
+   Sosyal Paylaşımlar'da o kategoride girilmiş kayıt sayısı; altta toplam ve "Eşit dağıt". Yazarken kutu yeniden çizilmez (odak
+   kalır), satır hesapları ve toplam yerinde güncellenir. Kayıt state.mk_cat_share = {norm(kategori adı): {b: %, s: %}} (Pazarlama
+   Kararları JSON'u; boşalınca silinir). Pay girilmişse kurala "Kategorilere göre blog payı: Ad %40 (dönemde ≈ 10 yazı), …".
+   Kategori düzenleyicisinde .kcStat.kcShStat. Öneri (GR_EXTRA, başlık "Yayın payı"): pay girilmiş ve toplam %100 değil. */
+const KC_SHK="mk_cat_share",KC_WK={b:{w2_3:2.5,w1:1,m2:24/52,m1:12/52},s:{w1_2:1.5,w3_4:3.5,w5:5,daily:7}},
+ KC_CH={b:{f:"mk_blog_cadence",ad:"blog",bir:"yazı",rec:"ip_blogs",men:"8.3 Blog"},s:{f:"mk_social_cadence",ad:"paylaşım",bir:"paylaşım",rec:"ip_posts",men:"8.4 Sosyal Paylaşımlar"}};
+function kcShOn(c){let k=KC_CH[c],a=FI[k.f],b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b)&&KC_WK[c][state[k.f]])}
+function kcShMap(){let m=state[KC_SHK];return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}
+function kcShOf(x,c){let o=kcShMap()[kcSrcKey(x)],v=o&&o[c];return typeof v==="number"&&isFinite(v)?v:null}
+function kcShUsed(c){return kcShOn(c)&&kcCats().some(x=>kcShOf(x,c)!=null)}
+function kcShSum(c){return kcCats().reduce((a,x)=>a+(kcShOf(x,c)||0),0)}
+function kcShWeeks(){let P=window.BL&&typeof window.BL.period==="function"?window.BL.period():null;if(!P)return null;let d=(new Date(P[1])-new Date(P[0]))/864e5+1;return d>0?d/7:null}
+function kcShExp(x,c){let w=kcShWeeks(),p=kcShOf(x,c);if(w==null||p==null)return null;return Math.round(KC_WK[c][state[KC_CH[c].f]]*w*p/100)}
+function kcShRec(x,c){let k=kcBtKey(x),v=state[KC_CH[c].rec];if(!k||!v||typeof v!=="object"||Array.isArray(v))return 0;return Object.values(v).filter(r=>r&&r.kategori===k).length}
+function kcShFmt(n){return String(Math.round(n*10)/10).replace(".",",")}
+function kcShText(c){let L=kcCats().filter(x=>kcShOf(x,c)!=null);if(!L.length)return "";let k=KC_CH[c];return L.map(x=>{let e=kcShExp(x,c);return kcClean(x.name)+" %"+kcShFmt(kcShOf(x,c))+(e!=null?` (dönemde ≈ ${e} ${k.bir})`:"")}).join(", ")}
+function kcShCells(x,c){let e=kcShExp(x,c),n=kcShRec(x,c),k=KC_CH[c];return (e!=null?`dönemde ≈ <b>${e}</b> ${k.bir}`:kcShOf(x,c)!=null?`<span class="kcShMuted">dönem girilmedi</span>`:"")+(n?` · ${k.men.split(" ")[0]}'te ${n}`:"")}
+function kcShFoot(c){let s=kcShSum(c),u=kcShUsed(c);return u?`Toplam <b>%${kcShFmt(s)}</b>${Math.abs(s-100)>0.05?` — %100 olmalı (${s<100?"%"+kcShFmt(100-s)+" eksik":"%"+kcShFmt(s-100)+" fazla"})`:" ✓"}`:"Pay girilmedi (isteğe bağlı)."}
+function kcShBoxHtml(c){if(!kcShOn(c))return "";let C=kcCats(),k=KC_CH[c],go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ if(!C.length)return `<div class="kcRel kcShBox" data-ch="${c}"><b>Kategorilere göre ${k.ad} payı</b> <span>İçerik Kategorileri girilince her kategorinin ${k.ad} içindeki payını burada yazabilirsiniz.</span>${go}</div>`;
+ let w=kcShWeeks(),wk=KC_WK[c][state[k.f]],s=kcShSum(c),bad=kcShUsed(c)&&Math.abs(s-100)>0.05,
+  rows=C.map(x=>{let kk=kcSrcKey(x),p=kcShOf(x,c),nm=kcClean(x.name);return `<div class="kcShRow" data-k="${E(kk)}"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><label class="kcShIn"><input class="control" type="number" inputmode="decimal" min="0" max="100" step="5" value="${p==null?"":p}" aria-label="${E(nm)} ${k.ad} payı (%)" data-v26="view" oninput="kcShInput('${c}',this)"><span aria-hidden="true">%</span></label><span class="kcShCalc" aria-live="polite">${kcShCells(x,c)}</span></div>`}).join("");
+ return `<div class="kcRel kcShBox${bad?" kcRel-warn":""}" data-ch="${c}"><b>Kategorilere göre ${k.ad} payı</b> <span>Her kategorinin ${k.ad} içindeki yüzde payı (isteğe bağlı). ${w!=null?`Plan dönemi ${kcShFmt(w)} hafta; bu sıklıkta haftada ≈ ${kcShFmt(wk)} ${k.bir}.`:"8. İçerik Planlama › Plan & Dönem'de başlangıç tarihi girilince beklenen sayılar hesaplanır."}</span>${go}<div class="kcSrcList">${rows}</div><div class="kcShFoot"><span class="kcShTot">${kcShFoot(c)}</span><button type="button" class="linkBtn" data-v26="view" onclick="kcShEven('${c}')">Eşit dağıt</button>${kcShUsed(c)?`<button type="button" class="linkBtn" data-v26="view" onclick="kcShClear('${c}')">Payları temizle</button>`:""}</div></div>`}
+function kcShStatHtml(){if(!kcCats().length)return "";let P=["b","s"].filter(c=>kcShOn(c));if(!P.length||!P.some(kcShUsed))return "";
+ let parts=P.map(c=>kcShUsed(c)?`${KC_CH[c].ad} %${kcShFmt(kcShSum(c))}`:`${KC_CH[c].ad} payı girilmedi`),bad=P.some(c=>kcShUsed(c)&&Math.abs(kcShSum(c)-100)>0.05);
+ return `<div class="kcStat kcShStat kcStat-${bad?"warn":"ok"}" aria-live="polite"><span>Yayın payı: ${parts.join(" · ")}${bad?" — toplam %100 olmalı":""}.</span>${kcGo(P[0]==="b"?"mk_blog_cadence":"mk_social_cadence","Yayın Sıklığı kararına git →")}</div>`}
+function kcShStore(k,c,v){let m=Object.assign({},kcShMap()),o=Object.assign({},m[k]||{});if(v==null)delete o[c];else o[c]=v;if(Object.keys(o).length)m[k]=o;else delete m[k];if(Object.keys(m).length)state[KC_SHK]=m;else delete state[KC_SHK]}
+function kcShAfter(c){save();renderRules();renderProgress();try{let f=FI[KC_CH[c].f];if(f&&document.querySelector('.field[data-field-id="'+f.id+'"] .rule'))kcRule(f);
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcShStat").forEach(x=>x.remove());let h=kcShStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})}catch(e){}}
+function kcShInput(c,el){if(!requireProject()){refreshField(KC_CH[c].f);return}let row=el.closest(".kcShRow"),k=row.dataset.k,raw=String(el.value).replace(",",".").trim(),v=raw===""?null:Number(raw);
+ if(v!=null&&!(isFinite(v)&&v>=0&&v<=100)){el.setAttribute("aria-invalid","true");return}el.removeAttribute("aria-invalid");kcShStore(k,c,v);
+ let box=el.closest(".kcShBox"),x=kcCats().find(y=>kcSrcKey(y)===k);if(x)row.querySelector(".kcShCalc").innerHTML=kcShCells(x,c);
+ let s=kcShSum(c),bad=kcShUsed(c)&&Math.abs(s-100)>0.05;box.querySelector(".kcShTot").innerHTML=kcShFoot(c);box.classList.toggle("kcRel-warn",bad);kcShAfter(c)}
+function kcShEven(c){if(!requireProject())return;let C=kcCats();if(!C.length)return;let base=Math.floor(1000/C.length)/10,rest=Math.round((100-base*C.length)*10)/10;
+ C.forEach((x,i)=>kcShStore(kcSrcKey(x),c,i===0?Math.round((base+rest)*10)/10:base));kcShAfter(c);kcSync()}
+function kcShClear(c){if(!requireProject())return;kcCats().forEach(x=>kcShStore(kcSrcKey(x),c,null));kcShAfter(c);kcSync()}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);
+  ["b","s"].forEach(c=>(root||document).querySelectorAll('.field[data-field-id="'+KC_CH[c].f+'"]').forEach(el=>{let old=el.querySelector(".kcShBox"),h=kcShBoxHtml(c);if(!h){if(old)old.remove();return}
+   if(old&&old.contains(document.activeElement))return;let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){old.replaceWith(n);return}let o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)}));
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcShStat").forEach(x=>x.remove());let h=kcShStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+   let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})};
+ const _ks=kcSync;kcSync=function(){_ks.apply(this,arguments);try{["mk_blog_cadence","mk_social_cadence"].forEach(id=>{let f=FI[id];if(f&&document.querySelector('.field[data-field-id="'+id+'"] .rule'))kcRule(f)})}catch(e){}};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_blog_cadence"||id==="mk_social_cadence")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_blog_cadence"||id==="mk_social_cadence")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);let c=f&&f.id==="mk_blog_cadence"?"b":f&&f.id==="mk_social_cadence"?"s":null;if(c&&r&&kcShOn(c)){let t=kcShText(c);if(t)r+=` Kategorilere göre ${KC_CH[c].ad} payı: ${t}.`}return r}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let o=[];["b","s"].forEach(c=>{if(!kcShUsed(c))return;let s=kcShSum(c);if(Math.abs(s-100)<=0.05)return;let k=KC_CH[c],t="Yayın payı",
+  m=`Kategorilere göre ${k.ad} paylarının toplamı %${kcShFmt(s)}; %100 olmalı (${s<100?"%"+kcShFmt(100-s)+" eksik":"%"+kcShFmt(s-100)+" fazla"}).`;
+  o.push({id:k.f,flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:k.f,k:"Öneri",t,m})});return o});
