@@ -1,4 +1,4 @@
-/* 10. Rakipler menü alanı — arayüz bağlantıları (2026-12-08). Menü alanı "rivals" (AREA), şerit düğmesi MODS'tan (data-mod="rivals",
+/* 9. Rakipler menü alanı — arayüz bağlantıları (2026-12-08). Menü alanı "rivals" (AREA), şerit düğmesi MODS'tan (data-mod="rivals",
    numara MT_NUM.rivals = 10), ≤ 900 px çekmecede #sideRivalsBtn → goArea("rivals") (#sideCreativeBtn'den sonra).
    - Pazarlama promptuna RAKİP ANALİZİ VE TAKİBİ eklenir (rakip kuralları önceden pazarlama kurallarındaydı).
    - Ortak Bilgiler kartı: refs'teki Rakipler menüsü alanları (Rakip Listesi) ayrı kartta "Rakipler menüsünden gelen veriler".

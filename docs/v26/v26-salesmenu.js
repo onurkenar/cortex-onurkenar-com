@@ -1,4 +1,4 @@
-/* 11. Satış İstihbaratı menü alanı — arayüz bağlantıları (2026-12-10). Menü alanı "sales" (AREA), şerit düğmesi MODS'tan
+/* 10. Satış İstihbaratı menü alanı — arayüz bağlantıları (2026-12-10). Menü alanı "sales" (AREA), şerit düğmesi MODS'tan
    (data-mod="sales", numara MT_NUM.sales = 11), ≤ 900 px çekmecede #sideSalesBtn → goArea("sales") (#sideRivalsBtn'den sonra).
    - Pazarlama promptuna SATIŞ İSTİHBARATI VE DIŞA DÖNÜK SATIŞ eklenir.
    - Eski kayıt uyumu: Şirket Veri Tabanı ve B2B Dizin Profilleri Ortak Bilgiler'den taşındı (artık Pazarlama Kararları JSON'unda) —

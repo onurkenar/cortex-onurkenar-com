@@ -1,4 +1,4 @@
-/* 11. Satış İstihbaratı — kural ve prompt üreticileri (2026-12-10, kullanıcı isteği: "sol menüde yeni bir bölüm numarası ile Satış
+/* 10. Satış İstihbaratı — kural ve prompt üreticileri (2026-12-10, kullanıcı isteği: "sol menüde yeni bir bölüm numarası ile Satış
    İstihbaratı bölümü aç ve bunu birlikte geliştirelim"). Ana betikte, mkRuleGroups'tan önce durur. Bölümler DATA'da area:"marketing",
    sub:"sales" → AREA "sales" (docs/satis-istihbarati/satis.json → satis_ekle.py). Kaynak docs/v26/v26-salesmenu-core.js →
    docs/satis-istihbarati/arayuz_ekle.py */

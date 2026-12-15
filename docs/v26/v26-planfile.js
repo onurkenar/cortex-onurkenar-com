@@ -38,7 +38,7 @@ function fix(B){
  let ad=(B.marka&&B.marka.ad)||"",onek=(B.marka&&B.marka.onek)||"";
  // marka.konum ← Kısa Tanıtım
  let tg=String(state.oc_tagline||"").trim();if(tg&&ok("oc_tagline")&&B.marka)B.marka.konum=tg;
- // 8.1 Plan & Dönem (2026-11-15): dönem açıklaması, takvim notu, dönem süzgeci, ek web siteleri
+ // 13.1 Plan & Dönem (2026-11-15): dönem açıklaması, takvim notu, dönem süzgeci, ek web siteleri
  let tx=id=>ok(id)?String(state[id]).trim():"";
  if(tx("ip_period_desc")&&B.donem)B.donem.aciklama=tx("ip_period_desc");
  if(tx("ip_cal_note"))B.takvimNotu=tx("ip_cal_note");

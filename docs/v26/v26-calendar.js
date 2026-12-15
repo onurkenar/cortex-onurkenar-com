@@ -1,11 +1,11 @@
-/* 8.5 Takvim — kayıtların takvim görünümü (2026-11-15). Kullanıcı kararları: liste + ay görünümü (kayda tıklayınca ilgili alt
+/* 13.5 Takvim — kayıtların takvim görünümü (2026-11-15). Kullanıcı kararları: liste + ay görünümü (kayda tıklayınca ilgili alt
    menüde kayıt açılır, tarih kayıt formunda değiştirilir), içerik blog yazıları + sosyal paylaşımlar + türetilen story'ler + özel
    günler, .ics dışa aktarımı. Bölüm ip_calendar kararsızdır; görünüm rehber sayfasında çizilir (guideHtml sarmalanır). Kayıt
-   tutmaz: blog (8.3, window.BL), paylaşım (8.4, window.SP), story (Story Kullanımı "her paylaşımın Story sürümü" iken her
+   tutmaz: blog (13.3, window.BL), paylaşım (13.4, window.SP), story (Story Kullanımı "her paylaşımın Story sürümü" iken her
    paylaşımın story'si — Story Saati'nde, aynı gün), özel gün (Özel Gün Takvimi açıkken plan dönemindeki günler). Görünüm,
    süzgeçler ve ay seçimi oturumluktur. .ics: görünen kayıtlar; saatli kayıt 30 dk (Türkiye saati UTC+3 → UTC), özel gün tüm gün;
-   CRLF + 75 bayt katlama. 8.8 Etkinlikler eklenince (window.ET.cal) etkinlik (başlangıç–bitiş saati) ve aktiviteleri (30 dk)
-   "Etkinlik" / "Etkinlik aktivitesi" olarak görünür; tıklayınca 8.8'de kayıt açılır. 8.12 Ölçüm'ün rapor günleri (window.OLC.cal) "Rapor" olarak görünür. 13. menü › Kampanya Takvimi (2026-12-14, window.VP.promoCal) başlangıç ve son gün "Kampanya", hazırlık başlangıcı "Kampanya hazırlığı" olarak görünür; .ics'te kampanya başlangıçtan bitişe tüm gün etkinliktir, tıklayınca 13. menüde kampanya takvimi açılır. Kaynak docs/v26/v26-calendar.{js,css} → docs/v26/takvim_ekle.py */
+   CRLF + 75 bayt katlama. 13.8 Etkinlikler eklenince (window.ET.cal) etkinlik (başlangıç–bitiş saati) ve aktiviteleri (30 dk)
+   "Etkinlik" / "Etkinlik aktivitesi" olarak görünür; tıklayınca 13.8'de kayıt açılır. 13.12 Ölçüm'ün rapor günleri (window.OLC.cal) "Rapor" olarak görünür. 12. menü › Kampanya Takvimi (2026-12-14, window.VP.promoCal) başlangıç ve son gün "Kampanya", hazırlık başlangıcı "Kampanya hazırlığı" olarak görünür; .ics'te kampanya başlangıçtan bitişe tüm gün etkinliktir, tıklayınca 12. menüde kampanya takvimi açılır. Kaynak docs/v26/v26-calendar.{js,css} → docs/v26/takvim_ekle.py */
 (function(){
 const SID="ip_calendar";
 if(!SI[SID]||!window.BL)return;
@@ -34,7 +34,7 @@ const vis=L=>L.filter(e=>CV.show[e.k]);
 function open(e){if(e.k==="blog"){BL.open(e.id);goToField("ip_blog","ip_blogs")}else if(e.k==="post"||(e.k==="story"&&!e.derived)){SP.open(e.id);goToField("ip_social","ip_posts")}else if(e.k==="story"){SP.open(e.id);goToField("ip_social","ip_posts")}else if(e.k==="evt"||e.k==="act"){window.ET.open(e.id);goToField("ip_events","ip_events_rec")}else if(e.k==="rep"){goToField("ip_measure","ip_ms_reports");return}else if(e.k==="promo"||e.k==="prep"){goToField("vp_promos","vp_promo_list");return}
  setTimeout(()=>{let d=document.querySelector(`.prRec[data-${e.k==="blog"?"bid":e.k==="evt"||e.k==="act"?"eid":"pid"}="${CSS.escape(e.id)}"]`);if(d){d.scrollIntoView({block:"start"});let s=d.querySelector("summary");if(s)s.focus()}},60)}
 function item(e,i){let a=e.k==="day"?"":` data-cv="${i}" tabindex="0" role="button"`;return `<li class="cvI cv-${e.k}" title="${E((e.t?e.t+" · ":"")+e.title)}"${a}><span class="cvT">${E(e.t||"")}</span><span class="cvK">${E(TYP[e.k])}</span>${e.chip?`<span class="prChip">${E(e.chip)}</span>`:""}<span class="cvTi">${E(e.title)}</span>${e.no?`<code class="prPath">${E(e.no)}</code>`:""}</li>`}
-function list(L){if(!L.length)return `<p class="prEmpty">Takvimde gösterilecek kayıt yok. Blog yazıları, sosyal paylaşımlar ve etkinlikler 8. menüdeki alt menülerinde, kampanyalar 13. menüdeki Kampanya Takvimi'nde eklenir.</p>`;
+function list(L){if(!L.length)return `<p class="prEmpty">Takvimde gösterilecek kayıt yok. Blog yazıları, sosyal paylaşımlar ve etkinlikler 13. menüdeki alt menülerinde, kampanyalar 12. menüdeki Kampanya Takvimi'nde eklenir.</p>`;
  let W={},o=[];L.forEach((e,i)=>{let d=dt(e.d);d.setUTCDate(d.getUTCDate()-wd(e.d));let k=ymd(d);(W[k]=W[k]||[]).push([e,i])});
  Object.keys(W).sort().forEach(k=>{let s=dt(k),e=new Date(s.getTime()+6*864e5);o.push(`<section class="cvW"><h4>${s.getUTCDate()} ${AY[s.getUTCMonth()]} – ${e.getUTCDate()} ${AY[e.getUTCMonth()]} ${e.getUTCFullYear()} · Hafta ${isoWeek(k)} · ${W[k].length} kayıt</h4><ul>${W[k].map(([x,i])=>`<li class="cvDay"><b>${E(GUN[wd(x.d)])} ${dt(x.d).getUTCDate()}</b><ul>${item(x,i)}</ul></li>`).join("")}</ul></section>`)});return o.join("")}
 function month(L,ym){let [y,m]=ym.split("-").map(Number),first=`${y}-${String(m).padStart(2,"0")}-01`,days=new Date(Date.UTC(y,m,0)).getUTCDate(),lead=wd(first),cells=[];

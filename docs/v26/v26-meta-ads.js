@@ -1,6 +1,6 @@
-/* 8.10 Meta Ads — hedef kitle / lead / ön koşul, kampanya + reklam seti + bütçe, kreatif ve rakip reklam kaydı (2026-11-15).
-   Kullanıcı kararları: tam kapsam (persona + lead yeri dahil); kreatif taslakları hem ürün / hizmetlerden (8.2) hem sosyal
-   paylaşımlardan (8.4); ekler bütçe + hedef lead maliyeti (öğrenme eşiği), ön koşul durum takibi, reklam önizlemesi, rakip reklam
+/* 13.10 Meta Ads — hedef kitle / lead / ön koşul, kampanya + reklam seti + bütçe, kreatif ve rakip reklam kaydı (2026-11-15).
+   Kullanıcı kararları: tam kapsam (persona + lead yeri dahil); kreatif taslakları hem ürün / hizmetlerden (13.2) hem sosyal
+   paylaşımlardan (13.4); ekler bütçe + hedef lead maliyeti (öğrenme eşiği), ön koşul durum takibi, reklam önizlemesi, rakip reklam
    kaydı; kampanya adı Önek_Amaç_Konu_YYYYAA_v01. Bölüm ip_meta, dört alan (hepsi type "records", showIf mk_ads_channels ∋ meta):
    ip_meta_base  = {personalar ("Persona | Tanım | Mesaj"), leadYeri ("Yer | Rol | Not"), kitle ("Ayar | Değer"), ok: {pixel: {d, n}}, hedefLead}
    ip_meta_camps = {K-01: {amac (Kampanya Amaçları değeri), konu, ad, surum, sayfa, pay, gerekce, s: {S-01-1: {ad, kitle, pay}}}}

@@ -1,14 +1,14 @@
-/* 8.3 Blog Yazıları — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: kayıt derinliği plan + SEO alanları; kayıtlar elle
+/* 13.3 Blog Yazıları — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: kayıt derinliği plan + SEO alanları; kayıtlar elle
    eklenir ya da Claude'un ürettiği içerik planı (JSON) içe aktarılır (aynı kimlik güncellenir); ek alanlar yazı türü, ilgili ürün /
    hizmet, özel gün, yardımcı kelimeler / etiketler / 📥; alt menü Pazarlama › Blog Yayın Sıklığı "Blog yok" değilse görünür.
    Değer: state.ip_blogs = {id: {tarih, saat, kategori, grup, huni, baslik, anahtar, h2, link, slug, metaTitle, metaDesc, ozet, cta,
-   tur, urun (8.2 kalem anahtarı), ozelGun (OG-…), yardimci, etiketler, dl}} — listeler satır satır metin. Kimlik B-001, B-002 …
+   tur, urun (13.2 kalem anahtarı), ozelGun (OG-…), yardimci, etiketler, dl}} — listeler satır satır metin. Kimlik B-001, B-002 …
    (kalıcı); seri no plan sayfasında tarih sırasından üretilir. Seçenekler Pazarlama kararlarından: kategori ← İçerik Kategorileri
    (mkPlanData ile aynı anahtarlar), huni ← Huni Modeli (AIDA / TOFU etiketleri F / D / K olarak saklanır; F / D / K / S'de S
    şablona huni.S olarak gider), yazı türü ← Yazı Türleri, ölçüler ← Meta Alan ve Başlık Ölçüleri, 📥 ← İndirilebilir İçerik,
    özel gün ← Özel Gün Takvimi (plan dönemindeki günler). Aktarım bloglar[] (KILAVUZ 18.4). Kaynak docs/v26/v26-blog.js →
    docs/v26/blog_ekle.py. Blog kaydında "Paylaşım taslakları oluştur" (İçerik Türetme Modeli her blogdan türeyen / karma iken; window.spDerive,
-   v26-social.js); seçenek yardımcıları window.BL ile 8.4'e açılır. */
+   v26-social.js); seçenek yardımcıları window.BL ile 13.4'e açılır. */
 (function(){
 const FID="ip_blogs";
 if(!FI[FID]||!window.REC)return;
@@ -64,7 +64,7 @@ function fillPct(r){let P=["tarih","kategori","baslik","anahtar","h2","slug","me
 function box(f){let S=store(),ids=sorted(),pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase(),hl=Object.fromEntries((hunis()||[]).map(x=>[x[0],x[0]]));
  let rows=ids.map((id,n)=>{let r=S[id],pc=fillPct(r);return `<details class="prRec" data-bid="${E(id)}"${OPEN.has(id)?" open":""}><summary><span class="prPath">${E(pre)}-BLG-${String(n+1).padStart(3,"0")}</span><span class="prPath">${E(r.tarih||"tarih yok")}${r.saat?" "+E(r.saat):""}</span>${r.huni&&hl[r.huni]?`<span class="prChip">${E(r.huni)}</span>`:""}<span class="prName">${E(r.baslik||"Başlıksız yazı")}</span><span class="prPct${pc===100?" ok":""}" title="Plan ve SEO alanlarının doluluğu">%${pc}</span></summary><div class="prBody">${OPEN.has(id)?form(id,r):""}</div></details>`}).join("");
  let imp=IMP?`<div class="blImp"><label class="prF"><span>Claude'un ürettiği blog planını yapıştırın (JSON dizi ya da {"bloglar": […]})</span><textarea class="control" rows="8" id="blImpTx" aria-label="İçe aktarılacak JSON"></textarea></label><div class="blAct"><button type="button" class="btn dark" data-impgo>İçe aktar</button><button type="button" class="btn" data-impcopy>Claude için talimatı kopyala</button><button type="button" class="btn" data-impx>Vazgeç</button></div><p class="prHint" id="blImpMsg" aria-live="polite"></p></div>`:"";
- return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox blBox"><div class="prHead"><p><b>${ids.length}</b> yazı · seri numaraları tarih sırasından üretilir (önek 8.1 Plan & Dönem'den).</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Yazı ekle</button><button type="button" class="prAdd" data-imp>İçe aktar (JSON)</button></div></div>${imp}${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz yazı yok. “+ Yazı ekle” ile tek tek ekleyin ya da Claude'un ürettiği planı içe aktarın.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
+ return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox blBox"><div class="prHead"><p><b>${ids.length}</b> yazı · seri numaraları tarih sırasından üretilir (önek 13.1 Plan & Dönem'den).</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Yazı ekle</button><button type="button" class="prAdd" data-imp>İçe aktar (JSON)</button></div></div>${imp}${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz yazı yok. “+ Yazı ekle” ile tek tek ekleyin ya da Claude'un ürettiği planı içe aktarın.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
 /* kayıt işlemleri */
 function nextId(){let S=store(),n=Object.keys(S).map(k=>+((k.match(/^B-(\d+)$/)||[])[1]||0)).reduce((a,b)=>Math.max(a,b),0);return "B-"+String(n+1).padStart(3,"0")}
 function commit(id,redraw){let S=store();if(id&&S[id]&&!filled(S[id]))delete S[id];if(Object.keys(S).length)state[FID]=S;else delete state[FID];faAuto(FID);save();renderRules();renderProgress();if(redraw)refreshField(FID)}
@@ -124,6 +124,6 @@ if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_m
  let nt=ids.filter(i=>!S[i].baslik),nd=ids.filter(i=>!S[i].tarih||!DRE.test(S[i].tarih)),P=period(),out=P?ids.filter(i=>S[i].tarih&&DRE.test(S[i].tarih)&&(S[i].tarih<P[0]||S[i].tarih>P[1])):[];
  if(nt.length)L.push(`${nt.length} blog yazısının başlığı yok — ${c}.`);if(nd.length)L.push(`${nd.length} blog yazısının tarihi yok ya da YYYY-AA-GG biçiminde değil; plan sayfasında tarihsiz görünür — ${c}.`);if(out.length)L.push(`${out.length} blog yazısının tarihi plan döneminin dışında; dönem süzgecinde hiçbir döneme düşmez — ${c}.`);return L}}
 window.blExport=()=>exportList(mkPlanData());window.blImport=imp;window.blPrompt=impPrompt;
-/* 8.4 Sosyal Paylaşımlar ortak seçenekleri buradan kullanır */
+/* 13.4 Sosyal Paylaşımlar ortak seçenekleri buradan kullanır */
 window.BL={cats,hunis,days,period,prods,meter,store,sorted,types,open:id=>OPEN.add(id)};
 })();

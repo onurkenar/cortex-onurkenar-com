@@ -1,4 +1,4 @@
-/* 10. Rakipler — kural ve prompt üreticileri (2026-12-08, kullanıcı isteği: "Rakipler ile ilgili maddeleri tek bir ana başlık altında
+/* 9. Rakipler — kural ve prompt üreticileri (2026-12-08, kullanıcı isteği: "Rakipler ile ilgili maddeleri tek bir ana başlık altında
    topla"). Ana betikte, mkRuleGroups'tan önce durur (renderRules ilk açılışta bunları çağırır). Bölümler DATA'da area:"marketing",
    sub:"rivals" → AREA "rivals" (docs/rakipler/rakipler.json → rakipler_ekle.py). SEO Denetimi seçimi au_rival_checks kural değildir:
    kurallara girmez, denetim promptunda Otorite & Bağlantı bölümünde yazılır. Kaynak docs/v26/v26-rivalmenu-core.js →

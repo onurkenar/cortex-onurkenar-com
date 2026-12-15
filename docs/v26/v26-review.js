@@ -15,7 +15,7 @@
    Kaynak docs/v26/v26-review.{js,css} → docs/v26/kontrol_listesi_ekle.py. Test kancaları window.incList(), window.rvList(). */
 (function(){
 if(window.RV_CORE)return;window.RV_CORE=1;
-const AR=["common","project","marketing","audit","google","meta","ai","plan","creative","rivals","sales","linkedin","dataplan"];
+const AR=["common","project","marketing","audit","google","meta","ai","creative","rivals","sales","linkedin","dataplan","plan"];
 const ok=()=>typeof projectReady!=="function"||projectReady();
 let SO=null;const so=()=>{if(!SO){SO={};DATA.sections.forEach((s,i)=>SO[s.id]=i)}return SO};
 const today=()=>{let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};

@@ -1,4 +1,4 @@
-/* 8.12 Ölçüm (2026-11-15). Kullanıcı kararları: hedef + başlangıç (KPI hedefleri, mecra başına başlangıç takipçi sayısı ve
+/* 13.12 Ölçüm (2026-11-15). Kullanıcı kararları: hedef + başlangıç (KPI hedefleri, mecra başına başlangıç takipçi sayısı ve
    hedefi; dönemsel istatistikler şablonun içinde girilir); ekler UTM bağlantı oluşturucu, dönüşüm olayı tablosu, rapor takvimi,
    hedef ilerleme özeti. Bölüm ip_measure, dört alan (type "records"):
    ip_ms_goals   = {kpi: {G-01: {kpi, kanal, baslangic, hedef, birim, kaynak, not}}, tak: {tarih, v: {kod: n}, h: {kod: n}}}
@@ -7,7 +7,7 @@
    ip_ms_reports = {sorumlu, gun (0 = Pazartesi … 4 = Cuma), ekstra ("YYYY-AA-GG | rapor adı")}
    Şablonda genel bir KPI alanı yok: başlangıç takipçileri takipci.v[tarih]'e, hedefler / rapor takvimi / UTM kuralı ve bağlantıları
    kilavuz.sonrasi'ye (Kılavuz › 13. Yayın ve yayın sonrası), dönüşüm olayları ve kanal KPI'ları ads.ekPaneller / meta.ekPaneller'e
-   ("Ölçüm planı" tablosu), Meta KPI'ları ayrıca meta.olcum tablosuna gider; rapor günleri 8.5 Takvim'de "Rapor" olarak görünür
+   ("Ölçüm planı" tablosu), Meta KPI'ları ayrıca meta.olcum tablosuna gider; rapor günleri 13.5 Takvim'de "Rapor" olarak görünür
    (window.OLC.cal). Kaynak docs/v26/v26-measure.{js,css} → docs/v26/olcum_ekle.py */
 (function(){
 const FG="ip_ms_goals",FE="ip_ms_events",FU="ip_ms_utm",FR="ip_ms_reports";
@@ -89,8 +89,8 @@ function reps(){let P=BL.period(),R=st(FR),rh=sv("mk_report_rhythm"),o=[];if(!P)
  lines(R.ekstra).forEach(l=>{let c=cells(l);if(DRE.test(c[0]))o.push({d:c[0],ad:c[1]||"Rapor",t:"x"})});return o.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 function repBox(f){let R=st(FR),L=reps(),rh=sv("mk_report_rhythm"),out=labs("mk_report_outputs").map(x=>x[1]);
  let fm=`<div class="msGrid">${rh==="weekly_monthly"?ctl(FR,"r","gun","Haftalık rapor günü","sel",R.gun||"0",GUN.map((g,i)=>[String(i),g])):""}${ctl(FR,"r","sorumlu","Sorumlu","text",R.sorumlu)}</div>${ctl(FR,"r","ekstra","Ek raporlar (her satıra: YYYY-AA-GG | rapor adı; kampanya sonu raporları dahil)","area",R.ekstra)}`;
- let ls=L.length?`<ul class="msRL">${L.map(x=>`<li><code>${E(x.d)}</code> ${E(x.ad)}</li>`).join("")}</ul>`:`<p class="prEmpty">${rh==="campaign"?"Rapor Ritmi “Kampanya sonunda”: kampanya bitiş tarihlerini ek rapor olarak yazın.":BL.period()?"Rapor günü yok.":"Önce 8.1 Plan & Dönem'de dönem başlangıcını girin."}</p>`;
- return shell(f,"msRep",`<div class="prHead"><p><b>${L.length}</b> rapor · ritim: ${E(clean(lab(FI.mk_report_rhythm,rh))||"seçilmedi")}${out.length?` · çıktılar: ${E(out.join(", "))}`:""}. Resmî tatile ve hafta sonuna düşen rapor sonraki iş gününe kayar; raporlar 8. menü › Takvim'de görünür.</p></div>`,sec("Ayarlar",fm)+sec("Dönemin rapor günleri",ls))}
+ let ls=L.length?`<ul class="msRL">${L.map(x=>`<li><code>${E(x.d)}</code> ${E(x.ad)}</li>`).join("")}</ul>`:`<p class="prEmpty">${rh==="campaign"?"Rapor Ritmi “Kampanya sonunda”: kampanya bitiş tarihlerini ek rapor olarak yazın.":BL.period()?"Rapor günü yok.":"Önce 13.1 Plan & Dönem'de dönem başlangıcını girin."}</p>`;
+ return shell(f,"msRep",`<div class="prHead"><p><b>${L.length}</b> rapor · ritim: ${E(clean(lab(FI.mk_report_rhythm,rh))||"seçilmedi")}${out.length?` · çıktılar: ${E(out.join(", "))}`:""}. Resmî tatile ve hafta sonuna düşen rapor sonraki iş gününe kayar; raporlar 13. menü › Takvim'de görünür.</p></div>`,sec("Ayarlar",fm)+sec("Dönemin rapor günleri",ls))}
 function repRule(){let L=reps(),R=st(FR),w=L.filter(x=>x.t==="w").length,m=L.filter(x=>x.t==="m").length,x=L.filter(x=>x.t==="x").length,out=labs("mk_report_outputs").map(x=>x[1]);
  return L.length?`Rapor takvimi: ${w?`${w} haftalık rapor (her ${GUN[+R.gun||0]}), `:""}${m?`${m} aylık rapor (her ayın ilk iş günü, önceki ayın sonuçları), `:""}${x?`${x} ek rapor, `:""}toplam ${L.length} rapor${R.sorumlu?`; sorumlu ${R.sorumlu}`:""}${out.length?`; çıktılar ${out.join(", ")}`:""}. Hafta sonu ve resmî tatile düşen rapor sonraki iş gününe kayar.`:""}
 if(FI[FR])window.REC[FR]={isset:()=>reps().length>0,rule:repRule,sum:()=>{let n=reps().length;return n?n+" rapor":""},box:repBox};

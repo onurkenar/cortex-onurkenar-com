@@ -1,10 +1,10 @@
-/* 8.4 Sosyal Paylaşımlar — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: kayıt derinliği plan + içerik planı (sahne /
+/* 13.4 Sosyal Paylaşımlar — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: kayıt derinliği plan + içerik planı (sahne /
    slayt planı, gönderi metni, etiketler); paylaşımlar blog kaydından taslak olarak türetilebilir (İçerik Türetme Modeli her blogdan
    türeyen ya da karma iken), elle eklenir ya da JSON içe aktarılır; story'ler Pazarlama › Story Kullanımı'na göre: "her paylaşımın
    Story sürümü" → şablon türetir (S formatı sunulmaz), "yalnız seçili paylaşımlar" → S ayrı kayıt; Story formatı seçilmemişse ya da
    seçili modda şablona storyTuret:false; ek alanlar ilgili ürün / hizmet, özel gün, referans firma (Ortak Bilgiler › Referanslar),
    📥. Değer: state.ip_posts = {P-001: {tarih, saat, f, kategori, huni, title, hook, konu (blog kimliği), cta, link, plan, cap,
-   tags, note, urun, ozelGun, ref, dl}}. Seri no <önek>-SM-NNN tarih sırasından yalnız gösterilir. Ortak seçenekler 8.3'ten
+   tags, note, urun, ozelGun, ref, dl}}. Seri no <önek>-SM-NNN tarih sırasından yalnız gösterilir. Ortak seçenekler 13.3'ten
    (window.BL). Aktarım paylasimlar[] (KILAVUZ 18.5). Kaynak docs/v26/v26-social.{js,css} → docs/v26/sosyal_ekle.py */
 (function(){
 const FID="ip_posts";
@@ -45,7 +45,7 @@ function storyNote(){let fs=sv("mk_formats");if(!Array.isArray(fs)||!fs.includes
 function box(f){let S=store(),ids=sorted(),pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase();
  let rows=ids.map((id,n)=>{let r=S[id],pc=fillPct(r);return `<details class="prRec" data-pid="${E(id)}"${OPEN.has(id)?" open":""}><summary><span class="prPath">${E(pre)}-SM-${String(n+1).padStart(3,"0")}</span><span class="prPath">${E(r.tarih||"tarih yok")}${r.saat?" "+E(r.saat):""}</span>${r.f?`<span class="prChip">${E(FMT_AD[r.f]||r.f)}</span>`:""}${r.huni?`<span class="prChip">${E(r.huni)}</span>`:""}<span class="prName">${E(r.title||"Başlıksız paylaşım")}</span>${r.konu?`<code class="prPath">${E(r.konu)}</code>`:""}<span class="prPct${pc===100?" ok":""}" title="Plan ve içerik alanlarının doluluğu">%${pc}</span></summary><div class="prBody">${OPEN.has(id)?form(id,r):""}</div></details>`}).join("");
  let imp=IMP?`<div class="blImp"><label class="prF"><span>Claude'un ürettiği paylaşım planını yapıştırın (JSON dizi ya da {"paylasimlar": […]})</span><textarea class="control" rows="8" id="spImpTx" aria-label="İçe aktarılacak JSON"></textarea></label><div class="blAct"><button type="button" class="btn dark" data-impgo>İçe aktar</button><button type="button" class="btn" data-impcopy>Claude için talimatı kopyala</button><button type="button" class="btn" data-impx>Vazgeç</button></div><p class="prHint" id="spImpMsg" aria-live="polite"></p></div>`:"";
- return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox spBox"><div class="prHead"><p><b>${ids.length}</b> paylaşım · ${E(storyNote())}</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Paylaşım ekle</button><button type="button" class="prAdd" data-imp>İçe aktar (JSON)</button></div></div>${imp}${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz paylaşım yok. “+ Paylaşım ekle” ile ekleyin, Claude'un ürettiği planı içe aktarın${["hub","mixed"].includes(sv("mk_derive"))?" ya da 8. menü › Blog Yazıları'nda bir yazının “Paylaşım taslakları oluştur” düğmesini kullanın":""}.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
+ return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox spBox"><div class="prHead"><p><b>${ids.length}</b> paylaşım · ${E(storyNote())}</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Paylaşım ekle</button><button type="button" class="prAdd" data-imp>İçe aktar (JSON)</button></div></div>${imp}${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz paylaşım yok. “+ Paylaşım ekle” ile ekleyin, Claude'un ürettiği planı içe aktarın${["hub","mixed"].includes(sv("mk_derive"))?" ya da 13. menü › Blog Yazıları'nda bir yazının “Paylaşım taslakları oluştur” düğmesini kullanın":""}.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
 /* kayıt işlemleri */
 function nextId(){let S=store(),n=Object.keys(S).map(k=>+((k.match(/^P-(\d+)$/)||[])[1]||0)).reduce((a,b)=>Math.max(a,b),0);return "P-"+String(n+1).padStart(3,"0")}
 function commit(redraw){let S=store();if(Object.keys(S).length)state[FID]=S;else delete state[FID];faAuto(FID);save();renderRules();renderProgress();if(redraw)refreshField(FID)}
@@ -56,14 +56,14 @@ document.addEventListener("toggle",e=>{let d=e.target;if(!(d instanceof HTMLDeta
 document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".spBox")||!t.dataset.s)return;if(!requireProject()){refreshField(FID);return}let id=JSON.parse(t.dataset.r);put(id,t.dataset.s,t.type==="checkbox"?(t.checked?"1":""):t.value);
  if(t.dataset.s==="cta"){let m=t.parentElement.querySelector(".prMeter");if(m){let w=document.createElement("div");w.innerHTML=BL.meter(t.value,{w:[2,6]});m.replaceWith(w.firstChild)}}},true);
 document.addEventListener("change",e=>{let t=e.target;if(t.closest&&t.closest(".spBox")&&t.matches("select[data-s],input[type=checkbox][data-s]"))t.dispatchEvent(new Event("input",{bubbles:true}))},true);
-/* blogdan taslak (8.3'teki düğme) */
+/* blogdan taslak (13.3'teki düğme) */
 function blogUrl(r){let y={blog:"/blog/{slug}/",root:"/{slug}/"}[sv("mk_blog_path")]||"/blog/{slug}/";return r.slug?y.replace("{slug}",r.slug):""}
 function addDays(d,n){let x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
 window.spDerive=function(bid){let b=BL.store()[bid];if(!b)return "Blog kaydı bulunamadı.";if(!b.tarih||!DRE.test(b.tarih))return "Önce yazının yayın tarihini girin.";
  let F0=fmts().map(x=>x[0]),want=["R","C","T"].filter(x=>F0.includes(x));if(!want.length)want=F0.slice(0,1);let S=store(),made=0,n=0;
  want.forEach(f=>{n++;if(Object.values(S).some(p=>p.konu===bid&&p.f===f))return;let id=nextId(),r={tarih:addDays(b.tarih,n),saat:"12:00",f,konu:bid,title:b.baslik||""};
   ["kategori","huni","cta","urun","ozelGun"].forEach(k=>{if(b[k])r[k]=b[k]});let u=blogUrl(b);if(u)r.link=u;if(b.dl)r.dl="1";Object.keys(r).forEach(k=>{if(!r[k])delete r[k]});S[id]=r;state[FID]=S;made++});
- commit(false);return made?`${made} paylaşım taslağı oluşturuldu (8. menü › Sosyal Paylaşımlar); kanca, plan ve metin orada doldurulur.`:"Bu yazının taslakları zaten var."};
+ commit(false);return made?`${made} paylaşım taslağı oluşturuldu (13. menü › Sosyal Paylaşımlar); kanca, plan ve metin orada doldurulur.`:"Bu yazının taslakları zaten var."};
 /* içe aktarma */
 const MAP={d:"tarih",t:"saat",cat:"kategori",h:"huni"},AL=["tarih","saat","f","kategori","huni","title","hook","konu","cta","link","tags","note","urun","ozelGun","ref"];
 function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: "+e.message}let L=Array.isArray(d)?d:d&&Array.isArray(d.paylasimlar)?d.paylasimlar:null;if(!L)return "Bir dizi ya da {\"paylasimlar\": […]} bekleniyor.";

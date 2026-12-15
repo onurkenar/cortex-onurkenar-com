@@ -1,4 +1,4 @@
-/* Kayıt alanları çekirdeği (2026-11-15) — 8. İçerik Planlama'nın kayıt tutan alt menüleri (Ürün ve Hizmetler, Blog Yazıları,
+/* Kayıt alanları çekirdeği (2026-11-15) — 13. İçerik Planlama'nın kayıt tutan alt menüleri (Ürün ve Hizmetler, Blog Yazıları,
    sonrakiler) için ortak sarmalayıcılar. Her alt menü window.REC[alanKimliği] = {isset, rule, sum, box, hide?, closed?} ile
    kaydolur; alanın DATA'daki tipi "records"tur. Çekirdek isset / ruleBase / one / shown / renderSideNav / guideHtml'i kimliğe göre
    yönlendirir: kayıt alanı kendi isset ve kural metnini verir, one() yerine kendi düzenleyicisini çizer; hide() doğruysa alan

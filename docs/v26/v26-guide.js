@@ -2,7 +2,7 @@
    sıralaması 'Yapılacaklar' menüsü altında adım adım verilsin; her madde yapıldı olarak işaretlenip sıradakine geçilsin").
    Yapılacaklar sayfasının ilk sekmesi (todo betiği TD.tab === "guide" iken window.GUIDE.html() çizer).
    Sıra (bağımlılığa göre): Hazırlık → 1. Ortak Bilgiler → 2. Kararlar → 3. Pazarlama → 5. Google · 6. Meta · 7. Yapay Zekâ
-   → 8. İçerik Planlama → (mevcut site varsa 4. SEO Denetimi ön denetimi) → Claude Code ile kurulum (CLAUDE-TALIMATLARI.md
+   → 13. İçerik Planlama → (mevcut site varsa 4. SEO Denetimi ön denetimi) → Claude Code ile kurulum (CLAUDE-TALIMATLARI.md
    fazları, prMd()'den okunur) → 4. SEO Denetimi (yayındaki site) → pazarlama ve içerik üretimi → bakım.
    Yalnız yaprak adımlar işaretlenir; sıradaki (ilk açık) yapraktan sonrakiler kilitlidir. İsteğe bağlı adım atlanabilir;
    bu projede gerekmeyen adım (ör. eklenti / MCP yoksa) listelenmez.
@@ -87,9 +87,6 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
   decLeaf("svc-google","Google Servisleri kararları",cnt(inArea("google")),"Tag Manager, Analytics 4, Onay Modu, Search Console, Ads, Merchant Center, İşletme Profili. Kullanmayacağınız servisi kapsam bölümünde kapatın."),
   decLeaf("svc-meta","Meta Servisleri kararları",cnt(inArea("meta")),"İşletme portföyü, Facebook Sayfası, Instagram, WhatsApp, Meta Pikseli ve reklam hesabı."),
   decLeaf("svc-ai","Yapay Zekâ kararları",cnt(inArea("ai")),"ChatGPT ve diğer yapay zekâ asistanlarında görünürlük, tarayıcı izinleri, sitedeki asistan.")]});
- /* 6 — İçerik Planlama */
- T.push({id:"s-plan",sh:"İçerik Planlama",t:"İçerik Planlama ayarlarını yapın",mod:"plan",why:"Plan dönemi, ürünler, blog, sosyal medya, özel günler ve reklam takvimi. Pazarlama kararlarına dayanır; site kurulurken plan ayarları da talimat dosyasına girer.",kids:[
-  decLeaf("plan-decide","İçerik Planlama kararları",cnt(s=>AREA(s)==="plan"&&s.id!=="mk_planfile"))]});
  /* 6b — Kreatif Tasarım (2026-12-03) */
  T.push({id:"s-creative",sh:"Kreatif Tasarım",t:"Kreatif Tasarım kurallarını belirleyin",mod:"creative",why:"Markanın Reels, gönderi, reklam, broşür gibi bütün kreatiflerindeki ortak çizgi. Ortak Bilgiler'deki renk, font ve logoya ve Pazarlama'daki kanal ve format seçimlerine dayanır; içerik üretimi başlamadan önce yapılır.",kids:[
   decLeaf("creative-decide","Kreatif Tasarım kararları",cnt(inArea("creative")),"Üretilecek kreatif çıktılar, marka çizgisi, kompozisyon, tipografi ve renk, fotoğraf, video, şablonlar ve kontrol listesi. Son bölümden marka kreatif kılavuzunu (.md) indirin.")]});
@@ -103,8 +100,11 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
  T.push({id:"s-linkedin",sh:"LinkedIn",t:"LinkedIn reklamlarını kurgulayın",mod:"linkedin",why:"LinkedIn reklamlarının hedefi, kitlesi, reklam türleri, metin kuralları ve ölçümü kampanya açılmadan önce belirlenir; son bölümden Campaign Manager kurulumu, reklam metinleri ve site kodu için tek bir prompt alınır. Pazarlama › Reklam Kanalları'nda LinkedIn seçiliyse yapılır.",kids:[
   decLeaf("linkedin-decide","LinkedIn kararları",cnt(inArea("linkedin")),"Hesap ve erişim, kampanya hedefleri, teklif ve bütçe, hedefleme, reklam türleri, kreatif, Lead Gen Form, Insight Tag ve Conversions API, test. Son bölümden LinkedIn reklam promptunu indirin.")]});
  /* 6f — Yıllık İçerik & Reklam Planı (2026-12-14) */
- T.push({id:"s-dataplan",sh:"Yıllık plan",t:"Yıllık içerik ve reklam planını kurgulayın",mod:"dataplan",why:"Geçmiş dönemin arama, ziyaret ve reklam verisiyle satın almaya yakın kelimeler, rakip içerik açıkları ve sıralamada geride kalınan konular bulunur; blog, sosyal medya ve reklam planı haftalık ve aylık kurulur. Pazarlama kararları (yayın sıklığı, bütçe, dönüşüm olayları) ve 8.1 plan dönemi önce verilir.",kids:[
+ T.push({id:"s-dataplan",sh:"Yıllık plan",t:"Yıllık içerik ve reklam planını kurgulayın",mod:"dataplan",why:"Geçmiş dönemin arama, ziyaret ve reklam verisiyle satın almaya yakın kelimeler, rakip içerik açıkları ve sıralamada geride kalınan konular bulunur; blog, sosyal medya ve reklam planı haftalık ve aylık kurulur. Pazarlama kararları (yayın sıklığı, bütçe, dönüşüm olayları) ve 13.1 plan dönemi önce verilir.",kids:[
   decLeaf("dataplan-decide","Yıllık plan kararları",cnt(inArea("dataplan")),"Kapsam ve hedefler, veri kaynakları ve erişim, satın alma niyeti ve puanlama, kelime fırsatı eşikleri, rakip içerik açığı, içerik planı kuralları, Meta ve Google reklam planı.")]});
+ /* 6g — İçerik Planlama (2026-12-15'ten beri Yıllık plandan sonra) */
+ T.push({id:"s-plan",sh:"İçerik Planlama",t:"İçerik Planlama ayarlarını yapın",mod:"plan",why:"Plan dönemi, ürünler, blog, sosyal medya, özel günler ve reklam takvimi. Pazarlama kararlarına dayanır; Yıllık İçerik & Reklam Planı'nın plan JSON'u buraya aktarılır; site kurulurken plan ayarları da talimat dosyasına girer.",kids:[
+  decLeaf("plan-decide","İçerik Planlama kararları",cnt(s=>AREA(s)==="plan"&&s.id!=="mk_planfile"))]});
  /* 7 — Mevcut site ön denetimi (yalnız yenilemede) */
  if(ex==="yes")T.push({id:"s-base",sh:"Mevcut site ön denetimi",t:"Mevcut sitenin ön denetimini yapın",mod:"audit",why:"Yenileme öncesi mevcut durumun kaydı: eski adresler, en çok ziyaret alan sayfalar ve sıralamalar. Claude yeni siteyi kurarken bu rapora bakarak doğru yönlendirmeleri kurar, değerli içerikleri korur.",kids:[
   decLeaf("base-decide","SEO Denetimi kararlarını verin",cnt(inArea("audit")),"“Denetlenecek site” olarak mevcut sitenizi seçin."),

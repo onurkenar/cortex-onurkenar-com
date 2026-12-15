@@ -1,8 +1,8 @@
-/* 8.6 Özel Günler (2026-11-15). Kullanıcı kararları: önem işaretleme, gün gizleme, marka günü ekleme, gün başına içerik önerisi
+/* 13.6 Özel Günler (2026-11-15). Kullanıcı kararları: önem işaretleme, gün gizleme, marka günü ekleme, gün başına içerik önerisi
    notu; hareketli günlerin (Hicrî takvime bağlı bayram, kandil, arefe, aşure) tarihleri plan yılları için elle girilir — tarih
    uydurulmaz, girilmeyen gün takvime düşmez; liste plan dönemindeki günleri gösterir (Gün Türleri kararına göre süzülür).
    Alan ip_daylist type "records", showIf mk_days_on. Değer: state.ip_daylist = {m: {OG-…: {onem, gizli, oneri, t: {yıl: tarih},
-   b: {yıl: bitiş}}}, x: {OG-M01: {ad, tarih, bitis, yillik, tur, ton, onem, oneri}}}. window.OG.options() 8.3 / 8.4 / 8.5'in özel
+   b: {yıl: bitiş}}}, x: {OG-M01: {ad, tarih, bitis, yillik, tur, ton, onem, oneri}}}. window.OG.options() 13.3 / 13.4 / 13.5'in özel
    gün seçeneklerini verir (gizlenen yok, marka günleri ve elle girilen tarihler var). Aktarım: ozelGunler.liste (gizlenenler
    çıkarılır, önem / öneri / tarihler işlenir, marka günleri eklenir), yillar ← plan yılları. Kaynak docs/v26/v26-days.{js,css}
    → docs/v26/ozel_gun_ekle.py */

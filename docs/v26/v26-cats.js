@@ -2,7 +2,7 @@
    KC_F'deki metin kararı (mk_categories) textarea yerine satır satır çizilir: kategori adı, kod (3 büyük Latin harfi; boşsa
    addan önerilen kod yer tutucuda görünür — plan dosyası da boş kodda aynı kodu üretir), tür (Standart / Seri içerik /
    Satış mesajı yok / Seri + satış mesajı yok) + sil; altta "+ Kategori ekle". Değer yine metindir, her kategori bir satır:
-   "Ad | KOD | seri" (boş sondaki parçalar yazılmaz, girilen "|" → "/") — kural, prompt, JSON, plan dosyası (mkCols) ve 8.3 / 8.4
+   "Ad | KOD | seri" (boş sondaki parçalar yazılmaz, girilen "|" → "/") — kural, prompt, JSON, plan dosyası (mkCols) ve 13.3 / 13.4
    kategori seçenekleri (v26-blog.js cats()) değişmeden çalışır. Okurken 3. ve sonraki parçalar türü verir; tanınmayan metin
    kullanıcı türü değiştirmedikçe olduğu gibi yazılır (kayıp yok). Adı boş satır kayda girmez, oturum boyunca KC_DRAFT'ta durur.
    Uyarılar (yumuşak, değer yine kaydedilir): kod 3 büyük Latin harfi değil, kod ya da ad başka satırla aynı.
@@ -196,7 +196,7 @@ function kcSrcAll(k,on){if(!requireProject())return;let S=kcSrcSel().map(s=>s[0]
  return [{id:"mk_topic_sources",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_topic_sources",k:"Öneri",t,m}]});
 /* İndirilebilir İçerik ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "İndirilebilir içerik kararını içerik
    kategorileriyle bağla"). İndirilebilir İçerik (mk_lead_magnet, boolean) Evet iken kararın altında "İndirilebilir içerik sunulacak
-   kategoriler" kutusu (.kcDlBox): her kategori bir çip (aria-pressed), çipte 8.3 Blog / 8.4 Sosyal Paylaşımlar'da 📥 işaretli
+   kategoriler" kutusu (.kcDlBox): her kategori bir çip (aria-pressed), çipte 13.3 Blog / 13.4 Sosyal Paylaşımlar'da 📥 işaretli
    kayıt sayısı (kayıtların kategori anahtarı BL.cats() ile eşlenir). Kayıt state.mk_cat_dl = [norm(kategori adı)] (alan dışı mk_
    anahtarı → Pazarlama Kararları JSON'u; boşalınca silinir). Seçim varsa kurala "İndirilebilir içerik sunulacak kategoriler: A, B."
    Kategori düzenleyicisinde .kcStat.kcDlStat şeridi. Öneri (GR_EXTRA, başlık "İndirilebilir içerik"): seçim yapılmış ama 📥 işaretli
@@ -218,7 +218,7 @@ function kcDlBoxHtml(){if(!kcDlLinkOn())return "";let v=state.mk_lead_magnet,C=k
  if(!C.length)return `<div class="kcRel kcDlBox"><b>İndirilebilir içerik sunulacak kategoriler</b> <span>İçerik Kategorileri girilince indirilebilir içeriğin hangi kategorilerde sunulacağını burada seçebilirsiniz.</span>${go}</div>`;
  let g=kcDlGaps(),S=C.filter(kcDlOn),
   chips=C.map(x=>{let on=kcDlOn(x),c=kcDlCounts(x),t=kcDlCntTxt(c),k=kcSrcKey(x);return `<button type="button" class="kcSrcChip${on?" on":""}" data-fk="${E("dl|"+k)}" aria-pressed="${on}" data-v26="view" onclick="kcDlToggle(${E(JSON.stringify(k))})">${on?"📥 ":""}${E(kcClean(x.name))}${t?` <small>· ${E(t)}</small>`:""}</button>`}).join(""),
-  m=!S.length?"İndirilebilir içeriğin hangi kategorilerde sunulacağını seçin (isteğe bağlı). Çipteki sayı 8.3 Blog ve 8.4 Sosyal Paylaşımlar'da 📥 işaretli kayıtlardır.":
+  m=!S.length?"İndirilebilir içeriğin hangi kategorilerde sunulacağını seçin (isteğe bağlı). Çipteki sayı 13.3 Blog ve 13.4 Sosyal Paylaşımlar'da 📥 işaretli kayıtlardır.":
    [`Seçili: ${E(S.map(x=>kcClean(x.name)).join(", "))}.`,g.miss.length?`📥 işaretli kaydı olduğu hâlde seçilmeyen: ${E(g.miss.join(", "))}.`:"",g.nosale.length?`“Satış mesajı yok” türündeki kategoride form karşılığı içerik: ${E(g.nosale.join(", "))} — o kategorinin tonuyla uyumunu kontrol edin.`:""].filter(Boolean).join(" ");
  return `<div class="kcRel kcDlBox${g.miss.length||g.nosale.length?" kcRel-warn":""}"><b>İndirilebilir içerik sunulacak kategoriler</b> <span>${m}</span>${go}<div class="kcSrcChips kcDlChips">${chips}</div></div>`}
 function kcDlStatHtml(){if(!kcDlLinkOn()||!kcCats().length)return "";let v=state.mk_lead_magnet,S=kcDlSel(),g=kcDlGaps(),go=kcGo("mk_lead_magnet","İndirilebilir İçerik kararına git →");
@@ -245,10 +245,10 @@ function kcDlClear(){if(!requireProject())return;let C=kcCats().map(kcSrcKey);kc
  return m?[{id:"mk_lead_magnet",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_lead_magnet",k:"Öneri",t,m}]:[]});
 /* Yazı Türleri ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Yazı türleri kararını içerik kategorileriyle bağla").
    Yazı Türleri (mk_blog_types, multiselect) kararının altında "Kategorilere göre yazı türleri" tablosu (.kcBtBox): her kategori bir
-   satır, kararda seçili her tür bir çip (aria-pressed, odak korunur); çipte 8.3 Blog'da o kategori ve türdeki yazı sayısı. Kayıt
+   satır, kararda seçili her tür bir çip (aria-pressed, odak korunur); çipte 13.3 Blog'da o kategori ve türdeki yazı sayısı. Kayıt
    state.mk_cat_types = {norm(kategori adı): [tür değerleri]} (alan dışı mk_ anahtarı → Pazarlama Kararları JSON'u). Eşleme varsa
    kurala "Kategorilere göre yazı türleri: Ad — Tür, Tür; …". Kategori düzenleyicisinde .kcStat.kcBtStat. Öneri (GR_EXTRA, başlık
-   "Yazı türü"): eşleme başlamış ama türü atanmamış kategori; seçili ama hiçbir kategoriye atanmamış tür; 8.3'te eşlemede olmayan
+   "Yazı türü"): eşleme başlamış ama türü atanmamış kategori; seçili ama hiçbir kategoriye atanmamış tür; 13.3'te eşlemede olmayan
    kategori + tür bileşimindeki yazılar; "Satış mesajı yok" kategorisinde hizmet tanıtımı ya da kampanya / lead türü. Eşleme yoksa
    kural eki ve uyarı yok. */
 const KC_BTK="mk_cat_types",KC_BT_SALE=["service","lead"];
@@ -271,8 +271,8 @@ function kcBtBoxHtml(){if(!kcBtLinkOn())return "";let C=kcCats(),S=kcBtSel(),go=
    return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} yazı türleri"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
     S.map(([v,l])=>{let n=kcBtCount(x,v);return `<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("bt|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcBtToggle(${kq},${E(JSON.stringify(v))})">${E(l)}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+
     `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("bt|"+k+"|*")}" data-v26="view" onclick="kcBtAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("bt|"+k+"|-")}" data-v26="view" onclick="kcBtAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
- let note=!kcBtUsed()?"Her kategoride hangi yazı türlerinin üretileceğini seçin (isteğe bağlı). Çipteki sayı 8.3 Blog'daki yazılardır."
-  :[g.noT.length?`Türü atanmamış kategori: ${E(g.noT.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış tür: ${E(g.unused.join(", "))}.`:"",g.off.length?`8.3'te eşlemede olmayan yazılar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde satış odaklı tür: ${E(g.sale.join("; "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere tür atandı.";
+ let note=!kcBtUsed()?"Her kategoride hangi yazı türlerinin üretileceğini seçin (isteğe bağlı). Çipteki sayı 13.3 Blog'daki yazılardır."
+  :[g.noT.length?`Türü atanmamış kategori: ${E(g.noT.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış tür: ${E(g.unused.join(", "))}.`:"",g.off.length?`13.3'te eşlemede olmayan yazılar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde satış odaklı tür: ${E(g.sale.join("; "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere tür atandı.";
  return `<div class="kcRel kcBtBox${warn?" kcRel-warn":""}"><b>Kategorilere göre yazı türleri</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
 function kcBtStatHtml(){if(!kcBtLinkOn()||!kcCats().length)return "";let S=kcBtSel();if(!S.length&&!kcBtUsed())return "";let C=kcCats(),n=C.filter(x=>kcBtOf(x).length).length,g=kcBtGaps(),go=kcGo("mk_blog_types","Yazı Türleri kararına git →");
  let m=!S.length?"Yazı Türleri kararında tür seçilmedi.":!kcBtUsed()?`${S.length} yazı türü seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`yazı türü atanan kategori: ${n} / ${C.length}.`+(g.noT.length?` Türü olmayan: ${E(g.noT.join(", "))}.`:"");
@@ -292,7 +292,7 @@ function kcBtAll(k,on){if(!requireProject())return;let S=kcBtSel().map(s=>s[0]),
  const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_blog_types"&&r&&kcBtLinkOn()){let t=kcBtText();if(t)r+=" Kategorilere göre yazı türleri: "+t+"."}return r}}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcBtGaps(),t="Yazı türü",m=[g.noT.length?`Kategorilere göre yazı türleri eşlemesinde türü atanmamış kategori var: ${g.noT.join(", ")}.`:"",
   g.unused.length?`Yazı Türleri'nde seçili ama hiçbir kategoriye atanmamış tür var: ${g.unused.join(", ")}.`:"",
-  g.off.length?`8.3 Blog'da eşlemede olmayan kategori ve tür bileşiminde yazılar var: ${g.off.join("; ")}.`:"",
+  g.off.length?`13.3 Blog'da eşlemede olmayan kategori ve tür bileşiminde yazılar var: ${g.off.join("; ")}.`:"",
   g.sale.length?`“Satış mesajı yok” türündeki kategoriye satış odaklı yazı türü atanmış: ${g.sale.join("; ")}.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_blog_types",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_blog_types",k:"Öneri",t,m}]:[]});
 /* Hizmet Odaklı Yazı Modülleri ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Hizmet odaklı yazı modülleri kararını
@@ -355,11 +355,11 @@ function kcMdAll(k,on){if(!requireProject())return;let S=kcMdSel().map(s=>s[0]),
 /* Huni Modeli ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Huni modeli kararını içerik kategorileriyle bağla").
    Huni Modeli (mk_funnel, select; "Huni etiketi yok" dışında) kararının altında "Kategorilere göre huni aşamaları" tablosu (.kcFnBox,
    aynı çip sınıfları): satırlar kategoriler, sütunlar modelin aşamaları (BL.hunis(): F / D / K, sadakatli modelde S; AIDA ve TOFU da
-   F / D / K anahtarlarıyla); çipte 8.3 Blog + 8.4 Sosyal Paylaşımlar'da o kategori ve aşamadaki kayıt sayısı. Kayıt
+   F / D / K anahtarlarıyla); çipte 13.3 Blog + 13.4 Sosyal Paylaşımlar'da o kategori ve aşamadaki kayıt sayısı. Kayıt
    state.mk_cat_funnel = {norm(kategori adı): [aşama anahtarları]} (Pazarlama Kararları JSON'u; model değişince yalnız modelin aşamaları
    okunur, kayıt silinmez). Eşleme varsa kurala "Kategorilere göre huni aşamaları: Ad — Farkındalık, Değerlendirme; …"; kategori
    düzenleyicisinde .kcStat.kcFnStat. Öneri (GR_EXTRA, başlık "Huni aşaması"): eşleme başlamış ama aşaması atanmamış kategori; hiçbir
-   kategoriye atanmamış aşama (o aşamada içerik üretilmez); 8.3 / 8.4'te eşlemede olmayan kategori + aşama bileşimindeki kayıtlar;
+   kategoriye atanmamış aşama (o aşamada içerik üretilmez); 13.3 / 13.4'te eşlemede olmayan kategori + aşama bileşimindeki kayıtlar;
    "Satış mesajı yok" kategorisinde Karar (K) aşaması. Eşleme yoksa kural eki ve uyarı yok. */
 const KC_FNK="mk_cat_funnel";
 function kcFnStages(){let v=state.mk_funnel;if(!v||v==="none"||!window.BL||typeof window.BL.hunis!=="function")return [];let h=window.BL.hunis()||[];return h.map(([k,l])=>[k,String(l).replace(/^[A-Z]\s*—\s*/,"").trim()])}
@@ -380,8 +380,8 @@ function kcFnBoxHtml(){if(!kcFnLinkOn())return "";let C=kcCats(),S=kcFnStages(),
    return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} huni aşamaları"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
     S.map(([v,l])=>{let n=kcFnCount(x,v);return `<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("fn|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcFnToggle(${kq},${E(JSON.stringify(v))})">${E(l)}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+
     `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("fn|"+k+"|*")}" data-v26="view" onclick="kcFnAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("fn|"+k+"|-")}" data-v26="view" onclick="kcFnAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
- let note=!kcFnUsed()?"Her kategorinin hangi huni aşamalarına hizmet ettiğini seçin (isteğe bağlı). Çipteki sayı 8.3 Blog ve 8.4 Sosyal Paylaşımlar'daki kayıtlardır."
-  :[g.noS.length?`Aşaması atanmamış kategori: ${E(g.noS.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış aşama: ${E(g.unused.join(", "))} — bu aşamada içerik üretilmeyecek.`:"",g.off.length?`8.3 / 8.4'te eşlemede olmayan kayıtlar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde Karar aşaması: ${E(g.sale.join(", "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere aşama atandı; her aşamada en az bir kategori var.";
+ let note=!kcFnUsed()?"Her kategorinin hangi huni aşamalarına hizmet ettiğini seçin (isteğe bağlı). Çipteki sayı 13.3 Blog ve 13.4 Sosyal Paylaşımlar'daki kayıtlardır."
+  :[g.noS.length?`Aşaması atanmamış kategori: ${E(g.noS.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış aşama: ${E(g.unused.join(", "))} — bu aşamada içerik üretilmeyecek.`:"",g.off.length?`13.3 / 13.4'te eşlemede olmayan kayıtlar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde Karar aşaması: ${E(g.sale.join(", "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere aşama atandı; her aşamada en az bir kategori var.";
  return `<div class="kcRel kcFnBox${warn?" kcRel-warn":""}"><b>Kategorilere göre huni aşamaları</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
 function kcFnStatHtml(){if(!kcFnLinkOn()||!kcCats().length)return "";let C=kcCats(),n=C.filter(x=>kcFnOf(x).length).length,g=kcFnGaps(),go=kcGo("mk_funnel","Huni Modeli kararına git →");
  let m=!kcFnUsed()?"kategorilere henüz huni aşaması atanmadı (isteğe bağlı).":`huni aşaması atanan kategori: ${n} / ${C.length}.`+(g.unused.length?` Kategorisi olmayan aşama: ${E(g.unused.join(", "))}.`:"");
@@ -401,19 +401,19 @@ function kcFnAll(k,on){if(!requireProject())return;let S=kcFnStages().map(s=>s[0
  const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_funnel"&&r&&kcFnLinkOn()){let t=kcFnText();if(t)r+=" Kategorilere göre huni aşamaları: "+t+"."}return r}}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcFnGaps(),t="Huni aşaması",m=[g.noS.length?`Kategorilere göre huni aşamaları eşlemesinde aşaması atanmamış kategori var: ${g.noS.join(", ")}.`:"",
   g.unused.length?`Huni modelindeki şu aşamalara hiçbir kategori atanmamış; bu aşamada içerik üretilmeyecek: ${g.unused.join(", ")}.`:"",
-  g.off.length?`8.3 Blog / 8.4 Sosyal Paylaşımlar'da eşlemede olmayan kategori ve aşama bileşiminde kayıtlar var: ${g.off.join("; ")}.`:"",
+  g.off.length?`13.3 Blog / 13.4 Sosyal Paylaşımlar'da eşlemede olmayan kategori ve aşama bileşiminde kayıtlar var: ${g.off.join("; ")}.`:"",
   g.sale.length?`“Satış mesajı yok” türündeki kategoriye Karar aşaması atanmış: ${g.sale.join(", ")} — Karar aşaması genellikle teklif ve CTA içerir.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_funnel",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_funnel",k:"Öneri",t,m}]:[]});
 /* Yayın Sıklığı ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Yayın sıklığı kararını içerik kategorileriyle bağla").
    Blog Yayın Sıklığı (mk_blog_cadence; "Blog yok" dışında) ve Sosyal Medya Yayın Sıklığı (mk_social_cadence) kararlarının altında
    "Kategorilere göre blog / paylaşım payı" tablosu (.kcShBox): her kategori bir satır, yüzde kutusu (0–100), plan döneminde beklenen
-   içerik sayısı (haftalık sayı × dönem haftası × pay; haftalık sayılar 13. menünün iş yükü hesabıyla aynı — KC_WK), 8.3 Blog / 8.4
+   içerik sayısı (haftalık sayı × dönem haftası × pay; haftalık sayılar 12. menünün iş yükü hesabıyla aynı — KC_WK), 13.3 Blog / 13.4
    Sosyal Paylaşımlar'da o kategoride girilmiş kayıt sayısı; altta toplam ve "Eşit dağıt". Yazarken kutu yeniden çizilmez (odak
    kalır), satır hesapları ve toplam yerinde güncellenir. Kayıt state.mk_cat_share = {norm(kategori adı): {b: %, s: %}} (Pazarlama
    Kararları JSON'u; boşalınca silinir). Pay girilmişse kurala "Kategorilere göre blog payı: Ad %40 (dönemde ≈ 10 yazı), …".
    Kategori düzenleyicisinde .kcStat.kcShStat. Öneri (GR_EXTRA, başlık "Yayın payı"): pay girilmiş ve toplam %100 değil. */
 const KC_SHK="mk_cat_share",KC_WK={b:{w2_3:2.5,w1:1,m2:24/52,m1:12/52},s:{w1_2:1.5,w3_4:3.5,w5:5,daily:7}},
- KC_CH={b:{f:"mk_blog_cadence",ad:"blog",bir:"yazı",rec:"ip_blogs",men:"8.3 Blog"},s:{f:"mk_social_cadence",ad:"paylaşım",bir:"paylaşım",rec:"ip_posts",men:"8.4 Sosyal Paylaşımlar"}};
+ KC_CH={b:{f:"mk_blog_cadence",ad:"blog",bir:"yazı",rec:"ip_blogs",men:"13.3 Blog"},s:{f:"mk_social_cadence",ad:"paylaşım",bir:"paylaşım",rec:"ip_posts",men:"13.4 Sosyal Paylaşımlar"}};
 function kcShOn(c){let k=KC_CH[c],a=FI[k.f],b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b)&&KC_WK[c][state[k.f]])}
 function kcShMap(){let m=state[KC_SHK];return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}
 function kcShOf(x,c){let o=kcShMap()[kcSrcKey(x)],v=o&&o[c];return typeof v==="number"&&isFinite(v)?v:null}
@@ -430,7 +430,7 @@ function kcShBoxHtml(c){if(!kcShOn(c))return "";let C=kcCats(),k=KC_CH[c],go=kcG
  if(!C.length)return `<div class="kcRel kcShBox" data-ch="${c}"><b>Kategorilere göre ${k.ad} payı</b> <span>İçerik Kategorileri girilince her kategorinin ${k.ad} içindeki payını burada yazabilirsiniz.</span>${go}</div>`;
  let w=kcShWeeks(),wk=KC_WK[c][state[k.f]],s=kcShSum(c),bad=kcShUsed(c)&&Math.abs(s-100)>0.05,
   rows=C.map(x=>{let kk=kcSrcKey(x),p=kcShOf(x,c),nm=kcClean(x.name);return `<div class="kcShRow" data-k="${E(kk)}"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><label class="kcShIn"><input class="control" type="number" inputmode="decimal" min="0" max="100" step="5" value="${p==null?"":p}" aria-label="${E(nm)} ${k.ad} payı (%)" data-v26="view" oninput="kcShInput('${c}',this)"><span aria-hidden="true">%</span></label><span class="kcShCalc" aria-live="polite">${kcShCells(x,c)}</span></div>`}).join("");
- return `<div class="kcRel kcShBox${bad?" kcRel-warn":""}" data-ch="${c}"><b>Kategorilere göre ${k.ad} payı</b> <span>Her kategorinin ${k.ad} içindeki yüzde payı (isteğe bağlı). ${w!=null?`Plan dönemi ${kcShFmt(w)} hafta; bu sıklıkta haftada ≈ ${kcShFmt(wk)} ${k.bir}.`:"8. İçerik Planlama › Plan & Dönem'de başlangıç tarihi girilince beklenen sayılar hesaplanır."}</span>${go}<div class="kcSrcList">${rows}</div><div class="kcShFoot"><span class="kcShTot">${kcShFoot(c)}</span><button type="button" class="linkBtn" data-v26="view" onclick="kcShEven('${c}')">Eşit dağıt</button>${kcShUsed(c)?`<button type="button" class="linkBtn" data-v26="view" onclick="kcShClear('${c}')">Payları temizle</button>`:""}</div></div>`}
+ return `<div class="kcRel kcShBox${bad?" kcRel-warn":""}" data-ch="${c}"><b>Kategorilere göre ${k.ad} payı</b> <span>Her kategorinin ${k.ad} içindeki yüzde payı (isteğe bağlı). ${w!=null?`Plan dönemi ${kcShFmt(w)} hafta; bu sıklıkta haftada ≈ ${kcShFmt(wk)} ${k.bir}.`:"13. İçerik Planlama › Plan & Dönem'de başlangıç tarihi girilince beklenen sayılar hesaplanır."}</span>${go}<div class="kcSrcList">${rows}</div><div class="kcShFoot"><span class="kcShTot">${kcShFoot(c)}</span><button type="button" class="linkBtn" data-v26="view" onclick="kcShEven('${c}')">Eşit dağıt</button>${kcShUsed(c)?`<button type="button" class="linkBtn" data-v26="view" onclick="kcShClear('${c}')">Payları temizle</button>`:""}</div></div>`}
 function kcShStatHtml(){if(!kcCats().length)return "";let P=["b","s"].filter(c=>kcShOn(c));if(!P.length||!P.some(kcShUsed))return "";
  let parts=P.map(c=>kcShUsed(c)?`${KC_CH[c].ad} %${kcShFmt(kcShSum(c))}`:`${KC_CH[c].ad} payı girilmedi`),bad=P.some(c=>kcShUsed(c)&&Math.abs(kcShSum(c)-100)>0.05);
  return `<div class="kcStat kcShStat kcStat-${bad?"warn":"ok"}" aria-live="polite"><span>Yayın payı: ${parts.join(" · ")}${bad?" — toplam %100 olmalı":""}.</span>${kcGo(P[0]==="b"?"mk_blog_cadence":"mk_social_cadence","Yayın Sıklığı kararına git →")}</div>`}

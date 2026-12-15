@@ -1,4 +1,4 @@
-/* 12. LinkedIn — kural ve prompt üreticileri (2026-12-10, kullanıcı isteği: "linkedin reklam türleri ve reklam oluşturma ile ilgili
+/* 11. LinkedIn — kural ve prompt üreticileri (2026-12-10, kullanıcı isteği: "linkedin reklam türleri ve reklam oluşturma ile ilgili
    talimatların olduğu bir bölüm … seçimlere göre otomatik bir prompt da oluşmalı"). Ana betikte, mkRuleGroups'tan önce durur.
    Bölümler DATA'da area:"marketing", sub:"linkedin" → AREA "linkedin" (docs/linkedin/linkedin.json → linkedin_ekle.py).
    Kaynak docs/v26/v26-linkedin-core.js → docs/linkedin/arayuz_ekle.py */

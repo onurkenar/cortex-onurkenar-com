@@ -1,5 +1,5 @@
 /* Ana menü dashboard'ları (2026-11-15, kullanıcı isteği: "her ana menünün kendi dashboardı olsun").
-   Modül şeridinde ya da ≤ 900 px çekmecede bir ana menüye (1. Ortak Bilgiler … 8. İçerik Planlama) tıklanınca — yani goArea(a)
+   Modül şeridinde ya da ≤ 900 px çekmecede bir ana menüye (1. Ortak Bilgiler … 13. İçerik Planlama) tıklanınca — yani goArea(a)
    çağrılınca — o menünün ilk / son açılan bölümü yerine menünün dashboard'u açılır. Sol menü (o alanın bölümleri) görünür kalır;
    menünün başında "Dashboard" satırı vardır. Dashboard #configPage'in içindedir (#areaDash; açıkken #configPage.adOn > .layout
    gizli), bu yüzden curArea / areaBtn / railSync / kenar çubuğu davranışı değişmez. İçerik: ilerleme halkası (verilen / toplam

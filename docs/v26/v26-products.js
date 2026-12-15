@@ -1,5 +1,5 @@
-/* 8.2 Ürün ve Hizmetler — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: kalemlerin listesi Ortak Bilgiler › Ürün /
-   Hizmet Listesi'nde kalır (oc_services, "Ad | sayfa adresi" satırları), 8. menüde her satır bir kayıttır ve yalnız ayrıntılar
+/* 13.2 Ürün ve Hizmetler — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: kalemlerin listesi Ortak Bilgiler › Ürün /
+   Hizmet Listesi'nde kalır (oc_services, "Ad | sayfa adresi" satırları), 13. menüde her satır bir kayıttır ve yalnız ayrıntılar
    doldurulur; form Pazarlama › Tanıtım Sayfası Alanları (mk_prod_fields) seçimine göre şekillenir; ilk sürümde anahtar
    kelimeler, brief, sosyal medya metinleri ve tanıtım maili de var; alt menü yalnız Pazarlama › Ürün / Hizmet Tanıtımı
    (mk_prod_on) açıkken görünür.

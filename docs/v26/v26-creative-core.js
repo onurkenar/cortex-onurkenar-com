@@ -1,4 +1,4 @@
-/* 9. Kreatif Tasarım — kural, prompt ve kreatif kılavuz üreticileri (2026-12-03, kullanıcı isteği: "Kreatif tasarım ile ilgili
+/* 8. Kreatif Tasarım — kural, prompt ve kreatif kılavuz üreticileri (2026-12-03, kullanıcı isteği: "Kreatif tasarım ile ilgili
    (ortak bilgiler, kararlar gibi) bir bölüm oluştur, markanın çizgisini oluşturan bir yapı kurmalıyız, örneğin bir reels videosu,
    instagram postu, broşür vb. Tüm görsel tasarım kural setlerini içeren bir bölüm olmalı"). Ana betikte, mkRuleGroups'tan önce
    durur (renderRules ilk açılışta bunları çağırır). Bölümler DATA'da area:"marketing", sub:"creative" → AREA "creative"

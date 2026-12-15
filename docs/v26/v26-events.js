@@ -1,6 +1,6 @@
-/* 8.8 Etkinlikler — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: bilgi + program (ad, kısa ad, tür, sayfa yolu, tarih,
+/* 13.8 Etkinlikler — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: bilgi + program (ad, kısa ad, tür, sayfa yolu, tarih,
    başlangıç / bitiş saati, format, ücret, son kayıt, konuşmacılar, program, konular, hedef kitle, sunulanlar, notlar); aktivite
-   planı burada, kararlara göre kurulur; ekler ölçüm hedefleri, aktiviteler takvimde (8.5), bağlı ürün / blog. Alan ip_events_rec
+   planı burada, kararlara göre kurulur; ekler ölçüm hedefleri, aktiviteler takvimde (13.5), bağlı ürün / blog. Alan ip_events_rec
    type "records", showIf mk_evt_on. Değer: state.ip_events = {E-01: {ad, kisaAd, tur, yol, d, bas, bit, kayitSon, format, ucret,
    utm, ozet, konusmacilar ("Ad | Unvan"), program ("Saat | Başlık | Konuşmacı"), konular, hedefKitle, sunulanlar, notlar (satır
    satır), olcum ("Gösterge | Hedef | Nasıl ölçülür"), urun, blog, akt: {E-01-A04: {d?, t?, s?, x?}}}}.
@@ -109,7 +109,7 @@ function recRule(){let S=store(),ids=sorted(),T=Object.fromEntries(types()),L=id
  return `Etkinlik kayıtları: ${ids.length} etkinlik${L.length?` — ${L.slice(0,6).join("; ")}${L.length>6?` ve ${L.length-6} etkinlik daha`:""}`:""}. Aktivite planı ${planMode()==="short"?"kısa plan":planMode()==="none"?"kurulmaz":"standart plan"}${n?` (${n} aktivite)`:""}; aktiviteler etkinlik gününe göre gün farkıyla sıralanır, hafta sonu ve resmî tatile düşen aktivite en yakın iş gününe kayar. Son kayıt günü etkinlikten sonra olamaz; her kanalın kayıt bağlantısı ayrı UTM taşır (utm_content = aktivite kodu).${o?` ${o} etkinlikte ölçüm hedefi var.`:""} Kayıtlar plan dosyasının Etkinlikler bölümüne aktarılır.`}
 window.REC[FID]={isset:()=>Object.keys(store()).some(k=>filled(store()[k])),rule:recRule,sum:recSum,box,
  closed:`<section class="gCard"><h3>Bu alt menü şu an kapalı</h3><p>Etkinlikler, Pazarlama › Etkinlikler › Etkinlik Planlaması “Evet” iken kullanılır.</p><p><button type="button" class="btn dark" onclick="goToField('mk_events','mk_evt_on')">Kararı aç →</button></p></section>`};
-/* takvim (8.5) */
+/* takvim (13.5) */
 function cal(){if(!shown(FI[FID]))return [];let S=store(),T=Object.fromEntries(types()),o=[];sorted().forEach(id=>{let r=S[id];if(!r.d||!DRE.test(r.d))return;o.push({k:"evt",d:r.d,t:TRE.test(r.bas||"")?r.bas:"",te:TRE.test(r.bit||"")?r.bit:"",id,no:id,title:r.ad||"Adsız etkinlik",chip:r.tur&&T[r.tur]?T[r.tur]:"Etkinlik"});
  acts(id,r).filter(a=>!a.x).forEach(a=>o.push({k:"act",d:a.d,t:a.t,id,no:a.aid,title:a.baslik,chip:KAN[a.kanal]||a.kanal}))});return o}
 window.ET={store,sorted,acts,cal,open:id=>OPEN.add(id)};

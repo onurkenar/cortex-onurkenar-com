@@ -83,7 +83,7 @@ function live(f){if(!f||(typeof navF==="function"&&!navF(f)))return false;try{re
 function num(f){return (window.NAV_NUM&&NAV_NUM.fld&&NAV_NUM.fld[f.id])||""}
 function path(f){let s=SI[f.section],n=num(f);return (n?n+" ":"")+(s?s.name+" › ":"")+f.label}
 /* Bir kararın önerdiği MCP'ler: [{id, labs:[seçim etiketleri]}] */
-/* Kayıt alanları (8. İçerik Planlama, 2026-12-02): değerleri başka state anahtarında tutulabildiği için "*" kuralı, alan verilmişse (isset) eşleşir; etiketi "kayıt girildi". */
+/* Kayıt alanları (13. İçerik Planlama, 2026-12-02): değerleri başka state anahtarında tutulabildiği için "*" kuralı, alan verilmişse (isset) eşleşir; etiketi "kayıt girildi". */
 const RECV={};
 function fieldHits(f){let R=BY_F[f.id];if(!R||!live(f))return [];let V=f.type==="records"?[RECV]:vals(f),m=new Map();
  R.forEach(r=>{let M=V.filter(v=>r[1]==="*"||(v!==RECV&&r[1].includes(v)));if(!M.length)return;

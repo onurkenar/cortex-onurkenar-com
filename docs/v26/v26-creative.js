@@ -1,4 +1,4 @@
-/* 9. Kreatif Tasarım menü alanı — arayüz bağlantıları (2026-12-03). Menü alanı "creative" (AREA), şerit düğmesi MODS'tan
+/* 8. Kreatif Tasarım menü alanı — arayüz bağlantıları (2026-12-03). Menü alanı "creative" (AREA), şerit düğmesi MODS'tan
    (data-mod="creative", numara MT_NUM.creative = 9), ≤ 900 px çekmecede #sideCreativeBtn → goArea("creative") (#sidePlanBtn'den
    sonra). Pazarlama promptuna KREATİF TASARIM KURALLARI eklenir (içerik üreten oturum marka çizgisine uysun).
    Kaynak docs/v26/v26-creative.{js,css} → docs/kreatif-tasarim/arayuz_ekle.py */

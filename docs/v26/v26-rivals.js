@@ -1,10 +1,10 @@
-/* 8.11 Rakip Aksiyonları (2026-11-15; 2026-11-16 rakip kayıtları Rakipler › Rakip Listesi'ne taşındı —
+/* 13.11 Rakip Aksiyonları (2026-11-15; 2026-11-16 rakip kayıtları Rakipler › Rakip Listesi'ne taşındı —
    kullanıcı isteği "1.7.1 Rakip Listesi ile 8.10.1 Rakip Kayıtları aynı içerik, 1.7.1'de birleştirelim": her rakip satırının altında
    açılır "Ayrıntılar" (yalnız Rakipler › Rakip Analizi açıkken); satır düzenleyicisi ana betikte (v26-rivlist.js, rivInput) ve
    ayrıntıları buradaki window.RVD'den alır; ip_rv_list alanı veriden kalktı, değer anahtarı state.ip_rv_list aynen). Kullanıcı kararları: rakip kaydı tam ayrıntı (profil + konumlandırma + ölçek + şube +
-   fiyat + reklam özeti), ekler karşı aksiyon listesi / reklam kayıtlarını bağlama (8.10 Meta rakip reklam kaydı → metaReklamlar,
+   fiyat + reklam özeti), ekler karşı aksiyon listesi / reklam kayıtlarını bağlama (13.10 Meta rakip reklam kaydı → metaReklamlar,
    Google Reklam Şeffaflık özeti) / Claude araştırma talimatı + JSON içe aktarma / kanıt-kaynak zorunluluğu; potansiyel müşteri
-   adayları elle + CSV / JSON içe aktarma; rakip listesi Rakipler › Rakip Listesi'nde kalır (ocRivals), 8. menüde her satır
+   adayları elle + CSV / JSON içe aktarma; rakip listesi Rakipler › Rakip Listesi'nde kalır (ocRivals), 13. menüde her satır
    bir kayıttır. Bölüm ip_rivals, üç alan (type "records"):
    (ip_rv_list   alan değil, Rakipler › Rakip Listesi'nin ayrıntıları) — state.ip_rv_list = {slug: {alan: metin}} (alanlar FLD tablosunda), state.ip_rv_biz = {kw, trafik, ucretliKw}
    ip_rv_actions showIf mk_comp_on + mk_comp_actions — state.ip_rv_actions = {A-01: {hamle, avantaj, strateji, aktivite, kpi, sorumlu, termin, durum, rakip}}

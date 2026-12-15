@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""13. Yıllık İçerik & Reklam Planı — veri kaynağı, Faz 1 (2026-12-14, kullanıcı isteği: geçmiş dönemin Search Console, Google Ads
+"""12. Yıllık İçerik & Reklam Planı — veri kaynağı, Faz 1 (2026-12-14, kullanıcı isteği: geçmiş dönemin Search Console, Google Ads
 ve Google Analytics verisine dayanarak yıllık blog, sosyal medya ve reklam planı kurgulayan bir menü; satın almayı tetikleyen
 kelimeler öncelikli; rakip içerik açığı ve sıralamaya giremeyen / geride kalınan kelimeler; haftalık ve aylık içerik ve reklam
 planı; Meta rakibe göre ve kategori reklamları, Google arama, rakip siteleri ziyaret edenlere benzer kitle, P-Max).
-Kararlar soru-cevapla alındı: docs/veri-plan/MODUL-PLANI.md. Faz 1: 13.1–13.8; Faz 2: Uygulama Promptları; Faz 3: Fırsat Havuzu (13.9, kayıt alanı — davranışı v26-dataplan.js).
+Kararlar soru-cevapla alındı: docs/veri-plan/MODUL-PLANI.md. Faz 1: 12.1–12.8; Faz 2: Uygulama Promptları; Faz 3: Fırsat Havuzu (12.9, kayıt alanı — davranışı v26-dataplan.js).
 Bilgiler 2026-12-14'te doğrulandı (MODUL-PLANI.md §4). Markadan bağımsız yazılır.
 Çalıştırma: python3 -I docs/veri-plan/kaynak.py → veri-plan.json → vp_ekle.py. Elle JSON yazılmaz."""
 import json, os
@@ -76,8 +76,8 @@ SRC_RG18 = R('Yönetmelik değişikliği (RG 28.12.2018)', 'https://www.resmigaz
 SECTIONS = [
  {'id': 'vp_scope', 'name': 'Kapsam, Hedefler ve Döngü', 'en': 'Annual Plan Scope & Goals', 'icon': '◎',
   'desc': 'Yıllık plana girecek kanalları, planın iş hedefini, sayısal yıllık hedefleri, reklam bütçesinin aylara dağıtımını ve planın yıl içinde nasıl güncelleneceğini belirler',
-  'guide': {'purpose': 'Bu menü geçmiş dönemin arama, ziyaret ve reklam verisine dayanarak bir yıllık içerik ve reklam planı kurdurur. Plan dönemi 8. İçerik Planlama › Plan & Dönem\'den, içerik sıklığı Pazarlama\'daki blog ve sosyal medya sıklığı kararlarından, reklam bütçesi Google Ads ve Meta Ads aylık bütçelerinden gelir; burada yalnız planın kapsamı, hedefi ve güncelleme döngüsü seçilir.',
-            'criteria': ['Plan dönemi 8.1\'de girildi mi? Menünün bütün çıktıları bu döneme göre haftalara ve aylara bölünür.',
+  'guide': {'purpose': 'Bu menü geçmiş dönemin arama, ziyaret ve reklam verisine dayanarak bir yıllık içerik ve reklam planı kurdurur. Plan dönemi 13. İçerik Planlama › Plan & Dönem\'den, içerik sıklığı Pazarlama\'daki blog ve sosyal medya sıklığı kararlarından, reklam bütçesi Google Ads ve Meta Ads aylık bütçelerinden gelir; burada yalnız planın kapsamı, hedefi ve güncelleme döngüsü seçilir.',
+            'criteria': ['Plan dönemi 13.1\'de girildi mi? Menünün bütün çıktıları bu döneme göre haftalara ve aylara bölünür.',
                          'Hedef ölçülebilir mi? Lead, satış, randevu gibi bir dönüşüm olayına bağlanmayan hedef plan önceliğini belirleyemez.',
                          'Sayısal hedefler geçmiş veriyle tutarlı mı? Boş bırakılırsa prompt Claude\'dan geçmiş veriye dayanan öneri ister, rakam uydurulmaz.'],
             'pitfalls': ['Yıllık planı bir kez yapıp yıl boyunca güncellememek: sıralar, rakipler ve maliyetler değişir.',
@@ -112,9 +112,9 @@ SECTIONS = [
                          'Kanibalizasyonu (aynı sorguda birden çok sayfa) yeni içerik açarak büyütmek.'],
             'resources': [SRC_GSCAPI, SRC_GSCDEEP]}},
  {'id': 'vp_gap', 'name': 'Rakip İçerik Açığı', 'en': 'Competitor Content Gap', 'icon': '⇄',
-  'desc': 'Rakiplerde olup sizde olmayan ya da zayıf kalan konuların hangi yöntemlerle bulunacağını ve rakip başına incelenecek sayfa sınırını belirler; rakipler 10.1 Rakip Listesi\'nden gelir',
-  'guide': {'purpose': 'Rakip içerik açığı; rakiplerin sıralandığı ama sizin sıralanmadığınız ya da zayıf kaldığınız konuları bulur ve bunları içerik planına çevirir. Rakip listesi 10. Rakipler › Rakip Listesi\'nden alınır; araçların bulduğu ama listede olmayan organik rakipler raporda ayrı önerilir.',
-            'criteria': ['10.1 Rakip Listesi dolu mu?',
+  'desc': 'Rakiplerde olup sizde olmayan ya da zayıf kalan konuların hangi yöntemlerle bulunacağını ve rakip başına incelenecek sayfa sınırını belirler; rakipler 9.1 Rakip Listesi\'nden gelir',
+  'guide': {'purpose': 'Rakip içerik açığı; rakiplerin sıralandığı ama sizin sıralanmadığınız ya da zayıf kaldığınız konuları bulur ve bunları içerik planına çevirir. Rakip listesi 9. Rakipler › Rakip Listesi\'nden alınır; araçların bulduğu ama listede olmayan organik rakipler raporda ayrı önerilir.',
+            'criteria': ['9.1 Rakip Listesi dolu mu?',
                          'Rakip başına sayfa sınırı API birimi bütçesine uygun mu?',
                          'Açık konular satın alma niyetine göre önceliklendiriliyor mu?'],
             'pitfalls': ['Rakip içeriğini kopyalamak ya da yalnız yeniden yazmak: içerik kendi uzmanlığınız ve verinizle özgün üretilir.',
@@ -122,7 +122,7 @@ SECTIONS = [
             'resources': [SRC_HELP]}},
  {'id': 'vp_content', 'name': 'İçerik Planı Kuralları', 'en': 'Content Plan Rules', 'icon': '✎',
   'desc': 'Blog ve sosyal medya planının huni dağılımını, yeni içerik / güncelleme oranını, konu kümesi yaklaşımını, sosyal paylaşımların blogdan türetilmesini ve mevsimselliği belirler; yayın sıklığı Pazarlama kararlarından gelir',
-  'guide': {'purpose': 'Haftalık ve aylık içerik planı bu kurallarla kurulur. Kaç içerik çıkacağı Pazarlama\'daki blog ve sosyal medya sıklığı kararlarından, hangi konunun hangi haftaya gireceği fırsat puanı ve mevsimsellikten gelir. Plan 8.3 Blog Yazıları ve 8.4 Sosyal Paylaşımlar\'a içe aktarılabilecek biçimde üretilir; 8.13 İş Gücü kapasitesi aşılırsa uyarı verilir.',
+  'guide': {'purpose': 'Haftalık ve aylık içerik planı bu kurallarla kurulur. Kaç içerik çıkacağı Pazarlama\'daki blog ve sosyal medya sıklığı kararlarından, hangi konunun hangi haftaya gireceği fırsat puanı ve mevsimsellikten gelir. Plan 13.3 Blog Yazıları ve 13.4 Sosyal Paylaşımlar\'a içe aktarılabilecek biçimde üretilir; 13.13 İş Gücü kapasitesi aşılırsa uyarı verilir.',
             'criteria': ['Huni dağılımının toplamı 100 mü?',
                          'Zirve aylar için içerik zirveden 6–8 hafta önce yayımlanıyor mu?',
                          'Mevcut sayfaların güncellenmesi planda yer alıyor mu?'],
@@ -131,8 +131,8 @@ SECTIONS = [
             'resources': [SRC_HELP]}},
  {'id': 'vp_meta', 'name': 'Meta Reklam Planı', 'en': 'Meta Ads Annual Plan', 'icon': '◉',
   'desc': 'Meta\'da rakibe göre reklam kurgusunu (konumlama, rakip marka ilgi alanı, benzer kitle ve Advantage+, rakip adı kullanılmadan karşılaştırma), ürün / hizmet kategorisi reklamlarının yapısını ve kreatif yenileme sıklığını belirler',
-  'guide': {'purpose': 'Meta reklam planı rakip reklamlarının açılarına karşı konumlama ve ürün / hizmet kategorisi kampanyalarından oluşur. Plan 8.10 Meta Ads\'e içe aktarılabilecek biçimde üretilir. Türkiye\'de karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanı kullanılamaz (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 8, 2018 değişikliği); kıyas adsız ve ispatlanabilir yapılır.',
-            'criteria': ['Rakip reklam kayıtları (10.3) güncel mi?',
+  'guide': {'purpose': 'Meta reklam planı rakip reklamlarının açılarına karşı konumlama ve ürün / hizmet kategorisi kampanyalarından oluşur. Plan 13.10 Meta Ads\'e içe aktarılabilecek biçimde üretilir. Türkiye\'de karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanı kullanılamaz (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 8, 2018 değişikliği); kıyas adsız ve ispatlanabilir yapılır.',
+            'criteria': ['Rakip reklam kayıtları (9.3) güncel mi?',
                          'Her rakip marka ilgi alanı Reklam Yöneticisi\'nde gerçekten seçilebiliyor mu? Meta 2025\'te bazı ilgi alanlarını birleştirdi.',
                          'Karşılaştırma iddiaları bağımsız raporla ispatlanabiliyor mu?'],
             'pitfalls': ['Reklam metninde ya da görselde rakibin adını, markasını, logosunu kullanmak.',
@@ -140,7 +140,7 @@ SECTIONS = [
             'resources': [SRC_META24, SRC_RG15, SRC_RG18]}},
  {'id': 'vp_google', 'name': 'Google Reklam Planı', 'en': 'Google Ads Annual Plan', 'icon': '▣',
   'desc': 'Google arama reklamlarının fırsat havuzundan nasıl kurulacağını, rakip siteleri gezenlere benzer kitle hedeflemesini, rakip marka aramalarını ve Performance Max yapısını belirler',
-  'guide': {'purpose': 'Google reklam planı arama kampanyaları, rakip odaklı kitle kampanyaları ve Performance Max\'ten oluşur ve 8.9 Google Ads\'e içe aktarılabilecek biçimde üretilir. Rakibin ziyaretçisi doğrudan hedeflenemez: rakip site adresleriyle kurulan özel segment, o sitelere benzeyen siteleri gezen kitleye ulaşır ve Display, Gmail, Demand Gen ve Video kampanyalarında kullanılır; Performance Max\'te yalnız kitle sinyali olur.',
+  'guide': {'purpose': 'Google reklam planı arama kampanyaları, rakip odaklı kitle kampanyaları ve Performance Max\'ten oluşur ve 13.9 Google Ads\'e içe aktarılabilecek biçimde üretilir. Rakibin ziyaretçisi doğrudan hedeflenemez: rakip site adresleriyle kurulan özel segment, o sitelere benzeyen siteleri gezen kitleye ulaşır ve Display, Gmail, Demand Gen ve Video kampanyalarında kullanılır; Performance Max\'te yalnız kitle sinyali olur.',
             'criteria': ['Arama reklam grupları satın alma niyetli fırsatlardan mı kuruluyor?',
                          'Performance Max\'te her varlık grubunun arama temaları (en çok 50) ve kitle sinyali belli mi?',
                          'Rakip marka aramalarında reklam metni rakip adı içermiyor mu?'],
@@ -150,7 +150,7 @@ SECTIONS = [
             'resources': [SRC_SEG, SRC_THEME, SRC_RG18]}},
  {'id': 'vp_pool', 'name': 'Fırsat Havuzu', 'en': 'Opportunity Pool', 'icon': '◆',
   'desc': 'Claude\'un fırsat raporundaki kelime fırsatlarını ve rakip içerik açıklarını kayıt olarak tutar: durum (aday, planlandı, yayımlandı, sıralamaya girdi, vazgeçildi), aylık sıra geçmişi ve bağlı blog yazısı / reklam grubu',
-  'guide': {'purpose': 'Fırsat Havuzu yıllık planın dayanağıdır. Claude\'un Aşama 2\'de ürettiği firsatlar.json buraya içe aktarılır; her fırsatın puanı, sırası, niyeti ve önerisi tutulur. Fırsattan 8.3\'te blog taslağı ya da 8.9\'da reklam grubu açılabilir; aylık kontrolde güncellenen firsatlar.json yeniden içe aktarılınca sıra geçmişine o ayın sırası eklenir, sizin girdiğiniz durum ve notlar korunur.',
+  'guide': {'purpose': 'Fırsat Havuzu yıllık planın dayanağıdır. Claude\'un Aşama 2\'de ürettiği firsatlar.json buraya içe aktarılır; her fırsatın puanı, sırası, niyeti ve önerisi tutulur. Fırsattan 13.3\'te blog taslağı ya da 13.9\'da reklam grubu açılabilir; aylık kontrolde güncellenen firsatlar.json yeniden içe aktarılınca sıra geçmişine o ayın sırası eklenir, sizin girdiğiniz durum ve notlar korunur.',
             'criteria': ['Fırsatların puanı ve kaynağı (araç tahmini mi, gerçek veri mi) belli mi?',
                          'Planlanan her içerik ya da reklam grubu bir fırsata bağlı mı?',
                          'Yayımlanan fırsatların sırası her ay güncelleniyor mu?'],
@@ -158,8 +158,8 @@ SECTIONS = [
                          'Vazgeçilen fırsatları silmek: aynı kelime sonraki raporda yeniden önerilir; “vazgeçildi” durumu bunu gösterir.'],
             'resources': [SRC_GSCAPI, SRC_GSCDEEP]}},
  {'id': 'vp_report', 'name': 'Uygulama Promptları', 'en': 'Annual Plan Implementation Prompts', 'icon': '▶',
-  'desc': 'Menüdeki kararlardan Claude\'a verilecek aşamalı uygulama promptlarını üretir (veri toplama, fırsat ve rakip açığı raporu, içerik planı, reklam planı, marka bilinirliği planı, birleştirme ve kontrol, aylık güncelleme) ve Claude\'un ürettiği plan JSON\'unu 8. İçerik Planlama\'ya aktarır',
-  'guide': {'purpose': 'Bu bölüm menüdeki bütün kararları sırayla çalıştırılacak en çok yedi prompta çevirir (marka bilinirliği aşaması yalnız 13.1\'de “Marka bilinirliği” seçiliyse). Her aşama ayrı kopyalanır ya da indirilir; Claude her aşamanın sonunda rapor verir ve onayınızı bekler. İçerik ve reklam aşamaları planı hem Markdown rapor hem JSON olarak verir; JSON bu bölümün başındaki kutudan içe aktarılınca blog ve sosyal paylaşımlar 8.3 / 8.4\'e, Google Ads ve Meta Ads kampanyaları 8.9 / 8.10\'a yazılır ve haftalık / aylık görünüm 8.5 Takvim\'de oluşur. Marka bilinirliği aşamasının JSON\'undaki kampanya dönemleri 13.10\'a, aylık bilinirlik değerleri 13.13 takip tablosuna, etkinlikler 8.8\'e yazılır; YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları 8. menüde kayıt yeri olmadığı için yalnız raporda kalır.',
+  'desc': 'Menüdeki kararlardan Claude\'a verilecek aşamalı uygulama promptlarını üretir (veri toplama, fırsat ve rakip açığı raporu, içerik planı, reklam planı, marka bilinirliği planı, birleştirme ve kontrol, aylık güncelleme) ve Claude\'un ürettiği plan JSON\'unu 13. İçerik Planlama\'ya aktarır',
+  'guide': {'purpose': 'Bu bölüm menüdeki bütün kararları sırayla çalıştırılacak en çok yedi prompta çevirir (marka bilinirliği aşaması yalnız 12.1\'de “Marka bilinirliği” seçiliyse). Her aşama ayrı kopyalanır ya da indirilir; Claude her aşamanın sonunda rapor verir ve onayınızı bekler. İçerik ve reklam aşamaları planı hem Markdown rapor hem JSON olarak verir; JSON bu bölümün başındaki kutudan içe aktarılınca blog ve sosyal paylaşımlar 13.3 / 13.4\'e, Google Ads ve Meta Ads kampanyaları 13.9 / 13.10\'a yazılır ve haftalık / aylık görünüm 13.5 Takvim\'de oluşur. Marka bilinirliği aşamasının JSON\'undaki kampanya dönemleri 12.10\'a, aylık bilinirlik değerleri 12.13 takip tablosuna, etkinlikler 13.8\'e yazılır; YouTube, Demand Gen, LinkedIn ve TikTok kampanyaları 13. menüde kayıt yeri olmadığı için yalnız raporda kalır.',
             'criteria': ['Promptu almadan önce eksik listesi boş mu? Eksik karar promptta boş kalır.',
                          'Veriye erişim yolu hazır mı? MCP bağlantıları projeye eklendi mi, CSV dosyaları indirildi mi?',
                          'Aşamalar sırayla mı yürütülüyor? Fırsat raporu veri toplama aşamasının çıktılarını, içerik ve reklam planı fırsat raporunu kullanır.'],
@@ -359,7 +359,7 @@ F_KW = [
 
 F_GAP = [
  M('vp_gap_methods', 'Rakip Açığı Yöntemleri', 'Content Gap Methods', 'multiselect',
-   'Rakiplerde olup sizde olmayan içeriklerin hangi yöntemlerle bulunacağını belirler. Rakipler 10.1 Rakip Listesi\'nden alınır.',
+   'Rakiplerde olup sizde olmayan içeriklerin hangi yöntemlerle bulunacağını belirler. Rakipler 9.1 Rakip Listesi\'nden alınır.',
    'Rakip listesi dolduysa.', 'Araçla kelime açığı + rakiplerin en iyi sayfaları + organik rakip keşfi.',
    'Rakip içerik açığı şu yöntemlerle bulunur: {labels}. Rakip içerikleri kopyalanmaz; açık konular sizin uzmanlığınız ve verinizle özgün işlenir.', [RIVAL, SEOY],
    [O('kw_gap', 'Araçla kelime açığı (önerilen)', 'Rakiplerin sıralandığı, sizin sıralanmadığınız ya da geride kaldığınız kelimeler.', 'Semrush / Ahrefs varsa.', 'Rakipte var, bizde yok.',
@@ -370,8 +370,8 @@ F_GAP = [
       'Rakiplerin site haritası ve blog sayfaları taranarak konu listesi çıkarılır; aranma hacmi araçtan ya da Anahtar Kelime Planlayıcı\'dan eklenir.'),
     O('content_type', 'İçerik türü açığı', 'Rehber, karşılaştırma, fiyat sayfası, araç, SSS gibi tür farkları.', 'Her projede.', 'Rakiplerde fiyat hesaplayıcı var.',
       'Rakiplerde bulunan ama sizde olmayan içerik türleri (rehber, fiyat sayfası, hesaplayıcı, SSS, vaka çalışması) ayrıca listelenir.'),
-    O('organic_rivals', 'Organik rakip keşfi', 'Aramada karşılaşılan ama 10.1\'de olmayan siteler.', 'SEO aracı varsa.', 'Listede olmayan bir rehber sitesi.',
-      'SEO aracının bulduğu ve 10.1 Rakip Listesi\'nde olmayan organik rakipler raporda ayrı önerilir; listeye eklemek kullanıcıya bırakılır.')]),
+    O('organic_rivals', 'Organik rakip keşfi', 'Aramada karşılaşılan ama 9.1\'de olmayan siteler.', 'SEO aracı varsa.', 'Listede olmayan bir rehber sitesi.',
+      'SEO aracının bulduğu ve 9.1 Rakip Listesi\'nde olmayan organik rakipler raporda ayrı önerilir; listeye eklemek kullanıcıya bırakılır.')]),
  M('vp_gap_limit', 'Rakip Başına İncelenecek Sayfa', 'Pages per Competitor', 'number',
    'Her rakip için incelenecek en çok sayfa sayısını belirler; SEO aracının API birimi harcamasını ve tarama süresini sınırlar.',
    'Ücretli araç kullanılıyorsa.', '200.',
@@ -408,7 +408,7 @@ F_CONTENT = [
       'Her fırsat ayrı yazı olarak planlanır; ilgili yazılar arasında iç bağlantı verilir.')], gate=F_CONTENT_GATE,
    derive={'from': 'semantic_rules', 'map': {'clusters': 'pillar'}}),
  M('vp_social_from_blog', 'Sosyal Paylaşımlar Blogdan Türesin', 'Derive Social from Blog', 'boolean',
-   'Sosyal medya paylaşımlarının blog yazılarından türetilip türetilmeyeceğini belirler (8.4\'teki “Paylaşım taslakları oluştur” kuralıyla). 3. Pazarlama › İçerik Türetme Modeli verilmişse bu karar oradan gelir.',
+   'Sosyal medya paylaşımlarının blog yazılarından türetilip türetilmeyeceğini belirler (13.4\'teki “Paylaşım taslakları oluştur” kuralıyla). 3. Pazarlama › İçerik Türetme Modeli verilmişse bu karar oradan gelir.',
    'Blog ve sosyal medya birlikte planlanıyorsa.', 'Her yazıdan bir carousel ve bir Reels.',
    'Sosyal medya paylaşımlarının blog yazılarından türetilmesi {booltext}.', [SOCIAL, WRITER],
    gate=[{'field': 'vp_channels', 'in': ['blog']}, {'field': 'vp_channels', 'in': ['social']}],
@@ -417,14 +417,14 @@ F_CONTENT = [
    derive={'from': 'mk_derive', 'map': {'hub': True, 'mixed': True, 'independent': False}}),
  M('vp_seasonality', 'Mevsimsellik ve Takvim', 'Seasonality', 'multiselect',
    'Konuların haftalara yerleştirilmesinde mevsimselliğin nasıl kullanılacağını belirler.',
-   'Takvim kurulurken.', 'Zirve aydan 6–8 hafta önce yayın, 8.6 özel günleri.',
+   'Takvim kurulurken.', 'Zirve aydan 6–8 hafta önce yayın, 13.6 özel günleri.',
    'Takvim şu mevsimsellik kurallarıyla kurulur: {labels}.', [CAL, FCST],
    [O('data_peaks', 'Veriden zirve aylar (önerilen)', '16 aylık veriden kelime / kategori bazında zirve aylar.', 'Her projede.', 'Kasım zirvesi.',
       'Her kategori için geçmiş veriden zirve aylar bulunur ve konu takvimi buna göre kurulur.'),
     O('lead_time', 'Zirveden 6–8 hafta önce yayın (önerilen)', 'Yeni içeriğin sıralamaya girmesi zaman alır.', 'Mevsimsel konular.', 'Kasım konusu eylül ortasında.',
       'Mevsimsel konuların içerikleri zirve ayından 6–8 hafta önce yayımlanır; güncellemeler 3–4 hafta önce yapılır.'),
-    O('special_days', '8.6 Özel Günler', 'Plan dönemindeki özel günler takvime eklenir.', 'Özel Gün Takvimi açıksa.', 'Ramazan Bayramı paylaşımı.',
-      '8.6 Özel Günler\'deki yüksek önemli günler sosyal medya takvimine ve gerekiyorsa reklam takvimine eklenir.'),
+    O('special_days', '13.6 Özel Günler', 'Plan dönemindeki özel günler takvime eklenir.', 'Özel Gün Takvimi açıksa.', 'Ramazan Bayramı paylaşımı.',
+      '13.6 Özel Günler\'deki yüksek önemli günler sosyal medya takvimine ve gerekiyorsa reklam takvimine eklenir.'),
     O('quarter_themes', 'Çeyrek temaları', 'Her çeyreğe bir ana tema.', 'Kampanya odaklı planlar.', 'Q1 bütçe planlama teması.',
       'Her çeyreğe bir ana tema verilir; içerik ve reklamlar bu temayla uyumlu kurulur.')], gate=F_CONTENT_GATE),
 ]
@@ -435,8 +435,8 @@ F_META = [
    'Meta\'da rakip odaklı reklam kurgusunu belirler. Türkiye\'de karşılaştırmalı reklamda rakibin ürün adı, markası, logosu ve unvanı kullanılamaz; Meta da rakibin müşteri kitlesini vermez.',
    'Rakip reklamları izleniyorsa.', 'Rakip açılarına karşı konumlama + benzer kitle + adsız karşılaştırma.',
    'Meta\'da rakibe göre reklam kurgusu: {labels}. Hiçbir reklamda rakibin ürün adı, markası, logosu ya da unvanı kullanılmaz (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 8).', [PAID, RIVAL],
-   [O('positioning', 'Rakip mesajına karşı konumlama (önerilen)', '10.3 rakip reklam kayıtları ve Meta Reklam Kütüphanesi incelenir, sizin farklarınız öne çıkarılır.', 'Rakip reklamları kaydediliyorsa.', 'Rakipler fiyatla konuşuyor, siz hız ve garantiyle.',
-      'Rakiplerin reklam açıları (fiyat, hız, kalite, garanti …) 10.3 kayıtlarından ve Meta Reklam Kütüphanesi\'nden çıkarılır; her açıya karşı sizin ispatlanabilir farkınızı öne çıkaran kreatif üretilir, rakip anılmaz.'),
+   [O('positioning', 'Rakip mesajına karşı konumlama (önerilen)', '9.3 rakip reklam kayıtları ve Meta Reklam Kütüphanesi incelenir, sizin farklarınız öne çıkarılır.', 'Rakip reklamları kaydediliyorsa.', 'Rakipler fiyatla konuşuyor, siz hız ve garantiyle.',
+      'Rakiplerin reklam açıları (fiyat, hız, kalite, garanti …) 9.3 kayıtlarından ve Meta Reklam Kütüphanesi\'nden çıkarılır; her açıya karşı sizin ispatlanabilir farkınızı öne çıkaran kreatif üretilir, rakip anılmaz.'),
     O('brand_interest', 'Rakip marka ilgi alanı hedeflemesi', 'Rakip markanın Meta\'da ilgi alanı olarak seçilebildiği durumlarda.', 'Rakip tanınmış bir markaysa.', 'İlgi alanı olarak rakip marka.',
       'Her rakip için Reklam Yöneticisi\'nde ilgi alanı olarak seçilebilir olup olmadığı kontrol edilir (Meta 2025\'te bazı ilgi alanlarını birleştirdi); seçilemiyorsa bu hedefleme atlanır ve raporda belirtilir.'),
     O('lookalike', 'Benzer kitle + Advantage+ kitle', 'Kendi müşteri listeniz ve piksel dönüşümleri tohum kitle olur.', 'Müşteri listesi ya da yeterli piksel verisi varsa.', '%1 benzer kitle.',
@@ -483,10 +483,10 @@ F_GOOGLE = [
    'Rakip listesi dolduysa.', 'Rakip URL özel segmenti Demand Gen\'de, aynı segment P-Max\'te sinyal.',
    'Google\'da rakip hedeflemesi: {labels}. Reklam metinlerinde rakibin ürün adı, markası, logosu ya da unvanı kullanılmaz.', [SEM, RIVAL],
    [O('url_segment', 'Rakip URL özel segmenti (önerilen)', 'Rakip site adresleri ve rakip marka aramalarıyla kurulan segment; Display, Gmail, Demand Gen ve Video kampanyalarında hedefleme.', 'Rakipler biliniyorsa.', 'Demand Gen kampanyası.',
-      'Rakip site adresleri (10.1) ve rakip marka arama terimleriyle özel segment kurulur; segment Display, Gmail, Demand Gen ya da Video kampanyasında hedefleme olarak kullanılır. Segment rakibin ziyaretçilerine değil, o sitelere benzeyen siteleri gezen kitleye ulaşır; arama kampanyasında kullanılmaz.'),
+      'Rakip site adresleri (9.1) ve rakip marka arama terimleriyle özel segment kurulur; segment Display, Gmail, Demand Gen ya da Video kampanyasında hedefleme olarak kullanılır. Segment rakibin ziyaretçilerine değil, o sitelere benzeyen siteleri gezen kitleye ulaşır; arama kampanyasında kullanılmaz.'),
     O('pmax_signal', 'Performance Max kitle sinyali', 'Aynı segment P-Max\'e sinyal olarak verilir.', 'P-Max kullanılıyorsa.', 'Varlık grubuna sinyal.',
       'Rakip URL özel segmenti Performance Max varlık gruplarına kitle sinyali olarak eklenir; sinyal sınır değildir, P-Max dışına da gösterir.'),
-    O('brand_search', 'Rakip marka arama kampanyası', 'Rakip markayı arayanlara arama reklamı; 8.9\'daki Rakip kampanyasıyla birleşir.', 'Rakip marka aranıyorsa.', 'Ayrı, düşük bütçeli kampanya.',
+    O('brand_search', 'Rakip marka arama kampanyası', 'Rakip markayı arayanlara arama reklamı; 13.9\'daki Rakip kampanyasıyla birleşir.', 'Rakip marka aranıyorsa.', 'Ayrı, düşük bütçeli kampanya.',
       'Rakip marka adları ayrı bir arama kampanyasında anahtar kelime olarak hedeflenir; reklam metninde rakip adı geçmez; marka hakkı ve haksız rekabet riski yayından önce hukuk birimiyle değerlendirilir.'),
     O('guide_pages', 'Karar rehberi açılış sayfaları — rakip adı olmadan', '“… nasıl seçilir / nelere bakılmalı” niyetine yönelik sayfalar.', 'Karşılaştırma niyetli aramalar varsa.', '“Ofis kiralarken nelere bakılmalı” sayfası.',
       'Karşılaştırma niyetli aramalar için rakip adı geçmeyen karar rehberi sayfaları planlanır; objektif ölçütler ve ispatlanabilir bilgiler kullanılır, yayın öncesi hukuk onayı alınır.')], gate=G_GATE),
@@ -505,7 +505,7 @@ F_GOOGLE = [
 F_POOL = [
  M('vp_pool', 'Fırsat Havuzu', 'Opportunity Pool', 'records',
    'Claude\'un fırsat raporundaki fırsatların kayıtları. firsatlar.json içe aktarılır; durum, not ve bağlı blog / reklam grubu sizin girişinizdir ve yeniden içe aktarmada korunur.',
-   'Aşama 2 bittikten sonra ve her aylık kontrolde.', 'FR-014 “… fiyatları”: puan 82, sıra 14 → 9, planlandı, 8.3 B-012.',
+   'Aşama 2 bittikten sonra ve her aylık kontrolde.', 'FR-014 “… fiyatları”: puan 82, sıra 14 → 9, planlandı, 13.3 B-012.',
    'Fırsat havuzu: {rows}.', [SEOY, ANAL]),
 ]
 
@@ -516,9 +516,9 @@ F_REP = [
    'Yıllık plan uygulama promptu şu aşamaları içerir: {labels}. Her aşamanın sonunda Claude rapor verir ve kullanıcı onayı olmadan sonraki aşamaya geçmez.', [PLAN, ANAL],
    [O('collect', 'Veri toplama ve kalite kontrolü (önerilen)', 'Seçilen kaynaklardan 16 aylık veri; CSV adımları, kalite raporu.', 'Her plan.', 'veri/ klasörü + veri-kalite-raporu.md.', ''),
     O('report', 'Fırsat ve rakip açığı raporu (önerilen)', 'Eşikler ve puanla fırsat listesi, rakip içerik açığı, organik rakip önerisi.', 'Her plan.', 'firsat-raporu.md + firsatlar.json.', ''),
-    O('content', 'İçerik planı (önerilen)', 'Haftalık ve aylık blog / sosyal medya planı; 8.3 / 8.4 JSON.', 'Blog ya da sosyal medya planlanıyorsa.', 'icerik-plani.md + plan JSON.', '',
+    O('content', 'İçerik planı (önerilen)', 'Haftalık ve aylık blog / sosyal medya planı; 13.3 / 13.4 JSON.', 'Blog ya da sosyal medya planlanıyorsa.', 'icerik-plani.md + plan JSON.', '',
       showIf=[{'field': 'vp_channels', 'in': ['blog', 'social']}]),
-    O('ads', 'Reklam planı (önerilen)', 'Meta ve Google kampanyaları, haftalık / aylık reklam ve bütçe planı; 8.9 / 8.10 JSON.', 'Reklam kanalı seçiliyse.', 'reklam-plani.md + plan JSON.', '',
+    O('ads', 'Reklam planı (önerilen)', 'Meta ve Google kampanyaları, haftalık / aylık reklam ve bütçe planı; 13.9 / 13.10 JSON.', 'Reklam kanalı seçiliyse.', 'reklam-plani.md + plan JSON.', '',
       showIf=[{'field': 'vp_channels', 'in': ['google_ads', 'meta_ads']}]),
     O('awareness', 'Marka bilinirliği planı (önerilen)', 'Kampanya dönemleri, aylık farkındalık takvimi, video / PR / influencer / etkinlik planı, başlangıç değerleri ve brand lift uygunluğu.', 'Marka bilinirliği planlanıyorsa.', 'marka-bilinirligi-plani.md + plan-bilinirlik.json.', '',
       showIf=[{'field': 'vp_channels', 'in': ['awareness']}]),
@@ -727,7 +727,7 @@ F_AW_PERIODS = [
 
 F_AW_ADS = [
  M('vp_aw_platforms', 'Farkındalık Reklam Platformları', 'Awareness Ad Platforms', 'multiselect',
-   'Farkındalık reklamlarının hangi platformlarda ve hangi kampanya türüyle verileceğini belirler. LinkedIn ve TikTok ayrıntıları 12. LinkedIn ve Pazarlama › TikTok Ads kararlarındadır.',
+   'Farkındalık reklamlarının hangi platformlarda ve hangi kampanya türüyle verileceğini belirler. LinkedIn ve TikTok ayrıntıları 11. LinkedIn ve Pazarlama › TikTok Ads kararlarındadır.',
    'Video ve erişim reklamları seçiliyse.', 'YouTube video erişim + Meta Bilinirlik.',
    'Farkındalık reklamları şu platformlarda verilir: {labels}.', [PLAN, PAID, SEM],
    [O('youtube', 'Google: YouTube video erişim (önerilen)', 'Verimli erişim, atlanamaz erişim ya da hedef sıklık kampanyası.', 'Video kreatifi varsa.', 'Bumper + atlanabilir reklam, haftada 3 hedef sıklık.',
@@ -737,7 +737,7 @@ F_AW_ADS = [
     O('meta', 'Meta: Bilinirlik (önerilen)', 'Facebook, Instagram ve Threads\'te erişim, reklam hatırlanması ve video izlenme.', 'Meta kullanılıyorsa.', 'Reels ağırlıklı erişim kampanyası.',
       'Meta\'da Bilinirlik amacı kullanılır: performans hedefi reklam hatırlanma artışı, erişim ya da video (ThruPlay / 2 sn sürekli izlenme). Sıklık sınırı yalnız erişim ve ThruPlay hedeflerinde verilir. 200.000 kişiden büyük kitlede sabit BGM ile önceden Rezervasyon yapılabilir.'),
     O('linkedin', 'LinkedIn: Marka bilinirliği', 'Erişim için optimize edilen B2B kampanyası; Thought Leader reklamları.', 'B2B ve işveren markası.', 'Kurucunun gönderisi Thought Leader reklamı.',
-      'LinkedIn\'de Marka bilinirliği amacı (erişime göre optimize) kullanılır; çalışan ya da uzman gönderileri sahibinin izniyle Thought Leader reklamı olarak tanıtılır. Ayrıntılar 12. LinkedIn menüsündeki kararlara uyar.'),
+      'LinkedIn\'de Marka bilinirliği amacı (erişime göre optimize) kullanılır; çalışan ya da uzman gönderileri sahibinin izniyle Thought Leader reklamı olarak tanıtılır. Ayrıntılar 11. LinkedIn menüsündeki kararlara uyar.'),
     O('tiktok', 'TikTok: Erişim', 'Erişim amacı ya da Erişim ve Sıklık rezervasyonu; Spark Ads.', 'Genç kitle ve kısa video.', 'İçerik üreticisi videosu Spark Ads ile.',
       'TikTok\'ta Erişim amacı (açık artırma) kullanılır; Erişim ve Sıklık rezervasyonu hesapta yoksa satış temsilcisiyle açılır. Organik ya da izinli içerik üreticisi videoları Spark Ads olarak tanıtılır.')],
    gate=AWL('video_reach'),
@@ -782,7 +782,7 @@ F_AW_ADS = [
     O('exclude_customers', 'Mevcut müşteriler hariç (önerilen)', 'Farkındalık bütçesi yeni kitleye harcanır.', 'Müşteri listesi varsa.', 'Satın alanlar hariç.',
       'Mevcut müşteri listesi ve son 90 günde dönüşen ziyaretçiler farkındalık kampanyalarından hariç tutulur.'),
     O('next_step', 'Video izleyenlere ikinci adım (önerilen)', 'İzleyenler ilgi / değerlendirme kampanyasına alınır.', 'Video erişim kampanyası varsa.', 'Videonun %50\'sini izleyenlere Demand Gen.',
-      'Farkındalık videolarını izleyenler (YouTube\'da izleyici, Meta\'da ThruPlay kitlesi) ilgi / değerlendirme kampanyasına ve 13.7–13.8 reklam planlarına girdi olur; kitleler yalnız çerez onayı veren ziyaretçilerden oluşur.'),
+      'Farkındalık videolarını izleyenler (YouTube\'da izleyici, Meta\'da ThruPlay kitlesi) ilgi / değerlendirme kampanyasına ve 12.7–12.8 reklam planlarına girdi olur; kitleler yalnız çerez onayı veren ziyaretçilerden oluşur.'),
     O('targeted_ad_law', 'Hedefli reklam bilgilendirmesi ve çocuk koruması (önerilen)', 'Ticari Reklam Yönetmeliği m. 25/A (1.8.2026).', 'Kişisel veriye dayalı hedefleme yapılıyorsa.', 'Sitedeki kişiselleştirilmiş reklam alanında “Bu reklamı neden görüyorum” bilgisi.',
       'Kişisel veriye dayalı hedefli reklamda reklamın hangi ölçütlerle gösterildiği ve bunların nasıl değiştirilebileceği tüketiciye doğrudan ve kolay erişilebilir biçimde sunulur (platformların “bu reklamı neden görüyorum” bilgisi açık tutulur, sitedeki kişiselleştirilmiş alanlarda ayrıca açıklanır); çocuk olduğu bilinen ya da makul olarak bilinmesi gereken kişilere profillemeyle hedefli reklam yapılmaz (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 25/A, 1.8.2026; hukuk birimiyle teyit edilir).')],
    gate=AWL('video_reach')),
@@ -852,17 +852,17 @@ F_AW_CONTENT = [
       'Influencer seçilmeden önce kitlenin ülkesi, yaşı, etkileşim oranı ve geçmiş iş birlikleri kontrol edilir; rakip markayla eş zamanlı iş birliği sözleşmede düzenlenir.')],
    gate=AWL('pr_influencer') + [{'field': 'vp_aw_influencer', 'in': ['micro', 'macro', 'ugc']}]),
  M('vp_aw_offline', 'Etkinlik, Sponsorluk ve Açık Hava', 'Events, Sponsorship & OOH', 'multiselect',
-   'Çevrim dışı farkındalık çalışmalarını belirler. Etkinlik ayrıntıları 8.8 Etkinlikler\'de, açık hava kreatifleri 9. Kreatif Tasarım › Açık Hava\'dadır.',
+   'Çevrim dışı farkındalık çalışmalarını belirler. Etkinlik ayrıntıları 13.8 Etkinlikler\'de, açık hava kreatifleri 8. Kreatif Tasarım › Açık Hava\'dadır.',
    'Etkinlik, sponsorluk, açık hava seçiliyse.', 'Sektör fuarı + webinar serisi + şehir içi açık hava.',
    'Çevrim dışı farkındalık çalışmaları: {labels}; hepsinde QR kod ve UTM ile ölçüm yapılır.', [EVENT, SPONS],
    [O('events', 'Webinar ve kendi etkinlikleri (önerilen)', 'Markanın düzenlediği etkinlikler.', 'Uzmanlık markası.', 'Çeyrekte bir webinar.',
-      'Kendi etkinlikleri kampanya dönemlerine yerleştirilir ve 8.8 Etkinlikler\'e kayıt olarak girer.'),
+      'Kendi etkinlikleri kampanya dönemlerine yerleştirilir ve 13.8 Etkinlikler\'e kayıt olarak girer.'),
     O('fairs', 'Fuar ve konferans', 'Sektör fuarlarında stand ya da konuşmacılık.', 'B2B ve sektörel ürünler.', 'Yıllık sektör fuarı.',
       'Fuar ve konferans katılımında ziyaretçi verisi yalnız aydınlatma yapılmış ve izin alınmış formla toplanır.'),
     O('sponsorship', 'Sponsorluk', 'Etkinlik, takım, yayın ya da topluluk sponsorluğu.', 'Hedef kitlenin toplandığı bir alan varsa.', 'Sektör ödül törenine sponsorluk.',
       'Sponsorluk anlaşmasında marka görünürlüğü (logo, konuşma, stand), ölçüm yöntemi ve hak süresi yazılır.'),
     O('ooh', 'Açık hava (outdoor)', 'Billboard, raket, toplu taşıma, dijital ekran.', 'Yerel ya da şehir odaklı işler.', 'Şehir içi dijital ekranlar.',
-      'Açık hava kreatifleri 9. Kreatif Tasarım › Açık Hava ve Büyük Format kurallarına uyar; ölçüm QR kod, kısa adres ve bölgesel marka araması değişimiyle yapılır.'),
+      'Açık hava kreatifleri 8. Kreatif Tasarım › Açık Hava ve Büyük Format kurallarına uyar; ölçüm QR kod, kısa adres ve bölgesel marka araması değişimiyle yapılır.'),
     O('local', 'Topluluk ve yerel etkinlikler', 'Mahalle, okul, dernek etkinlikleri.', 'Yerel işletmeler.', 'Yerel festivalde stand.', '')],
    gate=AWL('offline'), recommend=[{'field': 'mk_evt_on', 'map': {True: ['events']}}]),
 ]
@@ -873,9 +873,9 @@ F_AW_MEASURE = [
    'Farkındalık planı kurulurken.', 'Marka araması + ses payı + erişim + brand lift.',
    'Bilinirlik şu göstergelerle ölçülür: {labels}; her gösterge kampanya öncesi başlangıç değeriyle ve önceki yılın aynı ayıyla karşılaştırılır.', [ANAL, LISTEN],
    [O('brand_search', 'Marka araması (önerilen)', 'Search Console ve Google Ads\'te marka adı içeren sorgular.', 'Her projede.', 'Aylık marka sorgusu gösterimi.',
-      'Marka araması Search Console\'da marka adını içeren sorguların aylık gösterimi ve Google Ads\'te marka kelimelerinin aranma hacmiyle ölçülür; marka sorguları 13.3\'teki marka ayrımıyla aynı listeden alınır.'),
+      'Marka araması Search Console\'da marka adını içeren sorguların aylık gösterimi ve Google Ads\'te marka kelimelerinin aranma hacmiyle ölçülür; marka sorguları 12.3\'teki marka ayrımıyla aynı listeden alınır.'),
     O('share_of_search', 'Ses payı — share of search (önerilen)', 'Marka aramalarının kategorideki bütün marka aramalarına oranı.', 'Rakipler biliniyorsa.', 'Marka %12, üç rakip toplam %88.',
-      'Ses payı, markanın aylık aranma hacminin kendisi ve 10.1 Rakip Listesi\'ndeki markaların toplam aranma hacmine oranıdır; her ay aynı rakip listesi ve aynı kaynakla (Anahtar Kelime Planlayıcı ya da Google Trends) hesaplanır.'),
+      'Ses payı, markanın aylık aranma hacminin kendisi ve 9.1 Rakip Listesi\'ndeki markaların toplam aranma hacmine oranıdır; her ay aynı rakip listesi ve aynı kaynakla (Anahtar Kelime Planlayıcı ya da Google Trends) hesaplanır.'),
     O('reach', 'Erişim, sıklık ve video izlenme', 'Reklam ve organik erişim, ortalama sıklık, izlenme oranları.', 'Video ve erişim reklamları varsa.', 'Aylık tekil erişim ve %75 izlenme.',
       'Erişim tekil kişi olarak raporlanır ve dönemler arasında toplanmaz; video izlenme %25 / %50 / %75 / %100 ile raporlanır.'),
     O('brand_lift', 'Brand lift çalışması', 'Reklam hatırlanması ve bilinirlik artışı anketi.', 'Bütçe platformun asgarisini karşılıyorsa.', 'Q2 kampanyasında Brand Lift.',
@@ -993,12 +993,12 @@ _F(F_KW, 'vp_kw_types')['options'].append(
 
 # 5) e-posta kuralları
 F_CONTENT.append(M('vp_email', 'E-posta Planı Kuralları', 'Email Plan Rules', 'multiselect',
-   'E-posta bülteninin yıllık plana nasıl gireceğini belirler. Gönderim sıklığı, izin ve teslim edilebilirlik kuralları 3. Pazarlama › Mailing\'den gelir; e-postalar 8.7 Mailing\'e aktarılır.',
+   'E-posta bülteninin yıllık plana nasıl gireceğini belirler. Gönderim sıklığı, izin ve teslim edilebilirlik kuralları 3. Pazarlama › Mailing\'den gelir; e-postalar 13.7 Mailing\'e aktarılır.',
    'E-posta bülteni plana alınıyorsa.', 'Her blog yazısından iki e-posta, ayda bir içerik özeti, kampanya dönemlerinde duyuru.',
    'E-posta planı şu kurallarla kurulur: {labels}. Gönderim sıklığı Pazarlama › Mailing › Gönderim Sıklığı kararını aşmaz; yalnız izinli alıcılara gönderilir ve her e-postada ret bağlantısı bulunur.',
    [WRITER, CAL],
-   [O('from_blog', 'Blog yazılarından türetme (önerilen)', '8.7\'deki “Mailing taslakları oluştur” kuralıyla: başlık grubundan tanıtım ve karar e-postası.', 'Blog planlanıyorsa.', 'Rehber yazısından tanıtım, karar yazısından teklif e-postası.',
-      'E-postalar 8.7 Mailing\'in blogdan türetme kuralıyla kurulur: başlık grubunun bilgi yazısından tanıtım, karar yazısından karar e-postası.'),
+   [O('from_blog', 'Blog yazılarından türetme (önerilen)', '13.7\'deki “Mailing taslakları oluştur” kuralıyla: başlık grubundan tanıtım ve karar e-postası.', 'Blog planlanıyorsa.', 'Rehber yazısından tanıtım, karar yazısından teklif e-postası.',
+      'E-postalar 13.7 Mailing\'in blogdan türetme kuralıyla kurulur: başlık grubunun bilgi yazısından tanıtım, karar yazısından karar e-postası.'),
     O('digest', 'Dönemsel içerik özeti', 'Dönemin yayımlanan içeriklerinden kısa özet bülten.', 'Düzenli yayın yapılıyorsa.', 'Ayın üç yazısı ve bir vaka.',
       'Gönderim sıklığına göre dönemin içeriklerinden özet bülten hazırlanır; her yazı tek cümle ve bağlantıyla verilir.'),
     O('nurture', 'Lead besleme dizisi', 'Form ya da indirilebilir içerikten gelen kişiye kısa, sıralı e-posta dizisi.', 'Lead hedefi varsa.', 'Rehberi indirene üç e-postalık dizi.',
@@ -1015,30 +1015,30 @@ F_CONTENT.append(M('vp_email', 'E-posta Planı Kuralları', 'Email Plan Rules', 
 # 5) LinkedIn ve TikTok reklam planı
 F_SOCIAL_ADS = [
  M('vp_li_plan', 'LinkedIn Reklam Planı', 'LinkedIn Ads Plan', 'multiselect',
-   'LinkedIn reklamlarının yıllık plana nasıl gireceğini belirler. Kampanya hedefleri, reklam türleri ve ölçüler 12. LinkedIn menüsünden gelir; LinkedIn kampanyaları 8. menüde kayıt yeri olmadığı için yalnız raporda ve 12.8 Uygulama Promptu\'yla kurulur.',
+   'LinkedIn reklamlarının yıllık plana nasıl gireceğini belirler. Kampanya hedefleri, reklam türleri ve ölçüler 11. LinkedIn menüsünden gelir; LinkedIn kampanyaları 13. menüde kayıt yeri olmadığı için yalnız raporda ve 11.8 Uygulama Promptu\'yla kurulur.',
    'LinkedIn Ads plana alınıyorsa.', 'Hedef hesaplara Lead Gen Form kampanyası + site ziyaretçilerine vaka reklamı.',
-   'LinkedIn reklam planı: {labels}. Kampanyalar 12. LinkedIn kararlarıyla ve 12.8 Uygulama Promptu\'yla kurulur; bütçe Pazarlama › LinkedIn Ads › Aylık Bütçe kararından gelir.',
+   'LinkedIn reklam planı: {labels}. Kampanyalar 11. LinkedIn kararlarıyla ve 11.8 Uygulama Promptu\'yla kurulur; bütçe Pazarlama › LinkedIn Ads › Aylık Bütçe kararından gelir.',
    [LI, PAID],
-   [O('icp', 'ICP ve hedef hesaplarla hedefleme (önerilen)', '11. Satış İstihbaratı\'ndaki uygun müşteri ölçütleri ve hedef hesap listesi.', 'B2B satış.', 'Hedef hesap listesinden şirket kitlesi.',
-      'Kampanya kitlesi 11. Satış İstihbaratı\'ndaki uygun müşteri ölçütlerinden ve hedef hesap listesinden (şirket listesi) kurulur.'),
+   [O('icp', 'ICP ve hedef hesaplarla hedefleme (önerilen)', '10. Satış İstihbaratı\'ndaki uygun müşteri ölçütleri ve hedef hesap listesi.', 'B2B satış.', 'Hedef hesap listesinden şirket kitlesi.',
+      'Kampanya kitlesi 10. Satış İstihbaratı\'ndaki uygun müşteri ölçütlerinden ve hedef hesap listesinden (şirket listesi) kurulur.'),
     O('leadgen', 'Lead Gen Form ve CRM aktarımı (önerilen)', 'Form LinkedIn içinde doldurulur, lead CRM\'e aktarılır.', 'Lead hedefi varsa.', 'Teklif formu.',
-      'Lead kampanyaları LinkedIn Lead Gen Form ile kurulur ve 12.5\'teki kurallarla CRM\'e aktarılır.'),
+      'Lead kampanyaları LinkedIn Lead Gen Form ile kurulur ve 11.5\'teki kurallarla CRM\'e aktarılır.'),
     O('gated', 'Rehber ve doküman reklamları', 'Fırsat havuzundaki bilgi içeriklerinden indirilebilir doküman.', 'Uzun satış döngüsü.', 'Sektör rehberi doküman reklamı.',
       'Fırsat havuzundaki yüksek puanlı bilgi içeriklerinden doküman reklamı hazırlanır; indirme Lead Gen Form ile alınır.'),
     O('thought', 'Uzman gönderileri (Thought Leader)', 'Ekip üyelerinin gönderileri reklam olarak öne çıkarılır.', 'Kişisel marka güçlü ekip.', 'Kurucunun gönderisi.',
       'Ekip üyelerinin izinli gönderileri Thought Leader reklamı olarak öne çıkarılır; bilinirlik planıyla birlikte planlanır.'),
     O('retarget', 'Ziyaretçi ve video izleyicisine yeniden hedefleme', 'Site ziyaretçisi, video izleyicisi ve form açanlar.', 'Insight Tag kuruluysa.', 'Fiyat sayfası ziyaretçisine vaka reklamı.',
-      'Site ziyaretçisi ve video izleyicisi kitleleri yeniden pazarlama kurallarıyla (13 › Yeniden Pazarlama) kurulur; site kitlesinde süre 30–180 gün seçilir.')],
+      'Site ziyaretçisi ve video izleyicisi kitleleri yeniden pazarlama kurallarıyla (12 › Yeniden Pazarlama) kurulur; site kitlesinde süre 30–180 gün seçilir.')],
    gate=[{'field': 'vp_channels', 'in': ['linkedin_ads']}],
    recommend=[{'field': 'ln_objectives', 'map': {'lead_generation': ['leadgen'], 'brand_awareness': ['thought']}},
               {'field': 'ln_matched', 'map': {'website': ['retarget'], 'company_list': ['icp']}}]),
  M('vp_tt_plan', 'TikTok Reklam Planı', 'TikTok Ads Plan', 'multiselect',
-   'TikTok reklamlarının yıllık plana nasıl gireceğini belirler. Reklam biçimleri 3. Pazarlama › TikTok Ads\'ten gelir; TikTok kampanyaları 8. menüde kayıt yeri olmadığı için yalnız raporda yer alır.',
+   'TikTok reklamlarının yıllık plana nasıl gireceğini belirler. Reklam biçimleri 3. Pazarlama › TikTok Ads\'ten gelir; TikTok kampanyaları 13. menüde kayıt yeri olmadığı için yalnız raporda yer alır.',
    'TikTok Ads plana alınıyorsa.', 'İyi performans gösteren organik videolar Spark Ads olarak öne çıkarılır.',
    'TikTok reklam planı: {labels}. Bütçe Pazarlama › TikTok Ads › Aylık Bütçe kararından gelir; kampanyalar raporda yer alır.',
    [TT, PAID],
-   [O('spark', 'Organik paylaşımlardan Spark Ads (önerilen)', '8.4\'teki TikTok paylaşımlarından iyi performans gösterenler öne çıkarılır.', 'Organik TikTok hesabı varsa.', 'En çok izlenen üç video.',
-      '8.4\'teki TikTok paylaşımlarından iyi performans gösterenler Spark Ads olarak öne çıkarılır; içerik üreticinin gönderisi yalnız izniyle kullanılır.'),
+   [O('spark', 'Organik paylaşımlardan Spark Ads (önerilen)', '13.4\'teki TikTok paylaşımlarından iyi performans gösterenler öne çıkarılır.', 'Organik TikTok hesabı varsa.', 'En çok izlenen üç video.',
+      '13.4\'teki TikTok paylaşımlarından iyi performans gösterenler Spark Ads olarak öne çıkarılır; içerik üreticinin gönderisi yalnız izniyle kullanılır.'),
     O('creators', 'İçerik üretici iş birlikleri', 'Üretici videoları reklam olarak.', 'Ürün tanıtımı.', 'İki mikro üretici videosu.',
       'İçerik üretici videoları reklamda kullanılır; paylaşımda “Reklam” ya da “Tanıtım” etiketi ve reklam verenin adı bulunur (Yönetmelik m. 23/A).'),
     O('leadform', 'Anlık form (lead)', 'Form TikTok içinde doldurulur.', 'Lead hedefi varsa.', 'Randevu formu.',
@@ -1055,7 +1055,7 @@ F_SOCIAL_ADS = [
 RT = [{'field': 'vp_channels', 'in': ['google_ads', 'meta_ads', 'linkedin_ads', 'tiktok_ads']}]
 F_RETARGET = [
  M('vp_rt_audiences', 'Yeniden Pazarlama Kitleleri', 'Remarketing Audiences', 'multiselect',
-   'Kendi sitenizi ziyaret eden, içeriğinizle etkileşen ve mevcut müşterilerinizden hangi kitlelere reklam gösterileceğini belirler. Rakibe ve kategoriye göre reklamlar 13.7 / 13.8\'de, burada yalnız kendi kitleniz planlanır.',
+   'Kendi sitenizi ziyaret eden, içeriğinizle etkileşen ve mevcut müşterilerinizden hangi kitlelere reklam gösterileceğini belirler. Rakibe ve kategoriye göre reklamlar 12.7 / 12.8\'de, burada yalnız kendi kitleniz planlanır.',
    'Reklam kanalı seçiliyse.', 'Fiyat sayfası ziyaretçisi, form terk eden, blog okuru, mevcut müşteriye üst satış.',
    'Yeniden pazarlama kitleleri: {labels}.', [PAID, SEM],
    [O('commercial', 'Ticari sayfa ziyaretçileri (önerilen)', 'Hizmet, fiyat ya da ürün sayfasını görüp dönüşmeyenler.', 'Her reklam planı.', 'Fiyat sayfası ziyaretçisine teklif.',
@@ -1112,8 +1112,8 @@ F_RESULTS = [
 NEW_SECTIONS = [
  {'id': 'vp_social_ads', 'name': 'LinkedIn ve TikTok Reklam Planı', 'en': 'LinkedIn & TikTok Ads Plan', 'icon': '▤',
   'desc': 'LinkedIn ve TikTok reklamlarının yıllık plana nasıl gireceğini belirler: hedef hesaplar, Lead Gen Form, doküman ve uzman reklamları; Spark Ads, içerik üretici, anlık form ve kreatif yenileme',
-  'guide': {'purpose': 'LinkedIn ve TikTok reklamları yıllık planın aylık bütçe tablosuna ve haftalık reklam takvimine girer. Kampanya ayrıntıları 12. LinkedIn menüsünden ve 3. Pazarlama › TikTok Ads\'ten gelir; 8. menüde bu kanalların kayıt yeri olmadığı için kampanyalar raporda yazılır.',
-            'criteria': ['LinkedIn kitlesi 11. Satış İstihbaratı\'ndaki ICP ve hedef hesaplarla tutarlı mı?',
+  'guide': {'purpose': 'LinkedIn ve TikTok reklamları yıllık planın aylık bütçe tablosuna ve haftalık reklam takvimine girer. Kampanya ayrıntıları 11. LinkedIn menüsünden ve 3. Pazarlama › TikTok Ads\'ten gelir; 13. menüde bu kanalların kayıt yeri olmadığı için kampanyalar raporda yazılır.',
+            'criteria': ['LinkedIn kitlesi 10. Satış İstihbaratı\'ndaki ICP ve hedef hesaplarla tutarlı mı?',
                          'TikTok kreatiflerinin yenileme takvimi haftalara yazıldı mı?',
                          'İçerik üretici paylaşımlarında “Reklam” ya da “Tanıtım” etiketi planlandı mı?'],
             'pitfalls': ['LinkedIn\'de geniş kitleye düşük bütçeyle başlamak: B2B kitlede bütçe hedef hesaplara odaklanmalıdır.',
@@ -1131,7 +1131,7 @@ NEW_SECTIONS = [
             'resources': [SRC_GSEGM, SRC_CMATCH, SRC_MWCA, SRC_LIRT, SRC_RG2026]}},
 ]
 RESULTS_SECTION = {'id': 'vp_results', 'name': 'Plan Takibi: Hedef ve Gerçekleşen', 'en': 'Plan Tracking: Target vs Actual', 'icon': '◑',
-  'desc': 'Planın her ay gerçekleşen organik ve reklam sonuçlarını tutar; yıllık hedeflerle ve dönüşüm değerleriyle karşılaştırır, 13. menü dashboard\'unda özetler',
+  'desc': 'Planın her ay gerçekleşen organik ve reklam sonuçlarını tutar; yıllık hedeflerle ve dönüşüm değerleriyle karşılaştırır, 12. menü dashboard\'unda özetler',
   'guide': {'purpose': 'Plan, sonuçlar her ay ölçülüp hedefle karşılaştırılmadıkça düzeltilemez. Aylık kontrol aşaması Claude\'a son ayın organik tıklama ve dönüşümünü, reklam harcamasını, dönüşümünü ve dönüşüm değerini çıkarttırır; sonuç bu tabloya içe aktarılır. Yıllık hedefe göre ilerleme, gerçekleşen ROAS ve başa baş ROAS buradan hesaplanır.',
             'criteria': ['Her ay aynı kaynaklardan ve aynı tanımlarla mı ölçülüyor (ör. organik dönüşüm GA4 anahtar etkinlikleri)?',
                          'Hedefe göre ilerleme kaydedilen ay sayısıyla orantılı mı?',
@@ -1150,7 +1150,7 @@ _pool['desc'] = ('Claude\'un fırsat raporundaki kelime fırsatlarını ve rakip
 _pool['guide']['purpose'] += (' Yakın sıra, düşen sayfa, düşük tıklama oranı ve kanibalizasyon fırsatlarında iş çoğu zaman mevcut sayfanın güncellenmesidir: '
                               'fırsattan güncelleme görevi açılır (yapılacak değişiklik ve hedef tarih), görev Yapılacaklar\'a düşer ve tamamlanınca fırsat “Yayımlandı” olur.')
 _rep = [x for x in SECTIONS if x['id'] == 'vp_report'][0]
-_rep['guide']['purpose'] += (' LinkedIn ve TikTok kampanyaları da raporda kalır; aylık kontrolün performans değerleri 13 › Plan Takibi\'ne, e-postalar 8.7 Mailing\'e aktarılır.')
+_rep['guide']['purpose'] += (' LinkedIn ve TikTok kampanyaları da raporda kalır; aylık kontrolün performans değerleri 12 › Plan Takibi\'ne, e-postalar 13.7 Mailing\'e aktarılır.')
 _kw = [x for x in SECTIONS if x['id'] == 'vp_kw'][0]
 _kw['guide']['resources'] = _kw['guide'].get('resources', []) + [SRC_BINGAI, SRC_AIFEAT]
 
@@ -1384,7 +1384,7 @@ def _ext(fields, extra):
 _ext([_F(F_SCOPE, 'vp_budget_split')] + [f for f in F_GEO if f['id'] in ('vp_scenarios', 'vp_scenario_step', 'vp_forecast_basis', 'vp_scen_table')], ADX)
 _ext(F_RETARGET, ['microsoft_ads', 'other_ads'])
 _F(F_SCOPE, 'vp_budget_split')['explanation'] = ('Reklam kanallarının aylık bütçelerinin yıl içinde nasıl dağıtılacağını belirler. Toplam bütçe Pazarlama › Google Ads, Meta Ads, LinkedIn Ads ve TikTok Ads\'teki Aylık Bütçe kararlarından, '
-                                                 'Microsoft Ads, pazar yeri ve diğer kanalların bütçesi 13. menüdeki Diğer Reklam Kanallarının Bütçesi\'nden gelir.')
+                                                 'Microsoft Ads, pazar yeri ve diğer kanalların bütçesi 12. menüdeki Diğer Reklam Kanallarının Bütçesi\'nden gelir.')
 
 _cur = [{'value': 'TL', 'label': 'TL'}, {'value': 'USD', 'label': 'USD'}, {'value': 'EUR', 'label': 'EUR'}]
 F_OTHER = [
@@ -1402,10 +1402,10 @@ F_OTHER = [
    gate=[{'field': 'vp_channels', 'in': ADX}]),
  M('vp_ms_plan', 'Microsoft Ads Planı', 'Microsoft Ads Plan', 'multiselect',
    'Microsoft Ads\'in yıllık plana nasıl gireceğini belirler. Microsoft Ads Türkiye\'de Şubat 2022\'den beri açıktır (Türkçe reklam dili); arama kampanyaları Google Ads\'ten içe aktarılabilir.',
-   'Microsoft Ads plana alınıyorsa.', 'Google arama kampanyaları haftalık zamanlanmış içe aktarmayla taşınır, bütçe 13. menüden, UET etiketi ve aynı dönüşümler.',
+   'Microsoft Ads plana alınıyorsa.', 'Google arama kampanyaları haftalık zamanlanmış içe aktarmayla taşınır, bütçe 12. menüden, UET etiketi ve aynı dönüşümler.',
    'Microsoft Ads şu kurallarla planlanır: {labels}.', [SEM, MEAS],
    [O('import', 'Google Ads kampanyalarını içe aktarma (önerilen)', 'Microsoft Advertising\'in Google içe aktarma aracı; günlük, haftalık ya da aylık zamanlanabilir.', 'Google arama kampanyaları varsa.', 'Haftalık zamanlanmış içe aktarma.',
-      'Google Ads arama kampanyaları Microsoft Advertising\'in Google içe aktarma aracıyla taşınır (gelişmiş içe aktarmada yalnız seçilen kampanyalar); içe aktarma sonrası atlanan ve değiştirilen öğeler özetten kontrol edilir. Microsoft\'un en düşük teklif ve bütçesinin altındaki değerler varsayılan olarak yükseltildiği için bütçe içe aktarmadan sonra 13. menüdeki tutara göre düzeltilir.'),
+      'Google Ads arama kampanyaları Microsoft Advertising\'in Google içe aktarma aracıyla taşınır (gelişmiş içe aktarmada yalnız seçilen kampanyalar); içe aktarma sonrası atlanan ve değiştirilen öğeler özetten kontrol edilir. Microsoft\'un en düşük teklif ve bütçesinin altındaki değerler varsayılan olarak yükseltildiği için bütçe içe aktarmadan sonra 12. menüdeki tutara göre düzeltilir.'),
     O('separate', 'Ayrı bütçe, negatifler ve teklif (önerilen)', 'İçe aktarılan kampanyanın bütçesi Google\'ınkinin kopyası değildir.', 'İçe aktarma kullanılıyorsa.', 'Google 30.000, Microsoft 3.000.',
       'Microsoft Ads bütçesi Diğer Reklam Kanallarının Bütçesi\'nden gelir; zamanlanmış içe aktarmada bütçe ve teklif içe aktarılmaz (ayar kapatılır) ya da her içe aktarmadan sonra düzeltilir. Arama terimi raporundan Microsoft\'a özgü negatifler eklenir.'),
     O('uet', 'UET etiketi ve dönüşüm hedefleri (önerilen)', 'Microsoft\'un site etiketi; dönüşümler Google Ads\'tekiyle aynı olaylar.', 'Her Microsoft Ads kurulumunda.', 'Form gönderimi ve teklif talebi UET dönüşüm hedefi.',
@@ -1448,7 +1448,7 @@ F_OTHER = [
     O('q', 'üç ayda bir', 'Yalnız önemli konular.', 'Video ikincil kanal.', 'Çeyreklik ürün tanıtımı.', '')],
    gate=[{'field': 'vp_channels', 'in': ['youtube']}]),
  M('vp_yt_plan', 'YouTube İçerik Kuralları', 'YouTube Content Rules', 'multiselect',
-   'Organik YouTube içeriğinin yıllık plana nasıl gireceğini belirler. Videolar içerik planında ayrı satır olarak yer alır; 8. İçerik Planlama\'da video kaydı olmadığı için yalnız raporda ve takvimde tutulur.',
+   'Organik YouTube içeriğinin yıllık plana nasıl gireceğini belirler. Videolar içerik planında ayrı satır olarak yer alır; 13. İçerik Planlama\'da video kaydı olmadığı için yalnız raporda ve takvimde tutulur.',
    'YouTube plana alındıysa.', 'Her rehber yazısından bir video, her videodan iki Short, bölümlü açıklama, konu kümesine göre oynatma listesi.',
    'YouTube içeriği şu kurallarla planlanır: {labels}.', [VIDEO, P + 'social_media_marketing/kanal-yonetimi-yoneticisi/youtube-uzmani'],
    [O('from_blog', 'Blog yazılarından video türetme (önerilen)', 'Arama hacmi yüksek rehber yazıları videoya çevrilir.', 'Blog planlanıyorsa.', '“Nasıl seçilir?” yazısından video.',
@@ -1544,7 +1544,7 @@ F_REALLOC = [
     O('season', 'Mevsimsel zirve öncesi kesinti yok', 'Zirveden önceki haftalarda bütçe azaltılmaz.', 'Mevsimsel talep varsa.', 'Kasım zirvesi öncesi eylül-ekimde kesinti yok.',
       'Mevsimsel zirveye 6–8 hafta kala ve zirve boyunca kesinti önerilmez; zirve sonrası değerlendirme yapılır.'),
     O('awareness', 'Bilinirlik bütçesi dönüşümle kesilmez', 'Farkındalık kampanyaları kendi göstergeleriyle değerlendirilir.', 'Marka bilinirliği plana alındıysa.', 'YouTube erişim kampanyası ROAS\'la değerlendirilmez.',
-      'Marka bilinirliği kampanyaları ROAS ya da dönüşüm başı maliyetle değil 13. menüdeki bilinirlik göstergeleriyle değerlendirilir ve kaydırmanın kaynağı olmaz.'),
+      'Marka bilinirliği kampanyaları ROAS ya da dönüşüm başı maliyetle değil 12. menüdeki bilinirlik göstergeleriyle değerlendirilir ve kaydırmanın kaynağı olmaz.'),
     O('reserve', 'Test ve fırsat rezervi', 'Yıllık bütçenin küçük bir payı yeni kanal ve kampanya denemelerine.', 'Deneme yapılacaksa.', 'Rezervden yeni kampanya testi.',
       'Yıllık reklam bütçesinin küçük bir payı test ve fırsat rezervi olarak ayrılır (oranı reklam planında yazılır); rezerv kullanımı da Bütçe Kaydırma Kaydı\'na yazılır.'),
     O('regions', 'Bölge payları da aynı kuralla', 'Bölge bütçesi ayrıysa.', 'Bölgeye göre bütçe seçildiyse.', 'Ankara\'dan İstanbul\'a pay.',
@@ -1841,7 +1841,7 @@ F_SCOPE[_k + 1:_k + 1] = [
    [O('throttle', 'Lead kampanyalarında bütçeyi düşürme (önerilen)', 'Kapasite dolarken lead kampanyalarının bütçesi azaltılır; marka ve bilinirlik kampanyalarına dokunulmaz.', 'Kapasite sık aşılıyorsa.', 'İki hafta üst üste kapasitenin üstünde → bütçe −%20.',
       'Aylık lead hedefi kapasiteyle sınırlıdır; gelen lead sayısı iki hafta üst üste kapasitenin üstündeyse lead kampanyalarının bütçesi düşürülür (Bütçe Yeniden Dağıtma Kuralları\'nın onayıyla), marka ve bilinirlik kampanyaları bu kesintinin dışındadır.'),
     O('prioritize', 'Lead\'leri önceliğe göre sıralama (önerilen)', 'Önce en uygun lead\'ler aranır.', 'Lead puanlaması varsa.', 'A öncelikli lead 1 saat, C öncelikli 2 iş günü.',
-      'Lead\'ler 11. Satış İstihbaratı\'ndaki öncelik puanına ya da CRM lead puanlamasına göre sıralanır; ilk dönüş süresi hedefi önce yüksek öncelikliler için tutulur.'),
+      'Lead\'ler 10. Satış İstihbaratı\'ndaki öncelik puanına ya da CRM lead puanlamasına göre sıralanır; ilk dönüş süresi hedefi önce yüksek öncelikliler için tutulur.'),
     O('schedule', 'Reklamları çalışma saatlerinde gösterme', 'Kimsenin dönemeyeceği saatlerde lead toplanmaz.', 'Telefon ya da hızlı dönüş önemliyse.', 'Hafta içi 09:00–18:00.',
       'Lead kampanyalarının reklamları Ortak Bilgiler › Çalışma Saatleri\'ne göre zamanlanır (Google Ads reklam zamanlaması hesap saat dilimine göredir ve kampanya başına günde en çok 6 zaman aralığı alır); telefon araması reklamları yalnız açık saatlerde gösterilir.'),
     O('qualify', 'Formda nitelendirme sorusu', 'Hizmet bölgesi, bütçe ya da zamanlama sorusu düşük nitelikli lead\'i azaltır.', 'Lead çok ama satışa dönüş düşükse.', '“Ne zaman başlamayı düşünüyorsunuz?” sorusu.',
@@ -2365,8 +2365,8 @@ F_OWN = [
       'Aylık kontrol raporu her kanalın sorumlusuyla birlikte değerlendirilir; her sorumluya o kanalın yapılacaklar listesi verilir.'),
     O('access_review', 'Erişimler 3 ayda bir gözden geçirilir', 'Kim hangi hesaba erişiyor?', 'Birden çok kişi ya da dış kaynak varsa.', 'Ayrılan çalışan ve bitmiş ajans erişimi kaldırılır.',
       'Reklam, analitik, Search Console, etiket yöneticisi, sosyal medya ve CRM erişimleri 3 ayda bir gözden geçirilir; ayrılan kişinin ve sözleşmesi biten dış kaynağın erişimi aynı gün kaldırılır.'),
-    O('capacity', 'İş yükü kapasiteyle karşılaştırılır', '8.13 İş Gücü\'ndeki saatlerle.', 'İç ekip yürütüyorsa.', 'Haftalık iş yükü rol kapasitesini aşıyorsa iş dış kaynağa ya da sonraki haftaya.',
-      'İç ekibin yürüttüğü kanalların iş yükü 8.13 İş Gücü kapasitesiyle karşılaştırılır; aşılıyorsa iş dış kaynağa verilir ya da plan sıklığı düşürülür.')],
+    O('capacity', 'İş yükü kapasiteyle karşılaştırılır', '13.13 İş Gücü\'ndeki saatlerle.', 'İç ekip yürütüyorsa.', 'Haftalık iş yükü rol kapasitesini aşıyorsa iş dış kaynağa ya da sonraki haftaya.',
+      'İç ekibin yürüttüğü kanalların iş yükü 13.13 İş Gücü kapasitesiyle karşılaştırılır; aşılıyorsa iş dış kaynağa verilir ya da plan sıklığı düşürülür.')],
    recommend=[{'field': 'vp_channels', 'map': {c: ['one_owner', 'monthly_review'] for c in ['blog', 'social', 'email', 'youtube']}},
               {'field': 'vp_channels', 'map': {c: ['one_owner', 'four_eyes', 'monthly_review', 'access_review'] for c in ['google_ads', 'meta_ads', 'linkedin_ads', 'tiktok_ads', 'microsoft_ads']}}]),
  M('vp_outsource', 'Dış Kaynak Kullanımı', 'Outsourcing', 'select',
@@ -2470,7 +2470,7 @@ _gs['guide']['pitfalls'] = _gs['guide'].get('pitfalls', []) + ['Reklam metnini �
 
 # ---------- 2026-12-14: organikte üst sıradaki kelimelerde reklam (kullanıcı isteği) ----------
 # Doğrulanan (2026-12-14): Google Ads “Ücretli ve organik arama raporu” Search Console hesabının Google Ads'e bağlanmasını gerektirir
-# (support.google.com/google-ads/answer/3097241). Karar ölçümü 13. menü › Reklam Katkısı Testleri'ndeki “marka kampanyasını durdurma”
+# (support.google.com/google-ads/answer/3097241). Karar ölçümü 12. menü › Reklam Katkısı Testleri'ndeki “marka kampanyasını durdurma”
 # ve bölge deneyi testlerine bağlanır.
 SRC_PAIDORG = R('Google Ads — Ücretli ve organik arama sonuçlarını ölçme', 'https://support.google.com/google-ads/answer/3097241?hl=tr',
                 'Ücretli ve organik arama raporu için Search Console hesabı Google Ads\'e bağlanmalıdır.')
@@ -2560,7 +2560,7 @@ F_REP[_ie + 1:_ie + 1] = F_SUMMARY
 
 # ---------- 2026-12-15: SMS ve WhatsApp duyuruları yıllık planda (kullanıcı isteği) ----------
 # Sıklık, gönderim zamanı, uzunluk ve izin kuralları Pazarlama › SMS'te (mk_sms_*), WhatsApp mesaj ve şablon kuralları Meta Servisleri › WhatsApp'ta
-# (mt_wa_*) kalır; 13. menü yalnız yıllık takvimdeki yerini ve bağlantıları belirler. Proje Geneli Kurallar › SMS Kullanımı “yasak” ise SMS kanalı çelişkidir.
+# (mt_wa_*) kalır; 12. menü yalnız yıllık takvimdeki yerini ve bağlantıları belirler. Proje Geneli Kurallar › SMS Kullanımı “yasak” ise SMS kanalı çelişkidir.
 _ch = [f for f in F_SCOPE if f['id'] == 'vp_channels'][0]
 _iy = [k for k, o in enumerate(_ch['options']) if o['value'] == 'email'][0]
 _ch['options'][_iy + 1:_iy + 1] = [
@@ -2580,8 +2580,8 @@ F_CONTENT.insert(_ie + 1, M('vp_msg_plan', 'SMS ve WhatsApp Planı', 'SMS & What
    'SMS ve WhatsApp duyuruları şu kurallarla planlanır: {labels}.', [CAL, PAID],
    [O('campaign', 'Kampanya duyurusu ve son gün hatırlatması (önerilen)', 'Kampanya Takvimi\'ndeki kampanyalar.', 'Kampanya takvimi varsa.', 'Başlangıç günü duyuru, bitişten bir gün önce hatırlatma.',
       'Kampanya Takvimi\'ndeki kampanyalar için başlangıç günü duyuru ve bitişten bir gün önce son gün hatırlatması planlanır; bir kampanya için en çok iki mesaj.'),
-    O('seasonal', 'Özel günler', '8.6 Özel Günler\'deki yüksek önemli günler.', 'Özel gün takvimi kullanılıyorsa.', 'Anneler Günü öncesi kutlama ve teklif.',
-      'Yalnız 8.6 Özel Günler\'de yüksek önemli işaretlenen günler için mesaj planlanır.'),
+    O('seasonal', 'Özel günler', '13.6 Özel Günler\'deki yüksek önemli günler.', 'Özel gün takvimi kullanılıyorsa.', 'Anneler Günü öncesi kutlama ve teklif.',
+      'Yalnız 13.6 Özel Günler\'de yüksek önemli işaretlenen günler için mesaj planlanır.'),
     O('reminders', 'Hatırlatmalar ayrı tutulur', 'Randevu, etkinlik, sepet ve sipariş bilgilendirmeleri.', 'Randevu, etkinlik ya da e-ticaret varsa.', 'Etkinlikten bir gün önce hatırlatma.',
       'Randevu, etkinlik, sipariş ve hizmet bilgilendirmeleri tanıtım mesajlarından ayrı planlanır ve tanıtım içermez; içerik tanıtım içeriyorsa ticari ileti kurallarına tabidir.'),
     O('segment', 'Yalnız ilgili segmente (önerilen)', 'Bütün listeye değil.', 'Listede farklı müşteri grupları varsa.', 'İstanbul kampanyası yalnız İstanbul\'daki alıcılara.',
@@ -2633,7 +2633,7 @@ F_GBPPOST = [
       'Yeni blog yazıları ve haberler kısa “Güncelleme” duyurusuna çevrilir; düğme yazının adresine gider.'),
     O('offers', 'Kampanyalar “Teklif” olarak', 'Kampanya Takvimi\'ndeki indirimler.', 'Kampanya takvimi varsa (otel değilse).', '“Sezon sonu %20” teklifi, 20–26 Kasım.',
       'Kampanya Takvimi\'ndeki indirimler başlık, başlangıç ve bitiş tarihiyle “Teklif” duyurusu olarak açılır; kupon kodu ve koşullar eklenir; konaklama işletmeleri (oteller) teklif duyurusu açamaz ve duyuruda indirimden söz edemez.'),
-    O('events', 'Etkinlikler “Etkinlik” olarak', '8.8 Etkinlikler ve marka etkinlikleri.', 'Etkinlik planlanıyorsa.', 'Seminer: başlık, tarih, saat, kayıt düğmesi.',
+    O('events', 'Etkinlikler “Etkinlik” olarak', '13.8 Etkinlikler ve marka etkinlikleri.', 'Etkinlik planlanıyorsa.', 'Seminer: başlık, tarih, saat, kayıt düğmesi.',
       'Etkinlikler başlık, başlangıç ve bitiş tarih / saatiyle “Etkinlik” duyurusu olarak açılır; kayıt düğmesi etkinlik sayfasına gider.'),
     O('seasonal', 'Özel günler', 'Yüksek önemli özel günler.', 'Özel gün takvimi kullanılıyorsa.', 'Bayram çalışma saatleri duyurusu.',
       'Yüksek önemli özel günlerde kısa duyuru yayınlanır; tatil ve özel çalışma saatleri ayrıca profilin özel saatlerine girilir.'),
@@ -2691,7 +2691,7 @@ F_AFF = [
          {'id': 'trigger', 'label': 'Ödeme ne zaman', 'type': 'select', 'options': [{'value': 'sale', 'label': 'Satış anında'}, {'value': 'after_return', 'label': 'İade süresi bitince'}, {'value': 'qualified_lead', 'label': 'Nitelikli lead'}, {'value': 'first_purchase', 'label': 'İlk satın almada'}, {'value': 'contract', 'label': 'Sözleşme imzalanınca'}]},
          {'id': 'window', 'label': 'Takip süresi', 'type': 'number', 'unit': 'gün', 'min': 0, 'max': 365, 'decimals': 0, 'default': 30},
          {'id': 'note', 'label': 'Not', 'type': 'text', 'placeholder': 'ör. Kişi başı en çok 5 tavsiye'}],
-   mxNote='Komisyon satış tutarının yüzdesi ya da sabit tutar olabilir. Komisyon ve ödül brüt kâr marjını aşmamalı; 13.1 Dönüşüm Değeri ve Ürün ve Hizmet Öncelikleri\'ndeki marjla karşılaştırılır.',
+   mxNote='Komisyon satış tutarının yüzdesi ya da sabit tutar olabilir. Komisyon ve ödül brüt kâr marjını aşmamalı; 12.1 Dönüşüm Değeri ve Ürün ve Hizmet Öncelikleri\'ndeki marjla karşılaştırılır.',
    gate=AFF_GATE),
  M('vp_aff_budget', 'Program Bütçesi', 'Program Budget', 'matrix',
    'Ortaklık ve tavsiye programının yıllık bütçesi ve aylık ödeme tavanı. Bu tutar reklam kanallarının aylık bütçesine eklenmez; satış başına ödendiği için ayrı izlenir.',
@@ -2748,7 +2748,7 @@ SECTIONS.insert(_k + 1, AFF_SECTION)
 _st2 = [f for f in F_REP if f['id'] == 'vp_stages'][0]
 _ao = [o for o in _st2['options'] if o['value'] == 'ads'][0]
 _ao['showIf'] = [{'field': 'vp_channels', 'in': ['google_ads', 'meta_ads', 'linkedin_ads', 'tiktok_ads', 'microsoft_ads', 'marketplace_ads', 'other_ads', 'affiliate', 'referral']}]
-_ao['explanation'] = 'Reklam kanallarının kampanyaları, haftalık / aylık reklam ve bütçe planı, ortaklık ve tavsiye programı; 8.9 / 8.10 JSON.'
+_ao['explanation'] = 'Reklam kanallarının kampanyaları, haftalık / aylık reklam ve bütçe planı, ortaklık ve tavsiye programı; 13.9 / 13.10 JSON.'
 
 # ---------- 2026-12-15: bağlantı (backlink) ve dijital PR planı (kullanıcı isteği) ----------
 # Google spam politikaları › Bağlantı spam'i (ücretli / takas / otomatik bağlantı, optimize anchor'lu konuk yazı ve bülten, düşük kaliteli dizin);
@@ -2865,7 +2865,7 @@ SECTIONS.insert(_k + 1, LINK_SECTION)
 _ao['showIf'][0]['in'].append('links')
 _co = [o for o in _st2['options'] if o['value'] == 'content'][0]
 _co['showIf'] = [{'field': 'vp_channels', 'in': ['blog', 'social', 'email', 'youtube', 'sms', 'whatsapp', 'gbp', 'links']}]
-_co['explanation'] = 'Haftalık ve aylık blog, sosyal medya, e-posta, YouTube, SMS / WhatsApp, İşletme Profili ve bağlantı / dijital PR planı; 8.3 / 8.4 / 8.7 JSON.'
+_co['explanation'] = 'Haftalık ve aylık blog, sosyal medya, e-posta, YouTube, SMS / WhatsApp, İşletme Profili ve bağlantı / dijital PR planı; 13.3 / 13.4 / 13.7 JSON.'
 _co['scenario'] = 'Blog, sosyal medya ya da başka bir içerik kanalı planlanıyorsa.'
 
 # ---------- 2026-12-15: içerik budama ve birleştirme (kullanıcı isteği) ----------
@@ -3004,7 +3004,7 @@ F_CUST = [
     O('vip', 'En değerli müşteri ayrıcalıkları', 'Öncelikli destek, erken erişim.', 'Değer katmanı varsa.', 'Yeni ürüne erken erişim.', 'En değerli müşteri grubuna öncelikli destek ve erken erişim gibi ayrıcalıklar tanınır.'),
     O('feedback', 'Memnuniyet anketi ve yorum isteme', 'NPS, değerlendirme.', 'Anket ya da yorum toplanıyorsa.', 'Teslimattan 7 gün sonra anket.', 'Satın almadan sonra memnuniyet anketi gönderilir; yorum isteme karşılığında ödül verilmez ve olumlu yorum seçilerek istenmez.'),
     O('content', 'Müşteri içerikleri ve bülten', 'Kullanım rehberi, ipuçları, yenilikler.', 'Her işte.', 'Aylık müşteri bülteni.', 'Mevcut müşterilere kullanım rehberi, ipucu ve yenilik içerikleri hazırlanır; bülten tanıtım içeriyorsa ticari ileti izni aranır.'),
-    O('community', 'Müşteri topluluğu ve etkinlikleri', 'Kullanıcı grubu, webinar.', 'Kullanıcı topluluğu kurulabiliyorsa.', 'Çeyreklik kullanıcı buluşması.', 'Müşteri topluluğu ve etkinlikleri yıllık takvime yerleştirilir (8.8 Etkinlikler).')],
+    O('community', 'Müşteri topluluğu ve etkinlikleri', 'Kullanıcı grubu, webinar.', 'Kullanıcı topluluğu kurulabiliyorsa.', 'Çeyreklik kullanıcı buluşması.', 'Müşteri topluluğu ve etkinlikleri yıllık takvime yerleştirilir (13.8 Etkinlikler).')],
    gate=CU_GATE,
    recommend=[{'field': 'vp_cust_segments', 'map': {'lifecycle': ['onboarding', 'winback'], 'rfm': ['vip'], 'product': ['cross_sell'], 'tier': ['loyalty', 'vip'], 'accounts': ['renewal']}}]),
  M('vp_cust_rules', 'İleti ve İzin Kuralları', 'Message & Consent Rules', 'multiselect',

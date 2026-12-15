@@ -10,7 +10,7 @@
    records — genel tablo: columns:[{id,label,type text|number|select|multiselect|boolean|url|date,options?,unit?,min?,max?,decimals?}];
              layout:"cards" → her satır açılır kart (çok sütunlu kayıtlar; özet çipleri summaryCols); window.FT_RULE[alan] kural metnini
              alanın kendi bloğuna bırakır (ör. G3 Hizmet Kaydı);
-             window.REC kaydı olan (8. menüdeki) kayıt alanlarına dokunulmaz. Değer satır nesneleri dizisi; boş satır kayda girmez
+             window.REC kaydı olan (13. menüdeki) kayıt alanlarına dokunulmaz. Değer satır nesneleri dizisi; boş satır kayda girmez
              (ekranda oturum boyunca FT_DRAFT'ta durur).
    rowsFrom: matris satırları başka bir çoklu seçimde seçilenlerle sınırlanır.
    showIfAny:[[koşullar],[koşullar]] — showIf'e ek olarak gruplardan en az biri sağlanmalı ("veya"); koşulda path:"satır.sütun" ile

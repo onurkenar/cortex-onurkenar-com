@@ -2,9 +2,9 @@
    SVC_F'deki metin kararı (oc_services) satır satır çizilir: ürün / hizmet adı + sayfa adresi (isteğe bağlı; "/yol/" ya da tam adres,
    yumuşak doğrulama) + sil; altta "Kalem ekle". Değer yine metindir, her kalem bir satır: "Ad | /sayfa-adresi/" (adres boşsa yalnız
    ad; girilen "|" → "/") — kural, prompt, JSON İndir, Ortak Bilgiler kartı ve oc_services'i "Ad | sayfa adresi" satırları olarak
-   okuyan 8.2 Ürün ve Hizmetler / 8.9 Google Ads / 8.10 Meta Ads (v26-products.js items(), kayıt anahtarı prSlug(ad)) değişmeden
+   okuyan 13.2 Ürün ve Hizmetler / 13.9 Google Ads / 13.10 Meta Ads (v26-products.js items(), kayıt anahtarı prSlug(ad)) değişmeden
    çalışır. Okurken ilk parça ad, kalan parçalar adres olur (fazla parça " / " ile birleşir, kayıp yok). Adı boş satır (yalnız
-   adres) kayda girmez — 8. menü adsız kalemi zaten yok sayar —, oturum boyunca SVC_DRAFT'ta durur. Referanslar düzenleyicisiyle (v26-refs) aynı yapı. Kaynak docs/v26/v26-svc.js →
+   adres) kayda girmez — 13. menü adsız kalemi zaten yok sayar —, oturum boyunca SVC_DRAFT'ta durur. Referanslar düzenleyicisiyle (v26-refs) aynı yapı. Kaynak docs/v26/v26-svc.js →
    docs/v26/urun_satir_ekle.py */
 const SVC_F={oc_services:1},SVC_DRAFT={},SVC_URL=/^(\/\S*|(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?)$/i;
 function svcClean(s){return String(s??"").replace(/[\r\n]+/g," ").replace(/\|/g,"/").trim()}

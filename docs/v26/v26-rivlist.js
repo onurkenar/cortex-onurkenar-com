@@ -1,9 +1,9 @@
 /* Rakip Listesi satır düzenleyicisi (2026-11-16, kullanıcı isteği: "1.7.1 Rakip Listesi ile 8.10.1 Rakip Kayıtları aynı içerik,
    1.7.1 Rakip Listesi'nde birleştirelim"; kararlar: satır + açılır ayrıntı — ayrıntılar yalnız Pazarlama › Rakip Analizi açıkken —,
-   8. menüde Karşı Aksiyonlar ve Potansiyel Müşteri Adayları kalır). RIV_F'deki metin kararı (oc_competitors) satır satır çizilir:
+   13. menüde Karşı Aksiyonlar ve Potansiyel Müşteri Adayları kalır). RIV_F'deki metin kararı (oc_competitors) satır satır çizilir:
    marka adı, web sitesi, tür (Doğrudan / Dolaylı / İkame) + sil; altta "+ Rakip ekle". Değer yine metindir, her rakip bir satır
    "Ad | adres | tür" (boş sondaki parçalar yazılmaz; adı yoksa "adres |  | tür" — ocRivals adı alan adından türetir; girilen "|" → "/"),
-   bu yüzden ocRivals ve onu okuyan her şey (SEO denetimi, Google / Meta Ads, içerik planının Rakipler sekmesi, 8. menü) değişmez.
+   bu yüzden ocRivals ve onu okuyan her şey (SEO denetimi, Google / Meta Ads, içerik planının Rakipler sekmesi, 13. menü) değişmez.
    Rakip Analizi açıkken her dolu satırın altında "Ayrıntılar" (window.RVD, v26-rivals.js: profil … reklam, kaynak uyarısı, Claude
    talimatı; değer state.ip_rv_list[slug]); ad değişince ayrıntılar yeni anahtara taşınır (RVD.remap; karşı aksiyon ve aday bağlantıları da). Boş satır kayda girmez,
    oturum boyunca RIV_DRAFT'ta durur. Ürün / Hizmet Listesi düzenleyicisiyle (v26-svc) aynı yapı. Kaynak docs/v26/v26-rivlist.js →

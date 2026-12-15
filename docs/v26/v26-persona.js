@@ -13,7 +13,7 @@
    kartların üstünde durum şeridi (.perCnt: karar, girilen persona sayısı, eksik / fazla, "Karara git"; karar yoksa girilen sayıya
    uyan seçeneği tek tıkla işaretleme), Persona Sayısı kararında kartlara bağlantı ve tanımlı persona adları (.perRelBox), kuralına
    "Kitle Notları'nda tanımlı personalar: …" cümlesi; sayı karara uymazsa iki kararda "Uyumsuzluk" (GR_EXTRA, çelişki sayacı).
-   Meta Ads bağlantısı (2026-12-14, kullanıcı isteği: "Persona kartlarını Meta Ads personalarıyla bağla"): 8.10 Meta Ads › Hedef
+   Meta Ads bağlantısı (2026-12-14, kullanıcı isteği: "Persona kartlarını Meta Ads personalarıyla bağla"): 13.10 Meta Ads › Hedef
    Kitle, Lead ve Ön Koşullar (ip_meta_base) görünürken kartların üstünde .perMeta notu (Meta Ads'teki personalar, kartlarda olup
    orada olmayanlar, "Meta Ads personalarına git"); aktarma düğmesi Meta Ads tarafında (v26-meta-ads.js › perPull).
    Kaynak docs/v26/v26-persona.js → docs/v26/persona_ekle.py */

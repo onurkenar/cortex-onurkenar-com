@@ -1,4 +1,4 @@
-/* 12. LinkedIn menü alanı — arayüz (2026-12-10, kullanıcı isteği: "linkedin reklam türleri ve reklam oluşturma ile ilgili
+/* 11. LinkedIn menü alanı — arayüz (2026-12-10, kullanıcı isteği: "linkedin reklam türleri ve reklam oluşturma ile ilgili
    talimatların olduğu bir bölüm … reklam yayınlama / uygulama için seçimlere göre otomatik bir prompt da oluşmalı"; kararlar: ayrı ana
    menü, prompt hem Campaign Manager kurulumu + reklam metinleri hem site kodu, kayıt ekranı sonraya).
    - Menü alanı "linkedin" (AREA), şerit düğmesi MODS'tan (data-mod="linkedin", MT_NUM.linkedin = 12), ≤ 900 px çekmecede

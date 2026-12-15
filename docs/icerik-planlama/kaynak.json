@@ -146,7 +146,7 @@
    "name": "Hukuk & İş Gücü",
    "en": "Legal & Workforce",
    "icon": "⚖",
-   "desc": "Dönemin hukuk genel değerlendirmeleri, 8. menü kayıtlarından çıkan hukuk inceleme listesi (riskli ifade taramasıyla) ve içerik türü başına tahmini süreyle iş gücü kapasite planı",
+   "desc": "Dönemin hukuk genel değerlendirmeleri, 13. menü kayıtlarından çıkan hukuk inceleme listesi (riskli ifade taramasıyla) ve içerik türü başına tahmini süreyle iş gücü kapasite planı",
    "refs": [
     "oc_competitors"
    ]
@@ -213,7 +213,7 @@
    "label": "Sosyal Paylaşım Kayıtları",
    "en": "Social Post Records",
    "type": "records",
-   "explanation": "Dönemde yayımlanacak her sosyal medya paylaşımı bir kayıttır: yayın tarihi ve saati, format (Pazarlama › İçerik Formatları'ndan), kategori, huni, başlık, kanca, bağlı blog yazısı, CTA ve bağlantı; içerik planında sahne / slayt planı, gönderi metni ({link} yer tutucusuyla) ve etiketler. Taslaklar 8. menü › Blog Yazıları'nda bir yazıdan türetilebilir, kayıtlar elle eklenebilir ya da Claude'un ürettiği plan JSON olarak içe aktarılabilir; plan dosyasının Konular › Sosyal paylaşımlar bölümüne aktarılır.",
+   "explanation": "Dönemde yayımlanacak her sosyal medya paylaşımı bir kayıttır: yayın tarihi ve saati, format (Pazarlama › İçerik Formatları'ndan), kategori, huni, başlık, kanca, bağlı blog yazısı, CTA ve bağlantı; içerik planında sahne / slayt planı, gönderi metni ({link} yer tutucusuyla) ve etiketler. Taslaklar 13. menü › Blog Yazıları'nda bir yazıdan türetilebilir, kayıtlar elle eklenebilir ya da Claude'un ürettiği plan JSON olarak içe aktarılabilir; plan dosyasının Konular › Sosyal paylaşımlar bölümüne aktarılır.",
    "rule": "Sosyal paylaşım kayıtları: {value}.",
    "scenario": "Sosyal medyada düzenli paylaşım yapılacaksa ve paylaşımların takvimi, formatı ve metinleri yayından önce planlanıp ekipçe izlenecekse önem kazanır.",
    "example": "Bir blog yazısından Reels, Carousel ve tek görsel taslakları türetilir; her birinin kancası ve sahne / slayt planı yazılır, gönderi metnine {link} konur; plan sayfasında haftalara dağılmış kartlar olarak görünür.",
@@ -253,7 +253,7 @@
    "label": "Mailing Kayıtları",
    "en": "Mailing Records",
    "type": "records",
-   "explanation": "Dönemde gönderilecek her e-posta bir kayıttır: gönderim tarihi ve saati, mail türü (Pazarlama › Mail Türleri'nden), sıra (1 tanıtım, 2 karar), kategori, segment, bağlı blog ve ürün; metinde konu satırı (en çok 60), ön izleme (en çok 110, konuyu tekrar etmez), selamlama, giriş, alt başlıklı bölümler ve CTA; isteğe bağlı ikinci CTA, A/B için B konu satırı / ön izleme ve ilgili bağlantılar. Taslaklar 8. menü › Blog Yazıları'nda bir yazının başlık grubundan iki mail olarak türetilebilir; kayıtlar plan dosyasının Mailing bölümüne aktarılır.",
+   "explanation": "Dönemde gönderilecek her e-posta bir kayıttır: gönderim tarihi ve saati, mail türü (Pazarlama › Mail Türleri'nden), sıra (1 tanıtım, 2 karar), kategori, segment, bağlı blog ve ürün; metinde konu satırı (en çok 60), ön izleme (en çok 110, konuyu tekrar etmez), selamlama, giriş, alt başlıklı bölümler ve CTA; isteğe bağlı ikinci CTA, A/B için B konu satırı / ön izleme ve ilgili bağlantılar. Taslaklar 13. menü › Blog Yazıları'nda bir yazının başlık grubundan iki mail olarak türetilebilir; kayıtlar plan dosyasının Mailing bölümüne aktarılır.",
    "rule": "Mailing kayıtları: {value}.",
    "scenario": "E-posta pazarlaması yapılacaksa ve gönderimlerin takvimi, konu satırları ve metinleri yayından önce planlanıp hukuk ve onay sürecinden geçecekse önem kazanır.",
    "example": "“Süreç Otomasyonu” grubundan iki mail türetilir: 20 Ekim'de yazıya yönlendiren tanıtım maili, 7 gün sonra ücretsiz analiz teklifli karar maili; konu satırları sayaçla 60 karakterin altında tutulur.",
@@ -363,7 +363,7 @@
    "label": "Etkinlik Kayıtları",
    "en": "Event Records",
    "type": "records",
-   "explanation": "Dönemde düzenlenecek her etkinlik bir kayıttır: ad ve kısa ad, tür (Pazarlama › Etkinlik Türleri'nden), sayfa yolu, tarih, başlangıç ve bitiş saati, format, ücret, son kayıt günü; konuşmacılar, program, konular, hedef kitle, sunulanlar ve notlar. Aktivite planı Pazarlama › Etkinlikler › Aktivite Planı ve Duyuru Kanalları'na göre etkinlik gününden geriye ve ileriye kurulur (hafta sonu ve resmî tatiller en yakın iş gününe kayar); her aktivitenin tarihi, saati ve sorumlusu değiştirilebilir, gereksiz olan plandan çıkarılır. Ölçüm hedefleri, bağlı ürün / hizmet ve blog yazısı eklenir; etkinlik ve aktiviteleri 8. menü › Takvim'de görünür ve plan dosyasının Etkinlikler bölümüne aktarılır.",
+   "explanation": "Dönemde düzenlenecek her etkinlik bir kayıttır: ad ve kısa ad, tür (Pazarlama › Etkinlik Türleri'nden), sayfa yolu, tarih, başlangıç ve bitiş saati, format, ücret, son kayıt günü; konuşmacılar, program, konular, hedef kitle, sunulanlar ve notlar. Aktivite planı Pazarlama › Etkinlikler › Aktivite Planı ve Duyuru Kanalları'na göre etkinlik gününden geriye ve ileriye kurulur (hafta sonu ve resmî tatiller en yakın iş gününe kayar); her aktivitenin tarihi, saati ve sorumlusu değiştirilebilir, gereksiz olan plandan çıkarılır. Ölçüm hedefleri, bağlı ürün / hizmet ve blog yazısı eklenir; etkinlik ve aktiviteleri 13. menü › Takvim'de görünür ve plan dosyasının Etkinlikler bölümüne aktarılır.",
    "rule": "Etkinlik kayıtları: {value}.",
    "scenario": "Webinar, seminer, fuar ya da lansman düzenlenecekse ve duyurudan etkinlik sonrası takibe kadar işlerin tarih, kanal ve sorumluyla önceden planlanması gerekiyorsa önem kazanır.",
    "example": "12 Kasım'daki bir webinar için standart plan kurulur: 25 gün önce kayıt bağlantısı ve UTM hazırlığı, 21 gün önce e-posta daveti ve LinkedIn duyurusu, bir gün önce katılım bilgisi, etkinlikten 3 gün sonra teşekkür maili ve 7 gün sonra etkinlik raporu; hedef 150 kayıt ve %40 katılım olarak yazılır.",
@@ -636,7 +636,7 @@
    "label": "Rapor Takvimi",
    "en": "Reporting Calendar",
    "type": "records",
-   "explanation": "Rapor Ritmi kararına göre dönemin rapor günleri hesaplanır: haftalık raporlar seçilen gün, aylık raporlar her ayın ilk iş günü (önceki ayın sonuçları); hafta sonu ve resmî tatile düşen rapor sonraki iş gününe kayar. Sorumlu ve ek raporlar (kampanya sonu raporları) yazılır; rapor günleri 8. menü › Takvim'de görünür ve plan dosyasının Kılavuz sekmesine yazılır.",
+   "explanation": "Rapor Ritmi kararına göre dönemin rapor günleri hesaplanır: haftalık raporlar seçilen gün, aylık raporlar her ayın ilk iş günü (önceki ayın sonuçları); hafta sonu ve resmî tatile düşen rapor sonraki iş gününe kayar. Sorumlu ve ek raporlar (kampanya sonu raporları) yazılır; rapor günleri 13. menü › Takvim'de görünür ve plan dosyasının Kılavuz sekmesine yazılır.",
    "rule": "{value}",
    "scenario": "Raporların hangi gün, kim tarafından ve hangi çıktıyla hazırlanacağı dönem başında takvime bağlanacaksa önem kazanır.",
    "example": "Ekim–Aralık döneminde her pazartesi haftalık rapor (13 rapor) ve her ayın ilk iş günü aylık rapor (3 rapor); sorumlu pazarlama uzmanı, çıktılar PDF ve yönetici özeti.",
@@ -676,7 +676,7 @@
    "label": "Hukuk İnceleme Listesi",
    "en": "Legal Review List",
    "type": "records",
-   "explanation": "8. menüdeki blog, paylaşım, mailing, ürün, etkinlik, Google Ads ve Meta Ads kayıtlarından hukuk incelemesi gereken içerikler her açılışta yeniden hesaplanır: Hukuk Kapsamı'ndaki içerik türleri ile metninde üstünlük / kesinlik iddiası, fiyat / indirim / ücretsiz, sağlık / finans ifadesi, kişisel veri / müşteri adı ya da rakip adı geçenler. Her içerik için işaretlenen ifadeler gösterilir; inceleyecek kişi ve not yazılır, gerekmeyen içerik listeden çıkarılır. Claude ön inceleme talimatı kopyalanabilir. Liste plan dosyasının Hukuk sekmesine “Beklemede” görüş olarak gider.",
+   "explanation": "13. menüdeki blog, paylaşım, mailing, ürün, etkinlik, Google Ads ve Meta Ads kayıtlarından hukuk incelemesi gereken içerikler her açılışta yeniden hesaplanır: Hukuk Kapsamı'ndaki içerik türleri ile metninde üstünlük / kesinlik iddiası, fiyat / indirim / ücretsiz, sağlık / finans ifadesi, kişisel veri / müşteri adı ya da rakip adı geçenler. Her içerik için işaretlenen ifadeler gösterilir; inceleyecek kişi ve not yazılır, gerekmeyen içerik listeden çıkarılır. Claude ön inceleme talimatı kopyalanabilir. Liste plan dosyasının Hukuk sekmesine “Beklemede” görüş olarak gider.",
    "rule": "{value}",
    "scenario": "Yayın öncesi hangi içeriklerin hukuk görüşü gerektirdiği elle aranmadan, kayıtlardan çıkarılacaksa önem kazanır.",
    "example": "“%100 garantili sonuç” ifadesi geçen Google Ads grubu ve onaylı müşteri alıntısı içeren ürün sayfası listeye düşer; hukuk müşaviri atanır.",
@@ -691,7 +691,7 @@
    "label": "İş Gücü Kapasite Planı",
    "en": "Workforce Capacity Plan",
    "type": "records",
-   "explanation": "8. menüdeki kayıt sayıları (blog, paylaşım, mailing, etkinlik, ürün sayfası, Google Ads grubu, Meta kreatifi) içerik türü başına tahmini süreyle çarpılarak dönemin iş yükü saat olarak hesaplanır; her tür bir role (Pazarlama › İş Gücü › Roller) atanır, saat ücreti seçiliyse maliyet çıkar. Rol başına dönem kapasitesi yazılınca doluluk ve kapasite aşımı gösterilir. Özet plan dosyasının İş Gücü sekmesine gider; gerçekleşen süreler orada girilir.",
+   "explanation": "13. menüdeki kayıt sayıları (blog, paylaşım, mailing, etkinlik, ürün sayfası, Google Ads grubu, Meta kreatifi) içerik türü başına tahmini süreyle çarpılarak dönemin iş yükü saat olarak hesaplanır; her tür bir role (Pazarlama › İş Gücü › Roller) atanır, saat ücreti seçiliyse maliyet çıkar. Rol başına dönem kapasitesi yazılınca doluluk ve kapasite aşımı gösterilir. Özet plan dosyasının İş Gücü sekmesine gider; gerçekleşen süreler orada girilir.",
    "rule": "{value}",
    "scenario": "Planlanan içerik miktarının ekibin kapasitesine sığıp sığmadığı dönem başında görülecekse önem kazanır.",
    "example": "12 blog × 240 dk + 36 paylaşım × 60 dk + 6 mailing × 90 dk = 93 saat; sosyal medya uzmanının kapasitesi 30 saat iken 36 saat iş düştüğü için aşım uyarısı çıkar.",
@@ -789,12 +789,12 @@
    ]
   },
   "ip_calendar": {
-   "purpose": "Bu bölüm 8. menüdeki kayıtları tek takvimde gösterir: blog yazıları, sosyal paylaşımlar, Story Kullanımı “her paylaşımın Story sürümü” iken türetilen story'ler ve plan dönemine düşen özel günler. Takvim yeni kayıt tutmaz; bir kayda tıklayınca ilgili alt menüde açılır, tarih kayıt formunda değiştirilir. Görünen kayıtlar Google Takvim ve Outlook için .ics dosyası olarak indirilir.",
+   "purpose": "Bu bölüm 13. menüdeki kayıtları tek takvimde gösterir: blog yazıları, sosyal paylaşımlar, Story Kullanımı “her paylaşımın Story sürümü” iken türetilen story'ler ve plan dönemine düşen özel günler. Takvim yeni kayıt tutmaz; bir kayda tıklayınca ilgili alt menüde açılır, tarih kayıt formunda değiştirilir. Görünen kayıtlar Google Takvim ve Outlook için .ics dosyası olarak indirilir.",
    "criteria": [
     "Haftalar dengeli mi? Liste görünümü haftaları kayıt sayısıyla gösterir; yayın sıklığı kararından sapan yoğun ya da boş haftaları düzeltin.",
     "Blog ve paylaşım sırası doğru mu? Bir yazıdan türeyen paylaşım yazıdan sonra çıkar; takvimde aynı gün ya da önceki günde görünüyorsa tarihini değiştirin.",
     "Özel günle çakışma var mı? Anma ve dinî günlerde satış mesajı içeren paylaşım planlamayın; özel gün satırı ilgili günün üstünde görünür.",
-    "Takvim notu güncel mi? 8.1 Plan & Dönem › Takvim Notu takvimin altında görünür."
+    "Takvim notu güncel mi? 13.1 Plan & Dönem › Takvim Notu takvimin altında görünür."
    ],
    "pitfalls": [
     "İndirilen .ics dosyasını takvime ikinci kez almak; aynı kayıt kimliği güncellenir ama bazı takvim uygulamaları kopya oluşturabilir, önce eski içe aktarımı silin.",
@@ -913,7 +913,7 @@
    ]
   },
   "ip_legal": {
-   "purpose": "Bu bölüm dönemin hukuk incelemesini ve iş gücü planını tutar. Hukuk kapsamı, dayanaklar, birim ve onay akışı Pazarlama › Hukuk Değerlendirmesi ve Onay Akışı kararlarından; roller ve saat ücreti Pazarlama › İş Gücü kararlarından gelir. İnceleme listesi 8. menüdeki kayıtlardan kendiliğinden çıkar; kapasite planı kayıt sayılarını süreyle çarpar.",
+   "purpose": "Bu bölüm dönemin hukuk incelemesini ve iş gücü planını tutar. Hukuk kapsamı, dayanaklar, birim ve onay akışı Pazarlama › Hukuk Değerlendirmesi ve Onay Akışı kararlarından; roller ve saat ücreti Pazarlama › İş Gücü kararlarından gelir. İnceleme listesi 13. menüdeki kayıtlardan kendiliğinden çıkar; kapasite planı kayıt sayılarını süreyle çarpar.",
    "criteria": [
     "Kapsamdaki her içerik görüşten geçti mi? Hukuk zorunluysa görüşü olmayan içerik Onaylı işaretlenemez.",
     "Tarama işaretleri değerlendirildi mi? Otomatik tarama yalnız ifadeyi bulur; kararı hukukçu verir.",

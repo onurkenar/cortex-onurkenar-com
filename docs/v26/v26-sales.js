@@ -1,8 +1,8 @@
-/* 11. Satış İstihbaratı — ikinci tur arayüzü (2026-12-10). Veri docs/satis-istihbarati/ (kaynak.py + kaynak_kitle.py → satis.json → satis_ekle.py).
+/* 10. Satış İstihbaratı — ikinci tur arayüzü (2026-12-10). Veri docs/satis-istihbarati/ (kaynak.py + kaynak_kitle.py → satis.json → satis_ekle.py).
    - Hedef hesaplar (si_accounts): öncelik (A / B / C) Önceliklendirme Yöntemi'ne (si_priority) göre hesaplanır — kartların altında özet ve
      A hesapları, satın alma komitesi kapsamı; kurala "Öncelik dağılımı" ve CRM açıksa CRM aktarım cümlesi eklenir.
    - Hesap araştırma promptu (Claude) + JSON içe aktarma → si_accounts / si_contacts (firma adına göre güncellenir, yeni firma eklenir).
-   - 11.12 Satış Oyun Kitabı (si_playbook): rehberin başında oyun kitabı kutusu — satis-oyun-kitabi-<marka>.md (kopyala / indir / önizle),
+   - 10.12 Satış Oyun Kitabı (si_playbook): rehberin başında oyun kitabı kutusu — satis-oyun-kitabi-<marka>.md (kopyala / indir / önizle),
      rakip kartları (Rakipler › Rakip Listesi + Rakip Aksiyonları), kişiselleştirme promptu.
    - Uyarılar (GR_EXTRA): telefonla satışta izin kontrolü, site ziyaretçisi sinyali ve çerez onayı, aday bulma aracı ve yurt dışı aktarım,
      sahibi olmayan Tier 1 hesap, listede olmayan hesaba bağlı kişi, CRM'de toplu içe aktarma kaynağı.
@@ -82,7 +82,7 @@ function rivalCards(){let L=typeof ocRivals==="function"?ocRivals():[];if(!L.len
   return ["### "+(r.ad||r.url),[r.url?"- Site: "+r.url:"",r.tur?"- Tür: "+r.tur:""].filter(Boolean).join("\n"),
    acts.length?acts.map(a=>["- Hamle: "+(a.hamle||"—"),a.strateji?"  - Karşı strateji: "+a.strateji:"",a.avantaj?"  - Bizim avantajımız: "+a.avantaj:""].filter(Boolean).join("\n")).join("\n"):"- Karşı aksiyon girilmedi (Rakipler › Rakip Aksiyonları)."].filter(Boolean).join("\n")})}
 function playbookMd(){let sel=on("si_playbook_parts")&&Array.isArray(state.si_playbook_parts)&&state.si_playbook_parts.length?state.si_playbook_parts:PARTS,
- out=["# Satış oyun kitabı"+(brand()?" — "+brand():""),"",`> Cortex Configurator ile üretildi · ${new Date().toLocaleDateString("tr-TR")}. Kaynak: 11. Satış İstihbaratı kararları.`,""],
+ out=["# Satış oyun kitabı"+(brand()?" — "+brand():""),"",`> Cortex Configurator ile üretildi · ${new Date().toLocaleDateString("tr-TR")}. Kaynak: 10. Satış İstihbaratı kararları.`,""],
  blk=(t,L)=>{L=L.filter(Boolean);if(L.length)out.push("## "+t,"",...L.map(x=>/^(#|-|\|)/.test(x)?x:"- "+x),"")};
  PARTS.filter(p=>sel.includes(p)).forEach(p=>{
   if(p==="audiences"){blk("Hedef kitleler",[on("si_audiences")&&arr("si_audiences").length?"Satış hedef kitleleri: "+arr("si_audiences").map(v=>lab("si_audiences",v)).join(", ")+".":""]);
@@ -127,7 +127,7 @@ function warns(){let W=[],t="Satış İstihbaratı";
  if(tools.length&&has("modules_extra","crm")&&on("crm_lead_sources")&&!has("crm_lead_sources","import"))W.push({id:"crm_lead_sources",k:"Öneri",t,m:"Aday bulma aracı kullanılıyor ama CRM lead kaynaklarında toplu içe aktarma yok: araçtan gelen kayıtlar kaynak etiketiyle içe aktarılmalı."});
  return W}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(warns);
-/* 11.1.1 Satış Hedef Kitleleri ← 1.3.1 İş Modeli (+ Ek Modüller › pazar yeri): otomatik işaretleme.
+/* 10.1.1 Satış Hedef Kitleleri ← 1.3.1 İş Modeli (+ Ek Modüller › pazar yeri): otomatik işaretleme.
    Kitle hiç seçilmemişse ya da son otomatik seçimle aynıysa İş Modeli'ne göre yazılır (state.si_audAuto = son otomatik değer);
    kullanıcı kitle ekler / çıkarırsa (boşaltmak dahil) si_audAuto=false olur: seçimi korunur, artık güncellenmez. */
 const AUD="si_audiences";
