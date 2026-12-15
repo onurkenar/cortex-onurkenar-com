@@ -127,3 +127,17 @@ dialog.ftImp::backdrop{background:rgba(15,20,30,.45)}
 .ftImpFile:focus-within{outline:2px solid #2563eb;outline-offset:2px}
 [data-theme="dark"] .ftParts li span small,[data-theme="dark"] .ftAreaBox .ftSz,[data-theme="dark"] .ftImpOpened span,[data-theme="dark"] .ftImpOpened small{color:#9aa6b8}
 [data-theme="dark"] .ftImpOpened{background:#142035;border-color:#2c3a52}
+/* Klasörden yanıt, kural farkı, seçenek açıklaması (2026-12-15) */
+.ftImpChk{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+#ftImpDirR{margin:0 18px}
+.ftImpDirL{padding:8px 12px;border:1px solid #e3e8f0;border-radius:8px;font-size:13px}
+.ftImpDirL ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.ftImpDirL li{display:flex;justify-content:space-between;gap:8px}
+.ftImpDirL li small{display:block;color:#6b7585;font-size:11.5px}
+.ftImpTb tr.ftRuleR td{padding-top:0;border-bottom:1px solid #eef2f7}
+.ftImpTb tr:has(+ tr.ftRuleR) td{border-bottom:0}
+.ftRuleD summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#334a74}
+.ftRuleD p{margin:4px 0 0;font-size:12.5px;line-height:1.45}
+[data-theme="dark"] .ftImpDirL{border-color:#2c3a52}[data-theme="dark"] .ftImpDirL li small{color:#9aa6b8}
+[data-theme="dark"] .ftRuleD summary{color:#a9bde0}
+[data-theme="dark"] .ftImpTb tr.ftRuleR td{border-color:#2c3a52}

@@ -5391,6 +5391,20 @@ dialog.ftImp::backdrop{background:rgba(15,20,30,.45)}
 .ftImpFile:focus-within{outline:2px solid #2563eb;outline-offset:2px}
 [data-theme="dark"] .ftParts li span small,[data-theme="dark"] .ftAreaBox .ftSz,[data-theme="dark"] .ftImpOpened span,[data-theme="dark"] .ftImpOpened small{color:#9aa6b8}
 [data-theme="dark"] .ftImpOpened{background:#142035;border-color:#2c3a52}
+/* Klasörden yanıt, kural farkı, seçenek açıklaması (2026-12-15) */
+.ftImpChk{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+#ftImpDirR{margin:0 18px}
+.ftImpDirL{padding:8px 12px;border:1px solid #e3e8f0;border-radius:8px;font-size:13px}
+.ftImpDirL ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.ftImpDirL li{display:flex;justify-content:space-between;gap:8px}
+.ftImpDirL li small{display:block;color:#6b7585;font-size:11.5px}
+.ftImpTb tr.ftRuleR td{padding-top:0;border-bottom:1px solid #eef2f7}
+.ftImpTb tr:has(+ tr.ftRuleR) td{border-bottom:0}
+.ftRuleD summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#334a74}
+.ftRuleD p{margin:4px 0 0;font-size:12.5px;line-height:1.45}
+[data-theme="dark"] .ftImpDirL{border-color:#2c3a52}[data-theme="dark"] .ftImpDirL li small{color:#9aa6b8}
+[data-theme="dark"] .ftRuleD summary{color:#a9bde0}
+[data-theme="dark"] .ftImpTb tr.ftRuleR td{border-color:#2c3a52}
 </style>
 <style id="v26-persona">/* Persona kartları (2026-12-14). Kart içi ızgara alan genişliğine göre (container query): ≥ 720 px iki sütun, daha dar tek sütun.
    Kaynak docs/v26/v26-persona.css → docs/v26/persona_ekle.py */
@@ -5506,7 +5520,27 @@ dialog.ftImp::backdrop{background:rgba(15,20,30,.45)}
 .kcHtRow .kcHtWarn{grid-column:1/-1;font-size:12.5px;color:#a35200}
 .kcHtRow .kcHtWarn[hidden]{display:none}
 [data-theme="dark"] .kcHtRow .kcHtWarn{color:#f3c27a}
-@media (max-width:600px){.kcHtRow{grid-template-columns:1fr}}</style><style id="v26-mobile">
+@media (max-width:600px){.kcHtRow{grid-template-columns:1fr}}
+/* Kategori özet kartı (2026-12-15) */
+.kcSum{margin-top:6px;border:1px solid #dde0e4;border-radius:12px;background:#fafbfc}
+.kcSum>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:14px}
+.kcSum>summary small{font-weight:600;color:#6b727c;margin-left:6px}
+.kcSumBar{padding:0 14px 6px}
+.kcSumGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;padding:0 14px 14px}
+.kcSumCard{border:1px solid #e3e6ea;border-radius:10px;background:#fff;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.kcSumHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:14px}
+.kcSumHead small{font-weight:700;color:#6b727c;letter-spacing:.04em}
+.kcSumTag{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#eef1f5;color:#3b4049}
+.kcSumRec{font-size:12.5px;color:#6b727c;margin-bottom:2px}
+.kcSumLine{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px;font-size:13px;align-items:start}
+.kcSumLab{text-align:left;font-size:12.5px}
+.kcSumNone{color:#9aa1aa}
+.kcSumNote{margin:0;padding:0 14px 12px;font-size:13px;color:#6b727c}
+[data-theme="dark"] .kcSum{background:var(--surface);border-color:var(--border)}
+[data-theme="dark"] .kcSumCard{background:rgba(255,255,255,.03);border-color:var(--border)}
+[data-theme="dark"] .kcSum>summary small,[data-theme="dark"] .kcSumHead small,[data-theme="dark"] .kcSumRec,[data-theme="dark"] .kcSumNote{color:var(--muted)}
+[data-theme="dark"] .kcSumTag{background:rgba(255,255,255,.08);color:var(--text)}
+[data-theme="dark"] .kcSumNone{color:var(--muted)}</style><style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -6883,7 +6917,7 @@ function kcWarn(L,i){let w=L[i],c=String(w.code||"").trim(),o=[];if(!kcClean(w.n
  if(!c&&kcClean(w.name)&&kcSug(w.name))o.push("Kod boş: dışa aktarımda "+kcSug(w.name)+" kullanılır.");return o.join(" ")}
 function kcRowHtml(f,w,i,L){let n=i+1,q=E(JSON.stringify(f.id)),wr=kcWarn(L,i),bad=!!w.code&&!/^[A-Z]{3}$/.test(String(w.code).trim()),
  sel=KC_T.map(([v,l])=>`<option value="${E(v)}"${v===w.flag?" selected":""}>${E(l)}</option>`).join("");
- return `<div class="kcRow" role="group" aria-label="Kategori ${n}">`+
+ return `<div class="kcRow" role="group" aria-label="Kategori ${n}" data-ok="${E(norm(kcClean(w.name)))}">`+
   `<label class="kcCell kcCN"><span class="kcL" aria-hidden="true">Kategori adı</span><input class="control kcName" type="text" autocomplete="off" aria-label="Kategori ${n}: ad" placeholder="${E(i?"Kategori adı":"Örn. Hizmetler")}" value="${E(w.name)}" oninput="kcIn(${q},this)"></label>`+
   `<label class="kcCell kcCC"><span class="kcL" aria-hidden="true">Kod</span><input class="control kcCode" type="text" autocomplete="off" spellcheck="false" maxlength="5" aria-label="Kategori ${n}: kod" placeholder="${E(kcSug(w.name)||(i?"KOD":"HZM"))}" value="${E(w.code)}" aria-invalid="${bad}" oninput="kcIn(${q},this)"></label>`+
   `<label class="kcCell kcCT"><span class="kcL" aria-hidden="true">Tür</span><select class="control kcType" data-native aria-label="Kategori ${n}: tür" onchange="kcIn(${q},this)">${sel}</select></label>`+
@@ -6897,7 +6931,7 @@ function kcWarnAll(b,L){[...b.querySelectorAll(".kcRow")].forEach((r,i)=>{let w=
  if(w){w.textContent=t;w.hidden=!t}c.setAttribute("aria-invalid",String(!!v&&!/^[A-Z]{3}$/.test(v)));c.placeholder=kcSug(r.querySelector(".kcName").value)||(i?"KOD":"HZM")})}
 function kcRule(f){let el=document.querySelector('.field[data-field-id="'+f.id+'"]');if(!el)return;let rb=el.querySelector(".rule"),r=rule(f);
  if(rb&&r)rb.innerHTML="<b>BU SEÇİMDEN OLUŞAN KURAL</b>"+(typeof ruleAgText==="function"?ruleAgText(f,r):E(r));else if(typeof refreshRule==="function")refreshRule(f)}
-function kcSave(id,b){let L=kcRead(id,b),v=kcSer(L);KC_DRAFT[id]=L;if(v)state[id]=v;else delete state[id];faAuto(id);save();renderRules();renderProgress();kcWarnAll(b,L);kcRule(FI[id]);if(typeof kcSync==="function")kcSync()}
+function kcSave(id,b){if(typeof kcRenameScan==="function")kcRenameScan(b);let L=kcRead(id,b),v=kcSer(L);KC_DRAFT[id]=L;if(v)state[id]=v;else delete state[id];faAuto(id);save();renderRules();renderProgress();kcWarnAll(b,L);kcRule(FI[id]);if(typeof kcSync==="function")kcSync()}
 function kcIn(id,el){if(!requireProject()){refreshField(id);return}
  if(el.classList.contains("kcCode")){let u=el.value.toUpperCase();if(u!==el.value){let p=el.selectionStart;el.value=u;try{el.setSelectionRange(p,p)}catch(e){}}}
  kcSave(id,el.closest(".kcBox"))}
@@ -7464,6 +7498,70 @@ function kcHtInput(el){if(!requireProject()){refreshField("mk_hashtags");return}
   g.only.length?`Etiket Politikası “Yalnız marka etiketi” ama kategori etiketi girilmiş: ${g.only.join(", ")}.`:"",g.ser.length?`Etiketi olmayan seri kategori: ${g.ser.join(", ")}.`:"",
   g.day.length?`Özel gün kategorisinde etiket var (${g.day.join(", ")}); anma ve yas paylaşımlarına etiket eklenmez.`:"",g.miss.length?`13.4 Sosyal Paylaşımlar'da kategori etiketini taşımayan paylaşımlar: ${g.miss.join(", ")}.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_hashtags",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_hashtags",k:"Öneri",t,m}]:[]});
+/* Kategori adı değişince eşlemelerin korunması (2026-12-15, kullanıcı isteği: "Kategori adı değişince eşlemeleri koru").
+   Eşlemeler (mk_cat_sources, mk_cat_types, mk_cat_modules, mk_cat_funnel, mk_cat_share, mk_cat_formats, mk_cat_platforms,
+   mk_cat_hashtags, mk_cat_dl) norm(kategori adı) anahtarıyla, 13.3 Blog / 13.4 Sosyal Paylaşımlar / 13.7 Mailing kayıtları
+   (ip_blogs, ip_posts, ip_mails › kategori) mkSlug(kategori adı) anahtarıyla tutulur; ad değişince ikisi de kopuyordu. Her kategori
+   satırı çizildiği anki anahtarı data-ok'ta taşır; kcSave her yazımda (kcRenameScan) satırın yeni adını eski anahtarla karşılaştırır
+   ve farklıysa eşlemeleri ve kayıtların kategori anahtarını yeni ada taşır (kcRenameKeys). Ad geçici olarak boşaltılırsa (silip
+   yeniden yazma) eski anahtar satırda bekler. Yeni ad başka bir satırın adıyla aynıysa taşınmaz (birleştirme yapılmaz). Silinen
+   kategorilerin eşlemeleri kalır; kategori düzenleyicisinde .kcStat.kcOrStat "Listede olmayan N kategorinin eşlemesi duruyor ·
+   Temizle" (kcOrphClear; kayıtlara dokunmaz). */
+const KC_MAPK=["mk_cat_sources","mk_cat_types","mk_cat_modules","mk_cat_funnel","mk_cat_share","mk_cat_formats","mk_cat_platforms","mk_cat_hashtags"],KC_RECK=["ip_blogs","ip_posts","ip_mails"];
+function kcSlugOf(k){return String(k||"").replace(/ /g,"-")}
+function kcRenameKeys(o,n){if(!o||!n||o===n)return;
+ KC_MAPK.forEach(K=>{let m=state[K];if(!m||typeof m!=="object"||Array.isArray(m)||!(o in m)||(n in m))return;let c=Object.assign({},m);c[n]=c[o];delete c[o];state[K]=c});
+ let dl=state.mk_cat_dl;if(Array.isArray(dl)&&dl.includes(o)&&!dl.includes(n))state.mk_cat_dl=dl.map(x=>x===o?n:x);
+ let os=kcSlugOf(o),ns=kcSlugOf(n);if(os===ns)return;
+ KC_RECK.forEach(K=>{let v=state[K];if(!v||typeof v!=="object"||Array.isArray(v))return;let ch=false,c={};Object.keys(v).forEach(id=>{let r=v[id];if(r&&typeof r==="object"&&r.kategori===os){c[id]=Object.assign({},r,{kategori:ns});ch=true}else c[id]=r});if(ch)state[K]=c})}
+function kcRenameScan(b){if(!b)return false;let R=[...b.querySelectorAll(".kcRow")],keys=R.map(r=>norm(kcClean(r.querySelector(".kcName").value))),moved=false;
+ R.forEach((r,i)=>{let ok=r.dataset.ok||"",nk=keys[i];if(!nk||nk===ok)return;if(!ok){r.dataset.ok=nk;return}
+  if(keys.some((k,j)=>j!==i&&k===nk))return;let olds=R.some((x,j)=>j!==i&&(x.dataset.ok||"")===nk);if(olds)return;
+  kcRenameKeys(ok,nk);r.dataset.ok=nk;moved=true});return moved}
+function kcOrphans(){let live=new Set(kcCats().map(kcSrcKey)),o=new Set();document.querySelectorAll(".kcBox .kcRow").forEach(r=>{if(r.dataset.ok)live.add(r.dataset.ok)});KC_MAPK.forEach(K=>{let m=state[K];if(m&&typeof m==="object"&&!Array.isArray(m))Object.keys(m).forEach(k=>{if(!live.has(k))o.add(k)})});
+ (Array.isArray(state.mk_cat_dl)?state.mk_cat_dl:[]).forEach(k=>{if(!live.has(k))o.add(k)});return [...o]}
+function kcOrStatHtml(){let o=kcOrphans();if(!o.length||!kcCats().length)return "";return `<div class="kcStat kcOrStat kcStat-none" aria-live="polite"><span>Listede olmayan ${o.length} kategorinin eşlemesi duruyor (silinmiş ya da adı başka yerde değişmiş): ${E(o.join(", "))}.</span><button type="button" class="linkBtn" data-v26="view" onclick="kcOrphClear()">Bu eşlemeleri temizle</button></div>`}
+function kcOrphClear(){if(!requireProject())return;let live=new Set(kcCats().map(kcSrcKey));KC_MAPK.forEach(K=>{let m=state[K];if(!m||typeof m!=="object"||Array.isArray(m))return;let c={};Object.keys(m).forEach(k=>{if(live.has(k))c[k]=m[k]});if(Object.keys(c).length)state[K]=c;else delete state[K]});
+ if(Array.isArray(state.mk_cat_dl)){let a=state.mk_cat_dl.filter(k=>live.has(k));if(a.length)state.mk_cat_dl=a;else delete state.mk_cat_dl}save();renderRules();renderProgress();kcSync()}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcOrStat").forEach(x=>x.remove());let h=kcOrStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+  let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})}}
+/* Kategori özet kartı (2026-12-15, kullanıcı isteği: "Kategori özet kartını ekle"). İçerik Kategorileri düzenleyicisinin altında
+   açılır <details class="kcSum"> "Kategori özeti": kategori başına bir kart (ad, kod, seri / satış mesajı yok etiketleri) ve o
+   kategorinin bütün eşlemeleri — yayın payı (blog / paylaşım), huni aşamaları, yazı türleri, hizmet yazısı modülleri, konu kaynakları,
+   içerik formatları, mecralar, kategori etiketi, indirilebilir içerik, özel gün içeriklerinin gittiği kategori — ve 13.3 / 13.4 / 13.7
+   kayıt sayıları. Yalnız ilgili karar görünür ve en az bir kategoride değeri olan satırlar çizilir; satır başlığı ilgili karara gider.
+   "Özeti kopyala" Markdown tablo üretir. Açık / kapalı durumu oturumluk (KC_SUM_OPEN; eşleme varsa ilk çizimde açık). Yalnız görünüm:
+   kural, prompt, kayıt değişmez. */
+let KC_SUM_OPEN=null;
+function kcSumDims(){let L=[];const add=(lab,fid,on,val)=>{if(on)L.push({lab,fid,val})};
+ add("Blog payı","mk_blog_cadence",kcShOn("b"),x=>{let p=kcShOf(x,"b"),e=kcShExp(x,"b");return p==null?"":"%"+kcShFmt(p)+(e!=null?` (≈ ${e} yazı)`:"")});
+ add("Paylaşım payı","mk_social_cadence",kcShOn("s"),x=>{let p=kcShOf(x,"s"),e=kcShExp(x,"s");return p==null?"":"%"+kcShFmt(p)+(e!=null?` (≈ ${e} paylaşım)`:"")});
+ add("Huni","mk_funnel",kcFnLinkOn(),x=>kcFnOf(x).map(kcFnLab).join(", "));
+ add("Yazı türleri","mk_blog_types",kcBtLinkOn(),x=>kcBtOf(x).map(kcBtLab).join(", "));
+ add("Hizmet yazısı modülleri","mk_blog_service_modules",kcMdLinkOn(),x=>kcMdOf(x).map(kcMdLab).join(", "));
+ add("Konu kaynakları","mk_topic_sources",kcSrcLinkOn(),x=>kcSrcOf(x).map(kcSrcLab).join(", "));
+ add("İçerik formatları","mk_formats",kcFmLinkOn(),x=>kcFmOf(x).map(kcFmLab).join(", "));
+ add("Mecralar","mk_platforms",kcPlLinkOn(),x=>kcPlOf(x).map(kcPlLab).join(", "));
+ add("Kategori etiketi","mk_hashtags",kcHtLinkOn(),x=>kcHtOf(x));
+ add("İndirilebilir içerik","mk_lead_magnet",kcDlLinkOn()&&state.mk_lead_magnet===true,x=>kcDlOn(x)?"Sunulur":"");
+ add("Özel gün içerikleri","mk_days_on",kcDayLinkOn()&&state.mk_days_on===true,x=>{let d=kcDayCat();return d.x&&kcSrcKey(d.x)===kcSrcKey(x)?"Bu kategoriye yazılır":""});
+ return L}
+function kcSumRecs(x){let k=kcBtKey(x),c=id=>{let v=state[id];return k&&v&&typeof v==="object"&&!Array.isArray(v)?Object.values(v).filter(r=>r&&r.kategori===k).length:0};
+ return [["13.3","yazı",c("ip_blogs")],["13.4","paylaşım",c("ip_posts")],["13.7","mail",c("ip_mails")]].filter(a=>a[2]).map(a=>`${a[1]} ${a[2]}`).join(" · ")}
+function kcSumTags(x){return [kcIsSer(x)?"seri":"",kcIsNoSale(x)?"satış mesajı yok":""].filter(Boolean)}
+function kcSumHtml(){let C=kcCats();if(!C.length)return "";let D=kcSumDims().filter(d=>C.some(x=>d.val(x))),any=D.length||C.some(x=>kcSumRecs(x));
+ let open=KC_SUM_OPEN==null?!!D.length:KC_SUM_OPEN;
+ let cards=C.map(x=>{let t=kcSumTags(x),r=kcSumRecs(x),rows=D.map(d=>{let v=d.val(x),f=FI[d.fid];return `<div class="kcSumLine"><button type="button" class="linkBtn kcSumLab" data-v26="view" onclick="goToField('${f?f.section:""}','${d.fid}')">${E(d.lab)}</button><span class="${v?"":"kcSumNone"}">${v?E(v):"—"}</span></div>`}).join("");
+  return `<div class="kcSumCard"><div class="kcSumHead"><b>${E(kcClean(x.name))}</b>${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}${t.map(z=>` <span class="kcSumTag">${E(z)}</span>`).join("")}</div>${r?`<div class="kcSumRec">13. İçerik Planlama: ${E(r)}</div>`:""}${rows||`<div class="kcSumNone">Henüz eşleme yok.</div>`}</div>`}).join("");
+ return `<details class="kcSum"${open?" open":""} ontoggle="KC_SUM_OPEN=this.open"><summary data-v26="view">Kategori özeti <small>${C.length} kategori${D.length?` · ${D.length} bağlantı`:""}</small></summary>${any?`<div class="kcSumBar"><button type="button" class="linkBtn" data-v26="view" onclick="kcSumCopy(this)">Özeti kopyala (Markdown tablo)</button></div>`:""}<div class="kcSumGrid">${cards}</div>${!D.length?`<p class="kcSumNote">Konu kaynakları, yazı türleri, huni, yayın payı, formatlar, mecralar ve etiket kararlarının altındaki kategori tablolarında seçim yapıldıkça burada görünür.</p>`:""}</details>`}
+function kcSumMd(){let C=kcCats(),D=kcSumDims().filter(d=>C.some(x=>d.val(x))),cell=v=>String(v||"—").replace(/\|/g,"/");
+ let h=["Kategori","Kod","Tür"].concat(D.map(d=>d.lab)).concat(["13. İçerik Planlama kayıtları"]);
+ return ["| "+h.join(" | ")+" |","| "+h.map(()=>"---").join(" | ")+" |"].concat(C.map(x=>"| "+[kcClean(x.name),kcCodeOf(x),kcSumTags(x).join(", ")].concat(D.map(d=>d.val(x))).concat([kcSumRecs(x)]).map(cell).join(" | ")+" |")).join("\n")}
+function kcSumCopy(btn){let t=kcSumMd(),done=()=>{let o=btn.textContent;btn.textContent="Kopyalandı ✓";setTimeout(()=>{btn.textContent=o},2000)};
+ try{navigator.clipboard.writeText(t).then(done,()=>{kcSumFallback(t);done()})}catch(e){kcSumFallback(t);done()}}
+function kcSumFallback(t){let a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);document.querySelectorAll(".kcBox").forEach(b=>{let old=b.querySelector(":scope>.kcSum"),h=kcSumHtml();if(!h){if(old)old.remove();return}
+  let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){if(old.contains(document.activeElement)&&document.activeElement.tagName!=="SUMMARY")return;old.replaceWith(n);return}b.appendChild(n)})}}
 /*V26-CATS:END*/
 function one(f){if(f.derive&&ocDv(f)!=null)return ocDerivedBox(f);let c;if(f.type==="boolean"){let a=[{value:true,label:"Evet / Aktif",d:"Bu özellik projede kullanılacak ve ilgili teknik kurallar uygulanacaktır."},{value:false,label:"Hayır / Kullanma",d:"Bu özellik proje kapsamında kullanılmayacak; Claude bunu kendiliğinden eklememelidir."}];c=`<div class="options">${a.map(o=>`<div class="option ${state[f.id]===o.value?"selected":""}" onclick="setv('${f.id}',${o.value})"><span class="tick">${state[f.id]===o.value?"✓":""}</span><b>${o.label}</b><p>${o.d}</p>${metaBox("optMeta",o.value?f.yes:f.no)}${boolPreview(f,o.value)}</div>`).join("")}</div>`}else if(f.type==="select"||f.type==="multiselect")c=cards(f);else if(f.type==="color")c=colorInput(f);else if(f.type==="font")c=fontInput(f);else if(f.type==="url")c=urlInput(f);else if(f.type==="accounts")c=accInput(f);else if(f.type==="hours")c=hrInput(f);else if(f.type==="panels")c='<div class="pzSlot"></div>';else if(f.type==="palette")c=palInput(f);else if(f.money)c=curInput(f);else if(RIV_F[f.id])c=rivInput(f);else if(KC_F[f.id])c=kcInput(f);else if(PER_F[f.id])c=perInput(f);else if(SVC_F[f.id])c=svcInput(f);else if(REF_F[f.id])c=refInput(f);else if(CERT_F[f.id])c=certInput(f);else if(f.type==="textarea")c=`<textarea class="control" placeholder="${E(f.placeholder||"")}" ${f.words?`aria-describedby="wc-${f.id}" `:""}oninput="state['${f.id}']=this.value;faAuto('${f.id}');save();renderRules();renderProgress()${f.words?`;wcUp('${f.id}',this)`:""}">${E(state[f.id]||"")}</textarea>${f.words?`<small class="fontInfo wordHint" id="wc-${f.id}">${wcText(f,state[f.id])}</small>`:""}`;else c=`<input class="control" value="${E(state[f.id]||"")}" placeholder="${E(f.placeholder||"")}" oninput="state['${f.id}']=this.value;faAuto('${f.id}');save();renderRules();renderProgress()">`;let other=f.id==="project_name"?'<p class="lockHint">Diğer kararları işaretleyebilmek için önce proje adını yazıp aşağıdan proje dosyasını oluşturun ya da kayıtlı proje dosyanızı açın (proje adı dosyadan gelir). Seçimleriniz bu dosyaya kaydedilir.</p><div id="projectFileBox" class="projectFile" aria-live="polite"></div>':"";if(f.id==="project_type"&&state[f.id]==="Other")other=`<div style="margin-top:10px"><input class="control" placeholder="Proje türünü ve ne yaptığını kısaca açıklayın…" value="${E(state.project_type_other||"")}" oninput="state.project_type_other=this.value;save();renderRules()"></div>`;let r=rule(f);return `<div class="field" data-field-id="${f.id}"><h2>${E(f.label)}${f.required?' <span class="req">*</span>':""}</h2><div class="explain">${E(f.explanation)}</div>${metaBox("fieldMeta",f)}${jumpLink(f)}${recNote(f)}${c}${noneBox(f)}${other}${hiddenNote(f)}${fnBox(f)}${faRow(f)}${r?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${ruleAgText(f,r)}</div>`:""}</div>`}
 
@@ -17664,7 +17762,7 @@ function prompt(id){let f=FI[id];if(!f)return "";let h=how(f),v=valTxt(f),D=deps
  if(rec.length)L.push("Cortex önerisi: "+rec.join(", "));
  L.push("Şu an: "+(v||"karar verilmedi"));
  let n=noteTxt(id);if(n)L.push("Mevcut ek açıklama: "+n);
- L.push(`Cortex'e içe aktarma: yanıtın sonuna tek bir \`\`\`json bloğu ekle — {"cortex":"kararlar","kararlar":[{"id":"${f.id}","secim":${JSON_HINT[f.type]||"\"metin\""},"gerekce":"1 cümle","ek_aciklama":"1–2 cümle"}]}`);
+ L.push(`Cortex'e içe aktarma: yanıtın sonuna tek bir \`\`\`json bloğu ekle — {"cortex":"kararlar","kararlar":[{"id":"${f.id}","secim":${JSON_HINT[f.type]||"\"metin\""},"gerekce":"1 cümle","ek_aciklama":"1–2 cümle"}]} (Claude Code'daysan yanıtı cortex-yanit-YYYY-AA-GG-SS-DD.md olarak da kaydet)`);
  return L.join("\n")}
 const JSON_HINT={select:'"seçeneğin adı"',multiselect:'["seçenek adı", …]',boolean:"true / false",number:"sayı",matrix:'{"satır adı":"seçenek adı"} ya da {"satır adı":{"sütun adı":değer}}',records:'[{"sütun adı":değer}] (yalnız emin olduğun gerçek bilgi)',accounts:'{"kutu adı":"değer"} (yalnız emin olduğun gerçek bilgi)',color:'"#RRGGBB"'};
 /* ocVal nesne değerleri (2026-12-14, kullanıcı bildirimi: "Claude uygulama promptundaki [object Object] hatasını düzelt"): ana
@@ -17716,7 +17814,7 @@ function block(f,set,head){let L=[],h=TYP[f.type]||"metin",v=valTxt(f);L.push(`$
  let n=noteTxt(f.id);if(n)L.push("Mevcut ek açıklama: "+n);return L}
 function intro(scope,cnt,multiSec){return [`Cortex'teki ${scope} ${cnt} maddeyi tek seferde karara bağla. Maddeleri sırayla ele al; önce diğer maddeleri açan ya da etkileyen kararları ver, kararların birbiriyle tutarlı olmasına dikkat et. Her maddede tipine göre karar ver: tek seçimde en uygun tek seçenek, çoklu seçimde uygun seçenekler (gereksizleri dışarıda bırak), Evet / Hayır, sayı (birim ve aralıkta), tablonun her satırı, metin; içerik alanlarında bilmediğin gerçek veriyi uydurma, <doldurulacak> yaz. Her kararın nedenini proje bilgilerine ve bağlı kararlara dayanarak kısaca yaz; mevcut değeri olanı değerlendir (uygunsa koru, değilse gerekçesiyle değiştir); bu listede olmayan bağlı karar verilmemişse onu da gerekçesiyle öner. Emin olmadığın yerde sor.`,
  `Yanıt biçimi — ${multiSec?"bölüm başlıklarını koruyarak ":""}her madde için: “numara ve başlık” · Seçim · Gerekçe · Ek açıklama (1–2 cümle) · Kural (1 cümle). En sonda: maddeler arası tutarlılık notu, açılan / kapanan koşullu maddeler ve öneri bekleyen bağlı kararlar.`,
- `Cortex'e içe aktarma: yanıtın en sonuna tek bir \`\`\`json bloğu ekle — {"cortex":"kararlar","kararlar":[{"id":"<maddenin id'si>","secim":<değer>,"gerekce":"<1 cümle>","ek_aciklama":"<1–2 cümle>"}]}. secim: tek seçimde seçeneğin adı (listedeki gibi), çoklu seçimde adlar dizisi, Evet / Hayır'da true / false, sayıda sayı, tabloda {"satır adı":"seçenek adı"} ya da {"satır adı":{"sütun adı":değer}}, metin ve adreste metin. İçerik alanlarında yalnız emin olduğun gerçek bilgiyi ver: tabloda satırlar [{"sütun adı":değer}], kutularda {"kutu adı":"değer"} (bilmediğini uydurma, koyma). Türetilen ve emin olmadığın maddeleri JSON'a koyma.`]}
+ `Cortex'e içe aktarma: yanıtın en sonuna tek bir \`\`\`json bloğu ekle — {"cortex":"kararlar","kararlar":[{"id":"<maddenin id'si>","secim":<değer>,"gerekce":"<1 cümle>","ek_aciklama":"<1–2 cümle>"}]}. secim: tek seçimde seçeneğin adı (listedeki gibi), çoklu seçimde adlar dizisi, Evet / Hayır'da true / false, sayıda sayı, tabloda {"satır adı":"seçenek adı"} ya da {"satır adı":{"sütun adı":değer}}, metin ve adreste metin. İçerik alanlarında yalnız emin olduğun gerçek bilgiyi ver: tabloda satırlar [{"sütun adı":değer}], kutularda {"kutu adı":"değer"} (bilmediğini uydurma, koyma). Tek / çoklu seçimde isteğe bağlı "secenek_aciklamasi":{"seçenek adı":"bu projeye göre 1 cümle"} ekleyebilirsin. Türetilen ve emin olmadığın maddeleri JSON'a koyma. Claude Code'da çalışıyorsan yanıtın tamamını çalıştığın klasöre cortex-yanit-YYYY-AA-GG-SS-DD.md adıyla da kaydet.`]}
 /* (1) Projenin kendi tanımı (2026-12-15): Proje Tanımı, Nedeni, Çözülecek Problemler, Hedefler, Başarı Ölçütleri — doluysa prompta */
 const PROJ_TXT=[["project_summary","Proje tanımı"],["project_purpose","Projenin nedeni"],["project_problems","Çözülecek problemler"],["project_goals","Hedefler"],["project_success","Başarı ölçütleri"]];
 function projText(ids,n,only){return PROJ_TXT.filter(([k])=>(!only||only.includes(k))&&FI[k]&&!ids.has(k)&&has(FI[k])).map(([k,l])=>`${l}: ${cut(String(state[k]).replace(/\s+/g," ").trim(),n)}`)}
@@ -17814,19 +17912,31 @@ function bulkDeco(fb){let all=document.body.classList.contains("allFields")&&!do
 const IMP_SKIP=["hours","palette","panels"];
 const isRec=f=>f.type==="records"&&!!(window.REC&&window.REC[f.id]);
 const isContent=f=>(f.type==="records"&&Array.isArray(f.columns)&&!isRec(f))||f.type==="accounts";
-function impBlocks(txt){txt=String(txt||"");let C=[],re=/```(?:json)?\s*([\s\S]*?)```/gi,m,out=[];while((m=re.exec(txt)))C.push(m[1]);
- C.forEach(c=>{try{let o=JSON.parse(c);if(o&&(Array.isArray(o.kararlar)||Array.isArray(o)))out.push(o)}catch(e){}});if(out.length)return out;
- try{let o=JSON.parse(txt.trim());if(o)return [o]}catch(e){}
+/* (1) Gerçek yanıtlara dayanıklılık (2026-12-15): JSON önce olduğu gibi, olmazsa onarılarak okunur — // yorumları ve sondaki virgüller
+   atılır, tırnaklar düzeltilir, kesik yanıtta son tam maddeye kadar okunur (IMP_CUT). Anahtarlar Türkçe karakterli de olabilir
+   (seçim, gerekçe, ek_açıklama, seçenek_açıklaması …); seçenek adındaki "*" (promptta önerilen işareti) ve kimlikteki ters tırnak atılır. */
+let IMP_CUT=0;
+function jparse(t){try{return JSON.parse(t)}catch(e){}let u=String(t).replace(/^\s*\/\/.*$/gm,"").replace(/,\s*([}\]])/g,"$1");try{return JSON.parse(u)}catch(e){}
+ let v=u.replace(/[“”„]/g,'"').replace(/[‘’]/g,"'");try{return JSON.parse(v)}catch(e){}
+ for(let w of [u,v]){let k=w.indexOf('"kararlar"');if(k<0)continue;let a=w.indexOf("[",k);if(a<0)continue;let e2=w.length;
+  for(let i=0;i<400;i++){e2=w.lastIndexOf("}",e2-1);if(e2<=a)break;let cand=w.slice(0,e2+1).replace(/,\s*$/,"")+"]}";let st=w.lastIndexOf("{",k);if(st<0)break;try{let o=JSON.parse(cand.slice(st));if(o&&Array.isArray(o.kararlar)){IMP_CUT=1;return o}}catch(er){}}}
+ return null}
+function impBlocks(txt){txt=String(txt||"");IMP_CUT=0;let C=[],re=/(?:```|~~~)\s*(?:jsonc?|JSON)?\s*\n?([\s\S]*?)(?:```|~~~|$)/g,m,out=[];while((m=re.exec(txt))){if(m[1].trim())C.push(m[1]);if(m.index===re.lastIndex)re.lastIndex++}
+ C.forEach(c=>{let o=jparse(c);if(o&&(Array.isArray(o.kararlar)||Array.isArray(o)))out.push(o)});if(out.length)return out;
+ {let o=jparse(txt.trim());if(o&&(Array.isArray(o.kararlar)||Array.isArray(o)))return [o]}
  let k=txt.lastIndexOf('"kararlar"');if(k>=0){let st=txt.lastIndexOf("{",k);while(st>=0){let d=0,j=st;for(;j<txt.length;j++){let c=txt[j];if(c==="{")d++;else if(c==="}"){d--;if(!d)break}}
   try{let o=JSON.parse(txt.slice(st,j+1));if(o&&Array.isArray(o.kararlar))return [o]}catch(e){}st=txt.lastIndexOf("{",st-1)}}
  return []}
-function impParse(txt){let B=impBlocks(txt);if(!B.length)return null;let L=[];B.forEach(o=>{let a=Array.isArray(o)?o:o.kararlar;if(Array.isArray(a))L.push(...a.filter(x=>x&&typeof x==="object"))});return L.length?L:null}
+const KMAP={secim:"secim",secimler:"secim",deger:"secim",value:"secim",karar:"secim",gerekce:"gerekce",neden:"gerekce",ek_aciklama:"ek_aciklama",ekaciklama:"ek_aciklama",aciklama:"ek_aciklama",not:"ek_aciklama",secenek_aciklamasi:"secenek_aciklamasi",secenek_aciklamalari:"secenek_aciklamasi",kimlik:"id",madde:"madde",baslik:"madde",numara:"numara"};
+const kfold=k=>String(k).toLocaleLowerCase("tr").replace(/[çğıöşü]/g,c=>({ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u"}[c])).replace(/[\s-]+/g,"_");
+function nkeys(r){let o={};Object.entries(r).forEach(([k,v])=>{let f=kfold(k),m=KMAP[f]||KMAP[f.replace(/_/g,"")]||f;if(!(m in o))o[m]=v});if(typeof o.id==="string")o.id=o.id.replace(/[`'"]/g,"").trim();return o}
+function impParse(txt){let B=impBlocks(txt);if(!B.length)return null;let L=[];B.forEach(o=>{let a=Array.isArray(o)?o:(o.kararlar||o["Kararlar"]);if(Array.isArray(a))L.push(...a.filter(x=>x&&typeof x==="object").map(nkeys))});return L.length?L:null}
 const nn=x=>{try{return norm(clean(String(x==null?"":x)))}catch(e){return String(x).toLowerCase().trim()}};
-function impField(r){let id=String(r.id||r.kimlik||"").trim();if(id&&FI[id])return FI[id];
+function impField(r){let id=String(r.id||r.kimlik||"").trim();if(id&&FI[id])return FI[id];if(id&&!r.madde)r=Object.assign({},r,{madde:id});
  let num=String(r.numara||r.no||"").trim()||((String(r.madde||r.baslik||"").match(/^\s*(\d+(?:\.\d+)+)/)||[])[1]||"");
  if(num){let N=(window.NAV_NUM&&window.NAV_NUM.fld)||{};let k=Object.keys(N).find(k=>N[k]===num||N[k].replace(/\.$/,"")===num.replace(/\.$/,""));if(k&&FI[k])return FI[k]}
  let lb=nn(String(r.madde||r.baslik||r.label||"").replace(/^\s*\d+(?:\.\d+)*\.?\s*/,""));if(lb){let c=F.filter(f=>nn(f.label)===lb);if(c.length===1)return c[0]}return null}
-function impOpt(f,x){let O=optsOf(f);if(x==null)return null;let s=String(x).trim(),k=nn(s),k2=nn(s.replace(/\s*\([^)]*\)\s*$/,""));
+function impOpt(f,x){let O=optsOf(f);if(x==null)return null;let s=String(x).trim().replace(/^\*+\s*|\s*\*+$/g,""),k=nn(s),k2=nn(s.replace(/\s*\([^)]*\)\s*$/,""));
  return O.find(o=>o.value===s)||O.find(o=>nn(o.value)===k)||O.find(o=>nn(o.label)===k)||O.find(o=>nn(String(o.label).replace(/\s*\([^)]*\)\s*$/,""))===k2)||null}
 const bool=x=>{if(typeof x==="boolean")return x;let k=nn(x);return ["evet","true","yes","1","acik"].includes(k)?true:["hayir","false","no","0","kapali"].includes(k)?false:null};
 function impRow(f,k){let R=f.rows||[],n=nn(k);return R.find(r=>r.id===k)||R.find(r=>nn(r.id)===n)||R.find(r=>nn(r.label)===n)||null}
@@ -17883,6 +17993,7 @@ function impPlan(txt){let L=impParse(txt);if(!L)return null;let seen=new Set();r
  if(seen.has(f.id))return Object.assign(it,{st:"skip",msg:"aynı madde ikinci kez"});seen.add(f.id);
  let sx=r.secim!==undefined?r.secim:(r.deger!==undefined?r.deger:r.value);if(sx===undefined)return Object.assign(it,{st:it.note?"note":"skip",msg:it.note?"yalnız ek açıklama":"seçim yok"});
  let x=impVal(f,sx);if(x.err)return Object.assign(it,{st:"skip",msg:x.err});it.v=x.v;it.warn=x.warn||"";it.add=x.add;it.unit=x.unit;
+ if((f.type==="select"||f.type==="multiselect")&&r.secenek_aciklamasi&&typeof r.secenek_aciklamasi==="object"){let sel=[].concat(x.v),ox={};Object.entries(r.secenek_aciklamasi).forEach(([k,t])=>{let o=impOpt(f,k),tx=String(t==null?"":t).trim();if(o&&tx&&sel.includes(o.value))ox[o.value]=cut(tx,400)});if(Object.keys(ox).length)it.ox=ox}
  let cur=state[f.id];it.cur=cur;if(isContent(f))it.st=x.add?"content":"same";else if(has(f)&&same(cur,x.v))it.st="same";else it.st=vis(f)?"change":"hidden";return it})}
 const NS="\n\n⸻\n\n";
 const cKey=c=>(c&&(c.id||""))+"|"+(c&&(c.m||c.msg||c.t||""));
@@ -17902,43 +18013,66 @@ function openedPrompt(ids){ids=(ids||IMP_OPENED).filter(k=>FI[k]&&vis(FI[k])&&!h
 window.ftOpenedPrompt=openedPrompt;
 window.ftCopyOpened=e=>{if(e){e.preventDefault();e.stopPropagation()}copy(openedPrompt()).then(()=>flash(e&&e.currentTarget,"Kopyalandı ✓"))};
 function impApply(plan,noteMode,pick){if(!plan||!requireProject())return null;let v0=visIds();const snap=k=>state[k]===undefined?undefined:JSON.parse(JSON.stringify(state[k]));
- let U={vals:{},keep:{},n0:Object.keys(state)},n=0,nt=0,c0=new Set(confl().map(cKey)),E1={t:stamp(),ch:[]};["fieldNotes","agents","skills","fieldAgents","importLog"].forEach(k=>U.keep[k]=snap(k));
- if(pick==null)pick=plan.map((it,k)=>it.st==="change"||it.st==="note"||(it.st==="same"&&it.note)?k:-1).filter(k=>k>=0);
+ let U={vals:{},keep:{},n0:Object.keys(state)},n=0,nt=0,c0=new Set(confl().map(cKey)),E1={t:stamp(),ch:[]};["fieldNotes","agents","skills","fieldAgents","importLog","optExplain"].forEach(k=>U.keep[k]=snap(k));let oxOn=!(document.getElementById("ftImpX")&&!document.getElementById("ftImpX").checked),nx=0;
+ if(pick==null)pick=plan.map((it,k)=>it.st==="change"||it.st==="note"||(it.st==="same"&&(it.note||it.ox))?k:-1).filter(k=>k>=0);
  plan.forEach((it,k)=>{if(!pick.includes(k))return;let f=it.f;if(!f)return;let ch={id:f.id},w=false;if(it.why)ch.why=cut(it.why,300);
   if(it.st==="change"||it.st==="hidden"||it.st==="content"){U.vals[f.id]=state[f.id]===undefined?{u:1}:{v:JSON.parse(JSON.stringify(state[f.id]))};
    ch.p=state[f.id]===undefined?null:JSON.parse(JSON.stringify(state[f.id]));ch.u=state[f.id]===undefined?1:0;ch.v=JSON.parse(JSON.stringify(it.v));state[f.id]=it.v;n++;w=true;try{faAuto(f.id)}catch(e){}}
   let txt="";if(it.st==="content"){txt="[[?]] "+(it.note?it.note+" ":"")+`(Claude'dan ${it.add} ${it.unit} eklendi — kontrol edin.)`}
   else if(it.note&&noteMode!=="none"&&(w||it.st==="same"||it.st==="note"))txt=(noteMode==="pending"?"[[?]] ":"")+it.note;
   if(txt){let a=addNote(f.id,txt);if(a){ch.na=a;nt++;w=true}}
+  if(it.ox&&oxOn&&(w||it.st==="same")){let O=state.optExplain&&typeof state.optExplain==="object"&&!Array.isArray(state.optExplain)?state.optExplain:{},m=Object.assign({},O[f.id]||{}),done={};
+   Object.entries(it.ox).forEach(([v,t])=>{if(!String(m[v]||"").trim()){m[v]=t;done[v]=t;nx++}});if(Object.keys(done).length){O[f.id]=m;state.optExplain=O;ch.ox=done;w=true}}
   if(w)E1.ch.push(ch)});
- if(E1.ch.length){E1.n=n;E1.nt=nt;state.importLog=[E1].concat(logs()).slice(0,LOG_MAX)}
+ if(E1.ch.length){E1.n=n;E1.nt=nt;if(nx)E1.nx=nx;state.importLog=[E1].concat(logs()).slice(0,LOG_MAX)}
  IMP_UNDO=U;redraw();let after=confl(),nw=after.filter(c=>!c0.has(cKey(c))),gone=[...c0].filter(k=>!after.some(c=>cKey(c)===k)).length;
  IMP_OPENED=[...visIds()].filter(k=>!v0.has(k)&&!has(FI[k]));
- return {n,nt,newC:nw,gone,opened:IMP_OPENED.slice()}}
+ return {n,nt,nx,newC:nw,gone,opened:IMP_OPENED.slice()}}
 function impUndo(){let U=IMP_UNDO;if(!U||!requireProject())return false;Object.entries(U.vals).forEach(([id,o])=>{if(o.u)delete state[id];else state[id]=o.v});
  Object.entries(U.keep).forEach(([k,v])=>{if(v===undefined)delete state[k];else state[k]=v});Object.keys(state).forEach(k=>{if(!U.n0.includes(k)&&!(k in U.vals))delete state[k]});IMP_UNDO=null;redraw();return true}
 /* kalıcı geçmişten geri alma: değer hâlâ içe aktarılan değerse eskisine döner; eklenen not metni nottan çıkarılır */
 function logUndo(ei,id){if(!requireProject())return null;let L=logs(),e=L[ei];if(!e)return null;let done=0,skip=0;
  e.ch.forEach(ch=>{if(id&&ch.id!==id||ch.x)return;let ok=true;if("v" in ch){if(JSON.stringify(state[ch.id])===JSON.stringify(ch.v)){if(ch.u)delete state[ch.id];else state[ch.id]=ch.p}else ok=false}
   if(ok&&ch.na){let cur=typeof fnGet==="function"?fnGet(ch.id):"",parts=cur.split(NS).filter(x=>x.trim()!==ch.na.trim());let N=state.fieldNotes;if(N&&typeof N==="object"){if(parts.length)N[ch.id]=parts.join(NS);else delete N[ch.id];if(!Object.keys(N).length)delete state.fieldNotes}}
+  if(ok&&ch.ox){let O=state.optExplain;if(O&&O[ch.id]){Object.entries(ch.ox).forEach(([v,t])=>{if(O[ch.id][v]===t)delete O[ch.id][v]});if(!Object.keys(O[ch.id]).length)delete O[ch.id];if(!Object.keys(O).length)delete state.optExplain}}
   if(ok){ch.x=1;done++}else skip++});
  if(e.ch.every(c=>c.x))L.splice(ei,1);if(L.length)state.importLog=L;else delete state.importLog;redraw();return {done,skip}}
 window.ftImpParse=impParse;window.ftImpPlan=impPlan;window.ftImpApply=impApply;window.ftImpUndo=impUndo;window.ftImpLogUndo=logUndo;
+/* (3) Önizlemede kural farkı: uygulanınca oluşacak kural metni (state geçici değiştirilip rule() çağrılır, hemen geri konur) */
+function ruleNow(f){try{return has(f)?String(rule(f)||"").replace(/\s+/g," ").trim():""}catch(e){return ""}}
+function ruleAfter(f,v){let had=Object.prototype.hasOwnProperty.call(state,f.id),old=state[f.id];try{state[f.id]=v;return String(rule(f)||"").replace(/\s+/g," ").trim()}catch(e){return ""}finally{if(had)state[f.id]=old;else delete state[f.id]}}
+window.ftRuleAfter=(id,v)=>FI[id]?ruleAfter(FI[id],v):"";
 const ST={change:["Değişecek","ok"],hidden:["Koşulu kapalı — kaydedilir","warn"],content:["İçerik — taslak olarak eklenir","warn"],same:["Aynı","same"],note:["Yalnız ek açıklama","same"],skip:["Atlandı","bad"]};
 let IMP_PLAN=null;
 function logHtml(){let L=logs();if(!L.length)return "";
  return `<details class="ftImpLog"><summary>İçe aktarma geçmişi (${L.length})</summary>${L.map((e,ei)=>{let live=e.ch.filter(c=>!c.x);if(!live.length)return "";
-  return `<div class="ftLogE"><div class="ftLogH"><b>${E(e.t)}</b><span>${e.n||0} karar${e.nt?`, ${e.nt} not`:""}</span><button type="button" class="btn" onclick="ftLogUndo(${ei})">Bu içe aktarmayı geri al</button></div><ul>${live.map(c=>{let f=FI[c.id];if(!f)return "";
+  return `<div class="ftLogE"><div class="ftLogH"><b>${E(e.t)}</b><span>${e.n||0} karar${e.nt?`, ${e.nt} not`:""}${e.nx?`, ${e.nx} seçenek açıklaması`:""}</span><button type="button" class="btn" onclick="ftLogUndo(${ei})">Bu içe aktarmayı geri al</button></div><ul>${live.map(c=>{let f=FI[c.id];if(!f)return "";
    let still=!("v" in c)||JSON.stringify(state[c.id])===JSON.stringify(c.v);
-   return `<li><span><b>${E(T(c.id))}</b>${"v" in c?`<small>${E(cut(showV(f,c.u?undefined:c.p),90))} → ${E(cut(showV(f,c.v),90))}</small>`:""}${c.why?`<small>Gerekçe: ${E(cut(c.why,160))}</small>`:""}${c.na?`<small>Not: ${E(cut(c.na.replace(/^\[\[\?\]\]\s*/,""),120))}</small>`:""}${still?"":`<small class="warn">Sonradan değişti — geri alınmaz</small>`}</span>${still?`<button type="button" class="ftLnk" onclick="ftLogUndo(${ei},'${E(c.id)}')">Geri al</button>`:""}<button type="button" class="ftLnk" onclick="ftImpGoField('${E(c.id)}')">Karara git</button></li>`}).join("")}</ul></div>`}).join("")}</details>`}
+   return `<li><span><b>${E(T(c.id))}</b>${"v" in c?`<small>${E(cut(showV(f,c.u?undefined:c.p),90))} → ${E(cut(showV(f,c.v),90))}</small>`:""}${c.why?`<small>Gerekçe: ${E(cut(c.why,160))}</small>`:""}${c.ox?`<small>Seçenek açıklaması: ${E(cut(Object.entries(c.ox).map(([v,t])=>clean(lab(f,v))+" — "+t).join(" · "),160))}</small>`:""}${c.na?`<small>Not: ${E(cut(c.na.replace(/^\[\[\?\]\]\s*/,""),120))}</small>`:""}${still?"":`<small class="warn">Sonradan değişti — geri alınmaz</small>`}</span>${still?`<button type="button" class="ftLnk" onclick="ftLogUndo(${ei},'${E(c.id)}')">Geri al</button>`:""}<button type="button" class="ftLnk" onclick="ftImpGoField('${E(c.id)}')">Karara git</button></li>`}).join("")}</ul></div>`}).join("")}</details>`}
 function impDlg(){let d=document.getElementById("ftImp");if(d)return d;document.body.insertAdjacentHTML("beforeend",`<dialog id="ftImp" class="ftImp" aria-labelledby="ftImpH"><div class="ftImpHead"><h2 id="ftImpH">Claude yanıtını içe aktar</h2><button type="button" class="ftImpX" aria-label="Kapat" onclick="ftImpClose()">✕</button></div>
 <p class="ftImpD">Claude'un yanıtını aşağıya yapıştırın (bütün yanıt ya da yalnız sondaki JSON; parçalara bölünmüş promptların yanıtlarını birlikte de yapıştırabilirsiniz). Önizlemede ne değişeceğini görür, seçtiklerinizi uygularsınız; uyguladıktan sonra geri alabilirsiniz.</p>
 <textarea id="ftImpT" class="control" rows="7" spellcheck="false" placeholder='… Claude yanıtı …\n\`\`\`json\n{"cortex":"kararlar","kararlar":[{"id":"…","secim":"…","ek_aciklama":"…"}]}\n\`\`\`'></textarea>
-<div class="ftImpBar"><button type="button" class="btn dark" onclick="ftImpPreview()">Önizle</button><label class="btn ftImpFile">Dosyadan yükle<input type="file" id="ftImpF" accept=".md,.markdown,.json,.txt,text/plain,application/json" onchange="ftImpFile(this)"></label><label>Ek açıklamalar <select id="ftImpN" data-native><option value="pending">onay bekleyen not olarak ekle</option><option value="note">not olarak ekle</option><option value="none">ekleme</option></select></label></div>
+<div class="ftImpBar"><button type="button" class="btn dark" onclick="ftImpPreview()">Önizle</button><button type="button" class="btn" onclick="ftImpDir(false)">Klasördeki son yanıtı al</button><label class="btn ftImpFile">Dosyadan yükle<input type="file" id="ftImpF" accept=".md,.markdown,.json,.txt,text/plain,application/json" onchange="ftImpFile(this)"></label><label>Ek açıklamalar <select id="ftImpN" data-native><option value="pending">onay bekleyen not olarak ekle</option><option value="note">not olarak ekle</option><option value="none">ekleme</option></select></label><label class="ftImpChk"><input type="checkbox" id="ftImpX" checked> Seçenek açıklamalarını projeye özel olarak yaz (boşsa)</label></div><div id="ftImpDirR"></div>
 <div id="ftImpR" aria-live="polite"></div><div id="ftImpLog"></div></dialog>`);d=document.getElementById("ftImp");d.addEventListener("click",e=>{if(e.target===d)ftImpClose()});return d}
 /* (6) Yanıtı dosyadan yükleme (.md / .json / .txt, en çok 5 MB): metin kutusuna yazılır ve önizleme açılır */
 window.ftImpFile=inp=>{let f=inp.files&&inp.files[0];if(!f)return;let r=document.getElementById("ftImpR");if(f.size>5*1024*1024){r.innerHTML=`<p class="ftImpErr">Dosya 5 MB'tan büyük.</p>`;inp.value="";return}
  return f.text().then(t=>{document.getElementById("ftImpT").value=t;inp.value="";ftImpPreview()}).catch(()=>{r.innerHTML=`<p class="ftImpErr">Dosya okunamadı.</p>`})};
+/* (2) Yanıtı klasörden alma: Claude Code yanıtı cortex-yanit-*.md (.json / .txt) olarak kaydeder; Dashboard › Proje kartındaki klasör
+   (window.PD.dir), yoksa seçilen klasör (oturumluk IMP_DIR) taranır; en yenisi yüklenir, birden çoksa liste gösterilir. */
+let IMP_DIR=null,IMP_DL=[];
+async function dirOk(d,mode){try{let q=await d.queryPermission({mode});if(q!=="granted")q=await d.requestPermission({mode});return q==="granted"}catch(e){return false}}
+window.ftImpDir=async other=>{let x=document.getElementById("ftImpDirR"),say=h=>{if(x)x.innerHTML=h};
+ if(typeof window.showDirectoryPicker!=="function"){say(`<p class="ftImpErr">Bu tarayıcı klasör okumayı desteklemiyor (Chrome ya da Edge gerekir). “Dosyadan yükle”yi kullanın.</p>`);return}
+ let d=other?null:(IMP_DIR||(window.PD&&window.PD.dir)||null);
+ if(!d){try{d=await showDirectoryPicker({id:"wpc-yanit",mode:"read"})}catch(e){return}}
+ if(!(await dirOk(d,"read"))){say(`<p class="ftImpErr">Klasörü okuma izni verilmedi.</p>`);return}IMP_DIR=d;
+ let L=[];try{for await(const [n,h] of d.entries()){if(h&&h.kind==="file"&&/^cortex-yanit.*\.(md|markdown|json|txt)$/i.test(n)){try{let f=await h.getFile();L.push({n,f})}catch(e){}}}}catch(e){say(`<p class="ftImpErr">Klasör okunamadı.</p>`);return}
+ L.sort((a,b)=>b.f.lastModified-a.f.lastModified);IMP_DL=L;
+ if(!L.length){say(`<p class="ftImpErr">“${E(d.name)}” klasöründe cortex-yanit…md dosyası bulunamadı. Claude Code'dan yanıtı bu adla kaydetmesini isteyin ya da <button type="button" class="ftLnk" onclick="ftImpDir(true)">başka klasör seçin</button>.</p>`);return}
+ let t=x=>{try{return new Date(x).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+ say(`<div class="ftImpDirL"><b>“${E(d.name)}” klasöründeki yanıtlar</b> <button type="button" class="ftLnk" onclick="ftImpDir(true)">Başka klasör</button><ul>${L.slice(0,10).map((o,i)=>`<li><span>${E(o.n)}<small>${E(t(o.f.lastModified))}${i===0?" · en yeni":""}</small></span><button type="button" class="ftLnk" onclick="ftImpDirPick(${i})">Yükle</button></li>`).join("")}</ul></div>`);
+ if(L.length===1)return ftImpDirPick(0)};
+window.ftImpDirPick=i=>{let o=IMP_DL[i];if(!o)return;return o.f.text().then(t=>{document.getElementById("ftImpT").value=t;let x=document.getElementById("ftImpDirR");if(x)x.innerHTML=`<p class="ftImpHint">Yüklendi: ${E(o.n)}</p>`;ftImpPreview()})};
 const logDraw=()=>{let x=document.getElementById("ftImpLog");if(x)x.innerHTML=logHtml()};
 window.ftImpOpen=e=>{if(e){e.preventDefault();e.stopPropagation()}let d=impDlg();let r=document.getElementById("ftImpR");if(!IMP_UNDO)r.innerHTML="";logDraw();if(!d.open)d.showModal();setTimeout(()=>document.getElementById("ftImpT").focus(),0)};
 window.ftImpClose=()=>{let d=document.getElementById("ftImp");if(d&&d.open)d.close()};
@@ -17947,15 +18081,15 @@ window.ftLogUndo=(ei,id)=>{let r=logUndo(ei,id);logDraw();let x=document.getElem
 window.ftImpPreview=()=>{let r=document.getElementById("ftImpR"),P=impPlan(document.getElementById("ftImpT").value);IMP_PLAN=P;
  if(!P){r.innerHTML=`<p class="ftImpErr">Yanıtta içe aktarılabilecek JSON bulunamadı. Yanıtın sonundaki <code>\`\`\`json</code> bloğunu da kopyaladığınızdan emin olun; blok yoksa Claude'dan “Cortex'e içe aktarma JSON'unu da yaz” isteyin.</p>`;return}
  let c=k=>P.filter(x=>x.st===k).length;
- r.innerHTML=`<p class="ftImpSum">${P.length} madde: <b>${c("change")}</b> değişecek${c("content")?`, ${c("content")} içerik (taslak)`:""}${c("hidden")?`, ${c("hidden")} koşulu kapalı`:""}${c("same")?`, ${c("same")} aynı`:""}${c("note")?`, ${c("note")} yalnız ek açıklama`:""}${c("skip")?`, <span class="bad">${c("skip")} atlandı</span>`:""}.</p>
+ r.innerHTML=`${IMP_CUT?`<p class="ftImpErr">Yanıt kesik görünüyor: JSON'un son kısmı eksik, tam okunabilen maddeler listelendi. Eksik maddeler için Claude'dan “JSON'un devamını yaz” isteyin.</p>`:""}<p class="ftImpSum">${P.length} madde: <b>${c("change")}</b> değişecek${c("content")?`, ${c("content")} içerik (taslak)`:""}${c("hidden")?`, ${c("hidden")} koşulu kapalı`:""}${c("same")?`, ${c("same")} aynı`:""}${c("note")?`, ${c("note")} yalnız ek açıklama`:""}${c("skip")?`, <span class="bad">${c("skip")} atlandı</span>`:""}.</p>
 <div class="ftImpTW"><table class="ftImpTb"><thead><tr><th scope="col"><span class="ftSr">Seç</span></th><th scope="col">Madde</th><th scope="col">Şu an</th><th scope="col">Yeni</th><th scope="col">Durum</th></tr></thead><tbody>${P.map((it,k)=>{let f=it.f,s=ST[it.st];
-  let ok=it.st!=="skip"&&!(it.st==="same"&&!it.note);
-  return `<tr class="st-${it.st}"><td>${ok?`<input type="checkbox" data-k="${k}" ${it.st==="change"||it.st==="note"||(it.st==="same"&&it.note)?"checked":""} aria-label="${E(f?T(f.id):"madde")} uygula">`:""}</td><td><b>${E(f?T(f.id):String(it.raw.id||it.raw.madde||"?"))}</b>${it.why?`<small>Gerekçe: ${E(cut(it.why,160))}</small>`:""}${it.note?`<small>Ek açıklama: ${E(cut(it.note,160))}</small>`:""}</td><td>${f?E(cut(showV(f,it.cur),140)):""}</td><td>${f&&it.v!==undefined?E(cut(it.st==="content"?`+${it.add} ${it.unit} (toplam ${showV(f,it.v)})`:showV(f,it.v),140)):"—"}</td><td><span class="ftImpS ${s[1]}">${s[0]}</span>${it.msg?`<small>${E(it.msg)}</small>`:""}${it.warn?`<small class="warn">${E(it.warn)}</small>`:""}</td></tr>`}).join("")}</tbody></table></div>
+  let ok=it.st!=="skip"&&!(it.st==="same"&&!it.note&&!it.ox);
+  return `<tr class="st-${it.st}"><td>${ok?`<input type="checkbox" data-k="${k}" ${it.st==="change"||it.st==="note"||(it.st==="same"&&(it.note||it.ox))?"checked":""} aria-label="${E(f?T(f.id):"madde")} uygula">`:""}</td><td><b>${E(f?T(f.id):String(it.raw.id||it.raw.madde||"?"))}</b>${it.why?`<small>Gerekçe: ${E(cut(it.why,160))}</small>`:""}${it.ox?`<small>Seçenek açıklaması: ${E(cut(Object.entries(it.ox).map(([v,t])=>clean(lab(f,v))+" — "+t).join(" · "),200))}</small>`:""}${it.note?`<small>Ek açıklama: ${E(cut(it.note,160))}</small>`:""}</td><td>${f?E(cut(showV(f,it.cur),140)):""}</td><td>${f&&it.v!==undefined?E(cut(it.st==="content"?`+${it.add} ${it.unit} (toplam ${showV(f,it.v)})`:showV(f,it.v),140)):"—"}</td><td><span class="ftImpS ${s[1]}">${s[0]}</span>${it.msg?`<small>${E(it.msg)}</small>`:""}${it.warn?`<small class="warn">${E(it.warn)}</small>`:""}</td></tr>${f&&it.v!==undefined&&(it.st==="change"||it.st==="hidden"||it.st==="content")?(()=>{let a=ruleNow(f),b=ruleAfter(f,it.v);return b&&a!==b?`<tr class="ftRuleR"><td></td><td colspan="4"><details class="ftRuleD"><summary>Oluşacak kural</summary>${a?`<p><b>Şimdi:</b> ${E(cut(a,600))}</p>`:""}<p><b>Sonra:</b> ${E(cut(b,600))}</p></details></td></tr>`:""})():""}`}).join("")}</tbody></table></div>
 <div class="ftImpBar"><button type="button" class="btn dark" onclick="ftImpGo()">Seçilenleri uygula</button><span class="ftImpHint">Koşulu kapalı ve içerik satırları önceden işaretli gelmez. İçerik her zaman onay bekleyen bir notla eklenir.</span></div>`};
 window.ftImpGo=()=>{if(!IMP_PLAN)return;let pick=[...document.querySelectorAll("#ftImpR input[data-k]:checked")].map(x=>+x.dataset.k);if(!pick.length)return;
  let r=impApply(IMP_PLAN,document.getElementById("ftImpN").value,pick);if(!r)return;IMP_PLAN=null;
  let nc=r.newC.slice(0,10).map(c=>{let f=FI[c.id];return `<li><span><b>${E(f?T(c.id):c.id||"")}</b><small>${E(cut(String(c.m||c.msg||""),200))}</small></span>${f?`<button type="button" class="ftLnk" onclick="ftImpGoField('${E(c.id)}')">Karara git</button>`:""}</li>`}).join("");
- document.getElementById("ftImpR").innerHTML=`<p class="ftImpDone" role="status">✓ ${r.n} karar güncellendi${r.nt?`, ${r.nt} not eklendi`:""}${r.gone?`; ${r.gone} uyarı giderildi`:""}.</p>${r.newC.length?`<div class="ftImpNew"><b>Bu içe aktarma ${r.newC.length} yeni uyarı doğurdu</b><ul>${nc}</ul>${r.newC.length>10?`<small>ve ${r.newC.length-10} uyarı daha — üst şeritteki Çelişkiler listesine bakın.</small>`:""}</div>`:`<p class="ftImpHint">Yeni çelişki ya da proje kuralı uyarısı doğmadı.</p>`}${r.opened&&r.opened.length?`<div class="ftImpOpened"><b>Bu içe aktarma ${r.opened.length} yeni madde açtı</b><span>${E(cut(r.opened.map(k=>T(k)).join(", "),300))}</span><div class="ftImpBar"><button type="button" class="ftPrCopy" onclick="ftCopyOpened(event)">${ICO}<span class="ftL">Devam promptunu kopyala</span></button><small>Yalnız açılan maddeleri içerir; yanıtını yine buraya içe aktarın.</small></div></div>`:""}<div class="ftImpBar"><button type="button" class="btn" onclick="ftImpUndoBtn()">Geri al</button><button type="button" class="btn dark" onclick="ftImpClose()">Kapat</button></div>`;logDraw()};
+ document.getElementById("ftImpR").innerHTML=`<p class="ftImpDone" role="status">✓ ${r.n} karar güncellendi${r.nt?`, ${r.nt} not eklendi`:""}${r.nx?`, ${r.nx} seçenek açıklaması yazıldı`:""}${r.gone?`; ${r.gone} uyarı giderildi`:""}.</p>${r.newC.length?`<div class="ftImpNew"><b>Bu içe aktarma ${r.newC.length} yeni uyarı doğurdu</b><ul>${nc}</ul>${r.newC.length>10?`<small>ve ${r.newC.length-10} uyarı daha — üst şeritteki Çelişkiler listesine bakın.</small>`:""}</div>`:`<p class="ftImpHint">Yeni çelişki ya da proje kuralı uyarısı doğmadı.</p>`}${r.opened&&r.opened.length?`<div class="ftImpOpened"><b>Bu içe aktarma ${r.opened.length} yeni madde açtı</b><span>${E(cut(r.opened.map(k=>T(k)).join(", "),300))}</span><div class="ftImpBar"><button type="button" class="ftPrCopy" onclick="ftCopyOpened(event)">${ICO}<span class="ftL">Devam promptunu kopyala</span></button><small>Yalnız açılan maddeleri içerir; yanıtını yine buraya içe aktarın.</small></div></div>`:""}<div class="ftImpBar"><button type="button" class="btn" onclick="ftImpUndoBtn()">Geri al</button><button type="button" class="btn dark" onclick="ftImpClose()">Kapat</button></div>`;logDraw()};
 window.ftImpUndoBtn=()=>{let ok=impUndo();document.getElementById("ftImpR").innerHTML=ok?`<p class="ftImpDone" role="status">Son içe aktarma geri alındı.</p>`:"";logDraw()};
 /* "Claude'dan" çipi: son değeri hâlâ içe aktarılan değer olan madde */
 function aiMap(){let m={};logs().forEach(e=>e.ch.forEach(c=>{if(!c.x&&"v" in c&&!m[c.id])m[c.id]={t:e.t,v:c.v,why:c.why||""}}));return m}
