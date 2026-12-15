@@ -2812,7 +2812,7 @@ F_LINKS = [
          {'id': 'year', 'label': 'Yıllık hedef', 'type': 'number', 'unit': 'adet', 'min': 0, 'decimals': 0}],
    mxNote='Hedefler gerçekçi tutulur: rakiplerin son 12 aydaki yeni referans alan adı sayısı başlangıç ölçüsüdür (Semrush / Ahrefs).',
    gate=LINK_GATE),
- M('vp_link_rules', 'Bağlantı Kuralları', 'Link Rules', 'multiselect',
+ M('vp_link_rules', 'Bağlantı Kazanımı Kuralları', 'Link Acquisition Rules', 'multiselect',
    'Google\'ın bağlantı spam\'i kurallarına ve örtülü reklam yasağına uyum. Bu kurallar bağlantı kazanımı yapan herkes (ajans dahil) için geçerlidir.',
    'Bağlantı kazanımı planlanıyorsa.', 'Bağlantı satın alma yok, ücretli bağlantı sponsored, bülten ve konuk yazıda optimize anchor yok.',
    'Bağlantı kazanımında: {labels}.', [SEOY, LSEO, REG],
@@ -2850,7 +2850,7 @@ F_LINKS = [
    gate=LINK_GATE),
 ]
 LINK_SECTION = {'id': 'vp_links', 'name': 'Bağlantı ve Dijital PR Planı', 'en': 'Link Building & Digital PR Plan', 'icon': '⛓',
-  'desc': 'Dış bağlantı ve anılma kazanımı: hedef sayfalar, taktikler, aylık ve yıllık hedefler, Google bağlantı kuralları, takip ve bütçe',
+  'desc': 'Dış bağlantı ve anılma kazanımı: hedef sayfalar, taktikler, aylık ve yıllık hedefler, bağlantı kazanımı kuralları (Google bağlantı spam politikası ve örtülü reklam), takip ve bütçe',
   'guide': {'purpose': 'Bağlantılar organik sıralamada hâlâ önemli bir sinyaldir, ama yalnız editoryal kararla verilenler. Bu bölüm bağlantı kazanımını içerik ve PR çalışmalarına bağlar; ücretli yerleşimlerin işaretlenmesini ve örtülü reklam yasağını kural olarak yazar.',
             'criteria': ['Bağlantı alacak içerikler (veri çalışması, rehber, araç) planda var mı?',
                          'Hedefler bağlantı sayısı yerine yeni referans alan adı ve editoryal yayın olarak mı yazıldı?',

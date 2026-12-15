@@ -403,6 +403,14 @@ Plan: [PAZARLAMA-PLANI.md](PAZARLAMA-PLANI.md) (kullanıcı kararları: A + B ·
 - [ ] Açık kararlar (README › "Bu uygulamaya uyarlarken açık kararlar"): yazı tipi (Urbanist korunur mu, Geist Sans mı), kapsam (yalnız renk / yerleşim / Dashboard dahil tam görünüm), modül şeridinin yeri, kırmızı etkin ve yeşil tamamlandı işaretlerinin terrakota birincil renkle ayrışması.
 - [ ] Uygulama: yeni `v27-…` stil bloğu, çıktılar değişmeden; şablonun birincil / soluk tonları AA'yı geçmediği için koyulaştırılacak (3,56–3,86:1 ölçüldü).
 
+### Satış › Pazar Yerleri ve İlan ve Hizmet Portalları
+- [x] **Pazaryeri Mağazalarım + platform bölümleri** (2026-12-15, kullanıcı kararları): iki grup, giriş kararı aktif / planlanan, 10 yeni platform bölümü (Trendyol, Hepsiburada, N11, Çiçeksepeti, Pazarama, PttAVM, İdefix, Dolap, eBay, letgo), taşınan reklam kararları, seçime bağlı adres kutuları, bir kezlik taşıma — ayrıntı `docs/claude-notlar/menu-09-12.md` "10. Satış — Pazar Yerleri" maddesi.
+- [ ] Platform olguları birincil kaynaktan doğrulanmalı: komisyon / hizmet bedeli, satıcı başvuru belgeleri, Hepsilojistik / PTT Kargo ayrıntıları, eBay Türkiye satıcı ve ödeme (Payoneer) şartları, letgo kurumsal satıcı koşulları — metinler genel ifadeli yazıldı, rakam yok; satıcı panelleri oturum istediği için otomatik okunamadı.
+- [ ] Satış Hedef Kitlesi'ndeki "Pazar yeri satıcıları" seçeneği (kendi pazar yerimize satıcı toplamak) artık ayrı bölüme bağlı değil (eski `si_seller_sources` / `si_seller_funnel` silindi, kural Soğuk Erişim Dizileri'ne yönlendiriyor). Kendi pazar yeri kuranlar için ayrı bir "Satıcı Kazanımı" bölümü gerekiyor mu? Kullanıcı kararı.
+- [ ] İlan Portalları bölümü (`mk_sales_portals`) İlan Mevzuatı kararı (`mk_listing_law`) koşulsuz olduğu için portal seçilmese de menüde görünür; yalnız portal seçilince açılması istenirse mevzuat kararına koşul eklenmeli.
+- [x] İlan portalı öne çıkarma tekrarı (2026-12-15, kullanıcı onayı): genel madde yalnız portaldan bağımsız politika (bütçe, ilan seçim kuralı, panelde inceleme); Doping / Turbo / Vitrin / kurumsal paket / marka reklamı portal maddelerinde, letgo Vitamin letgo İlan Kuralları'nda; eski seçimler seçili portallara bir kez taşınır.
+- [ ] Platform bölümlerinin veri `group` alanı "Satış Kanalları" (Pazarlama kural / prompt grubunun adı) olarak kaldı; prompttaki başlık "Pazar Yerleri" olsun istenirse ayrı karar.
+
 ## Kullanıcı kararı bekleyenler
 
 1. **Yanlış stile bağlı kopya görseller.** Neobrutalism, Brutalism'in görsellerini; Y2K ve Pixel Art, Vintage'ın görsellerini (etiketler de aynı); Flat 2.0, Flat Design'ın görsellerini gösteriyor. Editorial'ın 3. görseli Swiss Style'ın 3.'süyle aynı. Seçenekler: (a) kopyaları şematiğe çevir, (b) görselleri koru ve kaynağı dürüstçe etiketle, (c) `Web_Tasarimi_Donusum_ve_Marka_Stratejileri_Guncel.pptx` sağlanırsa doğru görselleri yeniden çıkar.

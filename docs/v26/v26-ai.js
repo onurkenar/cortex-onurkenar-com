@@ -18,7 +18,7 @@ var YZ_SVC={};
 function yzOn(k){let f=FI[k];return !!f&&shown(f)&&isset(f)}
 function yzHas(k,v){let x=state[k];return yzOn(k)&&(Array.isArray(x)?x.includes(v):x===v)}
 function yzLabs(k){let f=FI[k];if(!yzOn(k))return[];let v=state[k];return (Array.isArray(v)?v:[v]).map(x=>String(lab(f,x)).replace(/\s*\(önerilen\)/g,""))}
-function yzRuleGroups(){return areaS("ai").map(s=>({s,rs:F.filter(f=>f.section===s.id&&isset(f)&&shown(f)).map(ruleAg).filter(Boolean)})).filter(g=>g.rs.length)}
+function yzRuleGroups(){return S.filter(s=>KIND(s)==="ai").map(s=>({s,rs:F.filter(f=>f.section===s.id&&isset(f)&&shown(f)).map(ruleAg).filter(Boolean)})).filter(g=>g.rs.length)}
 function yzPrompt(yz){return yz.length?"\n\nYAPAY ZEKÂ GÖRÜNÜRLÜĞÜ VE AYARLARI\n"+YZ_HEAD+"\n"+mkRuleText(yz):""}
 function yzSite(){return String(state.domain_name||"").trim()}
 function yzIssues(){let I=[],sv=yzOn("yz_services")?state.yz_services:[];
@@ -28,7 +28,7 @@ function yzIssues(){let I=[],sv=yzOn("yz_services")?state.yz_services:[];
  let local=sv.some(s=>["chatgpt_business","google","microsoft","apple"].includes(s));
  if(local&&FI.oc_address&&!isset(FI.oc_address)&&FI.oc_phone&&!isset(FI.oc_phone))I.push(`İşletme kaydı seçildi ama ${auLink("oc_address","Ortak Bilgiler › Adres")} ve ${auLink("oc_phone","Ortak Bilgiler › Ana Telefon")} boş; platformlardaki ad, adres ve telefon sitedekiyle aynı olmalı.`);
  if(sv.includes("shopping")&&!(yzHas("modules_extra","ecommerce")||state.project_type==="E-commerce"))I.push(`Yapay zekâ üzerinden alışveriş seçildi ama projede e-ticaret modülü yok (${auLink("modules_extra")}); ürün beslemesi ve ödeme akışı ürün sayfalarına dayanır.`);
- if(sv.includes("crawlers")&&yzOn("robots_policy")&&!state.robots_policy.includes("AiSearchAllow"))I.push(`Yapay zekâ tarayıcıları seçildi ama ${auLink("robots_policy","Proje › robots.txt Standardı")} yapay zekâ arama botlarına izin vermiyor; iki karar birbiriyle uyumlu olmalı.`);
+ if(sv.includes("crawlers")&&FI.yz_bots_search&&shown(FI.yz_bots_search)&&!isset(FI.yz_bots_search))I.push(`Yapay zekâ tarayıcıları seçildi ama ${auLink("yz_bots_search","Yapay Zekâ › Arama / Yanıt Botlarına İzin")}’de bot seçilmedi; robots.txt’deki yapay zekâ satırları bu karardan yazılır.`);
  if(sv.includes("assistant")&&!yzHas("modules_extra","support_ai"))I.push(`Sitedeki yapay zekâ asistanı seçildi ama ${auLink("modules_extra","Proje › Ek Modüller")}'de “Canlı destek ve AI sohbet” yok.`);
  return I}
 function yzSetupMd(){renderRules();let yz=yzRuleGroups(),nm=String(state.mk_brand_name||state.project_name||"").trim()||"Proje",n=yz.reduce((a,g)=>a+g.rs.length,0),day=new Date().toLocaleDateString("sv-SE"),li=a=>a.map(x=>"- "+x).join("\n"),nl=a=>a.map((x,i)=>`${i+1}. ${x}`).join("\n");

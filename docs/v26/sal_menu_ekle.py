@@ -14,7 +14,9 @@ Alan kimlikleri, seçimler ve kurallar değişmez. Geri alma kaydı DATA.salMenu
 
 Hedef Müşteri & Segmentler       : si_scope, si_icp
 Satış İstihbaratı                : si_signals, mk_prospect, si_enrich
-Kitleye Özel Satış Kanalları     : si_b2c, si_b2g, si_channel, si_sellers, si_donors
+Kitleye Özel Satış Kanalları     : si_b2c, si_b2g, si_channel, si_donors
+Pazar Yerleri                    : si_sellers "Pazaryeri Mağazalarım" (menüde Bağışçı Geliştirme'nin arkasında; 2026-12-15 kullanıcı kararı —
+                                   grubun pazar yeri bölümlerini ve İlan ve Hizmet Portalları grubunu mp_ekle.py ekler)
 Satış Operasyonu                 : si_outreach, si_leads (menüde Soğuk Erişim Dizileri'nin arkasında)
 Satış Destek & Firma Profilleri  : si_playbook, si_profiles
 
@@ -27,11 +29,12 @@ import json, sys
 GROUPS = [
     ("Hedef Müşteri & Segmentler", ["si_scope", "si_icp"]),
     ("Satış İstihbaratı", ["si_signals", "mk_prospect", "si_enrich"]),
-    ("Kitleye Özel Satış Kanalları", ["si_b2c", "si_b2g", "si_channel", "si_sellers", "si_donors"]),
+    ("Kitleye Özel Satış Kanalları", ["si_b2c", "si_b2g", "si_channel", "si_donors"]),
+    ("Pazar Yerleri", ["si_sellers"]),
     ("Satış Operasyonu", ["si_outreach", "si_leads"]),
     ("Satış Destek & Firma Profilleri", ["si_playbook", "si_profiles"]),
 ]
-REORDER = {"si_leads": "si_outreach"}
+REORDER = {"si_sellers": "si_donors", "si_leads": "si_outreach"}
 OLD_GROUP, NEW_GROUP = "Satış İstihbaratı", "Satış"
 TR = [
     ("10. Satış İstihbaratı'ndaki", "Satış menüsündeki"),

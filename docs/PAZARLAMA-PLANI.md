@@ -178,7 +178,7 @@ Bölüm kodları 48–65 arasıdır (18 bölüm, yaklaşık 115 alan). Satırlar
 | Gönderi metni yapısı | select | Kanca + ana mesaj + CTA + etiket · Serbest |
 | Etiket politikası | select | Marka etiketi + 3–5 konu etiketi · Yalnız marka etiketi · Etiket yok |
 | Marka etiketi | text | Örn. #MarkaAdı → `marka.etiket` |
-| Bağlantı kuralı | select | Her gönderide UTM'li bağlantı (bağlantı desteklemeyen mecrada "link profilde") · Yalnız profil bağlantısı |
+| Paylaşımlarda site bağlantısı | select | Her gönderide UTM'li bağlantı (bağlantı desteklemeyen mecrada "link profilde") · Yalnız profil bağlantısı |
 | Paylaşım saatleri | select | Mecra başına sabit ritim · Platform analizine göre · Serbest |
 | Sosyal hesap adresleri | textarea | Satır başına "Ad \| URL" → `marka.hesaplar` |
 

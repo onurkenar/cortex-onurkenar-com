@@ -34,7 +34,7 @@ const MR=[
  ["analytics_tool",["GA4"],["google-analytics"]],["analytics_tool",["Cloudflare Analytics"],["cloudflare"]],["analytics_tool",["Microsoft Clarity"],["microsoft-clarity"]],
  ["gg_services",["ga4"],["google-analytics"]],["gg_services",["ads"],["google-ads"]],
  ["gg_gc_uses",["bigquery"],["bigquery"]],["gg_ga4_links",["bigquery"],["bigquery"]],["gg_ds_sources",["bigquery"],["bigquery"]],
- ["mk_ads_channels",["google"],["google-ads"]],["mk_ads_channels",["tiktok"],["tiktok-for-business"]],["mk_amz_sell",["yes"],["amazon-selling-partner"]],
+ ["mk_ads_channels",["google"],["google-ads"]],["mk_ads_channels",["tiktok"],["tiktok-for-business"]],["si_mp_active",["amazon"],["amazon-selling-partner"]],
  ["mk_st_tools",["ahrefs","awt"],["ahrefs"]],["mk_st_tools",["semrush"],["semrush"]],["mk_st_tools",["similarweb"],["similarweb"]],["mk_st_tools",["ubersuggest"],["ubersuggest-by-neil-patel"]],
 ["vp_sources",["ga4"],["google-analytics"]],
 ["vp_sources",["gads","kwplanner"],["google-ads"]],

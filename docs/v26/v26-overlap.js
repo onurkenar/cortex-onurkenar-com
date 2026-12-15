@@ -4,6 +4,14 @@
    yalnız görünüm, numara + menü yolu + "Karara git →"); conflicts() iki karar birbirini tutmuyorsa window.GR_EXTRA ile iki karara da
    uyarı ve üst şeritteki çelişki sayacı (değer değiştirilmez; G10 "Riski kabul et" geçerli). Parola uzunluğu çiftinin uyarısı
    v26-ids.js'tedir, burada yalnız bağlantı vardır. Test kancaları window.ovRel(id), window.ovConflicts().
+   Proje geneli çakışma taraması (2026-12-15, kullanıcı isteği; Tablo 1 / 7, 9, 10): Yüzey / Derinlik Efekti ↔ Kart ve Panel Yüzey
+   Karakteri (çelişki uyarısı v26-consistency.js'te: efekt yok + Glass vb.), Onay Bildirim Kanalları ↔ Bildirim Merkezi › Bildirim
+   Kanalları (Bildirim Merkezi kanalları seçiliyken karşılığı olmayan her onay kanalı için iki karara Uyumsuzluk; Bildirim Merkezi
+   modülü seçili değilse onay kanalları kararında yalnız bilgi notu .ovInfo — sayaca girmez), Lighthouse Kalite Kapısı ↔ Yayın Öncesi
+   SEO Kalite Kapısı (yalnız bağlantı). Karar adları ve açıklamalar docs/v26/ad_cakisma_ekle.py ile (DATA, --undo).
+   2026-12-15 (proje geneli çakışma taraması, Tablo 1 › 1, 4, 5): Onay Modu (consent_mode ↔ gg_cm_mode), dönüşüm olayları
+   (mk_conversions kaynak ↔ gg_ga4_events; tek “Eksik bilgi” uyarısı) ve Google İşletme Profili (gbp ↔ gg_services / gg_gbp_settings) —
+   docs/v26/google_cakisma_ekle.py.
    Kaynak docs/v26/v26-overlap.js → docs/v26/duzen_ekle.py */
 (function(){
 const OV_REL=[
@@ -12,14 +20,21 @@ const OV_REL=[
  ["ai_data_policy","yz_as_rules","Sitedeki yapay zekâ asistanının veri kuralları"],
  ["mk_listing_law","il_rules","Emlak ve taşıt ilanı kuralları"],["mk_listing_law","sector_regulations","Gayrimenkul düzenlemesi"],["mk_listing_law","il_categories","Sitedeki ilan kategorileri"],
  ["mk_tt_shop","mk_tt_listing","TikTok Shop"],
+ ["mk_ads_variants","ln_variants","Reklam kreatifi varyasyon sayısı (LinkedIn'de LinkedIn kararı geçerlidir)"],
  ["mk_ig_shop_setup","mt_cat_settings","Instagram ürün etiketleri ve katalog"],["mk_fb_shop_setup","mt_cat_settings","Facebook mağazası ve katalog"],
  ["mk_ig_listing","mt_services","Meta kataloğu"],["mk_fb_listing","mt_services","Meta kataloğu"],
  ["member_password_min","password_min_length","Parolanın en kısa uzunluğu"],
  ["cwv","cwv_targets","Core Web Vitals hedefleri"],["slo_targets","slo_numbers","Hizmet seviyesi hedefleri"],
  ["design_system","css_system","Tasarım sistemi ve CSS yaklaşımı"],["design_system","component_library","Tasarım sistemi ve bileşen kütüphanesi"],
  ["commit_standard","commit_scopes","Commit mesaj biçimi"],
+ ["consent_mode","gg_cm_mode","Onay Modu (Consent Mode)"],["mk_conversions","gg_ga4_events","Dönüşüm olayları ve GA4 olayları"],["gbp","gg_gbp_settings","Google İşletme Profili"],
  ["mk_listen_report","vp_aw_metrics","Marka anmaları ve ses payı"],["mk_listen_tools","si_signal_sources","Sosyal dinleme"],["mk_listen_tools","mk_st_links","Bağlantısız marka anmaları"],
- ["mk_listen_sources","mk_measure_scope","Basın yansımaları"],["mk_listen_sources","local_reviews","Müşteri yorumları"],["mk_listen_topics","mk_comp_data","Rakip bilgileri"],["mk_listen_alerts","mk_pr_spokes","Onaylı sözcüler"]];
+ ["seo_bing","yz_microsoft","Bing (Webmaster kurulumu ve IndexNow SEO'da; AI Performance raporu, Bing Places ve Microsoft Merchant Center Yapay Zekâ'da)"],
+ ["mk_listen_sources","mk_measure_scope","Basın yansımaları"],["mk_listen_sources","local_reviews","Müşteri yorumları"],["mk_listen_topics","mk_comp_data","Rakip bilgileri"],["mk_listen_alerts","mk_pr_spokes","Onaylı sözcüler"],
+ ["kt_type_rules","brand_type_rules","Site tipografi kuralı — kreatifte bilerek daha sıkı (en çok üç ağırlık; sitede en fazla dört)"],
+ ["design_surface","design_surface_treatment","Yüzey efekti ve kart / panel yüzeyi"],
+ ["approval_channels","nt_channels","Onay bildirimlerinin gönderildiği kanallar"],
+ ["lighthouse","seo_gate","Yayın öncesi kalite kapısı"]];
 const REL={};OV_REL.forEach(([a,b,t])=>{(REL[a]=REL[a]||[]).push([b,t]);(REL[b]=REL[b]||[]).push([a,t])});
 const st=k=>state[k],on=k=>!!FI[k]&&shown(FI[k])&&isset(FI[k]),arr=k=>{let x=st(k);return Array.isArray(x)?x:(x==null?[]:[x])},has=(k,v)=>arr(k).includes(v);
 const where=f=>{let s=SI[f.section];return (AREA_LB[AREA(s)]||"Kararlar")+" › "+s.name};
@@ -27,7 +42,9 @@ const num=id=>{try{return typeof window.fieldNum==="function"?(window.fieldNum(i
 const lb=(k,v)=>String(lab(FI[k],v)).replace(/\s*\(önerilen\)/g,"");
 function relHtml(id){let L=(REL[id]||[]).filter(([b])=>FI[b]);if(!L.length)return"";
  return `<div class="ktRel ovRel"><b>İlgili karar${L.length>1?"lar":""}</b><ul>${L.map(([b,t])=>{let f=FI[b],n=num(b),vis=shown(f);return `<li><span class="ktRelT">${E(t)}:</span> ${n?`<span class="navNum">${E(n)}</span> `:""}${E(f.label)} <small>${E(where(f))}${vis?"":" · şu an gizli (koşulu sağlanmıyor)"}</small> <button type="button" class="linkBtn" data-v26="view" onclick="goToField('${f.section}','${b}')">Karara git →</button></li>`}).join("")}</ul></div>`}
-function deco(root){(root||document).querySelectorAll('.field[data-field-id]').forEach(el=>{let id=el.dataset.fieldId;if(!REL[id])return;el.querySelectorAll(".ovRel").forEach(x=>x.remove());let h=relHtml(id);if(!h)return;let o=el.querySelector(".options")||el.querySelector(".fnBox");let w=document.createElement("div");w.innerHTML=h;let n=w.firstChild;if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)})}
+function infoHtml(id){if(id!=="approval_channels"||!on("approval_channels")||!FI.nt_channels||shown(FI.nt_channels)||!FI.modules_extra)return"";let m=FI.modules_extra;
+ return `<div class="ktRel ovRel ovInfo" role="note"><b>Bilgi</b>Onay bildirimleri için Bildirim Merkezi modülü önerilir: kanallar, şablonlar ve gönderim kayıtları tek yerden yönetilir. ${num("modules_extra")?`<span class="navNum">${E(num("modules_extra"))}</span> `:""}${E(m.label)} <small>${E(where(m))}</small> <button type="button" class="linkBtn" data-v26="view" onclick="goToField('${m.section}','modules_extra')">Karara git →</button></div>`}
+function deco(root){(root||document).querySelectorAll('.field[data-field-id]').forEach(el=>{let id=el.dataset.fieldId;if(!REL[id])return;el.querySelectorAll(".ovRel").forEach(x=>x.remove());let h=relHtml(id)+infoHtml(id);if(!h)return;let o=el.querySelector(".options")||el.querySelector(".fnBox");let w=document.createElement("div");w.innerHTML=h;[...w.children].reverse().forEach(n=>{if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)})})}
 const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);try{deco(document)}catch(e){}return r};
 const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{let el=document.querySelector('.field[data-field-id="'+id+'"]');if(el)deco(el.parentNode)}catch(e){}return r};
 window.ovRel=id=>(REL[id]||[]).map(x=>x[0]);
@@ -75,6 +92,19 @@ function conflicts(){let W=[],C="Çelişki",U="Uyumsuzluk",pair=(a,b,k,t,m)=>{W.
  // 9. Commit mesaj biçimi
  if(on("commit_scopes")&&on("commit_standard")&&st("commit_standard")!=="Conventional Commits")
   pair("commit_scopes","commit_standard",U,"Commit standardıyla uyumsuz","Commit Kapsamları yazılmış (“feat(ilan): …” biçimi), ama Commit Standardı “"+lb("commit_standard",st("commit_standard"))+"”; kapsamlar Conventional Commits biçiminde kullanılır.");
+ // 10. Onay Modu: KVKK › Onay Modu (üst karar) ↔ Google › Onay Modu Türü (ayrıntı). Temel / gelişmiş seçilince üst karar
+ //  zaten türetmeyle (derive) v2 olur; türetme haritasında “none” yok, üst karar eski v2 değerinde kalabilir — o durum uyarılır.
+ if(on("consent_mode")&&on("gg_cm_mode")&&st("consent_mode")==="Google Consent Mode v2"&&st("gg_cm_mode")==="none")
+  pair("consent_mode","gg_cm_mode",C,"Onay Modu kararı çelişiyor","KVKK, Çerez ve Açık Rıza Yönetimi › Onay Modu “Google Consent Mode v2”, ama Google › Onay Modu Türü “Google etiketi kullanılmayacak”. Google etiketi yoksa üst kararı “Yok” ya da “Projeye özel çözüm” yapın; varsa temel ya da gelişmiş modu seçin.");
+ // 11. Dönüşüm olayları (kaynak Pazarlama › Dönüşüm Olayları) ↔ GA4 olayları — tek uyarı, sayacı bir artırır
+ if(on("mk_conversions")&&on("gg_ga4_events")){const M={form:["lead"],phone:["call"],whatsapp:["whatsapp"],email:["email"],download:["download"],purchase:["ecommerce"],event_register:["event_register","signup"]};
+  let miss=arr("mk_conversions").filter(v=>M[v]&&!M[v].some(x=>has("gg_ga4_events",x)));
+  if(miss.length)W.push({id:"gg_ga4_events",flag:"mk_conversions",k:"Eksik bilgi",t:"GA4'te karşılığı olmayan dönüşüm olayı",m:"Pazarlama › Dönüşüm Olayları'nda seçili "+miss.map(v=>"“"+lb("mk_conversions",v)+"”").join(", ")+" Google › GA4 › Ölçülecek Olaylar ve Anahtar Etkinlikler'de yok; bu dönüşümler GA4'te ölçülmez. “Öneriyi uygula” eksikleri ekler."})}
+ // 12. Google İşletme Profili: SEO › Yerel SEO ↔ Google › Kurulacak Google Servisleri
+ if(FI.gbp&&shown(FI.gbp)&&st("gbp")===false&&on("gg_services")&&has("gg_services","gbp"))pair("gbp","gg_services",C,"İşletme Profili kararı çelişiyor","Yerel SEO › Google Business Profile “Hayır”, ama Google › Kurulacak Google Servisleri'nde Google İşletme Profili seçili (İşletme Profili Asgari Ayarları da bu yüzden açık). Profil açılacaksa Yerel SEO kararını “Evet” yapın; açılmayacaksa Google servislerinden çıkarın.");
+ // Onay bildirim kanalları ↔ Bildirim Merkezi kanalları (karşılığı olmayan her onay kanalı için bir uyarı)
+ if(on("approval_channels")&&on("nt_channels")){const MAP={in_app:["in_app"],email:["email"],push:["mobile_push","web_push"],chat:["team_chat"],sms:["sms"]};
+  arr("approval_channels").forEach(c=>{let w=MAP[c];if(w&&!w.some(x=>has("nt_channels",x)))pair("approval_channels","nt_channels",U,"Onay kanalı Bildirim Merkezi'nde yok","Onay Bildirim Kanalları'nda “"+lb("approval_channels",c)+"” seçili, ama Bildirim Merkezi › Bildirim Kanalları'nda karşılığı ("+w.map(x=>"“"+lb("nt_channels",x)+"”").join(" ya da ")+") yok. Onay bildirimleri Bildirim Merkezi üzerinden gönderilir; kanalı Bildirim Merkezi'ne ekleyin ya da onay kanallarından çıkarın.")})}
  return W}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(conflicts);
 window.ovConflicts=conflicts;

@@ -75,7 +75,7 @@ window.FT_TOOLS[ACC]=function(f){let R=rows(ACC),m=on("si_priority")?state.si_pr
 
 /* oyun kitabı */
 const PARTS=["audiences","segments","signals","tools_rules","sequences","battlecards","accounts","metrics"];
-const AUD_SEC={b2c:"si_b2c",b2g:"si_b2g",channel:"si_channel",marketplace:"si_sellers",nonprofit:"si_donors"};
+const AUD_SEC={b2c:"si_b2c",b2g:"si_b2g",channel:"si_channel",nonprofit:"si_donors"};
 function rivalCards(){let L=typeof ocRivals==="function"?ocRivals():[];if(!L.length)return [];let A=state.ip_rv_actions&&typeof state.ip_rv_actions==="object"?Object.values(state.ip_rv_actions):[],
  sl=x=>nz(x).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
  return L.map(r=>{let k=sl(r.ad||r.url),acts=A.filter(a=>a&&a.rakip&&(a.rakip===k||a.rakip.replace(/-\d+$/,"")===k));

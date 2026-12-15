@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "10. Rakipler menüsü (2026-12-08, kullanıcı isteği: 'Rakipler ile ilgili maddeleri tek bir ana başlık altında topla'; kararlar: yeni ana menü 'Rakipler', 8. İçerik Planlama'daki rakip kayıtları ve SEO Denetimi'ndeki rakip kontrolleri de taşınır). Karar kimlikleri korunur; kayıtlı seçimler değişmez. SEO Denetimi › Otorite, Bağlantı ve Rakip Kontrolleri bölünür: rakip seçenekleri (competitors, gap, serp) yeni karar au_rival_checks'e geçer, eski kayıtları arayüz bir kez taşır. docs/rakipler/rakipler_ekle.py uygular; her çalıştırmada önce geri alır, --undo DATA'yı birebir eski hâline döndürür.",
+  "note": "10. Rakipler menüsü (2026-12-08, kullanıcı isteği: 'Rakipler ile ilgili maddeleri tek bir ana başlık altında topla'; kararlar: yeni ana menü 'Rakipler', 8. İçerik Planlama'daki rakip kayıtları ve SEO Denetimi'ndeki rakip kontrolleri de taşınır). Karar kimlikleri korunur; kayıtlı seçimler değişmez. SEO Denetimi › Otorite, Bağlantı ve Rakip Kontrolleri bölünür: rakip seçenekleri (competitors, gap, serp) yeni karar au_rival_checks'e geçer, eski kayıtları arayüz bir kez taşır. docs/rakipler/rakipler_ekle.py uygular; her çalıştırmada önce geri alır, --undo DATA'yı birebir eski hâline döndürür. 2026-12-15 (proje geneli çakışma taraması, Tablo 2 › 2): mk_comp_ads_log'un adı 'Rakip Reklam Kaydında Tutulacak Bilgiler' oldu — Rakip Meta Reklam Kaydı (kayıtların kendisi) ile karışıyordu; güncel DATA'ya docs/rakipler/ad_netlestir.py uyguladı.",
   "group": "Rakipler",
   "area": "marketing",
   "sub": "rivals",
@@ -131,6 +131,11 @@
     "mk_meta_rival_freq": {
       "label": "Meta Rakip Reklam Kontrol Sıklığı",
       "en": "Meta Competitor Ad Check Frequency"
+    },
+    "mk_comp_ads_log": {
+      "label": "Rakip Reklam Kaydında Tutulacak Bilgiler",
+      "en": "Fields Kept in Competitor Ad Log",
+      "explanation": "Rakip tablosunda her rakip reklamı için hangi bilgilerin tutulacağını belirler. Google Ads ve Meta Ads bölümlerindeki rakip reklam takibinin sonuçları burada tek biçimde birleşir; böylece dönemler ve rakipler birbiriyle karşılaştırılabilir. Kayıtların kendisi Rakip Reklam ve Sosyal Medya Takibi bölümündeki kayıt tablolarında tutulur."
     }
   },
   "fieldMove": [
@@ -213,6 +218,10 @@
     }
   ],
   "textReplace": [
+    [
+      "Rakip Analizi › Rakip Reklam Kaydı'nda seçilen bilgiler",
+      "Rakip Analizi › Rakip Reklam Kaydında Tutulacak Bilgiler kararında seçilen bilgiler"
+    ],
     [
       "8. menü › Meta Ads › Rakip Meta Reklam Kaydı",
       "Rakipler › Rakip Reklam ve Sosyal Medya Takibi › Rakip Meta Reklam Kaydı"

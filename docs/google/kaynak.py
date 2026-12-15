@@ -382,6 +382,7 @@ SECTIONS.append({
    r("KVKK — Çerez Uygulamaları Hakkında Rehber", "https://kvkk.gov.tr/Icerik/7353/Cerez-Uygulamalari-Hakkinda-Rehber", "Rızasız kullanılabilen zorunlu çerezler, rıza panelinin iyi uygulamaları (eşit düğmeler, ilk açılışta pasif seçenekler, geri alma); çerezle yurt dışına aktarımda KVKK m. 9.")]}})
 SECTIONS[-1]["fields"] = [
  {"id": "gg_cm_mode", "label": "Onay Modu Türü", "en": "Consent Mode Type", "type": "select", "showIf": SV("gtm", "ga4", "ads"),
+  "recommend": {"field": "consent_mode", "map": {"Google Consent Mode v2": ["basic", "advanced"], "None": ["none"]}},
   "explanation": "Ziyaretçi onay vermeden önce Google etiketlerinin hiç yüklenmeyeceğini (temel mod) ya da çerez yazmadan yüklenip çerezsiz sinyal göndereceğini (gelişmiş mod) belirler.",
   "scenario": "Türkiye'de KVKK açısından en temkinli seçim temel moddur; gelişmiş mod daha fazla modellenmiş veri sağlar ama hukuki değerlendirme gerektirir.",
   "example": "Temel modda ziyaretçi Reddet'e basarsa Google'a hiçbir istek gitmez; gelişmiş modda çerezsiz bir sayım isteği gider ve GA4 eksik veriyi modelleyebilir.",

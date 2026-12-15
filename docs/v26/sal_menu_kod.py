@@ -23,7 +23,7 @@ def add(srcs, old, new, n=1):
     P.append((srcs, old, new, n))
 
 
-GRPS = "Hedef Müşteri & Segmentler, Satış İstihbaratı, Kitleye Özel Satış Kanalları, Satış Operasyonu, Satış Destek & Firma Profilleri"
+GRPS = "Hedef Müşteri & Segmentler, Satış İstihbaratı, Kitleye Özel Satış Kanalları, Pazar Yerleri, İlan ve Hizmet Portalları, Satış Operasyonu, Satış Destek & Firma Profilleri"
 # ---- ana betik ----
 add((), 'ca==="sales"?"Satış İstihbaratı":', 'ca==="sales"?"Satış":')
 add((), '<h2 class="areaHead">Satış İstihbaratı</h2>', '<h2 class="areaHead">Satış</h2>')
@@ -34,7 +34,7 @@ add(("v26-salesmenu-core.js",), '"\\n\\nSATIŞ İSTİHBARATI VE DIŞA DÖNÜK SA
 add(("v26-area-dash.js",), 'sales:"Satış İstihbaratı",linkedin', 'sales:"Satış",linkedin', 2)
 # ---- Dokümantasyon ----
 add((), '<p><b>Satış İstihbaratı</b> (modül şeridinde 10. menü) dışa dönük B2B satışı bir arada tutar:',
-    '<p><b>Satış</b> (modül şeridinde; kararlar beş grupta: ' + GRPS + ') dışa dönük satışı bir arada tutar:')
+    '<p><b>Satış</b> (modül şeridinde; kararlar yedi grupta: ' + GRPS + ') dışa dönük satışı bir arada tutar:')
 add((), 'Kararlar Proje Kuralları’nda <b>Satış İstihbaratı</b> başlığı altında', 'Kararlar Proje Kuralları’nda <b>Satış</b> başlığı altında')
 add((), '“SATIŞ İSTİHBARATI VE DIŞA DÖNÜK SATIŞ” bölümünde', '“SATIŞ” bölümünde')
 add((), '“Satış istihbaratı ve dışa dönük satış” fazında', '“Satış” fazında')
@@ -67,7 +67,7 @@ add(("v26-linkedin-related.js",), 't:"Satış İstihbaratı › Sales Navigator'
 add(("v26-linkedin-related.js",), "Satış İstihbaratı'nda.\"", "Satış menüsünde.\"")
 add(("v26-ai-related.js",), 'Pazarlama ve Satış İstihbaratı › Yapay zekâ', 'Pazarlama ve Satış › Yapay zekâ')
 add(("v26-area-dash.js",), ' sales:"İdeal müşteri profili ve hedef hesaplar, satın alma sinyalleri, aday bulma araçları ve soğuk erişim kuralları, veri zenginleştirme ve doğrulama, soğuk erişim dizileri ve ölçüm, potansiyel müşteri adayları ve firmanın şirket / dizin profilleri."',
-    ' sales:"Hedef kitleler ve ideal müşteri profili; satın alma sinyalleri, aday bulma araçları ve veri zenginleştirme; tüketici, kamu, bayi, pazar yeri ve bağışçı satışı; soğuk erişim dizileri ve potansiyel müşteri adayları; satış oyun kitabı ve firmanın şirket / dizin profilleri."')
+    ' sales:"Hedef kitleler ve ideal müşteri profili; satın alma sinyalleri, aday bulma araçları ve veri zenginleştirme; tüketici, kamu, bayi ve bağışçı satışı; pazar yeri mağazaları (Trendyol, Hepsiburada, Amazon …) ile ilan ve hizmet portalları; soğuk erişim dizileri ve potansiyel müşteri adayları; satış oyun kitabı ve firmanın şirket / dizin profilleri."')
 
 
 def main():
