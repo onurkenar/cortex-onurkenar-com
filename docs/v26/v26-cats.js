@@ -41,12 +41,55 @@ function kcWarnAll(b,L){[...b.querySelectorAll(".kcRow")].forEach((r,i)=>{let w=
  if(w){w.textContent=t;w.hidden=!t}c.setAttribute("aria-invalid",String(!!v&&!/^[A-Z]{3}$/.test(v)));c.placeholder=kcSug(r.querySelector(".kcName").value)||(i?"KOD":"HZM")})}
 function kcRule(f){let el=document.querySelector('.field[data-field-id="'+f.id+'"]');if(!el)return;let rb=el.querySelector(".rule"),r=rule(f);
  if(rb&&r)rb.innerHTML="<b>BU SEÇİMDEN OLUŞAN KURAL</b>"+(typeof ruleAgText==="function"?ruleAgText(f,r):E(r));else if(typeof refreshRule==="function")refreshRule(f)}
-function kcSave(id,b){let L=kcRead(id,b),v=kcSer(L);KC_DRAFT[id]=L;if(v)state[id]=v;else delete state[id];faAuto(id);save();renderRules();renderProgress();kcWarnAll(b,L);kcRule(FI[id])}
+function kcSave(id,b){let L=kcRead(id,b),v=kcSer(L);KC_DRAFT[id]=L;if(v)state[id]=v;else delete state[id];faAuto(id);save();renderRules();renderProgress();kcWarnAll(b,L);kcRule(FI[id]);if(typeof kcSync==="function")kcSync()}
 function kcIn(id,el){if(!requireProject()){refreshField(id);return}
  if(el.classList.contains("kcCode")){let u=el.value.toUpperCase();if(u!==el.value){let p=el.selectionStart;el.value=u;try{el.setSelectionRange(p,p)}catch(e){}}}
  kcSave(id,el.closest(".kcBox"))}
 function kcAdd(id){if(!requireProject())return;let b=kcBox(id);if(!b)return;let l=b.querySelector(".kcList"),n=l.children.length,t=document.createElement("template"),w={name:"",code:"",flag:"",raw:""};
  t.innerHTML=kcRowHtml(FI[id],w,n,kcRead(id,b).concat([w]));l.appendChild(t.content.firstElementChild);KC_DRAFT[id]=kcRead(id,b);l.lastElementChild.querySelector(".kcName").focus()}
 function kcDel(id,btn){if(!requireProject())return;let b=btn.closest(".kcBox"),r=btn.closest(".kcRow"),rows=[...b.querySelectorAll(".kcRow")],i=rows.indexOf(r),L=kcRead(id,b);
- L.splice(i,1);if(!L.length)L.push({name:"",code:"",flag:"",raw:""});KC_DRAFT[id]=L;let v=kcSer(L);if(v)state[id]=v;else delete state[id];faAuto(id);save();renderRules();renderProgress();refreshField(id);
+ L.splice(i,1);if(!L.length)L.push({name:"",code:"",flag:"",raw:""});KC_DRAFT[id]=L;let v=kcSer(L);if(v)state[id]=v;else delete state[id];faAuto(id);save();renderRules();renderProgress();refreshField(id);if(typeof kcSync==="function")kcSync();
  let nb=kcBox(id);if(nb){let R=nb.querySelectorAll(".kcRow"),t=R[Math.min(i,R.length-1)];(t?t.querySelector(".kcName"):nb.querySelector(".kcAdd")).focus()}}
+/* Seri İçerik ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Seri içerik kararını içerik kategorileriyle bağla").
+   Seri İçerik (mk_series, boolean) kararının altında seri türlü kategoriler (.kcRel; Evet ama seri kategori yoksa kategori başına
+   "Seri yap"), kategori düzenleyicisinin üstünde karar durumu (.kcStat; seri kategori var ama karar Hayır / verilmemişse "Evet olarak
+   işaretle"). Seri İçerik Evet iken kurala "Seri kategoriler (İçerik Kategorileri): Ad (KOD), …" eklenir. Uyumsuzluk (GR_EXTRA, iki
+   karara): Evet ama kategoriler girilmiş ve hiçbiri seri değil; Hayır ama seri türlü kategori var. Değer değiştirilmez. */
+function kcCats(){return kcParse(state.mk_categories).filter(x=>kcClean(x.name))}
+function kcIsSer(x){return String(x.flag||"").includes("seri")}
+function kcSerCats(){return kcCats().filter(kcIsSer)}
+function kcCodeOf(x){return String(x.code||"").trim()||kcSug(x.name)}
+function kcSerNames(L){return L.map(x=>kcClean(x.name)+(kcCodeOf(x)?" ("+kcCodeOf(x)+")":"")).join(", ")}
+function kcLinkOn(){let a=FI.mk_series,b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b))}
+function kcGap(){if(!kcLinkOn())return "";let v=state.mk_series,C=kcCats(),S=C.filter(kcIsSer);
+ if(v===true&&C.length&&!S.length)return "noSer";if(v===false&&S.length)return "noDec";if(v!==true&&v!==false&&S.length)return "undec";if(v===true&&!C.length)return "noCat";return ""}
+function kcGo(id,t){let f=FI[id];return f?`<button type="button" class="linkBtn" data-v26="view" onclick="goToField('${f.section}','${id}')">${E(t)}</button>`:""}
+function kcStatHtml(){if(!kcLinkOn())return "";let v=state.mk_series,S=kcSerCats(),g=kcGap(),go=kcGo("mk_series","Seri İçerik kararına git →"),
+  use=`<button type="button" class="kcUse" data-v26="view" onclick="kcSeriesYes()">Seri İçerik’i “Evet” olarak işaretle</button>`,
+  d=v===true?"Evet":v===false?"Hayır":"karar verilmedi",
+  m=g==="noSer"?"hiçbir kategorinin türü “Seri içerik” değil — seri olacak kategorinin türünü seçin."
+   :g==="noDec"?`ama ${E(kcSerNames(S))} seri türünde — kararı Evet yapın ya da türünü değiştirin.`
+   :g==="undec"?`seri türlü kategori: ${E(kcSerNames(S))}.`
+   :S.length?`seri kategoriler: ${E(kcSerNames(S))}.`:v===true?"seri olacak kategoriyi aşağıda ekleyin, türünü “Seri içerik” seçin.":"seri türlü kategori yok.";
+ return `<div class="kcStat kcStat-${g&&g!=="noCat"&&g!=="undec"?"warn":S.length&&v===true?"ok":"none"}" aria-live="polite"><span>Seri İçerik: <b>${d}</b> · ${m}</span>${g==="noDec"||g==="undec"?use:""}${go}</div>`}
+function kcRelHtml(){if(!kcLinkOn())return "";let v=state.mk_series,C=kcCats(),S=C.filter(kcIsSer),g=kcGap(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ let m=S.length?`İçerik Kategorileri'nde seri türlü kategoriler: <b>${E(kcSerNames(S))}</b>.`:C.length?"İçerik Kategorileri'nde seri türlü kategori yok.":"İçerik Kategorileri henüz girilmedi.";
+ if(g==="noDec")m+=" Karar “Hayır” olduğu için bu kategorilerin türünü değiştirin ya da kararı Evet yapın.";
+ let btn=v===true&&C.length&&!S.length?`<span class="kcSerPick">Seri yapılacak kategori: ${C.map(x=>`<button type="button" class="kcUse" data-v26="view" onclick="kcMakeSer(${E(JSON.stringify(kcClean(x.name)))})">${E(kcClean(x.name))}</button>`).join("")}</span>`:"";
+ return `<div class="kcRel${g==="noSer"||g==="noDec"?" kcRel-warn":""}"><b>İçerik kategorileri</b> <span>${m}</span>${btn}${go}</div>`}
+function kcDeco(root){(root||document).querySelectorAll('.field[data-field-id="mk_series"]').forEach(el=>{el.querySelectorAll(".kcRel").forEach(x=>x.remove());let h=kcRelHtml();if(!h)return;
+  let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild,o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
+ document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcStat").forEach(x=>x.remove());let h=kcStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;b.insertBefore(w.firstElementChild,b.firstChild)})}
+function kcSeriesYes(){if(!requireProject()||state.mk_series===true)return;setv("mk_series",true)}
+function kcMakeSer(name){if(!requireProject())return;let L=kcParse(state.mk_categories),x=L.find(r=>kcClean(r.name)===name);if(!x)return;
+ x.flag=x.flag?(kcIsSer(x)?x.flag:"seri "+x.flag):"seri";let v=kcSer(L);delete KC_DRAFT.mk_categories;state.mk_categories=v;faAuto("mk_categories");save();renderRules();renderProgress();
+ if(document.querySelector('.field[data-field-id="mk_categories"]'))refreshField("mk_categories");kcSync()}
+function kcSync(){try{kcDeco(document);["mk_series","mk_categories"].forEach(id=>{if(document.querySelector('.field[data-field-id="'+id+'"] .rule'))kcRule(FI[id])})}catch(e){}}
+{const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);try{kcDeco(document)}catch(e){}return r};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_series"||id==="mk_categories")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_series")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_series"&&r&&state.mk_series===true&&kcLinkOn()){let S=kcSerCats();if(S.length)r+=" Seri kategoriler (İçerik Kategorileri): "+kcSerNames(S)+"."}return r}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcGap();if(g!=="noSer"&&g!=="noDec")return[];let t="Seri içerik",
+ m=g==="noSer"?"Seri İçerik “Evet” ama İçerik Kategorileri'nde hiçbir kategorinin türü “Seri içerik” değil: seri olacak kategoriyi işaretleyin ya da kararı Hayır yapın."
+  :"Seri İçerik “Hayır” ama İçerik Kategorileri'nde seri türlü kategori var ("+kcSerNames(kcSerCats())+"): kararı Evet yapın ya da kategorinin türünü değiştirin.";
+ return [{id:"mk_series",flag:"mk_categories",k:"Uyumsuzluk",t,m},{id:"mk_categories",flag:"mk_series",k:"Uyumsuzluk",t,m}]});
