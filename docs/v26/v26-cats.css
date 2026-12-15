@@ -73,3 +73,10 @@
 [data-theme="dark"] .kcShRow{background:rgba(255,255,255,.04)}
 [data-theme="dark"] .kcShCalc{color:var(--text)}
 [data-theme="dark"] .kcShMuted{color:var(--muted)}
+/* Etiket Politikası ↔ İçerik Kategorileri (2026-12-15) */
+.kcHtRow{grid-template-columns:minmax(120px,180px) minmax(160px,240px) 1fr}
+.kcHtIn .control{width:100%}
+.kcHtRow .kcHtWarn{grid-column:1/-1;font-size:12.5px;color:#a35200}
+.kcHtRow .kcHtWarn[hidden]{display:none}
+[data-theme="dark"] .kcHtRow .kcHtWarn{color:#f3c27a}
+@media (max-width:600px){.kcHtRow{grid-template-columns:1fr}}
