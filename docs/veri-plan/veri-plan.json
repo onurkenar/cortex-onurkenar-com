@@ -1334,6 +1334,22 @@
       "ruleDetail": ""
      },
      {
+      "value": "sms",
+      "label": "SMS duyuruları",
+      "explanation": "Kampanya, özel gün ve hatırlatma SMS'leri yıllık takvime girer.",
+      "scenario": "Pazarlama › SMS açıksa ve izinli liste varsa.",
+      "example": "Kasım kampanyasının duyurusu ve son gün hatırlatması.",
+      "ruleDetail": "SMS duyuruları yıllık takvime girer; sıklık, gönderim zamanı, uzunluk ve izin kuralları Pazarlama › SMS kararlarından alınır, ticari SMS yalnız İYS'de onayı olan alıcılara gönderilir."
+     },
+     {
+      "value": "whatsapp",
+      "label": "WhatsApp duyuruları",
+      "explanation": "WhatsApp şablon mesajları ve WhatsApp Kanalı duyuruları yıllık takvime girer.",
+      "scenario": "Meta Servisleri'nde WhatsApp kuruluysa.",
+      "example": "Lansman duyurusu WhatsApp Kanalı'nda, kampanya şablon mesajı izinli müşterilere.",
+      "ruleDetail": "WhatsApp duyuruları yıllık takvime girer; şablon, 24 saat penceresi, kişi başı sınır ve ret kuralları Meta Servisleri › WhatsApp kararlarından alınır, pazarlama şablonu yalnız onay veren alıcılara gönderilir."
+     },
+     {
       "value": "awareness",
       "label": "Marka bilinirliği",
       "explanation": "Farkındalık, ürün bilinirliği ve marka tanıtımı: video ve erişim reklamları, marka içerikleri, PR ve influencer, etkinlik ve açık hava.",
@@ -1474,6 +1490,22 @@
         "youtube"
        ]
       }
+     },
+     {
+      "field": "mk_sms_on",
+      "map": {
+       "true": [
+        "sms"
+       ]
+      }
+     },
+     {
+      "field": "mt_services",
+      "map": {
+       "whatsapp": [
+        "whatsapp"
+       ]
+      }
      }
     ]
    },
@@ -1504,7 +1536,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -1622,7 +1656,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -1695,7 +1731,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -1815,7 +1853,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -1894,7 +1934,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -1976,7 +2018,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -2131,7 +2175,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -2197,7 +2243,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -2238,7 +2286,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -2278,7 +2328,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -2380,7 +2432,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -2440,7 +2494,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -2596,7 +2652,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -2686,7 +2744,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -2776,7 +2836,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -2917,7 +2979,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -2982,7 +3046,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3015,7 +3081,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3084,7 +3152,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3125,7 +3195,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3160,7 +3232,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3218,7 +3292,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3278,7 +3354,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3378,7 +3456,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3451,7 +3531,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -3798,6 +3880,116 @@
        ],
        "campaign": [
         "promo"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_msg_plan",
+    "label": "SMS ve WhatsApp Planı",
+    "en": "SMS & WhatsApp Plan Rules",
+    "type": "multiselect",
+    "explanation": "SMS ve WhatsApp duyurularının yıllık takvimde nasıl planlanacağını belirler. Sıklık, gönderim zamanı, uzunluk ve izin kuralları Pazarlama › SMS ile Meta Servisleri › WhatsApp kararlarındadır; burada tekrar sorulmaz.",
+    "scenario": "SMS ya da WhatsApp duyurusu planlanıyorsa.",
+    "example": "Kampanyalarda duyuru + son gün hatırlatması, yalnız ilgili segmente, UTM'li kısa bağlantıyla ölçüm.",
+    "rule": "SMS ve WhatsApp duyuruları şu kurallarla planlanır: {labels}.",
+    "agents": [
+     "poz:pazarlama:campaign_event_marketing/entegre-kampanya-yoneticisi/kampanya-takvimi-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "sms",
+       "whatsapp"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "campaign",
+      "label": "Kampanya duyurusu ve son gün hatırlatması (önerilen)",
+      "explanation": "Kampanya Takvimi'ndeki kampanyalar.",
+      "scenario": "Kampanya takvimi varsa.",
+      "example": "Başlangıç günü duyuru, bitişten bir gün önce hatırlatma.",
+      "ruleDetail": "Kampanya Takvimi'ndeki kampanyalar için başlangıç günü duyuru ve bitişten bir gün önce son gün hatırlatması planlanır; bir kampanya için en çok iki mesaj."
+     },
+     {
+      "value": "seasonal",
+      "label": "Özel günler",
+      "explanation": "8.6 Özel Günler'deki yüksek önemli günler.",
+      "scenario": "Özel gün takvimi kullanılıyorsa.",
+      "example": "Anneler Günü öncesi kutlama ve teklif.",
+      "ruleDetail": "Yalnız 8.6 Özel Günler'de yüksek önemli işaretlenen günler için mesaj planlanır."
+     },
+     {
+      "value": "reminders",
+      "label": "Hatırlatmalar ayrı tutulur",
+      "explanation": "Randevu, etkinlik, sepet ve sipariş bilgilendirmeleri.",
+      "scenario": "Randevu, etkinlik ya da e-ticaret varsa.",
+      "example": "Etkinlikten bir gün önce hatırlatma.",
+      "ruleDetail": "Randevu, etkinlik, sipariş ve hizmet bilgilendirmeleri tanıtım mesajlarından ayrı planlanır ve tanıtım içermez; içerik tanıtım içeriyorsa ticari ileti kurallarına tabidir."
+     },
+     {
+      "value": "segment",
+      "label": "Yalnız ilgili segmente (önerilen)",
+      "explanation": "Bütün listeye değil.",
+      "scenario": "Listede farklı müşteri grupları varsa.",
+      "example": "İstanbul kampanyası yalnız İstanbul'daki alıcılara.",
+      "ruleDetail": "Her mesaj yalnız ilgili segmente (bölge, ürün ilgisi, müşteri / aday) gönderilir; bütün listeye toplu gönderim yalnız büyük kampanyalarda yapılır."
+     },
+     {
+      "value": "cap",
+      "label": "Frekans sınırı yıllık takvimde korunur (önerilen)",
+      "explanation": "Pazarlama › SMS Frekans Sınırı ve WhatsApp kişi başı sınır.",
+      "scenario": "Her planda.",
+      "example": "Ayda en çok 2 SMS kuralı kampanya yoğun aylarda da aşılmaz.",
+      "ruleDetail": "Yıllık takvimde aynı alıcıya giden SMS sayısı Pazarlama › SMS Frekans Sınırı'nı, WhatsApp pazarlama mesajları Meta'nın kişi başı sınırını aşmaz; yoğun aylarda öncelik büyük kampanyalara verilir."
+     },
+     {
+      "value": "channel",
+      "label": "WhatsApp Kanalı duyuruları",
+      "explanation": "Takipçilere tek yönlü duyuru.",
+      "scenario": "WhatsApp Kanalı varsa.",
+      "example": "Haftalık kısa duyuru, blog özetleri.",
+      "ruleDetail": "WhatsApp Kanalı'nda haftalık ya da kampanya bazlı kısa duyurular planlanır; kanal mesajları sosyal içerik takvimiyle uyumlu tutulur."
+     },
+     {
+      "value": "measure",
+      "label": "UTM'li kısa bağlantıyla ölçüm (önerilen)",
+      "explanation": "Her mesajın sonucu ölçülür.",
+      "scenario": "Bağlantılı mesajlarda.",
+      "example": "utm_source=sms, utm_medium=sms, utm_campaign=kampanya kodu.",
+      "ruleDetail": "Her mesajdaki bağlantı UTM'li kısa bağlantıdır (Pazarlama › SMS Kısa Link kararıyla); aylık kontrolde mesaj başına tıklama, dönüşüm ve ret sayısı raporlanır."
+     },
+     {
+      "value": "clean",
+      "label": "Ret ve yanıtsızlar temizlenir",
+      "explanation": "Ret verenler hemen, uzun süre yanıtsız kalanlar dönemsel.",
+      "scenario": "Her planda.",
+      "example": "Ret aynı gün işlenir; 12 ay etkileşimsizler ayrı segmente.",
+      "ruleDetail": "Ret talepleri aynı gün işlenir ve İYS ile eşitlenir; uzun süre etkileşimsiz kalan alıcılar ayrı segmente alınır ve gönderim sıklığı düşürülür."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "sms": [
+        "campaign",
+        "segment",
+        "cap",
+        "measure",
+        "clean"
+       ],
+       "whatsapp": [
+        "campaign",
+        "segment",
+        "cap",
+        "channel",
+        "measure"
        ]
       }
      }
@@ -6056,7 +6248,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ]
@@ -6090,7 +6284,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -6213,7 +6409,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -6263,7 +6461,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -6468,7 +6668,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -6938,7 +7140,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -6996,7 +7200,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -7109,7 +7315,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -7318,7 +7526,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -7438,7 +7648,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -9952,7 +10164,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -10017,7 +10231,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -10114,7 +10330,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -10157,7 +10375,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -10278,7 +10498,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -10384,7 +10606,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -10490,7 +10714,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -10670,7 +10896,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -10707,7 +10935,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -10858,7 +11088,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -11034,7 +11266,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -11142,7 +11376,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -11297,7 +11533,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -11453,7 +11691,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {
@@ -11606,7 +11846,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -11740,7 +11982,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -11843,7 +12087,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -11990,7 +12236,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      }
     ],
@@ -12056,7 +12304,9 @@
        "microsoft_ads",
        "marketplace_ads",
        "other_ads",
-       "youtube"
+       "youtube",
+       "sms",
+       "whatsapp"
       ]
      },
      {

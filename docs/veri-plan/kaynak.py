@@ -2558,6 +2558,45 @@ F_SUMMARY = [
 _ie = [k for k, f in enumerate(F_REP) if f['id'] == 'vp_env'][0]
 F_REP[_ie + 1:_ie + 1] = F_SUMMARY
 
+# ---------- 2026-12-15: SMS ve WhatsApp duyuruları yıllık planda (kullanıcı isteği) ----------
+# Sıklık, gönderim zamanı, uzunluk ve izin kuralları Pazarlama › SMS'te (mk_sms_*), WhatsApp mesaj ve şablon kuralları Meta Servisleri › WhatsApp'ta
+# (mt_wa_*) kalır; 13. menü yalnız yıllık takvimdeki yerini ve bağlantıları belirler. Proje Geneli Kurallar › SMS Kullanımı “yasak” ise SMS kanalı çelişkidir.
+_ch = [f for f in F_SCOPE if f['id'] == 'vp_channels'][0]
+_iy = [k for k, o in enumerate(_ch['options']) if o['value'] == 'email'][0]
+_ch['options'][_iy + 1:_iy + 1] = [
+ O('sms', 'SMS duyuruları', 'Kampanya, özel gün ve hatırlatma SMS\'leri yıllık takvime girer.', 'Pazarlama › SMS açıksa ve izinli liste varsa.', 'Kasım kampanyasının duyurusu ve son gün hatırlatması.',
+   'SMS duyuruları yıllık takvime girer; sıklık, gönderim zamanı, uzunluk ve izin kuralları Pazarlama › SMS kararlarından alınır, ticari SMS yalnız İYS\'de onayı olan alıcılara gönderilir.'),
+ O('whatsapp', 'WhatsApp duyuruları', 'WhatsApp şablon mesajları ve WhatsApp Kanalı duyuruları yıllık takvime girer.', 'Meta Servisleri\'nde WhatsApp kuruluysa.', 'Lansman duyurusu WhatsApp Kanalı\'nda, kampanya şablon mesajı izinli müşterilere.',
+   'WhatsApp duyuruları yıllık takvime girer; şablon, 24 saat penceresi, kişi başı sınır ve ret kuralları Meta Servisleri › WhatsApp kararlarından alınır, pazarlama şablonu yalnız onay veren alıcılara gönderilir.')]
+_ch.setdefault('recommend', [])
+_ch['recommend'] = (_ch['recommend'] if isinstance(_ch['recommend'], list) else [_ch['recommend']]) + [
+ {'field': 'mk_sms_on', 'map': {'true': ['sms']}}, {'field': 'mt_services', 'map': {'whatsapp': ['whatsapp']}}]
+ALL.extend(['sms', 'whatsapp'])
+MSG_GATE = [{'field': 'vp_channels', 'in': ['sms', 'whatsapp']}]
+_ie = [k for k, f in enumerate(F_CONTENT) if f['id'] == 'vp_email'][0]
+F_CONTENT.insert(_ie + 1, M('vp_msg_plan', 'SMS ve WhatsApp Planı', 'SMS & WhatsApp Plan Rules', 'multiselect',
+   'SMS ve WhatsApp duyurularının yıllık takvimde nasıl planlanacağını belirler. Sıklık, gönderim zamanı, uzunluk ve izin kuralları Pazarlama › SMS ile Meta Servisleri › WhatsApp kararlarındadır; burada tekrar sorulmaz.',
+   'SMS ya da WhatsApp duyurusu planlanıyorsa.', 'Kampanyalarda duyuru + son gün hatırlatması, yalnız ilgili segmente, UTM\'li kısa bağlantıyla ölçüm.',
+   'SMS ve WhatsApp duyuruları şu kurallarla planlanır: {labels}.', [CAL, PAID],
+   [O('campaign', 'Kampanya duyurusu ve son gün hatırlatması (önerilen)', 'Kampanya Takvimi\'ndeki kampanyalar.', 'Kampanya takvimi varsa.', 'Başlangıç günü duyuru, bitişten bir gün önce hatırlatma.',
+      'Kampanya Takvimi\'ndeki kampanyalar için başlangıç günü duyuru ve bitişten bir gün önce son gün hatırlatması planlanır; bir kampanya için en çok iki mesaj.'),
+    O('seasonal', 'Özel günler', '8.6 Özel Günler\'deki yüksek önemli günler.', 'Özel gün takvimi kullanılıyorsa.', 'Anneler Günü öncesi kutlama ve teklif.',
+      'Yalnız 8.6 Özel Günler\'de yüksek önemli işaretlenen günler için mesaj planlanır.'),
+    O('reminders', 'Hatırlatmalar ayrı tutulur', 'Randevu, etkinlik, sepet ve sipariş bilgilendirmeleri.', 'Randevu, etkinlik ya da e-ticaret varsa.', 'Etkinlikten bir gün önce hatırlatma.',
+      'Randevu, etkinlik, sipariş ve hizmet bilgilendirmeleri tanıtım mesajlarından ayrı planlanır ve tanıtım içermez; içerik tanıtım içeriyorsa ticari ileti kurallarına tabidir.'),
+    O('segment', 'Yalnız ilgili segmente (önerilen)', 'Bütün listeye değil.', 'Listede farklı müşteri grupları varsa.', 'İstanbul kampanyası yalnız İstanbul\'daki alıcılara.',
+      'Her mesaj yalnız ilgili segmente (bölge, ürün ilgisi, müşteri / aday) gönderilir; bütün listeye toplu gönderim yalnız büyük kampanyalarda yapılır.'),
+    O('cap', 'Frekans sınırı yıllık takvimde korunur (önerilen)', 'Pazarlama › SMS Frekans Sınırı ve WhatsApp kişi başı sınır.', 'Her planda.', 'Ayda en çok 2 SMS kuralı kampanya yoğun aylarda da aşılmaz.',
+      'Yıllık takvimde aynı alıcıya giden SMS sayısı Pazarlama › SMS Frekans Sınırı\'nı, WhatsApp pazarlama mesajları Meta\'nın kişi başı sınırını aşmaz; yoğun aylarda öncelik büyük kampanyalara verilir.'),
+    O('channel', 'WhatsApp Kanalı duyuruları', 'Takipçilere tek yönlü duyuru.', 'WhatsApp Kanalı varsa.', 'Haftalık kısa duyuru, blog özetleri.',
+      'WhatsApp Kanalı\'nda haftalık ya da kampanya bazlı kısa duyurular planlanır; kanal mesajları sosyal içerik takvimiyle uyumlu tutulur.'),
+    O('measure', 'UTM\'li kısa bağlantıyla ölçüm (önerilen)', 'Her mesajın sonucu ölçülür.', 'Bağlantılı mesajlarda.', 'utm_source=sms, utm_medium=sms, utm_campaign=kampanya kodu.',
+      'Her mesajdaki bağlantı UTM\'li kısa bağlantıdır (Pazarlama › SMS Kısa Link kararıyla); aylık kontrolde mesaj başına tıklama, dönüşüm ve ret sayısı raporlanır.'),
+    O('clean', 'Ret ve yanıtsızlar temizlenir', 'Ret verenler hemen, uzun süre yanıtsız kalanlar dönemsel.', 'Her planda.', 'Ret aynı gün işlenir; 12 ay etkileşimsizler ayrı segmente.',
+      'Ret talepleri aynı gün işlenir ve İYS ile eşitlenir; uzun süre etkileşimsiz kalan alıcılar ayrı segmente alınır ve gönderim sıklığı düşürülür.')],
+   gate=MSG_GATE,
+   recommend=[{'field': 'vp_channels', 'map': {'sms': ['campaign', 'segment', 'cap', 'measure', 'clean'], 'whatsapp': ['campaign', 'segment', 'cap', 'channel', 'measure']}}]))
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
