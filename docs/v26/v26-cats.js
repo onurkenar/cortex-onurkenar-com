@@ -175,7 +175,7 @@ function kcSrcBoxHtml(){if(!kcSrcLinkOn())return "";let C=kcCats(),S=kcSrcSel(),
  return `<div class="kcRel kcSrcBox${warn?" kcRel-warn":""}"><b>Kategorilere göre konu kaynakları</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
 function kcSrcStatHtml(){if(!kcSrcLinkOn()||!kcCats().length)return "";let S=kcSrcSel(),go=kcGo("mk_topic_sources","Konu Kaynakları kararına git →");if(!S.length&&!kcSrcUsed())return "";
  let C=kcCats(),n=C.filter(x=>kcSrcOf(x).length).length,g=kcSrcGaps();
- let m=!S.length?"Konu Kaynakları kararında kaynak seçilmedi.":!kcSrcUsed()?`${S.length} kaynak seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`${C.length} kategorinin ${n}'${n===1?"ine":"sine"} kaynak atandı.`+(g.noSrc.length?` Kaynağı olmayan: ${E(g.noSrc.join(", "))}.`:"");
+ let m=!S.length?"Konu Kaynakları kararında kaynak seçilmedi.":!kcSrcUsed()?`${S.length} kaynak seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`kaynak atanan kategori: ${n} / ${C.length}.`+(g.noSrc.length?` Kaynağı olmayan: ${E(g.noSrc.join(", "))}.`:"");
  return `<div class="kcStat kcSrcStat kcStat-${kcSrcUsed()&&(g.noSrc.length||g.unused.length)?"warn":kcSrcUsed()?"ok":"none"}" aria-live="polite"><span>Konu kaynakları: ${m}</span>${go}</div>`}
 function kcSrcSet(k,a){let ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null,ft=ae&&ae.closest&&ae.closest(".kcSrcRow")&&ae.classList.contains("linkBtn")?k:null;
  let m=Object.assign({},kcSrcMap());if(a.length)m[k]=a;else delete m[k];if(Object.keys(m).length)state[KC_SRCK]=m;else delete state[KC_SRCK];save();renderRules();renderProgress();kcSync();
@@ -243,3 +243,55 @@ function kcDlClear(){if(!requireProject())return;let C=kcCats().map(kcSrcKey);kc
   g.nosale.length?`“Satış mesajı yok” türündeki kategoride form karşılığı indirilebilir içerik sunulacak: ${g.nosale.join(", ")} — tonla uyumunu kontrol edin.`:"",
   g.off.length?`İndirilebilir İçerik “Hayır” ama şu kategoriler indirilebilir içerik için işaretli: ${g.off.join(", ")}.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_lead_magnet",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_lead_magnet",k:"Öneri",t,m}]:[]});
+/* Yazı Türleri ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Yazı türleri kararını içerik kategorileriyle bağla").
+   Yazı Türleri (mk_blog_types, multiselect) kararının altında "Kategorilere göre yazı türleri" tablosu (.kcBtBox): her kategori bir
+   satır, kararda seçili her tür bir çip (aria-pressed, odak korunur); çipte 8.3 Blog'da o kategori ve türdeki yazı sayısı. Kayıt
+   state.mk_cat_types = {norm(kategori adı): [tür değerleri]} (alan dışı mk_ anahtarı → Pazarlama Kararları JSON'u). Eşleme varsa
+   kurala "Kategorilere göre yazı türleri: Ad — Tür, Tür; …". Kategori düzenleyicisinde .kcStat.kcBtStat. Öneri (GR_EXTRA, başlık
+   "Yazı türü"): eşleme başlamış ama türü atanmamış kategori; seçili ama hiçbir kategoriye atanmamış tür; 8.3'te eşlemede olmayan
+   kategori + tür bileşimindeki yazılar; "Satış mesajı yok" kategorisinde hizmet tanıtımı ya da kampanya / lead türü. Eşleme yoksa
+   kural eki ve uyarı yok. */
+const KC_BTK="mk_cat_types",KC_BT_SALE=["service","lead"];
+function kcBtLinkOn(){let a=FI.mk_blog_types,b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b))}
+function kcBtSel(){let v=state.mk_blog_types;if(!Array.isArray(v))return [];let O=typeof opts==="function"?opts(FI.mk_blog_types):FI.mk_blog_types.options||[];return O.filter(o=>v.includes(o.value)).map(o=>[o.value,String(o.label).replace(/\s*\(önerilen\)\s*/i,"").trim()])}
+function kcBtMap(){let m=state[KC_BTK];return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}
+function kcBtOf(x){let S=kcBtSel().map(s=>s[0]),a=kcBtMap()[kcSrcKey(x)];return Array.isArray(a)?a.filter(v=>S.includes(v)):[]}
+function kcBtUsed(){return kcCats().some(x=>kcBtOf(x).length)}
+function kcBtLab(v){let o=kcBtSel().find(s=>s[0]===v);return o?o[1]:v}
+function kcBtKey(x){let K=window.BL&&typeof window.BL.cats==="function"?window.BL.cats():[],nm=norm(kcClean(x.name));return (K.find(c=>norm(c[1])===nm)||[])[0]||null}
+function kcBtCount(x,t){let k=kcBtKey(x),v=state.ip_blogs;if(!k||!v||typeof v!=="object"||Array.isArray(v))return 0;return Object.values(v).filter(r=>r&&r.kategori===k&&r.tur===t).length}
+function kcBtText(){return kcCats().map(x=>{let a=kcBtOf(x);return a.length?kcClean(x.name)+" — "+a.map(kcBtLab).join(", "):""}).filter(Boolean).join("; ")}
+function kcBtGaps(){let z={noT:[],unused:[],off:[],sale:[]};if(!kcBtLinkOn()||!kcBtUsed())return z;let C=kcCats(),S=kcBtSel(),used=new Set(C.flatMap(kcBtOf));
+ z.noT=C.filter(x=>!kcBtOf(x).length).map(x=>kcClean(x.name));z.unused=S.filter(s=>!used.has(s[0])).map(s=>s[1]);
+ C.forEach(x=>{let a=kcBtOf(x);S.forEach(([v,l])=>{let n=kcBtCount(x,v);if(n&&!a.includes(v))z.off.push(`${kcClean(x.name)} › ${l} (${n})`)});if(kcIsNoSale(x))a.filter(v=>KC_BT_SALE.includes(v)).forEach(v=>z.sale.push(`${kcClean(x.name)} › ${kcBtLab(v)}`))});return z}
+function kcBtBoxHtml(){if(!kcBtLinkOn())return "";let C=kcCats(),S=kcBtSel(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ if(!C.length||!S.length)return `<div class="kcRel kcBtBox"><b>Kategorilere göre yazı türleri</b> <span>${!C.length?"İçerik Kategorileri girilince her kategoride hangi yazı türlerinin üretileceğini burada seçebilirsiniz.":"Yukarıdan en az bir yazı türü seçin; sonra türleri kategorilere atayın."}</span>${!C.length?go:""}</div>`;
+ let g=kcBtGaps(),warn=g.noT.length||g.unused.length||g.off.length||g.sale.length,
+  rows=C.map(x=>{let a=kcBtOf(x),k=kcSrcKey(x),kq=E(JSON.stringify(k)),nm=kcClean(x.name);
+   return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} yazı türleri"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
+    S.map(([v,l])=>{let n=kcBtCount(x,v);return `<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("bt|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcBtToggle(${kq},${E(JSON.stringify(v))})">${E(l)}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+
+    `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("bt|"+k+"|*")}" data-v26="view" onclick="kcBtAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("bt|"+k+"|-")}" data-v26="view" onclick="kcBtAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
+ let note=!kcBtUsed()?"Her kategoride hangi yazı türlerinin üretileceğini seçin (isteğe bağlı). Çipteki sayı 8.3 Blog'daki yazılardır."
+  :[g.noT.length?`Türü atanmamış kategori: ${E(g.noT.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış tür: ${E(g.unused.join(", "))}.`:"",g.off.length?`8.3'te eşlemede olmayan yazılar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde satış odaklı tür: ${E(g.sale.join("; "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere tür atandı.";
+ return `<div class="kcRel kcBtBox${warn?" kcRel-warn":""}"><b>Kategorilere göre yazı türleri</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
+function kcBtStatHtml(){if(!kcBtLinkOn()||!kcCats().length)return "";let S=kcBtSel();if(!S.length&&!kcBtUsed())return "";let C=kcCats(),n=C.filter(x=>kcBtOf(x).length).length,g=kcBtGaps(),go=kcGo("mk_blog_types","Yazı Türleri kararına git →");
+ let m=!S.length?"Yazı Türleri kararında tür seçilmedi.":!kcBtUsed()?`${S.length} yazı türü seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`yazı türü atanan kategori: ${n} / ${C.length}.`+(g.noT.length?` Türü olmayan: ${E(g.noT.join(", "))}.`:"");
+ let w=g.noT.length||g.unused.length||g.off.length||g.sale.length;return `<div class="kcStat kcBtStat kcStat-${kcBtUsed()&&w?"warn":kcBtUsed()?"ok":"none"}" aria-live="polite"><span>Yazı türleri: ${m}</span>${go}</div>`}
+function kcBtWrite(k,a){let ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null;let m=Object.assign({},kcBtMap());if(a.length)m[k]=a;else delete m[k];if(Object.keys(m).length)state[KC_BTK]=m;else delete state[KC_BTK];save();renderRules();renderProgress();kcSync();
+ try{if(!fk)return;let L=[...document.querySelectorAll(".kcBtBox [data-fk]")],t=L.find(x=>x.dataset.fk===fk)||L.find(x=>x.dataset.fk.startsWith(fk.split("|").slice(0,2).join("|")+"|"));if(t)t.focus()}catch(e){}}
+function kcBtToggle(k,v){if(!requireProject())return;let a=(kcBtMap()[k]||[]).slice(),i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);let S=kcBtSel().map(s=>s[0]);kcBtWrite(k,S.filter(x=>a.includes(x)).concat(a.filter(x=>!S.includes(x))))}
+function kcBtAll(k,on){if(!requireProject())return;let S=kcBtSel().map(s=>s[0]),keep=(kcBtMap()[k]||[]).filter(x=>!S.includes(x));kcBtWrite(k,on?S.concat(keep):keep)}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);
+  (root||document).querySelectorAll('.field[data-field-id="mk_blog_types"]').forEach(el=>{let old=el.querySelector(".kcBtBox"),h=kcBtBoxHtml();if(!h){if(old)old.remove();return}
+   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){old.replaceWith(n);return}let o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcBtStat").forEach(x=>x.remove());let h=kcBtStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+   let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})};
+ const _ks=kcSync;kcSync=function(){_ks.apply(this,arguments);try{let f=FI.mk_blog_types;if(f&&document.querySelector('.field[data-field-id="mk_blog_types"] .rule'))kcRule(f)}catch(e){}};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_blog_types")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_blog_types")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_blog_types"&&r&&kcBtLinkOn()){let t=kcBtText();if(t)r+=" Kategorilere göre yazı türleri: "+t+"."}return r}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcBtGaps(),t="Yazı türü",m=[g.noT.length?`Kategorilere göre yazı türleri eşlemesinde türü atanmamış kategori var: ${g.noT.join(", ")}.`:"",
+  g.unused.length?`Yazı Türleri'nde seçili ama hiçbir kategoriye atanmamış tür var: ${g.unused.join(", ")}.`:"",
+  g.off.length?`8.3 Blog'da eşlemede olmayan kategori ve tür bileşiminde yazılar var: ${g.off.join("; ")}.`:"",
+  g.sale.length?`“Satış mesajı yok” türündeki kategoriye satış odaklı yazı türü atanmış: ${g.sale.join("; ")}.`:""].filter(Boolean).join(" ");
+ return m?[{id:"mk_blog_types",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_blog_types",k:"Öneri",t,m}]:[]});
