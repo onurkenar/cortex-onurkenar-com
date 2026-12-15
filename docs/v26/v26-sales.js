@@ -82,7 +82,7 @@ function rivalCards(){let L=typeof ocRivals==="function"?ocRivals():[];if(!L.len
   return ["### "+(r.ad||r.url),[r.url?"- Site: "+r.url:"",r.tur?"- Tür: "+r.tur:""].filter(Boolean).join("\n"),
    acts.length?acts.map(a=>["- Hamle: "+(a.hamle||"—"),a.strateji?"  - Karşı strateji: "+a.strateji:"",a.avantaj?"  - Bizim avantajımız: "+a.avantaj:""].filter(Boolean).join("\n")).join("\n"):"- Karşı aksiyon girilmedi (Rakipler › Rakip Aksiyonları)."].filter(Boolean).join("\n")})}
 function playbookMd(){let sel=on("si_playbook_parts")&&Array.isArray(state.si_playbook_parts)&&state.si_playbook_parts.length?state.si_playbook_parts:PARTS,
- out=["# Satış oyun kitabı"+(brand()?" — "+brand():""),"",`> Cortex Configurator ile üretildi · ${new Date().toLocaleDateString("tr-TR")}. Kaynak: 10. Satış İstihbaratı kararları.`,""],
+ out=["# Satış oyun kitabı"+(brand()?" — "+brand():""),"",`> Cortex Configurator ile üretildi · ${new Date().toLocaleDateString("tr-TR")}. Kaynak: Satış kararları.`,""],
  blk=(t,L)=>{L=L.filter(Boolean);if(L.length)out.push("## "+t,"",...L.map(x=>/^(#|-|\|)/.test(x)?x:"- "+x),"")};
  PARTS.filter(p=>sel.includes(p)).forEach(p=>{
   if(p==="audiences"){blk("Hedef kitleler",[on("si_audiences")&&arr("si_audiences").length?"Satış hedef kitleleri: "+arr("si_audiences").map(v=>lab("si_audiences",v)).join(", ")+".":""]);
@@ -117,7 +117,7 @@ window.salExportBox=box;
 const _gh=guideHtml;guideHtml=function(s){let h=_gh.apply(this,arguments);if(s&&s.id===PB&&SI[PB])h=h.replace(/^(<div class="guide">)/,"$1"+box());return h};
 
 /* uyarılar */
-function warns(){let W=[],t="Satış İstihbaratı";
+function warns(){let W=[],t="Satış";
  if(state.si_b2c_phone===true&&on("si_telesales")&&!has("si_telesales","consent_check"))W.push({id:"si_telesales",k:"Eksik bilgi",t,m:"Telefonla satış yapılacak ama arama öncesi İYS / izin kontrolü seçilmedi: izni olmayan numaraya pazarlama araması yapılamaz."});
  if(has("si_signals","web_visit")&&(!state.cookie_manager||state.cookie_manager==="None"))W.push({id:"si_signals",k:"Eksik bilgi",t,m:"Site ziyaretçisi firma tanıma sinyali seçildi ama çerez / onay platformu yok: ziyaretçi tanıma aracı yalnız onaydan sonra çalışmalı."});
  let tools=on("mk_prospect_tools")?arr("mk_prospect_tools").filter(x=>x!=="none"):[];

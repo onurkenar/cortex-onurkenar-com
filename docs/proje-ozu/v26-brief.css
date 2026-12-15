@@ -1,0 +1,15 @@
+/* 00. Proje menü alanı (2026-12-15): Proje Özü kararlarında etki satırı (.bfImpact) ve çekmece düğmesi. Kaynak docs/proje-ozu/v26-brief.css → docs/proje-ozu/ozu_kod.py */
+.bfImpact{margin:6px 0 10px;border:1px solid var(--border,#e4e7ec);border-radius:10px;background:var(--surface,#fff);font-size:13px}
+.bfImpact>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:7px 12px;cursor:pointer;list-style:none;color:var(--muted,#5b616b)}
+.bfImpact>summary::-webkit-details-marker{display:none}
+.bfImpact .bfT{color:var(--text,#17191c)}
+.bfImpact .bfT b{font-weight:700}
+.bfImpact .bfChip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;background:var(--hover,#f2f4f7);color:var(--text,#17191c);font-size:12px}
+.bfImpact .bfChip b{font-weight:700}
+.bfImpact .bfWhy{flex:1 1 220px;font-size:12px;color:var(--subtle,#80878f)}
+.bfImpact .bfMore{margin-left:auto;font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.bfImpact[open] .bfMore{visibility:hidden}
+.bfImpact ul{margin:0;padding:4px 12px 10px 12px;list-style:none;display:grid;gap:8px;max-height:320px;overflow:auto;border-top:1px solid var(--border,#e4e7ec)}
+.bfImpact li{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding-top:6px}
+.bfImpact li>b{flex:0 0 100%;font-size:12px;letter-spacing:.02em;color:var(--muted,#5b616b)}
+.bfImpact li .linkBtn{font-size:12.5px;text-align:left}

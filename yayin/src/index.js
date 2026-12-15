@@ -11,7 +11,7 @@ const SEC = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Content-Security-Policy": "frame-ancestors 'none'",
   "X-Frame-Options": "DENY",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Permissions-Policy": "camera=(), microphone=(self), geolocation=()",
   "Strict-Transport-Security": "max-age=31536000",
 };
 

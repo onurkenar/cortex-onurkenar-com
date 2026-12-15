@@ -5,7 +5,7 @@
                    Webvisor'da ym-disable-keys / ym-hide-content)
   v26-transfer.js  Yurt dışı aktarım rehberine Yandex Metrica (Türkiye / KVKK hükmü yok — 2026-12-15'te koşullar, DPA ve
                    Türkiye gizlilik politikası kontrol edildi)
-  v26-seo-related.js  İlgili kararlar kartına "Yapay Zekâ › Microsoft Copilot ve Bing" grubu (Teknik SEO ve SEO dashboard'u)
+  (v26-seo-related.js yaması kaldırıldı; grup artık kaynakta — aşağıdaki nota bakın)
 
 Her yama hem docs/v26 kaynağına hem HTML'deki bloğa uygulanır (tam eşleşme, sayı denetimi); tekrar çalıştırılabilir.
 Kullanım: python3 -I docs/v26/seo_motor_kod.py web-proje-gelistirme.html [--undo]
@@ -35,12 +35,9 @@ add("v26-transfer.js", TR,
          'act:NO+" Türkiye\'deki müşteriler için sözleşen taraf Yandex\'in İstanbul\'daki şirketidir; Metrica koşullarında ve veri '
          'işleme sözleşmesinde verinin saklandığı ülke yazmaz, Yandex\'in Türkiye gizlilik politikası Rusya dahil üçüncü ülkelere '
          'aktarımdan söz eder.",url:"https://yandex.com/legal/metrica_agreement/en/"},')
-GSC = (' {k:"gsc",t:"Google › Search Console",why:"Site doğrulama, site haritası gönderimi, dizine ekleme ve arama performansı; '
-       'Google hesaplarıyla birlikte kurulur.",ids:()=>secIds("gg_gsc")},')
-add("v26-seo-related.js", GSC,
-    GSC + '\n {k:"microsoft",t:"Yapay Zekâ › Microsoft Copilot ve Bing",why:"Bing Webmaster Tools, IndexNow ve Bing Places; '
-          'Copilot görünürlüğüyle birlikte kurulduğu için Yapay Zekâ menüsünde.",ids:()=>["yz_microsoft"]},')
-add("v26-seo-related.js", 'const SEC_REL={seo:["hreflang","gsc"],', 'const SEC_REL={seo:["hreflang","gsc","microsoft"],')
+# v26-seo-related.js: "Microsoft Copilot ve Bing" grubu 2026-12-15'ten beri doğrudan kaynakta (docs/v26/v26-seo-related.js,
+# seo_ilgili_ekle.py kurar; Bing bölümünde SEC_REL.se_bing). Kart sonradan genişletildiği için buradaki yama kaldırıldı —
+# eski yama SEC_REL satırını tam eşleşmeyle aradığından tekrar çalıştırmada / geri almada duruyordu.
 
 
 def main():

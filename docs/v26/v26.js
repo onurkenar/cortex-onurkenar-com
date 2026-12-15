@@ -8,7 +8,7 @@ let NG={};try{NG=JSON.parse(ls.get(V26_NG_KEY)||"{}")||{}}catch(e){NG={}}
 let WHY_OPEN=false;const OPT_Q={},OPT_G={};
 const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 const ICON={
- overview:"M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-4H4v4ZM14 4v4h6V4h-6Z",
+ overview:"M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-4H4v4ZM14 4v4h6V4h-6Z",  brief:"M7 3h7l5 5v13H7V3ZM14 3v5h5M10 12h6M10 16h4",
  config:"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4",
  rules:"M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2",
  agents:"M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM21 19v-1a4 4 0 0 0-3-3.9M15.5 3.2a3.5 3.5 0 0 1 0 6.6",
@@ -16,7 +16,7 @@ const ICON={
  audit:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4M8 13l2-2 2 1 2-3",
  common:"M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3ZM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",
  docs:"M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h12M8 7h6"};
-const MODS=[["overview","Dashboard","v26Overview()"],["common","Ortak Bilgiler","goArea('common')"],["config","Kararlar","goArea('project')"],["marketing","Pazarlama","goArea('marketing')"],["audit","SEO","goArea('audit')"],["rules","Kurallar","showPage('rules')"],["docs","Doküman","showPage('docs')"],["agents","Ajanlar","showPage('agents')"]];
+const MODS=[["overview","Dashboard","v26Overview()"],["brief","Proje","goArea('brief')"],["common","Ortak Bilgiler","goArea('common')"],["config","Kararlar","goArea('project')"],["marketing","Pazarlama","goArea('marketing')"],["audit","SEO","goArea('audit')"],["rules","Kurallar","showPage('rules')"],["docs","Doküman","showPage('docs')"],["agents","Ajanlar","showPage('agents')"]];
 
 /* 1. Modül şeridi */
 const rail=document.createElement("nav");rail.id="modRail";rail.setAttribute("aria-label","Modüller");
@@ -44,10 +44,10 @@ function pnCard(){let r=projectReady();return `<section class="ovProject${r?"":"
 const _renderFileBox=renderFileBox;renderFileBox=function(){_renderFileBox();let c=document.querySelector("#overviewPage .ovProject");if(c){let r=projectReady();c.classList.toggle("need",!r);let st=c.querySelector(".ovPState");if(st)st.textContent=r?"Proje hazır":"Proje başlatılmadı"}};
 window.pnSet=function(v){state.project_name=v;save();renderRules();renderProgress();renderFileBox();let h=document.querySelector("#overviewPage .ovTxt h1");if(h)h.textContent=String(v).trim()||"Adsız proje";let st=document.querySelector(".ovPState");if(st)st.textContent=projectReady()?"Proje hazır":"Proje başlatılmadı"};
 function renderOverview(){
- let V=areaFields("project"),n=V.filter(isset).length,t=V.length,p=t?Math.round(n/t*100):0,name=String(state.project_name||"").trim(),nx=nextField("project"),req=V.filter(f=>f.required&&!isset(f)),C=2*Math.PI*54,dash=(C*p/100).toFixed(1);
+ let V=areaFields("brief").concat(areaFields("project")),n=V.filter(isset).length,t=V.length,p=t?Math.round(n/t*100):0,name=String(state.project_name||"").trim(),nx=V.find(f=>!isset(f))||null,req=V.filter(f=>f.required&&!isset(f)),C=2*Math.PI*54,dash=(C*p/100).toFixed(1);
  let groups=[];S.filter(s=>AREA(s)==="project").forEach(s=>{let g=groups[groups.length-1];if(!g||g.t!==GRP(s))groups.push(g={t:GRP(s),list:[]});g.list.push(s)});
  let gcard=(g,i)=>{let fs=V.filter(f=>g.list.some(s=>s.id===f.section)),d=fs.filter(isset).length,first=g.list.find(s=>fs.some(f=>f.section===s.id&&!isset(f)))||g.list[0],nm=g.list.map(s=>s.name),desc=nm.slice(0,4).join(", ")+(nm.length>4?` ve ${nm.length-4} bölüm daha`:"");return `<button type="button" class="ovCard${d?" on":""}" onclick="goStep('${E(first.id)}')"><span class="t"><span class="no">${i+1}</span>${E(g.t||"Proje")}</span><span class="d">${E(desc)}</span><span class="m"><span>${d} / ${fs.length} karar</span><span>${d===fs.length&&fs.length?"Tamamlandı":d?"Devam ediyor":"Başlanmadı"}</span></span><span class="ovBar"><i style="width:${fs.length?Math.round(d/fs.length*100):0}%"></i></span></button>`};
- let ap=a=>{let X=areaFields(a);return [X.filter(isset).length,X.length]},mk=ap("marketing"),au=ap("audit"),oc=ap("common"),rc=F.filter(f=>shown(f)&&isset(f)&&!auF(f)).length;
+ let ap=a=>{let X=areaFields(a);return [X.filter(isset).length,X.length]},mk=ap("marketing"),au=ap("audit"),oc=ap("common"),bf=ap("brief"),rc=F.filter(f=>shown(f)&&isset(f)&&!auF(f)).length;
  let mod=(t,d,cta,fn)=>`<button type="button" class="ovCard" onclick="${fn}"><span class="t">${E(t)}</span><span class="d">${E(d)}</span><span class="go">${E(cta)} →</span></button>`;
  ov.innerHTML=`<div class="intro"><div class="eyebrow">DASHBOARD</div></div>
  ${pnCard()}
@@ -55,6 +55,7 @@ function renderOverview(){
  <div class="ovTxt"><h1>${E(name||"Adsız proje")}</h1><p>${n?`Proje yapılandırmasında ${n} karar verildi.`:"Henüz proje kararı verilmedi."} ${nx?`Sıradaki karar: <b>${E(SI[nx.section].name)} › ${E(nx.label)}</b>.`:"Bütün proje kararları verildi."}</p>
  <div class="ovBtns">${nx?`<button type="button" class="btn dark" onclick="goToField('${E(nx.section)}','${E(nx.id)}')">${n?"Kaldığın yerden devam et →":"Kararlara başla →"}</button><button type="button" class="btn" onclick="goStep('${E(nx.section)}')">Bölüm rehberini oku</button>`:`<button type="button" class="btn dark" onclick="showPage('rules')">Proje Kurallarını gör →</button>`}</div></div></div>
  <div class="ovSide">${req.length?`<div class="ovWarn"><b class="k">EKSİK ZORUNLU KARARLAR</b><span class="n">${req.length}</span><ul>${req.slice(0,6).map(f=>`<li><button type="button" onclick="goToField('${E(f.section)}','${E(f.id)}')">${E(SI[f.section].name)} › ${E(f.label)}</button></li>`).join("")}</ul>${req.length>6?`<span>ve ${req.length-6} karar daha</span>`:""}</div>`:`<div class="ovBox"><b class="k">ZORUNLU KARARLAR</b><span>Bütün zorunlu proje kararları verildi.</span></div>`}
+ <div class="ovBox"><b class="k">PROJE ÖZÜ</b><span>${bf[0]} / ${bf[1]} madde dolduruldu. Diğer menülerdeki kararlar bu maddelere göre verilir.</span><button type="button" class="lk" onclick="goArea('brief')">Proje Özü'ne git →</button></div>
  <div class="ovBox"><b class="k">ORTAK BİLGİLER</b><span>${oc[0]} / ${oc[1]} bilgi girildi. Bu bilgiler ilgili bölümlerde yeniden sorulmadan kullanılır.</span><button type="button" class="lk" onclick="goArea('common')">Ortak Bilgilere git →</button></div></div></div>
  <div class="ovH2"><h2>Proje yapılandırması · ${groups.length} aşama</h2><span>${S.filter(s=>AREA(s)==="project").length} bölüm, ${t} karar</span></div>
  <div class="ovGrid">${groups.map(gcard).join("")}</div>
@@ -144,7 +145,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mm.hidden)mmClose(
 sideSearchInput.placeholder="Menüde ara… (⌘K)";
 
 /* 8. Ajan kurulum paketi (üst şerit "Ajanları İndir") ve indirme uyarısı — 2026-11-07 kullanıcı istekleri: yalnız projede seçili ajanların Claude kurulum dosyalarını indirme alanı; ajanları ve JSON dosyalarını indirirken projedeki bütün maddelerin tamamlanmış olmasına dikkat uyarısı. agZip() artık paneli açar, zip'i agZip(true) indirir. */
-const DL_AREAS=[["project","Proje Kararları"],["common","Ortak Bilgiler"],["marketing","Pazarlama Kararları"],["audit","SEO"]];
+const DL_AREAS=[["brief","Proje Özü"],["project","Proje Kararları"],["common","Ortak Bilgiler"],["marketing","Pazarlama Kararları"],["audit","SEO"]];
 function dlStat(){let L=DL_AREAS.map(([a,t])=>{let X=areaFields(a);return {t,n:X.filter(isset).length,c:X.length}}),req=F.filter(f=>shown(f)&&navF(f)&&f.required&&!isset(f)),nm=!String(state.project_name||"").trim();return {L,req,nm,done:!nm&&!req.length&&L.every(x=>x.n===x.c)}}
 function dlWarn(){let s=dlStat();if(s.done)return `<div class="dlWarn ok" role="note"><b>Bütün maddeler tamamlandı.</b><span>Projedeki bütün kararlar verildi; indirilen dosyalar projenin tamamını yansıtır.</span></div>`;
  return `<div class="dlWarn" role="note"><b>İndirmeden önce projedeki bütün maddelerin tamamlanmış olmasına dikkat edin.</b><span>Verilmemiş kararlar kurallara, Claude promptuna, ajan dosyalarına ve JSON dosyalarına yansımaz; sonradan tamamlarsanız dosyaları yeniden indirmeniz gerekir.</span><ul>${s.nm?'<li class="req">Proje adı yazılmadı</li>':""}${s.L.map(x=>`<li${x.n===x.c?' class="ok"':""}>${E(x.t)}: <b>${x.n} / ${x.c}</b></li>`).join("")}${s.req.length?`<li class="req">Eksik zorunlu karar: <b>${s.req.length}</b></li>`:""}</ul><button type="button" class="linkBtn" onclick="dlGo()">Eksik kararlara git →</button></div>`}

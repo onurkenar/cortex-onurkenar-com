@@ -913,7 +913,7 @@ function x12Warns(){if(!active())return[];let W=[],t="Yıllık plan · değer ve
   let pr=(Array.isArray(state.vp_perf)?state.vp_perf:[]).filter(r=>r&&/^\d{4}-\d{2}$/.test(txt(r.month))).sort((a,b)=>txt(a.month)<txt(b.month)?-1:1),lr=pr[pr.length-1];
   if(lr){let n=(num2(lr.conv_total)!=null?num2(lr.conv_total):(num2(lr.ad_conv)||0)+(num2(lr.org_conv)||0));if(n>T)W.push({id:"vp_lead_cap",flag:"vp_perf",k:"Öneri",t,m:`${txt(lr.month)} ayında ${f0(n)} dönüşüm, karşılama kapasitesi ${f0(T)}: “Kapasite Aşılırsa” kurallarını uygulayın.`})}}
  if(has("vp_lead_overflow","schedule")&&FI.oc_hours&&!isset(FI.oc_hours))W.push({id:"vp_lead_overflow",k:"Eksik bilgi",t,m:"Reklamlar çalışma saatlerine göre zamanlanacak ama 1. Ortak Bilgiler › Çalışma Saatleri girilmedi."});
- if(has("vp_lead_overflow","prioritize")&&!isOn("si_priority")&&!isOn("crm_scoring"))W.push({id:"vp_lead_overflow",k:"Öneri",t,m:"Lead'ler önceliğe göre sıralanacak ama 10. Satış İstihbaratı › Öncelik Puanı Kuralı ya da CRM lead puanlaması seçilmedi."});
+ if(has("vp_lead_overflow","prioritize")&&!isOn("si_priority")&&!isOn("crm_scoring"))W.push({id:"vp_lead_overflow",k:"Öneri",t,m:"Lead'ler önceliğe göre sıralanacak ama Satış › Öncelik Puanı Kuralı ya da CRM lead puanlaması seçilmedi."});
  return W}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(x12Warns);
 /* 2026-12-14: bütçe kesintisi önceliği ve plan onayı / değişiklik kaydı */

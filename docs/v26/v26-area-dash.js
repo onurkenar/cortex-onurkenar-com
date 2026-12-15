@@ -10,8 +10,9 @@
    docs/v26/v26-area-dash.{js,css} → docs/v26/alan_dashboard_ekle.py */
 (function(){
 if(typeof goArea!=="function"||typeof configPage==="undefined")return;
-const LB={common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış İstihbaratı",linkedin:"LinkedIn",dataplan:"Yıllık İçerik & Reklam Planı"};
+const LB={brief:"Proje",common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış",linkedin:"LinkedIn",dataplan:"Yıllık İçerik & Reklam Planı"};
 const DESC={
+ brief:"Projenin özü: ne yapmak istediğinizi kendi cümlelerinizle anlattığınız tanım, neden, problemler, hedefler ve başarı ölçütleri ile proje türü, ek modüller, sektör, iş modeli ve hizmet coğrafyası. Diğer menülerdeki kararların çoğu bu maddelere bakılarak verilir; metin kutularını mikrofonla konuşarak da doldurabilirsiniz.",
  common:"Marka, kurum, iletişim, işletme ve pazar, marka görünümü, eylem çağrıları, dijital hesaplar, rakipler ve hedef sorgular. Proje, pazarlama ve SEO bölümleri bu bilgileri yeniden sormadan buradan okur.",
  project:"Sitenin yapılandırma kararları: başlangıç, tasarım ve arayüz, içerik ve yönetim, iş modülleri, SEO, teknik mimari, sunucu, güvenlik, performans, geliştirme süreci ve yayın.",
  marketing:"Pazarlama stratejisi, içerik ve mesaj standartları, satış dokümanları, kanallar, reklam, ölçüm ile süreç ve ekip kararları (SEO araçları SEO › Kurulum altında).",
@@ -24,7 +25,7 @@ const DESC={
  rivals:"Rakip listesi ve her rakibin ayrıntıları (profil, ürün, kanal, ölçek, şube, fiyat, reklam), rakip analizi, Google, Meta ve LinkedIn rakip takibi, SEO'da rakip karşılaştırması, karşı aksiyonlar.",
  dataplan:"Yıllık içerik ve reklam planı: kapsam, hedefler ve kampanya takvimi; geçmiş 16 ayın Search Console, GA4 ve Google Ads verisiyle satın alma niyetli kelime fırsatları ve rakip içerik açığı; içerik ve bağlantı planı; reklam kanalları ve kreatif üretimi; müşteri, sadakat ve tavsiye; bütçe, bölge ve dil; artış ve açılış sayfası testleri; marka bilinirliği; takip, onay, riskler ve uygulama promptları.",
  linkedin:"LinkedIn şirket sayfası (ürün ve hizmet sayfaları, çalışan paylaşımları) ve LinkedIn reklamları: hesap ve erişim, kampanya hedefleri ve yapısı, teklif ve bütçe, hedefleme ve eşleşen kitleler, reklam türleri ve ölçüleri, reklam metni ve kreatif, Lead Gen Form ve CRM, Insight Tag ve Conversions API, test ve optimizasyon; seçimlerden LinkedIn reklam kurulum ve uygulama promptu üretilir.",
- sales:"İdeal müşteri profili ve hedef hesaplar, satın alma sinyalleri, aday bulma araçları ve soğuk erişim kuralları, veri zenginleştirme ve doğrulama, soğuk erişim dizileri ve ölçüm, potansiyel müşteri adayları ve firmanın şirket / dizin profilleri."};
+ sales:"Hedef kitleler ve ideal müşteri profili; satın alma sinyalleri, aday bulma araçları ve veri zenginleştirme; tüketici, kamu, bayi, pazar yeri ve bağışçı satışı; soğuk erişim dizileri ve potansiyel müşteri adayları; satış oyun kitabı ve firmanın şirket / dizin profilleri."};
 const ad=document.createElement("div");ad.id="areaDash";ad.hidden=true;
 configPage.insertBefore(ad,configPage.firstChild);
 let ON=false,CUR="";

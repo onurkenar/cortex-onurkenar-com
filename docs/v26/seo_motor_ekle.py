@@ -547,6 +547,7 @@ def main():
     i = html.index(key) + len(key)
     D, end = json.JSONDecoder().raw_decode(html[i:])
     assert json.dumps(D, ensure_ascii=False) == html[i:i + end], "DATA serileştirmesi birebir değil"
+    assert "seoEngineNavKit" not in D, "önce seo_motor_menu_ekle.py --undo (motor bölümleri)"
     was = undo(D)
     if "--undo" not in sys.argv:
         apply(D)
