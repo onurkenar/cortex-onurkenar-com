@@ -5293,6 +5293,14 @@ body.singleField .icWait{display:none}
 [data-theme="dark"] .ftPrCopy:hover{background:#1c2a44}
 [data-theme="dark"] .ftPrT{color:#d5deec;background:#0f1520;border-color:#2c3a52}
 @media(max-width:600px){#fieldBox .field[data-field-id]>h2>.rvChk{margin-left:0}.ftPrT{font-size:13.5px}}
+/* Toplu uygulama promptu (2026-12-15) */
+.ftBulk .ftBulkD{margin:0 0 10px;color:#5b6577;font-size:14px}
+.ftBulk .ftPr{margin-top:8px}
+.ftBulk .ftPrH{display:flex;flex-direction:column;gap:2px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:700}
+.ftBulk .ftPrH small{font-size:12px;font-weight:600;color:#6b7585}
+.ftBulk .ftPrT{max-height:420px}
+#fieldBox>.ftBulk{margin:0 0 18px}
+[data-theme="dark"] .ftBulk .ftBulkD,[data-theme="dark"] .ftBulk .ftPrH small{color:#9aa6b8}
 </style>
 <style id="v26-persona">/* Persona kartları (2026-12-14). Kart içi ızgara alan genişliğine göre (container query): ≥ 720 px iki sütun, daha dar tek sütun.
    Kaynak docs/v26/v26-persona.css → docs/v26/persona_ekle.py */
@@ -17029,6 +17037,70 @@ if(typeof ocVal==="function"){const _ov=ocVal,own=["color","hours","accounts"];
    if(!s)try{s=strip(rule(f))}catch(e){}
    if(s)return E(cut(s.replace(/\s+/g," ").trim(),300))}}catch(e){}
   return _ov.apply(this,arguments)}}
+/* Toplu uygulama promptu (2026-12-15, kullanıcı isteği: "maddelerin açıklamalarını yaptıran promptlar gibi, alt maddeleri ve ana
+   maddeleri de tek seferde yaptıran promptlar hazırla"): bölümün (ör. 3.9.1 Yayım & Dağıtım) bütün kararlarını ve bölümün bağlı olduğu
+   grubun (ör. 3.9. Süreç & Ekip — tek gruplu menüde bütün menü, ör. 6. Meta) bütün bölümlerini tek seferde karara bağlatan promptlar.
+   Karar promptuyla aynı bağlam (proje, bağlı kararlar, seçenekler, Cortex önerisi, şu anki değer, ek açıklama) madde başına kısaltılmış
+   olarak; proje ve Ortak Bilgiler bir kez; aynı promptta yer alan bağlı karar "(bu listede)" diye işaretlenir; türetilen kararda seçim
+   istenmez; koşulu kapalı maddeler açılma koşuluyla ayrıca listelenir. Bölüm rehberinde ("Kararlara başlayın" kutusundan sonra) ve
+   "Tüm kararlar" görünümünün başında .ftBulk kartı; metin kutu açılınca üretilir, "Kopyala" her tıklamada güncel metni üretir.
+   Yalnız görünüm. Test kancaları: window.ftSecPrompt(sectionId), window.ftGrpPrompt(sectionId), window.ftBulkInfo(sectionId). */
+const TYP={select:"tek seçim",multiselect:"çoklu seçim",boolean:"Evet / Hayır",number:"sayı",matrix:"tablo",records:"içerik (kayıt / tablo)",accounts:"içerik (kutular)",hours:"içerik (çalışma saatleri)",palette:"içerik (renk paleti)",panels:"içerik (panel envanteri)",color:"renk (#RRGGBB)",font:"yazı tipi",url:"adres",text:"metin",textarea:"metin"};
+const snum=id=>{try{return typeof window.secNum==="function"?window.secNum(id)||"":""}catch(e){return ""}};
+const nav=f=>{try{return typeof navF!=="function"||navF(f)!==false}catch(e){return true}};
+const SN=s=>{let n=snum(s.id);return (n?n+" ":"")+s.name};
+const secFields=s=>F.filter(f=>f.section===s.id&&nav(f));
+function grpOf(s){let a="";try{a=AREA(s)}catch(e){}let n=snum(s.id),parts=n.split(".").filter(Boolean),M=(window.MT_NUM||{})[a],AL=a==="project"?"Kararlar":((typeof AREA_LB!=="undefined"&&AREA_LB[a])||a);
+ let secs=DATA.sections.filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}});
+ if(parts.length>=3){let g=secs.filter(x=>x.group===s.group);return {kind:"grup",num:parts.slice(0,2).join(".")+".",name:s.group||AL,area:(M?M+". ":"")+AL,secs:g}}
+ return {kind:"menü",num:M?M+".":"",name:AL,area:"",secs}}
+function condTxt(f){let c=(f.showIf||[]).map(x=>{let g=FI[x.field];if(!g)return "";let vs=(x.in||[]).map(v=>g.type==="boolean"?(v===true?"Evet":v===false?"Hayır":String(v)):(()=>{let o=optsOf(g).find(o=>o.value===v);return o?clean(o.label):String(v)})());return `${T(x.field)} = ${vs.join(" / ")}`}).filter(Boolean);
+ if(Array.isArray(f.showIfAny)&&f.showIfAny.length)c.push("ya da başka bir koşul");return c.join(" ve ")||"başka bir karara bağlı"}
+function block(f,set,head){let L=[],h=TYP[f.type]||"metin",v=valTxt(f);L.push(`${head} ${T(f.id)} — ${h}`);
+ let dsrc=f.derive&&FI[f.derive.from];if(dsrc&&has(dsrc)){L.push(`Türetilir: ${T(dsrc.id)} kararından gelir (şu an: ${v||"—"}); seçim yapma, yalnız tutarlılığını doğrula.`);return L}
+ let D=deps(f);if(D.length)L.push("Bağlı: "+D.slice(0,5).map(k=>set.has(k)?`${T(k)} (bu listede)`:`${T(k)} = ${sv(FI[k],70)}`).join("; ")+(D.length>5?` (+${D.length-5})`:""));
+ let O=optsOf(f);if(O.length){let a=O.slice(0,40).map(o=>clean(o.label)+(/\(önerilen\)/.test(o.label||"")?"*":""));L.push("Seçenekler: "+a.join(", ")+(O.length>40?` (+${O.length-40})`:""))}
+ if(f.type==="matrix"&&f.rows)L.push("Satırlar: "+f.rows.map(r=>r.label).join(", ")+(f.cols?" · Sütunlar: "+f.cols.map(c=>c.label).join(", "):""));
+ if(Array.isArray(f.columns))L.push("Sütunlar: "+f.columns.map(c=>c.label).join(", "));
+ if(Array.isArray(f.accounts))L.push("Kutular: "+f.accounts.map(a=>a.label).join(", "));
+ if(f.type==="number"&&(f.unit||f.min!=null||f.max!=null||f.default!=null))L.push("Sayı: "+[f.unit?"birim "+f.unit:"",f.min!=null||f.max!=null?`aralık ${f.min!=null?f.min:"…"}–${f.max!=null?f.max:"…"}`:"",f.default!=null?"önerilen "+f.default:""].filter(Boolean).join(", "));
+ if((f.type==="text"||f.type==="textarea")&&f.words)L.push(`Uzunluk: ~${f.words} kelime`);
+ let rec=recVals(f);if(rec.length)L.push("Cortex önerisi: "+rec.join(", "));
+ L.push("Şu an: "+(v||"karar verilmedi"));
+ let n=noteTxt(f.id);if(n)L.push("Mevcut ek açıklama: "+n);return L}
+function intro(scope,cnt,multiSec){return [`Cortex'teki ${scope} ${cnt} maddeyi tek seferde karara bağla. Maddeleri sırayla ele al; önce diğer maddeleri açan ya da etkileyen kararları ver, kararların birbiriyle tutarlı olmasına dikkat et. Her maddede tipine göre karar ver: tek seçimde en uygun tek seçenek, çoklu seçimde uygun seçenekler (gereksizleri dışarıda bırak), Evet / Hayır, sayı (birim ve aralıkta), tablonun her satırı, metin; içerik alanlarında bilmediğin gerçek veriyi uydurma, <doldurulacak> yaz. Her kararın nedenini proje bilgilerine ve bağlı kararlara dayanarak kısaca yaz; mevcut değeri olanı değerlendir (uygunsa koru, değilse gerekçesiyle değiştir); bu listede olmayan bağlı karar verilmemişse onu da gerekçesiyle öner. Emin olmadığın yerde sor.`,
+ `Yanıt biçimi — ${multiSec?"bölüm başlıklarını koruyarak ":""}her madde için: “numara ve başlık” · Seçim · Gerekçe · Ek açıklama (1–2 cümle) · Kural (1 cümle). En sonda: maddeler arası tutarlılık notu, açılan / kapanan koşullu maddeler ve öneri bekleyen bağlı kararlar.`]}
+function ctx(secs,ids){let L=[];let P=["project_name","project_type","business_model","sector","operating_region"].filter(k=>FI[k]&&!ids.has(k)&&has(FI[k])).map(k=>cut(valTxt(FI[k]),60));
+ if(P.length)L.push("Proje: "+P.join(" · "));
+ let R=[];secs.forEach(s=>{try{if(AREA(s)==="common")return}catch(e){}(s.refs||[]).forEach(id=>{if(FI[id]&&!ids.has(id)&&!R.includes(id))R.push(id)})});
+ if(R.length)L.push("Ortak bilgi: "+R.slice(0,8).map(k=>`${T(k)} = ${sv(FI[k],60)}`).join("; ")+(R.length>8?` (+${R.length-8})`:""));return L}
+function hiddenTxt(fs){let H=fs.filter(f=>!vis(f));return H.length?["","Koşulu kapalı maddeler (kararlarına göre açılırsa bunları da ver): "+H.map(f=>`${f.label} (açılma koşulu: ${condTxt(f)})`).join("; ")]:[]}
+function bulk(secs,scope,multiSec){let all=[];secs.forEach(s=>all.push(...secFields(s)));let V=all.filter(vis),ids=new Set(all.map(f=>f.id));if(!V.length)return "";
+ let L=[...intro(scope,V.length,multiSec),"",...ctx(secs,ids)];
+ secs.forEach(s=>{let fs=secFields(s),vs=fs.filter(vis);if(!vs.length&&!fs.length)return;
+  if(multiSec){L.push("",`## ${SN(s)} (${vs.length} madde)`);if(s.desc)L.push(cut(String(s.desc),200))}
+  vs.forEach(f=>{L.push("");L.push(...block(f,ids,multiSec?"###":"##"))});
+  if(multiSec)L.push(...hiddenTxt(fs))});
+ if(!multiSec)L.push(...hiddenTxt(all));
+ return L.join("\n")}
+function secPrompt(sid){let s=SI[sid];if(!s)return "";let g=grpOf(s);return bulk([s],`“${SN(s)}” bölümündeki (${[g.area,g.num+" "+g.name].filter(x=>x.trim()).join(" › ")})`,false)}
+function grpPrompt(sid){let s=SI[sid];if(!s)return "";let g=grpOf(s);if(!g.secs.length)return "";
+ return bulk(g.secs,`“${g.num} ${g.name}” ${g.kind==="grup"?`grubundaki${g.area?" ("+g.area+")":""}`:"menüsündeki"} ${g.secs.length} bölümde yer alan`,true)}
+function info(sid){let s=SI[sid];if(!s)return null;let g=grpOf(s),c=x=>x.reduce((n,y)=>n+secFields(y).filter(vis).length,0);return {sec:SN(s),secN:c([s]),grp:(g.num+" "+g.name).trim(),grpKind:g.kind,grpSecs:g.secs.length,grpN:c(g.secs)}}
+window.ftSecPrompt=secPrompt;window.ftGrpPrompt=grpPrompt;window.ftBulkInfo=info;
+const bulkTxt=(k,sid)=>k==="grp"?grpPrompt(sid):secPrompt(sid);
+window.ftCopyBulk=(k,sid,e)=>{if(e){e.preventDefault();e.stopPropagation()}let b=document.querySelector(`.ftBulk .ftPrCopy[data-ftk="${k}"]`);copy(bulkTxt(k,sid)).then(()=>flash(b,"Kopyalandı ✓"))};
+function bulkCard(sid){let I=info(sid);if(!I||!I.secN)return "";
+ const item=(k,lab,sub)=>`<details class="ftPr ftBulkPr" data-ftk="${k}" data-sid="${E(sid)}"><summary><span class="ftPrH">${E(lab)}<small>${E(sub)}</small></span><button type="button" class="ftPrCopy" data-v26="view" data-ftk="${k}" onclick="ftCopyBulk('${k}','${E(sid)}',event)" title="Promptu panoya kopyala">${ICO}<span class="ftL">Kopyala</span></button></summary><p class="ftPrT"></p></details>`;
+ return `<section class="gCard ftBulk" data-sid="${E(sid)}"><h3>Claude uygulama promptu — toplu</h3><p class="ftBulkD">Maddelerin tek tek promptları gibi; bu kez bölümün ya da üst başlığın bütün maddelerini tek seferde karara bağlatır. Claude'un yanıtını maddelere işleyin.</p>`
+  +item("sec","Bu bölüm: "+I.sec,`${I.secN} madde`)
+  +(I.grpSecs>1||I.grpN>I.secN?item("grp",(I.grpKind==="grup"?"Üst başlık: ":"Bütün menü: ")+I.grp,`${I.grpSecs} bölüm · ${I.grpN} madde`):"")+`</section>`}
+if(typeof guideHtml==="function"){const _gh=guideHtml;guideHtml=function(s){let h=_gh.apply(this,arguments);try{if(s&&s.id){let c=bulkCard(s.id);if(c){let i=h.indexOf('<div class="gBtns">'),j=i<0?-1:h.indexOf("</div></div>",i);if(j>=0)h=h.slice(0,j+12)+c+h.slice(j+12)}}}catch(e){console.error(e)}return h}}
+function bulkDeco(fb){let all=document.body.classList.contains("allFields")&&!document.body.classList.contains("singleField");
+ let sid=typeof active!=="undefined"?active:"";
+ if(all&&sid&&!fb.querySelector(".ftBulk")){let c=bulkCard(sid);if(c){let first=fb.querySelector(".field[data-field-id]");if(first)first.insertAdjacentHTML("beforebegin",c)}}
+ fb.querySelectorAll(".ftBulkPr").forEach(d=>{if(!d._ftT){d._ftT=1;d.addEventListener("toggle",()=>{if(d.open)fill(d)})}if(d.open)fill(d)})}
+function fill(d){let t=d.querySelector(".ftPrT");if(!t)return;let x=bulkTxt(d.dataset.ftk,d.dataset.sid);if(t.textContent!==x)t.textContent=x}
 window.ftTitle=T;window.ftPrompt=prompt;
 function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).catch(()=>fb(txt));return Promise.resolve(fb(txt))}
 function fb(txt){let ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove()}
@@ -17039,6 +17111,7 @@ const ICO=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fo
 const cpBtn=id=>`<button type="button" class="ftCopy" data-v26="view" data-ft="${E(id)}" onclick="ftCopyTitle('${E(id)}',event)" title="Başlığı kopyala: ${E(T(id))}" aria-label="Başlığı kopyala: ${E(T(id))}">${ICO}<span class="ftL ftSr">Kopyala</span></button>`;
 const prBox=(id,open)=>`<details class="ftPr"${open?" open":""} data-ft="${E(id)}"><summary><span class="ftPrH">Claude uygulama promptu</span><button type="button" class="ftPrCopy" data-v26="view" data-ft="${E(id)}" onclick="ftCopyPrompt('${E(id)}',event)" title="Promptu panoya kopyala">${ICO}<span class="ftL">Kopyala</span></button></summary><p class="ftPrT"></p></details>`;
 function deco(){let fb=document.getElementById("fieldBox");if(!fb)return;let single=document.body.classList.contains("singleField");
+ try{bulkDeco(fb)}catch(e){console.error(e)}
  fb.querySelectorAll(".field[data-field-id]").forEach(el=>{let id=el.dataset.fieldId,f=FI[id];if(!f)return;let h=el.querySelector(":scope>h2");
   if(h){let b=h.querySelector(":scope>.ftCopy");if(!b){let ref=h.querySelector(":scope>.icWait,:scope>.rvChk,:scope>.wiBtn");if(ref)ref.insertAdjacentHTML("beforebegin",cpBtn(id));else h.insertAdjacentHTML("beforeend",cpBtn(id))}
    else{let tt="Başlığı kopyala: "+T(id);if(b.title!==tt){b.title=tt;b.setAttribute("aria-label",tt)}}}
