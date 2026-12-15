@@ -6811,6 +6811,57 @@ function kcSync(){try{kcDeco(document);["mk_series","mk_categories"].forEach(id=
  m=g==="noSer"?"Seri İçerik “Evet” ama İçerik Kategorileri'nde hiçbir kategorinin türü “Seri içerik” değil: seri olacak kategoriyi işaretleyin ya da kararı Hayır yapın."
   :"Seri İçerik “Hayır” ama İçerik Kategorileri'nde seri türlü kategori var ("+kcSerNames(kcSerCats())+"): kararı Evet yapın ya da kategorinin türünü değiştirin.";
  return [{id:"mk_series",flag:"mk_categories",k:"Uyumsuzluk",t,m},{id:"mk_categories",flag:"mk_series",k:"Uyumsuzluk",t,m}]});
+/* Özel Gün Takvimi ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Özel gün kararını içerik kategorileriyle bağla").
+   Plan dosyası (mkPlanData) özel gün içeriklerini kategori listesindeki İLK "satış mesajı yok" kategorisine yazar; yoksa anahtarı
+   "ozel" olan kategoriye; o da yoksa listeye kendiliğinden "Özel gün (OZG)" ekler. Adı "Özel gün" olan ama türü satışsız olmayan
+   kategoride (anahtarı "ozel-gun") ikinci bir "Özel gün" kategorisi oluşuyordu — bağlantı bunu görünür kılar. Özel Gün Takvimi
+   (mk_days_on) kararının altında .kcRel.kcDayRel (özel gün içeriklerinin gideceği kategori; yoksa "Özel gün kategorisini listeye
+   ekle", adı Özel gün olup satışsız değilse "Türünü Satış mesajı yok yap"), kategori düzenleyicisinin üstünde .kcStat.kcDayStat.
+   Evet iken kurala "Özel gün içerikleri İçerik Kategorileri'ndeki X (KOD) kategorisine yazılır." Uyarılar (GR_EXTRA, başlık
+   "Özel gün kategorisi"): adı Özel gün olan kategori satışsız değil (Uyumsuzluk); satışsız kategori yok, plan dosyası kendisi
+   ekleyecek (Öneri); karar Hayır ama Özel gün adlı kategori var (Öneri). Kategori girilmemişse hiçbiri yok. */
+function kcIsNoSale(x){return String(x.flag||"").includes("satış")}
+function kcIsDayName(x){return /^ozel gun/.test(norm(kcClean(x.name)))}
+function kcDayLinkOn(){let a=FI.mk_days_on,b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b))}
+function kcDayCat(){let C=kcCats(),S=C.filter(kcIsNoSale);if(S.length)return {x:S[0],many:S.length>1,C};let k=C.find(x=>mkSlug(x.name)==="ozel");return k?{x:k,C}:{auto:true,C}}
+function kcDayGap(){if(!kcDayLinkOn())return "";let C=kcCats();if(!C.length)return "";let v=state.mk_days_on,d=kcDayCat(),nm=C.find(x=>kcIsDayName(x)&&!kcIsNoSale(x));
+ if(v===true){if(d.auto&&nm)return "named";if(d.auto)return "auto";if(nm&&d.x!==nm)return "named";return ""}
+ if(v===false&&C.some(kcIsDayName))return "off";return ""}
+function kcDayTxt(d){return d.x?`${kcClean(d.x.name)}${kcCodeOf(d.x)?" ("+kcCodeOf(d.x)+")":""}`:""}
+function kcDayNew(){let C=kcCats(),used=new Set(C.map(kcCodeOf));return ["OZG","OZL","OZE","GUN"].find(c=>!used.has(c))||"OZG"}
+function kcDayRelHtml(){if(!kcDayLinkOn())return "";let C=kcCats(),v=state.mk_days_on,g=kcDayGap(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ if(!C.length)return `<div class="kcRel kcDayRel"><b>İçerik kategorileri</b> <span>İçerik Kategorileri girilmedi; plan dosyası şablonun “Özel gün (OZG)” kategorisini kullanır.</span>${go}</div>`;
+ let d=kcDayCat(),nm=C.find(x=>kcIsDayName(x)&&!kcIsNoSale(x)),m="",btn="";
+ if(v===false)m=C.some(kcIsDayName)?"Özel Gün Takvimi “Hayır” ama listede Özel gün adlı bir kategori var; kullanılmayacaksa kaldırın.":"Özel Gün Takvimi kullanılmıyor.";
+ else{m=d.auto?`İçerik Kategorileri'nde “Satış mesajı yok” türünde kategori yok; plan dosyası listeye kendiliğinden “Özel gün (OZG)” ekler.`:`Özel gün içerikleri <b>${E(kcDayTxt(d))}</b> kategorisine yazılır (türü “Satış mesajı yok” olan ilk kategori).`;
+  if(d.many)m+=" Birden çok “Satış mesajı yok” kategorisi var; plan dosyası ilkini kullanır.";
+  if(nm&&d.x!==nm){m=(d.auto?"":m+" ")+`“${E(kcClean(nm.name))}” kategorisinin türü “Satış mesajı yok” değil; plan dosyası ayrıca bir “Özel gün” kategorisi oluşturur.`;btn=`<button type="button" class="kcUse" data-v26="view" onclick="kcDayFix(${E(JSON.stringify(kcClean(nm.name)))})">“${E(kcClean(nm.name))}” türünü “Satış mesajı yok” yap</button>`}
+  else if(d.auto&&v===true)btn=`<button type="button" class="kcUse" data-v26="view" onclick="kcDayAdd()">“Özel gün” kategorisini listeye ekle</button>`}
+ return `<div class="kcRel kcDayRel${g==="named"||g==="auto"?" kcRel-warn":""}"><b>İçerik kategorileri</b> <span>${m}</span>${btn}${go}</div>`}
+function kcDayStatHtml(){if(!kcDayLinkOn())return "";let v=state.mk_days_on,C=kcCats(),g=kcDayGap(),go=kcGo("mk_days_on","Özel Gün Takvimi kararına git →");
+ if(v!==true&&!(v===false&&C.some(kcIsDayName)))return "";
+ let d=kcDayCat(),m=v===false?"listede Özel gün adlı kategori var ama karar “Hayır”.":!C.length?"kategori girilince özel gün içeriklerinin gideceği kategori burada görünür.":d.auto?"türü “Satış mesajı yok” olan kategori yok — plan dosyası “Özel gün (OZG)” ekler; aşağıya ekleyin ya da bir kategorinin türünü seçin.":`özel gün içerikleri <b>${E(kcDayTxt(d))}</b> kategorisine yazılır.`;
+ if(g==="named"){let nm=C.find(x=>kcIsDayName(x)&&!kcIsNoSale(x));m+=` “${E(kcClean(nm.name))}” satışsız değil — plan dosyası ayrıca bir “Özel gün” kategorisi oluşturur.`}
+ return `<div class="kcStat kcDayStat kcStat-${g==="named"||g==="auto"?"warn":g==="off"?"none":"ok"}" aria-live="polite"><span>Özel Gün Takvimi: <b>${v===true?"Evet":"Hayır"}</b> · ${m}</span>${go}</div>`}
+function kcDayAdd(){if(!requireProject())return;let L=kcParse(state.mk_categories).filter(x=>kcClean(x.name));L.push({name:"Özel gün",code:kcDayNew(),flag:"satışsız",raw:""});
+ delete KC_DRAFT.mk_categories;state.mk_categories=kcSer(L);faAuto("mk_categories");save();renderRules();renderProgress();if(document.querySelector('.field[data-field-id="mk_categories"]'))refreshField("mk_categories");kcSync()}
+function kcDayFix(name){if(!requireProject())return;let L=kcParse(state.mk_categories),x=L.find(r=>kcClean(r.name)===name);if(!x)return;x.flag=kcIsSer(x)?"seri satışsız":"satışsız";
+ delete KC_DRAFT.mk_categories;state.mk_categories=kcSer(L);faAuto("mk_categories");save();renderRules();renderProgress();if(document.querySelector('.field[data-field-id="mk_categories"]'))refreshField("mk_categories");kcSync()}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);
+  (root||document).querySelectorAll('.field[data-field-id="mk_days_on"]').forEach(el=>{el.querySelectorAll(".kcDayRel").forEach(x=>x.remove());let h=kcDayRelHtml();if(!h)return;
+   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild,o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcDayStat").forEach(x=>x.remove());let h=kcDayStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+   let s=b.querySelector(":scope>.kcStat");b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})};
+ const _ks=kcSync;kcSync=function(){_ks.apply(this,arguments);try{let f=FI.mk_days_on;if(f&&document.querySelector('.field[data-field-id="mk_days_on"] .rule'))kcRule(f)}catch(e){}};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_days_on")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_days_on")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_days_on"&&r&&state.mk_days_on===true&&kcDayLinkOn()&&kcCats().length){let d=kcDayCat();
+  r+=d.auto?" İçerik Kategorileri'nde satış mesajı olmayan kategori yok; özel gün içerikleri plan dosyasında “Özel gün (OZG)” kategorisine yazılır.":" Özel gün içerikleri İçerik Kategorileri'ndeki "+kcDayTxt(d)+" kategorisine yazılır."}return r}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcDayGap();if(!g)return[];let t="Özel gün kategorisi",C=kcCats(),nm=C.find(x=>kcIsDayName(x)&&!kcIsNoSale(x)),m,k="Öneri";
+ if(g==="named"){k="Uyumsuzluk";m=`İçerik Kategorileri'ndeki “${kcClean(nm.name)}” kategorisinin türü “Satış mesajı yok” değil; plan dosyası özel gün içerikleri için ayrıca bir “Özel gün” kategorisi oluşturur. Türünü “Satış mesajı yok” yapın.`}
+ else if(g==="auto")m="Özel Gün Takvimi “Evet” ama İçerik Kategorileri'nde “Satış mesajı yok” türünde kategori yok; plan dosyası listeye kendiliğinden “Özel gün (OZG)” ekler. Kategoriyi listeye ekleyin.";
+ else m="Özel Gün Takvimi “Hayır” ama İçerik Kategorileri'nde Özel gün adlı bir kategori var; kullanılmayacaksa kaldırın.";
+ return [{id:"mk_days_on",flag:"mk_categories",k,t,m},{id:"mk_categories",flag:"mk_days_on",k,t,m}]});
 /*V26-CATS:END*/
 function one(f){if(f.derive&&ocDv(f)!=null)return ocDerivedBox(f);let c;if(f.type==="boolean"){let a=[{value:true,label:"Evet / Aktif",d:"Bu özellik projede kullanılacak ve ilgili teknik kurallar uygulanacaktır."},{value:false,label:"Hayır / Kullanma",d:"Bu özellik proje kapsamında kullanılmayacak; Claude bunu kendiliğinden eklememelidir."}];c=`<div class="options">${a.map(o=>`<div class="option ${state[f.id]===o.value?"selected":""}" onclick="setv('${f.id}',${o.value})"><span class="tick">${state[f.id]===o.value?"✓":""}</span><b>${o.label}</b><p>${o.d}</p>${metaBox("optMeta",o.value?f.yes:f.no)}${boolPreview(f,o.value)}</div>`).join("")}</div>`}else if(f.type==="select"||f.type==="multiselect")c=cards(f);else if(f.type==="color")c=colorInput(f);else if(f.type==="font")c=fontInput(f);else if(f.type==="url")c=urlInput(f);else if(f.type==="accounts")c=accInput(f);else if(f.type==="hours")c=hrInput(f);else if(f.type==="panels")c='<div class="pzSlot"></div>';else if(f.type==="palette")c=palInput(f);else if(f.money)c=curInput(f);else if(RIV_F[f.id])c=rivInput(f);else if(KC_F[f.id])c=kcInput(f);else if(PER_F[f.id])c=perInput(f);else if(SVC_F[f.id])c=svcInput(f);else if(REF_F[f.id])c=refInput(f);else if(CERT_F[f.id])c=certInput(f);else if(f.type==="textarea")c=`<textarea class="control" placeholder="${E(f.placeholder||"")}" ${f.words?`aria-describedby="wc-${f.id}" `:""}oninput="state['${f.id}']=this.value;faAuto('${f.id}');save();renderRules();renderProgress()${f.words?`;wcUp('${f.id}',this)`:""}">${E(state[f.id]||"")}</textarea>${f.words?`<small class="fontInfo wordHint" id="wc-${f.id}">${wcText(f,state[f.id])}</small>`:""}`;else c=`<input class="control" value="${E(state[f.id]||"")}" placeholder="${E(f.placeholder||"")}" oninput="state['${f.id}']=this.value;faAuto('${f.id}');save();renderRules();renderProgress()">`;let other=f.id==="project_name"?'<p class="lockHint">Diğer kararları işaretleyebilmek için önce proje adını yazıp aşağıdan proje dosyasını oluşturun ya da kayıtlı proje dosyanızı açın (proje adı dosyadan gelir). Seçimleriniz bu dosyaya kaydedilir.</p><div id="projectFileBox" class="projectFile" aria-live="polite"></div>':"";if(f.id==="project_type"&&state[f.id]==="Other")other=`<div style="margin-top:10px"><input class="control" placeholder="Proje türünü ve ne yaptığını kısaca açıklayın…" value="${E(state.project_type_other||"")}" oninput="state.project_type_other=this.value;save();renderRules()"></div>`;let r=rule(f);return `<div class="field" data-field-id="${f.id}"><h2>${E(f.label)}${f.required?' <span class="req">*</span>':""}</h2><div class="explain">${E(f.explanation)}</div>${metaBox("fieldMeta",f)}${jumpLink(f)}${recNote(f)}${c}${noneBox(f)}${other}${hiddenNote(f)}${fnBox(f)}${faRow(f)}${r?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${ruleAgText(f,r)}</div>`:""}</div>`}
 
