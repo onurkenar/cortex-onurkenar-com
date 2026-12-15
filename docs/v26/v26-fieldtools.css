@@ -117,3 +117,13 @@ dialog.ftImp::backdrop{background:rgba(15,20,30,.45)}
 [data-theme="dark"] .ftImpNew li small,[data-theme="dark"] .ftLogE li small,[data-theme="dark"] .ftLogH span{color:#9aa6b8}
 [data-theme="dark"] .ftImpLog,[data-theme="dark"] .ftLogE{border-color:#2c3a52}
 [data-theme="dark"] .ftFromAi{background:#24224a;color:#c4b5fd}
+/* Toplu prompt: boyut, açılan maddeler, dosyadan yükleme (2026-12-15) */
+.ftParts li span small,.ftAreaBox .ftSz{display:block;font-size:11.5px;color:#6b7585;font-weight:500}
+.ftImpOpened{margin:12px 18px;padding:10px 12px;border:1px solid #b9c8e2;border-radius:8px;background:#f3f7ff;font-size:13.5px;display:grid;gap:6px}
+.ftImpOpened span{color:#4b5565;font-size:12.5px}
+.ftImpOpened .ftImpBar{margin:0}.ftImpOpened small{color:#5b6577;font-size:12px}
+.ftImpFile{position:relative;overflow:hidden;cursor:pointer}
+.ftImpFile input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.ftImpFile:focus-within{outline:2px solid #2563eb;outline-offset:2px}
+[data-theme="dark"] .ftParts li span small,[data-theme="dark"] .ftAreaBox .ftSz,[data-theme="dark"] .ftImpOpened span,[data-theme="dark"] .ftImpOpened small{color:#9aa6b8}
+[data-theme="dark"] .ftImpOpened{background:#142035;border-color:#2c3a52}
