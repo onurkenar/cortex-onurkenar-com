@@ -2655,6 +2655,101 @@ F_CONTENT[_im + 1:_im + 1] = F_GBPPOST
 _cs = [x for x in SECTIONS if x['id'] == 'vp_content'][0]
 _cs['guide']['resources'] = _cs['guide'].get('resources', []) + [SRC_GBPPOST, SRC_GBPPOL]
 
+# ---------- 2026-12-15: ortaklık (affiliate) ve tavsiye programı (kullanıcı isteği) ----------
+# Komisyonla tanıtım yapan ortak ve içerik üreticilerin paylaşımlarında Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 23/A
+# (“Reklam” ya da “Tanıtım” etiketi; RG 1.7.2026 / 33297, yürürlük 1.8.2026 — SRC_RG2026) geçerlidir. Takip çerezleri çerez onayı, tavsiye
+# edilen kişiye işletme adına gönderilen davet ticari ileti izni (İYS) kurallarına tabidir. Ödeme ve vergilendirme mali müşavirle belirlenir.
+_ch = [f for f in F_SCOPE if f['id'] == 'vp_channels'][0]
+_ig = [k for k, o in enumerate(_ch['options']) if o['value'] == 'gbp'][0]
+_ch['options'][_ig + 1:_ig + 1] = [
+ O('affiliate', 'Ortaklık (affiliate) programı', 'Ortaklar, içerik üreticiler ve iş ortakları satış ya da lead başına komisyonla tanıtım yapar.', 'Ürün ya da hizmet çevrim içi satılıyorsa ya da lead değeri belliyse.', 'Ortak sitelerden gelen satışlara %10 komisyon.',
+   'Ortaklık programı yıllık plana girer; komisyon, takip süresi, bütçe ve ortak kuralları Ortaklık ve Tavsiye Programı bölümündedir.'),
+ O('referral', 'Müşteri tavsiye programı', 'Mevcut müşteriler yeni müşteri getirir, iki taraf da ödül alır.', 'Memnun müşteri tabanı ve tekrar satın alma varsa.', '“Arkadaşını getir”: iki tarafa 200 TL indirim.',
+   'Müşteri tavsiye programı yıllık plana girer; ödül, koşullar ve izin kuralları Ortaklık ve Tavsiye Programı bölümündedir.')]
+ALL.extend(['affiliate', 'referral'])
+AFF_GATE = [{'field': 'vp_channels', 'in': ['affiliate', 'referral']}]
+AFF_MODELS = [
+ O('own', 'Kendi ortaklık programı', 'Ortaklar işletmenin kendi panelinden ya da ortaklık yazılımından bağlantı alır.', 'Ortakları kendiniz seçip yönetecekseniz.', 'Ortak başvurusu onaylanır, kişiye özel bağlantı ve kupon verilir.', ''),
+ O('network', 'Ortaklık ağı üzerinden', 'Ortaklık ağı ortak bulma, takip ve ödemeyi üstlenir.', 'Çok sayıda yayıncıya hızlı ulaşmak için.', 'Ağ komisyonu + ortak komisyonu.', ''),
+ O('creators', 'Komisyonlu içerik üretici (influencer)', 'İçerik üretici satış başına komisyon alır.', 'Sosyal medyada ürün tanıtımı yapılacaksa.', 'Kişiye özel kupon kodu, satış başına %8.', ''),
+ O('b2b', 'İş ortağı ve bayi yönlendirmesi', 'İş ortakları müşteri yönlendirir, nitelikli lead ya da satışta ödül.', 'B2B satışta.', 'Yönlendirilen ve imzalanan sözleşmede %5.', ''),
+ O('customer', 'Müşteri tavsiyesi (arkadaşını getir)', 'Müşteri kendi bağlantısını ya da kodunu paylaşır.', 'Tüketici ya da tekrar satın alma olan işlerde.', 'İki tarafa indirim.', ''),
+ O('coupon_sites', 'Kupon ve indirim siteleri', 'Kupon sitelerinde yer alma.', 'İndirim kampanyası sık yapılıyorsa.', 'Yalnız kampanya dönemlerinde kupon.', '')]
+F_AFF = [
+ M('vp_aff_models', 'Program Türleri', 'Program Types', 'multiselect',
+   'Hangi ortaklık ve tavsiye biçimlerinin kullanılacağını belirler.',
+   'Ortaklık ya da tavsiye programı planlanıyorsa.', 'Kendi ortaklık programı + komisyonlu içerik üretici + müşteri tavsiyesi.',
+   'Ortaklık ve tavsiye programı türleri: {labels}.', [PERF, ROI],
+   AFF_MODELS, gate=AFF_GATE,
+   recommend=[{'field': 'vp_channels', 'map': {'affiliate': ['own', 'creators'], 'referral': ['customer']}}]),
+ M('vp_aff_terms', 'Komisyon ve Ödül Koşulları', 'Commission & Reward Terms', 'matrix',
+   'Her program türü için komisyon ya da ödül, ödemenin ne zaman kesinleştiği ve bağlantının kaç gün takip edileceği. Satırlar Program Türleri\'nden gelir.',
+   'Program türü seçildiyse.', 'İçerik üretici — %8 — iade süresi bitince — 30 gün · Müşteri tavsiyesi — iki tarafa 200 TL indirim — ilk satın almada.',
+   'Komisyon ve ödül koşulları: {rows}.', [ROI, PERF],
+   rows=[{'id': o['value'], 'label': o['label']} for o in AFF_MODELS], rowsFrom='vp_aff_models', rowHead='Program',
+   cols=[{'id': 'reward', 'label': 'Komisyon / ödül', 'type': 'text', 'placeholder': 'ör. %10 ya da 200 TL'},
+         {'id': 'trigger', 'label': 'Ödeme ne zaman', 'type': 'select', 'options': [{'value': 'sale', 'label': 'Satış anında'}, {'value': 'after_return', 'label': 'İade süresi bitince'}, {'value': 'qualified_lead', 'label': 'Nitelikli lead'}, {'value': 'first_purchase', 'label': 'İlk satın almada'}, {'value': 'contract', 'label': 'Sözleşme imzalanınca'}]},
+         {'id': 'window', 'label': 'Takip süresi', 'type': 'number', 'unit': 'gün', 'min': 0, 'max': 365, 'decimals': 0, 'default': 30},
+         {'id': 'note', 'label': 'Not', 'type': 'text', 'placeholder': 'ör. Kişi başı en çok 5 tavsiye'}],
+   mxNote='Komisyon satış tutarının yüzdesi ya da sabit tutar olabilir. Komisyon ve ödül brüt kâr marjını aşmamalı; 13.1 Dönüşüm Değeri ve Ürün ve Hizmet Öncelikleri\'ndeki marjla karşılaştırılır.',
+   gate=AFF_GATE),
+ M('vp_aff_budget', 'Program Bütçesi', 'Program Budget', 'matrix',
+   'Ortaklık ve tavsiye programının yıllık bütçesi ve aylık ödeme tavanı. Bu tutar reklam kanallarının aylık bütçesine eklenmez; satış başına ödendiği için ayrı izlenir.',
+   'Program türü seçildiyse.', 'Yıllık 120.000 TL, ayda en çok 15.000 TL ödeme.',
+   'Ortaklık ve tavsiye programı bütçesi: {rows}.', [ROI, PLAN],
+   rows=[{'id': 'program', 'label': 'Program'}], rowHead='Bütçe',
+   cols=[{'id': 'year', 'label': 'Yıllık bütçe', 'type': 'number', 'min': 0, 'decimals': 0},
+         {'id': 'month_cap', 'label': 'Aylık ödeme tavanı', 'type': 'number', 'min': 0, 'decimals': 0},
+         {'id': 'currency', 'label': 'Para birimi', 'type': 'select', 'options': [{'value': 'TL', 'label': 'TL'}, {'value': 'USD', 'label': 'USD'}, {'value': 'EUR', 'label': 'EUR'}]}],
+   gate=AFF_GATE),
+ M('vp_aff_rules', 'Ortak ve Tavsiye Kuralları', 'Partner & Referral Rules', 'multiselect',
+   'Ortakların, içerik üreticilerin ve tavsiye eden müşterilerin uyacağı kurallar. Hukuki metin değildir; ortaklık sözleşmesi hukuk birimiyle yazılır.',
+   'Program türü seçildiyse.', 'Reklam etiketi zorunlu, ortaklar marka adıyla arama reklamı vermez, iade süresi bitmeden komisyon ödenmez.',
+   'Ortaklık ve tavsiye programında: {labels}.', [PERF, ROI, REG],
+   [O('ad_label', 'Paylaşımlarda “Reklam” etiketi (önerilen)', 'Komisyonla yapılan tanıtım ticari tanıtımdır.', 'İçerik üretici ya da ortak içerik paylaşıyorsa.', 'Gönderinin başında “Reklam”.',
+      'Komisyon ya da ödül karşılığı yapılan her paylaşımda “Reklam” ya da “Tanıtım” ifadesi açıkça yer alır (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 23/A, 1 Ağustos 2026\'dan beri); işletme, ortak ve içerik üretici bundan ayrı ayrı sorumludur.'),
+    O('brand_bid', 'Ortaklar marka adıyla arama reklamı vermez (önerilen)', 'Kendi marka trafiğinize komisyon ödememek için.', 'Google ya da Microsoft arama reklamı varsa.', 'Ortak sözleşmesinde marka kelimesi yasak.',
+      'Ortaklar işletmenin marka adını ve yazım varyantlarını arama reklamlarında anahtar kelime ya da reklam metni olarak kullanmaz; ihlalde o satışların komisyonu ödenmez.'),
+    O('approval', 'Ortak başvurusu onayla', 'Her ortak incelenir.', 'Kendi programında.', 'Site, kitle ve içerik kalitesi kontrolü.',
+      'Ortaklar başvuruyla katılır; site, kitle, içerik ve marka uyumu incelenip onaylanır; uygunsuz içerikte ortaklık sonlandırılır.'),
+    O('creatives', 'Onaylı metin ve görsel seti', 'İddia ve fiyat ifadeleri kontrol altında.', 'Her programda.', 'Ortak paneli: onaylı banner ve metinler.',
+      'Ortaklara onaylı metin, görsel ve teklif seti verilir; kanıtsız üstünlük, sağlık ya da kazanç iddiası ve onaysız indirim kullanılmaz.'),
+    O('coupons', 'Kişiye özel kupon, izinsiz kupon sitesi yok', 'Kupon kodu kimin olduğu belli.', 'Kupon kullanılıyorsa.', 'Her ortağa ayrı kod; kupon sitelerine izinsiz paylaşım komisyonsuz.',
+      'Her ortak ve içerik üreticiye kişiye özel kupon verilir; kod kupon sitelerinde izinsiz paylaşılırsa o satışların komisyonu ödenmez.'),
+    O('returns', 'İade süresi bitmeden komisyon ödenmez (önerilen)', 'İptal ve iadelerde komisyon geri alınır.', 'Satış başına komisyonda.', 'Cayma süresi sonunda kesinleşir.',
+      'Komisyon iade ve cayma süresi bittikten sonra kesinleşir; iptal ve iade edilen satışların komisyonu ödenmez.'),
+    O('fraud', 'Kötüye kullanım kontrolü', 'Kendi kendine yönlendirme, sahte lead.', 'Her programda.', 'Aynı kişinin kendi bağlantısıyla alışverişi komisyonsuz.',
+      'Ortağın kendi bağlantısıyla yaptığı alışveriş, sahte ya da tekrar eden lead ve olağandışı dönüşüm oranı ödeme öncesi kontrol edilir.'),
+    O('dedupe', 'Satış tek kanala yazılır (önerilen)', 'Aynı satış hem reklam hem ortak kanalda sayılmaz.', 'Reklam ve ortaklık birlikteyse.', 'Son tıklama ortağınsa komisyon; reklam paneli ayrıca saymaz.',
+      'Aynı satış hem reklam hem ortak kanalında sayılmaz; hangi kanala yazılacağı Plan Takibi › İlişkilendirme Kuralları ve dönüşüm verisinin esas kaynağına göre belirlenir.'),
+    O('consent', 'Takip ve davet izinli', 'Çerez onayı ve ticari ileti izni.', 'Her programda.', 'Takip çerezi onayla; davet e-postası müşteri kendi gönderir.',
+      'Ortak ve tavsiye takip çerezleri çerez onayı kurallarıyla çalışır; tavsiye edilen kişiye işletme adına davet ancak ticari ileti izni (İYS) varsa gönderilir, aksi hâlde davet bağlantısını müşterinin kendisi paylaşır; tavsiye edilen kişinin verisi aydınlatma ile alınır.'),
+    O('ask_promoters', 'Tavsiye yalnız memnun müşteriden istenir', 'Olumlu geri bildirimden sonra.', 'Anket ya da NPS varsa.', 'NPS 9–10 verenlere tavsiye daveti.',
+      'Tavsiye daveti yalnız satın alma sonrası olumlu geri bildirim veren (ör. NPS 9–10) müşterilere gönderilir; kişi başı ödül sınırı uygulanır.'),
+    O('payments', 'Ödeme ve vergi mali müşavirle', 'Fatura / makbuz ve vergilendirme.', 'Ödeme yapılacaksa.', 'Aylık toplu ödeme, belge karşılığında.',
+      'Komisyon ödemeleri belge karşılığında ve belirlenen günde yapılır; ödemenin vergilendirmesi ve belge türü mali müşavirle belirlenir.')],
+   gate=AFF_GATE,
+   recommend=[{'field': 'vp_aff_models', 'map': {'own': ['approval', 'creatives', 'returns', 'fraud', 'dedupe', 'payments'], 'network': ['creatives', 'returns', 'fraud', 'dedupe'], 'creators': ['ad_label', 'coupons', 'creatives', 'returns'], 'b2b': ['approval', 'fraud', 'payments'], 'customer': ['consent', 'ask_promoters', 'fraud'], 'coupon_sites': ['coupons', 'returns']}},
+              {'field': 'vp_channels', 'map': {'google_ads': ['brand_bid'], 'microsoft_ads': ['brand_bid']}}]),
+]
+AFF_SECTION = {'id': 'vp_partners', 'name': 'Ortaklık ve Tavsiye Programı', 'en': 'Affiliate & Referral Program', 'icon': '⇄',
+  'desc': 'Ortaklık (affiliate), komisyonlu içerik üretici, iş ortağı ve müşteri tavsiye programları: komisyon, takip süresi, bütçe ve kurallar',
+  'guide': {'purpose': 'Ortaklık ve tavsiye programları satış ya da lead başına ödendiği için reklamdan farklı bir maliyet yapısı sunar. Komisyon kâr marjını aşmamalı, aynı satış hem reklama hem ortağa sayılmamalı ve komisyonlu her paylaşım reklam olarak etiketlenmelidir.',
+            'criteria': ['Komisyon ve ödüller brüt kâr marjının altında mı?',
+                         'Takip süresi ve ödemenin kesinleştiği an belli mi?',
+                         'Ortakların marka kelimesiyle reklam vermesi engellendi mi?',
+                         'Komisyonlu paylaşımlarda “Reklam” etiketi zorunlu mu?'],
+            'pitfalls': ['Aynı satışa hem reklam hem ortak kanalında sonuç saymak.',
+                         'İade süresi dolmadan komisyon ödemek.',
+                         'Tavsiye edilen kişiye izinsiz işletme adına mesaj göndermek.'],
+            'resources': [SRC_RG2026]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_other_ch'][0]
+SECTIONS.insert(_k + 1, AFF_SECTION)
+_st2 = [f for f in F_REP if f['id'] == 'vp_stages'][0]
+_ao = [o for o in _st2['options'] if o['value'] == 'ads'][0]
+_ao['showIf'] = [{'field': 'vp_channels', 'in': ['google_ads', 'meta_ads', 'linkedin_ads', 'tiktok_ads', 'microsoft_ads', 'marketplace_ads', 'other_ads', 'affiliate', 'referral']}]
+_ao['explanation'] = 'Reklam kanallarının kampanyaları, haftalık / aylık reklam ve bütçe planı, ortaklık ve tavsiye programı; 8.9 / 8.10 JSON.'
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
@@ -2667,6 +2762,7 @@ FIELDS.update({'vp_products': F_PROD})
 FIELDS.update({'vp_promos': F_PROMO})
 FIELDS.update({'vp_risk': F_RISK})
 FIELDS.update({'vp_owners': F_OWN})
+FIELDS.update({'vp_partners': F_AFF})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',
