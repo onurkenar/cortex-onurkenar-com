@@ -5540,7 +5540,64 @@ dialog.ftImp::backdrop{background:rgba(15,20,30,.45)}
 [data-theme="dark"] .kcSumCard{background:rgba(255,255,255,.03);border-color:var(--border)}
 [data-theme="dark"] .kcSum>summary small,[data-theme="dark"] .kcSumHead small,[data-theme="dark"] .kcSumRec,[data-theme="dark"] .kcSumNote{color:var(--muted)}
 [data-theme="dark"] .kcSumTag{background:rgba(255,255,255,.08);color:var(--text)}
-[data-theme="dark"] .kcSumNone{color:var(--muted)}</style><style id="v26-mobile">
+[data-theme="dark"] .kcSumNone{color:var(--muted)}</style><style id="v26-pending-page">
+/* Onay bekleyenler sayfası (2026-12-15) — #pendingPage, sınıf öneki pq. Kaynak docs/v26/v26-pending-page.css → docs/v26/onay_sayfasi_ekle.py */
+#pendingPage{display:none}
+#pendingPage.active{display:block}
+.pqSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pqHead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 16px}
+.pqHead h1{margin:2px 0 8px;font-size:30px;letter-spacing:-.02em}
+.pqHead h1:focus{outline:none}
+.pqEye{margin:0;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5a616b)}
+.pqLead{margin:0;max-width:780px;color:var(--muted,#5a616b);line-height:1.55;font-size:14px}
+.pqMark{font-weight:750;letter-spacing:0;white-space:nowrap}
+.pqStats{display:flex;gap:8px;flex-wrap:wrap}
+.pqStats span{min-width:92px;padding:8px 14px;border:1px solid var(--border,#d9dde3);border-radius:12px;background:var(--surface,#fff);font-size:12.5px;color:var(--muted,#5a616b)}
+.pqStats b{display:block;font-size:22px;line-height:1.2;color:var(--text,#111)}
+.pqBar{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}
+.pqTools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pqTools input{flex:1 1 280px;min-width:0;padding:10px 14px;border:1px solid var(--border,#d9dde3);border-radius:12px;background:var(--surface,#fff);color:var(--text,#111);font:inherit;font-size:14px}
+.pqTools .btn{white-space:nowrap}
+.pqChips{display:flex;gap:6px;flex-wrap:wrap}
+.pqChip{font:inherit;font-size:12.5px;font-weight:650;padding:5px 12px;border-radius:999px;border:1px solid var(--border,#d9dde3);background:var(--surface,#fff);color:var(--text,#111);cursor:pointer}
+.pqChip span{margin-left:2px;color:var(--muted,#5a616b);font-weight:750}
+.pqChip.on{background:#fff7e0;border-color:#e0b44a;color:#6b4a00}
+.pqChip.on span{color:inherit}
+.pqArea{margin:26px 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5a616b)}
+.pqSec{margin:10px 0 14px;border:1px solid var(--border,#d9dde3);border-radius:16px;background:var(--surface,#fff);overflow:hidden}
+.pqSecH{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border,#eceef1)}
+.pqSecH h2,.pqSecH h3{margin:0;font-size:16px}
+.pqSecH small{margin-left:4px;font-size:12.5px;font-weight:700;color:var(--muted,#5a616b)}
+.pqSecH .linkBtn{margin:0}
+.pqRems{margin-top:26px}
+.pqNote{margin:10px 16px 0;font-size:13px;color:var(--muted,#5a616b)}
+.pqList{list-style:none;margin:0;padding:0}
+.pqItem{padding:14px 16px;border-bottom:1px solid var(--border,#eceef1)}
+.pqItem:last-child{border-bottom:0}
+.pqTop{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+.pqNum{color:var(--muted,#5a616b);font-weight:700}
+.pqK{display:inline-block;padding:1px 8px;border-radius:999px;background:#fff1c2;color:#6b4a00;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pqK.rem{background:#e8eefc;color:#1d3f8f}
+.pqTx{margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:13.5px;color:var(--text,#111)}
+.pqTx.pqClamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pqMore{margin:-4px 0 10px}
+.pqActs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pqActs .btn{padding:6px 14px;font-size:13px}
+.pqEmpty{margin:18px 0;padding:28px;border:1px dashed var(--border,#d9dde3);border-radius:16px;text-align:center;color:var(--muted,#5a616b)}
+.pqEmpty b{display:block;color:var(--text,#111);font-size:15px}
+.pqEmpty p{margin:6px 0 12px}
+.pqSideN{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#fff1c2;color:#6b4a00;font-size:11.5px;font-weight:750;text-align:center}
+[data-theme="dark"] .pqSideN{background:#3a2d12;color:#f3d58c}
+.pqOpen{margin-left:auto;font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid #e0b44a;background:#fff7e0;color:#6b4a00;cursor:pointer;white-space:nowrap}
+.pqOpen:hover{background:#ffefc2}
+[data-theme="dark"] .pqChip.on,[data-theme="dark"] .pqOpen{background:#2b2210;border-color:#8a6a1f;color:#f3d58c}
+[data-theme="dark"] .pqOpen:hover{background:#3a2d12}
+[data-theme="dark"] .pqK{background:#3a2d12;color:#f3d58c}
+[data-theme="dark"] .pqK.rem{background:#1b2440;color:#b9c9f5}
+[data-theme="dark"] .pqTools input{background:var(--surface);color:var(--text);border-color:var(--border-2,var(--border))}
+@media (max-width:640px){.pqHead h1{font-size:24px}.pqStats span{min-width:0;flex:1 1 0}.pqItem,.pqSecH{padding-left:12px;padding-right:12px}}
+</style>
+<style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -18230,6 +18287,133 @@ const go=()=>{try{
  if(onOv&&typeof showPage==="function")showPage("overview");
 }catch(e){console.error("v26-initfix",e)}};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go,{once:true});else setTimeout(go,0);
+})();
+</script>
+<script id="v26-pending-page">
+/* Onay bekleyenler sayfası (2026-12-15, kullanıcı isteği: "Onay Bekleyenler menüsünü sayfa olarak da görebilmeliyim").
+   Kaynak docs/v26/v26-pending-page.js → docs/v26/onay_sayfasi_ekle.py. Sayfa #pendingPage (showPage("pending")), sınıf öneki pq.
+   Üst şeritteki ⏳ açılır menüsü (v26-cortex-h) aynen kalır; başlığına "Sayfada aç" düğmesi eklenir.
+   Modül şeridinde "Onay bekleyenler" (Yapılacaklar'dan sonra, bekleyen sayısıyla; 2026-12-15 kullanıcı isteği), çekmecede #sidePendBtn.
+   Liste: window.CH.pdList() (notlardaki [[?]] işaretli maddeler) + grAllConflicts() içindeki k === "Hatırlatma" kayıtları.
+   Sayfada notun tamamı, arama, ana menü alanı süzgeci, alan → bölüm gruplaması, bölümü / görünenleri toplu onay var.
+   Onay window.pdOk / pdOkAll, kapatma grAck ile — veri ve kayıt biçimi değişmez. Test kancası: window.pqDebug. */
+(function(){
+if(typeof showPage!=="function"||typeof configPage==="undefined")return;
+const E2=x=>typeof E==="function"?E(x):String(x==null?"":x),q=v=>E2(JSON.stringify(v));
+const PEND=/^\s*\[\[\?\]\]\s*/,LONG=420;
+const ST={q:"",area:"all"};
+const nrm=t=>typeof norm==="function"?norm(t):String(t||"").toLocaleLowerCase("tr");
+const has=(h,w)=>typeof hit==="function"?hit(h,w):h.includes(w);
+
+/* ---------- Veri ---------- */
+function pend(){try{return window.CH&&typeof CH.pdList==="function"?CH.pdList():[]}catch(e){return[]}}
+function rems(){try{return typeof grAllConflicts==="function"?grAllConflicts().filter(c=>c.k==="Hatırlatma"):[]}catch(e){return[]}}
+const ready=()=>typeof projectReady!=="function"||projectReady();
+const MT=()=>window.MT_NUM||{};
+function areaOf(f){let s=SI[f.section];try{return typeof AREA==="function"?AREA(s):(s&&s.area)||"project"}catch(e){return"project"}}
+function areaName(a){if(a==="project")return"Kararlar";try{if(typeof AREA_LB!=="undefined"&&AREA_LB[a])return AREA_LB[a]}catch(e){}return a}
+const areaLb=a=>{let n=MT()[a];return (n?n+". ":"")+areaName(a)};
+const fNum=id=>typeof window.fieldNum==="function"?window.fieldNum(id)||"":"";
+const sNum=id=>typeof window.secNum==="function"?window.secNum(id)||"":"";
+const plain=t=>{t=String(t||"").replace(PEND,"");return (typeof fnPlain==="function"?fnPlain(t):t).trim()};
+let FIX=null;const fIdx=id=>{if(!FIX){FIX={};F.forEach((f,i)=>FIX[f.id]=i)}return FIX[id]==null?1e5:FIX[id]};
+function items(){return pend().map(x=>{let f=FI[x.id];if(!f)return null;let a=areaOf(f),s=SI[f.section]||{},tx=plain(x.t);
+ return {id:x.id,i:x.i,f,a,sec:f.section,tx,ord:(MT()[a]||99)*1e7+fIdx(x.id)*50+x.i,
+  hay:nrm([fNum(x.id),s.name,f.label,f.en,areaName(a),tx].filter(Boolean).join(" "))}}).filter(Boolean).sort((a,b)=>a.ord-b.ord)}
+function match(it){if(ST.area!=="all"&&it.a!==ST.area)return false;let w=nrm(ST.q);return !w||has(it.hay,w)}
+
+/* ---------- Sayfa ---------- */
+const PG=document.createElement("section");PG.id="pendingPage";PG.setAttribute("aria-labelledby","pqTitle");
+configPage.parentNode.insertBefore(PG,configPage);
+const isOn=()=>PG.classList.contains("active");
+const ICON="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4";
+function nav(){let rail=document.getElementById("modRail");if(rail&&!rail.querySelector('[data-mod="pending"]')){let b=document.createElement("button");b.type="button";b.className="mrBtn";b.dataset.mod="pending";b.title="Onay bekleyenler — taslak notlar ve hatırlatmalar";b.setAttribute("aria-label","Onay bekleyenler");b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${ICON}"/></svg><span>Onay bekleyenler</span><small class="mrProg pqRailN" hidden></small>`;b.onclick=()=>window.pqGo();
+  let t=rail.querySelector('[data-mod="todo"]');rail.insertBefore(b,t?t.nextSibling:(rail.querySelector('[data-mod="library"]')||rail.querySelector('[data-mod="docs"]')))}
+ if(!document.getElementById("sidePendBtn")){let t=document.getElementById("sideTodoBtn"),ref=t?t.nextSibling:(document.getElementById("sideLibBtn")||document.getElementById("sideDocsBtn"));let par=t?t.parentNode:ref&&ref.parentNode;
+  if(par){let s=document.createElement("button");s.type="button";s.id="sidePendBtn";s.innerHTML="⏳ &nbsp; Onay bekleyenler";s.onclick=()=>window.pqGo();par.insertBefore(s,ref||null)}}}
+function count(){let n=0;if(ready())n=pend().length+rems().length;
+ let r=document.querySelector('#modRail [data-mod="pending"] .pqRailN');if(r){r.hidden=!n;r.textContent=n?n+" kayıt":""}
+ let b=document.querySelector('#modRail [data-mod="pending"]');if(b)b.title="Onay bekleyenler"+(n?" — "+n+" kayıt":" — bekleyen yok");
+ let s=document.getElementById("sidePendBtn");if(s)s.innerHTML="⏳ &nbsp; Onay bekleyenler"+(n?` <span class="pqSideN">${n}</span>`:"")}
+function sync(){let on=isOn(),rail=document.getElementById("modRail");
+ if(rail){let b=rail.querySelector('[data-mod="pending"]');if(on)rail.querySelectorAll(".mrBtn").forEach(x=>{let a=x===b;x.classList.toggle("active",a);x.toggleAttribute("aria-current",a)});else if(b){b.classList.remove("active");b.removeAttribute("aria-current")}}
+ let s=document.getElementById("sidePendBtn");if(s){s.classList.toggle("active",on);s.toggleAttribute("aria-current",on)}
+ if(on)document.documentElement.classList.add("v26NoSide")}
+const _sp=showPage;
+showPage=function(p){if(p==="pending"){if(typeof pdClose==="function")pdClose();_sp("config");configPage.classList.add("hidden");PG.classList.add("active");shell();window.scrollTo(0,0);sync();return}
+ PG.classList.remove("active");_sp(p);sync()};
+if(typeof areaBtn==="function"){const _ab=areaBtn;areaBtn=function(){_ab();if(isOn())sync()}}
+window.pqGo=function(){if(typeof closeNav==="function")closeNav();showPage("pending")};
+
+function shell(){PG.innerHTML=`<div class="pqHead"><div><p class="pqEye">Notlar · taslak işaretleri</p><h1 id="pqTitle" tabindex="-1">Onay bekleyenler</h1>
+<p class="pqLead">Notlarda ve ek açıklamalarda “taslak — onaylanmadı” (<b class="pqMark">[[?]]</b>) işaretli maddeler ile kapatılana kadar görünen hatırlatmalar. Onaylanmamış not kurallara, Claude promptuna ve talimat dosyasına bu etiketle girer; onaylayınca etiket kalkar.</p></div>
+<div class="pqStats" id="pqStats" aria-live="polite"></div></div>
+<div class="pqBar"><div class="pqTools"><label class="pqSr" for="pqQ">Onay bekleyenlerde ara</label><input id="pqQ" type="search" autocomplete="off" placeholder="Karar, bölüm, numara ya da not metninde ara…" value="${E2(ST.q)}">
+<span id="pqBulk"></span><button type="button" class="btn pqBack" onclick="showPage('config')">← Kararlara dön</button></div>
+<div class="pqChips" id="pqChips" role="group" aria-label="Ana menü alanına göre süz"></div></div>
+<div id="pqRes"></div>`;
+ let i=PG.querySelector("#pqQ");i.addEventListener("input",()=>{ST.q=i.value;draw()});draw()}
+
+function chip(a,t,n){let on=ST.area===a;return `<button type="button" class="pqChip${on?" on":""}" data-pq-area="${E2(a)}" aria-pressed="${on}">${E2(t)} <span>${n}</span></button>`}
+function itemHtml(it,k){let lg=it.tx.length>LONG,num=fNum(it.id);
+ return `<li class="pqItem" data-pq-k="${k}"><div class="pqTop"><span class="pqK">Onay bekliyor</span><b>${num?`<span class="pqNum">${E2(num)}</span> `:""}${E2(it.f.label)}</b></div>
+<div class="pqTx${lg?" pqClamp":""}">${E2(it.tx)}</div>${lg?`<button type="button" class="linkBtn pqMore" aria-expanded="false">Tamamını göster</button>`:""}
+<div class="pqActs"><button type="button" class="btn pqOk" onclick="pqOk(${q(it.id)},${it.i},${k})">Onayla</button><button type="button" class="btn pqGoF" onclick="pqField(${q(it.id)})">Karara git →</button></div></li>`}
+function remHtml(H){if(!H.length)return"";return `<section class="pqSec pqRems" aria-labelledby="pqRemH"><div class="pqSecH"><h2 id="pqRemH">Hatırlatmalar <small>${H.length}</small></h2></div>
+<p class="pqNote">Kapatılana kadar her açılışta görünür; kapatılan hatırlatma Çelişkiler › Kabul edilmiş riskler altında geri alınabilir.</p><ol class="pqList">${H.map(c=>{let f=FI[c.id],g=c.flag&&c.flag!==c.id&&FI[c.flag];
+ return `<li class="pqItem"><div class="pqTop"><span class="pqK rem">Hatırlatma</span><b>${f?`${fNum(f.id)?`<span class="pqNum">${E2(fNum(f.id))}</span> `:""}${E2((SI[f.section]||{}).name||"")} › ${E2(f.label)}`:E2(c.id)}</b></div><div class="pqTx">${E2(c.m)}</div>
+<div class="pqActs">${f?`<button type="button" class="btn" onclick="pqField(${q(f.id)})">Karara git →</button>`:""}${g?`<button type="button" class="btn" onclick="pqField(${q(g.id)})">Diğer karara git →</button>`:""}<button type="button" class="btn" data-ack="${E2(typeof grAckKey==="function"?grAckKey(c):"")}" data-id="${E2(c.id)}" data-m="${E2(c.m)}" onclick="pqAck(this)">Kapat</button></div></li>`}).join("")}</ol></section>`}
+
+let LAST=[];
+function draw(focusK){if(!isOn())return;let st=PG.querySelector("#pqStats"),ch=PG.querySelector("#pqChips"),res=PG.querySelector("#pqRes"),bk=PG.querySelector("#pqBulk");if(!res)return;
+ if(!ready()){st.innerHTML="";ch.innerHTML="";bk.innerHTML="";LAST=[];res.innerHTML=`<div class="pqEmpty"><b>Proje henüz açılmadı.</b><p>Onay bekleyen notları görmek için önce Proje Adı'nı girin ya da proje dosyasını açın.</p><button type="button" class="btn" onclick="requireProject()">Proje Adı'na git →</button></div>`;return}
+ let A=items(),H=rems(),V=A.filter(match);LAST=V;
+ let nf=new Set(A.map(x=>x.id)).size;
+ st.innerHTML=`<span><b>${A.length}</b> not</span><span><b>${nf}</b> karar</span><span><b>${H.length}</b> hatırlatma</span>`;
+ let cnt={};A.forEach(x=>cnt[x.a]=(cnt[x.a]||0)+1);let AR=Object.keys(cnt).sort((a,b)=>(MT()[a]||99)-(MT()[b]||99));
+ if(ST.area!=="all"&&!cnt[ST.area])ST.area="all",V=A.filter(match),LAST=V;
+ ch.innerHTML=A.length?chip("all","Tümü",A.length)+AR.map(a=>chip(a,areaLb(a),cnt[a])).join(""):"";
+ let filt=ST.area!=="all"||!!nrm(ST.q);
+ bk.innerHTML=V.length>1?`<button type="button" class="btn dark pqAll" onclick="pqOkVisible()">${filt?"Görünenleri onayla":"Hepsini onayla"} (${V.length})</button>`:"";
+ let h="";
+ if(!A.length&&!H.length)h=`<div class="pqEmpty"><b>✓ Onay bekleyen not ya da hatırlatma yok.</b><p>Notlara <b class="pqMark">[[?]]</b> ile başlayan madde yazınca burada listelenir.</p></div>`;
+ else if(A.length&&!V.length)h=`<div class="pqEmpty"><b>Süzgeçle eşleşen not yok.</b><p><button type="button" class="linkBtn" onclick="pqReset()">Süzgeci temizle</button></p></div>`;
+ else{let k=0,curA=null,curS=null,open=false;
+  V.forEach(it=>{if(it.a!==curA){if(open){h+="</ol></section>";open=false}curA=it.a;curS=null;h+=`<h2 class="pqArea">${E2(areaLb(it.a))}</h2>`}
+   if(it.sec!==curS){if(open)h+="</ol></section>";curS=it.sec;let s=SI[it.sec]||{name:it.sec},n=V.filter(x=>x.sec===it.sec).length,sn=sNum(it.sec);
+    h+=`<section class="pqSec"><div class="pqSecH"><h3>${sn?`<span class="pqNum">${E2(sn)}</span> `:""}${E2(s.name)} <small>${n}</small></h3>${n>1?`<button type="button" class="linkBtn" onclick="pqOkSec(${q(it.sec)})">Bu bölümdekileri onayla (${n})</button>`:""}</div><ol class="pqList">`;open=true}
+   h+=itemHtml(it,k++)});
+  if(open)h+="</ol></section>"}
+ res.innerHTML=h+remHtml(H);
+ if(focusK!=null){let L=res.querySelectorAll(".pqOk"),b=L[Math.min(focusK,L.length-1)];(b||PG.querySelector("#pqTitle")).focus({preventScroll:!!b})}}
+
+PG.addEventListener("click",e=>{let c=e.target.closest("[data-pq-area]");if(c){ST.area=c.dataset.pqArea;draw();let n=PG.querySelector(`[data-pq-area="${CSS.escape(ST.area)}"]`);if(n)n.focus();return}
+ let m=e.target.closest(".pqMore");if(m){let t=m.previousElementSibling,o=t.classList.toggle("pqClamp");m.textContent=o?"Tamamını göster":"Kısalt";m.setAttribute("aria-expanded",String(!o))}});
+
+/* ---------- İşlemler ---------- */
+const refresh=()=>{if(typeof pdSync==="function")pdSync()};
+window.pqOk=function(id,i,k){if(!requireProject())return;if(typeof pdOk==="function")pdOk(id,i);draw(k)};
+function okMany(L,what){if(!L.length||!requireProject())return;if(L.length>1&&!confirm(`${what}: ${L.length} not onaylansın mı? “Taslak — onaylanmadı” etiketi kalkar.`))return;
+ if(L.length===items().length&&typeof pdOkAll==="function")pdOkAll();else L.forEach(x=>{if(typeof pdOk==="function")pdOk(x.id,x.i)});draw(0)}
+window.pqOkVisible=()=>okMany(LAST.slice(),ST.area!=="all"||nrm(ST.q)?"Görünen notlar":"Bütün notlar");
+window.pqOkSec=sec=>okMany(LAST.filter(x=>x.sec===sec),(SI[sec]||{name:sec}).name);
+window.pqAck=function(b){if(typeof grAck==="function")grAck(b);refresh();draw()};
+window.pqField=function(id){let f=FI[id];if(f)goToField(f.section,f.id)};
+window.pqReset=function(){ST.q="";ST.area="all";let i=PG.querySelector("#pqQ");if(i)i.value="";draw()};
+
+/* Başka yerden (açılır menü, alan notu, çelişkiler) değişince sayfa tazelenir */
+let T=0;const later=()=>{if(!T)T=requestAnimationFrame(()=>{T=0;count();if(!isOn())return;let a=document.activeElement,k=a&&a.closest&&a.closest(".pqItem")?+a.closest(".pqItem").dataset.pqK:null;if(a&&a.id==="pqQ")draw();else draw(k)})};
+["renderProgress","renderRules"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let r=o.apply(this,arguments);later();return r}});
+["pdOk","pdOkAll"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let r=o.apply(this,arguments);later();return r}});
+
+/* ---------- Açılır menüde "Sayfada aç" ---------- */
+function addOpen(){let m=document.getElementById("pdMenu");if(!m)return;
+ if(!m.dataset.pqObs){m.dataset.pqObs="1";new MutationObserver(addOpen).observe(m,{childList:true})}
+ let h=m.querySelector(".grCfHead");if(h&&!h.querySelector(".pqOpen")){let b=document.createElement("button");b.type="button";b.className="pqOpen";b.textContent="Sayfada aç ⤢";b.title="Onay bekleyenleri tam sayfada göster";b.onclick=()=>window.pqGo();h.insertBefore(b,h.querySelector(".grCfX"))}}
+{const _tg=window.pdToggle;if(typeof _tg==="function")window.pdToggle=function(){let r=_tg.apply(this,arguments);addOpen();return r}}
+
+nav();count();setTimeout(count,0);
+window.pqDebug={items,rems,draw,ST,isOn,count};
 })();
 </script>
 <script id="v26-area-dash">
