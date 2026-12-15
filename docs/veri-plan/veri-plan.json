@@ -21,6 +21,7 @@
   "vp_other_ch",
   "vp_partners",
   "vp_retarget",
+  "vp_creative",
   "vp_customers",
   "vp_geo_budget",
   "vp_i18n",
@@ -687,6 +688,56 @@
       "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik (RG 1.7.2026, 33297)",
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm",
       "note": "m. 23/A sosyal medya etkileyicileri (“Reklam” ya da “Tanıtım” zorunlu), m. 25/A hedefli reklamcılık, m. 18/8 yapay zekâ karakterleri; 1.8.2026'da yürürlüğe girdi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_creative",
+   "name": "Kreatif Üretim Planı",
+   "en": "Creative Production Plan",
+   "icon": "▣",
+   "desc": "Reklam kanallarının yıllık kreatif ihtiyacı (video, görsel, carousel, metin varyasyonu), yenileme sıklığına göre üretim takvimi, kreatifleri kimin ürettiği, yapay zekâ kuralları, kampanya öncesi teslim tarihleri, kreatif arşivi ve süreli haklar",
+   "guide": {
+    "purpose": "Yıllık plan ne kadar içerik yayımlanacağını sayar; bu bölüm reklam kreatiflerinin üretimini planlar. Kanal başına aynı anda yayında olacak set sayısı ve set başına kreatif, yenileme sıklığıyla (Meta Kreatif Yenileme Sıklığı, Google Reklam Metni Yenileme Sıklığı) çarpılır; çıkan adetler üreticiye göre İş Gücü kapasitesine, kampanyaların teslim tarihleri Kampanya Takvimi'ne bağlanır. Görsel kurallar Kreatif Tasarım menüsündedir.",
+    "criteria": [
+     "Her reklam kanalı için set sayısı ve set başına kreatif belli mi?",
+     "Yenileme sıklığı kanal kararlarıyla (Meta, Google) tutarlı mı?",
+     "Kreatifi kim üretiyor; iç ekipteki üretim saati kapasiteyi aşıyor mu?",
+     "Kampanya kreatifleri başlangıçtan önce onaylanmış ve yüklenmiş olacak mı?",
+     "Stok, müzik, kişi izni ve içerik üreticisi haklarının bitiş tarihleri kayıtlı mı?"
+    ],
+    "pitfalls": [
+     "Yalnız ilk seti planlayıp yenilemeleri son dakikaya bırakmak.",
+     "Yapay zekâ ile üretilmiş gerçekçi görseli etiketlemeden yayımlamak.",
+     "Lisansı ya da izni biten görseli reklamda çalışır bırakmak.",
+     "Kampanya kreatiflerini kampanya başladıktan sonra yüklemek."
+    ],
+    "resources": [
+     {
+      "title": "Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliğinde Değişiklik (RG 1.7.2026, 33297)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260701-9.htm",
+      "note": "m. 23/A sosyal medya etkileyicileri (“Reklam” ya da “Tanıtım” zorunlu), m. 25/A hedefli reklamcılık, m. 18/8 yapay zekâ karakterleri; 1.8.2026'da yürürlüğe girdi."
+     },
+     {
+      "title": "Meta — Yapay zekâ ile üretilmiş içerik etiketleme yaklaşımı",
+      "url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/",
+      "note": "Facebook, Instagram ve Threads'te yapay zekâ ile üretilmiş ya da değiştirilmiş gerçekçi görsel ve videoların etiketlenmesi."
+     },
+     {
+      "title": "5846 sayılı Fikir ve Sanat Eserleri Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5846&MevzuatTur=1&MevzuatTertip=5",
+      "note": "Fotoğraf, illüstrasyon, müzik ve videonun kullanım hakları; lisanssız eser kullanılmaz."
+     },
+     {
+      "title": "Google Ads — Reklam düzeyinde öğe raporu",
+      "url": "https://support.google.com/google-ads/answer/9564897?hl=tr",
+      "note": "“Performans etiketi” sütunu kalktı; öğe grubu / kampanya düzeyinde değerlendirin, öğe düzeyindeki oranlar yalnız yön gösterir; önce “Mükemmel” reklam gücü."
+     },
+     {
+      "title": "Meta — Son önemli düzenleme",
+      "url": "https://www.facebook.com/business/help/942374239243867",
+      "note": "Bütçe ve teklif değişikliği büyüklüğüne göre önemli düzenleme sayılabilir ve öğrenme aşamasını yeniden başlatır."
      }
     ]
    }
@@ -15358,6 +15409,847 @@
     "min": 0,
     "max": 180,
     "default": 14
+   }
+  ],
+  "vp_creative": [
+   {
+    "id": "vp_cr_need",
+    "label": "Kanal Başına Kreatif İhtiyacı",
+    "en": "Creative Need per Channel",
+    "type": "matrix",
+    "explanation": "Her reklam kanalında aynı anda yayında olacak reklam seti / grubu sayısı, set başına video, tek görsel, carousel ve metin varyasyonu sayısı ve yenileme sıklığı. Cortex bunları plan dönemiyle çarpıp yıllık kreatif ihtiyacını ve iş yükünü hesaplar. Satırlar Plana Girecek Kanallar'dan gelir.",
+    "scenario": "Plana reklam kanalı ya da marka bilinirliği alındıysa.",
+    "example": "Meta Ads — 3 reklam seti — set başına 1 video, 2 görsel, 1 carousel, 3 metin — kanal kararına göre (4 haftada bir) → yılda ~156 görsel / video.",
+    "rule": "Kanal başına kreatif ihtiyacı: {rows}.",
+    "agents": [
+     "poz:tasarim:19.03/kampanya-ve-reklam-tasarimi/art-direktor",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "awareness"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "google_ads",
+      "label": "Google Ads"
+     },
+     {
+      "id": "meta_ads",
+      "label": "Meta Ads"
+     },
+     {
+      "id": "linkedin_ads",
+      "label": "LinkedIn Ads"
+     },
+     {
+      "id": "tiktok_ads",
+      "label": "TikTok Ads"
+     },
+     {
+      "id": "microsoft_ads",
+      "label": "Microsoft Ads (Bing)"
+     },
+     {
+      "id": "marketplace_ads",
+      "label": "Pazar yeri ve ilan portalı reklamları"
+     },
+     {
+      "id": "other_ads",
+      "label": "Diğer reklam kanalları (X, Pinterest, programatik)"
+     },
+     {
+      "id": "awareness",
+      "label": "Marka bilinirliği"
+     }
+    ],
+    "rowsFrom": "vp_channels",
+    "rowHead": "Kanal",
+    "cols": [
+     {
+      "id": "sets",
+      "label": "Eş zamanlı reklam seti / grubu",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "decimals": 0
+     },
+     {
+      "id": "video",
+      "label": "Video / set",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "decimals": 0
+     },
+     {
+      "id": "image",
+      "label": "Tek görsel / set",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "decimals": 0
+     },
+     {
+      "id": "carousel",
+      "label": "Carousel / set",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "decimals": 0
+     },
+     {
+      "id": "copy",
+      "label": "Metin varyasyonu / set",
+      "type": "number",
+      "min": 0,
+      "max": 50,
+      "decimals": 0
+     },
+     {
+      "id": "refresh",
+      "label": "Yenileme",
+      "type": "select",
+      "options": [
+       {
+        "value": "channel",
+        "label": "Kanal kararına göre (Meta / Google)"
+       },
+       {
+        "value": "2w",
+        "label": "2 haftada bir"
+       },
+       {
+        "value": "4w",
+        "label": "4 haftada bir"
+       },
+       {
+        "value": "8w",
+        "label": "8 haftada bir"
+       },
+       {
+        "value": "quarterly",
+        "label": "Üç ayda bir"
+       },
+       {
+        "value": "none",
+        "label": "Yenilenmez (yalnız ilk set)"
+       }
+      ]
+     }
+    ],
+    "mxNote": "Boş yenileme: Meta'da Kreatif Yenileme Sıklığı, Google'da Reklam Metni Yenileme Sıklığı, diğer kanallarda üç ayda bir kabul edilir. Bir kreatifin farklı ölçüleri (kare, dikey) ayrı sayılmaz."
+   },
+   {
+    "id": "vp_cr_makers",
+    "label": "Kreatifleri Kim Üretir",
+    "en": "Creative Production Owners",
+    "type": "matrix",
+    "explanation": "Kreatif türü başına üreten (iç ekip, ajans, serbest çalışan ya da yapay zekâ destekli üretim + iç onay), bir adedin iç ekipte süresi ve teslim süresi. İç ekip ve yapay zekâ destekli üretim İçerik Planlama › İş Gücü kapasitesine sayılır; ajans ve serbest çalışan sayılmaz.",
+    "scenario": "Kanal başına kreatif ihtiyacı girildiyse.",
+    "example": "Video — Ajans — 10 gün · Tek görsel — İç ekip — 45 dk — 2 gün · Metin varyasyonu — Yapay zekâ destekli + iç onay — 10 dk — 1 gün.",
+    "rule": "Kreatif üretimi: {rows}.",
+    "agents": [
+     "poz:tasarim:19.08/yaratici-proje-ve-kaynak-yonetimi/yaratici-proje-yoneticisi",
+     "poz:tasarim:19.03/kampanya-ve-reklam-tasarimi/art-direktor"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "awareness"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "video",
+      "label": "Video"
+     },
+     {
+      "id": "image",
+      "label": "Tek görsel"
+     },
+     {
+      "id": "carousel",
+      "label": "Carousel"
+     },
+     {
+      "id": "copy",
+      "label": "Reklam metni varyasyonu"
+     }
+    ],
+    "rowHead": "Kreatif türü",
+    "cols": [
+     {
+      "id": "exec",
+      "label": "Kim üretir",
+      "type": "select",
+      "options": [
+       {
+        "value": "internal",
+        "label": "İç ekip"
+       },
+       {
+        "value": "agency",
+        "label": "Ajans"
+       },
+       {
+        "value": "freelancer",
+        "label": "Serbest çalışan"
+       },
+       {
+        "value": "ai",
+        "label": "Yapay zekâ destekli + iç onay"
+       }
+      ]
+     },
+     {
+      "id": "who",
+      "label": "Yürüten (rol)",
+      "type": "text",
+      "placeholder": "ör. Grafik tasarımcı"
+     },
+     {
+      "id": "min",
+      "label": "Bir adet (iç ekip)",
+      "type": "number",
+      "unit": "dk",
+      "min": 0,
+      "max": 6000,
+      "decimals": 0
+     },
+     {
+      "id": "days",
+      "label": "Teslim süresi",
+      "type": "number",
+      "unit": "gün",
+      "min": 0,
+      "max": 90,
+      "decimals": 0
+     }
+    ],
+    "mxNote": "Süre boşsa video 240, tek görsel 45, carousel 90, metin varyasyonu 10 dk kabul edilir. Rol Pazarlama › Roller'den seçilen rollerle eşleşir."
+   },
+   {
+    "id": "vp_cr_ai",
+    "label": "Yapay Zekâ Destekli Kreatif Kuralları",
+    "en": "AI-Assisted Creative Rules",
+    "type": "multiselect",
+    "explanation": "Yapay zekâ ile üretilen ya da değiştirilen reklam kreatiflerinin etiket, kontrol ve kayıt kuralları. Görsel üslup kuralları Kreatif Tasarım › Stok ve Yapay Zekâ Görselleri'ndedir.",
+    "scenario": "Kreatiflerden biri yapay zekâ destekli üretiliyorsa.",
+    "example": "Gerçekçi yapay zekâ görseli etiketlenir, gerçek kişiye benzeyen yüz üretilmez, yayın öncesi insan kontrolü.",
+    "rule": "Yapay zekâ destekli kreatiflerde: {labels}.",
+    "agents": [
+     "poz:tasarim:19.06/yaratici-teknoloji-ve-uretken-yapay-zeka/uretken-yapay-zeka-tasarim-uzmani",
+     "poz:hukuk:05.05/rekabet-hukuku-ekibi/rekabet-hukuku-musaviri"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "awareness"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "label",
+      "label": "Gerçekçi yapay zekâ görseli, karakteri ve sesi etiketlenir (önerilen)",
+      "explanation": "Platform etiketi ve reklam mevzuatı.",
+      "scenario": "Gerçekçi insan, mekân ya da ses üretiliyorsa.",
+      "example": "“Bu görsel yapay zekâ ile üretilmiştir.”",
+      "ruleDetail": "Yapay zekâ ile üretilmiş ya da değiştirilmiş gerçekçi görsel, video, karakter ve ses platformun yapay zekâ bilgisi işaretiyle ve gerekiyorsa reklamın kendisinde açıkça belirtilir; insandan ayırt edilemeyen dijital karakter kullanılan reklamda bu durum açık, anlaşılır ve ayırt edilebilir biçimde yazılır (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 18/8, 1.8.2026; uygulaması hukuk birimiyle teyit edilir)."
+     },
+     {
+      "value": "no_real_person",
+      "label": "Gerçek ya da tanınmış kişiye benzeyen yüz ve ses üretilmez (önerilen)",
+      "explanation": "Kişilik hakkı ve yanıltma riski.",
+      "scenario": "İnsan görseli üretiliyorsa.",
+      "example": "Ünlüye benzeyen model kullanılmaz.",
+      "ruleDetail": "Gerçek ya da tanınmış bir kişiye benzeyen yüz, ses ya da beden yapay zekâ ile üretilmez; çalışan ya da müşteri görüntüsü izinsiz yapay zekâ ile değiştirilmez."
+     },
+     {
+      "value": "no_fake_result",
+      "label": "Ürün, sonuç ve önce / sonra görseli yerine kullanılmaz (önerilen)",
+      "explanation": "Yanıltıcı reklam riski.",
+      "scenario": "Ürün ya da hizmet sonucu gösteriliyorsa.",
+      "example": "Ürün fotoğrafı gerçek çekim.",
+      "ruleDetail": "Yapay zekâ görseli gerçek ürünün, hizmet sonucunun, müşteri yorumunun ya da önce / sonra karşılaştırmasının yerine kullanılmaz; yalnız kavramsal sahne, arka plan ve varyasyon üretiminde kullanılır."
+     },
+     {
+      "value": "human_review",
+      "label": "Yayın öncesi insan kontrolü (önerilen)",
+      "explanation": "Hata, marka uyumu ve hak kontrolü.",
+      "scenario": "Her yapay zekâ destekli kreatifte.",
+      "example": "Tasarımcı ve marka sorumlusu onayı.",
+      "ruleDetail": "Yapay zekâ destekli her kreatif yayından önce bir kişi tarafından metin hatası, el / yüz bozulması, marka renkleri ve logo, iddia ve hak açısından kontrol edilir; kontrol eden kişi kreatif kaydına yazılır."
+     },
+     {
+      "value": "tool_terms",
+      "label": "Aracın ticari kullanım koşulu kontrol edilir",
+      "explanation": "Lisans ve çıktı hakkı.",
+      "scenario": "Yeni bir yapay zekâ aracı kullanılacaksa.",
+      "example": "Ücretli plan, ticari kullanım izni.",
+      "ruleDetail": "Kullanılan yapay zekâ aracının ticari kullanım koşulu ve üretilen çıktının hakları kullanım öncesinde kontrol edilir; araç ve plan Süreli Kreatif Hakları'na kaydedilir."
+     },
+     {
+      "value": "prompt_log",
+      "label": "Prompt, araç ve tarih kaydı tutulur",
+      "explanation": "Tekrar üretim ve ispat.",
+      "scenario": "Yapay zekâ ile düzenli üretim yapılıyorsa.",
+      "example": "Kreatif kaydında araç, sürüm, prompt.",
+      "ruleDetail": "Her yapay zekâ destekli kreatif için araç, model sürümü, kullanılan prompt ve üretim tarihi kreatif arşivinde saklanır."
+     },
+     {
+      "value": "no_personal_data",
+      "label": "Prompta kişisel veri ve gizli bilgi yazılmaz",
+      "explanation": "KVKK ve ticari sır.",
+      "scenario": "Müşteri ya da çalışan bilgisiyle üretim yapılıyorsa.",
+      "example": "Müşteri adı yerine “müşteri”.",
+      "ruleDetail": "Yapay zekâ aracına müşteri, çalışan ya da başvuran kişiye ait kişisel veri, fotoğraf ve ticari sır yüklenmez; gerekiyorsa veriler anonimleştirilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "mk_visual_source",
+      "map": {
+       "ai": [
+        "label",
+        "no_real_person",
+        "no_fake_result",
+        "human_review",
+        "tool_terms"
+       ]
+      }
+     },
+     {
+      "field": "kt_stock_ai",
+      "map": {
+       "ai_label": [
+        "label"
+       ],
+       "ai_people": [
+        "no_real_person"
+       ],
+       "ai_not_real": [
+        "no_fake_result"
+       ],
+       "ai_library": [
+        "prompt_log"
+       ]
+      }
+     },
+     {
+      "field": "mk_video_ai",
+      "map": {
+       "broll": [
+        "label",
+        "human_review"
+       ],
+       "full": [
+        "label",
+        "no_real_person",
+        "human_review",
+        "prompt_log"
+       ]
+      }
+     }
+    ],
+    "recNote": "Kreatif Tasarım ve Brief & Görsel Üretimi kararlarından"
+   },
+   {
+    "id": "vp_cr_due",
+    "label": "Kampanya Kreatifi Teslim Süresi",
+    "en": "Campaign Creative Deadline",
+    "type": "number",
+    "explanation": "Kampanya Takvimi'ndeki her kampanyanın kreatiflerinin başlangıçtan en geç kaç gün önce onaylanıp reklam hesabına yüklenmiş olacağı. Üretim, kampanyanın hazırlık başlangıcında (Standart Hazırlık Süresi ya da satırdaki süre) başlar; arada kalan süre üretim penceresidir.",
+    "scenario": "Kampanya takvimi ve reklam kanalı varsa.",
+    "example": "7 gün: 1 Kasım'da başlayan kampanyanın kreatifleri 25 Ekim'de hazır; 21 günlük hazırlıkla üretim 11–25 Ekim.",
+    "rule": "Kampanya kreatifleri başlangıçtan en geç {value} önce onaylanmış ve yüklenmiş olur.",
+    "agents": [
+     "poz:tasarim:19.08/yaratici-proje-ve-kaynak-yonetimi/yaratici-proje-yoneticisi",
+     "poz:pazarlama:campaign_event_marketing/entegre-kampanya-yoneticisi/kampanya-takvimi-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "awareness"
+      ]
+     }
+    ],
+    "unit": "gün",
+    "min": 0,
+    "max": 60,
+    "default": 7
+   },
+   {
+    "id": "vp_cr_rules",
+    "label": "Kreatif Üretim Kuralları",
+    "en": "Creative Production Rules",
+    "type": "multiselect",
+    "explanation": "Kreatiflerin hangi düzenle üretileceği, test edileceği ve onaylanacağı. Görsel kurallar Kreatif Tasarım menüsündedir; burada yalnız üretim takvimi ve süreç kuralları seçilir.",
+    "scenario": "Plana reklam kanalı alındıysa.",
+    "example": "Ayda bir toplu üretim günü, her yenilemede en az iki yeni varyasyon, bir dönem yedek kreatif.",
+    "rule": "Kreatif üretiminde: {labels}.",
+    "agents": [
+     "poz:tasarim:19.08/yaratici-proje-ve-kaynak-yonetimi/yaratici-proje-yoneticisi",
+     "poz:tasarim:19.03/kampanya-ve-reklam-tasarimi/art-direktor",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/ucretli-sosyal-medya-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "awareness"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "batch",
+      "label": "Toplu üretim günleri (önerilen)",
+      "explanation": "Çekim ve tasarım tek seferde.",
+      "scenario": "Kreatif ihtiyacı düzenliyse.",
+      "example": "Her ayın ilk haftası çekim ve tasarım günü.",
+      "ruleDetail": "Kreatifler yenileme takvimine göre toplu üretilir: bir sonraki yenilemenin bütün kanalları için çekim, tasarım ve metin aynı üretim gününde hazırlanır; tek tek, son dakika üretim yapılmaz."
+     },
+     {
+      "value": "brief",
+      "label": "Her üretim brief ile başlar (önerilen)",
+      "explanation": "Amaç, kitle, mesaj, ölçü.",
+      "scenario": "Her kreatif işinde.",
+      "example": "Brief numarası kreatif adında.",
+      "ruleDetail": "Her kreatif üretimi Brief & Görsel Üretimi'ndeki biçimde bir brief ile başlar: kampanya, kanal, amaç, kitle, ana mesaj, teklif, ölçüler ve teslim tarihi."
+     },
+     {
+      "value": "variants",
+      "label": "Her yenilemede en az iki yeni varyasyon test edilir",
+      "explanation": "Tek kreatife bağlı kalmamak.",
+      "scenario": "Yeterli bütçe ve dönüşüm varsa.",
+      "example": "Yeni açı + yeni görsel.",
+      "ruleDetail": "Her yenilemede eski kreatiflerin yanına en az iki yeni varyasyon (farklı açı, ilk kare ya da teklif) eklenir; sonuç kampanya / öğe grubu düzeyinde değerlendirilir."
+     },
+     {
+      "value": "iterate_winner",
+      "label": "Kazanan kreatifin varyasyonları üretilir",
+      "explanation": "Çalışan açıyı büyütmek.",
+      "scenario": "Belirgin kazanan kreatif varsa.",
+      "example": "Kazanan videonun 3 farklı ilk karesi.",
+      "ruleDetail": "Önceki dönemde en iyi sonuç veren kreatifin açısı korunarak yeni görsel, ilk kare, metin ve ölçü varyasyonları üretilir."
+     },
+     {
+      "value": "fatigue",
+      "label": "Yorgunlukta erken yenileme",
+      "explanation": "Takvimi beklemeden.",
+      "scenario": "Sıklık yüksek, tıklama oranı düşüyorsa.",
+      "example": "Sıklık 4'ü geçti, TO %30 düştü.",
+      "ruleDetail": "Bir kreatifte sıklık artar ve tıklama ya da dönüşüm oranı belirgin düşerse yenileme takvimi beklenmeden yedek kreatif devreye alınır; değişiklik plan kaydına yazılır."
+     },
+     {
+      "value": "buffer",
+      "label": "Bir dönem yedek kreatif stoku",
+      "explanation": "Hazır bekleyen set.",
+      "scenario": "Sık yenilenen kanallarda.",
+      "example": "Meta için onaylanmış bir set hazırda.",
+      "ruleDetail": "Her kanal için bir yenileme dönemine yetecek onaylı yedek kreatif hazır tutulur; reddedilen ya da hızla yorulan kreatif bununla değiştirilir."
+     },
+     {
+      "value": "batch_upload",
+      "label": "Yeni kreatifler toplu yüklenir",
+      "explanation": "Öğrenme aşamasını sık bozmamak.",
+      "scenario": "Otomatik teklif kullanılıyorsa.",
+      "example": "Yenileme günü tek seferde.",
+      "ruleDetail": "Yeni kreatifler reklam hesabına yenileme gününde toplu eklenir; reklam setlerinde gün aşırı küçük değişiklik yapılmaz (önemli düzenlemeler öğrenme aşamasını yeniden başlatabilir)."
+     },
+     {
+      "value": "all_sizes",
+      "label": "Her kreatif kanalın bütün ölçülerinde teslim edilir",
+      "explanation": "Kare, dikey, yatay.",
+      "scenario": "Birden çok yerleşim kullanılıyorsa.",
+      "example": "1:1, 4:5, 9:16.",
+      "ruleDetail": "Her kreatif kullanılacağı yerleşimlerin bütün ölçülerinde (Kreatif Tasarım › Platform Güvenli Alanları ve Tasarım Teslim Standardı) aynı mesajla teslim edilir."
+     },
+     {
+      "value": "approval",
+      "label": "Kreatif onay akışına göre onaylanır",
+      "explanation": "Kreatif Tasarım › Kreatif Onay Akışı.",
+      "scenario": "Her kreatifte.",
+      "example": "Tasarımcı + marka sorumlusu.",
+      "ruleDetail": "Kreatifler yayından önce Kreatif Tasarım › Kreatif Onay Akışı'ndaki kişilerce onaylanır; iddia, indirim ya da karşılaştırma içeren kreatifte hukuk onayı da alınır."
+     }
+    ]
+   },
+   {
+    "id": "vp_cr_archive",
+    "label": "Kreatif Arşivi ve Hak Takibi",
+    "en": "Creative Archive & Rights Tracking",
+    "type": "multiselect",
+    "explanation": "Yayımlanan kreatiflerin nasıl arşivleneceği ve süreli hakların (stok lisansı, müzik, kişi izni, içerik üreticisi kullanım hakkı) nasıl izleneceği.",
+    "scenario": "Plana reklam kanalı alındıysa.",
+    "example": "Her kreatif kimlikle arşivlenir; lisans ve izin bitişleri tabloda; süresi dolan kreatif bütün kanallardan kaldırılır.",
+    "rule": "Kreatif arşivi ve haklar: {labels}.",
+    "agents": [
+     "poz:tasarim:19.08/yaratici-varlik-telif-ve-arsiv-yonetimi/dijital-arsiv-uzmani",
+     "poz:tasarim:19.08/yaratici-varlik-telif-ve-arsiv-yonetimi/telif-ve-lisans-koordinatoru",
+     "poz:hukuk:05.07/fikri-mulkiyet-haklari-ekibi/telif-haklari-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "awareness"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "archive",
+      "label": "Yayımlanan her kreatif arşivlenir (önerilen)",
+      "explanation": "Kanal, tarih, sonuç.",
+      "scenario": "Her planda.",
+      "example": "Kreatif kimliği, kanal, yayın aralığı, sonuç özeti.",
+      "ruleDetail": "Yayımlanan her kreatif kaynak dosyası, dışa aktarılmış ölçüleri, kanalı, yayın aralığı ve sonuç özetiyle merkezi arşive konur; kazanan ve kaybeden kreatifler etiketlenir."
+     },
+     {
+      "value": "creative_id",
+      "label": "Kreatif kimliği reklam adında (önerilen)",
+      "explanation": "Arşivle reklam hesabını eşleştirmek.",
+      "scenario": "Birden çok kanal varsa.",
+      "example": "KR-2027-014-meta-9x16.",
+      "ruleDetail": "Her kreatife tekil bir kimlik verilir (Tasarım Teslim Standardı › Teslim Dosyası Adlandırma); aynı kimlik reklam hesabındaki reklam adında ve arşivde kullanılır."
+     },
+     {
+      "value": "license_log",
+      "label": "Lisans kaydı: kaynak, lisans türü, bitiş (önerilen)",
+      "explanation": "Stok, müzik, yazı tipi.",
+      "scenario": "Stok görsel, müzik ya da ücretli yazı tipi kullanılıyorsa.",
+      "example": "Stok sitesi, standart lisans, süresiz.",
+      "ruleDetail": "Her lisanslı varlık için kaynak, lisans türü, lisans belgesi, kullanım kapsamı ve bitiş tarihi Süreli Kreatif Hakları'na yazılır; kapsamı dışındaki kullanım (ör. basılı, açık hava) yapılmaz."
+     },
+     {
+      "value": "release_log",
+      "label": "Kişi izinleri belge ve süreyle kaydedilir (önerilen)",
+      "explanation": "Model, çalışan, müşteri.",
+      "scenario": "Tanınabilir kişi görüntüsü varsa.",
+      "example": "Yazılı izin, 2 yıl, yalnız dijital.",
+      "ruleDetail": "Tanınabilir kişi görüntüsü kullanılan her kreatif için yazılı kullanım izni, kapsamı ve süresi kaydedilir; ayrılan çalışanın ve izni geri alınan kişinin görüntüsü yeni kreatifte kullanılmaz."
+     },
+     {
+      "value": "creator_rights",
+      "label": "İçerik üreticisi kullanım hakkı süresi izlenir",
+      "explanation": "Influencer içeriğinin reklamda kullanımı.",
+      "scenario": "İçerik üreticisi iş birliği varsa.",
+      "example": "Reklamda kullanım hakkı 6 ay.",
+      "ruleDetail": "İçerik üreticisinin içeriğinin reklamda kullanım hakkı, süresi ve kanalları sözleşmeyle belirlenir ve kaydedilir; süre bitince içerik reklamlardan kaldırılır."
+     },
+     {
+      "value": "expiry_alert",
+      "label": "Süre bitmeden uyarı",
+      "explanation": "Son gün beklenmez.",
+      "scenario": "Süreli hak varsa.",
+      "example": "Bitişten 30 gün önce uyarı.",
+      "ruleDetail": "Süreli hakların bitişinden belirlenen gün kadar önce sorumluya uyarı verilir; uzatılmayacaksa yerine kullanılacak kreatif üretim takvimine alınır."
+     },
+     {
+      "value": "retire",
+      "label": "Süresi dolan kreatif bütün kanallardan kaldırılır (önerilen)",
+      "explanation": "Reklam, web, sosyal medya.",
+      "scenario": "Süreli hak varsa.",
+      "example": "Bitiş günü reklamlar durdurulur.",
+      "ruleDetail": "Hakkı biten kreatif reklam hesaplarından, web sitesinden, e-posta şablonlarından ve sabitlenmiş sosyal medya gönderilerinden kaldırılır; arşivde “kullanılamaz” olarak işaretlenir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "kt_template_rules",
+      "map": {
+       "archive": [
+        "archive",
+        "creative_id"
+       ]
+      }
+     },
+     {
+      "field": "kt_stock_ai",
+      "map": {
+       "license": [
+        "license_log",
+        "retire"
+       ]
+      }
+     },
+     {
+      "field": "kt_people",
+      "map": {
+       "release": [
+        "release_log",
+        "retire"
+       ],
+       "employees": [
+        "release_log"
+       ]
+      }
+     }
+    ],
+    "recNote": "Kreatif Tasarım kararlarından"
+   },
+   {
+    "id": "vp_cr_alert",
+    "label": "Hak Bitişi Uyarı Süresi",
+    "en": "Rights Expiry Alert",
+    "type": "number",
+    "explanation": "Süreli bir hakkın (lisans, kişi izni, içerik üreticisi kullanım hakkı) bitişinden kaç gün önce uyarı verileceği. Cortex süresi yaklaşan ve dolan hakları uyarı listesinde gösterir.",
+    "scenario": "Süre bitmeden uyarı seçildiyse.",
+    "example": "30 gün.",
+    "rule": "Süreli kreatif haklarının bitişinden {value} önce uyarı verilir.",
+    "agents": [
+     "poz:tasarim:19.08/yaratici-varlik-telif-ve-arsiv-yonetimi/telif-ve-lisans-koordinatoru"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "awareness"
+      ]
+     },
+     {
+      "field": "vp_cr_archive",
+      "in": [
+       "expiry_alert"
+      ]
+     }
+    ],
+    "unit": "gün",
+    "min": 0,
+    "max": 180,
+    "default": 30
+   },
+   {
+    "id": "vp_cr_rights",
+    "label": "Süreli Kreatif Hakları",
+    "en": "Time-Limited Creative Rights",
+    "type": "records",
+    "explanation": "Kullanım süresi ya da kapsamı sınırlı varlıklar: stok görsel ve video, müzik, kişi izinleri, içerik üreticisi kullanım hakları, yapay zekâ aracı ve yazı tipi lisansları. Bitiş tarihi geçen ya da yaklaşan kayıtlar uyarı listesinde çıkar.",
+    "scenario": "Lisanslı ya da izinli varlık kullanılıyorsa.",
+    "example": "Bahar videosu müziği — Müzik — Meta, YouTube — 1.3.2027–28.2.2028 — lisans no · Müşteri röportajı — Kişi izni — 2 yıl.",
+    "rule": "Süreli kreatif hakları: {rows}.",
+    "agents": [
+     "poz:tasarim:19.08/yaratici-varlik-telif-ve-arsiv-yonetimi/telif-ve-lisans-koordinatoru",
+     "poz:tasarim:19.08/yaratici-varlik-telif-ve-arsiv-yonetimi/dijital-arsiv-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "google_ads",
+       "meta_ads",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "awareness"
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "id": "name",
+      "label": "Kreatif / varlık",
+      "type": "text",
+      "placeholder": "ör. Bahar videosu müziği"
+     },
+     {
+      "id": "kind",
+      "label": "Tür",
+      "type": "select",
+      "options": [
+       {
+        "value": "stock",
+        "label": "Stok görsel / video"
+       },
+       {
+        "value": "music",
+        "label": "Müzik / ses"
+       },
+       {
+        "value": "person",
+        "label": "Kişi izni (model, çalışan, müşteri)"
+       },
+       {
+        "value": "creator",
+        "label": "İçerik üreticisi / influencer kullanım hakkı"
+       },
+       {
+        "value": "ai_tool",
+        "label": "Yapay zekâ aracı lisansı"
+       },
+       {
+        "value": "font",
+        "label": "Yazı tipi lisansı"
+       },
+       {
+        "value": "other",
+        "label": "Diğer"
+       }
+      ]
+     },
+     {
+      "id": "channels",
+      "label": "Kullanıldığı yer",
+      "type": "multiselect",
+      "options": [
+       {
+        "value": "google_ads",
+        "label": "Google Ads"
+       },
+       {
+        "value": "meta_ads",
+        "label": "Meta Ads"
+       },
+       {
+        "value": "linkedin_ads",
+        "label": "LinkedIn Ads"
+       },
+       {
+        "value": "tiktok_ads",
+        "label": "TikTok Ads"
+       },
+       {
+        "value": "microsoft_ads",
+        "label": "Microsoft Ads (Bing)"
+       },
+       {
+        "value": "marketplace_ads",
+        "label": "Pazar yeri ve ilan portalı reklamları"
+       },
+       {
+        "value": "other_ads",
+        "label": "Diğer reklam kanalları (X, Pinterest, programatik)"
+       },
+       {
+        "value": "awareness",
+        "label": "Marka bilinirliği"
+       },
+       {
+        "value": "social",
+        "label": "Organik sosyal medya"
+       },
+       {
+        "value": "web",
+        "label": "Web sitesi"
+       },
+       {
+        "value": "print",
+        "label": "Basılı / açık hava"
+       }
+      ]
+     },
+     {
+      "id": "start",
+      "label": "Başlangıç",
+      "type": "date"
+     },
+     {
+      "id": "end",
+      "label": "Bitiş",
+      "type": "date"
+     },
+     {
+      "id": "doc",
+      "label": "Belge / lisans no",
+      "type": "text",
+      "placeholder": "ör. Lisans no, sözleşme tarihi"
+     },
+     {
+      "id": "status",
+      "label": "Durum",
+      "type": "select",
+      "options": [
+       {
+        "value": "active",
+        "label": "Kullanımda"
+       },
+       {
+        "value": "paused",
+        "label": "Durduruldu"
+       },
+       {
+        "value": "retired",
+        "label": "Arşivde"
+       }
+      ]
+     },
+     {
+      "id": "note",
+      "label": "Not",
+      "type": "text",
+      "placeholder": "ör. Yalnız dijital, basılı kullanım yok"
+     }
+    ],
+    "layout": "cards",
+    "summaryCols": [
+     "kind",
+     "end",
+     "status"
+    ],
+    "addLabel": "Hak ekle"
    }
   ]
  }

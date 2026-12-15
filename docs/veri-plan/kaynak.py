@@ -3100,6 +3100,170 @@ I18N_SECTION = {'id': 'vp_i18n', 'name': 'Çok Dilli ve Uluslararası Plan', 'en
 _k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_geo_budget'][0]
 SECTIONS.insert(_k + 1, I18N_SECTION)
 
+# ---------- 2026-12-15: kreatif üretim planı (kullanıcı isteği; 12. menü oturumundan devir) ----------
+# Yıllık plan içerik sayısını sayıyordu, reklam kreatiflerinin üretimini planlamıyordu. Bu bölüm kanal başına kreatif ihtiyacını
+# yenileme sıklığıyla (Meta Kreatif Yenileme Sıklığı, Google Reklam Metni Yenileme Sıklığı) çarpar, üreticiyi, yapay zekâ kurallarını,
+# kampanya öncesi teslim tarihini ve süreli hakları (lisans, kişi izni, içerik üreticisi) bağlar. Kaynaklar daha önce doğrulanmış olanlardır
+# (Kreatif Tasarım 2026-12-03, bu dosya 2026-12-14 / 15); Meta önemli düzenleme sayfasının gövdesi 2026-12-15'te okunamadı, ondan yeni iddia yazılmadı.
+SRC_METAAI = R('Meta — Yapay zekâ ile üretilmiş içerik etiketleme yaklaşımı', 'https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/',
+               'Facebook, Instagram ve Threads\'te yapay zekâ ile üretilmiş ya da değiştirilmiş gerçekçi görsel ve videoların etiketlenmesi.')
+SRC_FSEK = R('5846 sayılı Fikir ve Sanat Eserleri Kanunu', 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5846&MevzuatTur=1&MevzuatTertip=5',
+             'Fotoğraf, illüstrasyon, müzik ve videonun kullanım hakları; lisanssız eser kullanılmaz.')
+ARTD = 'poz:tasarim:19.03/kampanya-ve-reklam-tasarimi/art-direktor'
+ADDES = 'poz:tasarim:19.03/kampanya-ve-reklam-tasarimi/reklam-tasarimcisi'
+CRPM = 'poz:tasarim:19.08/yaratici-proje-ve-kaynak-yonetimi/yaratici-proje-yoneticisi'
+GENAI = 'poz:tasarim:19.06/yaratici-teknoloji-ve-uretken-yapay-zeka/uretken-yapay-zeka-tasarim-uzmani'
+LICN = 'poz:tasarim:19.08/yaratici-varlik-telif-ve-arsiv-yonetimi/telif-ve-lisans-koordinatoru'
+ARCHV = 'poz:tasarim:19.08/yaratici-varlik-telif-ve-arsiv-yonetimi/dijital-arsiv-uzmani'
+COPYR = 'poz:hukuk:05.07/fikri-mulkiyet-haklari-ekibi/telif-haklari-uzmani'
+CR_CH = ['google_ads', 'meta_ads', 'linkedin_ads', 'tiktok_ads', 'microsoft_ads', 'marketplace_ads', 'other_ads', 'awareness']
+CR_GATE = [{'field': 'vp_channels', 'in': CR_CH}]
+_ch = _F(F_SCOPE, 'vp_channels')
+CR_ROWS = [{'id': o['value'], 'label': o['label'].replace(' (önerilen)', '')} for o in _ch['options'] if o['value'] in CR_CH]
+CR_REFRESH = [{'value': 'channel', 'label': 'Kanal kararına göre (Meta / Google)'}, {'value': '2w', 'label': '2 haftada bir'}, {'value': '4w', 'label': '4 haftada bir'},
+              {'value': '8w', 'label': '8 haftada bir'}, {'value': 'quarterly', 'label': 'Üç ayda bir'}, {'value': 'none', 'label': 'Yenilenmez (yalnız ilk set)'}]
+CR_EXEC = [{'value': 'internal', 'label': 'İç ekip'}, {'value': 'agency', 'label': 'Ajans'}, {'value': 'freelancer', 'label': 'Serbest çalışan'},
+           {'value': 'ai', 'label': 'Yapay zekâ destekli + iç onay'}]
+CR_KIND = [{'value': 'stock', 'label': 'Stok görsel / video'}, {'value': 'music', 'label': 'Müzik / ses'}, {'value': 'person', 'label': 'Kişi izni (model, çalışan, müşteri)'},
+           {'value': 'creator', 'label': 'İçerik üreticisi / influencer kullanım hakkı'}, {'value': 'ai_tool', 'label': 'Yapay zekâ aracı lisansı'},
+           {'value': 'font', 'label': 'Yazı tipi lisansı'}, {'value': 'other', 'label': 'Diğer'}]
+CR_RCH = [{'value': v['id'], 'label': v['label']} for v in CR_ROWS] + [{'value': 'social', 'label': 'Organik sosyal medya'}, {'value': 'web', 'label': 'Web sitesi'}, {'value': 'print', 'label': 'Basılı / açık hava'}]
+CR_RST = [{'value': 'active', 'label': 'Kullanımda'}, {'value': 'paused', 'label': 'Durduruldu'}, {'value': 'retired', 'label': 'Arşivde'}]
+F_CREATIVE = [
+ M('vp_cr_need', 'Kanal Başına Kreatif İhtiyacı', 'Creative Need per Channel', 'matrix',
+   'Her reklam kanalında aynı anda yayında olacak reklam seti / grubu sayısı, set başına video, tek görsel, carousel ve metin varyasyonu sayısı ve yenileme sıklığı. Cortex bunları plan dönemiyle çarpıp yıllık kreatif ihtiyacını ve iş yükünü hesaplar. Satırlar Plana Girecek Kanallar\'dan gelir.',
+   'Plana reklam kanalı ya da marka bilinirliği alındıysa.', 'Meta Ads — 3 reklam seti — set başına 1 video, 2 görsel, 1 carousel, 3 metin — kanal kararına göre (4 haftada bir) → yılda ~156 görsel / video.',
+   'Kanal başına kreatif ihtiyacı: {rows}.', [ARTD, PAID, SEM],
+   rows=CR_ROWS, rowsFrom='vp_channels', rowHead='Kanal',
+   cols=[{'id': 'sets', 'label': 'Eş zamanlı reklam seti / grubu', 'type': 'number', 'min': 0, 'max': 200, 'decimals': 0},
+         {'id': 'video', 'label': 'Video / set', 'type': 'number', 'min': 0, 'max': 50, 'decimals': 0},
+         {'id': 'image', 'label': 'Tek görsel / set', 'type': 'number', 'min': 0, 'max': 50, 'decimals': 0},
+         {'id': 'carousel', 'label': 'Carousel / set', 'type': 'number', 'min': 0, 'max': 50, 'decimals': 0},
+         {'id': 'copy', 'label': 'Metin varyasyonu / set', 'type': 'number', 'min': 0, 'max': 50, 'decimals': 0},
+         {'id': 'refresh', 'label': 'Yenileme', 'type': 'select', 'options': CR_REFRESH}],
+   mxNote='Boş yenileme: Meta\'da Kreatif Yenileme Sıklığı, Google\'da Reklam Metni Yenileme Sıklığı, diğer kanallarda üç ayda bir kabul edilir. Bir kreatifin farklı ölçüleri (kare, dikey) ayrı sayılmaz.',
+   gate=CR_GATE),
+ M('vp_cr_makers', 'Kreatifleri Kim Üretir', 'Creative Production Owners', 'matrix',
+   'Kreatif türü başına üreten (iç ekip, ajans, serbest çalışan ya da yapay zekâ destekli üretim + iç onay), bir adedin iç ekipte süresi ve teslim süresi. İç ekip ve yapay zekâ destekli üretim İçerik Planlama › İş Gücü kapasitesine sayılır; ajans ve serbest çalışan sayılmaz.',
+   'Kanal başına kreatif ihtiyacı girildiyse.', 'Video — Ajans — 10 gün · Tek görsel — İç ekip — 45 dk — 2 gün · Metin varyasyonu — Yapay zekâ destekli + iç onay — 10 dk — 1 gün.',
+   'Kreatif üretimi: {rows}.', [CRPM, ARTD],
+   rows=[{'id': 'video', 'label': 'Video'}, {'id': 'image', 'label': 'Tek görsel'}, {'id': 'carousel', 'label': 'Carousel'}, {'id': 'copy', 'label': 'Reklam metni varyasyonu'}],
+   rowHead='Kreatif türü',
+   cols=[{'id': 'exec', 'label': 'Kim üretir', 'type': 'select', 'options': CR_EXEC},
+         {'id': 'who', 'label': 'Yürüten (rol)', 'type': 'text', 'placeholder': 'ör. Grafik tasarımcı'},
+         {'id': 'min', 'label': 'Bir adet (iç ekip)', 'type': 'number', 'unit': 'dk', 'min': 0, 'max': 6000, 'decimals': 0},
+         {'id': 'days', 'label': 'Teslim süresi', 'type': 'number', 'unit': 'gün', 'min': 0, 'max': 90, 'decimals': 0}],
+   mxNote='Süre boşsa video 240, tek görsel 45, carousel 90, metin varyasyonu 10 dk kabul edilir. Rol Pazarlama › Roller\'den seçilen rollerle eşleşir.',
+   gate=CR_GATE),
+ M('vp_cr_ai', 'Yapay Zekâ Destekli Kreatif Kuralları', 'AI-Assisted Creative Rules', 'multiselect',
+   'Yapay zekâ ile üretilen ya da değiştirilen reklam kreatiflerinin etiket, kontrol ve kayıt kuralları. Görsel üslup kuralları Kreatif Tasarım › Stok ve Yapay Zekâ Görselleri\'ndedir.',
+   'Kreatiflerden biri yapay zekâ destekli üretiliyorsa.', 'Gerçekçi yapay zekâ görseli etiketlenir, gerçek kişiye benzeyen yüz üretilmez, yayın öncesi insan kontrolü.',
+   'Yapay zekâ destekli kreatiflerde: {labels}.', [GENAI, LAW],
+   [O('label', 'Gerçekçi yapay zekâ görseli, karakteri ve sesi etiketlenir (önerilen)', 'Platform etiketi ve reklam mevzuatı.', 'Gerçekçi insan, mekân ya da ses üretiliyorsa.', '“Bu görsel yapay zekâ ile üretilmiştir.”',
+      'Yapay zekâ ile üretilmiş ya da değiştirilmiş gerçekçi görsel, video, karakter ve ses platformun yapay zekâ bilgisi işaretiyle ve gerekiyorsa reklamın kendisinde açıkça belirtilir; insandan ayırt edilemeyen dijital karakter kullanılan reklamda bu durum açık, anlaşılır ve ayırt edilebilir biçimde yazılır (Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği m. 18/8, 1.8.2026; uygulaması hukuk birimiyle teyit edilir).'),
+    O('no_real_person', 'Gerçek ya da tanınmış kişiye benzeyen yüz ve ses üretilmez (önerilen)', 'Kişilik hakkı ve yanıltma riski.', 'İnsan görseli üretiliyorsa.', 'Ünlüye benzeyen model kullanılmaz.',
+      'Gerçek ya da tanınmış bir kişiye benzeyen yüz, ses ya da beden yapay zekâ ile üretilmez; çalışan ya da müşteri görüntüsü izinsiz yapay zekâ ile değiştirilmez.'),
+    O('no_fake_result', 'Ürün, sonuç ve önce / sonra görseli yerine kullanılmaz (önerilen)', 'Yanıltıcı reklam riski.', 'Ürün ya da hizmet sonucu gösteriliyorsa.', 'Ürün fotoğrafı gerçek çekim.',
+      'Yapay zekâ görseli gerçek ürünün, hizmet sonucunun, müşteri yorumunun ya da önce / sonra karşılaştırmasının yerine kullanılmaz; yalnız kavramsal sahne, arka plan ve varyasyon üretiminde kullanılır.'),
+    O('human_review', 'Yayın öncesi insan kontrolü (önerilen)', 'Hata, marka uyumu ve hak kontrolü.', 'Her yapay zekâ destekli kreatifte.', 'Tasarımcı ve marka sorumlusu onayı.',
+      'Yapay zekâ destekli her kreatif yayından önce bir kişi tarafından metin hatası, el / yüz bozulması, marka renkleri ve logo, iddia ve hak açısından kontrol edilir; kontrol eden kişi kreatif kaydına yazılır.'),
+    O('tool_terms', 'Aracın ticari kullanım koşulu kontrol edilir', 'Lisans ve çıktı hakkı.', 'Yeni bir yapay zekâ aracı kullanılacaksa.', 'Ücretli plan, ticari kullanım izni.',
+      'Kullanılan yapay zekâ aracının ticari kullanım koşulu ve üretilen çıktının hakları kullanım öncesinde kontrol edilir; araç ve plan Süreli Kreatif Hakları\'na kaydedilir.'),
+    O('prompt_log', 'Prompt, araç ve tarih kaydı tutulur', 'Tekrar üretim ve ispat.', 'Yapay zekâ ile düzenli üretim yapılıyorsa.', 'Kreatif kaydında araç, sürüm, prompt.',
+      'Her yapay zekâ destekli kreatif için araç, model sürümü, kullanılan prompt ve üretim tarihi kreatif arşivinde saklanır.'),
+    O('no_personal_data', 'Prompta kişisel veri ve gizli bilgi yazılmaz', 'KVKK ve ticari sır.', 'Müşteri ya da çalışan bilgisiyle üretim yapılıyorsa.', 'Müşteri adı yerine “müşteri”.',
+      'Yapay zekâ aracına müşteri, çalışan ya da başvuran kişiye ait kişisel veri, fotoğraf ve ticari sır yüklenmez; gerekiyorsa veriler anonimleştirilir.')],
+   gate=CR_GATE,
+   recommend=[{'field': 'mk_visual_source', 'map': {'ai': ['label', 'no_real_person', 'no_fake_result', 'human_review', 'tool_terms']}},
+              {'field': 'kt_stock_ai', 'map': {'ai_label': ['label'], 'ai_people': ['no_real_person'], 'ai_not_real': ['no_fake_result'], 'ai_library': ['prompt_log']}},
+              {'field': 'mk_video_ai', 'map': {'broll': ['label', 'human_review'], 'full': ['label', 'no_real_person', 'human_review', 'prompt_log']}}],
+   recNote='Kreatif Tasarım ve Brief & Görsel Üretimi kararlarından'),
+ M('vp_cr_due', 'Kampanya Kreatifi Teslim Süresi', 'Campaign Creative Deadline', 'number',
+   'Kampanya Takvimi\'ndeki her kampanyanın kreatiflerinin başlangıçtan en geç kaç gün önce onaylanıp reklam hesabına yüklenmiş olacağı. Üretim, kampanyanın hazırlık başlangıcında (Standart Hazırlık Süresi ya da satırdaki süre) başlar; arada kalan süre üretim penceresidir.',
+   'Kampanya takvimi ve reklam kanalı varsa.', '7 gün: 1 Kasım\'da başlayan kampanyanın kreatifleri 25 Ekim\'de hazır; 21 günlük hazırlıkla üretim 11–25 Ekim.',
+   'Kampanya kreatifleri başlangıçtan en geç {value} önce onaylanmış ve yüklenmiş olur.', [CRPM, CAL],
+   unit='gün', min=0, max=60, default=7, gate=CR_GATE),
+ M('vp_cr_rules', 'Kreatif Üretim Kuralları', 'Creative Production Rules', 'multiselect',
+   'Kreatiflerin hangi düzenle üretileceği, test edileceği ve onaylanacağı. Görsel kurallar Kreatif Tasarım menüsündedir; burada yalnız üretim takvimi ve süreç kuralları seçilir.',
+   'Plana reklam kanalı alındıysa.', 'Ayda bir toplu üretim günü, her yenilemede en az iki yeni varyasyon, bir dönem yedek kreatif.',
+   'Kreatif üretiminde: {labels}.', [CRPM, ARTD, PAID],
+   [O('batch', 'Toplu üretim günleri (önerilen)', 'Çekim ve tasarım tek seferde.', 'Kreatif ihtiyacı düzenliyse.', 'Her ayın ilk haftası çekim ve tasarım günü.',
+      'Kreatifler yenileme takvimine göre toplu üretilir: bir sonraki yenilemenin bütün kanalları için çekim, tasarım ve metin aynı üretim gününde hazırlanır; tek tek, son dakika üretim yapılmaz.'),
+    O('brief', 'Her üretim brief ile başlar (önerilen)', 'Amaç, kitle, mesaj, ölçü.', 'Her kreatif işinde.', 'Brief numarası kreatif adında.',
+      'Her kreatif üretimi Brief & Görsel Üretimi\'ndeki biçimde bir brief ile başlar: kampanya, kanal, amaç, kitle, ana mesaj, teklif, ölçüler ve teslim tarihi.'),
+    O('variants', 'Her yenilemede en az iki yeni varyasyon test edilir', 'Tek kreatife bağlı kalmamak.', 'Yeterli bütçe ve dönüşüm varsa.', 'Yeni açı + yeni görsel.',
+      'Her yenilemede eski kreatiflerin yanına en az iki yeni varyasyon (farklı açı, ilk kare ya da teklif) eklenir; sonuç kampanya / öğe grubu düzeyinde değerlendirilir.'),
+    O('iterate_winner', 'Kazanan kreatifin varyasyonları üretilir', 'Çalışan açıyı büyütmek.', 'Belirgin kazanan kreatif varsa.', 'Kazanan videonun 3 farklı ilk karesi.',
+      'Önceki dönemde en iyi sonuç veren kreatifin açısı korunarak yeni görsel, ilk kare, metin ve ölçü varyasyonları üretilir.'),
+    O('fatigue', 'Yorgunlukta erken yenileme', 'Takvimi beklemeden.', 'Sıklık yüksek, tıklama oranı düşüyorsa.', 'Sıklık 4\'ü geçti, TO %30 düştü.',
+      'Bir kreatifte sıklık artar ve tıklama ya da dönüşüm oranı belirgin düşerse yenileme takvimi beklenmeden yedek kreatif devreye alınır; değişiklik plan kaydına yazılır.'),
+    O('buffer', 'Bir dönem yedek kreatif stoku', 'Hazır bekleyen set.', 'Sık yenilenen kanallarda.', 'Meta için onaylanmış bir set hazırda.',
+      'Her kanal için bir yenileme dönemine yetecek onaylı yedek kreatif hazır tutulur; reddedilen ya da hızla yorulan kreatif bununla değiştirilir.'),
+    O('batch_upload', 'Yeni kreatifler toplu yüklenir', 'Öğrenme aşamasını sık bozmamak.', 'Otomatik teklif kullanılıyorsa.', 'Yenileme günü tek seferde.',
+      'Yeni kreatifler reklam hesabına yenileme gününde toplu eklenir; reklam setlerinde gün aşırı küçük değişiklik yapılmaz (önemli düzenlemeler öğrenme aşamasını yeniden başlatabilir).'),
+    O('all_sizes', 'Her kreatif kanalın bütün ölçülerinde teslim edilir', 'Kare, dikey, yatay.', 'Birden çok yerleşim kullanılıyorsa.', '1:1, 4:5, 9:16.',
+      'Her kreatif kullanılacağı yerleşimlerin bütün ölçülerinde (Kreatif Tasarım › Platform Güvenli Alanları ve Tasarım Teslim Standardı) aynı mesajla teslim edilir.'),
+    O('approval', 'Kreatif onay akışına göre onaylanır', 'Kreatif Tasarım › Kreatif Onay Akışı.', 'Her kreatifte.', 'Tasarımcı + marka sorumlusu.',
+      'Kreatifler yayından önce Kreatif Tasarım › Kreatif Onay Akışı\'ndaki kişilerce onaylanır; iddia, indirim ya da karşılaştırma içeren kreatifte hukuk onayı da alınır.')],
+   gate=CR_GATE),
+ M('vp_cr_archive', 'Kreatif Arşivi ve Hak Takibi', 'Creative Archive & Rights Tracking', 'multiselect',
+   'Yayımlanan kreatiflerin nasıl arşivleneceği ve süreli hakların (stok lisansı, müzik, kişi izni, içerik üreticisi kullanım hakkı) nasıl izleneceği.',
+   'Plana reklam kanalı alındıysa.', 'Her kreatif kimlikle arşivlenir; lisans ve izin bitişleri tabloda; süresi dolan kreatif bütün kanallardan kaldırılır.',
+   'Kreatif arşivi ve haklar: {labels}.', [ARCHV, LICN, COPYR],
+   [O('archive', 'Yayımlanan her kreatif arşivlenir (önerilen)', 'Kanal, tarih, sonuç.', 'Her planda.', 'Kreatif kimliği, kanal, yayın aralığı, sonuç özeti.',
+      'Yayımlanan her kreatif kaynak dosyası, dışa aktarılmış ölçüleri, kanalı, yayın aralığı ve sonuç özetiyle merkezi arşive konur; kazanan ve kaybeden kreatifler etiketlenir.'),
+    O('creative_id', 'Kreatif kimliği reklam adında (önerilen)', 'Arşivle reklam hesabını eşleştirmek.', 'Birden çok kanal varsa.', 'KR-2027-014-meta-9x16.',
+      'Her kreatife tekil bir kimlik verilir (Tasarım Teslim Standardı › Teslim Dosyası Adlandırma); aynı kimlik reklam hesabındaki reklam adında ve arşivde kullanılır.'),
+    O('license_log', 'Lisans kaydı: kaynak, lisans türü, bitiş (önerilen)', 'Stok, müzik, yazı tipi.', 'Stok görsel, müzik ya da ücretli yazı tipi kullanılıyorsa.', 'Stok sitesi, standart lisans, süresiz.',
+      'Her lisanslı varlık için kaynak, lisans türü, lisans belgesi, kullanım kapsamı ve bitiş tarihi Süreli Kreatif Hakları\'na yazılır; kapsamı dışındaki kullanım (ör. basılı, açık hava) yapılmaz.'),
+    O('release_log', 'Kişi izinleri belge ve süreyle kaydedilir (önerilen)', 'Model, çalışan, müşteri.', 'Tanınabilir kişi görüntüsü varsa.', 'Yazılı izin, 2 yıl, yalnız dijital.',
+      'Tanınabilir kişi görüntüsü kullanılan her kreatif için yazılı kullanım izni, kapsamı ve süresi kaydedilir; ayrılan çalışanın ve izni geri alınan kişinin görüntüsü yeni kreatifte kullanılmaz.'),
+    O('creator_rights', 'İçerik üreticisi kullanım hakkı süresi izlenir', 'Influencer içeriğinin reklamda kullanımı.', 'İçerik üreticisi iş birliği varsa.', 'Reklamda kullanım hakkı 6 ay.',
+      'İçerik üreticisinin içeriğinin reklamda kullanım hakkı, süresi ve kanalları sözleşmeyle belirlenir ve kaydedilir; süre bitince içerik reklamlardan kaldırılır.'),
+    O('expiry_alert', 'Süre bitmeden uyarı', 'Son gün beklenmez.', 'Süreli hak varsa.', 'Bitişten 30 gün önce uyarı.',
+      'Süreli hakların bitişinden belirlenen gün kadar önce sorumluya uyarı verilir; uzatılmayacaksa yerine kullanılacak kreatif üretim takvimine alınır.'),
+    O('retire', 'Süresi dolan kreatif bütün kanallardan kaldırılır (önerilen)', 'Reklam, web, sosyal medya.', 'Süreli hak varsa.', 'Bitiş günü reklamlar durdurulur.',
+      'Hakkı biten kreatif reklam hesaplarından, web sitesinden, e-posta şablonlarından ve sabitlenmiş sosyal medya gönderilerinden kaldırılır; arşivde “kullanılamaz” olarak işaretlenir.')],
+   gate=CR_GATE,
+   recommend=[{'field': 'kt_template_rules', 'map': {'archive': ['archive', 'creative_id']}},
+              {'field': 'kt_stock_ai', 'map': {'license': ['license_log', 'retire']}},
+              {'field': 'kt_people', 'map': {'release': ['release_log', 'retire'], 'employees': ['release_log']}}],
+   recNote='Kreatif Tasarım kararlarından'),
+ M('vp_cr_alert', 'Hak Bitişi Uyarı Süresi', 'Rights Expiry Alert', 'number',
+   'Süreli bir hakkın (lisans, kişi izni, içerik üreticisi kullanım hakkı) bitişinden kaç gün önce uyarı verileceği. Cortex süresi yaklaşan ve dolan hakları uyarı listesinde gösterir.',
+   'Süre bitmeden uyarı seçildiyse.', '30 gün.',
+   'Süreli kreatif haklarının bitişinden {value} önce uyarı verilir.', [LICN],
+   unit='gün', min=0, max=180, default=30, gate=CR_GATE + [{'field': 'vp_cr_archive', 'in': ['expiry_alert']}]),
+ M('vp_cr_rights', 'Süreli Kreatif Hakları', 'Time-Limited Creative Rights', 'records',
+   'Kullanım süresi ya da kapsamı sınırlı varlıklar: stok görsel ve video, müzik, kişi izinleri, içerik üreticisi kullanım hakları, yapay zekâ aracı ve yazı tipi lisansları. Bitiş tarihi geçen ya da yaklaşan kayıtlar uyarı listesinde çıkar.',
+   'Lisanslı ya da izinli varlık kullanılıyorsa.', 'Bahar videosu müziği — Müzik — Meta, YouTube — 1.3.2027–28.2.2028 — lisans no · Müşteri röportajı — Kişi izni — 2 yıl.',
+   'Süreli kreatif hakları: {rows}.', [LICN, ARCHV],
+   columns=[{'id': 'name', 'label': 'Kreatif / varlık', 'type': 'text', 'placeholder': 'ör. Bahar videosu müziği'},
+            {'id': 'kind', 'label': 'Tür', 'type': 'select', 'options': CR_KIND},
+            {'id': 'channels', 'label': 'Kullanıldığı yer', 'type': 'multiselect', 'options': CR_RCH},
+            {'id': 'start', 'label': 'Başlangıç', 'type': 'date'},
+            {'id': 'end', 'label': 'Bitiş', 'type': 'date'},
+            {'id': 'doc', 'label': 'Belge / lisans no', 'type': 'text', 'placeholder': 'ör. Lisans no, sözleşme tarihi'},
+            {'id': 'status', 'label': 'Durum', 'type': 'select', 'options': CR_RST},
+            {'id': 'note', 'label': 'Not', 'type': 'text', 'placeholder': 'ör. Yalnız dijital, basılı kullanım yok'}],
+   layout='cards', summaryCols=['kind', 'end', 'status'], addLabel='Hak ekle', gate=CR_GATE),
+]
+CREATIVE_SECTION = {'id': 'vp_creative', 'name': 'Kreatif Üretim Planı', 'en': 'Creative Production Plan', 'icon': '▣',
+  'desc': 'Reklam kanallarının yıllık kreatif ihtiyacı (video, görsel, carousel, metin varyasyonu), yenileme sıklığına göre üretim takvimi, kreatifleri kimin ürettiği, yapay zekâ kuralları, kampanya öncesi teslim tarihleri, kreatif arşivi ve süreli haklar',
+  'guide': {'purpose': 'Yıllık plan ne kadar içerik yayımlanacağını sayar; bu bölüm reklam kreatiflerinin üretimini planlar. Kanal başına aynı anda yayında olacak set sayısı ve set başına kreatif, yenileme sıklığıyla (Meta Kreatif Yenileme Sıklığı, Google Reklam Metni Yenileme Sıklığı) çarpılır; çıkan adetler üreticiye göre İş Gücü kapasitesine, kampanyaların teslim tarihleri Kampanya Takvimi\'ne bağlanır. Görsel kurallar Kreatif Tasarım menüsündedir.',
+            'criteria': ['Her reklam kanalı için set sayısı ve set başına kreatif belli mi?',
+                         'Yenileme sıklığı kanal kararlarıyla (Meta, Google) tutarlı mı?',
+                         'Kreatifi kim üretiyor; iç ekipteki üretim saati kapasiteyi aşıyor mu?',
+                         'Kampanya kreatifleri başlangıçtan önce onaylanmış ve yüklenmiş olacak mı?',
+                         'Stok, müzik, kişi izni ve içerik üreticisi haklarının bitiş tarihleri kayıtlı mı?'],
+            'pitfalls': ['Yalnız ilk seti planlayıp yenilemeleri son dakikaya bırakmak.',
+                         'Yapay zekâ ile üretilmiş gerçekçi görseli etiketlemeden yayımlamak.',
+                         'Lisansı ya da izni biten görseli reklamda çalışır bırakmak.',
+                         'Kampanya kreatiflerini kampanya başladıktan sonra yüklemek.'],
+            'resources': [SRC_RG2026, SRC_METAAI, SRC_FSEK, SRC_ASSETREP, SRC_METAEDIT]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_retarget'][0]
+SECTIONS.insert(_k + 1, CREATIVE_SECTION)
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
@@ -3117,6 +3281,7 @@ FIELDS.update({'vp_links': F_LINKS})
 FIELDS.update({'vp_prune': F_PRUNE})
 FIELDS.update({'vp_customers': F_CUST})
 FIELDS.update({'vp_i18n': F_I18N})
+FIELDS.update({'vp_creative': F_CREATIVE})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',
