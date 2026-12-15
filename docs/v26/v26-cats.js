@@ -144,3 +144,53 @@ function kcDayFix(name){if(!requireProject())return;let L=kcParse(state.mk_categ
  else if(g==="auto")m="Özel Gün Takvimi “Evet” ama İçerik Kategorileri'nde “Satış mesajı yok” türünde kategori yok; plan dosyası listeye kendiliğinden “Özel gün (OZG)” ekler. Kategoriyi listeye ekleyin.";
  else m="Özel Gün Takvimi “Hayır” ama İçerik Kategorileri'nde Özel gün adlı bir kategori var; kullanılmayacaksa kaldırın.";
  return [{id:"mk_days_on",flag:"mk_categories",k,t,m},{id:"mk_categories",flag:"mk_days_on",k,t,m}]});
+/* Konu Kaynakları ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Konu kaynakları kararını içerik kategorileriyle bağla").
+   Konu Kaynakları (mk_topic_sources, multiselect) kararının altında "Kategorilere göre konu kaynakları" tablosu (.kcSrcBox): her
+   içerik kategorisi bir satır, kararda seçili her kaynak bir çip (aria-pressed); satırda "Hepsi" / "Temizle". Kayıt
+   state.mk_cat_sources = {normalize kategori adı: [kaynak değerleri]} (alan dışı mk_ anahtarı → Pazarlama Kararları JSON'u; boşalınca
+   silinir). Yalnız listede bulunan kategoriler ve kararda seçili kaynaklar okunur; kategori adı değişirse eşlemesi kullanılmaz
+   (kayıt silinmez). Eşleme varsa Konu Kaynakları kuralına "Kategorilere göre konu kaynakları: Ad — Kaynak, Kaynak; …" eklenir;
+   kategori düzenleyicisinde .kcStat.kcSrcStat şeridi. Öneri (GR_EXTRA, başlık "Konu kaynağı"): eşleme başlamış ama kaynağı atanmamış
+   kategori var; kararda seçili ama hiçbir kategoriye atanmamış kaynak var. Eşleme yapılmamışsa uyarı ve kural eki yok. */
+const KC_SRCK="mk_cat_sources";
+function kcSrcLinkOn(){let a=FI.mk_topic_sources,b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b))}
+function kcSrcSel(){let v=state.mk_topic_sources;if(!Array.isArray(v))return [];let O=typeof opts==="function"?opts(FI.mk_topic_sources):FI.mk_topic_sources.options||[];return O.filter(o=>v.includes(o.value)).map(o=>[o.value,String(o.label).replace(/\s*\(önerilen\)\s*/i,"").trim()])}
+function kcSrcKey(x){return norm(kcClean(x.name))}
+function kcSrcMap(){let m=state[KC_SRCK];return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}
+function kcSrcOf(x){let S=kcSrcSel().map(s=>s[0]),a=kcSrcMap()[kcSrcKey(x)];return Array.isArray(a)?a.filter(v=>S.includes(v)):[]}
+function kcSrcUsed(){let C=kcCats();return C.some(x=>kcSrcOf(x).length)}
+function kcSrcLab(v){let o=kcSrcSel().find(s=>s[0]===v);return o?o[1]:v}
+function kcSrcText(){let C=kcCats(),L=C.map(x=>{let a=kcSrcOf(x);return a.length?kcClean(x.name)+" — "+a.map(kcSrcLab).join(", "):""}).filter(Boolean);return L.join("; ")}
+function kcSrcGaps(){if(!kcSrcLinkOn()||!kcSrcUsed())return {noSrc:[],unused:[]};let C=kcCats(),S=kcSrcSel(),used=new Set(C.flatMap(kcSrcOf));
+ return {noSrc:C.filter(x=>!kcSrcOf(x).length).map(x=>kcClean(x.name)),unused:S.filter(s=>!used.has(s[0])).map(s=>s[1])}}
+function kcSrcBoxHtml(){if(!kcSrcLinkOn())return "";let C=kcCats(),S=kcSrcSel(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ if(!C.length||!S.length)return `<div class="kcRel kcSrcBox"><b>Kategorilere göre konu kaynakları</b> <span>${!C.length?"İçerik Kategorileri girilince her kategoriye hangi kaynaklardan konu bulunacağını burada seçebilirsiniz.":"Yukarıdan en az bir konu kaynağı seçin; sonra kaynakları kategorilere atayın."}</span>${!C.length?go:""}</div>`;
+ let g=kcSrcGaps(),warn=g.noSrc.length||g.unused.length,
+  rows=C.map(x=>{let a=kcSrcOf(x),k=E(JSON.stringify(kcSrcKey(x))),nm=kcClean(x.name);
+   return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} konu kaynakları"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
+    S.map(([v,l])=>`<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E(kcSrcKey(x)+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcSrcToggle(${k},${E(JSON.stringify(v))})">${E(l)}</button>`).join("")+
+    `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-v26="view" onclick="kcSrcAll(${k},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-v26="view" onclick="kcSrcAll(${k},false)">Temizle</button>`:""}</span></div>`}).join("");
+ let note=!kcSrcUsed()?"Her kategorinin konularının hangi kaynaklardan bulunacağını seçin (isteğe bağlı)."
+  :[g.noSrc.length?`Kaynağı atanmamış kategori: ${E(g.noSrc.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış kaynak: ${E(g.unused.join(", "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere kaynak atandı.";
+ return `<div class="kcRel kcSrcBox${warn?" kcRel-warn":""}"><b>Kategorilere göre konu kaynakları</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
+function kcSrcStatHtml(){if(!kcSrcLinkOn()||!kcCats().length)return "";let S=kcSrcSel(),go=kcGo("mk_topic_sources","Konu Kaynakları kararına git →");if(!S.length&&!kcSrcUsed())return "";
+ let C=kcCats(),n=C.filter(x=>kcSrcOf(x).length).length,g=kcSrcGaps();
+ let m=!S.length?"Konu Kaynakları kararında kaynak seçilmedi.":!kcSrcUsed()?`${S.length} kaynak seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`${C.length} kategorinin ${n}'${n===1?"ine":"sine"} kaynak atandı.`+(g.noSrc.length?` Kaynağı olmayan: ${E(g.noSrc.join(", "))}.`:"");
+ return `<div class="kcStat kcSrcStat kcStat-${kcSrcUsed()&&(g.noSrc.length||g.unused.length)?"warn":kcSrcUsed()?"ok":"none"}" aria-live="polite"><span>Konu kaynakları: ${m}</span>${go}</div>`}
+function kcSrcSet(k,a){let ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null,ft=ae&&ae.closest&&ae.closest(".kcSrcRow")&&ae.classList.contains("linkBtn")?k:null;
+ let m=Object.assign({},kcSrcMap());if(a.length)m[k]=a;else delete m[k];if(Object.keys(m).length)state[KC_SRCK]=m;else delete state[KC_SRCK];save();renderRules();renderProgress();kcSync();
+ try{let t=fk?[...document.querySelectorAll(".kcSrcChip")].find(x=>x.dataset.fk===fk):ft!=null?[...document.querySelectorAll(".kcSrcChip")].find(x=>x.dataset.fk.startsWith(ft+"|")):null;if(t)t.focus()}catch(e){}}
+function kcSrcToggle(k,v){if(!requireProject())return;let a=(kcSrcMap()[k]||[]).slice(),i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);let S=kcSrcSel().map(s=>s[0]);kcSrcSet(k,S.filter(x=>a.includes(x)).concat(a.filter(x=>!S.includes(x))))}
+function kcSrcAll(k,on){if(!requireProject())return;let S=kcSrcSel().map(s=>s[0]),keep=(kcSrcMap()[k]||[]).filter(x=>!S.includes(x));kcSrcSet(k,on?S.concat(keep):keep)}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);
+  (root||document).querySelectorAll('.field[data-field-id="mk_topic_sources"]').forEach(el=>{let old=el.querySelector(".kcSrcBox"),h=kcSrcBoxHtml();if(!h){if(old)old.remove();return}
+   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){old.replaceWith(n);return}let o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcSrcStat").forEach(x=>x.remove());let h=kcSrcStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+   let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})};
+ const _ks=kcSync;kcSync=function(){_ks.apply(this,arguments);try{let f=FI.mk_topic_sources;if(f&&document.querySelector('.field[data-field-id="mk_topic_sources"] .rule'))kcRule(f)}catch(e){}};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_topic_sources")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_topic_sources")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_topic_sources"&&r&&kcSrcLinkOn()){let t=kcSrcText();if(t)r+=" Kategorilere göre konu kaynakları: "+t+"."}return r}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcSrcGaps();if(!g.noSrc.length&&!g.unused.length)return[];let t="Konu kaynağı",
+ m=[g.noSrc.length?`Kategorilere göre konu kaynakları eşlemesinde kaynağı atanmamış kategori var: ${g.noSrc.join(", ")}.`:"",g.unused.length?`Konu Kaynakları'nda seçili ama hiçbir kategoriye atanmamış kaynak var: ${g.unused.join(", ")}.`:""].filter(Boolean).join(" ");
+ return [{id:"mk_topic_sources",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_topic_sources",k:"Öneri",t,m}]});
