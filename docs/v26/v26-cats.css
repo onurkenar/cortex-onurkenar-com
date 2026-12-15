@@ -1,0 +1,27 @@
+/* İçerik Kategorileri satır düzenleyicisi (2026-12-15). Yerleşim alanın genişliğine göre (container query): ≥ 620 px tek satır +
+   sütun başlıkları, daha dar tek sütun + kutu etiketleri. Ürün / Hizmet Listesi düzenleyicisiyle (v26-svc) aynı görünüm.
+   Kaynak docs/v26/v26-cats.css → docs/v26/kategori_satir_ekle.py */
+.kcBox{container-type:inline-size;display:grid;gap:8px;max-width:900px}
+.kcHead,.kcRow{display:grid;grid-template-columns:minmax(160px,1.6fr) 96px minmax(150px,1fr) 40px;grid-template-areas:"nm cd ty del" "wr wr wr wr";gap:8px;align-items:start}
+.kcHead{grid-template-areas:"nm cd ty del"}
+.kcHead span{font-size:12px;font-weight:700;color:#6b727c;padding-left:2px}
+.kcCell{display:grid;gap:4px;min-width:0}
+.kcCN{grid-area:nm}.kcCC{grid-area:cd}.kcCT{grid-area:ty}.kcDel{grid-area:del}.kcWarn{grid-area:wr}
+.kcL{display:none;font-size:12px;font-weight:700;color:#6b727c;padding-left:2px}
+.kcRow .control{max-width:none;min-width:0;width:100%;box-sizing:border-box}
+.kcRow .kcCode[aria-invalid="true"]{border-color:#c77800}
+.kcWarn{font-size:12.5px;color:#a35200}
+.kcWarn[hidden]{display:none}
+.kcDel{height:44px;border:1px solid #dde0e4;border-radius:11px;background:#fff;color:#6b727c;font-size:20px;line-height:1;cursor:pointer}
+.kcDel:hover,.kcDel:focus-visible{border-color:#d93025;color:#d93025}
+.kcAdd{justify-self:start;padding:8px 14px;border:1px dashed #9aa3ad;border-radius:10px;background:transparent;color:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.kcAdd:hover,.kcAdd:focus-visible{border-color:#1f6feb;color:#1f6feb}
+.kcRow .kcCode{text-transform:uppercase;letter-spacing:.06em}
+@container (max-width:619px){.kcHead{display:none}.kcL{display:block}.kcRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"nm nm del" "cd ty del" "wr wr wr";padding:10px;border:1px solid #e3e6ea;border-radius:12px}.kcDel{margin-top:20px}}
+[data-theme="dark"] .kcHead span,[data-theme="dark"] .kcL{color:var(--muted)}
+[data-theme="dark"] .kcDel{background:var(--surface);border-color:var(--border);color:var(--muted)}
+[data-theme="dark"] .kcDel:hover,[data-theme="dark"] .kcDel:focus-visible{border-color:#f28b82;color:#f28b82}
+[data-theme="dark"] .kcAdd{border-color:var(--border)}
+[data-theme="dark"] .kcAdd:hover,[data-theme="dark"] .kcAdd:focus-visible{border-color:#8ab4f8;color:#8ab4f8}
+[data-theme="dark"] .kcWarn{color:#f3c27a}
+@container (max-width:619px){[data-theme="dark"] .kcRow{border-color:var(--border)}}
