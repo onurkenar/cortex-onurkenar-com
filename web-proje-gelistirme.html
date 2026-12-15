@@ -5301,6 +5301,11 @@ body.singleField .icWait{display:none}
 .ftBulk .ftPrT{max-height:420px}
 #fieldBox>.ftBulk{margin:0 0 18px}
 [data-theme="dark"] .ftBulk .ftBulkD,[data-theme="dark"] .ftBulk .ftPrH small{color:#9aa6b8}
+/* Ana menü toplu promptu (2026-12-15) */
+.ftAreaBox .ftAreaBtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.ftAreaBox .ftPr{margin-top:8px}
+.ftAreaBox .ftPrH{text-transform:none;letter-spacing:0;font-size:13px}
+.ftAreaBox .ftPrT{max-height:320px;font-size:12.5px}
 </style>
 <style id="v26-persona">/* Persona kartları (2026-12-14). Kart içi ızgara alan genişliğine göre (container query): ≥ 720 px iki sütun, daha dar tek sütun.
    Kaynak docs/v26/v26-persona.css → docs/v26/persona_ekle.py */
@@ -17140,19 +17145,59 @@ function secPrompt(sid){let s=SI[sid];if(!s)return "";let g=grpOf(s);return bulk
 function grpPrompt(sid){let s=SI[sid];if(!s)return "";let g=grpOf(s);if(!g.secs.length)return "";
  return bulk(g.secs,`“${g.num} ${g.name}” ${g.kind==="grup"?`grubundaki${g.area?" ("+g.area+")":""}`:"menüsündeki"} ${g.secs.length} bölümde yer alan`,true)}
 function info(sid){let s=SI[sid];if(!s)return null;let g=grpOf(s),c=x=>x.reduce((n,y)=>n+secFields(y).filter(vis).length,0);return {sec:SN(s),secN:c([s]),grp:(g.num+" "+g.name).trim(),grpKind:g.kind,grpSecs:g.secs.length,grpN:c(g.secs)}}
+/* Ana menü toplu promptu (2026-12-15, kullanıcı isteği: "ana menü için de toplu prompt ekle"): bir ana menünün (ör. 3. Pazarlama,
+   2. Kararlar) bütün grup ve bölümlerindeki maddeler tek promptta — gruplu menüde ## grup › ### bölüm › #### madde, tek gruplu
+   menüde ## bölüm › ### madde. İki biçim: bütün maddeler ve yalnız karar verilmemiş maddeler (open=true; büyük menülerde kısa
+   tutmak için — verilmiş bağlı kararlar "Bağlı" satırlarında değerleriyle yine görünür). Bölüm rehberindeki toplu kartta "Ana menü"
+   seçenekleri (yalnız gruplu menüde; tek gruplu menüde "Bütün menü" zaten budur, orada yalnız "verilmemiş maddeler" eklenir) ve
+   ana menü dashboard'unun (#areaDash) sağ sütununda .ftAreaBox kutusu. Test kancaları: window.ftAreaPrompt(alan, yalnızAçık),
+   window.ftAreaInfo(alan). */
+function areaLab(a){return a==="project"?"Kararlar":((typeof AREA_LB!=="undefined"&&AREA_LB[a])||a)}
+function areaSecs(a){return DATA.sections.filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}})}
+function areaInfo(a){let secs=areaSecs(a),M=(window.MT_NUM||{})[a],g=[];secs.forEach(s=>{if(!g.includes(s.group))g.push(s.group)});
+ let V=[];secs.forEach(s=>V.push(...secFields(s).filter(vis)));
+ return {area:a,name:(M?M+". ":"")+areaLab(a),secs:secs.length,groups:snum((secs[0]||{}).id||"").split(".").filter(Boolean).length>=3?g.length:1,n:V.length,open:V.filter(f=>!has(f)).length}}
+function areaPrompt(a,open){let secs=areaSecs(a);if(!secs.length)return "";let I=areaInfo(a),multi=I.groups>1;
+ let all=[];secs.forEach(s=>all.push(...secFields(s)));let ids=new Set(all.map(f=>f.id));
+ let pick=f=>vis(f)&&(!open||!has(f));let P=all.filter(pick);if(!P.length)return "";
+ let sc=`“${I.name}” ana menüsündeki (${multi?I.groups+" grup, ":""}${I.secs} bölüm)${open?" henüz karar verilmemiş":""}`;
+ let L=[...intro(sc,P.length,true),...(open?["Verilmiş kararlar bu promptta yok; “Bağlı” satırlarında değerleriyle görünür — onları değiştirmeden yeni kararları onlarla tutarlı ver."]:[]),"",...ctx(secs,ids)];
+ let gs=[];secs.forEach(s=>{let g=gs.find(x=>x.g===s.group);if(!g)gs.push(g={g:s.group,secs:[]});g.secs.push(s)});
+ gs.forEach(G=>{let gfs=[];G.secs.forEach(s=>gfs.push(...secFields(s).filter(pick)));if(!gfs.length)return;
+  if(multi){let n=snum(G.secs[0].id).split(".").filter(Boolean).slice(0,2).join(".")+".";L.push("",`## ${n} ${G.g} (${gfs.length} madde)`)}
+  G.secs.forEach(s=>{let fs=secFields(s),vs=fs.filter(pick);if(!vs.length)return;L.push("",`${multi?"###":"##"} ${SN(s)} (${vs.length} madde)`);
+   vs.forEach(f=>{L.push("");L.push(...block(f,ids,multi?"####":"###"))});if(!open)L.push(...hiddenTxt(fs))})});
+ return L.join("\n")}
+window.ftAreaPrompt=areaPrompt;window.ftAreaInfo=areaInfo;
 window.ftSecPrompt=secPrompt;window.ftGrpPrompt=grpPrompt;window.ftBulkInfo=info;
-const bulkTxt=(k,sid)=>k==="grp"?grpPrompt(sid):secPrompt(sid);
-window.ftCopyBulk=(k,sid,e)=>{if(e){e.preventDefault();e.stopPropagation()}let b=document.querySelector(`.ftBulk .ftPrCopy[data-ftk="${k}"]`);copy(bulkTxt(k,sid)).then(()=>flash(b,"Kopyalandı ✓"))};
+const secArea=sid=>{try{return AREA(SI[sid])}catch(e){return ""}};
+const bulkTxt=(k,sid)=>k==="grp"?grpPrompt(sid):k==="area"?areaPrompt(secArea(sid),false):k==="areaOpen"?areaPrompt(secArea(sid),true):secPrompt(sid);
+window.ftCopyBulk=(k,sid,e)=>{if(e){e.preventDefault();e.stopPropagation()}let b=e&&e.currentTarget&&e.currentTarget.classList?e.currentTarget:document.querySelector(`.ftBulk .ftPrCopy[data-ftk="${k}"]`);copy(bulkTxt(k,sid)).then(()=>flash(b,"Kopyalandı ✓"))};
 function bulkCard(sid){let I=info(sid);if(!I||!I.secN)return "";
  const item=(k,lab,sub)=>`<details class="ftPr ftBulkPr" data-ftk="${k}" data-sid="${E(sid)}"><summary><span class="ftPrH">${E(lab)}<small>${E(sub)}</small></span><button type="button" class="ftPrCopy" data-v26="view" data-ftk="${k}" onclick="ftCopyBulk('${k}','${E(sid)}',event)" title="Promptu panoya kopyala">${ICO}<span class="ftL">Kopyala</span></button></summary><p class="ftPrT"></p></details>`;
  return `<section class="gCard ftBulk" data-sid="${E(sid)}"><h3>Claude uygulama promptu — toplu</h3><p class="ftBulkD">Maddelerin tek tek promptları gibi; bu kez bölümün ya da üst başlığın bütün maddelerini tek seferde karara bağlatır. Claude'un yanıtını maddelere işleyin.</p>`
   +item("sec","Bu bölüm: "+I.sec,`${I.secN} madde`)
-  +(I.grpSecs>1||I.grpN>I.secN?item("grp",(I.grpKind==="grup"?"Üst başlık: ":"Bütün menü: ")+I.grp,`${I.grpSecs} bölüm · ${I.grpN} madde`):"")+`</section>`}
+  +(I.grpSecs>1||I.grpN>I.secN?item("grp",(I.grpKind==="grup"?"Üst başlık: ":"Bütün menü: ")+I.grp,`${I.grpSecs} bölüm · ${I.grpN} madde`):"")
+ +(()=>{let A=areaInfo(secArea(sid)),g=I.grpKind==="grup",x=g&&A.n>I.grpN?item("area","Ana menü: "+A.name,`${A.groups>1?A.groups+" grup · ":""}${A.secs} bölüm · ${A.n} madde`):"";
+  if(A.open&&A.open<A.n&&(!g||A.n>I.grpN))x+=item("areaOpen","Ana menü, yalnız verilmemiş maddeler: "+A.name,`${A.open} madde karar bekliyor`);return x})()+`</section>`}
 if(typeof guideHtml==="function"){const _gh=guideHtml;guideHtml=function(s){let h=_gh.apply(this,arguments);try{if(s&&s.id){let c=bulkCard(s.id);if(c){let i=h.indexOf('<div class="gBtns">'),j=i<0?-1:h.indexOf("</div></div>",i);if(j>=0)h=h.slice(0,j+12)+c+h.slice(j+12)}}}catch(e){console.error(e)}return h}}
 function bulkDeco(fb){let all=document.body.classList.contains("allFields")&&!document.body.classList.contains("singleField");
  let sid=typeof active!=="undefined"?active:"";
  if(all&&sid&&!fb.querySelector(".ftBulk")){let c=bulkCard(sid);if(c){let first=fb.querySelector(".field[data-field-id]");if(first)first.insertAdjacentHTML("beforebegin",c)}}
  fb.querySelectorAll(".ftBulkPr").forEach(d=>{if(!d._ftT){d._ftT=1;d.addEventListener("toggle",()=>{if(d.open)fill(d)})}if(d.open)fill(d)})}
+/* Ana menü dashboard'u (#areaDash) — sağ sütunda .ftAreaBox (dashboard fieldBox dışında; kilit dinleyicisi yok) */
+window.ftCopyArea=(a,open,e)=>{if(e){e.preventDefault();e.stopPropagation()}let b=e&&e.currentTarget;copy(areaPrompt(a,!!open)).then(()=>flash(b,"Kopyalandı ✓"))};
+function areaBox(a){let A=areaInfo(a);if(!A.n)return "";const q=x=>E(JSON.stringify(x));
+ const btn=(o,lab)=>`<button type="button" class="ftPrCopy" onclick="ftCopyArea(${q(a)},${o?1:0},event)">${ICO}<span class="ftL">${E(lab)}</span></button>`;
+ return `<div class="ovBox ftAreaBox" data-area="${E(a)}"><b class="k">CLAUDE UYGULAMA PROMPTU — ANA MENÜ</b><span>${E(A.name)}: ${A.groups>1?A.groups+" grup, ":""}${A.secs} bölüm, ${A.n} madde${A.open?` · ${A.open} karar bekliyor`:" · hepsi verildi"}. Bütün maddeleri tek seferde karara bağlatır.</span>
+<div class="ftAreaBtns">${btn(0,"Bütün maddeler")}${A.open&&A.open<A.n?btn(1,"Yalnız verilmemişler"):""}</div>
+<details class="ftPr ftAreaPr"><summary><span class="ftPrH">Önizle</span></summary><p class="ftPrT"></p></details></div>`}
+function areaDeco(){let ad=document.getElementById("areaDash"),st=typeof adState==="function"?adState():null;if(!ad||ad.hidden||!st||!st.on)return;
+ let side=ad.querySelector(".ovSide");if(!side)return;let a=st.area,old=side.querySelector(".ftAreaBox"),A=areaInfo(a),sig=a+"|"+A.n+"|"+A.open;
+ if(old&&old.dataset.sig===sig)return;if(old)old.remove();let h=areaBox(a);if(!h)return;
+ let first=side.querySelector(".ovBox");if(first)first.insertAdjacentHTML("beforebegin",h);else side.insertAdjacentHTML("beforeend",h);
+ let n=side.querySelector(".ftAreaBox");n.dataset.sig=sig;let d=n.querySelector("details");d.addEventListener("toggle",()=>{if(d.open)d.querySelector(".ftPrT").textContent=areaPrompt(a,false)})}
+window.ftAreaSync=areaDeco;
 function fill(d){let t=d.querySelector(".ftPrT");if(!t)return;let x=bulkTxt(d.dataset.ftk,d.dataset.sid);if(t.textContent!==x)t.textContent=x}
 window.ftTitle=T;window.ftPrompt=prompt;
 function copy(txt){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(txt).catch(()=>fb(txt));return Promise.resolve(fb(txt))}
@@ -17174,8 +17219,10 @@ function deco(){let fb=document.getElementById("fieldBox");if(!fb)return;let sin
   else if(fa&&p.parentElement===box&&p.previousElementSibling!==fa)fa.after(p);
   if(p){let t=p.querySelector(".ftPrT"),txt=prompt(id);if(t&&t.textContent!==txt)t.textContent=txt}})}
 let R=0;const later=()=>{if(!R)R=requestAnimationFrame(()=>{R=0;try{deco()}catch(e){console.error(e)}})};window.ftSync=()=>deco();
-["renderProgress","renderRules","renderSideNav"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let r=o.apply(this,arguments);later();return r}});
-function attach(){let fb=document.getElementById("fieldBox");if(fb)new MutationObserver(later).observe(fb,{childList:true,subtree:true});later()}
+["renderProgress","renderRules","renderSideNav"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){let r=o.apply(this,arguments);later();laterA();return r}});
+let RA=0;const laterA=()=>{if(!RA)RA=requestAnimationFrame(()=>{RA=0;try{areaDeco()}catch(e){console.error(e)}})};
+function attach(){let fb=document.getElementById("fieldBox");if(fb)new MutationObserver(later).observe(fb,{childList:true,subtree:true});later();
+ let ad=document.getElementById("areaDash");if(ad)new MutationObserver(laterA).observe(ad,{childList:true});laterA()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attach);else attach();
 })();
 </script>
