@@ -1,0 +1,13 @@
+/* Çelişkiler sayfası (2026-12-15) — #conflictPage; ortak görünüm v26-pending-page'in pq sınıflarından. Kaynak docs/v26/v26-conflict-page.css → docs/v26/celiski_sayfasi_ekle.py */
+#conflictPage{display:none}
+#conflictPage.active{display:block}
+#conflictPage .pqChips+.pqChips{margin-top:-2px}
+.pqK.cxBad{background:#fdeaea;color:#a32020}
+.pqK.cxWarn{background:#fff1c2;color:#6b4a00}
+.pqK.cxOk{background:#e3f4e8;color:#1d6b35}
+.cxAlso{margin:6px 0 0;font-size:13px;color:var(--muted,#5a616b)}
+.cxAlso b{color:var(--text,#111);font-weight:650}
+.cxSideN{background:#fdeaea;color:#a32020}
+[data-theme="dark"] .pqK.cxBad,[data-theme="dark"] .cxSideN{background:#4a1f1f;color:#f6c3c3}
+[data-theme="dark"] .pqK.cxWarn{background:#3a2d12;color:#f3d58c}
+[data-theme="dark"] .pqK.cxOk{background:#163222;color:#a8e0bb}

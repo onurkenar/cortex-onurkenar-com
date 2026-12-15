@@ -1,0 +1,14 @@
+/* Yarım kalan maddeler (#incPage) ve Ajan seçilmemiş kararlar (#noAgentPage) sayfaları (2026-12-15) — ortak görünüm v26-pending-page'in pq,
+   rozetler v26-conflict-page'in cx sınıflarından. Kaynak docs/v26/v26-incomplete-page.css → docs/v26/yarim_ajan_sayfasi_ekle.py */
+#incPage,#noAgentPage{display:none}
+#incPage.active,#noAgentPage.active{display:block}
+.izKind{font-size:12.5px;color:var(--muted,#5a616b)}
+.izBar{height:6px;max-width:420px;margin:10px 0 8px;border-radius:999px;background:var(--border,#e4e7eb);overflow:hidden}
+.izBar i{display:block;height:100%;border-radius:inherit;background:#e0a33a}
+.izMiss,.nzAg{margin:6px 0 10px;font-size:13px;line-height:1.7}
+.izMiss>span,.nzAg>span{display:block;margin-bottom:2px;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5a616b)}
+.izMiss .pqTx{margin:0}
+.izF,.nzAg .linkBtn{margin:0 14px 0 0;font-size:13px}
+.nzHint{margin:6px 0 10px}
+[data-theme="dark"] .izBar{background:var(--active,#2a3038)}
+[data-theme="dark"] .izBar i{background:#d9a441}
