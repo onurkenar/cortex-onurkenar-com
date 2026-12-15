@@ -194,3 +194,52 @@ function kcSrcAll(k,on){if(!requireProject())return;let S=kcSrcSel().map(s=>s[0]
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcSrcGaps();if(!g.noSrc.length&&!g.unused.length)return[];let t="Konu kaynağı",
  m=[g.noSrc.length?`Kategorilere göre konu kaynakları eşlemesinde kaynağı atanmamış kategori var: ${g.noSrc.join(", ")}.`:"",g.unused.length?`Konu Kaynakları'nda seçili ama hiçbir kategoriye atanmamış kaynak var: ${g.unused.join(", ")}.`:""].filter(Boolean).join(" ");
  return [{id:"mk_topic_sources",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_topic_sources",k:"Öneri",t,m}]});
+/* İndirilebilir İçerik ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "İndirilebilir içerik kararını içerik
+   kategorileriyle bağla"). İndirilebilir İçerik (mk_lead_magnet, boolean) Evet iken kararın altında "İndirilebilir içerik sunulacak
+   kategoriler" kutusu (.kcDlBox): her kategori bir çip (aria-pressed), çipte 8.3 Blog / 8.4 Sosyal Paylaşımlar'da 📥 işaretli
+   kayıt sayısı (kayıtların kategori anahtarı BL.cats() ile eşlenir). Kayıt state.mk_cat_dl = [norm(kategori adı)] (alan dışı mk_
+   anahtarı → Pazarlama Kararları JSON'u; boşalınca silinir). Seçim varsa kurala "İndirilebilir içerik sunulacak kategoriler: A, B."
+   Kategori düzenleyicisinde .kcStat.kcDlStat şeridi. Öneri (GR_EXTRA, başlık "İndirilebilir içerik"): seçim yapılmış ama 📥 işaretli
+   kaydı olan bir kategori seçilmemiş; "Satış mesajı yok" türündeki kategori seçilmiş; karar Hayır ama seçili kategoriler var. Seçim
+   yapılmamışsa kural eki ve uyarı yok. Plan dosyası değişmez (kayıtların dl işareti zaten aktarılıyor). */
+const KC_DLK="mk_cat_dl";
+function kcDlLinkOn(){let a=FI.mk_lead_magnet,b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b))}
+function kcDlSet0(){let v=state[KC_DLK];return Array.isArray(v)?v:[]}
+function kcDlOn(x){return kcDlSet0().includes(kcSrcKey(x))}
+function kcDlSel(){return kcCats().filter(kcDlOn)}
+function kcDlCounts(x){let K=window.BL&&typeof window.BL.cats==="function"?window.BL.cats():[],nm=norm(kcClean(x.name)),k=(K.find(c=>norm(c[1])===nm)||[])[0];if(!k)return {b:0,p:0};
+ let cnt=id=>{let v=state[id];return v&&typeof v==="object"&&!Array.isArray(v)?Object.values(v).filter(r=>r&&r.dl&&r.kategori===k).length:0};return {b:cnt("ip_blogs"),p:cnt("ip_posts")}}
+function kcDlCntTxt(c){return [c.b?c.b+" yazı":"",c.p?c.p+" paylaşım":""].filter(Boolean).join(", ")}
+function kcDlGaps(){if(!kcDlLinkOn()||!kcCats().length)return {miss:[],nosale:[],off:[]};let v=state.mk_lead_magnet,C=kcCats(),S=C.filter(kcDlOn);
+ if(v===false)return {miss:[],nosale:[],off:S.map(x=>kcClean(x.name))};if(v!==true||!S.length)return {miss:[],nosale:[],off:[]};
+ return {miss:C.filter(x=>!kcDlOn(x)&&(c=>c.b+c.p)(kcDlCounts(x))).map(x=>kcClean(x.name)),nosale:S.filter(kcIsNoSale).map(x=>kcClean(x.name)),off:[]}}
+function kcDlBoxHtml(){if(!kcDlLinkOn())return "";let v=state.mk_lead_magnet,C=kcCats(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ if(v!==true){let S=C.filter(kcDlOn);return v===false&&S.length?`<div class="kcRel kcDlBox kcRel-warn"><b>İçerik kategorileri</b> <span>Karar “Hayır” ama indirilebilir içerik için işaretli kategoriler var: ${E(S.map(x=>kcClean(x.name)).join(", "))}. <button type="button" class="linkBtn" data-v26="view" onclick="kcDlClear()">İşaretleri kaldır</button></span>${go}</div>`:""}
+ if(!C.length)return `<div class="kcRel kcDlBox"><b>İndirilebilir içerik sunulacak kategoriler</b> <span>İçerik Kategorileri girilince indirilebilir içeriğin hangi kategorilerde sunulacağını burada seçebilirsiniz.</span>${go}</div>`;
+ let g=kcDlGaps(),S=C.filter(kcDlOn),
+  chips=C.map(x=>{let on=kcDlOn(x),c=kcDlCounts(x),t=kcDlCntTxt(c),k=kcSrcKey(x);return `<button type="button" class="kcSrcChip${on?" on":""}" data-fk="${E("dl|"+k)}" aria-pressed="${on}" data-v26="view" onclick="kcDlToggle(${E(JSON.stringify(k))})">${on?"📥 ":""}${E(kcClean(x.name))}${t?` <small>· ${E(t)}</small>`:""}</button>`}).join(""),
+  m=!S.length?"İndirilebilir içeriğin hangi kategorilerde sunulacağını seçin (isteğe bağlı). Çipteki sayı 8.3 Blog ve 8.4 Sosyal Paylaşımlar'da 📥 işaretli kayıtlardır.":
+   [`Seçili: ${E(S.map(x=>kcClean(x.name)).join(", "))}.`,g.miss.length?`📥 işaretli kaydı olduğu hâlde seçilmeyen: ${E(g.miss.join(", "))}.`:"",g.nosale.length?`“Satış mesajı yok” türündeki kategoride form karşılığı içerik: ${E(g.nosale.join(", "))} — o kategorinin tonuyla uyumunu kontrol edin.`:""].filter(Boolean).join(" ");
+ return `<div class="kcRel kcDlBox${g.miss.length||g.nosale.length?" kcRel-warn":""}"><b>İndirilebilir içerik sunulacak kategoriler</b> <span>${m}</span>${go}<div class="kcSrcChips kcDlChips">${chips}</div></div>`}
+function kcDlStatHtml(){if(!kcDlLinkOn()||!kcCats().length)return "";let v=state.mk_lead_magnet,S=kcDlSel(),g=kcDlGaps(),go=kcGo("mk_lead_magnet","İndirilebilir İçerik kararına git →");
+ if(v!==true&&!(v===false&&S.length))return "";
+ let m=v===false?`karar “Hayır” ama ${E(S.map(x=>kcClean(x.name)).join(", "))} işaretli.`:S.length?`${E(S.map(x=>kcClean(x.name)).join(", "))} kategorilerinde sunulur.`:"hangi kategorilerde sunulacağı seçilmedi (isteğe bağlı).";
+ return `<div class="kcStat kcDlStat kcStat-${g.miss.length||g.nosale.length||g.off.length?"warn":S.length?"ok":"none"}" aria-live="polite"><span>İndirilebilir içerik: ${m}</span>${go}</div>`}
+function kcDlWrite(a){if(a.length)state[KC_DLK]=a;else delete state[KC_DLK];save();renderRules();renderProgress();kcSync()}
+function kcDlToggle(k){if(!requireProject())return;let ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null,a=kcDlSet0().slice(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);
+ let order=kcCats().map(kcSrcKey);kcDlWrite(order.filter(x=>a.includes(x)).concat(a.filter(x=>!order.includes(x))));
+ try{let t=fk&&[...document.querySelectorAll(".kcDlChips .kcSrcChip")].find(x=>x.dataset.fk===fk);if(t)t.focus()}catch(e){}}
+function kcDlClear(){if(!requireProject())return;let C=kcCats().map(kcSrcKey);kcDlWrite(kcDlSet0().filter(x=>!C.includes(x)))}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);
+  (root||document).querySelectorAll('.field[data-field-id="mk_lead_magnet"]').forEach(el=>{let old=el.querySelector(".kcDlBox"),h=kcDlBoxHtml();if(!h){if(old)old.remove();return}
+   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){old.replaceWith(n);return}let o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcDlStat").forEach(x=>x.remove());let h=kcDlStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+   let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})};
+ const _ks=kcSync;kcSync=function(){_ks.apply(this,arguments);try{let f=FI.mk_lead_magnet;if(f&&document.querySelector('.field[data-field-id="mk_lead_magnet"] .rule'))kcRule(f)}catch(e){}};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_lead_magnet")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_lead_magnet")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_lead_magnet"&&r&&state.mk_lead_magnet===true&&kcDlLinkOn()){let S=kcDlSel();if(S.length)r+=" İndirilebilir içerik sunulacak kategoriler (İçerik Kategorileri): "+S.map(x=>kcClean(x.name)+(kcCodeOf(x)?" ("+kcCodeOf(x)+")":"")).join(", ")+"."}return r}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcDlGaps(),t="İndirilebilir içerik",m=[g.miss.length?`İndirilebilir içerik için kategori seçimi yapılmış ama 📥 işaretli kaydı olan kategori seçilmemiş: ${g.miss.join(", ")}.`:"",
+  g.nosale.length?`“Satış mesajı yok” türündeki kategoride form karşılığı indirilebilir içerik sunulacak: ${g.nosale.join(", ")} — tonla uyumunu kontrol edin.`:"",
+  g.off.length?`İndirilebilir İçerik “Hayır” ama şu kategoriler indirilebilir içerik için işaretli: ${g.off.join(", ")}.`:""].filter(Boolean).join(" ");
+ return m?[{id:"mk_lead_magnet",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_lead_magnet",k:"Öneri",t,m}]:[]});
