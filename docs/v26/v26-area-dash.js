@@ -17,7 +17,7 @@ const DESC={
  marketing:"Pazarlama stratejisi, içerik ve mesaj standartları, satış dokümanları, kanallar, reklam, ölçüm ile süreç ve ekip kararları (SEO araçları SEO › Kurulum altında).",
  audit:"Kurulum: sitenin SEO kuralları (SEO / Semantik, yapısal veri, AI arama, yerel SEO) ve SEO araçlarının kurulumu. Denetim: yayındaki sitenin denetim kapsamı, kontrolleri, denetim promptu ve bulguları.",
  google:"Google hesapları ve erişim, Cloud projesi, Onay Modu, Tag Manager, Analytics 4, Search Console, Ads, Merchant Center, İşletme Profili ve Looker Studio kurulum kararları.",
- meta:"Meta İşletme Portföyü ve erişim, rıza, Piksel ve Conversions API, Facebook, Instagram, WhatsApp Business, reklam hesabı ve katalog kurulum kararları.",
+ meta:"Hesap, rıza ve ölçüm (İşletme Portföyü ve erişim, KVKK ve ticari ileti, Piksel ve Conversions API); Facebook Sayfası, Instagram ve WhatsApp Business; reklam ve katalog (reklam hesabı, Meta Ads kampanya kararları, Commerce Manager); kurulum talimatı. Diğer menülerdeki Meta kararları “İlgili kararlar” kartında.",
  ai:"Yapay zekâ servislerinde işletme görünürlüğü: ChatGPT, reklamlar, ürün beslemeleri, diğer yapay zekâ platformları, tarayıcı izinleri, sitedeki asistan ve ölçüm.",
  plan:"İçerik planının dönemi ve kayıtları: ürün ve hizmetler, blog, sosyal paylaşımlar, takvim, özel günler, mailing, etkinlikler, reklamlar ve dışa aktarım.",
  creative:"Markanın kreatif çizgisi: kompozisyon ve güvenli alanlar, kreatif tipografi ve renk, grafik öğeler, fotoğraf, hareket ve ses kimliği, video üretimi, sosyal medya şablonları, dijital reklam, basılı uygulamalar, tasarım teslim standardı, brief ve görsel üretimi, şablon sistemi ve marka kreatif kılavuzu.",
@@ -38,7 +38,7 @@ function setOn(o){ON=o;ad.hidden=!o;configPage.classList.toggle("adOn",o);docume
  sideNav.querySelectorAll(".adNav").forEach(b=>{b.classList.toggle("active",o);b.toggleAttribute("aria-current",o)})}
 function render(a){CUR=a;
  let V=areaF(a),n=V.filter(isset).length,t=V.length,p=pc(n,t),nx=V.find(f=>!isset(f)),req=V.filter(f=>f.required&&!isset(f)),C=2*Math.PI*54,dash=(C*p/100).toFixed(1),
-  A=(window.MT_NUM||{})[a],secs=S.filter(s=>AREA(s)===a),groups=[];
+  A=(window.MT_NUM||{})[a],secs=(typeof NAVS==="function"?NAVS():S).filter(s=>AREA(s)===a),groups=[];
  /* Sol menüyle birebir: koşula bağlı olarak menüde gösterilmeyen bölüm (ör. kapalı İçerik Planlama › Etkinlikler) dashboard'da da yok; numaralar menüyle aynı kalır */
  let inNav=new Set([...sideNav.querySelectorAll(".menuSection[data-section]")].map(x=>x.dataset.section));if(secs.some(s=>inNav.has(s.id)))secs=secs.filter(s=>inNav.has(s.id));
  secs.forEach(s=>{let t=GRP(s),g=groups.find(x=>x.t===t);if(!g)groups.push(g={t,list:[]});g.list.push(s)});

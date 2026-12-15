@@ -25,10 +25,10 @@ const J=o=>JSON.stringify(o,null,2);
 const pfBase=()=>(typeof pfFileName==="function"&&pfFileName().replace(/\.json$/,""))||slug();
 
 /* ---------- kararlar ---------- */
-const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO"],["google","Google Servisleri"],["meta","Meta Servisleri"],["ai","Yapay Zekâ"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış İstihbaratı"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"],["plan","İçerik Planlama"]];
+const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO"],["google","Google Servisleri"],["meta","Meta"],["ai","Yapay Zekâ"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış İstihbaratı"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"],["plan","İçerik Planlama"]];
 const ALB=Object.fromEntries(AREAS);
 function fieldsOf(a){try{return F.filter(f=>shown(f)&&navF(f)&&AREA(SI[f.section])===a)}catch(e){return []}}
-function fieldsIn(areas){return areas.flatMap(fieldsOf)}
+function fieldsIn(areas){/* 2026-12-15: paket içeriği KIND'e göre (menüde taşınan bölümler kendi paketinde kalır) */try{return areas.flatMap(a=>F.filter(f=>shown(f)&&navF(f)&&KIND(SI[f.section])===a))}catch(e){return []}}
 function designFields(){try{let ids=["page_design_style","secondary_design_styles","page_layout_approach"].concat(typeof DS_NEWF!=="undefined"?DS_NEWF:[],typeof DS_PARAMS!=="undefined"?DS_PARAMS:[]),secs=new Set(ids.map(id=>FI[id]&&FI[id].section).filter(Boolean));return F.filter(f=>secs.has(f.section)&&shown(f)&&navF(f))}catch(e){return []}}
 const decN=areas=>fieldsIn(areas).filter(isset).length;
 function goF(f){if(!f)return;goToField(f.section,f.id)}
@@ -43,7 +43,7 @@ const MODP={
  meta:{t:"Meta Servisleri Kararları",f:"meta-kararlari",d:"Meta Servisleri kararları (işletme portföyü, Facebook Sayfası, Instagram, WhatsApp Business, Meta Pikseli ve Conversions API, reklam hesabı, katalog), kuralları ve kurulum talimatı. Ortak Bilgiler'in bir kopyası bağlam olarak eklenir.",pf:()=>mtPf()},
  ai:{t:"Yapay Zekâ Kararları",f:"yapay-zeka-kararlari",d:"Yapay zekâ görünürlüğü ve ayarları kararları, kuralları ve talimatı. Ortak Bilgiler'in bir kopyası bağlam olarak eklenir.",pf:()=>yzPf()}};
 const PFX={gg:"google",mt:"meta",yz:"ai"};
-function modOwn(k){let f=FI[k];if(f)return AREA(SI[f.section]);let m=/^(gg|mt|yz)_/.exec(k);return m?PFX[m[1]]:null}
+function modOwn(k){let f=FI[k];if(f)return KIND(SI[f.section]);let m=/^(gg|mt|yz)_/.exec(k);return m?PFX[m[1]]:null}
 function modState(a){let o={};Object.keys(state).forEach(k=>{if(k!=="fieldAgents"&&k!=="fieldNotes"&&modOwn(k)===a)o[k]=state[k]});
  ["fieldAgents","fieldNotes"].forEach(n=>{let fa=state[n];if(fa&&typeof fa==="object"){let x={};Object.keys(fa).forEach(k=>{if(modOwn(k)===a)x[k]=fa[k]});if(Object.keys(x).length)o[n]=x}});return o}
 function modData(a){renderRules();let P=MODP[a];return {format:"web-project-configurator",version:25,part:a,partName:P.t,description:P.d,projectName:String(state.project_name||"").trim(),brandName:String(state.mk_brand_name||"").trim(),savedAt:new Date().toISOString(),state:modState(a),common:exCommon(),rules:{sections:exRules([a])},...P.pf()}}

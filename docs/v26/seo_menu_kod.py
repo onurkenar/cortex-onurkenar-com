@@ -37,6 +37,7 @@ add(None, 'function exRules(areas){return S.filter(s=>areas.includes(AREA(s)))',
 add(None, 'A.includes(AREA(SI[f.section]))&&shown(f)&&navF(f)&&isset(f)).length}', 'A.includes(KIND(SI[f.section]))&&shown(f)&&navF(f)&&isset(f)).length}')
 add(None, 'function exHtml(){let secs=A=>S.filter(s=>A.includes(AREA(s))).length;', 'function exHtml(){let secs=A=>S.filter(s=>A.includes(KIND(s))).length;')
 add(None, 'function mkRuleGroups(){return areaS("marketing").filter(s=>!AU(s))', 'function mkRuleGroups(){return S.filter(s=>KIND(s)==="marketing"&&!AU(s))')
+add(None, 'AU_CMP=["accessibility","i18n","seo","schema",', 'AU_CMP=["accessibility","i18n","seo","seo_content","schema",')  # seo_bol_ekle.py
 add(None, '<button id="sideAuditBtn" type="button" class="sideSubBtn">SEO Denetimi</button>', '<button id="sideAuditBtn" type="button" class="sideSubBtn">SEO</button>')
 
 # ---- v26 blokları (kaynak + HTML) ----
@@ -94,7 +95,7 @@ def main():
     done = skip = 0
     for src, old, new, n in P:
         rest = head + tail
-        if rest.count(old) == 0 and new in rest:
+        if new in rest:  # yeni metin eskiyi içerebilir (sona ekleme) — önce bu kontrol
             skip += 1
             continue
         c = rest.count(old)

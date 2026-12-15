@@ -25,7 +25,7 @@ const isDone=id=>!!(G0().done||{})[id],isSkip=id=>!!(G0().skip||{})[id];
 /* ---------- karar sayaçları ---------- */
 function cnt(test){let L=F.filter(f=>{let s=SI[f.section];return s&&test(s)&&navF(f)&&shown(f)}),D=L.filter(isset);return {a:L.length,d:D.length,first:L.find(f=>!isset(f))||null,firstAny:L[0]||null}}
 const inArea=a=>s=>AREA(s)===a;
-function secsOf(a){return S.filter(s=>AREA(s)===a)}
+function secsOf(a){return (typeof NAVS==="function"?NAVS():S).filter(s=>AREA(s)===a)}
 /* CLAUDE-TALIMATLARI.md'deki faz grupları (v26-prompt-md PR_PH ile aynı sıra) */
 const PHG=[["Proje temeli ve mimari",["Başlangıç","Teknik Mimari","Sunucu & Altyapı"]],["Tasarım ve arayüz",["Tasarım & Arayüz"]],["İçerik ve yönetim",["İçerik & Yönetim"]],["İş modülleri",["İş Modülleri"]],["SEO ve görünürlük",["SEO & Görünürlük"]],["Güvenlik ve gizlilik",["Güvenlik & Gizlilik"]],["Performans, test ve geliştirme süreci",["Performans & Test","Geliştirme Süreci"]],["Yayın ve operasyon",["Yayın & Operasyon"]]];
 /* talimat dosyasının fazları — dosyanın kendisinden okunur (kısa süreli önbellek) */
@@ -85,7 +85,7 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
  /* 5 — Google, Meta, Yapay Zekâ */
  T.push({id:"s-svc",sh:"Google · Meta · Yapay Zekâ",t:"Google, Meta ve Yapay Zekâ kararlarını verin",mod:["google","meta","ai"],why:"Ölçüm ve reklam altyapısı. Google önce gelir: Tag Manager ve Onay Modu, Meta Pikseli dahil diğer etiketlerin de taşıyıcısıdır. Meta, Google'dan sonra; Yapay Zekâ görünürlüğü ise Search Console, Merchant Center ve İşletme Profili gibi kayıtlara dayandığı için en son.",kids:[
   decLeaf("svc-google","Google Servisleri kararları",cnt(inArea("google")),"Tag Manager, Analytics 4, Onay Modu, Search Console, Ads, Merchant Center, İşletme Profili. Kullanmayacağınız servisi kapsam bölümünde kapatın."),
-  decLeaf("svc-meta","Meta Servisleri kararları",cnt(inArea("meta")),"İşletme portföyü, Facebook Sayfası, Instagram, WhatsApp, Meta Pikseli ve reklam hesabı."),
+  decLeaf("svc-meta","Meta kararları",cnt(s=>KIND(s)==="meta"),"İşletme portföyü, Facebook Sayfası, Instagram, WhatsApp, Meta Pikseli ve reklam hesabı."),
   decLeaf("svc-ai","Yapay Zekâ kararları",cnt(inArea("ai")),"ChatGPT ve diğer yapay zekâ asistanlarında görünürlük, tarayıcı izinleri, sitedeki asistan.")]});
  /* 6b — Kreatif Tasarım (2026-12-03) */
  T.push({id:"s-creative",sh:"Kreatif Tasarım",t:"Kreatif Tasarım kurallarını belirleyin",mod:"creative",why:"Markanın Reels, gönderi, reklam, broşür gibi bütün kreatiflerindeki ortak çizgi. Ortak Bilgiler'deki renk, font ve logoya ve Pazarlama'daki kanal ve format seçimlerine dayanır; içerik üretimi başlamadan önce yapılır.",kids:[

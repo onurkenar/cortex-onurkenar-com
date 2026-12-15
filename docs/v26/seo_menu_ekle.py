@@ -8,7 +8,7 @@ Yalnız GÖRÜNÜM: bölümlere iki özellik ekler, başka hiçbir şeye dokunma
               kararı olarak kalır.
   navGroup  — sol menüdeki grup başlığı (GRP()); veri `group`'u (talimat fazları, Proje Kuralları) değişmez.
 
-4. SEO › Kurulum : seo, schema, geo, local (Kararlar › SEO & Görünürlük'ten) + mk_st_* (Pazarlama › SEO Araçları'ndan)
+4. SEO › Kurulum : seo, seo_content (varsa), schema, geo, local (Kararlar › SEO & Görünürlük'ten) + mk_st_* (Pazarlama › SEO Araçları'ndan)
 4. SEO › Denetim : sub="audit" bölümleri (au_*)
 Kararlar'da kalan Analitik bölümünün menü grubu "SEO & Görünürlük" yerine "Ölçüm & Analitik".
 
@@ -17,7 +17,7 @@ Kullanım: python3 -I docs/v26/seo_menu_ekle.py web-proje-gelistirme.html [--und
 """
 import json, sys
 
-KURULUM = ["seo", "schema", "geo", "local"]
+KURULUM = ["seo", "seo_content", "schema", "geo", "local"]  # seo_content: seo_bol_ekle.py (2026-12-15), yoksa atlanır
 ANALYTICS = ("analytics", "Ölçüm & Analitik")
 
 
@@ -33,7 +33,7 @@ def main():
     assert json.dumps(data, ensure_ascii=False) == old, "DATA serileştirmesi birebir değil"
     secs = data["sections"]
     ids = {s["id"] for s in secs}
-    missing = [x for x in KURULUM + [ANALYTICS[0]] if x not in ids]
+    missing = [x for x in KURULUM + [ANALYTICS[0]] if x not in ids and x != "seo_content"]
     assert not missing, f"bölüm yok: {missing}"
     n = 0
     for s in secs:

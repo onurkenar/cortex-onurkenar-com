@@ -1,0 +1,7 @@
+/* 6. Meta menüsü (2026-12-15). Kart görünümü v26-seo-related.css'ten (seoRel, srGrp …).
+   6. Meta dört gruplu (Hesap, Rıza & Ölçüm · Facebook, Instagram & WhatsApp · Reklam & Katalog · Kurulum Talimatı):
+   tek grup döneminde gizlenen grup başlıkları görünür; aramada grup öneki "Meta · ".
+   Kaynak docs/v26/v26-meta-related.css → docs/v26/meta_ilgili_ekle.py */
+#sideNav:not(.searching) .navGroup[data-area="meta"] .navGroupTitle:not(.v26Hidden){display:block}
+/* menü başlığı "Meta": aramada grup öneki "Meta · " */
+#sideNav.searching .navGroup[data-area="meta"] .navGroupTitle:before{content:"Meta · "}

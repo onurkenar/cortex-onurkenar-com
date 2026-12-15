@@ -31,6 +31,7 @@ const OUT={project:"Proje Kuralları, Claude promptu, Claude talimat dosyası (C
 const OKU=/^https:\/\/[^\s"'<>]+$/i;
 const sec=f=>(typeof SI!=="undefined"&&f)?SI[f.section]:null;
 const areaOf=s=>{try{return s?AREA(s):""}catch(e){return ""}};
+const kindOf=s=>{try{return s?(typeof KIND==="function"?KIND(s):AREA(s)):""}catch(e){return ""}};
 const num=id=>{try{return typeof window.fieldNum==="function"?window.fieldNum(id)||"":""}catch(e){return ""}};
 const vis=f=>{try{return shown(f)}catch(e){return true}};
 const has=f=>{try{return isset(f)}catch(e){return false}};
@@ -101,7 +102,7 @@ function effectHtml(f){let a=[],s=sec(f),ar=areaOf(s),r="";try{r=has(f)?rule(f):
  if(f.whatis&&f.whatis.effect)a.push(P(f.whatis.effect));
  if(r)a.push(`<div class="wiRule"><b>Şu anki kural</b><p>${E(r)}</p></div>`);
  else if(f.rule&&!AU(s))a.push(`<div class="wiRule"><b>Karar verilince yazılacak kural kalıbı</b><p>${E(String(f.rule).replace(/\{[a-z]+\}/gi,"[seçiminiz]"))}</p></div>`);
- if(OUT[ar])a.push(`<p><span class="wiK">Kuralın gittiği yerler</span>${E(OUT[ar])}</p>`);
+ if(OUT[kindOf(s)])a.push(`<p><span class="wiK">Kuralın gittiği yerler</span>${E(OUT[kindOf(s)])}</p>`);
  if(ar==="common"){let u=S.filter(x=>(x.refs||[]).includes(f.id));if(u.length)a.push(`<p><span class="wiK">Bu bilgiyi kullanan bölümler (${u.length})</span>${E(u.slice(0,14).map(x=>x.name).join(", "))}${u.length>14?" …":""}</p>`)}
  let opens=[],optOpens=[];F.forEach(g=>{if(g===f)return;[...(g.showIf||[]).map(c=>[c]),...(g.showIfAny||[])].forEach(grp=>{(Array.isArray(grp)?grp:[grp]).forEach(c=>{if(c&&c.field===f.id)opens.push([g,c])})});
   (g.options||[]).forEach(o=>{(o.showIf||[]).forEach(c=>{if(c.field===f.id)optOpens.push([g,o,c])})})});

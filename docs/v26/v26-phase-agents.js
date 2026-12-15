@@ -55,7 +55,7 @@ if(typeof agMd==="function"){const _am=agMd;agMd=function(a,slug){let md=_am.app
   F.map(x=>`- ${x.name} — proje kökündeki \`.mcp.json\`'da \`${x.id}\` (araçlar \`mcp__${mcKey(x.id)}__…\`)`).concat(C.map(x=>`- ${x.name} — Claude hesabına bağlayıcı olarak eklenir; araç adları hesaptaki bağlayıcıya göre değişir`)).join("\n");
  let k=md.indexOf("\n## Skill'ler");return k>0?md.slice(0,k)+body+md.slice(k):md.replace(/\s*$/,"")+body+"\n"}catch(e){return md}};window.agMd=agMd}
 /* Google / Meta / Yapay Zekâ kurulum talimatları (2026-12-01, kullanıcı isteği: "yapay zekâ ve dışa aktara da ajan tablosunu ekle" — kararlar: üç talimata da; Dışa Aktar'da sayfada görünür tablo) */
-const secOf=areas=>DATA.sections.filter(s=>areas.includes(AREA(s))).map(s=>s.id);
+const secOf=areas=>DATA.sections.filter(s=>areas.includes(KIND(s))).map(s=>s.id);
 [["ggSetupMd",["google"]],["mtSetupMd",["meta"]],["yzSetupMd",["ai"]]].forEach(([n,ar])=>{let o=window[n];if(typeof o!=="function")return;
  window[n]=function(){let md=o.apply(this,arguments);try{let b=block(secOf(ar),"Bu talimattaki işleri yapacak ajanlar");if(!b)return md;let k=md.indexOf("\n## ");let ins="\n## Sorumlu ajanlar\nClaude Code'da bu talimatın işleri aşağıdaki alt ajanlara devredilir (ajan dosyaları Claude Code paketindeki `.claude/agents/` klasöründedir); claude.ai'da tablo yalnız hangi uzmanlığın gerektiğini gösterir.\n\n"+b;return k<0?md.replace(/\s*$/,"")+"\n"+ins:md.slice(0,k)+"\n"+ins+md.slice(k)}catch(e){return md}}});
 /* Dışa Aktar sayfası: seçili paketin kartında ajan tablosu (yalnız görünüm) */
