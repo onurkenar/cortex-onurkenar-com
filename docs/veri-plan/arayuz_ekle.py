@@ -34,23 +34,23 @@ VPMD = ('vpmd:{k:"vpmd",t:"Yıllık plan uygulama promptları",ty:"MD",d:"Yıll�
         'fırsat ve rakip açığı raporu, haftalık / aylık içerik planı, reklam planı, birleştirme ve aylık kontrol; Claude Code ya da claude.ai\'a sırayla verilecek tek dosya.",'
         'name:()=>window.VP?VP.fname():"yillik-plan.md",gen:()=>VP.md(),ok:()=>has("vpExportBox"),...areaRow(["dataplan"],"' + LABEL + '"),copy:true},\n ')
 SRC = {
- "v26-nav-numbers.js": [('sales:11,linkedin:12};', 'sales:11,linkedin:12,dataplan:13};', 'linkedin:12,dataplan:13};'),
+ "v26-nav-numbers.js": [('sales:11,linkedin:12};', 'sales:11,linkedin:12,dataplan:13};', 'dataplan:1'),
                         ('["sideLinkedinBtn","linkedin"]]', '["sideLinkedinBtn","linkedin"],["sideDataplanBtn","dataplan"]]', '["sideDataplanBtn","dataplan"]]')],
  "v26-area-dash.js": [('sales:"Satış İstihbaratı",linkedin:"LinkedIn"};', 'sales:"Satış İstihbaratı",linkedin:"LinkedIn",dataplan:"' + LABEL + '"};', 'linkedin:"LinkedIn",dataplan:"'),
                       (' linkedin:"LinkedIn reklamları:', ' dataplan:"' + SDESC + '",\n linkedin:"LinkedIn reklamları:', ' dataplan:"Yıllık içerik ve reklam planı:')],
  "v26-todo.js": [('["linkedin","LinkedIn"]],', '["linkedin","LinkedIn"],["dataplan","' + LABEL + '"]],', '["linkedin","LinkedIn"],["dataplan","'),
                  ('RC={si_refresh:', 'RC={vp_review:{monthly_quarterly:"1m",quarterly:"3m",yearly:"1y"},vp_meta_refresh:{"2w":"2w","4w":"1m"},si_refresh:', 'RC={vp_review:'),
                  ('RO={"ln_optimize|weekly":"1w",', 'RO={"vp_aw_metrics|brand_search":"1m","vp_aw_metrics|share_of_search":"1m","vp_aw_metrics|mentions":"1m","ln_optimize|weekly":"1w",', 'RO={"vp_aw_metrics|brand_search"')],
- "v26-guide.js": [('linkedin:["12","LinkedIn"]};', 'linkedin:["12","LinkedIn"],dataplan:["13","' + LABEL + '"]};', 'dataplan:["13","'),
+ "v26-guide.js": [('linkedin:["12","LinkedIn"]};', 'linkedin:["12","LinkedIn"],dataplan:["13","' + LABEL + '"]};', 'dataplan:["1'),
                   (LN_GUIDE_END, LN_GUIDE_END + GUIDE_STEP, 'id:"s-dataplan"')],
- "v26-noagent.js": [('"sales","linkedin"];', '"sales","linkedin","dataplan"];', '"linkedin","dataplan"];')],
+ "v26-noagent.js": [('"sales","linkedin"];', '"sales","linkedin","dataplan"];', '"linkedin","dataplan"')],
  "v26-phase-agents.js": [('claude:["project","common","marketing","creative","rivals","sales","linkedin"],prompts:["project","common","marketing","plan","google","meta","ai","creative","rivals","sales","linkedin"],marketing:["marketing","plan","creative","rivals","sales","linkedin"],',
                           'claude:["project","common","marketing","creative","rivals","sales","linkedin","dataplan"],prompts:["project","common","marketing","plan","google","meta","ai","creative","rivals","sales","linkedin","dataplan"],marketing:["marketing","plan","creative","rivals","sales","linkedin","dataplan"],',
                           '"linkedin","dataplan"],prompts')],
- "v26-downloads.js": [('["linkedin","LinkedIn"]];\nconst ', '["linkedin","LinkedIn"],["dataplan","' + LABEL + '"]];\nconst ', '["dataplan","' + LABEL + '"]];\nconst '),
+ "v26-downloads.js": [('["linkedin","LinkedIn"]];\nconst ', '["linkedin","LinkedIn"],["dataplan","' + LABEL + '"]];\nconst ', '["dataplan","' + LABEL + '"]'),
                       ('Satış İstihbaratı ve LinkedIn kararları', 'Satış İstihbaratı, LinkedIn ve Yıllık İçerik & Reklam Planı kararları', 'LinkedIn ve Yıllık İçerik & Reklam Planı kararları'),
-                      ('"sales","linkedin"],"Pazarlama"),', '"sales","linkedin","dataplan"],"Pazarlama"),', '"linkedin","dataplan"],"Pazarlama"),'),
-                      ('areas:["marketing","plan","creative","rivals","sales","linkedin"],items:[', 'areas:["marketing","plan","creative","rivals","sales","linkedin","dataplan"],items:[', '"linkedin","dataplan"],items:['),
+                      ('"sales","linkedin"],"Pazarlama"),', '"sales","linkedin","dataplan"],"Pazarlama"),', '"linkedin","dataplan","plan"],"Pazarlama"),'),
+                      ('areas:["marketing","plan","creative","rivals","sales","linkedin"],items:[', 'areas:["marketing","plan","creative","rivals","sales","linkedin","dataplan"],items:[', '"linkedin","dataplan","plan"],items:['),
                       ('[data-mod="linkedin"]\')||rail', '[data-mod="dataplan"]\')||rail.querySelector(\'[data-mod="linkedin"]\')||rail', '[data-mod="dataplan"]\')||rail'),
                       ('lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",', VPMD + 'lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",', 'vpmd:{k:"vpmd"'),
                       ('lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",', VPAW + 'lnmd:{k:"lnmd",t:"LinkedIn reklam promptu",ty:"MD",', 'vpawmd:{k:"vpawmd"'),
@@ -69,7 +69,7 @@ SRC = {
                     ' dataplan:"Yıllık içerik ve reklam planı kuralları')],
 }
 DOC_OLD = 'içeren tek bir prompt üretir.</p></div>'
-DOC_NEW = ('içeren tek bir prompt üretir.</p><p><b>' + LABEL_H + '</b> (modül şeridinde 13. menü) geçmiş 16 ayın Search Console, GA4 ve Google Ads verisine '
+DOC_NEW = ('içeren tek bir prompt üretir.</p><p><b>' + LABEL_H + '</b> (modül şeridinde 12. menü) geçmiş 16 ayın Search Console, GA4 ve Google Ads verisine '
            've SEO araçlarına dayanan yıllık planın kararlarını tutar: kapsam ve hedefler, veri kaynakları ve erişim yolu, satın alma niyeti ve fırsat puanı, '
            'kelime fırsatı eşikleri, rakip içerik açığı, içerik planı kuralları, Meta ve Google reklam planı. Dönem 8.1 Plan &amp; Dönem’den, yayın sıklığı ve '
            'reklam bütçesi Pazarlama kararlarından, rakipler 10.1 Rakip Listesi’nden gelir. Kararlar Proje Kuralları’nda <b>' + LABEL_H + '</b> başlığı altında, '
@@ -132,13 +132,13 @@ def main():
     s = once(s, '${lnPrompt(lnr)}', '${lnPrompt(lnr)}${vpPrompt(vpr)}', '${vpPrompt(vpr)}')
     s = once(s, 'G:LNR});', PHASE, 't:"Yıllık içerik ve reklam planı"')
     s = once(s, 'a==="sales"||a==="linkedin"?"marketing"', 'a==="sales"||a==="linkedin"||a==="dataplan"?"marketing"', 'a==="dataplan"?"marketing"')
-    s = once(s, 'areas:["marketing","google","meta","ai","plan","creative","rivals","sales","linkedin"],', 'areas:["marketing","google","meta","ai","plan","creative","rivals","sales","linkedin","dataplan"],', '"ai","plan","creative","rivals","sales","linkedin","dataplan"],')
+    s = once(s, 'areas:["marketing","google","meta","ai","plan","creative","rivals","sales","linkedin"],', 'areas:["marketing","google","meta","ai","plan","creative","rivals","sales","linkedin","dataplan"],', '"sales","linkedin","dataplan"')
     s = once(s, 'lnm=ap("linkedin"),', 'lnm=ap("linkedin"),vpm=ap("dataplan"),', 'vpm=ap("dataplan"),')
     s = once(s, '"LinkedIn\'i aç","goArea(\'linkedin\')")}', '"LinkedIn\'i aç","goArea(\'linkedin\')")}${mod("' + LABEL + '",`${vpm[0]} / ${vpm[1]} karar verildi.`,"Planı aç","goArea(\'dataplan\')")}', 'goArea(\'dataplan\')")}')
-    s = once(s, '["linkedin","LinkedIn"]];\nfunction dlStat', '["linkedin","LinkedIn"],["dataplan","' + LABEL + '"]];\nfunction dlStat', '["dataplan","' + LABEL + '"]];\nfunction dlStat')
+    s = once(s, '["linkedin","LinkedIn"]];\nfunction dlStat', '["linkedin","LinkedIn"],["dataplan","' + LABEL + '"]];\nfunction dlStat', '["dataplan","' + LABEL + '"],')
     s = once(s, '["linkedin","LinkedIn","goArea(\'linkedin\')"],', '["linkedin","LinkedIn","goArea(\'linkedin\')"],["dataplan","' + LABEL + '","goArea(\'dataplan\')"],', '["dataplan","' + LABEL + '","goArea(\'dataplan\')"]')
     s = once(s, ' linkedin:"M4 4h16v16H4z', ' dataplan:"' + ICON + '",\n linkedin:"M4 4h16v16H4z', ' dataplan:"' + ICON)
-    s = once(s, DOC_OLD, DOC_NEW, '(modül şeridinde 13. menü)')
+    s = once(s, DOC_OLD, DOC_NEW, '<p><b>' + LABEL_H + '</b> (modül şeridinde ')
     open(p, "w", encoding="utf-8").write(s)
     print("tamam")
 

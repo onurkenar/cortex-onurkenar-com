@@ -3037,6 +3037,69 @@ _k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_retarget'][0]
 SECTIONS.insert(_k + 1, CUST_SECTION)
 _co['showIf'][0]['in'].append('customers')
 
+# ---------- 2026-12-15: çok dilli ve uluslararası plan (kullanıcı isteği) ----------
+# Google (2026-12-15 okundu): her dil sürümü ayrı adreste; dile ya da IP'ye göre otomatik yönlendirme yapılmaz; dil sayfanın görünür içeriğinden
+# anlaşılır (lang ve hreflang dil tespitinde kullanılmaz); her sürüm kendini ve diğerlerini listeler, karşılıklı değilse etiketler yok sayılır;
+# otomatik dönüştürme (çeviri dahil) ile değer katmadan çok sayfa üretmek ölçekli içerik kötüye kullanımı örneğidir.
+SRC_MULTI = R('Google Arama — Çok bölgeli ve çok dilli siteler', 'https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites',
+              'Her dil sürümü için ayrı adres; dile ya da IP\'ye göre otomatik yönlendirme yapılmaz; Google sayfanın dilini görünür içerikten belirler, lang özelliğini ve adresi kullanmaz.')
+SRC_LOCALIZED = R('Google Arama — Sayfanızın yerelleştirilmiş sürümleri', 'https://developers.google.com/search/docs/specialty/international/localized-versions',
+                  'Her dil sürümü kendini ve diğer bütün sürümleri listeler; iki sayfa karşılıklı işaret etmezse etiketler yok sayılır; x-default yedek sayfa içindir.')
+SRC_SCALED = R('Google Arama — Spam politikaları (Ölçekli içerik kötüye kullanımı)', 'https://developers.google.com/search/docs/essentials/spam-policies#scaled-content',
+               'Kullanıcıya değer katmadan otomatik dönüşümlerle (eş anlamlılaştırma, çeviri) çok sayıda sayfa üretmek ölçekli içerik kötüye kullanımı örneğidir.')
+LANGS = [('tr', 'Türkçe'), ('en', 'İngilizce'), ('ar', 'Arapça'), ('de', 'Almanca'), ('ru', 'Rusça'), ('other', 'Diğer dil')]
+I18N_GATE = [dict(c) for c in GATE] + [{'field': 'locales', 'in': ['Multi Language', 'Locale Ready']}]
+F_I18N = [
+ M('vp_lang_plan', 'Dil ve Pazar Dağılımı', 'Language & Market Split', 'matrix',
+   'Her dil için hedef pazar, içerik payı, reklam bütçesi payı, içerik yaklaşımı ve öncelik. Satırlar Ortak Bilgiler › Diller\'den gelir.',
+   'Site birden çok dilde yayımlanıyorsa.', 'Türkçe — Türkiye — içerik %70, reklam %60 · İngilizce — Almanya, Birleşik Krallık — içerik %30, reklam %40, yerelleştirme.',
+   'Dil ve pazar dağılımı: {rows}.', [SEOY, PLAN],
+   rows=[{'id': v, 'label': l} for v, l in LANGS], rowsFrom='mk_languages', rowHead='Dil',
+   cols=[{'id': 'market', 'label': 'Hedef ülke / pazar', 'type': 'text', 'placeholder': 'ör. Almanya, Avusturya'},
+         {'id': 'content', 'label': 'İçerik payı', 'type': 'number', 'unit': '%', 'min': 0, 'max': 100, 'decimals': 0},
+         {'id': 'ads', 'label': 'Reklam bütçesi payı', 'type': 'number', 'unit': '%', 'min': 0, 'max': 100, 'decimals': 0},
+         {'id': 'approach', 'label': 'İçerik yaklaşımı', 'type': 'select', 'options': [{'value': 'translate', 'label': 'Çeviri (aynı içerik)'}, {'value': 'localize', 'label': 'Yerelleştirme (uyarlanmış)'}, {'value': 'original', 'label': 'Pazara özgü içerik'}]},
+         {'id': 'priority', 'label': 'Öncelik', 'type': 'select', 'options': [{'value': 'A', 'label': 'A'}, {'value': 'B', 'label': 'B'}, {'value': 'C', 'label': 'C'}]}],
+   mxNote='İçerik ve reklam payları ayrı ayrı toplamda %100 olmalı. Pazar boşsa dil bütün ülkelerde aynı kabul edilir.',
+   gate=I18N_GATE),
+ M('vp_lang_rules', 'Çok Dilli Plan Kuralları', 'Multilingual Plan Rules', 'multiselect',
+   'Dil sürümlerinin planlanma, araştırma, yayın ve ölçüm kuralları. Teknik kurallar (hreflang, adres yapısı, çeviri yayın politikası) Kararlar › Çok Dillilik\'tedir.',
+   'Site birden çok dilde yayımlanıyorsa.', 'Her dil için ayrı anahtar kelime araştırması, dil sürümleri birlikte yayımlanır, reklamlar dil ve ülkeye göre ayrı.',
+   'Çok dilli planda: {labels}.', [SEOY, CSEO, PLAN],
+   [O('kw_per_lang', 'Her dil için ayrı anahtar kelime araştırması (önerilen)', 'Çeviri kelime değil, o dilde aranan kelime.', 'Her çok dilli planda.', 'İngilizce rehber için İngilizce arama hacmi.', 'Her dil ve pazar için anahtar kelimeler o dilde ve o ülkenin verisiyle ayrıca araştırılır; Türkçe kelimelerin çevirisi hedef kelime sayılmaz.'),
+    O('localize', 'Yerelleştirme: para birimi, ölçü, örnek, yasal bilgi', 'Metnin pazara uyarlanması.', 'Yerelleştirme yaklaşımında.', 'Fiyatlar euro, telefon ülke koduyla.', 'Yerelleştirilen içerikte para birimi, ölçü birimleri, tarih biçimi, örnekler, iletişim bilgileri ve yasal metinler hedef pazara uyarlanır.'),
+    O('full_translation', 'Sayfa bütünüyle çevrilir (önerilen)', 'Yalnız menü ve kalıp metin değil.', 'Her dil sürümünde.', 'Gövde metni de çevrilmiş.', 'Dil sürümünde sayfanın ana içeriği de o dilde olur; yalnız menü ve kalıp metni çevrilip içeriği başka dilde bırakılan sayfa yayımlanmaz.'),
+    O('no_scaled', 'Değer katmayan toplu çeviri sayfası üretilmez (önerilen)', 'Ölçekli içerik kötüye kullanımı.', 'Makine çevirisi kullanılıyorsa.', 'Yalnız talebi olan sayfalar çevrilir.', 'Bütün siteyi otomatik çeviriyle çoğaltmak yerine hedef pazarda talebi olan sayfalar çevrilir; makine çevirisi yayımlanmadan önce o dili bilen biri tarafından kontrol edilir.'),
+    O('release_together', 'Dil sürümleri birlikte ya da belirli gecikmeyle yayımlanır', 'Yayın takvimi.', 'İçerik planında.', 'İngilizce sürüm Türkçeden en geç 2 hafta sonra.', 'Her içeriğin dil sürümleri içerik takviminde ayrı satır olarak planlanır; ana dilden sonra en geç belirlenen süre içinde yayımlanır ve yayımlanınca hreflang bağlantıları her iki tarafta da güncellenir.'),
+    O('no_auto_redirect', 'Dile ya da konuma göre otomatik yönlendirme yok', 'Kullanıcı dili kendi seçer.', 'Her çok dilli sitede.', 'Dil seçici, yönlendirme yok.', 'Ziyaretçi tarayıcı diline ya da IP\'ye göre başka dil sürümüne otomatik yönlendirilmez; dil seçici her sayfada görünür.'),
+    O('ads_per_lang', 'Reklamlar dil ve ülkeye göre ayrı', 'Kampanya başına tek dil.', 'Reklam kanalı varsa.', 'Almanya kampanyası Almanca reklamla.', 'Reklam kampanyaları dil ve hedef ülke başına ayrı kurulur; reklam metni ve açılış sayfası hedeflenen dilde olur; bütçe Dil ve Pazar Dağılımı\'ndaki paylara göre dağıtılır.'),
+    O('local_days', 'Her pazarın özel günleri ve mevsimleri', 'Pazara göre takvim.', 'Birden çok ülke hedefleniyorsa.', 'Almanya için farklı tatil ve sezonlar.', 'Her hedef pazarın resmî tatilleri, özel günleri ve sezonları ayrı takvim olarak planlanır; Türkiye takvimi diğer pazarlara uygulanmaz.'),
+    O('local_law', 'Her pazarın mevzuatı ayrıca kontrol edilir', 'Gizlilik, tüketici, reklam kuralları.', 'Yurt dışı pazar hedefleniyorsa.', 'AB pazarında GDPR ve tüketici kuralları.', 'Hedef pazarın kişisel veri, tüketici ve reklam mevzuatı ayrıca kontrol edilir (hukuk birimiyle); Türkiye için yazılan kurallar diğer pazarlara otomatik uygulanmaz.'),
+    O('owner_per_lang', 'Her dilin sorumlusu', 'Editör ya da çevirmen.', 'Her çok dilli planda.', 'İngilizce: dışarıdan editör.', 'Her dil sürümünün içerik ve kalite sorumlusu belirlenir; o dili bilmeyen kişi içerik onaylamaz.'),
+    O('measure_per_lang', 'Sonuçlar dil ve ülkeye göre ölçülür', 'Search Console ve GA4 kırılımı.', 'Her çok dilli planda.', 'İngilizce sürüm: Almanya\'dan tıklama.', 'Organik ve reklam sonuçları dil sürümüne (adres öneki ya da alan adı) ve ülkeye göre ayrı raporlanır.')],
+   gate=I18N_GATE,
+   recommend=[{'field': 'locales', 'map': {'Multi Language': ['kw_per_lang', 'full_translation', 'no_scaled', 'release_together', 'no_auto_redirect', 'measure_per_lang'], 'Locale Ready': ['kw_per_lang', 'no_scaled']}},
+              {'field': 'operating_region', 'map': {'national_intl': ['local_days', 'local_law', 'ads_per_lang'], 'international': ['local_days', 'local_law', 'ads_per_lang', 'localize']}}]),
+ M('vp_lang_delay', 'Dil Sürümü Yayın Gecikmesi', 'Translation Release Delay', 'number',
+   'Ana dildeki içerik yayımlandıktan sonra diğer dil sürümlerinin en geç kaç gün içinde yayımlanacağı.', 'Dil sürümleri ayrı yayımlanıyorsa.', '14 gün.',
+   'Dil sürümleri ana dilden en geç {value} sonra yayımlanır.', [CSEO],
+   unit='gün', min=0, max=180, default=14,
+   gate=I18N_GATE + [{'field': 'vp_lang_rules', 'in': ['release_together']}]),
+]
+I18N_SECTION = {'id': 'vp_i18n', 'name': 'Çok Dilli ve Uluslararası Plan', 'en': 'Multilingual & International Plan', 'icon': '◎',
+  'desc': 'Birden çok dilde yayımlanan sitelerde dil ve pazar başına içerik ve reklam payı, içerik yaklaşımı, anahtar kelime araştırması, yayın takvimi ve ölçüm kuralları',
+  'guide': {'purpose': 'Çok dilli bir site, her dilde ayrı bir pazar demektir. Bu bölüm dil sürümlerini yıllık plana bağlar: hangi dile ne kadar içerik ve bütçe ayrılacağı, içeriğin çevrilip çevrilmeyeceği ya da uyarlanacağı ve sonuçların nasıl ölçüleceği.',
+            'criteria': ['Her dil için hedef pazar ve içerik / reklam payı belli mi?',
+                         'Anahtar kelimeler her dilde ayrıca araştırılıyor mu?',
+                         'Dil sürümlerinin yayın gecikmesi ve sorumlusu belli mi?',
+                         'Hreflang ve çeviri yayın kararları (Kararlar › Çok Dillilik) bu planla tutarlı mı?'],
+            'pitfalls': ['Türkçe anahtar kelimeleri çevirip hedef kelime saymak.',
+                         'Bütün siteyi makine çevirisiyle kontrol etmeden çoğaltmak.',
+                         'Ziyaretçiyi tarayıcı diline göre otomatik yönlendirmek.'],
+            'resources': [SRC_MULTI, SRC_LOCALIZED, SRC_SCALED]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_geo_budget'][0]
+SECTIONS.insert(_k + 1, I18N_SECTION)
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
@@ -3053,6 +3116,7 @@ FIELDS.update({'vp_partners': F_AFF})
 FIELDS.update({'vp_links': F_LINKS})
 FIELDS.update({'vp_prune': F_PRUNE})
 FIELDS.update({'vp_customers': F_CUST})
+FIELDS.update({'vp_i18n': F_I18N})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',

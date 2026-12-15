@@ -23,6 +23,7 @@
   "vp_retarget",
   "vp_customers",
   "vp_geo_budget",
+  "vp_i18n",
   "vp_realloc",
   "vp_lift",
   "vp_lp",
@@ -762,6 +763,44 @@
       "title": "Google — Spam politikaları (kapı sayfaları)",
       "url": "https://developers.google.com/search/docs/essentials/spam-policies",
       "note": "Yalnız yer adı değiştirilmiş benzer sayfalar kapı sayfası sayılır."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_i18n",
+   "name": "Çok Dilli ve Uluslararası Plan",
+   "en": "Multilingual & International Plan",
+   "icon": "◎",
+   "desc": "Birden çok dilde yayımlanan sitelerde dil ve pazar başına içerik ve reklam payı, içerik yaklaşımı, anahtar kelime araştırması, yayın takvimi ve ölçüm kuralları",
+   "guide": {
+    "purpose": "Çok dilli bir site, her dilde ayrı bir pazar demektir. Bu bölüm dil sürümlerini yıllık plana bağlar: hangi dile ne kadar içerik ve bütçe ayrılacağı, içeriğin çevrilip çevrilmeyeceği ya da uyarlanacağı ve sonuçların nasıl ölçüleceği.",
+    "criteria": [
+     "Her dil için hedef pazar ve içerik / reklam payı belli mi?",
+     "Anahtar kelimeler her dilde ayrıca araştırılıyor mu?",
+     "Dil sürümlerinin yayın gecikmesi ve sorumlusu belli mi?",
+     "Hreflang ve çeviri yayın kararları (Kararlar › Çok Dillilik) bu planla tutarlı mı?"
+    ],
+    "pitfalls": [
+     "Türkçe anahtar kelimeleri çevirip hedef kelime saymak.",
+     "Bütün siteyi makine çevirisiyle kontrol etmeden çoğaltmak.",
+     "Ziyaretçiyi tarayıcı diline göre otomatik yönlendirmek."
+    ],
+    "resources": [
+     {
+      "title": "Google Arama — Çok bölgeli ve çok dilli siteler",
+      "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+      "note": "Her dil sürümü için ayrı adres; dile ya da IP'ye göre otomatik yönlendirme yapılmaz; Google sayfanın dilini görünür içerikten belirler, lang özelliğini ve adresi kullanmaz."
+     },
+     {
+      "title": "Google Arama — Sayfanızın yerelleştirilmiş sürümleri",
+      "url": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      "note": "Her dil sürümü kendini ve diğer bütün sürümleri listeler; iki sayfa karşılıklı işaret etmezse etiketler yok sayılır; x-default yedek sayfa içindir."
+     },
+     {
+      "title": "Google Arama — Spam politikaları (Ölçekli içerik kötüye kullanımı)",
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies#scaled-content",
+      "note": "Kullanıcıya değer katmadan otomatik dönüşümlerle (eş anlamlılaştırma, çeviri) çok sayıda sayfa üretmek ölçekli içerik kötüye kullanımı örneğidir."
      }
     ]
    }
@@ -14951,6 +14990,374 @@
       }
      }
     ]
+   }
+  ],
+  "vp_i18n": [
+   {
+    "id": "vp_lang_plan",
+    "label": "Dil ve Pazar Dağılımı",
+    "en": "Language & Market Split",
+    "type": "matrix",
+    "explanation": "Her dil için hedef pazar, içerik payı, reklam bütçesi payı, içerik yaklaşımı ve öncelik. Satırlar Ortak Bilgiler › Diller'den gelir.",
+    "scenario": "Site birden çok dilde yayımlanıyorsa.",
+    "example": "Türkçe — Türkiye — içerik %70, reklam %60 · İngilizce — Almanya, Birleşik Krallık — içerik %30, reklam %40, yerelleştirme.",
+    "rule": "Dil ve pazar dağılımı: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube",
+       "sms",
+       "whatsapp",
+       "gbp",
+       "affiliate",
+       "referral",
+       "links",
+       "customers"
+      ]
+     },
+     {
+      "field": "locales",
+      "in": [
+       "Multi Language",
+       "Locale Ready"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "tr",
+      "label": "Türkçe"
+     },
+     {
+      "id": "en",
+      "label": "İngilizce"
+     },
+     {
+      "id": "ar",
+      "label": "Arapça"
+     },
+     {
+      "id": "de",
+      "label": "Almanca"
+     },
+     {
+      "id": "ru",
+      "label": "Rusça"
+     },
+     {
+      "id": "other",
+      "label": "Diğer dil"
+     }
+    ],
+    "rowsFrom": "mk_languages",
+    "rowHead": "Dil",
+    "cols": [
+     {
+      "id": "market",
+      "label": "Hedef ülke / pazar",
+      "type": "text",
+      "placeholder": "ör. Almanya, Avusturya"
+     },
+     {
+      "id": "content",
+      "label": "İçerik payı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 0
+     },
+     {
+      "id": "ads",
+      "label": "Reklam bütçesi payı",
+      "type": "number",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "decimals": 0
+     },
+     {
+      "id": "approach",
+      "label": "İçerik yaklaşımı",
+      "type": "select",
+      "options": [
+       {
+        "value": "translate",
+        "label": "Çeviri (aynı içerik)"
+       },
+       {
+        "value": "localize",
+        "label": "Yerelleştirme (uyarlanmış)"
+       },
+       {
+        "value": "original",
+        "label": "Pazara özgü içerik"
+       }
+      ]
+     },
+     {
+      "id": "priority",
+      "label": "Öncelik",
+      "type": "select",
+      "options": [
+       {
+        "value": "A",
+        "label": "A"
+       },
+       {
+        "value": "B",
+        "label": "B"
+       },
+       {
+        "value": "C",
+        "label": "C"
+       }
+      ]
+     }
+    ],
+    "mxNote": "İçerik ve reklam payları ayrı ayrı toplamda %100 olmalı. Pazar boşsa dil bütün ülkelerde aynı kabul edilir."
+   },
+   {
+    "id": "vp_lang_rules",
+    "label": "Çok Dilli Plan Kuralları",
+    "en": "Multilingual Plan Rules",
+    "type": "multiselect",
+    "explanation": "Dil sürümlerinin planlanma, araştırma, yayın ve ölçüm kuralları. Teknik kurallar (hreflang, adres yapısı, çeviri yayın politikası) Kararlar › Çok Dillilik'tedir.",
+    "scenario": "Site birden çok dilde yayımlanıyorsa.",
+    "example": "Her dil için ayrı anahtar kelime araştırması, dil sürümleri birlikte yayımlanır, reklamlar dil ve ülkeye göre ayrı.",
+    "rule": "Çok dilli planda: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani",
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube",
+       "sms",
+       "whatsapp",
+       "gbp",
+       "affiliate",
+       "referral",
+       "links",
+       "customers"
+      ]
+     },
+     {
+      "field": "locales",
+      "in": [
+       "Multi Language",
+       "Locale Ready"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "kw_per_lang",
+      "label": "Her dil için ayrı anahtar kelime araştırması (önerilen)",
+      "explanation": "Çeviri kelime değil, o dilde aranan kelime.",
+      "scenario": "Her çok dilli planda.",
+      "example": "İngilizce rehber için İngilizce arama hacmi.",
+      "ruleDetail": "Her dil ve pazar için anahtar kelimeler o dilde ve o ülkenin verisiyle ayrıca araştırılır; Türkçe kelimelerin çevirisi hedef kelime sayılmaz."
+     },
+     {
+      "value": "localize",
+      "label": "Yerelleştirme: para birimi, ölçü, örnek, yasal bilgi",
+      "explanation": "Metnin pazara uyarlanması.",
+      "scenario": "Yerelleştirme yaklaşımında.",
+      "example": "Fiyatlar euro, telefon ülke koduyla.",
+      "ruleDetail": "Yerelleştirilen içerikte para birimi, ölçü birimleri, tarih biçimi, örnekler, iletişim bilgileri ve yasal metinler hedef pazara uyarlanır."
+     },
+     {
+      "value": "full_translation",
+      "label": "Sayfa bütünüyle çevrilir (önerilen)",
+      "explanation": "Yalnız menü ve kalıp metin değil.",
+      "scenario": "Her dil sürümünde.",
+      "example": "Gövde metni de çevrilmiş.",
+      "ruleDetail": "Dil sürümünde sayfanın ana içeriği de o dilde olur; yalnız menü ve kalıp metni çevrilip içeriği başka dilde bırakılan sayfa yayımlanmaz."
+     },
+     {
+      "value": "no_scaled",
+      "label": "Değer katmayan toplu çeviri sayfası üretilmez (önerilen)",
+      "explanation": "Ölçekli içerik kötüye kullanımı.",
+      "scenario": "Makine çevirisi kullanılıyorsa.",
+      "example": "Yalnız talebi olan sayfalar çevrilir.",
+      "ruleDetail": "Bütün siteyi otomatik çeviriyle çoğaltmak yerine hedef pazarda talebi olan sayfalar çevrilir; makine çevirisi yayımlanmadan önce o dili bilen biri tarafından kontrol edilir."
+     },
+     {
+      "value": "release_together",
+      "label": "Dil sürümleri birlikte ya da belirli gecikmeyle yayımlanır",
+      "explanation": "Yayın takvimi.",
+      "scenario": "İçerik planında.",
+      "example": "İngilizce sürüm Türkçeden en geç 2 hafta sonra.",
+      "ruleDetail": "Her içeriğin dil sürümleri içerik takviminde ayrı satır olarak planlanır; ana dilden sonra en geç belirlenen süre içinde yayımlanır ve yayımlanınca hreflang bağlantıları her iki tarafta da güncellenir."
+     },
+     {
+      "value": "no_auto_redirect",
+      "label": "Dile ya da konuma göre otomatik yönlendirme yok",
+      "explanation": "Kullanıcı dili kendi seçer.",
+      "scenario": "Her çok dilli sitede.",
+      "example": "Dil seçici, yönlendirme yok.",
+      "ruleDetail": "Ziyaretçi tarayıcı diline ya da IP'ye göre başka dil sürümüne otomatik yönlendirilmez; dil seçici her sayfada görünür."
+     },
+     {
+      "value": "ads_per_lang",
+      "label": "Reklamlar dil ve ülkeye göre ayrı",
+      "explanation": "Kampanya başına tek dil.",
+      "scenario": "Reklam kanalı varsa.",
+      "example": "Almanya kampanyası Almanca reklamla.",
+      "ruleDetail": "Reklam kampanyaları dil ve hedef ülke başına ayrı kurulur; reklam metni ve açılış sayfası hedeflenen dilde olur; bütçe Dil ve Pazar Dağılımı'ndaki paylara göre dağıtılır."
+     },
+     {
+      "value": "local_days",
+      "label": "Her pazarın özel günleri ve mevsimleri",
+      "explanation": "Pazara göre takvim.",
+      "scenario": "Birden çok ülke hedefleniyorsa.",
+      "example": "Almanya için farklı tatil ve sezonlar.",
+      "ruleDetail": "Her hedef pazarın resmî tatilleri, özel günleri ve sezonları ayrı takvim olarak planlanır; Türkiye takvimi diğer pazarlara uygulanmaz."
+     },
+     {
+      "value": "local_law",
+      "label": "Her pazarın mevzuatı ayrıca kontrol edilir",
+      "explanation": "Gizlilik, tüketici, reklam kuralları.",
+      "scenario": "Yurt dışı pazar hedefleniyorsa.",
+      "example": "AB pazarında GDPR ve tüketici kuralları.",
+      "ruleDetail": "Hedef pazarın kişisel veri, tüketici ve reklam mevzuatı ayrıca kontrol edilir (hukuk birimiyle); Türkiye için yazılan kurallar diğer pazarlara otomatik uygulanmaz."
+     },
+     {
+      "value": "owner_per_lang",
+      "label": "Her dilin sorumlusu",
+      "explanation": "Editör ya da çevirmen.",
+      "scenario": "Her çok dilli planda.",
+      "example": "İngilizce: dışarıdan editör.",
+      "ruleDetail": "Her dil sürümünün içerik ve kalite sorumlusu belirlenir; o dili bilmeyen kişi içerik onaylamaz."
+     },
+     {
+      "value": "measure_per_lang",
+      "label": "Sonuçlar dil ve ülkeye göre ölçülür",
+      "explanation": "Search Console ve GA4 kırılımı.",
+      "scenario": "Her çok dilli planda.",
+      "example": "İngilizce sürüm: Almanya'dan tıklama.",
+      "ruleDetail": "Organik ve reklam sonuçları dil sürümüne (adres öneki ya da alan adı) ve ülkeye göre ayrı raporlanır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "locales",
+      "map": {
+       "Multi Language": [
+        "kw_per_lang",
+        "full_translation",
+        "no_scaled",
+        "release_together",
+        "no_auto_redirect",
+        "measure_per_lang"
+       ],
+       "Locale Ready": [
+        "kw_per_lang",
+        "no_scaled"
+       ]
+      }
+     },
+     {
+      "field": "operating_region",
+      "map": {
+       "national_intl": [
+        "local_days",
+        "local_law",
+        "ads_per_lang"
+       ],
+       "international": [
+        "local_days",
+        "local_law",
+        "ads_per_lang",
+        "localize"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_lang_delay",
+    "label": "Dil Sürümü Yayın Gecikmesi",
+    "en": "Translation Release Delay",
+    "type": "number",
+    "explanation": "Ana dildeki içerik yayımlandıktan sonra diğer dil sürümlerinin en geç kaç gün içinde yayımlanacağı.",
+    "scenario": "Dil sürümleri ayrı yayımlanıyorsa.",
+    "example": "14 gün.",
+    "rule": "Dil sürümleri ana dilden en geç {value} sonra yayımlanır.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube",
+       "sms",
+       "whatsapp",
+       "gbp",
+       "affiliate",
+       "referral",
+       "links",
+       "customers"
+      ]
+     },
+     {
+      "field": "locales",
+      "in": [
+       "Multi Language",
+       "Locale Ready"
+      ]
+     },
+     {
+      "field": "vp_lang_rules",
+      "in": [
+       "release_together"
+      ]
+     }
+    ],
+    "unit": "gün",
+    "min": 0,
+    "max": 180,
+    "default": 14
    }
   ]
  }
