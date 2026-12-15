@@ -2433,7 +2433,7 @@ F_GREFRESH = [
  M('vp_g_refresh', 'Reklam Metni Yenileme Sıklığı', 'Ad Copy Refresh', 'select',
    'Google arama ve Performance Max reklamlarının başlık, açıklama ve görsellerinin ne sıklıkla gözden geçirilip yenileneceğini belirler. Meta\'daki Kreatif Yenileme Sıklığı\'nın Google karşılığıdır.',
    'Google Ads planlanıyorsa.', 'Üç ayda bir gözden geçirme; kampanya dönemlerinde dönemsel başlıklar.',
-   'Google reklam metinleri {label} gözden geçirilir.', [SEM, PERF],
+   'Google reklam metinlerinin gözden geçirilme sıklığı: {label}.', [SEM, PERF],
    [O('monthly', 'Ayda bir', 'Yüksek bütçe, çok kampanya ya da hızlı değişen teklifler.', 'Aylık harcama yüksek, teklifler sık değişiyor.', 'Her ayın ilk haftası.',
       'Her ay öğe grubu ve kampanya düzeyindeki sonuçlar gözden geçirilir; değişiklik yalnız yeterli veri birikmiş reklamlarda yapılır.'),
     O('quarterly', 'Üç ayda bir (önerilen)', 'Çoğu hesap için.', 'Orta bütçe, sabit teklif.', 'Ocak, nisan, temmuz, ekim.',
@@ -2596,6 +2596,64 @@ F_CONTENT.insert(_ie + 1, M('vp_msg_plan', 'SMS ve WhatsApp Planı', 'SMS & What
       'Ret talepleri aynı gün işlenir ve İYS ile eşitlenir; uzun süre etkileşimsiz kalan alıcılar ayrı segmente alınır ve gönderim sıklığı düşürülür.')],
    gate=MSG_GATE,
    recommend=[{'field': 'vp_channels', 'map': {'sms': ['campaign', 'segment', 'cap', 'measure', 'clean'], 'whatsapp': ['campaign', 'segment', 'cap', 'channel', 'measure']}}]))
+
+# ---------- 2026-12-15: Google İşletme Profili gönderileri yıllık planda (kullanıcı isteği) ----------
+# Doğrulanan (2026-12-15, Türkçe Google İşletme Profili Yardım): duyuru türleri Güncelleme / Teklif (başlık + tarih ve saat zorunlu, “Teklifi
+# görüntüle” düğmesi) / Etkinlik (başlık + başlangıç ve bitiş; saat yoksa 24 saat); tarih aralığı olmayan duyurular 6 ay sonra arşivlenir;
+# duyuru planlanabilir, yinelenebilir ve birden çok profilde yayınlanabilir; telefon numarası içeren açıklama işletmeyle bağlantısı
+# doğrulanamazsa reddedilebilir (7342169). Doğrulanmamış telefon / e-posta / sosyal kullanıcı adı içeren duyuru kaldırılabilir, yerine
+# “Şimdi ara” düğmesi; oteller teklif duyurusu açamaz ve fırsat / indirimden söz edemez (7213077).
+SRC_GBPPOST = R('Google İşletme Profili — Duyuru oluşturma ve yönetme', 'https://support.google.com/business/answer/7342169?hl=tr',
+                'Güncelleme, Teklif ve Etkinlik duyuruları; tarih aralığı olmayan duyurular 6 ay sonra arşivlenir; planlama ve yineleme.')
+SRC_GBPPOL = R('Google İşletme Profili — Fotoğraf, video ve duyuru içerik politikası', 'https://support.google.com/business/answer/7213077?hl=tr',
+               'Doğrulanmamış iletişim bilgisi içeren duyuru kaldırılabilir (yerine “Şimdi ara” düğmesi); oteller teklif duyurusu açamaz.')
+_ch = [f for f in F_SCOPE if f['id'] == 'vp_channels'][0]
+_iw = [k for k, o in enumerate(_ch['options']) if o['value'] == 'whatsapp'][0]
+_ch['options'].insert(_iw + 1, O('gbp', 'Google İşletme Profili gönderileri', 'Güncelleme, teklif ve etkinlik duyuruları Arama ve Haritalar\'daki profilde yayınlanır.', 'Yerel müşterisi olan ve İşletme Profili doğrulanmış işletmeler.', 'Haftalık güncelleme, kampanya döneminde teklif duyurusu.',
+   'Google İşletme Profili duyuruları (güncelleme, teklif, etkinlik) yıllık takvime girer; profil ayarları Google Servisleri › İşletme Profili ve Yerel SEO kararlarından alınır.'))
+_ch['recommend'] = _ch['recommend'] + [{'field': 'gbp', 'map': {'true': ['gbp']}}, {'field': 'gg_services', 'map': {'gbp': ['gbp']}}]
+ALL.append('gbp')
+GBP_GATE = [{'field': 'vp_channels', 'in': ['gbp']}]
+F_GBPPOST = [
+ M('vp_gbp_freq', 'İşletme Profili Gönderi Sıklığı', 'Business Profile Post Frequency', 'select',
+   'İşletme Profili\'nde ne sıklıkla duyuru yayınlanacağını belirler. Tarih aralığı olmayan duyurular 6 ay sonra arşivlendiği için profilde her zaman güncel bir duyuru bulunması önerilir.',
+   'İşletme Profili gönderileri planlanıyorsa.', 'Haftada bir güncelleme; kampanya ve etkinliklerde ek duyuru.',
+   'İşletme Profili duyuru sıklığı: {label}.', [CAL, SEOM],
+   [O('weekly', 'Haftada bir (önerilen)', 'Profil sürekli güncel görünür.', 'Düzenli içerik üreten yerel işletmeler.', 'Her pazartesi bir güncelleme.', ''),
+    O('biweekly', 'İki haftada bir', 'Daha az içerik.', 'Küçük ekip.', 'Ayın 1\'i ve 15\'i.', ''),
+    O('monthly', 'Ayda bir', 'En az düzen.', 'İçerik kaynağı az.', 'Her ayın ilk haftası.', ''),
+    O('campaign', 'Yalnız kampanya ve etkinliklerde', 'Düzenli güncelleme yok.', 'Kampanya dışında duyurulacak bir şey yoksa.', 'Yalnız indirim ve etkinlik duyuruları.',
+      'Düzenli güncelleme yayınlanmaz; yalnız Kampanya Takvimi\'ndeki kampanyalar ve etkinlikler için duyuru açılır.')],
+   gate=GBP_GATE),
+ M('vp_gbp_plan', 'İşletme Profili Gönderi Kuralları', 'Business Profile Post Rules', 'multiselect',
+   'İşletme Profili duyurularının neyle ve nasıl hazırlanacağını belirler. Profilin kendisi (doğrulama, kategori, saatler, yorumlar) Google Servisleri › İşletme Profili ve Yerel SEO kararlarındadır.',
+   'İşletme Profili gönderileri planlanıyorsa.', 'Blogdan güncelleme, kampanyalar teklif olarak, etkinlikler etkinlik olarak, UTM\'li düğme, telefon yerine “Şimdi ara”.',
+   'İşletme Profili duyuruları şu kurallarla hazırlanır: {labels}.', [CAL, SEOM],
+   [O('from_blog', 'Blog ve haberlerden güncelleme (önerilen)', 'Yeni yazı ya da haber kısa güncelleme olur.', 'Blog varsa.', 'Yazının özeti + “Daha fazla bilgi” düğmesi.',
+      'Yeni blog yazıları ve haberler kısa “Güncelleme” duyurusuna çevrilir; düğme yazının adresine gider.'),
+    O('offers', 'Kampanyalar “Teklif” olarak', 'Kampanya Takvimi\'ndeki indirimler.', 'Kampanya takvimi varsa (otel değilse).', '“Sezon sonu %20” teklifi, 20–26 Kasım.',
+      'Kampanya Takvimi\'ndeki indirimler başlık, başlangıç ve bitiş tarihiyle “Teklif” duyurusu olarak açılır; kupon kodu ve koşullar eklenir; konaklama işletmeleri (oteller) teklif duyurusu açamaz ve duyuruda indirimden söz edemez.'),
+    O('events', 'Etkinlikler “Etkinlik” olarak', '8.8 Etkinlikler ve marka etkinlikleri.', 'Etkinlik planlanıyorsa.', 'Seminer: başlık, tarih, saat, kayıt düğmesi.',
+      'Etkinlikler başlık, başlangıç ve bitiş tarih / saatiyle “Etkinlik” duyurusu olarak açılır; kayıt düğmesi etkinlik sayfasına gider.'),
+    O('seasonal', 'Özel günler', 'Yüksek önemli özel günler.', 'Özel gün takvimi kullanılıyorsa.', 'Bayram çalışma saatleri duyurusu.',
+      'Yüksek önemli özel günlerde kısa duyuru yayınlanır; tatil ve özel çalışma saatleri ayrıca profilin özel saatlerine girilir.'),
+    O('media', 'Gerçek fotoğraf ve video (önerilen)', 'İşletmenin kendi görselleri.', 'Her duyuruda.', 'Mağaza, ekip, ürün fotoğrafı.',
+      'Her duyuruda işletmeye ait gerçek fotoğraf ya da video kullanılır; yazı ağırlıklı görsel ve stok fotoğraftan kaçınılır.'),
+    O('cta', 'Düğme UTM\'li, iletişim bilgisi metinde yok (önerilen)', 'Telefon için “Şimdi ara” düğmesi.', 'Her duyuruda.', 'Düğme: “Daha fazla bilgi” + UTM; telefon numarası metne yazılmaz.',
+      'Her duyuruda işlem düğmesi bulunur ve bağlantısı UTM\'lidir (utm_source=google, utm_medium=organic, utm_campaign=gbp-…); telefon numarası, e-posta ve sosyal medya kullanıcı adı metne yazılmaz (doğrulanmamış iletişim bilgisi içeren duyuru kaldırılabilir), aranmak için “Şimdi ara” düğmesi kullanılır.'),
+    O('schedule', 'Duyurular önceden planlanır', 'Planlama ve yineleme özelliğiyle.', 'Düzenli gönderi varsa.', 'Ayın güncellemeleri ay başında planlanır.',
+      'Duyurular İşletme Profili\'nin planlama özelliğiyle önceden zamanlanır; düzenli bilgilendirmeler yineleme seçeneğiyle kurulur.'),
+    O('locations', 'Şubelerde konuma özel duyuru', 'Birden çok konum varsa.', 'Şubeli işletmeler.', 'Ortak kampanya tüm profillerde, şube etkinliği yalnız o profilde.',
+      'Ortak duyurular birden çok profilde aynı anda yayınlanır; şubeye özel duyuru yalnız o şubenin profilinde açılır.'),
+    O('measure', 'Sonuç ölçülür', 'Profil etkileşimleri ve UTM tıklamaları.', 'Her planda.', 'Aylık web sitesi tıklaması, arama, yol tarifi.',
+      'Aylık kontrolde İşletme Profili performans raporundaki etkileşimler (web sitesi tıklaması, arama, yol tarifi) ve duyuru düğmelerinin UTM\'li tıklamaları raporlanır.')],
+   gate=GBP_GATE,
+   recommend=[{'field': 'vp_gbp_freq', 'map': {'weekly': ['from_blog', 'offers', 'events', 'media', 'cta', 'schedule', 'measure'], 'biweekly': ['from_blog', 'offers', 'events', 'media', 'cta', 'measure'], 'monthly': ['offers', 'events', 'media', 'cta', 'measure'], 'campaign': ['offers', 'events', 'cta', 'measure']}}]),
+]
+_im = [k for k, f in enumerate(F_CONTENT) if f['id'] == 'vp_msg_plan'][0]
+F_CONTENT[_im + 1:_im + 1] = F_GBPPOST
+_cs = [x for x in SECTIONS if x['id'] == 'vp_content'][0]
+_cs['guide']['resources'] = _cs['guide'].get('resources', []) + [SRC_GBPPOST, SRC_GBPPOL]
 
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
