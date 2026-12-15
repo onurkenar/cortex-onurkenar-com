@@ -27,7 +27,7 @@ function kcWarn(L,i){let w=L[i],c=String(w.code||"").trim(),o=[];if(!kcClean(w.n
  if(!c&&kcClean(w.name)&&kcSug(w.name))o.push("Kod boş: dışa aktarımda "+kcSug(w.name)+" kullanılır.");return o.join(" ")}
 function kcRowHtml(f,w,i,L){let n=i+1,q=E(JSON.stringify(f.id)),wr=kcWarn(L,i),bad=!!w.code&&!/^[A-Z]{3}$/.test(String(w.code).trim()),
  sel=KC_T.map(([v,l])=>`<option value="${E(v)}"${v===w.flag?" selected":""}>${E(l)}</option>`).join("");
- return `<div class="kcRow" role="group" aria-label="Kategori ${n}">`+
+ return `<div class="kcRow" role="group" aria-label="Kategori ${n}" data-ok="${E(norm(kcClean(w.name)))}">`+
   `<label class="kcCell kcCN"><span class="kcL" aria-hidden="true">Kategori adı</span><input class="control kcName" type="text" autocomplete="off" aria-label="Kategori ${n}: ad" placeholder="${E(i?"Kategori adı":"Örn. Hizmetler")}" value="${E(w.name)}" oninput="kcIn(${q},this)"></label>`+
   `<label class="kcCell kcCC"><span class="kcL" aria-hidden="true">Kod</span><input class="control kcCode" type="text" autocomplete="off" spellcheck="false" maxlength="5" aria-label="Kategori ${n}: kod" placeholder="${E(kcSug(w.name)||(i?"KOD":"HZM"))}" value="${E(w.code)}" aria-invalid="${bad}" oninput="kcIn(${q},this)"></label>`+
   `<label class="kcCell kcCT"><span class="kcL" aria-hidden="true">Tür</span><select class="control kcType" data-native aria-label="Kategori ${n}: tür" onchange="kcIn(${q},this)">${sel}</select></label>`+
@@ -41,7 +41,7 @@ function kcWarnAll(b,L){[...b.querySelectorAll(".kcRow")].forEach((r,i)=>{let w=
  if(w){w.textContent=t;w.hidden=!t}c.setAttribute("aria-invalid",String(!!v&&!/^[A-Z]{3}$/.test(v)));c.placeholder=kcSug(r.querySelector(".kcName").value)||(i?"KOD":"HZM")})}
 function kcRule(f){let el=document.querySelector('.field[data-field-id="'+f.id+'"]');if(!el)return;let rb=el.querySelector(".rule"),r=rule(f);
  if(rb&&r)rb.innerHTML="<b>BU SEÇİMDEN OLUŞAN KURAL</b>"+(typeof ruleAgText==="function"?ruleAgText(f,r):E(r));else if(typeof refreshRule==="function")refreshRule(f)}
-function kcSave(id,b){let L=kcRead(id,b),v=kcSer(L);KC_DRAFT[id]=L;if(v)state[id]=v;else delete state[id];faAuto(id);save();renderRules();renderProgress();kcWarnAll(b,L);kcRule(FI[id]);if(typeof kcSync==="function")kcSync()}
+function kcSave(id,b){if(typeof kcRenameScan==="function")kcRenameScan(b);let L=kcRead(id,b),v=kcSer(L);KC_DRAFT[id]=L;if(v)state[id]=v;else delete state[id];faAuto(id);save();renderRules();renderProgress();kcWarnAll(b,L);kcRule(FI[id]);if(typeof kcSync==="function")kcSync()}
 function kcIn(id,el){if(!requireProject()){refreshField(id);return}
  if(el.classList.contains("kcCode")){let u=el.value.toUpperCase();if(u!==el.value){let p=el.selectionStart;el.value=u;try{el.setSelectionRange(p,p)}catch(e){}}}
  kcSave(id,el.closest(".kcBox"))}
@@ -608,3 +608,67 @@ function kcHtInput(el){if(!requireProject()){refreshField("mk_hashtags");return}
   g.only.length?`Etiket Politikası “Yalnız marka etiketi” ama kategori etiketi girilmiş: ${g.only.join(", ")}.`:"",g.ser.length?`Etiketi olmayan seri kategori: ${g.ser.join(", ")}.`:"",
   g.day.length?`Özel gün kategorisinde etiket var (${g.day.join(", ")}); anma ve yas paylaşımlarına etiket eklenmez.`:"",g.miss.length?`13.4 Sosyal Paylaşımlar'da kategori etiketini taşımayan paylaşımlar: ${g.miss.join(", ")}.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_hashtags",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_hashtags",k:"Öneri",t,m}]:[]});
+/* Kategori adı değişince eşlemelerin korunması (2026-12-15, kullanıcı isteği: "Kategori adı değişince eşlemeleri koru").
+   Eşlemeler (mk_cat_sources, mk_cat_types, mk_cat_modules, mk_cat_funnel, mk_cat_share, mk_cat_formats, mk_cat_platforms,
+   mk_cat_hashtags, mk_cat_dl) norm(kategori adı) anahtarıyla, 13.3 Blog / 13.4 Sosyal Paylaşımlar / 13.7 Mailing kayıtları
+   (ip_blogs, ip_posts, ip_mails › kategori) mkSlug(kategori adı) anahtarıyla tutulur; ad değişince ikisi de kopuyordu. Her kategori
+   satırı çizildiği anki anahtarı data-ok'ta taşır; kcSave her yazımda (kcRenameScan) satırın yeni adını eski anahtarla karşılaştırır
+   ve farklıysa eşlemeleri ve kayıtların kategori anahtarını yeni ada taşır (kcRenameKeys). Ad geçici olarak boşaltılırsa (silip
+   yeniden yazma) eski anahtar satırda bekler. Yeni ad başka bir satırın adıyla aynıysa taşınmaz (birleştirme yapılmaz). Silinen
+   kategorilerin eşlemeleri kalır; kategori düzenleyicisinde .kcStat.kcOrStat "Listede olmayan N kategorinin eşlemesi duruyor ·
+   Temizle" (kcOrphClear; kayıtlara dokunmaz). */
+const KC_MAPK=["mk_cat_sources","mk_cat_types","mk_cat_modules","mk_cat_funnel","mk_cat_share","mk_cat_formats","mk_cat_platforms","mk_cat_hashtags"],KC_RECK=["ip_blogs","ip_posts","ip_mails"];
+function kcSlugOf(k){return String(k||"").replace(/ /g,"-")}
+function kcRenameKeys(o,n){if(!o||!n||o===n)return;
+ KC_MAPK.forEach(K=>{let m=state[K];if(!m||typeof m!=="object"||Array.isArray(m)||!(o in m)||(n in m))return;let c=Object.assign({},m);c[n]=c[o];delete c[o];state[K]=c});
+ let dl=state.mk_cat_dl;if(Array.isArray(dl)&&dl.includes(o)&&!dl.includes(n))state.mk_cat_dl=dl.map(x=>x===o?n:x);
+ let os=kcSlugOf(o),ns=kcSlugOf(n);if(os===ns)return;
+ KC_RECK.forEach(K=>{let v=state[K];if(!v||typeof v!=="object"||Array.isArray(v))return;let ch=false,c={};Object.keys(v).forEach(id=>{let r=v[id];if(r&&typeof r==="object"&&r.kategori===os){c[id]=Object.assign({},r,{kategori:ns});ch=true}else c[id]=r});if(ch)state[K]=c})}
+function kcRenameScan(b){if(!b)return false;let R=[...b.querySelectorAll(".kcRow")],keys=R.map(r=>norm(kcClean(r.querySelector(".kcName").value))),moved=false;
+ R.forEach((r,i)=>{let ok=r.dataset.ok||"",nk=keys[i];if(!nk||nk===ok)return;if(!ok){r.dataset.ok=nk;return}
+  if(keys.some((k,j)=>j!==i&&k===nk))return;let olds=R.some((x,j)=>j!==i&&(x.dataset.ok||"")===nk);if(olds)return;
+  kcRenameKeys(ok,nk);r.dataset.ok=nk;moved=true});return moved}
+function kcOrphans(){let live=new Set(kcCats().map(kcSrcKey)),o=new Set();document.querySelectorAll(".kcBox .kcRow").forEach(r=>{if(r.dataset.ok)live.add(r.dataset.ok)});KC_MAPK.forEach(K=>{let m=state[K];if(m&&typeof m==="object"&&!Array.isArray(m))Object.keys(m).forEach(k=>{if(!live.has(k))o.add(k)})});
+ (Array.isArray(state.mk_cat_dl)?state.mk_cat_dl:[]).forEach(k=>{if(!live.has(k))o.add(k)});return [...o]}
+function kcOrStatHtml(){let o=kcOrphans();if(!o.length||!kcCats().length)return "";return `<div class="kcStat kcOrStat kcStat-none" aria-live="polite"><span>Listede olmayan ${o.length} kategorinin eşlemesi duruyor (silinmiş ya da adı başka yerde değişmiş): ${E(o.join(", "))}.</span><button type="button" class="linkBtn" data-v26="view" onclick="kcOrphClear()">Bu eşlemeleri temizle</button></div>`}
+function kcOrphClear(){if(!requireProject())return;let live=new Set(kcCats().map(kcSrcKey));KC_MAPK.forEach(K=>{let m=state[K];if(!m||typeof m!=="object"||Array.isArray(m))return;let c={};Object.keys(m).forEach(k=>{if(live.has(k))c[k]=m[k]});if(Object.keys(c).length)state[K]=c;else delete state[K]});
+ if(Array.isArray(state.mk_cat_dl)){let a=state.mk_cat_dl.filter(k=>live.has(k));if(a.length)state.mk_cat_dl=a;else delete state.mk_cat_dl}save();renderRules();renderProgress();kcSync()}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcOrStat").forEach(x=>x.remove());let h=kcOrStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+  let s=[...b.querySelectorAll(":scope>.kcStat")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})}}
+/* Kategori özet kartı (2026-12-15, kullanıcı isteği: "Kategori özet kartını ekle"). İçerik Kategorileri düzenleyicisinin altında
+   açılır <details class="kcSum"> "Kategori özeti": kategori başına bir kart (ad, kod, seri / satış mesajı yok etiketleri) ve o
+   kategorinin bütün eşlemeleri — yayın payı (blog / paylaşım), huni aşamaları, yazı türleri, hizmet yazısı modülleri, konu kaynakları,
+   içerik formatları, mecralar, kategori etiketi, indirilebilir içerik, özel gün içeriklerinin gittiği kategori — ve 13.3 / 13.4 / 13.7
+   kayıt sayıları. Yalnız ilgili karar görünür ve en az bir kategoride değeri olan satırlar çizilir; satır başlığı ilgili karara gider.
+   "Özeti kopyala" Markdown tablo üretir. Açık / kapalı durumu oturumluk (KC_SUM_OPEN; eşleme varsa ilk çizimde açık). Yalnız görünüm:
+   kural, prompt, kayıt değişmez. */
+let KC_SUM_OPEN=null;
+function kcSumDims(){let L=[];const add=(lab,fid,on,val)=>{if(on)L.push({lab,fid,val})};
+ add("Blog payı","mk_blog_cadence",kcShOn("b"),x=>{let p=kcShOf(x,"b"),e=kcShExp(x,"b");return p==null?"":"%"+kcShFmt(p)+(e!=null?` (≈ ${e} yazı)`:"")});
+ add("Paylaşım payı","mk_social_cadence",kcShOn("s"),x=>{let p=kcShOf(x,"s"),e=kcShExp(x,"s");return p==null?"":"%"+kcShFmt(p)+(e!=null?` (≈ ${e} paylaşım)`:"")});
+ add("Huni","mk_funnel",kcFnLinkOn(),x=>kcFnOf(x).map(kcFnLab).join(", "));
+ add("Yazı türleri","mk_blog_types",kcBtLinkOn(),x=>kcBtOf(x).map(kcBtLab).join(", "));
+ add("Hizmet yazısı modülleri","mk_blog_service_modules",kcMdLinkOn(),x=>kcMdOf(x).map(kcMdLab).join(", "));
+ add("Konu kaynakları","mk_topic_sources",kcSrcLinkOn(),x=>kcSrcOf(x).map(kcSrcLab).join(", "));
+ add("İçerik formatları","mk_formats",kcFmLinkOn(),x=>kcFmOf(x).map(kcFmLab).join(", "));
+ add("Mecralar","mk_platforms",kcPlLinkOn(),x=>kcPlOf(x).map(kcPlLab).join(", "));
+ add("Kategori etiketi","mk_hashtags",kcHtLinkOn(),x=>kcHtOf(x));
+ add("İndirilebilir içerik","mk_lead_magnet",kcDlLinkOn()&&state.mk_lead_magnet===true,x=>kcDlOn(x)?"Sunulur":"");
+ add("Özel gün içerikleri","mk_days_on",kcDayLinkOn()&&state.mk_days_on===true,x=>{let d=kcDayCat();return d.x&&kcSrcKey(d.x)===kcSrcKey(x)?"Bu kategoriye yazılır":""});
+ return L}
+function kcSumRecs(x){let k=kcBtKey(x),c=id=>{let v=state[id];return k&&v&&typeof v==="object"&&!Array.isArray(v)?Object.values(v).filter(r=>r&&r.kategori===k).length:0};
+ return [["13.3","yazı",c("ip_blogs")],["13.4","paylaşım",c("ip_posts")],["13.7","mail",c("ip_mails")]].filter(a=>a[2]).map(a=>`${a[1]} ${a[2]}`).join(" · ")}
+function kcSumTags(x){return [kcIsSer(x)?"seri":"",kcIsNoSale(x)?"satış mesajı yok":""].filter(Boolean)}
+function kcSumHtml(){let C=kcCats();if(!C.length)return "";let D=kcSumDims().filter(d=>C.some(x=>d.val(x))),any=D.length||C.some(x=>kcSumRecs(x));
+ let open=KC_SUM_OPEN==null?!!D.length:KC_SUM_OPEN;
+ let cards=C.map(x=>{let t=kcSumTags(x),r=kcSumRecs(x),rows=D.map(d=>{let v=d.val(x),f=FI[d.fid];return `<div class="kcSumLine"><button type="button" class="linkBtn kcSumLab" data-v26="view" onclick="goToField('${f?f.section:""}','${d.fid}')">${E(d.lab)}</button><span class="${v?"":"kcSumNone"}">${v?E(v):"—"}</span></div>`}).join("");
+  return `<div class="kcSumCard"><div class="kcSumHead"><b>${E(kcClean(x.name))}</b>${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}${t.map(z=>` <span class="kcSumTag">${E(z)}</span>`).join("")}</div>${r?`<div class="kcSumRec">13. İçerik Planlama: ${E(r)}</div>`:""}${rows||`<div class="kcSumNone">Henüz eşleme yok.</div>`}</div>`}).join("");
+ return `<details class="kcSum"${open?" open":""} ontoggle="KC_SUM_OPEN=this.open"><summary data-v26="view">Kategori özeti <small>${C.length} kategori${D.length?` · ${D.length} bağlantı`:""}</small></summary>${any?`<div class="kcSumBar"><button type="button" class="linkBtn" data-v26="view" onclick="kcSumCopy(this)">Özeti kopyala (Markdown tablo)</button></div>`:""}<div class="kcSumGrid">${cards}</div>${!D.length?`<p class="kcSumNote">Konu kaynakları, yazı türleri, huni, yayın payı, formatlar, mecralar ve etiket kararlarının altındaki kategori tablolarında seçim yapıldıkça burada görünür.</p>`:""}</details>`}
+function kcSumMd(){let C=kcCats(),D=kcSumDims().filter(d=>C.some(x=>d.val(x))),cell=v=>String(v||"—").replace(/\|/g,"/");
+ let h=["Kategori","Kod","Tür"].concat(D.map(d=>d.lab)).concat(["13. İçerik Planlama kayıtları"]);
+ return ["| "+h.join(" | ")+" |","| "+h.map(()=>"---").join(" | ")+" |"].concat(C.map(x=>"| "+[kcClean(x.name),kcCodeOf(x),kcSumTags(x).join(", ")].concat(D.map(d=>d.val(x))).concat([kcSumRecs(x)]).map(cell).join(" | ")+" |")).join("\n")}
+function kcSumCopy(btn){let t=kcSumMd(),done=()=>{let o=btn.textContent;btn.textContent="Kopyalandı ✓";setTimeout(()=>{btn.textContent=o},2000)};
+ try{navigator.clipboard.writeText(t).then(done,()=>{kcSumFallback(t);done()})}catch(e){kcSumFallback(t);done()}}
+function kcSumFallback(t){let a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);document.querySelectorAll(".kcBox").forEach(b=>{let old=b.querySelector(":scope>.kcSum"),h=kcSumHtml();if(!h){if(old)old.remove();return}
+  let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){if(old.contains(document.activeElement)&&document.activeElement.tagName!=="SUMMARY")return;old.replaceWith(n);return}b.appendChild(n)})}}

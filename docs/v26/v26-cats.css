@@ -80,3 +80,23 @@
 .kcHtRow .kcHtWarn[hidden]{display:none}
 [data-theme="dark"] .kcHtRow .kcHtWarn{color:#f3c27a}
 @media (max-width:600px){.kcHtRow{grid-template-columns:1fr}}
+/* Kategori özet kartı (2026-12-15) */
+.kcSum{margin-top:6px;border:1px solid #dde0e4;border-radius:12px;background:#fafbfc}
+.kcSum>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:14px}
+.kcSum>summary small{font-weight:600;color:#6b727c;margin-left:6px}
+.kcSumBar{padding:0 14px 6px}
+.kcSumGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;padding:0 14px 14px}
+.kcSumCard{border:1px solid #e3e6ea;border-radius:10px;background:#fff;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.kcSumHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:14px}
+.kcSumHead small{font-weight:700;color:#6b727c;letter-spacing:.04em}
+.kcSumTag{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#eef1f5;color:#3b4049}
+.kcSumRec{font-size:12.5px;color:#6b727c;margin-bottom:2px}
+.kcSumLine{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:8px;font-size:13px;align-items:start}
+.kcSumLab{text-align:left;font-size:12.5px}
+.kcSumNone{color:#9aa1aa}
+.kcSumNote{margin:0;padding:0 14px 12px;font-size:13px;color:#6b727c}
+[data-theme="dark"] .kcSum{background:var(--surface);border-color:var(--border)}
+[data-theme="dark"] .kcSumCard{background:rgba(255,255,255,.03);border-color:var(--border)}
+[data-theme="dark"] .kcSum>summary small,[data-theme="dark"] .kcSumHead small,[data-theme="dark"] .kcSumRec,[data-theme="dark"] .kcSumNote{color:var(--muted)}
+[data-theme="dark"] .kcSumTag{background:rgba(255,255,255,.08);color:var(--text)}
+[data-theme="dark"] .kcSumNone{color:var(--muted)}
