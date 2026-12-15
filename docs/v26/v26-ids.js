@@ -101,12 +101,12 @@ function dmBrand(){return String(state.mk_brand_name||state.project_name||"Proje
 function dmUse(){let ch=sv("mk_ads_channels")||[],an=sv("analytics_tool")||[],gs=sv("gg_services")||[],ms=sv("mt_services")||[];let id=k=>mkId(k);
  return{gtm:!!id("gtm")||an.includes("GTM")||gs.includes("gtm"),ga4:!!id("ga4")||an.includes("GA4")||gs.includes("ga4"),ads:ch.includes("google")||gs.includes("ads")||!!id("gads_conversion"),
   meta:ch.includes("meta")||ms.includes("pixel")||!!id("meta_pixel"),tiktok:ch.includes("tiktok")||!!id("tiktok_pixel"),linkedin:ch.includes("linkedin")||!!id("linkedin_partner"),
-  ms:ch.includes("microsoft")||!!id("ms_uet"),x:ch.includes("x")||!!id("x_pixel"),pin:ch.includes("pinterest")||!!id("pinterest_tag"),clarity:an.includes("Microsoft Clarity")||!!id("clarity"),hotjar:an.includes("Hotjar")||!!id("hotjar")}}
+  ms:ch.includes("microsoft")||!!id("ms_uet"),x:ch.includes("x")||!!id("x_pixel"),pin:ch.includes("pinterest")||!!id("pinterest_tag"),clarity:an.includes("Microsoft Clarity")||!!id("clarity"),hotjar:an.includes("Hotjar")||!!id("hotjar"),ym:an.includes("Yandex Metrica")||!!id("yandex_metrica")}}
 function dmGtmCode(id){return [CMT("Google Tag Manager"),SC+' async src="https://www.googletagmanager.com/gtm.js?id='+id+'">'+SCE,SC+">","window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());",SCE,CMT("End Google Tag Manager")].join("\n")}
 function dmTagCode(id){return [CMT("Google tag"),SC+' async src="https://www.googletagmanager.com/gtm.js?id='+id+'">'+SCE,SC+">","  window.dataLayer = window.dataLayer || [];","  function gtag(){dataLayer.push(arguments);}","  gtag('js', new Date());",SCE].join("\n")}
 function dmConsentCode(){return [SC+">","window.dataLayer = window.dataLayer || [];","function gtag(){dataLayer.push(arguments);}","gtag('consent', 'default', {","  'ad_storage': 'denied',","  'ad_user_data': 'denied',","  'ad_personalization': 'denied',","  'analytics_storage': 'denied',","  'wait_for_update': 500","});",SCE].join("\n")}
 /* Alan adı doğrulama meta etiketleri (2026-12-01): yalnız girilmiş değerler. */
-const DM_VER=[["gsc_verify","google-site-verification"],["bing_verify","msvalidate.01"],["yandex_verify","yandex-verification"],["pinterest_verify","p:domain_verify"],["meta_domain_verify","facebook-domain-verification"]];
+const DM_VER=[["gsc_verify","google-site-verification"],["bing_verify","msvalidate.01"],["yandex_verify","yandex-verification"],["seznam_verify","seznam-wmt"],["pinterest_verify","p:domain_verify"],["meta_domain_verify","facebook-domain-verification"]];
 function dmVerify(){return DM_VER.map(([k,n])=>{let v=mkId(k);return v?'<meta name="'+n+'" content="'+v.replace(/["<>&]/g,"")+'">':""}).filter(Boolean)}
 function dmRule(k){let f=FI[k];return f&&shown(f)&&isset(f)?rule(f):""}
 function devMail(){let U=dmUse(),I=dmIds(),site=dmSite(),br=dmBrand(),dm=state.devMail||{},S=[],n=0,id=k=>mkId(k),H=t=>{n++;S.push("\n"+n+". "+t.toLocaleUpperCase("tr")+"\n")};
@@ -146,6 +146,7 @@ function devMail(){let U=dmUse(),I=dmIds(),site=dmSite(),br=dmBrand(),dm=state.d
   if(U.x)L.push("X Pikseli"+(id("x_pixel")?" ("+id("x_pixel")+")":"")+": temel kod X Ads › Olay yöneticisi'nden alınır"+(id("x_events")?"; olay kimlikleri: "+id("x_events"):"")+". Sunucu tarafı Tag Manager kullanılıyorsa “X Ads Conversion API (Official)” şablonu (https://docs.x.com/x-ads-api/measurement/gtm-server-side); tekilleştirme anahtarı conversion_id.");
   if(U.clarity)L.push("Microsoft Clarity"+(id("clarity")?" ("+id("clarity")+")":"")+": yalnız analitik izni verilince yüklenir.");
   if(U.hotjar)L.push("Hotjar"+(id("hotjar")?" ("+id("hotjar")+")":"")+": yalnız analitik izni verilince yüklenir.");
+  if(U.ym)L.push("Yandex Metrica"+(id("yandex_metrica")?" (sayaç "+id("yandex_metrica")+")":"")+": yalnız analitik izni verilince yüklenir; Webvisor (oturum kaydı) açıksa kişisel veri girilen alanlara ym-disable-keys, kişisel veri gösteren öğelere ym-hide-content sınıfı verilir (https://yandex.com/support/metrica/en/webvisor/settings).");
   if(L.length){H("Sosyal medya ve reklam etiketleri");S.push(L.map(x=>"- "+x).join("\n")+"\n\nBütün etiketler yalnız ilgili izin (pazarlama / analitik) verildikten sonra tetiklenir.")}}
  /* Alan adları (2026-12-02): ana adres + ek alan adları ve rolleri (v26-domains.js window.domList) */
  if(DM_SEL.domains&&typeof domList==="function"){let L=domList();if(L.length){H("Alan adları");let RL=Object.fromEntries((window.DOM&&DOM.ROLES)||[]),m=site||"";

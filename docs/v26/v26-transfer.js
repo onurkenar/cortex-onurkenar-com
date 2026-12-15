@@ -40,6 +40,7 @@ const V=[
   act:NO+" TikTok'un bölgeye özel koşulları ABD, AEA / İsviçre / BK, Brezilya ve Japonya'yı kapsıyor.",url:"https://ads.tiktok.com/i18n/official/policy/jurisdiction-specific-terms"},
  {k:"linkedin",ad:"LinkedIn (Insight Tag, reklam)",re:/linkedin/i,on:()=>has("mk_ads_channels","linkedin"),tr:"yok",act:NO,url:"https://www.linkedin.com/legal/l/dpa"},
  {k:"hotjar",ad:"Hotjar",re:/hotjar/i,on:()=>has("analytics_tool","Hotjar"),tr:"yok",act:NO,url:""},
+ {k:"yandex_metrica",ad:"Yandex Metrica",re:/yandex|metri[ck]a/i,on:()=>has("analytics_tool","Yandex Metrica"),tr:"yok",act:NO+" Türkiye'deki müşteriler için sözleşen taraf Yandex'in İstanbul'daki şirketidir; Metrica koşullarında ve veri işleme sözleşmesinde verinin saklandığı ülke yazmaz, Yandex'in Türkiye gizlilik politikası Rusya dahil üçüncü ülkelere aktarımdan söz eder.",url:"https://yandex.com/legal/metrica_agreement/en/"},
  {k:"x",ad:"X (Twitter) Ads",re:/\bx\s*ads|twitter/i,on:()=>has("mk_ads_channels","x"),tr:"bilinmiyor",act:"Sağlayıcının veri işleme belgesi doğrulanamadı: Türkiye hükmü olup olmadığı sağlayıcıdan sorulur; yoksa KVKK standart sözleşmesi imzalanır ve bildirilir.",url:""},
  {k:"pinterest",ad:"Pinterest",re:/pinterest/i,on:()=>has("mk_ads_channels","pinterest"),tr:"bilinmiyor",act:"Sağlayıcının veri işleme belgesi doğrulanamadı: Türkiye hükmü olup olmadığı sağlayıcıdan sorulur; yoksa KVKK standart sözleşmesi imzalanır ve bildirilir.",url:""},
  {k:"other",ad:"",re:/^$/,on:()=>false,tr:"bilinmiyor",act:"",url:""}

@@ -11,9 +11,10 @@ if(window.SEO_REL_ON)return;window.SEO_REL_ON=1;
 const REL=[
  {k:"hreflang",t:"Çok Dillilik › hreflang",why:"Dil ve bölge sürümlerinin arama motorlarına bildirilmesi; sitenin dil yapısına bağlı olduğu için Çok Dillilik bölümünde.",ids:()=>["hreflang_method","hreflang_rules","hreflang_codes"]},
  {k:"gsc",t:"Google › Search Console",why:"Site doğrulama, site haritası gönderimi, dizine ekleme ve arama performansı; Google hesaplarıyla birlikte kurulur.",ids:()=>secIds("gg_gsc")},
+ {k:"microsoft",t:"Yapay Zekâ › Microsoft Copilot ve Bing",why:"Bing Webmaster Tools, IndexNow ve Bing Places; Copilot görünürlüğüyle birlikte kurulduğu için Yapay Zekâ menüsünde.",ids:()=>["yz_microsoft"]},
  {k:"analytics",t:"Kararlar › Analitik",why:"Organik trafiğin ve dönüşümlerin ölçümü; sitenin genel ölçüm kararı.",ids:()=>secIds("analytics")},
  {k:"rivals",t:"Rakipler › SEO'da Rakip Karşılaştırması",why:"SEO'da karşılaştırılacak rakipler ve ölçütler; rakip listesine bağlı.",ids:()=>secIds("rv_seo")}];
-const SEC_REL={seo:["hreflang","gsc"],schema:["gsc"],local:["gsc"],mk_st_scope:["rivals"],mk_st_setup:["gsc","analytics"],mk_st_rank:["rivals"],mk_st_research:["rivals"],mk_st_report:["gsc","analytics"]};
+const SEC_REL={seo:["hreflang","gsc","microsoft"],schema:["gsc"],local:["gsc"],mk_st_scope:["rivals"],mk_st_setup:["gsc","analytics"],mk_st_rank:["rivals"],mk_st_research:["rivals"],mk_st_report:["gsc","analytics"]};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function secIds(sid){return (typeof F!=="undefined"?F:DATA.fields).filter(f=>f.section===sid).map(f=>f.id)}
 function num(id){try{return typeof window.fieldNum==="function"?(window.fieldNum(id)||""):""}catch(e){return ""}}
