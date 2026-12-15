@@ -2520,6 +2520,44 @@ _gs = [x for x in SECTIONS if x['id'] == 'vp_google'][0]
 _gs['guide']['resources'] = _gs['guide'].get('resources', []) + [SRC_PAIDORG]
 _gs['guide']['pitfalls'] = _gs['guide'].get('pitfalls', []) + ['Organikte 1. sıradayız diye marka reklamını rakip reklamlarını kontrol etmeden ve toplam tıklamayı ölçmeden kapatmak.']
 
+# ---------- 2026-12-15: yönetici özeti (kullanıcı isteği) ----------
+_st = [f for f in F_REP if f['id'] == 'vp_stages'][0]
+_im = [k for k, o in enumerate(_st['options']) if o['value'] == 'merge'][0]
+_st['options'].insert(_im + 1, O('summary', 'Yönetici özeti (önerilen)', 'Planı onaylayacak kişi için tek sayfalık özet: hedefler, bütçe, kampanyalar, en büyük fırsatlar ve riskler, karar bekleyenler.', 'Planı onaylayacak biri varsa.', 'yonetici-ozeti.md.', ''))
+SUM_PARTS = [
+ O('goals', 'Hedefler ve beklenen sonuç (önerilen)', 'Yıllık sayısal hedefler ve plan sonunda beklenen.', 'Her özette.', 'Organik dönüşüm 900, reklam ROAS 4.', 'Yıllık hedefler ve planın beklenen sonucu (tahminse aralık ve varsayım).'),
+ O('budget', 'Yıllık bütçe ve dağılımı (önerilen)', 'Kanal ve ay bazında toplam.', 'Her özette.', 'Yıllık 540.000 TL: Google %55, Meta %35, etkinlik %10.', 'Yıllık toplam bütçe, kanal payları ve en yoğun aylar; enflasyon ayarı varsa ayarlı toplam.'),
+ O('channels', 'Kanalların rolü', 'Her kanalın planda ne işe yaradığı.', 'Birden çok kanal varsa.', 'Blog: ticari aramalarda görünürlük; Meta: kategori talebi.', 'Kanal başına bir cümlelik rol ve beklenen katkı.'),
+ O('products', 'Öne çıkan ürün ve hizmetler', 'A öncelikli ürünler.', 'Ürün öncelikleri girildiyse.', 'Hizmet A ve Hizmet B öncelikli.', 'Planın öne çıkardığı A öncelikli ürün / hizmetler ve gerekçesi.'),
+ O('campaigns', 'Önemli kampanya ve lansmanlar (önerilen)', 'Kampanya takvimindeki büyük dönemler.', 'Kampanya takvimi varsa.', 'Kasım sezon sonu indirimi, mart lansmanı.', 'Yılın önemli kampanya, indirim ve lansman tarihleri ve beklenen etkisi.'),
+ O('opportunities', 'En büyük 5 fırsat', 'Fırsat raporundaki en yüksek puanlılar.', 'Fırsat raporu üretildiyse.', '“… fiyatları” kelimesinde 4. sıradan ilk 3\'e.', 'Fırsat raporundaki en yüksek puanlı 5 fırsat ve tahmini aylık değeri.'),
+ O('risks', 'En büyük 3 risk ve B planı (önerilen)', 'Riskler ve B Planı\'ndan.', 'Riskler seçildiyse.', 'Ölçüm kopması → bütçe dondurulur.', 'En büyük 3 risk, tetiği ve B planı.'),
+ O('owners', 'Sorumlular', 'Kanal ve ortak iş sorumluları.', 'Sorumlular girildiyse.', 'Google Ads: ajans, onay: işletme sahibi.', 'Kanal ve ortak işlerin sorumluları ve onaylayanları.'),
+ O('decisions', 'Karar bekleyenler (önerilen)', 'Onay ya da bilgi bekleyen konular.', 'Her özette.', 'Planlama kuru girilmedi; hukuk onayı bekleyen 2 reklam metni.', 'Yöneticinin karar vermesi ya da bilgi vermesi gereken konular, son tarih önerisiyle.'),
+ O('kpis', 'Aylık takip göstergeleri', 'Her ay bakılacak 5–7 sayı.', 'Plan yürürlüğe girecekse.', 'Organik dönüşüm, reklam ROAS, lead sayısı.', 'Her ay izlenecek 5–7 gösterge ve hedefleri.'),
+ O('scenarios', 'Bütçe senaryoları', 'Düşük / orta / yüksek bütçe ve tahmini sonuç.', 'Senaryolar seçildiyse.', 'Orta senaryo: aylık 45.000 TL, ~120 dönüşüm.', 'Bütçe senaryoları ve önerilen senaryo.'),
+]
+F_SUMMARY = [
+ M('vp_summary_parts', 'Yönetici Özetinin İçeriği', 'Executive Summary Contents', 'multiselect',
+   'Yönetici özetinde hangi başlıkların yer alacağını belirler. Seçilmezse önerilen başlıklar kullanılır. Cortex kararlardan hemen bir özet üretir; Claude ise plan dosyaları hazır olunca sayılarla tamamlar.',
+   'Planı onaylayacak biri varsa.', 'Hedefler, bütçe, önemli kampanyalar, en büyük 3 risk, karar bekleyenler.',
+   'Yönetici özeti şu başlıkları içerir: {labels}.', [PLAN, ROI],
+   SUM_PARTS,
+   recommend=[{'field': 'vp_channels', 'map': {c: ['goals', 'budget', 'campaigns', 'risks', 'decisions'] for c in ALL}}]),
+ M('vp_summary_format', 'Yönetici Özetinin Biçimi', 'Executive Summary Format', 'select',
+   'Özetin hangi biçimde hazırlanacağını belirler.',
+   'Planı onaylayacak biri varsa.', 'Tek sayfalık doküman.',
+   'Yönetici özetinin biçimi: {label}.', [PLAN],
+   [O('one_page', 'Tek sayfalık doküman (önerilen)', 'Okunması 3–5 dakika.', 'Çoğu durumda.', 'yonetici-ozeti.md, 400–600 kelime.',
+      'Özet tek sayfalık bir Markdown dokümanıdır (400–600 kelime); her sayının kaynağı parantez içinde yazılır.'),
+    O('slides', 'Sunum taslağı (5–8 slayt)', 'Toplantıda gösterilecek.', 'Plan bir toplantıda sunulacaksa.', 'yonetici-sunumu.md, slayt başına başlık + 3 madde.',
+      'Özet 5–8 slaytlık bir sunum taslağıdır: her slaytta başlık, en çok 3 madde ve konuşmacı notu; slaytlar Markdown\'da “---” ile ayrılır.'),
+    O('email', 'E-posta metni', 'Onaylayana gönderilecek.', 'Onay e-postayla alınacaksa.', 'yonetici-epostasi.md: konu satırı + 200–300 kelime.',
+      'Özet onaylayana gönderilecek bir e-posta metnidir: konu satırı, 200–300 kelimelik gövde, karar bekleyenler maddeler hâlinde ve yanıt istenen tarih.')]),
+]
+_ie = [k for k, f in enumerate(F_REP) if f['id'] == 'vp_env'][0]
+F_REP[_ie + 1:_ie + 1] = F_SUMMARY
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,

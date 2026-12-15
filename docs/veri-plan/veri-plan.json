@@ -6170,6 +6170,14 @@
       "ruleDetail": ""
      },
      {
+      "value": "summary",
+      "label": "Yönetici özeti (önerilen)",
+      "explanation": "Planı onaylayacak kişi için tek sayfalık özet: hedefler, bütçe, kampanyalar, en büyük fırsatlar ve riskler, karar bekleyenler.",
+      "scenario": "Planı onaylayacak biri varsa.",
+      "example": "yonetici-ozeti.md.",
+      "ruleDetail": ""
+     },
+     {
       "value": "review",
       "label": "Aylık kontrol ve çeyreklik yeniden plan",
       "explanation": "Sıra değişimi, dönüşüm, bütçe sapması; çeyrek sonunda yeni plan.",
@@ -6225,6 +6233,269 @@
       "scenario": "Kod ortamı yoksa.",
       "example": "Projeye yüklenen CSV'ler.",
       "ruleDetail": "CSV dosyaları sohbete yüklenir; Claude çıktıları indirilebilir dosya olarak verir."
+     }
+    ]
+   },
+   {
+    "id": "vp_summary_parts",
+    "label": "Yönetici Özetinin İçeriği",
+    "en": "Executive Summary Contents",
+    "type": "multiselect",
+    "explanation": "Yönetici özetinde hangi başlıkların yer alacağını belirler. Seçilmezse önerilen başlıklar kullanılır. Cortex kararlardan hemen bir özet üretir; Claude ise plan dosyaları hazır olunca sayılarla tamamlar.",
+    "scenario": "Planı onaylayacak biri varsa.",
+    "example": "Hedefler, bütçe, önemli kampanyalar, en büyük 3 risk, karar bekleyenler.",
+    "rule": "Yönetici özeti şu başlıkları içerir: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "goals",
+      "label": "Hedefler ve beklenen sonuç (önerilen)",
+      "explanation": "Yıllık sayısal hedefler ve plan sonunda beklenen.",
+      "scenario": "Her özette.",
+      "example": "Organik dönüşüm 900, reklam ROAS 4.",
+      "ruleDetail": "Yıllık hedefler ve planın beklenen sonucu (tahminse aralık ve varsayım)."
+     },
+     {
+      "value": "budget",
+      "label": "Yıllık bütçe ve dağılımı (önerilen)",
+      "explanation": "Kanal ve ay bazında toplam.",
+      "scenario": "Her özette.",
+      "example": "Yıllık 540.000 TL: Google %55, Meta %35, etkinlik %10.",
+      "ruleDetail": "Yıllık toplam bütçe, kanal payları ve en yoğun aylar; enflasyon ayarı varsa ayarlı toplam."
+     },
+     {
+      "value": "channels",
+      "label": "Kanalların rolü",
+      "explanation": "Her kanalın planda ne işe yaradığı.",
+      "scenario": "Birden çok kanal varsa.",
+      "example": "Blog: ticari aramalarda görünürlük; Meta: kategori talebi.",
+      "ruleDetail": "Kanal başına bir cümlelik rol ve beklenen katkı."
+     },
+     {
+      "value": "products",
+      "label": "Öne çıkan ürün ve hizmetler",
+      "explanation": "A öncelikli ürünler.",
+      "scenario": "Ürün öncelikleri girildiyse.",
+      "example": "Hizmet A ve Hizmet B öncelikli.",
+      "ruleDetail": "Planın öne çıkardığı A öncelikli ürün / hizmetler ve gerekçesi."
+     },
+     {
+      "value": "campaigns",
+      "label": "Önemli kampanya ve lansmanlar (önerilen)",
+      "explanation": "Kampanya takvimindeki büyük dönemler.",
+      "scenario": "Kampanya takvimi varsa.",
+      "example": "Kasım sezon sonu indirimi, mart lansmanı.",
+      "ruleDetail": "Yılın önemli kampanya, indirim ve lansman tarihleri ve beklenen etkisi."
+     },
+     {
+      "value": "opportunities",
+      "label": "En büyük 5 fırsat",
+      "explanation": "Fırsat raporundaki en yüksek puanlılar.",
+      "scenario": "Fırsat raporu üretildiyse.",
+      "example": "“… fiyatları” kelimesinde 4. sıradan ilk 3'e.",
+      "ruleDetail": "Fırsat raporundaki en yüksek puanlı 5 fırsat ve tahmini aylık değeri."
+     },
+     {
+      "value": "risks",
+      "label": "En büyük 3 risk ve B planı (önerilen)",
+      "explanation": "Riskler ve B Planı'ndan.",
+      "scenario": "Riskler seçildiyse.",
+      "example": "Ölçüm kopması → bütçe dondurulur.",
+      "ruleDetail": "En büyük 3 risk, tetiği ve B planı."
+     },
+     {
+      "value": "owners",
+      "label": "Sorumlular",
+      "explanation": "Kanal ve ortak iş sorumluları.",
+      "scenario": "Sorumlular girildiyse.",
+      "example": "Google Ads: ajans, onay: işletme sahibi.",
+      "ruleDetail": "Kanal ve ortak işlerin sorumluları ve onaylayanları."
+     },
+     {
+      "value": "decisions",
+      "label": "Karar bekleyenler (önerilen)",
+      "explanation": "Onay ya da bilgi bekleyen konular.",
+      "scenario": "Her özette.",
+      "example": "Planlama kuru girilmedi; hukuk onayı bekleyen 2 reklam metni.",
+      "ruleDetail": "Yöneticinin karar vermesi ya da bilgi vermesi gereken konular, son tarih önerisiyle."
+     },
+     {
+      "value": "kpis",
+      "label": "Aylık takip göstergeleri",
+      "explanation": "Her ay bakılacak 5–7 sayı.",
+      "scenario": "Plan yürürlüğe girecekse.",
+      "example": "Organik dönüşüm, reklam ROAS, lead sayısı.",
+      "ruleDetail": "Her ay izlenecek 5–7 gösterge ve hedefleri."
+     },
+     {
+      "value": "scenarios",
+      "label": "Bütçe senaryoları",
+      "explanation": "Düşük / orta / yüksek bütçe ve tahmini sonuç.",
+      "scenario": "Senaryolar seçildiyse.",
+      "example": "Orta senaryo: aylık 45.000 TL, ~120 dönüşüm.",
+      "ruleDetail": "Bütçe senaryoları ve önerilen senaryo."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "blog": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "social": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "google_ads": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "meta_ads": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "email": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "linkedin_ads": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "tiktok_ads": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "microsoft_ads": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "marketplace_ads": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "other_ads": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ],
+       "youtube": [
+        "goals",
+        "budget",
+        "campaigns",
+        "risks",
+        "decisions"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_summary_format",
+    "label": "Yönetici Özetinin Biçimi",
+    "en": "Executive Summary Format",
+    "type": "select",
+    "explanation": "Özetin hangi biçimde hazırlanacağını belirler.",
+    "scenario": "Planı onaylayacak biri varsa.",
+    "example": "Tek sayfalık doküman.",
+    "rule": "Yönetici özetinin biçimi: {label}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/medya-planlama-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "one_page",
+      "label": "Tek sayfalık doküman (önerilen)",
+      "explanation": "Okunması 3–5 dakika.",
+      "scenario": "Çoğu durumda.",
+      "example": "yonetici-ozeti.md, 400–600 kelime.",
+      "ruleDetail": "Özet tek sayfalık bir Markdown dokümanıdır (400–600 kelime); her sayının kaynağı parantez içinde yazılır."
+     },
+     {
+      "value": "slides",
+      "label": "Sunum taslağı (5–8 slayt)",
+      "explanation": "Toplantıda gösterilecek.",
+      "scenario": "Plan bir toplantıda sunulacaksa.",
+      "example": "yonetici-sunumu.md, slayt başına başlık + 3 madde.",
+      "ruleDetail": "Özet 5–8 slaytlık bir sunum taslağıdır: her slaytta başlık, en çok 3 madde ve konuşmacı notu; slaytlar Markdown'da “---” ile ayrılır."
+     },
+     {
+      "value": "email",
+      "label": "E-posta metni",
+      "explanation": "Onaylayana gönderilecek.",
+      "scenario": "Onay e-postayla alınacaksa.",
+      "example": "yonetici-epostasi.md: konu satırı + 200–300 kelime.",
+      "ruleDetail": "Özet onaylayana gönderilecek bir e-posta metnidir: konu satırı, 200–300 kelimelik gövde, karar bekleyenler maddeler hâlinde ve yanıt istenen tarih."
      }
     ]
    },
