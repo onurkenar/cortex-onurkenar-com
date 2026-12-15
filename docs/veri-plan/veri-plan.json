@@ -12,6 +12,7 @@
   "vp_intent",
   "vp_kw",
   "vp_gap",
+  "vp_links",
   "vp_content",
   "vp_meta",
   "vp_google",
@@ -302,6 +303,49 @@
       "title": "Google — Faydalı, güvenilir, insan odaklı içerik",
       "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
       "note": "İçeriği arama motoru için değil kullanıcı için üretme ölçütleri."
+     }
+    ]
+   }
+  },
+  {
+   "id": "vp_links",
+   "name": "Bağlantı ve Dijital PR Planı",
+   "en": "Link Building & Digital PR Plan",
+   "icon": "⛓",
+   "desc": "Dış bağlantı ve anılma kazanımı: hedef sayfalar, taktikler, aylık ve yıllık hedefler, Google bağlantı kuralları, takip ve bütçe",
+   "guide": {
+    "purpose": "Bağlantılar organik sıralamada hâlâ önemli bir sinyaldir, ama yalnız editoryal kararla verilenler. Bu bölüm bağlantı kazanımını içerik ve PR çalışmalarına bağlar; ücretli yerleşimlerin işaretlenmesini ve örtülü reklam yasağını kural olarak yazar.",
+    "criteria": [
+     "Bağlantı alacak içerikler (veri çalışması, rehber, araç) planda var mı?",
+     "Hedefler bağlantı sayısı yerine yeni referans alan adı ve editoryal yayın olarak mı yazıldı?",
+     "Ücretli ve hediyeli bağlantılar rel=\"sponsored\" ile işaretleniyor mu?",
+     "Ücretli yayınlar “Reklam” olarak belirtiliyor mu?"
+    ],
+    "pitfalls": [
+     "Bağlantı paketi satın almak ya da toplu dizin kaydı yaptırmak.",
+     "Basın bülteni ve konuk yazıda anahtar kelimeli bağlantı metni kullanmak.",
+     "Ticari sayfalara doğal olmayan biçimde doğrudan bağlantı istemek."
+    ],
+    "resources": [
+     {
+      "title": "Google Arama — Spam politikaları (Bağlantı spam'i)",
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies#link-spam",
+      "note": "Sıralamayı etkilemek için bağlantı satın alma / satma, aşırı bağlantı takası, otomatik bağlantı, sözleşmede bağlantı şartı, optimize anchor'lu konuk yazı ve basın bülteni, düşük kaliteli dizin bağlantıları bağlantı spam'idir; ücretli bağlantı rel=\"nofollow\" ya da rel=\"sponsored\" ile işaretlenirse ihlal değildir."
+     },
+     {
+      "title": "Google Arama — Giden bağlantıları nitelendirme",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links",
+      "note": "Reklam ve ücretli yerleşimler rel=\"sponsored\" (nofollow da kabul edilir), kullanıcı içeriği rel=\"ugc\", diğerleri rel=\"nofollow\"."
+     },
+     {
+      "title": "6502 sayılı Tüketicinin Korunması Hakkında Kanun m. 61/4",
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6502.pdf",
+      "note": "Reklam olduğu açıkça belirtilmeksizin yazı, haber, yayın ve programlarda tanıtıcı biçimde yer alma örtülü reklamdır; her türlü iletişim aracında yasaktır."
+     },
+     {
+      "title": "Search Console — Bağlantılar raporu",
+      "url": "https://support.google.com/webmasters/answer/9049606?hl=tr",
+      "note": "Sitenize bağlantı veren siteler, en çok bağlantı alan sayfalar ve bağlantı metinleri."
      }
     ]
    }
@@ -1413,6 +1457,14 @@
       "ruleDetail": "Müşteri tavsiye programı yıllık plana girer; ödül, koşullar ve izin kuralları Ortaklık ve Tavsiye Programı bölümündedir."
      },
      {
+      "value": "links",
+      "label": "Bağlantı kazanımı ve dijital PR",
+      "explanation": "Başka sitelerden editoryal bağlantı ve anılma kazanmak için veri çalışması, uzman görüşü, basın ve iş ortağı çalışmaları.",
+      "scenario": "Organik sıralama hedefleniyorsa ve rakiplerin bağlantı profili güçlüyse.",
+      "example": "Yılda iki veri raporu, ayda 4 yeni referans alan adı.",
+      "ruleDetail": "Bağlantı kazanımı ve dijital PR yıllık plana girer; taktikler, hedefler ve kurallar Bağlantı ve Dijital PR Planı bölümündedir."
+     },
+     {
       "value": "awareness",
       "label": "Marka bilinirliği",
       "explanation": "Farkındalık, ürün bilinirliği ve marka tanıtımı: video ve erişim reklamları, marka içerikleri, PR ve influencer, etkinlik ve açık hava.",
@@ -1585,6 +1637,23 @@
         "gbp"
        ]
       }
+     },
+     {
+      "field": "vp_aw_pr",
+      "map": {
+       "releases": [
+        "links"
+       ],
+       "expert": [
+        "links"
+       ],
+       "data_story": [
+        "links"
+       ],
+       "guest": [
+        "links"
+       ]
+      }
      }
     ]
    },
@@ -1620,7 +1689,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -1743,7 +1813,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -1821,7 +1892,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -1946,7 +2018,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -2030,7 +2103,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -2117,7 +2191,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -2277,7 +2352,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -2348,7 +2424,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -2394,7 +2471,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -2439,7 +2517,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -2546,7 +2625,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -2611,7 +2691,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -2772,7 +2853,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -2867,7 +2949,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -2962,7 +3045,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3108,7 +3192,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3178,7 +3263,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3216,7 +3302,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3290,7 +3377,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3336,7 +3424,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3376,7 +3465,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3439,7 +3529,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3504,7 +3595,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3609,7 +3701,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -3687,7 +3780,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -6596,7 +6690,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ]
@@ -6635,7 +6730,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -6659,8 +6755,8 @@
      {
       "value": "content",
       "label": "İçerik planı (önerilen)",
-      "explanation": "Haftalık ve aylık blog / sosyal medya planı; 8.3 / 8.4 JSON.",
-      "scenario": "Blog ya da sosyal medya planlanıyorsa.",
+      "explanation": "Haftalık ve aylık blog, sosyal medya, e-posta, YouTube, SMS / WhatsApp, İşletme Profili ve bağlantı / dijital PR planı; 8.3 / 8.4 / 8.7 JSON.",
+      "scenario": "Blog, sosyal medya ya da başka bir içerik kanalı planlanıyorsa.",
       "example": "icerik-plani.md + plan JSON.",
       "ruleDetail": "",
       "showIf": [
@@ -6668,7 +6764,13 @@
         "field": "vp_channels",
         "in": [
          "blog",
-         "social"
+         "social",
+         "email",
+         "youtube",
+         "sms",
+         "whatsapp",
+         "gbp",
+         "links"
         ]
        }
       ]
@@ -6692,7 +6794,8 @@
          "marketplace_ads",
          "other_ads",
          "affiliate",
-         "referral"
+         "referral",
+         "links"
         ]
        }
       ]
@@ -6770,7 +6873,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -6825,7 +6929,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -7035,7 +7140,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -7510,7 +7616,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -7573,7 +7680,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -7691,7 +7799,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -7905,7 +8014,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -8030,7 +8140,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -10549,7 +10660,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -10619,7 +10731,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -10721,7 +10834,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -10769,7 +10883,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -10895,7 +11010,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -11006,7 +11122,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -11117,7 +11234,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -11302,7 +11420,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -11344,7 +11463,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -11500,7 +11620,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -11681,7 +11802,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -11794,7 +11916,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -11954,7 +12077,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -12115,7 +12239,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -12273,7 +12398,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -12412,7 +12538,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -12520,7 +12647,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -12672,7 +12800,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      }
     ],
@@ -12743,7 +12872,8 @@
        "whatsapp",
        "gbp",
        "affiliate",
-       "referral"
+       "referral",
+       "links"
       ]
      },
      {
@@ -13288,6 +13418,569 @@
         "brand_bid"
        ]
       }
+     }
+    ]
+   }
+  ],
+  "vp_links": [
+   {
+    "id": "vp_link_targets",
+    "label": "Bağlantı Hedeflenen Sayfalar",
+    "en": "Link Target Pages",
+    "type": "multiselect",
+    "explanation": "Dış bağlantıların hangi sayfalara gelmesinin hedeflendiği. Ticari sayfalar doğal bağlantı az alır; çoğu zaman bağlantı alan içerik sayfasından iç bağlantıyla güç aktarılır.",
+    "scenario": "Bağlantı kazanımı planlanıyorsa.",
+    "example": "Veri raporu ve rehberler dış bağlantı alır, iç bağlantıyla hizmet sayfalarına bağlanır.",
+    "rule": "Bağlantı hedeflenen sayfalar: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/icerik-seo-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "blog",
+       "social",
+       "google_ads",
+       "meta_ads",
+       "email",
+       "linkedin_ads",
+       "tiktok_ads",
+       "microsoft_ads",
+       "marketplace_ads",
+       "other_ads",
+       "youtube",
+       "sms",
+       "whatsapp",
+       "gbp",
+       "affiliate",
+       "referral",
+       "links"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "assets",
+      "label": "Bağlantı alabilecek içerikler: veri çalışması, rehber, araç (önerilen)",
+      "explanation": "Başka sitelerin kaynak olarak göstereceği içerikler.",
+      "scenario": "Çoğu projede.",
+      "example": "Yıllık sektör raporu, hesaplayıcı.",
+      "ruleDetail": "Bağlantı öncelikle kaynak gösterilmeye değer içeriklere (veri çalışması, kapsamlı rehber, araç / hesaplayıcı) hedeflenir; bu sayfalardan ilgili ticari sayfalara bağlam içi iç bağlantı verilir."
+     },
+     {
+      "value": "commercial",
+      "label": "Ticari sayfalar (hizmet, ürün, kategori)",
+      "explanation": "Doğrudan dönüşüm getiren sayfalar.",
+      "scenario": "İş ortağı, bayi ve dizin bağlantılarında.",
+      "example": "Hizmet sayfasına iş ortağı bağlantısı.",
+      "ruleDetail": "Ticari sayfalara bağlantı yalnız doğal bağlamda (iş ortağı, bayi, referans, dizin) istenir; bağlantı metni marka adı ya da sayfa adı olur."
+     },
+     {
+      "value": "home",
+      "label": "Ana sayfa ve marka",
+      "explanation": "Marka anmaları ve kurumsal bağlantılar.",
+      "scenario": "Marka bilinirliği çalışılıyorsa.",
+      "example": "Haberde marka adı ana sayfaya bağlanır.",
+      "ruleDetail": "Marka anmaları ve kurumsal profil bağlantıları ana sayfaya ya da Hakkımızda sayfasına yönlendirilir."
+     },
+     {
+      "value": "opportunities",
+      "label": "Fırsat Havuzu'ndaki öncelikli sayfalar",
+      "explanation": "Sıralaması 4–20 arasında olan, puanı yüksek sayfalar.",
+      "scenario": "Fırsat Havuzu kullanılıyorsa.",
+      "example": "“… fiyatları” sayfası 8. sırada.",
+      "ruleDetail": "Fırsat Havuzu'nda “sıralamada geride” türündeki yüksek puanlı sayfalar bağlantı ve iç bağlantı önceliği alır."
+     }
+    ]
+   },
+   {
+    "id": "vp_link_tactics",
+    "label": "Bağlantı ve Dijital PR Taktikleri",
+    "en": "Link & Digital PR Tactics",
+    "type": "multiselect",
+    "explanation": "Bağlantı ve anılma kazanmak için kullanılacak yöntemler. Hepsi editoryal kararla verilen bağlantıyı hedefler; ücretli yerleşimler ayrı işaretlenir.",
+    "scenario": "Bağlantı kazanımı planlanıyorsa.",
+    "example": "Veri çalışması + uzman görüşü + bağlantısız anılmaları bağlantıya çevirme.",
+    "rule": "Bağlantı ve dijital PR taktikleri: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:kurumsal-iletisim:10.02/basin-ve-medya-iliskileri/kidemli-medya-iliskileri-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "links"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "data_study",
+      "label": "Veri çalışması ve araştırma raporu (önerilen)",
+      "explanation": "Özgün veri ya da anketle habere konu olacak bulgu.",
+      "scenario": "Sektörde paylaşılabilir veri varsa.",
+      "example": "Yıllık sektör fiyat endeksi.",
+      "ruleDetail": "Yılda en az bir özgün veri çalışması yayımlanır; bulgular gazetecilere ve sektör yayınlarına sunulur, veri kaynağı ve yöntemi sayfada açıklanır."
+     },
+     {
+      "value": "expert",
+      "label": "Uzman görüşü ve gazeteci talepleri",
+      "explanation": "Gazetecilerin uzman arayışlarına yanıt.",
+      "scenario": "Konuşabilecek uzman varsa.",
+      "example": "Haberde uzman yorumu.",
+      "ruleDetail": "Uzman görüşü yalnız uzmanlık alanında, doğrulanabilir bilgilerle verilir; onaylı sözcüler (Basın Bülteni kararı) dışında kimse kurum adına görüş vermez."
+     },
+     {
+      "value": "press",
+      "label": "Basın bülteni",
+      "explanation": "Haber değeri olan duyurular.",
+      "scenario": "Yeni ürün, yatırım, ödül gibi haber varsa.",
+      "example": "Lansman bülteni.",
+      "ruleDetail": "Bülten yalnız haber değeri olan konularda dağıtılır; bülten metnindeki bağlantılar anahtar kelimeyle optimize edilmez (marka adı ya da çıplak adres)."
+     },
+     {
+      "value": "guest",
+      "label": "Sektör yayınlarında konuk yazı",
+      "explanation": "Uzman içeriğiyle sektör sitelerinde yazı.",
+      "scenario": "Sektör yayınları uzman içerik kabul ediyorsa.",
+      "example": "Sektör dergisinde rehber yazısı.",
+      "ruleDetail": "Konuk yazı okuyucuya değer katan, yayına özgü içeriktir; toplu ve tekrar eden yazı yayımlanmaz, bağlantı metni optimize edilmez, karşılığında ödeme ya da hediye varsa bağlantı rel=\"sponsored\" olur ve yazı “Reklam” olarak belirtilir."
+     },
+     {
+      "value": "partners",
+      "label": "İş ortağı, tedarikçi ve müşteri referans sayfaları",
+      "explanation": "Gerçek iş ilişkisinden doğan bağlantı.",
+      "scenario": "İş ortağı ve referans müşteri varsa.",
+      "example": "Tedarikçinin referans sayfası.",
+      "ruleDetail": "İş ortağı ve referans sayfası bağlantıları yalnız gerçek iş ilişkisinde istenir; karşılıklı bağlantı takası yapılmaz."
+     },
+     {
+      "value": "directories",
+      "label": "Meslek kuruluşları ve sektör dizinleri",
+      "explanation": "Kaliteli, sektörle ilgili kayıtlar.",
+      "scenario": "Sektör dizinleri ve oda / dernek üyeliği varsa.",
+      "example": "Meslek odası üye listesi.",
+      "ruleDetail": "Yalnız sektörle ilgili, editoryal denetimi olan dizin ve meslek kuruluşlarında kayıt açılır; toplu ve düşük kaliteli dizin / yer imi sitelerine kayıt yapılmaz."
+     },
+     {
+      "value": "unlinked",
+      "label": "Bağlantısız anılmaları bağlantıya çevirme",
+      "explanation": "Markanın anıldığı ama bağlantı verilmeyen sayfalar.",
+      "scenario": "Marka anılıyorsa.",
+      "example": "Haberde marka adı geçiyor, bağlantı yok.",
+      "ruleDetail": "Markanın bağlantısız anıldığı sayfaların yazarlarından nazikçe bağlantı istenir; ısrar edilmez, karşılığında ödeme önerilmez."
+     },
+     {
+      "value": "broken",
+      "label": "Kırık bağlantı ve kaynak sayfası önerisi",
+      "explanation": "Başka sitelerdeki kırık bağlantıya alternatif önerme.",
+      "scenario": "Konuyla ilgili kaynak sayfaları varsa.",
+      "example": "Kaynak listesindeki ölü bağlantı yerine rehberimiz.",
+      "ruleDetail": "Kırık bağlantı ya da kaynak sayfası önerisi yalnız içeriğimiz gerçekten uygun ve daha iyiyse yapılır."
+     },
+     {
+      "value": "events",
+      "label": "Etkinlik, konuşma ve sponsorluk",
+      "explanation": "Etkinlik sitelerinde konuşmacı / sponsor bağlantısı.",
+      "scenario": "Etkinliklere katılım varsa.",
+      "example": "Konferans sponsor sayfası.",
+      "ruleDetail": "Sponsorluk karşılığı verilen bağlantılar ücretli sayılır ve rel=\"sponsored\" olarak işaretlenmesi istenir."
+     },
+     {
+      "value": "sponsored",
+      "label": "Ücretli sponsorlu içerik ve haber",
+      "explanation": "Yayına ücret ödenerek yayımlanan içerik.",
+      "scenario": "Ücretli yayın bütçesi varsa.",
+      "example": "Haber sitesinde sponsorlu içerik.",
+      "ruleDetail": "Ücretli yayımlanan her içerik “Reklam” ya da “Sponsorlu içerik” olarak açıkça belirtilir (6502 m. 61/4 örtülü reklam yasağı) ve içindeki bağlantılar rel=\"sponsored\" olur; ücretli içerik sıralama için bağlantı kazanımı sayılmaz."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_aw_pr",
+      "map": {
+       "releases": [
+        "press"
+       ],
+       "expert": [
+        "expert"
+       ],
+       "data_story": [
+        "data_study"
+       ],
+       "guest": [
+        "guest"
+       ]
+      }
+     },
+     {
+      "field": "mk_st_links",
+      "map": {
+       "mentions": [
+        "unlinked"
+       ],
+       "reclaim": [
+        "broken"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_link_goals",
+    "label": "Bağlantı Hedefleri",
+    "en": "Link Goals",
+    "type": "matrix",
+    "explanation": "Aylık ve yıllık hedefler. Bağlantı sayısı tek başına hedef değildir; yeni referans veren alan adı ve editoryal yayın sayısı izlenir.",
+    "scenario": "Bağlantı kazanımı planlanıyorsa.",
+    "example": "Ayda 4 yeni referans alan adı, yılda 12 editoryal haber.",
+    "rule": "Bağlantı hedefleri: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "links"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "ref_domains",
+      "label": "Yeni referans veren alan adı"
+     },
+     {
+      "id": "editorial",
+      "label": "Editoryal haber / yayın"
+     },
+     {
+      "id": "unlinked",
+      "label": "Bağlantıya çevrilen anılma"
+     },
+     {
+      "id": "assets",
+      "label": "Yayımlanan bağlantı içeriği (veri çalışması, rehber)"
+     }
+    ],
+    "rowHead": "Gösterge",
+    "cols": [
+     {
+      "id": "month",
+      "label": "Aylık hedef",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "decimals": 0
+     },
+     {
+      "id": "year",
+      "label": "Yıllık hedef",
+      "type": "number",
+      "unit": "adet",
+      "min": 0,
+      "decimals": 0
+     }
+    ],
+    "mxNote": "Hedefler gerçekçi tutulur: rakiplerin son 12 aydaki yeni referans alan adı sayısı başlangıç ölçüsüdür (Semrush / Ahrefs)."
+   },
+   {
+    "id": "vp_link_rules",
+    "label": "Bağlantı Kuralları",
+    "en": "Link Rules",
+    "type": "multiselect",
+    "explanation": "Google'ın bağlantı spam'i kurallarına ve örtülü reklam yasağına uyum. Bu kurallar bağlantı kazanımı yapan herkes (ajans dahil) için geçerlidir.",
+    "scenario": "Bağlantı kazanımı planlanıyorsa.",
+    "example": "Bağlantı satın alma yok, ücretli bağlantı sponsored, bülten ve konuk yazıda optimize anchor yok.",
+    "rule": "Bağlantı kazanımında: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/teknik-seo-uzmani",
+     "poz:uyum-risk:06.01/mevzuat-izleme-ve-etki-analizi/mevzuat-uyum-uzmani"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "links"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "no_buy",
+      "label": "Sıralama için bağlantı satın alma ve takas yok (önerilen)",
+      "explanation": "Para, ürün ya da hizmet karşılığı bağlantı.",
+      "scenario": "Her planda.",
+      "example": "Bağlantı paketi satın alınmaz.",
+      "ruleDetail": "Sıralamayı etkilemek için para, ürün ya da hizmet karşılığı bağlantı alınmaz, aşırı bağlantı takası ve yalnız karşılıklı bağlantı için ortak sayfası yapılmaz (Google spam politikaları › Bağlantı spam'i)."
+     },
+     {
+      "value": "sponsored",
+      "label": "Ücretli ve hediyeli bağlantılar rel=\"sponsored\" (önerilen)",
+      "explanation": "Reklam, sponsorluk, hediye ürün karşılığı yazı.",
+      "scenario": "Ücretli yerleşim varsa.",
+      "example": "Sponsorlu yazıdaki bağlantı sponsored.",
+      "ruleDetail": "Ücret, ürün ya da hizmet karşılığı verilen her bağlantı rel=\"sponsored\" (ya da nofollow) ile işaretlenir; yayıncıya bu açıkça yazılır."
+     },
+     {
+      "value": "anchor",
+      "label": "Bülten ve konuk yazıda optimize bağlantı metni yok (önerilen)",
+      "explanation": "Bağlantı metni anahtar kelime değil.",
+      "scenario": "Bülten ya da konuk yazı varsa.",
+      "example": "“… hizmeti” yerine marka adı.",
+      "ruleDetail": "Basın bülteni, konuk yazı ve dağıtılan içeriklerde bağlantı metni anahtar kelimeyle optimize edilmez; marka adı, sayfa adı ya da çıplak adres kullanılır."
+     },
+     {
+      "value": "no_auto",
+      "label": "Otomatik ve toplu bağlantı yok",
+      "explanation": "Yazılımla bağlantı üretme, toplu dizin.",
+      "scenario": "Her planda.",
+      "example": "Toplu dizin kaydı yapılmaz.",
+      "ruleDetail": "Otomatik programla bağlantı üretilmez; forum, yorum ve imza bağlantısı, düşük kaliteli dizin / yer imi ve şablon / alt bilgi bağlantıları kullanılmaz."
+     },
+     {
+      "value": "no_contract",
+      "label": "Sözleşmede bağlantı şartı koşulmaz",
+      "explanation": "İş ortağı, sponsorluk, müşteri sözleşmeleri.",
+      "scenario": "Sözleşmeli ilişkilerde.",
+      "example": "Sponsorluk sözleşmesinde “takip edilen bağlantı” şartı yok.",
+      "ruleDetail": "Sözleşme, kullanım koşulu ya da sponsorluk anlaşmasında karşı tarafa bağlantı şartı koşulmaz; koşulursa karşı tarafın bağlantıyı nitelendirme (sponsored / nofollow) hakkı açıkça yazılır."
+     },
+     {
+      "value": "disclosure",
+      "label": "Ücretli içerik “Reklam” olarak belirtilir (önerilen)",
+      "explanation": "Örtülü reklam yasağı.",
+      "scenario": "Ücretli yayın ya da hediye karşılığı yazı varsa.",
+      "example": "Haberin başında “Reklam”.",
+      "ruleDetail": "Ücret, ürün ya da hizmet karşılığı yayımlanan yazı, haber ve programlar “Reklam” ya da “Sponsorlu içerik” olarak açıkça belirtilir; belirtilmeden tanıtım örtülü reklamdır ve yasaktır (6502 m. 61/4)."
+     },
+     {
+      "value": "reputation",
+      "label": "Başka sitenin gücüne dayanan içerik yayımlatılmaz",
+      "explanation": "Site itibarı politikası.",
+      "scenario": "Konuk yazı ve sponsorlu içerikte.",
+      "example": "Haber sitesinde ilgisiz kupon sayfası açtırılmaz.",
+      "ruleDetail": "Başka bir sitede yalnız o sitenin sıralama gücünden yararlanmak için içerik yayımlatılmaz (Google spam politikaları › Site itibarı)."
+     },
+     {
+      "value": "outreach",
+      "label": "İletişim kaydı ve nazik iletişim",
+      "explanation": "Kime, ne zaman yazıldı, sonuç.",
+      "scenario": "Yayıncı ve gazeteci iletişimi varsa.",
+      "example": "Tek hatırlatma, ret isteyene tekrar yazılmaz.",
+      "ruleDetail": "Yayıncı ve gazeteci iletişimi kayıt altına alınır (kişi, yayın, tarih, konu, sonuç); en çok bir hatırlatma yapılır, istemeyene yeniden yazılmaz, yalnız herkese açık iş iletişim bilgileri kullanılır."
+     },
+     {
+      "value": "quality",
+      "label": "Bağlantı alınan sitelerin kalite kontrolü",
+      "explanation": "Konu uyumu, gerçek okuyucu.",
+      "scenario": "Her planda.",
+      "example": "Trafiği olmayan bağlantı ağı sitesi reddedilir.",
+      "ruleDetail": "Bağlantı alınacak siteler konu uyumu, gerçek okuyucu ve editoryal denetim açısından değerlendirilir; bağlantı ağı ve bağlantı satan siteler reddedilir."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_channels",
+      "map": {
+       "links": [
+        "no_buy",
+        "sponsored",
+        "anchor",
+        "disclosure"
+       ]
+      }
+     },
+     {
+      "field": "vp_link_tactics",
+      "map": {
+       "guest": [
+        "anchor",
+        "reputation",
+        "quality"
+       ],
+       "press": [
+        "anchor"
+       ],
+       "sponsored": [
+        "sponsored",
+        "disclosure"
+       ],
+       "events": [
+        "sponsored",
+        "no_contract"
+       ],
+       "unlinked": [
+        "outreach"
+       ],
+       "expert": [
+        "outreach"
+       ],
+       "directories": [
+        "no_auto",
+        "quality"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_link_tracking",
+    "label": "Bağlantı Takibi",
+    "en": "Link Tracking",
+    "type": "multiselect",
+    "explanation": "Kazanılan ve kaybedilen bağlantıların nasıl izleneceği.",
+    "scenario": "Bağlantı kazanımı planlanıyorsa.",
+    "example": "Search Console Bağlantılar raporu + Ahrefs, aylık.",
+    "rule": "Bağlantı takibi: {labels}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/pazarlama-veri-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "links"
+      ]
+     }
+    ],
+    "options": [
+     {
+      "value": "gsc",
+      "label": "Search Console Bağlantılar raporu (önerilen)",
+      "explanation": "Ücretsiz, Google'ın gördüğü bağlantılar.",
+      "scenario": "Search Console bağlıysa.",
+      "example": "En çok bağlantı alan sayfalar.",
+      "ruleDetail": "Search Console Bağlantılar raporu ayda bir dışa aktarılır (bağlantı veren siteler, bağlantı alan sayfalar, bağlantı metinleri)."
+     },
+     {
+      "value": "tool",
+      "label": "SEO aracıyla yeni ve kayıp referans alan adları",
+      "explanation": "Semrush / Ahrefs bağlantı raporları.",
+      "scenario": "SEO aracı varsa.",
+      "example": "Ayda 6 yeni, 2 kayıp alan adı.",
+      "ruleDetail": "SEO aracından yeni ve kayıp referans veren alan adları ayda bir alınır; kaybedilen değerli bağlantılar için sebep araştırılır."
+     },
+     {
+      "value": "log",
+      "label": "İletişim ve sonuç kaydı",
+      "explanation": "Hangi çalışmadan hangi bağlantı geldi.",
+      "scenario": "Her planda.",
+      "example": "Veri raporu → 9 haber, 7 bağlantı.",
+      "ruleDetail": "Her bağlantı ve haber, onu getiren çalışmaya (veri raporu, bülten, uzman görüşü) bağlanarak kaydedilir."
+     },
+     {
+      "value": "referral",
+      "label": "Bağlantılardan gelen trafik ve dönüşüm",
+      "explanation": "GA4 yönlendirme trafiği.",
+      "scenario": "GA4 varsa.",
+      "example": "Haber sitesinden 140 oturum, 3 lead.",
+      "ruleDetail": "Bağlantı veren sitelerden gelen oturum ve dönüşüm GA4'te yönlendirme (referral) kanalında izlenir."
+     },
+     {
+      "value": "mentions",
+      "label": "Marka anması takibi",
+      "explanation": "Bağlantısız anılmaları bulmak.",
+      "scenario": "Marka anılıyorsa.",
+      "example": "Dinleme aracında marka adı uyarısı.",
+      "ruleDetail": "Marka anmaları dinleme aracıyla (Pazarlama › Marka ve Sektör Dinleme) izlenir; bağlantısız olanlar bağlantıya çevirme listesine alınır."
+     }
+    ],
+    "recommend": [
+     {
+      "field": "vp_sources",
+      "map": {
+       "gsc": [
+        "gsc"
+       ],
+       "semrush": [
+        "tool"
+       ],
+       "ahrefs": [
+        "tool"
+       ],
+       "ga4": [
+        "referral"
+       ]
+      }
+     },
+     {
+      "field": "vp_link_tactics",
+      "map": {
+       "unlinked": [
+        "mentions"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "vp_link_budget",
+    "label": "Bağlantı ve Dijital PR Bütçesi",
+    "en": "Link & Digital PR Budget",
+    "type": "matrix",
+    "explanation": "Veri çalışması, ajans, bülten dağıtımı ve sponsorluk için yıllık bütçe. Bağlantı satın alma bütçesi değildir.",
+    "scenario": "Dış hizmet ya da ücretli yayın kullanılacaksa.",
+    "example": "Yıllık 90.000 TL: veri çalışması 40.000, dağıtım 20.000, sponsorluk 30.000.",
+    "rule": "Bağlantı ve dijital PR bütçesi: {rows}.",
+    "agents": [
+     "poz:pazarlama:digital_demand_generation/seo-ve-geo-muduru/seo-yoneticisi",
+     "poz:pazarlama:market_research_analytics/pazarlama-analitigi-muduru/roi-ve-gelir-analisti"
+    ],
+    "showIf": [
+     {
+      "field": "vp_channels",
+      "in": [
+       "links"
+      ]
+     }
+    ],
+    "rows": [
+     {
+      "id": "program",
+      "label": "Program"
+     }
+    ],
+    "rowHead": "Bütçe",
+    "cols": [
+     {
+      "id": "year",
+      "label": "Yıllık bütçe",
+      "type": "number",
+      "min": 0,
+      "decimals": 0
+     },
+     {
+      "id": "currency",
+      "label": "Para birimi",
+      "type": "select",
+      "options": [
+       {
+        "value": "TL",
+        "label": "TL"
+       },
+       {
+        "value": "USD",
+        "label": "USD"
+       },
+       {
+        "value": "EUR",
+        "label": "EUR"
+       }
+      ]
+     },
+     {
+      "id": "note",
+      "label": "Dağılım",
+      "type": "text",
+      "placeholder": "ör. veri çalışması, bülten dağıtımı, sponsorluk"
      }
     ]
    }

@@ -2750,6 +2750,124 @@ _ao = [o for o in _st2['options'] if o['value'] == 'ads'][0]
 _ao['showIf'] = [{'field': 'vp_channels', 'in': ['google_ads', 'meta_ads', 'linkedin_ads', 'tiktok_ads', 'microsoft_ads', 'marketplace_ads', 'other_ads', 'affiliate', 'referral']}]
 _ao['explanation'] = 'Reklam kanallarının kampanyaları, haftalık / aylık reklam ve bütçe planı, ortaklık ve tavsiye programı; 8.9 / 8.10 JSON.'
 
+# ---------- 2026-12-15: bağlantı (backlink) ve dijital PR planı (kullanıcı isteği) ----------
+# Google spam politikaları › Bağlantı spam'i (ücretli / takas / otomatik bağlantı, optimize anchor'lu konuk yazı ve bülten, düşük kaliteli dizin);
+# ücretli bağlantı rel="sponsored" (ya da nofollow) ile işaretlenirse ihlal değildir. 6502 m. 61/4: reklam olduğu belirtilmeden yazı ve haberde
+# tanıtım örtülü reklamdır ve yasaktır (mevzuat.gov.tr, 1.5.6502.pdf). Doğrulama 2026-12-15.
+SRC_LINKSPAM = R('Google Arama — Spam politikaları (Bağlantı spam\'i)', 'https://developers.google.com/search/docs/essentials/spam-policies#link-spam',
+                 'Sıralamayı etkilemek için bağlantı satın alma / satma, aşırı bağlantı takası, otomatik bağlantı, sözleşmede bağlantı şartı, optimize anchor\'lu konuk yazı ve basın bülteni, düşük kaliteli dizin bağlantıları bağlantı spam\'idir; ücretli bağlantı rel="nofollow" ya da rel="sponsored" ile işaretlenirse ihlal değildir.')
+SRC_QUALIFY = R('Google Arama — Giden bağlantıları nitelendirme', 'https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links',
+                'Reklam ve ücretli yerleşimler rel="sponsored" (nofollow da kabul edilir), kullanıcı içeriği rel="ugc", diğerleri rel="nofollow".')
+SRC_6502 = R('6502 sayılı Tüketicinin Korunması Hakkında Kanun m. 61/4', 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6502.pdf',
+             'Reklam olduğu açıkça belirtilmeksizin yazı, haber, yayın ve programlarda tanıtıcı biçimde yer alma örtülü reklamdır; her türlü iletişim aracında yasaktır.')
+SRC_GSCLINKS = R('Search Console — Bağlantılar raporu', 'https://support.google.com/webmasters/answer/9049606?hl=tr',
+                 'Sitenize bağlantı veren siteler, en çok bağlantı alan sayfalar ve bağlantı metinleri.')
+_ch = [f for f in F_SCOPE if f['id'] == 'vp_channels'][0]
+_ir = [k for k, o in enumerate(_ch['options']) if o['value'] == 'referral'][0]
+_ch['options'].insert(_ir + 1, O('links', 'Bağlantı kazanımı ve dijital PR', 'Başka sitelerden editoryal bağlantı ve anılma kazanmak için veri çalışması, uzman görüşü, basın ve iş ortağı çalışmaları.', 'Organik sıralama hedefleniyorsa ve rakiplerin bağlantı profili güçlüyse.', 'Yılda iki veri raporu, ayda 4 yeni referans alan adı.',
+  'Bağlantı kazanımı ve dijital PR yıllık plana girer; taktikler, hedefler ve kurallar Bağlantı ve Dijital PR Planı bölümündedir.'))
+ALL.append('links')
+for _o in _ch['options']:
+    pass
+_rc = _ch.get('recommend') or []
+if isinstance(_rc, dict):
+    _rc = [_rc]
+_rc.append({'field': 'vp_aw_pr', 'map': {v: ['links'] for v in ['releases', 'expert', 'data_story', 'guest']}})
+_ch['recommend'] = _rc
+LINK_GATE = [{'field': 'vp_channels', 'in': ['links']}]
+LSEO = SEOM + '/teknik-seo-uzmani'
+F_LINKS = [
+ M('vp_link_targets', 'Bağlantı Hedeflenen Sayfalar', 'Link Target Pages', 'multiselect',
+   'Dış bağlantıların hangi sayfalara gelmesinin hedeflendiği. Ticari sayfalar doğal bağlantı az alır; çoğu zaman bağlantı alan içerik sayfasından iç bağlantıyla güç aktarılır.',
+   'Bağlantı kazanımı planlanıyorsa.', 'Veri raporu ve rehberler dış bağlantı alır, iç bağlantıyla hizmet sayfalarına bağlanır.',
+   'Bağlantı hedeflenen sayfalar: {labels}.', [SEOY, CSEO],
+   [O('assets', 'Bağlantı alabilecek içerikler: veri çalışması, rehber, araç (önerilen)', 'Başka sitelerin kaynak olarak göstereceği içerikler.', 'Çoğu projede.', 'Yıllık sektör raporu, hesaplayıcı.', 'Bağlantı öncelikle kaynak gösterilmeye değer içeriklere (veri çalışması, kapsamlı rehber, araç / hesaplayıcı) hedeflenir; bu sayfalardan ilgili ticari sayfalara bağlam içi iç bağlantı verilir.'),
+    O('commercial', 'Ticari sayfalar (hizmet, ürün, kategori)', 'Doğrudan dönüşüm getiren sayfalar.', 'İş ortağı, bayi ve dizin bağlantılarında.', 'Hizmet sayfasına iş ortağı bağlantısı.', 'Ticari sayfalara bağlantı yalnız doğal bağlamda (iş ortağı, bayi, referans, dizin) istenir; bağlantı metni marka adı ya da sayfa adı olur.'),
+    O('home', 'Ana sayfa ve marka', 'Marka anmaları ve kurumsal bağlantılar.', 'Marka bilinirliği çalışılıyorsa.', 'Haberde marka adı ana sayfaya bağlanır.', 'Marka anmaları ve kurumsal profil bağlantıları ana sayfaya ya da Hakkımızda sayfasına yönlendirilir.'),
+    O('opportunities', 'Fırsat Havuzu\'ndaki öncelikli sayfalar', 'Sıralaması 4–20 arasında olan, puanı yüksek sayfalar.', 'Fırsat Havuzu kullanılıyorsa.', '“… fiyatları” sayfası 8. sırada.', 'Fırsat Havuzu\'nda “sıralamada geride” türündeki yüksek puanlı sayfalar bağlantı ve iç bağlantı önceliği alır.')]),
+ M('vp_link_tactics', 'Bağlantı ve Dijital PR Taktikleri', 'Link & Digital PR Tactics', 'multiselect',
+   'Bağlantı ve anılma kazanmak için kullanılacak yöntemler. Hepsi editoryal kararla verilen bağlantıyı hedefler; ücretli yerleşimler ayrı işaretlenir.',
+   'Bağlantı kazanımı planlanıyorsa.', 'Veri çalışması + uzman görüşü + bağlantısız anılmaları bağlantıya çevirme.',
+   'Bağlantı ve dijital PR taktikleri: {labels}.', [SEOY, MEDIA],
+   [O('data_study', 'Veri çalışması ve araştırma raporu (önerilen)', 'Özgün veri ya da anketle habere konu olacak bulgu.', 'Sektörde paylaşılabilir veri varsa.', 'Yıllık sektör fiyat endeksi.', 'Yılda en az bir özgün veri çalışması yayımlanır; bulgular gazetecilere ve sektör yayınlarına sunulur, veri kaynağı ve yöntemi sayfada açıklanır.'),
+    O('expert', 'Uzman görüşü ve gazeteci talepleri', 'Gazetecilerin uzman arayışlarına yanıt.', 'Konuşabilecek uzman varsa.', 'Haberde uzman yorumu.', 'Uzman görüşü yalnız uzmanlık alanında, doğrulanabilir bilgilerle verilir; onaylı sözcüler (Basın Bülteni kararı) dışında kimse kurum adına görüş vermez.'),
+    O('press', 'Basın bülteni', 'Haber değeri olan duyurular.', 'Yeni ürün, yatırım, ödül gibi haber varsa.', 'Lansman bülteni.', 'Bülten yalnız haber değeri olan konularda dağıtılır; bülten metnindeki bağlantılar anahtar kelimeyle optimize edilmez (marka adı ya da çıplak adres).'),
+    O('guest', 'Sektör yayınlarında konuk yazı', 'Uzman içeriğiyle sektör sitelerinde yazı.', 'Sektör yayınları uzman içerik kabul ediyorsa.', 'Sektör dergisinde rehber yazısı.', 'Konuk yazı okuyucuya değer katan, yayına özgü içeriktir; toplu ve tekrar eden yazı yayımlanmaz, bağlantı metni optimize edilmez, karşılığında ödeme ya da hediye varsa bağlantı rel="sponsored" olur ve yazı “Reklam” olarak belirtilir.'),
+    O('partners', 'İş ortağı, tedarikçi ve müşteri referans sayfaları', 'Gerçek iş ilişkisinden doğan bağlantı.', 'İş ortağı ve referans müşteri varsa.', 'Tedarikçinin referans sayfası.', 'İş ortağı ve referans sayfası bağlantıları yalnız gerçek iş ilişkisinde istenir; karşılıklı bağlantı takası yapılmaz.'),
+    O('directories', 'Meslek kuruluşları ve sektör dizinleri', 'Kaliteli, sektörle ilgili kayıtlar.', 'Sektör dizinleri ve oda / dernek üyeliği varsa.', 'Meslek odası üye listesi.', 'Yalnız sektörle ilgili, editoryal denetimi olan dizin ve meslek kuruluşlarında kayıt açılır; toplu ve düşük kaliteli dizin / yer imi sitelerine kayıt yapılmaz.'),
+    O('unlinked', 'Bağlantısız anılmaları bağlantıya çevirme', 'Markanın anıldığı ama bağlantı verilmeyen sayfalar.', 'Marka anılıyorsa.', 'Haberde marka adı geçiyor, bağlantı yok.', 'Markanın bağlantısız anıldığı sayfaların yazarlarından nazikçe bağlantı istenir; ısrar edilmez, karşılığında ödeme önerilmez.'),
+    O('broken', 'Kırık bağlantı ve kaynak sayfası önerisi', 'Başka sitelerdeki kırık bağlantıya alternatif önerme.', 'Konuyla ilgili kaynak sayfaları varsa.', 'Kaynak listesindeki ölü bağlantı yerine rehberimiz.', 'Kırık bağlantı ya da kaynak sayfası önerisi yalnız içeriğimiz gerçekten uygun ve daha iyiyse yapılır.'),
+    O('events', 'Etkinlik, konuşma ve sponsorluk', 'Etkinlik sitelerinde konuşmacı / sponsor bağlantısı.', 'Etkinliklere katılım varsa.', 'Konferans sponsor sayfası.', 'Sponsorluk karşılığı verilen bağlantılar ücretli sayılır ve rel="sponsored" olarak işaretlenmesi istenir.'),
+    O('sponsored', 'Ücretli sponsorlu içerik ve haber', 'Yayına ücret ödenerek yayımlanan içerik.', 'Ücretli yayın bütçesi varsa.', 'Haber sitesinde sponsorlu içerik.', 'Ücretli yayımlanan her içerik “Reklam” ya da “Sponsorlu içerik” olarak açıkça belirtilir (6502 m. 61/4 örtülü reklam yasağı) ve içindeki bağlantılar rel="sponsored" olur; ücretli içerik sıralama için bağlantı kazanımı sayılmaz.')],
+   gate=LINK_GATE,
+   recommend=[{'field': 'vp_aw_pr', 'map': {'releases': ['press'], 'expert': ['expert'], 'data_story': ['data_study'], 'guest': ['guest']}},
+              {'field': 'mk_st_links', 'map': {'mentions': ['unlinked'], 'reclaim': ['broken']}}]),
+ M('vp_link_goals', 'Bağlantı Hedefleri', 'Link Goals', 'matrix',
+   'Aylık ve yıllık hedefler. Bağlantı sayısı tek başına hedef değildir; yeni referans veren alan adı ve editoryal yayın sayısı izlenir.',
+   'Bağlantı kazanımı planlanıyorsa.', 'Ayda 4 yeni referans alan adı, yılda 12 editoryal haber.',
+   'Bağlantı hedefleri: {rows}.', [SEOY, ANAL],
+   rows=[{'id': 'ref_domains', 'label': 'Yeni referans veren alan adı'}, {'id': 'editorial', 'label': 'Editoryal haber / yayın'}, {'id': 'unlinked', 'label': 'Bağlantıya çevrilen anılma'}, {'id': 'assets', 'label': 'Yayımlanan bağlantı içeriği (veri çalışması, rehber)'}],
+   rowHead='Gösterge',
+   cols=[{'id': 'month', 'label': 'Aylık hedef', 'type': 'number', 'unit': 'adet', 'min': 0, 'decimals': 0},
+         {'id': 'year', 'label': 'Yıllık hedef', 'type': 'number', 'unit': 'adet', 'min': 0, 'decimals': 0}],
+   mxNote='Hedefler gerçekçi tutulur: rakiplerin son 12 aydaki yeni referans alan adı sayısı başlangıç ölçüsüdür (Semrush / Ahrefs).',
+   gate=LINK_GATE),
+ M('vp_link_rules', 'Bağlantı Kuralları', 'Link Rules', 'multiselect',
+   'Google\'ın bağlantı spam\'i kurallarına ve örtülü reklam yasağına uyum. Bu kurallar bağlantı kazanımı yapan herkes (ajans dahil) için geçerlidir.',
+   'Bağlantı kazanımı planlanıyorsa.', 'Bağlantı satın alma yok, ücretli bağlantı sponsored, bülten ve konuk yazıda optimize anchor yok.',
+   'Bağlantı kazanımında: {labels}.', [SEOY, LSEO, REG],
+   [O('no_buy', 'Sıralama için bağlantı satın alma ve takas yok (önerilen)', 'Para, ürün ya da hizmet karşılığı bağlantı.', 'Her planda.', 'Bağlantı paketi satın alınmaz.', 'Sıralamayı etkilemek için para, ürün ya da hizmet karşılığı bağlantı alınmaz, aşırı bağlantı takası ve yalnız karşılıklı bağlantı için ortak sayfası yapılmaz (Google spam politikaları › Bağlantı spam\'i).'),
+    O('sponsored', 'Ücretli ve hediyeli bağlantılar rel="sponsored" (önerilen)', 'Reklam, sponsorluk, hediye ürün karşılığı yazı.', 'Ücretli yerleşim varsa.', 'Sponsorlu yazıdaki bağlantı sponsored.', 'Ücret, ürün ya da hizmet karşılığı verilen her bağlantı rel="sponsored" (ya da nofollow) ile işaretlenir; yayıncıya bu açıkça yazılır.'),
+    O('anchor', 'Bülten ve konuk yazıda optimize bağlantı metni yok (önerilen)', 'Bağlantı metni anahtar kelime değil.', 'Bülten ya da konuk yazı varsa.', '“… hizmeti” yerine marka adı.', 'Basın bülteni, konuk yazı ve dağıtılan içeriklerde bağlantı metni anahtar kelimeyle optimize edilmez; marka adı, sayfa adı ya da çıplak adres kullanılır.'),
+    O('no_auto', 'Otomatik ve toplu bağlantı yok', 'Yazılımla bağlantı üretme, toplu dizin.', 'Her planda.', 'Toplu dizin kaydı yapılmaz.', 'Otomatik programla bağlantı üretilmez; forum, yorum ve imza bağlantısı, düşük kaliteli dizin / yer imi ve şablon / alt bilgi bağlantıları kullanılmaz.'),
+    O('no_contract', 'Sözleşmede bağlantı şartı koşulmaz', 'İş ortağı, sponsorluk, müşteri sözleşmeleri.', 'Sözleşmeli ilişkilerde.', 'Sponsorluk sözleşmesinde “takip edilen bağlantı” şartı yok.', 'Sözleşme, kullanım koşulu ya da sponsorluk anlaşmasında karşı tarafa bağlantı şartı koşulmaz; koşulursa karşı tarafın bağlantıyı nitelendirme (sponsored / nofollow) hakkı açıkça yazılır.'),
+    O('disclosure', 'Ücretli içerik “Reklam” olarak belirtilir (önerilen)', 'Örtülü reklam yasağı.', 'Ücretli yayın ya da hediye karşılığı yazı varsa.', 'Haberin başında “Reklam”.', 'Ücret, ürün ya da hizmet karşılığı yayımlanan yazı, haber ve programlar “Reklam” ya da “Sponsorlu içerik” olarak açıkça belirtilir; belirtilmeden tanıtım örtülü reklamdır ve yasaktır (6502 m. 61/4).'),
+    O('reputation', 'Başka sitenin gücüne dayanan içerik yayımlatılmaz', 'Site itibarı politikası.', 'Konuk yazı ve sponsorlu içerikte.', 'Haber sitesinde ilgisiz kupon sayfası açtırılmaz.', 'Başka bir sitede yalnız o sitenin sıralama gücünden yararlanmak için içerik yayımlatılmaz (Google spam politikaları › Site itibarı).'),
+    O('outreach', 'İletişim kaydı ve nazik iletişim', 'Kime, ne zaman yazıldı, sonuç.', 'Yayıncı ve gazeteci iletişimi varsa.', 'Tek hatırlatma, ret isteyene tekrar yazılmaz.', 'Yayıncı ve gazeteci iletişimi kayıt altına alınır (kişi, yayın, tarih, konu, sonuç); en çok bir hatırlatma yapılır, istemeyene yeniden yazılmaz, yalnız herkese açık iş iletişim bilgileri kullanılır.'),
+    O('quality', 'Bağlantı alınan sitelerin kalite kontrolü', 'Konu uyumu, gerçek okuyucu.', 'Her planda.', 'Trafiği olmayan bağlantı ağı sitesi reddedilir.', 'Bağlantı alınacak siteler konu uyumu, gerçek okuyucu ve editoryal denetim açısından değerlendirilir; bağlantı ağı ve bağlantı satan siteler reddedilir.')],
+   gate=LINK_GATE,
+   recommend=[{'field': 'vp_channels', 'map': {'links': ['no_buy', 'sponsored', 'anchor', 'disclosure']}},
+              {'field': 'vp_link_tactics', 'map': {'guest': ['anchor', 'reputation', 'quality'], 'press': ['anchor'], 'sponsored': ['sponsored', 'disclosure'], 'events': ['sponsored', 'no_contract'], 'unlinked': ['outreach'], 'expert': ['outreach'], 'directories': ['no_auto', 'quality']}}]),
+ M('vp_link_tracking', 'Bağlantı Takibi', 'Link Tracking', 'multiselect',
+   'Kazanılan ve kaybedilen bağlantıların nasıl izleneceği.', 'Bağlantı kazanımı planlanıyorsa.', 'Search Console Bağlantılar raporu + Ahrefs, aylık.',
+   'Bağlantı takibi: {labels}.', [SEOY, ANAL],
+   [O('gsc', 'Search Console Bağlantılar raporu (önerilen)', 'Ücretsiz, Google\'ın gördüğü bağlantılar.', 'Search Console bağlıysa.', 'En çok bağlantı alan sayfalar.', 'Search Console Bağlantılar raporu ayda bir dışa aktarılır (bağlantı veren siteler, bağlantı alan sayfalar, bağlantı metinleri).'),
+    O('tool', 'SEO aracıyla yeni ve kayıp referans alan adları', 'Semrush / Ahrefs bağlantı raporları.', 'SEO aracı varsa.', 'Ayda 6 yeni, 2 kayıp alan adı.', 'SEO aracından yeni ve kayıp referans veren alan adları ayda bir alınır; kaybedilen değerli bağlantılar için sebep araştırılır.'),
+    O('log', 'İletişim ve sonuç kaydı', 'Hangi çalışmadan hangi bağlantı geldi.', 'Her planda.', 'Veri raporu → 9 haber, 7 bağlantı.', 'Her bağlantı ve haber, onu getiren çalışmaya (veri raporu, bülten, uzman görüşü) bağlanarak kaydedilir.'),
+    O('referral', 'Bağlantılardan gelen trafik ve dönüşüm', 'GA4 yönlendirme trafiği.', 'GA4 varsa.', 'Haber sitesinden 140 oturum, 3 lead.', 'Bağlantı veren sitelerden gelen oturum ve dönüşüm GA4\'te yönlendirme (referral) kanalında izlenir.'),
+    O('mentions', 'Marka anması takibi', 'Bağlantısız anılmaları bulmak.', 'Marka anılıyorsa.', 'Dinleme aracında marka adı uyarısı.', 'Marka anmaları dinleme aracıyla (Pazarlama › Marka ve Sektör Dinleme) izlenir; bağlantısız olanlar bağlantıya çevirme listesine alınır.')],
+   gate=LINK_GATE,
+   recommend=[{'field': 'vp_sources', 'map': {'gsc': ['gsc'], 'semrush': ['tool'], 'ahrefs': ['tool'], 'ga4': ['referral']}},
+              {'field': 'vp_link_tactics', 'map': {'unlinked': ['mentions']}}]),
+ M('vp_link_budget', 'Bağlantı ve Dijital PR Bütçesi', 'Link & Digital PR Budget', 'matrix',
+   'Veri çalışması, ajans, bülten dağıtımı ve sponsorluk için yıllık bütçe. Bağlantı satın alma bütçesi değildir.',
+   'Dış hizmet ya da ücretli yayın kullanılacaksa.', 'Yıllık 90.000 TL: veri çalışması 40.000, dağıtım 20.000, sponsorluk 30.000.',
+   'Bağlantı ve dijital PR bütçesi: {rows}.', [SEOY, ROI],
+   rows=[{'id': 'program', 'label': 'Program'}], rowHead='Bütçe',
+   cols=[{'id': 'year', 'label': 'Yıllık bütçe', 'type': 'number', 'min': 0, 'decimals': 0},
+         {'id': 'currency', 'label': 'Para birimi', 'type': 'select', 'options': [{'value': 'TL', 'label': 'TL'}, {'value': 'USD', 'label': 'USD'}, {'value': 'EUR', 'label': 'EUR'}]},
+         {'id': 'note', 'label': 'Dağılım', 'type': 'text', 'placeholder': 'ör. veri çalışması, bülten dağıtımı, sponsorluk'}],
+   gate=LINK_GATE),
+]
+LINK_SECTION = {'id': 'vp_links', 'name': 'Bağlantı ve Dijital PR Planı', 'en': 'Link Building & Digital PR Plan', 'icon': '⛓',
+  'desc': 'Dış bağlantı ve anılma kazanımı: hedef sayfalar, taktikler, aylık ve yıllık hedefler, Google bağlantı kuralları, takip ve bütçe',
+  'guide': {'purpose': 'Bağlantılar organik sıralamada hâlâ önemli bir sinyaldir, ama yalnız editoryal kararla verilenler. Bu bölüm bağlantı kazanımını içerik ve PR çalışmalarına bağlar; ücretli yerleşimlerin işaretlenmesini ve örtülü reklam yasağını kural olarak yazar.',
+            'criteria': ['Bağlantı alacak içerikler (veri çalışması, rehber, araç) planda var mı?',
+                         'Hedefler bağlantı sayısı yerine yeni referans alan adı ve editoryal yayın olarak mı yazıldı?',
+                         'Ücretli ve hediyeli bağlantılar rel="sponsored" ile işaretleniyor mu?',
+                         'Ücretli yayınlar “Reklam” olarak belirtiliyor mu?'],
+            'pitfalls': ['Bağlantı paketi satın almak ya da toplu dizin kaydı yaptırmak.',
+                         'Basın bülteni ve konuk yazıda anahtar kelimeli bağlantı metni kullanmak.',
+                         'Ticari sayfalara doğal olmayan biçimde doğrudan bağlantı istemek.'],
+            'resources': [SRC_LINKSPAM, SRC_QUALIFY, SRC_6502, SRC_GSCLINKS]}}
+_k = [k for k, x in enumerate(SECTIONS) if x['id'] == 'vp_gap'][0]
+SECTIONS.insert(_k + 1, LINK_SECTION)
+_ao['showIf'][0]['in'].append('links')
+_co = [o for o in _st2['options'] if o['value'] == 'content'][0]
+_co['showIf'] = [{'field': 'vp_channels', 'in': ['blog', 'social', 'email', 'youtube', 'sms', 'whatsapp', 'gbp', 'links']}]
+_co['explanation'] = 'Haftalık ve aylık blog, sosyal medya, e-posta, YouTube, SMS / WhatsApp, İşletme Profili ve bağlantı / dijital PR planı; 8.3 / 8.4 / 8.7 JSON.'
+_co['scenario'] = 'Blog, sosyal medya ya da başka bir içerik kanalı planlanıyorsa.'
+
 FIELDS = {'vp_scope': F_SCOPE, 'vp_data': F_DATA, 'vp_intent': F_INTENT, 'vp_kw': F_KW, 'vp_gap': F_GAP,
           'vp_content': F_CONTENT, 'vp_meta': F_META, 'vp_google': F_GOOGLE,
           'vp_aw_scope': F_AW_SCOPE, 'vp_aw_periods': F_AW_PERIODS, 'vp_aw_ads': F_AW_ADS, 'vp_aw_content': F_AW_CONTENT, 'vp_aw_measure': F_AW_MEASURE,
@@ -2763,6 +2881,7 @@ FIELDS.update({'vp_promos': F_PROMO})
 FIELDS.update({'vp_risk': F_RISK})
 FIELDS.update({'vp_owners': F_OWN})
 FIELDS.update({'vp_partners': F_AFF})
+FIELDS.update({'vp_links': F_LINKS})
 ORDER = [s['id'] for s in SECTIONS]
 
 src = {'version': '2026-12-14', 'area': 'marketing', 'sub': 'dataplan', 'group': 'Yıllık İçerik & Reklam Planı', 'afterSub': 'linkedin',
