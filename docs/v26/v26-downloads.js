@@ -25,7 +25,7 @@ const J=o=>JSON.stringify(o,null,2);
 const pfBase=()=>(typeof pfFileName==="function"&&pfFileName().replace(/\.json$/,""))||slug();
 
 /* ---------- kararlar ---------- */
-const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO"],["google","Google Servisleri"],["meta","Meta"],["ai","Yapay Zekâ"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış İstihbaratı"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"],["plan","İçerik Planlama"]];
+const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO"],["google","Google"],["meta","Meta"],["ai","Yapay Zekâ"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış İstihbaratı"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"],["plan","İçerik Planlama"]];
 const ALB=Object.fromEntries(AREAS);
 function fieldsOf(a){try{return F.filter(f=>shown(f)&&navF(f)&&AREA(SI[f.section])===a)}catch(e){return []}}
 function fieldsIn(areas){/* 2026-12-15: paket içeriği KIND'e göre (menüde taşınan bölümler kendi paketinde kalır) */try{return areas.flatMap(a=>F.filter(f=>shown(f)&&navF(f)&&KIND(SI[f.section])===a))}catch(e){return []}}

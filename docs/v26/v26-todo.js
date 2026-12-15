@@ -15,7 +15,7 @@
    Sekmeler (2026-11-15): "Adım Adım Kılavuz" (varsayılan, window.GUIDE — docs/v26/v26-guide.js) ve "Karar Görevleri" (bu liste).
    Kaynak docs/v26/v26-todo.{js,css} → docs/v26/yapilacaklar_ekle.py */
 (()=>{
-const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO"],["google","Google Servisleri"],["meta","Meta"],["ai","Yapay Zekâ"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış İstihbaratı"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"],["plan","İçerik Planlama"]],
+const AREAS=[["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO"],["google","Google"],["meta","Meta"],["ai","Yapay Zekâ"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış İstihbaratı"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"],["plan","İçerik Planlama"]],
  PH=[["Proje temeli ve mimari",["Başlangıç","Teknik Mimari","Sunucu & Altyapı"]],["Tasarım ve arayüz",["Tasarım & Arayüz"]],["İçerik ve yönetim",["İçerik & Yönetim"]],["İş modülleri",["İş Modülleri"]],["SEO ve görünürlük",["SEO & Görünürlük"]],["Güvenlik ve gizlilik",["Güvenlik & Gizlilik"]],["Performans, test ve geliştirme süreci",["Performans & Test","Geliştirme Süreci"]],["Yayın ve operasyon",["Yayın & Operasyon"]]],
  ICON="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5",
  /* sıklıklar: ad, takvim aralığı (d gün / m ay) ya da olay */
@@ -97,10 +97,10 @@ function build(){let out=AREAS.map(([a,t])=>({a,t,n:(window.MT_NUM||{})[a]||"",G
   else{it.h=fp(r);leaf(it,f,null)}
   if(it.subs.length){let S=it.subs.map(x=>x.st);it.st=S.every(x=>x==="done")?"done":S.reduce((a,b)=>RANK[b]>RANK[a]?b:a,"done");if(it.st==="done"&&!S.every(x=>x==="done"))it.st="open"}
   let key=a+":"+s.id;if(!secs[key]){secs[key]={s,num:num(null,s.id),I:[]};
-   let gname=a==="project"?((PH.find(p=>p[1].includes(s.group))||["Diğer proje kararları"])[0]):(a==="marketing"?s.group:(a==="audit"||a==="meta")?GRP(s):"");
+   let gname=a==="project"?((PH.find(p=>p[1].includes(s.group))||["Diğer proje kararları"])[0]):(a==="marketing"?s.group:(a==="audit"||a==="meta"||a==="google")?GRP(s):"");
    let g=A.G.find(x=>x.name===gname);if(!g){g={name:gname,S:[]};A.G.push(g)}g.S.push(secs[key])}
   secs[key].I.push(it)});
- /* 2026-12-15: 6. Meta menü sırası (NAVS) */ if(by.meta&&typeof NAVS==="function"){let ix={};NAVS().forEach((s,i)=>ix[s.id]=i);let c=(x,y)=>(ix[x.s.id]??0)-(ix[y.s.id]??0);by.meta.G.forEach(g=>g.S.sort(c));by.meta.G.sort((x,y)=>c(x.S[0],y.S[0]))}
+ /* 2026-12-15: 5. Google ve 6. Meta menü sırası (NAVS) */ if((by.meta||by.google)&&typeof NAVS==="function"){let ix={};NAVS().forEach((s,i)=>ix[s.id]=i);let c=(x,y)=>(ix[x.s.id]??0)-(ix[y.s.id]??0);["google","meta"].forEach(a=>{if(!by[a])return;by[a].G.forEach(g=>g.S.sort(c));by[a].G.sort((x,y)=>c(x.S[0],y.S[0]))})}
  /* başka modüllerin görevleri (2026-12-10: SEO denetim bulguları) — window.TODO_EXT: [() => {a, s, items:[{k, t, sum, r, ag, done, dd, due, set(on), go()}]}] */
  (window.TODO_EXT||[]).forEach(fn=>{let X=null;try{X=fn()}catch(e){X=null}if(!X||!X.s||!by[X.a]||!Array.isArray(X.items)||!X.items.length)return;let A=by[X.a],s=X.s,key=X.a+":"+s.id;
   if(!secs[key]){secs[key]={s,num:num(null,s.id),I:[]};let g=A.G.find(x=>x.name==="");if(!g){g={name:"",S:[]};A.G.push(g)}g.S.push(secs[key])}

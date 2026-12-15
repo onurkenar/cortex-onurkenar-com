@@ -1,0 +1,6 @@
+/* 5. Google menüsü (2026-12-15). Kart görünümü v26-seo-related.css'ten (seoRel, srGrp …).
+   5. Google altı gruplu (Hesap, Erişim & Google Cloud · Tag Manager & Onay Modu · Analytics & Raporlama ·
+   Search Console & İşletme Profili · Ads & Merchant Center · Kurulum Talimatı): tek grup döneminde gizlenen grup başlıkları
+   görünür; aramada grup öneki "Google · ". Kaynak docs/v26/v26-google-related.css → docs/v26/google_ilgili_ekle.py */
+#sideNav:not(.searching) .navGroup[data-area="google"] .navGroupTitle:not(.v26Hidden){display:block}
+#sideNav.searching .navGroup[data-area="google"] .navGroupTitle:before{content:"Google · "}

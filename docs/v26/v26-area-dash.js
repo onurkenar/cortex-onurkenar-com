@@ -16,7 +16,7 @@ const DESC={
  project:"Sitenin yapılandırma kararları: başlangıç, tasarım ve arayüz, içerik ve yönetim, iş modülleri, SEO, teknik mimari, sunucu, güvenlik, performans, geliştirme süreci ve yayın.",
  marketing:"Pazarlama stratejisi, içerik ve mesaj standartları, satış dokümanları, kanallar, reklam, ölçüm ile süreç ve ekip kararları (SEO araçları SEO › Kurulum altında).",
  audit:"Kurulum: sitenin SEO kuralları (SEO / Semantik, yapısal veri, AI arama, yerel SEO) ve SEO araçlarının kurulumu. Denetim: yayındaki sitenin denetim kapsamı, kontrolleri, denetim promptu ve bulguları.",
- google:"Google hesapları ve erişim, Cloud projesi, Onay Modu, Tag Manager, Analytics 4, Search Console, Ads, Merchant Center, İşletme Profili ve Looker Studio kurulum kararları.",
+ google:"Hesap, erişim ve Google Cloud; Tag Manager ve Onay Modu; Analytics 4 ve Data Studio raporlaması; Search Console ve İşletme Profili; Ads (hesap kurulumu ve Google Ads kampanya kararları) ve Merchant Center; kurulum talimatı. Diğer menülerdeki Google kararları “İlgili kararlar” kartında.",
  meta:"Hesap, rıza ve ölçüm (İşletme Portföyü ve erişim, KVKK ve ticari ileti, Piksel ve Conversions API); Facebook Sayfası, Instagram ve WhatsApp Business; reklam ve katalog (reklam hesabı, Meta Ads kampanya kararları, Commerce Manager); kurulum talimatı. Diğer menülerdeki Meta kararları “İlgili kararlar” kartında.",
  ai:"Yapay zekâ servislerinde işletme görünürlüğü: ChatGPT, reklamlar, ürün beslemeleri, diğer yapay zekâ platformları, tarayıcı izinleri, sitedeki asistan ve ölçüm.",
  plan:"İçerik planının dönemi ve kayıtları: ürün ve hizmetler, blog, sosyal paylaşımlar, takvim, özel günler, mailing, etkinlikler, reklamlar ve dışa aktarım.",

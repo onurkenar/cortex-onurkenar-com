@@ -84,7 +84,7 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
   kids:mg.map(gn=>{let c=cnt(s=>KIND(s)==="marketing"&&s.group===gn);return c.a?decLeaf("mk-"+slugT(gn),gn,c):null}).filter(Boolean)});
  /* 5 — Google, Meta, Yapay Zekâ */
  T.push({id:"s-svc",sh:"Google · Meta · Yapay Zekâ",t:"Google, Meta ve Yapay Zekâ kararlarını verin",mod:["google","meta","ai"],why:"Ölçüm ve reklam altyapısı. Google önce gelir: Tag Manager ve Onay Modu, Meta Pikseli dahil diğer etiketlerin de taşıyıcısıdır. Meta, Google'dan sonra; Yapay Zekâ görünürlüğü ise Search Console, Merchant Center ve İşletme Profili gibi kayıtlara dayandığı için en son.",kids:[
-  decLeaf("svc-google","Google Servisleri kararları",cnt(inArea("google")),"Tag Manager, Analytics 4, Onay Modu, Search Console, Ads, Merchant Center, İşletme Profili. Kullanmayacağınız servisi kapsam bölümünde kapatın."),
+  decLeaf("svc-google","Google kararları",cnt(s=>KIND(s)==="google"),"Tag Manager, Analytics 4, Onay Modu, Search Console, Ads, Merchant Center, İşletme Profili. Kullanmayacağınız servisi kapsam bölümünde kapatın."),
   decLeaf("svc-meta","Meta kararları",cnt(s=>KIND(s)==="meta"),"İşletme portföyü, Facebook Sayfası, Instagram, WhatsApp, Meta Pikseli ve reklam hesabı."),
   decLeaf("svc-ai","Yapay Zekâ kararları",cnt(inArea("ai")),"ChatGPT ve diğer yapay zekâ asistanlarında görünürlük, tarayıcı izinleri, sitedeki asistan.")]});
  /* 6b — Kreatif Tasarım (2026-12-03) */
