@@ -553,8 +553,8 @@ fields.append({
           'Rakiplerin en çok trafik ve bağlantı alan sayfaları çıkarılır; içerik planına kopya değil daha iyi ve özgün karşılıklar olarak aktarılır.'),
         o('links', 'Bağlantı boşluğu (Link Intersect / Backlink Gap)', 'Rakiplere bağlantı verip size vermeyen siteler.', 'Bağlantı kazanımı yapılacaksa.', 'Üç rakibe bağlantı veren sektör derneği sitesi fırsat listesine girer.',
           'Rakiplere bağlantı verip siteye vermeyen siteler listelenir; konu uyumu ve kalitesi kontrol edilerek bağlantı fırsatı olarak değerlendirilir.'),
-        o('paid', 'Ücretli arama sorguları ve reklam metinleri', 'Rakiplerin Google Ads\'te teklif verdiği sorgular ve reklam metinleri.', 'Google Ads kullanılıyorsa (Pazarlama › Google Ads).', 'Rakibin marka adınıza reklam verdiği görülür.',
-          'Rakiplerin ücretli arama sorguları ve reklam metinleri incelenir; bulgular Pazarlama › Google Ads kararlarına girdi olur.'),
+        o('paid', 'Ücretli arama sorguları ve reklam metinleri', 'Rakiplerin Google Ads\'te teklif verdiği sorgular ve reklam metinleri.', 'Google Ads kullanılıyorsa (Google › Google Ads).', 'Rakibin marka adınıza reklam verdiği görülür.',
+          'Rakiplerin ücretli arama sorguları ve reklam metinleri incelenir; bulgular Google › Google Ads kararlarına girdi olur.'),
         o('market', 'Trafik kanalları ve pazar payı', 'Rakiplerin trafik kanalları (organik, ücretli, sosyal, yönlendirme) ve pazar payı (Similarweb, Semrush Traffic Analytics).', 'Kanal bütçesi planlanırken.', 'Rakiplerin trafiğinin %40\'ı sosyalden geliyor.',
           'Rakiplerin trafik kanalı dağılımı ve pazar payı tahmini çeyreklik izlenir; kanal bütçe kararlarında tek veri olarak kullanılmaz.'),
     ]})

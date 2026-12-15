@@ -21,7 +21,8 @@ SEO_SET = {"name": "Teknik SEO", "en": "Technical SEO",
            "desc": "Sitenin arama motorlarınca nasıl taranacağını ve dizine ekleneceğini belirler: SEO seviyesi, kanonik adres, robots etiketi ve robots.txt, dizine kapatılacak sayfalar, sayfalama ve filtre adresleri, site haritası ve yayın öncesi SEO kalite kapısı"}
 NEW_SEC = {"id": NEW, "code": "", "name": "İçerik & Semantik SEO", "en": "Content & Semantic SEO",
            "desc": "Sayfa içeriğinin arama motorlarına ve paylaşım platformlarına nasıl sunulacağını belirler: başlık etiketleri, meta açıklama, paylaşım önizlemesi, tanıtım sayfaları, konu odaklı (semantik) içerik yapısı, varlık kimliği bağlantıları, iç linkleme ve video SEO",
-           "group": "SEO & Görünürlük", "icon": "✎"}
+           "group": "SEO & Görünürlük", "icon": "✎",
+           "refs": ["oc_keywords"]}  # 2026-12-15: Ortak Bilgiler › Hedef Sorgular (ocRefBox)
 # rehber: mevcut seo rehberinin maddeleri iki bölüme dağıtılır (yeni madde yok; amaçlar yeniden yazıldı)
 SEO_PURPOSE = ("Bu bölüm, sitenin arama motorlarınca nasıl taranacağını, hangi sayfaların dizine ekleneceğini, adreslerin ve "
                "site haritasının nasıl kurulacağını ve yayın öncesi hangi kontrollerin şart olacağını belirler. Teknik kurallar "

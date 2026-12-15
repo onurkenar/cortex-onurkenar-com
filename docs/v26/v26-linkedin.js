@@ -44,7 +44,7 @@ const RULES=[
  "Her adımın sonunda durumu yaz: yapıldı (kanıt) / kullanıcıya bırakıldı (kontrol listesi) / engel (neden). Doğrulanmamış adımı yapıldı sayma."];
 function fname(){return "linkedin-reklam-"+((typeof exSlug==="function"?exSlug(brand()||"proje"):"")||"proje")+".md"}
 function issues(){let I=[],L=(id,t)=>FI[id]?auLink(id,t):E(t||id);
- if(!gated()){I.push(`Pazarlama › Reklam Kanalları'nda LinkedIn seçilmedi — ${L("mk_ads_channels","Reklam Kanalları")}. Bu menünün kararları LinkedIn seçilince açılır.`);return I}
+ if(!gated()){I.push(`Pazarlama › Reklam Kanalları'nda LinkedIn seçilmedi — ${L("mk_ads_channels","Reklam Kanalları")}. Bu menünün reklam kararları LinkedIn seçilince açılır (LinkedIn Sayfası kararları Pazarlama › Sosyal Medya › Mecralar'da LinkedIn seçilince açılır).`);return I}
  if(!arr("ln_objectives").length)I.push(`Kampanya hedefi seçilmedi — ${L("ln_objectives")}.`);
  if(!arr("mk_li_formats").length)I.push(`Reklam türü seçilmedi — ${L("mk_li_formats")}.`);
  if(!site())I.push(`Canlı site adresi yok — ${L("domain_name","Ortak Bilgiler › Canlı Site Adresi")}. Açılış sayfaları ve Insight Tag bu adresle kurulur.`);

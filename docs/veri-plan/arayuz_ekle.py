@@ -71,7 +71,7 @@ SRC = {
 DOC_OLD = 'içeren tek bir prompt üretir.</p></div>'
 DOC_NEW = ('içeren tek bir prompt üretir.</p><p><b>' + LABEL_H + '</b> (modül şeridinde 12. menü) geçmiş 16 ayın Search Console, GA4 ve Google Ads verisine '
            've SEO araçlarına dayanan yıllık planın kararlarını tutar: kapsam ve hedefler, veri kaynakları ve erişim yolu, satın alma niyeti ve fırsat puanı, '
-           'kelime fırsatı eşikleri, rakip içerik açığı, içerik planı kuralları, Meta ve Google reklam planı. Dönem 8.1 Plan &amp; Dönem’den, yayın sıklığı ve '
+           'kelime fırsatı eşikleri, rakip içerik açığı, içerik planı kuralları, Meta ve Google reklam planı. Dönem İçerik Planlama › Plan &amp; Dönem’den, yayın sıklığı ve '
            'reklam bütçesi Pazarlama kararlarından, rakipler 10.1 Rakip Listesi’nden gelir. Kararlar Proje Kuralları’nda <b>' + LABEL_H + '</b> başlığı altında, '
            'Claude promptunda ve pazarlama promptunda “YILLIK İÇERİK VE REKLAM PLANI” bölümünde ve talimat dosyasının “Yıllık içerik ve reklam planı” fazında yer alır.</p></div>')
 PHASE = ('G:LNR});\n let VPR=typeof vpRuleGroups==="function"?vpRuleGroups():[];if(VPR.length)out.push({t:"Yıllık içerik ve reklam planı",'

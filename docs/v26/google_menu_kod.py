@@ -17,8 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = []  # (kaynak dosya ya da None, eski, yeni, beklenen sayı)
 
 
-def add(src, old, new, n=1):
-    P.append((src, old, new, n))
+def add(src, old, new, n=1, later=()):
+    P.append((src, old, new, n, later))
 
 
 # ---- ana betik (yalnız HTML) ----
@@ -27,9 +27,11 @@ add(None, 'AREA_LB={marketing:"Pazarlama",audit:"SEO",google:"Google Servisleri"
 add(None, 'ca==="google"?"Pazarlama › Google Servisleri"', 'ca==="google"?"Google"')
 add(None, '<button id="sideGoogleBtn" type="button" class="sideSubBtn">Google Servisleri</button>', '<button id="sideGoogleBtn" type="button" class="sideSubBtn">Google</button>')
 add(None, '(AREA(s)==="marketing"||AREA(s)==="google"||AREA(s)==="ai"?"Pazarlama · ":AREA(s)==="audit"?"SEO · ":AREA(s)==="meta"?"Meta · ":"")',
-    '(AREA(s)==="marketing"||AREA(s)==="ai"?"Pazarlama · ":AREA(s)==="audit"?"SEO · ":AREA(s)==="meta"?"Meta · ":AREA(s)==="google"?"Google · ":"")')
+    '(AREA(s)==="marketing"||AREA(s)==="ai"?"Pazarlama · ":AREA(s)==="audit"?"SEO · ":AREA(s)==="meta"?"Meta · ":AREA(s)==="google"?"Google · ":"")',
+    later=('AREA(s)==="meta"?"Meta · ":AREA(s)==="google"?"Google · ":AREA(s)==="dataplan"?',))  # Yıllık plan oturumu genişletti
 add(None, '(g.a==="marketing"||g.a==="google"||g.a==="ai"?"Pazarlama · ":g.a==="meta"?"Meta · ":"")',
-    '(g.a==="marketing"||g.a==="ai"?"Pazarlama · ":g.a==="meta"?"Meta · ":g.a==="google"?"Google · ":"")')
+    '(g.a==="marketing"||g.a==="ai"?"Pazarlama · ":g.a==="meta"?"Meta · ":g.a==="google"?"Google · ":"")',
+    later=('g.a==="meta"?"Meta · ":g.a==="google"?"Google · ":g.a==="dataplan"?',))
 add(None, '["marketing","Pazarlama Kararları"],["audit","SEO"],["google","Google Servisleri"],["meta","Meta"]',
     '["marketing","Pazarlama Kararları"],["audit","SEO"],["google","Google"],["meta","Meta"]')
 add(None, 'mod("Google Servisleri",', 'mod("Google",')
@@ -38,12 +40,15 @@ add(None, 'mod("Google Servisleri",', 'mod("Google",')
 add(("v26-todo.js", "v26-downloads.js"), '["marketing","Pazarlama"],["audit","SEO"],["google","Google Servisleri"],["meta","Meta"]',
     '["marketing","Pazarlama"],["audit","SEO"],["google","Google"],["meta","Meta"]', 2)
 add("v26-guide.js", 'decLeaf("svc-google","Google Servisleri kararları",cnt(inArea("google"))', 'decLeaf("svc-google","Google kararları",cnt(s=>KIND(s)==="google")')
-add("v26-todo.js", 'a==="marketing"?s.group:(a==="audit"||a==="meta")?GRP(s):"");', 'a==="marketing"?s.group:(a==="audit"||a==="meta"||a==="google")?GRP(s):"");')
+# 2026-12-15: 12. Yıllık plan oturumu bu iki satırı "dataplan" ile genişletti; o sürüm varsa madde uygulanmış sayılır (later).
+add("v26-todo.js", 'a==="marketing"?s.group:(a==="audit"||a==="meta")?GRP(s):"");', 'a==="marketing"?s.group:(a==="audit"||a==="meta"||a==="google")?GRP(s):"");',
+    later=('a==="marketing"?s.group:(a==="audit"||a==="meta"||a==="google"||a==="dataplan")?GRP(s):"");',))
 add("v26-todo.js",
     ' /* 2026-12-15: 6. Meta menü sırası (NAVS) */ if(by.meta&&typeof NAVS==="function"){let ix={};NAVS().forEach((s,i)=>ix[s.id]=i);'
     'let c=(x,y)=>(ix[x.s.id]??0)-(ix[y.s.id]??0);by.meta.G.forEach(g=>g.S.sort(c));by.meta.G.sort((x,y)=>c(x.S[0],y.S[0]))}\n',
     ' /* 2026-12-15: 5. Google ve 6. Meta menü sırası (NAVS) */ if((by.meta||by.google)&&typeof NAVS==="function"){let ix={};NAVS().forEach((s,i)=>ix[s.id]=i);'
-    'let c=(x,y)=>(ix[x.s.id]??0)-(ix[y.s.id]??0);["google","meta"].forEach(a=>{if(!by[a])return;by[a].G.forEach(g=>g.S.sort(c));by[a].G.sort((x,y)=>c(x.S[0],y.S[0]))})}\n')
+    'let c=(x,y)=>(ix[x.s.id]??0)-(ix[y.s.id]??0);["google","meta"].forEach(a=>{if(!by[a])return;by[a].G.forEach(g=>g.S.sort(c));by[a].G.sort((x,y)=>c(x.S[0],y.S[0]))})}\n',
+    later=(' /* 2026-12-15: Google, Meta ve Yıllık plan menü sırası (NAVS) */',))
 add("v26-area-dash.js", 'google:"Google hesapları ve erişim, Cloud projesi, Onay Modu, Tag Manager, Analytics 4, Search Console, Ads, Merchant Center, İşletme Profili ve Looker Studio kurulum kararları.",',
     'google:"Hesap, erişim ve Google Cloud; Tag Manager ve Onay Modu; Analytics 4 ve Data Studio raporlaması; Search Console ve İşletme Profili; Ads (hesap kurulumu ve Google Ads kampanya kararları) ve Merchant Center; kurulum talimatı. Diğer menülerdeki Google kararları “İlgili kararlar” kartında.",')
 
@@ -56,8 +61,11 @@ def main():
     head, data, tail = html[:i], html[i:j], html[j:]
     srcs = {}
     done = skip = 0
-    for src, old, new, n in P:
+    for src, old, new, n, later in P:
         rest = head + tail
+        if any(x in rest for x in later):
+            skip += 1
+            continue
         if new in rest and (old not in new or rest.count(new) == n):
             skip += 1
             continue

@@ -12,9 +12,15 @@ const REL=[
  {k:"hreflang",t:"Çok Dillilik › hreflang",why:"Dil ve bölge sürümlerinin arama motorlarına bildirilmesi; sitenin dil yapısına bağlı olduğu için Çok Dillilik bölümünde.",ids:()=>["hreflang_method","hreflang_rules","hreflang_codes"]},
  {k:"gsc",t:"Google › Search Console",why:"Site doğrulama, site haritası gönderimi, dizine ekleme ve arama performansı; Google hesaplarıyla birlikte kurulur.",ids:()=>secIds("gg_gsc")},
  {k:"microsoft",t:"Yapay Zekâ › Microsoft Copilot ve Bing",why:"Bing Webmaster Tools, IndexNow ve Bing Places; Copilot görünürlüğüyle birlikte kurulduğu için Yapay Zekâ menüsünde.",ids:()=>["yz_microsoft"]},
+ {k:"cms",t:"Kararlar › CMS Yönetim Paneli",why:"Adres (URL) yapısı ve SEO alanlarının panelden nasıl yönetileceği; kanonik adres, site haritası ve robots kurallarının uygulandığı yer.",ids:()=>["cms_content_rules","cms_seo_plugin"]},
+ {k:"domain",t:"Kararlar › Alan Adı & DNS",why:"Sitenin tek esas adresi (www'li ya da www'siz); kanonik adreslerin ve 301 yönlendirmelerinin temeli.",ids:()=>["domain_www"]},
+ {k:"perf",t:"Kararlar › Performans & Hizmet Seviyesi",why:"Core Web Vitals hedefi ve Lighthouse kalite kapısı; sayfa deneyimi yayın öncesi SEO kalite kapısıyla birlikte denetlenir.",ids:()=>["cwv","lighthouse","lighthouse_thresholds"]},
  {k:"analytics",t:"Kararlar › Analitik",why:"Organik trafiğin ve dönüşümlerin ölçümü; sitenin genel ölçüm kararı.",ids:()=>secIds("analytics")},
- {k:"rivals",t:"Rakipler › SEO'da Rakip Karşılaştırması",why:"SEO'da karşılaştırılacak rakipler ve ölçütler; rakip listesine bağlı.",ids:()=>secIds("rv_seo")}];
-const SEC_REL={seo:["hreflang","gsc","microsoft"],schema:["gsc"],local:["gsc"],mk_st_scope:["rivals"],mk_st_setup:["gsc","analytics"],mk_st_rank:["rivals"],mk_st_research:["rivals"],mk_st_report:["gsc","analytics"]};
+ {k:"rivals",t:"Rakipler › SEO'da Rakip Karşılaştırması",why:"SEO'da karşılaştırılacak rakipler ve ölçütler; rakip listesine bağlı.",ids:()=>secIds("rv_seo")},
+ {k:"aibots",t:"Yapay Zekâ › Yapay Zekâ Tarayıcıları & İçerik İzinleri",why:"Yapay zekâ arama ve eğitim botlarına izinler ve teknik uygulaması; AI Arama (GEO / AIO) kararlarının robots.txt ve sunucu tarafı.",ids:()=>secIds("yz_crawlers")},
+ {k:"blog",t:"Pazarlama › Blog Yazı Standardı",why:"Blog yazılarında meta alan ve başlık ölçüleri, blog adresi ve yazı blokları; içerik SEO kurallarının blogda uygulandığı yer.",ids:()=>["mk_blog_limits","mk_blog_path","mk_blog_blocks"]},
+ {k:"plan",t:"Yıllık İçerik & Reklam Planı › SEO içerik planı",why:"Kelime fırsatları, rakip içerik açığı, içerik budama ve bağlantı planı; yıllık içerik planının ayarları olduğu için o menüde.",ids:()=>["vp_kw","vp_gap","vp_prune","vp_links"].flatMap(secIds)}];
+const SEC_REL={seo:["hreflang","gsc","microsoft","cms","domain","perf"],seo_content:["blog"],geo:["aibots"],schema:["gsc"],local:["gsc"],mk_st_scope:["rivals"],mk_st_setup:["gsc","analytics"],mk_st_rank:["rivals"],mk_st_research:["rivals"],mk_st_report:["gsc","analytics"]};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function secIds(sid){return (typeof F!=="undefined"?F:DATA.fields).filter(f=>f.section===sid).map(f=>f.id)}
 function num(id){try{return typeof window.fieldNum==="function"?(window.fieldNum(id)||""):""}catch(e){return ""}}

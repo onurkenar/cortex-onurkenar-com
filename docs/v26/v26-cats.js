@@ -218,7 +218,7 @@ function kcDlBoxHtml(){if(!kcDlLinkOn())return "";let v=state.mk_lead_magnet,C=k
  if(!C.length)return `<div class="kcRel kcDlBox"><b>İndirilebilir içerik sunulacak kategoriler</b> <span>İçerik Kategorileri girilince indirilebilir içeriğin hangi kategorilerde sunulacağını burada seçebilirsiniz.</span>${go}</div>`;
  let g=kcDlGaps(),S=C.filter(kcDlOn),
   chips=C.map(x=>{let on=kcDlOn(x),c=kcDlCounts(x),t=kcDlCntTxt(c),k=kcSrcKey(x);return `<button type="button" class="kcSrcChip${on?" on":""}" data-fk="${E("dl|"+k)}" aria-pressed="${on}" data-v26="view" onclick="kcDlToggle(${E(JSON.stringify(k))})">${on?"📥 ":""}${E(kcClean(x.name))}${t?` <small>· ${E(t)}</small>`:""}</button>`}).join(""),
-  m=!S.length?"İndirilebilir içeriğin hangi kategorilerde sunulacağını seçin (isteğe bağlı). Çipteki sayı 13.3 Blog ve 13.4 Sosyal Paylaşımlar'da 📥 işaretli kayıtlardır.":
+  m=!S.length?"İndirilebilir içeriğin hangi kategorilerde sunulacağını seçin (isteğe bağlı). Çipteki sayı İçerik Planlama › Blog Yazıları ve Sosyal Paylaşımlar'da 📥 işaretli kayıtlardır.":
    [`Seçili: ${E(S.map(x=>kcClean(x.name)).join(", "))}.`,g.miss.length?`📥 işaretli kaydı olduğu hâlde seçilmeyen: ${E(g.miss.join(", "))}.`:"",g.nosale.length?`“Satış mesajı yok” türündeki kategoride form karşılığı içerik: ${E(g.nosale.join(", "))} — o kategorinin tonuyla uyumunu kontrol edin.`:""].filter(Boolean).join(" ");
  return `<div class="kcRel kcDlBox${g.miss.length||g.nosale.length?" kcRel-warn":""}"><b>İndirilebilir içerik sunulacak kategoriler</b> <span>${m}</span>${go}<div class="kcSrcChips kcDlChips">${chips}</div></div>`}
 function kcDlStatHtml(){if(!kcDlLinkOn()||!kcCats().length)return "";let v=state.mk_lead_magnet,S=kcDlSel(),g=kcDlGaps(),go=kcGo("mk_lead_magnet","İndirilebilir İçerik kararına git →");
@@ -271,8 +271,8 @@ function kcBtBoxHtml(){if(!kcBtLinkOn())return "";let C=kcCats(),S=kcBtSel(),go=
    return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} yazı türleri"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
     S.map(([v,l])=>{let n=kcBtCount(x,v);return `<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("bt|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcBtToggle(${kq},${E(JSON.stringify(v))})">${E(l)}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+
     `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("bt|"+k+"|*")}" data-v26="view" onclick="kcBtAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("bt|"+k+"|-")}" data-v26="view" onclick="kcBtAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
- let note=!kcBtUsed()?"Her kategoride hangi yazı türlerinin üretileceğini seçin (isteğe bağlı). Çipteki sayı 13.3 Blog'daki yazılardır."
-  :[g.noT.length?`Türü atanmamış kategori: ${E(g.noT.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış tür: ${E(g.unused.join(", "))}.`:"",g.off.length?`13.3'te eşlemede olmayan yazılar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde satış odaklı tür: ${E(g.sale.join("; "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere tür atandı.";
+ let note=!kcBtUsed()?"Her kategoride hangi yazı türlerinin üretileceğini seçin (isteğe bağlı). Çipteki sayı İçerik Planlama › Blog Yazıları'ndaki yazılardır."
+  :[g.noT.length?`Türü atanmamış kategori: ${E(g.noT.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış tür: ${E(g.unused.join(", "))}.`:"",g.off.length?`Blog Yazıları'nda eşlemede olmayan yazılar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde satış odaklı tür: ${E(g.sale.join("; "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere tür atandı.";
  return `<div class="kcRel kcBtBox${warn?" kcRel-warn":""}"><b>Kategorilere göre yazı türleri</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
 function kcBtStatHtml(){if(!kcBtLinkOn()||!kcCats().length)return "";let S=kcBtSel();if(!S.length&&!kcBtUsed())return "";let C=kcCats(),n=C.filter(x=>kcBtOf(x).length).length,g=kcBtGaps(),go=kcGo("mk_blog_types","Yazı Türleri kararına git →");
  let m=!S.length?"Yazı Türleri kararında tür seçilmedi.":!kcBtUsed()?`${S.length} yazı türü seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`yazı türü atanan kategori: ${n} / ${C.length}.`+(g.noT.length?` Türü olmayan: ${E(g.noT.join(", "))}.`:"");
@@ -292,7 +292,7 @@ function kcBtAll(k,on){if(!requireProject())return;let S=kcBtSel().map(s=>s[0]),
  const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_blog_types"&&r&&kcBtLinkOn()){let t=kcBtText();if(t)r+=" Kategorilere göre yazı türleri: "+t+"."}return r}}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcBtGaps(),t="Yazı türü",m=[g.noT.length?`Kategorilere göre yazı türleri eşlemesinde türü atanmamış kategori var: ${g.noT.join(", ")}.`:"",
   g.unused.length?`Yazı Türleri'nde seçili ama hiçbir kategoriye atanmamış tür var: ${g.unused.join(", ")}.`:"",
-  g.off.length?`13.3 Blog'da eşlemede olmayan kategori ve tür bileşiminde yazılar var: ${g.off.join("; ")}.`:"",
+  g.off.length?`Blog Yazıları'nda eşlemede olmayan kategori ve tür bileşiminde yazılar var: ${g.off.join("; ")}.`:"",
   g.sale.length?`“Satış mesajı yok” türündeki kategoriye satış odaklı yazı türü atanmış: ${g.sale.join("; ")}.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_blog_types",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_blog_types",k:"Öneri",t,m}]:[]});
 /* Hizmet Odaklı Yazı Modülleri ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Hizmet odaklı yazı modülleri kararını
@@ -380,8 +380,8 @@ function kcFnBoxHtml(){if(!kcFnLinkOn())return "";let C=kcCats(),S=kcFnStages(),
    return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} huni aşamaları"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
     S.map(([v,l])=>{let n=kcFnCount(x,v);return `<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("fn|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcFnToggle(${kq},${E(JSON.stringify(v))})">${E(l)}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+
     `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("fn|"+k+"|*")}" data-v26="view" onclick="kcFnAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("fn|"+k+"|-")}" data-v26="view" onclick="kcFnAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
- let note=!kcFnUsed()?"Her kategorinin hangi huni aşamalarına hizmet ettiğini seçin (isteğe bağlı). Çipteki sayı 13.3 Blog ve 13.4 Sosyal Paylaşımlar'daki kayıtlardır."
-  :[g.noS.length?`Aşaması atanmamış kategori: ${E(g.noS.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış aşama: ${E(g.unused.join(", "))} — bu aşamada içerik üretilmeyecek.`:"",g.off.length?`13.3 / 13.4'te eşlemede olmayan kayıtlar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde Karar aşaması: ${E(g.sale.join(", "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere aşama atandı; her aşamada en az bir kategori var.";
+ let note=!kcFnUsed()?"Her kategorinin hangi huni aşamalarına hizmet ettiğini seçin (isteğe bağlı). Çipteki sayı İçerik Planlama › Blog Yazıları ve Sosyal Paylaşımlar'daki kayıtlardır."
+  :[g.noS.length?`Aşaması atanmamış kategori: ${E(g.noS.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış aşama: ${E(g.unused.join(", "))} — bu aşamada içerik üretilmeyecek.`:"",g.off.length?`Blog Yazıları / Sosyal Paylaşımlar'da eşlemede olmayan kayıtlar: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde Karar aşaması: ${E(g.sale.join(", "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere aşama atandı; her aşamada en az bir kategori var.";
  return `<div class="kcRel kcFnBox${warn?" kcRel-warn":""}"><b>Kategorilere göre huni aşamaları</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
 function kcFnStatHtml(){if(!kcFnLinkOn()||!kcCats().length)return "";let C=kcCats(),n=C.filter(x=>kcFnOf(x).length).length,g=kcFnGaps(),go=kcGo("mk_funnel","Huni Modeli kararına git →");
  let m=!kcFnUsed()?"kategorilere henüz huni aşaması atanmadı (isteğe bağlı).":`huni aşaması atanan kategori: ${n} / ${C.length}.`+(g.unused.length?` Kategorisi olmayan aşama: ${E(g.unused.join(", "))}.`:"");
@@ -401,7 +401,7 @@ function kcFnAll(k,on){if(!requireProject())return;let S=kcFnStages().map(s=>s[0
  const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_funnel"&&r&&kcFnLinkOn()){let t=kcFnText();if(t)r+=" Kategorilere göre huni aşamaları: "+t+"."}return r}}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcFnGaps(),t="Huni aşaması",m=[g.noS.length?`Kategorilere göre huni aşamaları eşlemesinde aşaması atanmamış kategori var: ${g.noS.join(", ")}.`:"",
   g.unused.length?`Huni modelindeki şu aşamalara hiçbir kategori atanmamış; bu aşamada içerik üretilmeyecek: ${g.unused.join(", ")}.`:"",
-  g.off.length?`13.3 Blog / 13.4 Sosyal Paylaşımlar'da eşlemede olmayan kategori ve aşama bileşiminde kayıtlar var: ${g.off.join("; ")}.`:"",
+  g.off.length?`Blog Yazıları / Sosyal Paylaşımlar'da eşlemede olmayan kategori ve aşama bileşiminde kayıtlar var: ${g.off.join("; ")}.`:"",
   g.sale.length?`“Satış mesajı yok” türündeki kategoriye Karar aşaması atanmış: ${g.sale.join(", ")} — Karar aşaması genellikle teklif ve CTA içerir.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_funnel",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_funnel",k:"Öneri",t,m}]:[]});
 /* Yayın Sıklığı ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Yayın sıklığı kararını içerik kategorileriyle bağla").
@@ -413,7 +413,7 @@ function kcFnAll(k,on){if(!requireProject())return;let S=kcFnStages().map(s=>s[0
    Kararları JSON'u; boşalınca silinir). Pay girilmişse kurala "Kategorilere göre blog payı: Ad %40 (dönemde ≈ 10 yazı), …".
    Kategori düzenleyicisinde .kcStat.kcShStat. Öneri (GR_EXTRA, başlık "Yayın payı"): pay girilmiş ve toplam %100 değil. */
 const KC_SHK="mk_cat_share",KC_WK={b:{w2_3:2.5,w1:1,m2:24/52,m1:12/52},s:{w1_2:1.5,w3_4:3.5,w5:5,daily:7}},
- KC_CH={b:{f:"mk_blog_cadence",ad:"blog",bir:"yazı",rec:"ip_blogs",men:"13.3 Blog"},s:{f:"mk_social_cadence",ad:"paylaşım",bir:"paylaşım",rec:"ip_posts",men:"13.4 Sosyal Paylaşımlar"}};
+ KC_CH={b:{f:"mk_blog_cadence",ad:"blog",bir:"yazı",rec:"ip_blogs",men:"Blog Yazıları'nda"},s:{f:"mk_social_cadence",ad:"paylaşım",bir:"paylaşım",rec:"ip_posts",men:"Sosyal Paylaşımlar'da"}};
 function kcShOn(c){let k=KC_CH[c],a=FI[k.f],b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b)&&KC_WK[c][state[k.f]])}
 function kcShMap(){let m=state[KC_SHK];return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}
 function kcShOf(x,c){let o=kcShMap()[kcSrcKey(x)],v=o&&o[c];return typeof v==="number"&&isFinite(v)?v:null}
@@ -424,7 +424,7 @@ function kcShExp(x,c){let w=kcShWeeks(),p=kcShOf(x,c);if(w==null||p==null)return
 function kcShRec(x,c){let k=kcBtKey(x),v=state[KC_CH[c].rec];if(!k||!v||typeof v!=="object"||Array.isArray(v))return 0;return Object.values(v).filter(r=>r&&r.kategori===k).length}
 function kcShFmt(n){return String(Math.round(n*10)/10).replace(".",",")}
 function kcShText(c){let L=kcCats().filter(x=>kcShOf(x,c)!=null);if(!L.length)return "";let k=KC_CH[c];return L.map(x=>{let e=kcShExp(x,c);return kcClean(x.name)+" %"+kcShFmt(kcShOf(x,c))+(e!=null?` (dönemde ≈ ${e} ${k.bir})`:"")}).join(", ")}
-function kcShCells(x,c){let e=kcShExp(x,c),n=kcShRec(x,c),k=KC_CH[c];return (e!=null?`dönemde ≈ <b>${e}</b> ${k.bir}`:kcShOf(x,c)!=null?`<span class="kcShMuted">dönem girilmedi</span>`:"")+(n?` · ${k.men.split(" ")[0]}'te ${n}`:"")}
+function kcShCells(x,c){let e=kcShExp(x,c),n=kcShRec(x,c),k=KC_CH[c];return (e!=null?`dönemde ≈ <b>${e}</b> ${k.bir}`:kcShOf(x,c)!=null?`<span class="kcShMuted">dönem girilmedi</span>`:"")+(n?` · ${k.men} ${n}`:"")}
 function kcShFoot(c){let s=kcShSum(c),u=kcShUsed(c);return u?`Toplam <b>%${kcShFmt(s)}</b>${Math.abs(s-100)>0.05?` — %100 olmalı (${s<100?"%"+kcShFmt(100-s)+" eksik":"%"+kcShFmt(s-100)+" fazla"})`:" ✓"}`:"Pay girilmedi (isteğe bağlı)."}
 function kcShBoxHtml(c){if(!kcShOn(c))return "";let C=kcCats(),k=KC_CH[c],go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
  if(!C.length)return `<div class="kcRel kcShBox" data-ch="${c}"><b>Kategorilere göre ${k.ad} payı</b> <span>İçerik Kategorileri girilince her kategorinin ${k.ad} içindeki payını burada yazabilirsiniz.</span>${go}</div>`;
@@ -482,8 +482,8 @@ function kcFmBoxHtml(){if(!kcFmLinkOn())return "";let C=kcCats(),S=kcFmSel(),go=
    return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} içerik formatları"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
     S.map(([v,l])=>{let n=kcFmCount(x,v);return `<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("fm|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcFmToggle(${kq},${E(JSON.stringify(v))})">${E(l)}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+
     `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("fm|"+k+"|*")}" data-v26="view" onclick="kcFmAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("fm|"+k+"|-")}" data-v26="view" onclick="kcFmAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
- let note=!kcFmUsed()?"Her kategoride hangi formatların kullanılacağını seçin (isteğe bağlı). Çipteki sayı 13.4 Sosyal Paylaşımlar'daki kayıtlardır."
-  :[g.noF.length?`Formatı atanmamış kategori: ${E(g.noF.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış format: ${E(g.unused.join(", "))}.`:"",g.off.length?`13.4'te eşlemede olmayan paylaşımlar: ${E(g.off.join("; "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere format atandı.";
+ let note=!kcFmUsed()?"Her kategoride hangi formatların kullanılacağını seçin (isteğe bağlı). Çipteki sayı İçerik Planlama › Sosyal Paylaşımlar'daki kayıtlardır."
+  :[g.noF.length?`Formatı atanmamış kategori: ${E(g.noF.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış format: ${E(g.unused.join(", "))}.`:"",g.off.length?`Sosyal Paylaşımlar'da eşlemede olmayan paylaşımlar: ${E(g.off.join("; "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere format atandı.";
  return `<div class="kcRel kcFmBox${warn?" kcRel-warn":""}"><b>Kategorilere göre içerik formatları</b> <span>${note}</span>${go}<div class="kcSrcList">${rows}</div></div>`}
 function kcFmStatHtml(){if(!kcFmLinkOn()||!kcCats().length)return "";let S=kcFmSel();if(!S.length&&!kcFmUsed())return "";let C=kcCats(),n=C.filter(x=>kcFmOf(x).length).length,g=kcFmGaps(),go=kcGo("mk_formats","İçerik Formatları kararına git →");
  let m=!S.length?"İçerik Formatları kararında format seçilmedi.":!kcFmUsed()?`${S.length} format seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`format atanan kategori: ${n} / ${C.length}.`+(g.noF.length?` Formatı olmayan: ${E(g.noF.join(", "))}.`:"");
@@ -503,7 +503,7 @@ function kcFmAll(k,on){if(!requireProject())return;let S=kcFmSel().map(s=>s[0]),
  const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(f&&f.id==="mk_formats"&&r&&kcFmLinkOn()){let t=kcFmText();if(t)r+=" Kategorilere göre içerik formatları: "+t+"."}return r}}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcFmGaps(),t="İçerik formatı",m=[g.noF.length?`Kategorilere göre içerik formatları eşlemesinde formatı atanmamış kategori var: ${g.noF.join(", ")}.`:"",
   g.unused.length?`İçerik Formatları'nda seçili ama hiçbir kategoriye atanmamış format var: ${g.unused.join(", ")}.`:"",
-  g.off.length?`13.4 Sosyal Paylaşımlar'da eşlemede olmayan kategori ve format bileşiminde paylaşımlar var: ${g.off.join("; ")}.`:""].filter(Boolean).join(" ");
+  g.off.length?`Sosyal Paylaşımlar'da eşlemede olmayan kategori ve format bileşiminde paylaşımlar var: ${g.off.join("; ")}.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_formats",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_formats",k:"Öneri",t,m}]:[]});
 /* Mecralar ↔ İçerik Kategorileri bağlantısı (2026-12-15, kullanıcı isteği: "Mecralar kararını içerik kategorileriyle bağla").
    Mecralar (mk_platforms, multiselect; Sosyal Medya) kararının altında "Kategorilere göre mecralar" tablosu (.kcPlBox, aynı çip
@@ -577,9 +577,9 @@ function kcHtGaps(){let z={bad:[],dup:[],brand:[],only:[],ser:[],day:[],miss:[]}
  C.forEach(x=>{let t=kcHtOf(x),nm=kcClean(x.name);if(!t){if(kcIsSer(x))z.ser.push(nm);return}let lt=t.toLocaleLowerCase("tr");if(kcHtBad(t))z.bad.push(`${nm} (${t})`);
   (seen[lt]=seen[lt]||[]).push(nm);if(b&&lt===b)z.brand.push(nm);if(kcIsDayName(x))z.day.push(nm);let n=kcHtMiss(x);if(n)z.miss.push(`${nm} (${n})`)});
  Object.values(seen).forEach(L=>{if(L.length>1)z.dup.push(L.join(" / "))});if(state.mk_hashtags==="brand")z.only=C.filter(x=>kcHtOf(x)).map(x=>kcClean(x.name));return z}
-function kcHtRowCalc(x){let P=kcHtPosts(x),n=kcHtMiss(x);return P.length?`13.4'te ${P.length} paylaşım${n?` · <b>${n}</b> paylaşımda etiket yok`:kcHtOf(x)?" · hepsinde var":""}`:""}
+function kcHtRowCalc(x){let P=kcHtPosts(x),n=kcHtMiss(x);return P.length?`Sosyal Paylaşımlar'da ${P.length} paylaşım${n?` · <b>${n}</b> paylaşımda etiket yok`:kcHtOf(x)?" · hepsinde var":""}`:""}
 function kcHtFoot(){let g=kcHtGaps(),o=[g.bad.length?`Biçimi hatalı: ${E(g.bad.join(", "))}.`:"",g.dup.length?`Aynı etiket: ${E(g.dup.join("; "))}.`:"",g.brand.length?`Marka etiketiyle aynı: ${E(g.brand.join(", "))}.`:"",
-  g.only.length?"Politika “Yalnız marka etiketi”; kategori etiketleri kullanılacaksa politikayı “Marka etiketi + 3–5 konu etiketi” yapın.":"",g.ser.length?`Etiketi olmayan seri kategori: ${E(g.ser.join(", "))}.`:"",g.miss.length?`13.4'te etiketi taşımayan paylaşımlar: ${E(g.miss.join(", "))}.`:""].filter(Boolean);
+  g.only.length?"Politika “Yalnız marka etiketi”; kategori etiketleri kullanılacaksa politikayı “Marka etiketi + 3–5 konu etiketi” yapın.":"",g.ser.length?`Etiketi olmayan seri kategori: ${E(g.ser.join(", "))}.`:"",g.miss.length?`Sosyal Paylaşımlar'da etiketi taşımayan paylaşımlar: ${E(g.miss.join(", "))}.`:""].filter(Boolean);
  return !kcHtUsed()?"Etiket girilmedi (isteğe bağlı). Seri kategoriler için ayrı bir etiket takipçinin seriyi bulmasını kolaylaştırır.":o.join(" ")||"Kategori etiketleri tutarlı."}
 function kcHtWarnOn(){let g=kcHtGaps();return !!(g.bad.length||g.dup.length||g.brand.length||g.only.length||g.ser.length||g.miss.length)}
 function kcHtBoxHtml(){if(!kcHtLinkOn())return "";let C=kcCats(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
@@ -606,7 +606,7 @@ function kcHtInput(el){if(!requireProject()){refreshField("mk_hashtags");return}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcHtGaps(),t="Kategori etiketi",m=[g.bad.length?`Biçimi hatalı kategori etiketi (# ile başlamalı; boşluk ve noktalama yok): ${g.bad.join(", ")}.`:"",
   g.dup.length?`Birden çok kategoride aynı etiket: ${g.dup.join("; ")}.`:"",g.brand.length?`Kategori etiketi marka etiketiyle aynı: ${g.brand.join(", ")}.`:"",
   g.only.length?`Etiket Politikası “Yalnız marka etiketi” ama kategori etiketi girilmiş: ${g.only.join(", ")}.`:"",g.ser.length?`Etiketi olmayan seri kategori: ${g.ser.join(", ")}.`:"",
-  g.day.length?`Özel gün kategorisinde etiket var (${g.day.join(", ")}); anma ve yas paylaşımlarına etiket eklenmez.`:"",g.miss.length?`13.4 Sosyal Paylaşımlar'da kategori etiketini taşımayan paylaşımlar: ${g.miss.join(", ")}.`:""].filter(Boolean).join(" ");
+  g.day.length?`Özel gün kategorisinde etiket var (${g.day.join(", ")}); anma ve yas paylaşımlarına etiket eklenmez.`:"",g.miss.length?`Sosyal Paylaşımlar'da kategori etiketini taşımayan paylaşımlar: ${g.miss.join(", ")}.`:""].filter(Boolean).join(" ");
  return m?[{id:"mk_hashtags",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_hashtags",k:"Öneri",t,m}]:[]});
 /* Kategori adı değişince eşlemelerin korunması (2026-12-15, kullanıcı isteği: "Kategori adı değişince eşlemeleri koru").
    Eşlemeler (mk_cat_sources, mk_cat_types, mk_cat_modules, mk_cat_funnel, mk_cat_share, mk_cat_formats, mk_cat_platforms,

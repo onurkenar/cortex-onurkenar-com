@@ -2,6 +2,8 @@
    SEO başlığında yaptığımız gibi kategorize etmeye çalışalım"). v26-seo-related.js'in eşi.
    Meta ile ilgili ama kendi menüsünde kalan kararlar (Sosyal Medya'daki Instagram / Facebook / Threads kararları, WhatsApp,
    Dijital Hesaplar, Sosyal Medya Paylaşım Modülü, rakip takibi, plan kayıtları) taşınmaz; 6. Meta'da kartla gösterilir.
+   2026-12-15 genişletme (kullanıcı isteği: "genişlet"): kapı kararları (Reklam Kanalları, Mecralar), ölçüm / rıza / giriş
+   (Çerez İzin Davranışı, Dönüşüm Olayları, Ölçülecek Veriler, Sosyal Hesap Sağlayıcıları), SMS ve WhatsApp Planı, Lift testleri.
    - Meta bölümlerinde (rehber ve "Tüm kararlar"): ocRefBox sarmalanır, bölüme göre ilgili gruplar (SEC_REL).
    - Meta dashboard'unda (#areaDash, alan "meta"): sağ sütunun sonuna bütün gruplar.
    Satır: menü numarası, karar adı, yeri, değeri (ocVal), "Karara git →". Yalnız görünüm: kurallar, prompt, dışa aktarım ve kayıt değişmez.
@@ -10,14 +12,16 @@
 (function(){
 if(window.META_REL_ON)return;window.META_REL_ON=1;
 const REL=[
+ {k:"gates",t:"Kapı kararları — Meta kararlarını açan seçimler",why:"Meta Ads kararları Pazarlama › Reklam Kanalları'nda “Meta Ads”, Instagram / Facebook / Threads kararları Pazarlama › Mecralar'da ilgili platform seçilince açılır. Bir Meta kararı gizliyse önce buraya bakın.",ids:()=>["mk_ads_channels","mk_platforms"]},
  {k:"ig",t:"Pazarlama › Sosyal Medya › Instagram ve Threads",why:"Instagram'da ürün ve hizmet listeleme, Instagram mağazası, Threads hesabı ve Threads'te tanıtım; mecra kararlarıyla birlikte Sosyal Medya bölümünde.",ids:()=>["mk_ig_listing","mk_ig_shop_setup","mk_th_account","mk_th_listing"]},
  {k:"fb",t:"Pazarlama › Sosyal Medya › Facebook",why:"Facebook'ta ürün ve hizmet listeleme ve Facebook mağazası; Sosyal Medya bölümünde.",ids:()=>["mk_fb_listing","mk_fb_shop_setup"]},
  {k:"social",t:"Kararlar › Sosyal Medya Paylaşım Modülü",why:"Sitenin panelinden Facebook, Instagram ve Threads'e API ile paylaşım; sitenin iş modülü olduğu için Kararlar'da.",ids:()=>["sp_platforms"]},
- {k:"wa",t:"WhatsApp — iletişim, bildirim ve yapay zekâ",why:"Sitedeki WhatsApp hattı, bildirim kanalı olarak WhatsApp ve Meta Business Agent; her biri kendi menüsünde.",ids:()=>["oc_whatsapp","whatsapp_api","whatsapp_template_types","yz_meta_ai"]},
+ {k:"wa",t:"WhatsApp — iletişim, bildirim, plan ve yapay zekâ",why:"Sitedeki WhatsApp hattı, bildirim kanalı olarak WhatsApp, yıllık plandaki SMS ve WhatsApp duyuruları ve Meta Business Agent; her biri kendi menüsünde.",ids:()=>["oc_whatsapp","whatsapp_api","whatsapp_template_types","vp_msg_plan","yz_meta_ai"]},
+ {k:"measure",t:"Ölçüm, rıza ve giriş",why:"Meta onay modunun çerez izniyle eşitlenmesi, Meta Lead gibi dönüşüm olayları, raporlanacak Meta Ads verileri ve Facebook ile giriş; genel ölçüm, KVKK ve üyelik kararları oldukları için kendi menülerinde.",ids:()=>["cookie_behavior","mk_conversions","mk_measure_scope","member_social"]},
  {k:"ids",t:"Ortak Bilgiler › Dijital Hesaplar",why:"Facebook, Instagram, Threads ve WhatsApp adresleri ile Meta kimlikleri (İşletme Portföyü, Piksel, reklam hesabı, katalog, WhatsApp); bütün menüler buradan okur.",ids:()=>["mk_accounts","mk_ids"]},
  {k:"rivals",t:"Rakipler › Rakip Reklam ve Sosyal Medya Takibi",why:"Rakiplerin Meta reklamları ve Threads profilleri; rakip listesine bağlı olduğu için Rakipler'de.",ids:()=>["mk_meta_rival","mk_meta_rival_freq","ip_meta_rival","mk_th_rival"]},
- {k:"plan",t:"Yıllık plan ve İçerik Planlama › Meta reklamları",why:"Yıllık Meta reklam planı ile kampanya ve kreatif kayıtları; plan dosyasına aktarıldıkları için planlama menülerinde.",ids:()=>secIds("vp_meta").concat(secIds("ip_meta"))}];
-const SEC_REL={mt_scope:["ids"],mt_pixel:["ids"],mt_page:["fb","social"],mt_ig:["ig","social"],mt_wa:["wa"],mt_ads:["rivals","plan"],mk_meta:["rivals","plan"],mt_catalog:["ig","fb"]};
+ {k:"plan",t:"Yıllık plan ve İçerik Planlama › Meta reklamları",why:"Yıllık Meta reklam planı, farkındalık platformları, Meta Brand Lift ve Conversion Lift testleri ile kampanya ve kreatif kayıtları; plan dosyasına aktarıldıkları için planlama menülerinde.",ids:()=>secIds("vp_meta").concat(["vp_aw_platforms","vp_aw_lift","vp_lift_tests"],secIds("ip_meta"))}];
+const SEC_REL={mt_scope:["gates","ids"],mt_consent:["measure"],mt_pixel:["ids","measure"],mt_page:["gates","fb","social"],mt_ig:["gates","ig","social"],mt_wa:["wa"],mt_ads:["gates","rivals","plan"],mk_meta:["gates","measure","rivals","plan"],mt_catalog:["ig","fb"]};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function secIds(sid){return (typeof F!=="undefined"?F:DATA.fields).filter(f=>f.section===sid).map(f=>f.id)}
 function num(id){try{return typeof window.fieldNum==="function"?(window.fieldNum(id)||""):""}catch(e){return ""}}

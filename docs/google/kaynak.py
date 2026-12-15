@@ -88,7 +88,7 @@ SECTIONS[-1]["fields"] = [
    o("gsc", "Search Console", "Sitenin Google aramadaki durumunu gösteren ücretsiz araçtır: dizine ekleme, arama sorguları, tıklama, Core Web Vitals, güvenlik ve manuel işlem bildirimleri.",
      "Google aramasından trafik bekleyen her site; yayından önce kurulması önerilir.",
      "Yayından iki gün sonra Search Console, test ortamından kalan noindex etiketi yüzünden sayfaların dizine eklenmediğini gösterir."),
-   o("ads", "Google Ads", "Google Arama, YouTube, Görüntülü Reklam Ağı ve Haritalar'da reklam yayınlanan platformdur. Bu bölüm kampanya stratejisini değil hesap kurulumunu ve asgari hesap ayarlarını kapsar; kampanya kararları Pazarlama › Google Ads'tedir.",
+   o("ads", "Google Ads", "Google Arama, YouTube, Görüntülü Reklam Ağı ve Haritalar'da reklam yayınlanan platformdur. Bu bölüm kampanya stratejisini değil hesap kurulumunu ve asgari hesap ayarlarını kapsar; kampanya kararları Google › Google Ads'tedir.",
      "Google'da ücretli reklam verilecekse ya da verilmesi planlanıyorsa.",
      "Hesap yönetici hesabı altında uzman modunda açılır, otomatik etiketleme ve dönüşüm ölçümü kurulmadan kampanya yayınlanmaz."),
    o("merchant", "Merchant Center", "Ürün bilgilerini (fiyat, stok, görsel) Google'a ileten hesaptır; ürünler Google Alışveriş'te ücretsiz listelemelerde ve Alışveriş / Performance Max reklamlarında görünür.",
@@ -682,7 +682,7 @@ SECTIONS[-1]["fields"] = [
 SECTIONS.append({
  "id": "gg_ads", "name": "Google Ads Hesap Kurulumu", "en": "Google Ads Account Setup", "icon": "◆", "agents": ["R", "P"],
  "refs": ["oc_legal_name", "oc_tax_ids", "mk_ids"],
- "desc": "Google Ads hesabının açılış biçimini, hesap düzeyindeki asgari ayarları, dönüşüm ölçümünün kaynağını, gelişmiş dönüşümleri ve diğer hesaplarla bağlantıları belirler; kampanya stratejisi Pazarlama › Google Ads'tedir",
+ "desc": "Google Ads hesabının açılış biçimini, hesap düzeyindeki asgari ayarları, dönüşüm ölçümünün kaynağını, gelişmiş dönüşümleri ve diğer hesaplarla bağlantıları belirler; kampanya stratejisi Google › Google Ads'tedir",
  "guide": {
   "purpose": "Bu bölüm kampanyalardan önce yapılması gereken hesap kurulumunu kapsar. Kurulum adımları: (ajans ya da birden çok hesap varsa) önce yönetici hesabı (MCC) › reklam hesabını uzman modunda açma (Akıllı mod yalnız Akıllı kampanyalara izin verir) › saat dilimi ve para birimi (sonradan değiştirilemez) › faturalandırma profili ve vergi bilgileri › kullanıcılar ve iki adımlı doğrulama › otomatik etiketleme › GA4 bağlantısı › dönüşüm işlemleri ve gelişmiş dönüşümler › hesap düzeyi negatif anahtar kelimeler ve otomatik uygulanan önerilerin kapatılması › ilk kampanya. Türkiye'de gösterilen reklamlara Google ülkeye özgü bir düzenleyici ek ücret uygular; fatura ve vergi ayrıntıları mali müşavirle doğrulanır.",
   "criteria": [
