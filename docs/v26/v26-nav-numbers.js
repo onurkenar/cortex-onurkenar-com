@@ -10,7 +10,7 @@
    sayılır (koşullu karar açılınca sonrakiler kayar). Yalnız görünüm: kurallar, prompt ve bölüm kodları (00–120) değişmez.
    renderSideNav sarmalanır (V26 sarmalayıcısından sonra). Kaynak docs/v26/v26-nav-numbers.js → docs/v26/menu_numara_ekle.py */
 (function(){
-const MT_NUM={brief:"00",common:1,project:2,marketing:3,audit:4,google:5,meta:6,ai:7,creative:8,rivals:9,sales:10,linkedin:11,dataplan:12,plan:13};
+const MT_NUM={brief:"00",common:1,project:2,marketing:3,audit:4,google:5,meta:6,ai:7,creative:8,rivals:9,sales:10,linkedin:11,dataplan:12,plan:13,report:14};
 window.MT_NUM=MT_NUM;
 const fmt=p=>p.join(".")+(p.length<=2?".":""),NUM={sec:{},fld:{}};
 function setNum(el,n){if(!el)return;let x=el.querySelector(":scope>.navNum");if(!n){if(x)x.remove();return}if(!x){x=document.createElement("span");x.className="navNum";el.prepend(x)}if(x.textContent!==n)x.textContent=n}
@@ -34,14 +34,14 @@ function titleNumber(){if(typeof title!=="undefined"&&title&&typeof active!=="un
 /* Ana menü sırası (2026-12-15, kullanıcı kararı: İçerik Planlama Yıllık İçerik & Reklam Planı'ndan sonra 13. menü;
    Dışa Aktar ondan sonra). Şerit ve ≤ 900 px çekmece düğmelerini MT_NUM sırasına dizer; düğmeleri ekleyen betikler
    farklı zamanlarda çalıştığı için her ilerleme güncellemesinde denetlenir, sıra doğruysa DOM'a dokunulmaz. */
-const AO_RAIL=["creative","rivals","sales","linkedin","dataplan","plan","dlx"],AO_SIDE=["sideCreativeBtn","sideRivalsBtn","sideSalesBtn","sideLinkedinBtn","sideDataplanBtn","sidePlanBtn","sideDlBtn"];
+const AO_RAIL=["creative","rivals","sales","linkedin","dataplan","plan","report","dlx"],AO_SIDE=["sideCreativeBtn","sideRivalsBtn","sideSalesBtn","sideLinkedinBtn","sideDataplanBtn","sidePlanBtn","sideReportBtn","sideDlBtn"];
 function aoSort(els){els=els.filter(Boolean);if(els.length<2)return;const p=els[0].parentNode;if(!p||els.some(e=>e.parentNode!==p))return;
  const cur=[...p.children].filter(e=>els.includes(e));if(cur.every((e,i)=>e===els[i]))return;
  const mk=document.createComment("ao");p.insertBefore(mk,cur[0]);els.forEach(e=>p.insertBefore(e,mk));mk.remove()}
 function areaOrder(){const r=document.getElementById("modRail");if(r)aoSort(AO_RAIL.map(m=>r.querySelector(':scope>[data-mod="'+m+'"]')));aoSort(AO_SIDE.map(id=>document.getElementById(id)))}
 window.areaOrder=areaOrder;
 function railNumber(){areaOrder();document.querySelectorAll("#modRail .mrBtn[data-mod]").forEach(b=>{let n=MT_NUM[b.dataset.mod==="config"?"project":b.dataset.mod],l=b.querySelector(":scope>span");if(n&&l)setNum(l,n+".")});
- [["sideBriefBtn","brief"],["sideCommonBtn","common"],["sideMkPlanBtn","marketing"],["sideAuditBtn","audit"],["sideGoogleBtn","google"],["sideMetaBtn","meta"],["sideAiBtn","ai"],["sidePlanBtn","plan"],["sideCreativeBtn","creative"],["sideRivalsBtn","rivals"],["sideSalesBtn","sales"],["sideLinkedinBtn","linkedin"],["sideDataplanBtn","dataplan"]].forEach(([id,a])=>{let b=document.getElementById(id);if(!b||b.querySelector(".navNum"))return;let t=b.firstChild,m=t&&t.nodeType===3&&t.nodeValue.match(/^([^A-Za-zÇĞİÖŞÜçğıöşü]+)(.*)$/s),x=document.createElement("span");x.className="navNum";x.textContent=MT_NUM[a]+".";if(m){t.nodeValue=m[2];b.insertBefore(document.createTextNode(m[1]),t);b.insertBefore(x,t)}else b.prepend(x)})}
+ [["sideBriefBtn","brief"],["sideCommonBtn","common"],["sideMkPlanBtn","marketing"],["sideAuditBtn","audit"],["sideGoogleBtn","google"],["sideMetaBtn","meta"],["sideAiBtn","ai"],["sidePlanBtn","plan"],["sideCreativeBtn","creative"],["sideRivalsBtn","rivals"],["sideSalesBtn","sales"],["sideLinkedinBtn","linkedin"],["sideDataplanBtn","dataplan"],["sideReportBtn","report"]].forEach(([id,a])=>{let b=document.getElementById(id);if(!b||b.querySelector(".navNum"))return;let t=b.firstChild,m=t&&t.nodeType===3&&t.nodeValue.match(/^([^A-Za-zÇĞİÖŞÜçğıöşü]+)(.*)$/s),x=document.createElement("span");x.className="navNum";x.textContent=MT_NUM[a]+".";if(m){t.nodeValue=m[2];b.insertBefore(document.createTextNode(m[1]),t);b.insertBefore(x,t)}else b.prepend(x)})}
 /* Modül şeridinde ilerleme (2026-11-12, kullanıcı isteği: "her bir ana kategoride kaç maddenin kaçı yapıldı yaz, örnek
    1/27 - %4"): numaralı her ana menünün etiketinin altında verilen / toplam karar ve yüzde. Hesap üst şeritteki ilerlemeyle
    aynı (renderProgress gibi: görünen ve menüde yer alan kararlar — shown + navF + AREA, Math.round); bütün kararlar verilince yeşil. renderProgress her

@@ -108,6 +108,9 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
  /* 6g — İçerik Planlama (2026-12-15'ten beri Yıllık plandan sonra) */
  T.push({id:"s-plan",sh:"İçerik Planlama",t:"İçerik Planlama ayarlarını yapın",mod:"plan",why:"Plan dönemi, ürünler, blog, sosyal medya, özel günler ve reklam takvimi. Pazarlama kararlarına dayanır; Yıllık İçerik & Reklam Planı'nın plan JSON'u buraya aktarılır; site kurulurken plan ayarları da talimat dosyasına girer.",kids:[
   decLeaf("plan-decide","İçerik Planlama kararları",cnt(s=>AREA(s)==="plan"&&s.id!=="mk_planfile"))]});
+ /* 6h — Rapor (2026-12-16) */
+ T.push({id:"s-report",sh:"Rapor",t:"Sunum, rapor ve planları kurgulayın",mod:"report",why:"Marka, ürün, dijital pazarlama, rakip ve yatırımcı sunumları ile aylık faaliyet ve ürün performans raporları öteki menülerdeki kararlardan üretilir. Kurumsal kimlik (renk kodları, fontlar, logo) ve ölçüm araçları önce verilir; Rapor menüsü belgeleri, dönemi, veri erişimini ve belge başına ayarları tutar.",kids:[
+  decLeaf("report-decide","Rapor kararları",cnt(inArea("report")),"Belgeler ve okuyucular, kurumsal kimlik uygulaması, veri erişimi, dönem ve karşılaştırma, ürün kimlikleri, belge başına bölümler ve derinlik, promptlar ve Rapor Kaydı.")]});
  /* 7 — Mevcut site ön denetimi (yalnız yenilemede) */
  if(ex==="yes")T.push({id:"s-base",sh:"Mevcut site ön denetimi",t:"Mevcut sitenin ön denetimini yapın",mod:"audit",why:"Yenileme öncesi mevcut durumun kaydı: eski adresler, en çok ziyaret alan sayfalar ve sıralamalar. Claude yeni siteyi kurarken bu rapora bakarak doğru yönlendirmeleri kurar, değerli içerikleri korur.",kids:[
   decLeaf("base-decide","SEO Denetimi kararlarını verin",cnt(AU),"“Denetlenecek site” olarak mevcut sitenizi seçin."),
@@ -167,7 +170,7 @@ function walk(T){let L=[],P=[];
  return {L,cur}}
 
 /* ---------- çizim ---------- */
-const MODN={brief:["00","Proje"],common:["1","Ortak Bilgiler"],project:["2","Kararlar"],marketing:["3","Pazarlama"],audit:["4","SEO"],google:["5","Google"],meta:["6","Meta"],ai:["7","Yapay Zekâ"],plan:["8","İçerik Planlama"],creative:["9","Kreatif Tasarım"],rivals:["10","Rakipler"],sales:["11","Satış"],linkedin:["12","LinkedIn"],dataplan:["13","Yıllık İçerik & Reklam Planı"]};
+const MODN={brief:["00","Proje"],common:["1","Ortak Bilgiler"],project:["2","Kararlar"],marketing:["3","Pazarlama"],audit:["4","SEO"],google:["5","Google"],meta:["6","Meta"],ai:["7","Yapay Zekâ"],plan:["8","İçerik Planlama"],creative:["9","Kreatif Tasarım"],rivals:["10","Rakipler"],sales:["11","Satış"],linkedin:["12","LinkedIn"],dataplan:["13","Yıllık İçerik & Reklam Planı"],report:["14","Rapor"]};
 function modTag(m){if(!m)return "";let L=Array.isArray(m)?m:[m];return L.map(k=>MODN[k]?`<span class="gdMod">Menü ${MODN[k][0]} · ${E(MODN[k][1])}</span>`:"").join("")}
 function stLbl(x){if(x.st==="done")return `<span class="gdSt done">Yapıldı${G0().done&&typeof G0().done[x.id]==="string"?" · "+E(G0().done[x.id]):""}</span>`;if(x.st==="skip")return `<span class="gdSt skip">Atlandı</span>`;if(x.cur)return `<span class="gdSt cur">Sıradaki adım</span>`;return ""}
 function leafHtml(x){let dis=x.lock?" disabled":"",

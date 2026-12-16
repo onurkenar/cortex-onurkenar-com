@@ -1,0 +1,20 @@
+/* 14. Rapor — rehber kartları (2026-12-16). Kaynak docs/v26/v26-report.css → docs/rapor-sunum/arayuz_ekle.py
+   Prompt satırları Yıllık Plan'ın .vpStage / .mkExport sınıflarını kullanır. */
+.rpOrder{border:1px solid var(--line,#e3e6ea);border-radius:10px;padding:12px 14px;margin:0 0 16px;background:var(--surface,#fff)}
+.rpOrder h3{margin:0 0 4px;font-size:15px}.rpOrder>p{margin:0 0 10px;color:var(--muted,#5b6470);font-size:13px}
+.rpOrder ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.rpOrder li{font-size:13.5px}.rpOrder li span{display:block;color:var(--muted,#5b6470);font-size:12.5px}
+.rpOrder li button,.rpWarn button{font:inherit;background:none;border:0;padding:0;color:var(--accent,#1d4ed8);cursor:pointer;text-align:left}
+.rpOrder li.rpDone::marker{color:#16723c}.rpOrder li.rpDone button b::after{content:" ✓";color:#16723c}
+.rpSt{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;vertical-align:middle;margin-left:4px}
+.rpSt-ok{background:#e6f6ec;color:#16723c}.rpSt-warn{background:#fff4e0;color:#8a5300}.rpSt-block{background:#fdecea;color:#a12622}
+.rpWarn{margin:8px 0;font-size:13px;color:#8a5300}
+.rpFacts{display:grid;grid-template-columns:minmax(120px,160px) 1fr;gap:4px 12px;margin:6px 0 10px;font-size:13.5px}
+.rpFacts dt{color:var(--muted,#5b6470)}.rpFacts dd{margin:0}
+.rpDocCard .rpPrev,.rpOut .rpPrev{margin-top:8px}
+@container (max-width:560px){.rpFacts{grid-template-columns:1fr}.rpFacts dd{margin-bottom:4px}}
+[data-theme="dark"] .rpOrder{background:#151b22;border-color:#2a323c}
+[data-theme="dark"] .rpSt-ok{background:#15321f;color:#7fd49e}[data-theme="dark"] .rpSt-warn{background:#3a2c12;color:#f0c27a}[data-theme="dark"] .rpSt-block{background:#3a1715;color:#f2a39d}
+[data-theme="dark"] .rpWarn{color:#f0b35c}
+[data-theme="dark"] .rpOrder li.rpDone::marker,[data-theme="dark"] .rpOrder li.rpDone button b::after{color:#7fd49e}
+.rpOut code{font-family:inherit;font-weight:600}

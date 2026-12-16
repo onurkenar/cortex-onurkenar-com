@@ -10,8 +10,9 @@
    docs/v26/v26-area-dash.{js,css} → docs/v26/alan_dashboard_ekle.py */
 (function(){
 if(typeof goArea!=="function"||typeof configPage==="undefined")return;
-const LB={brief:"Proje",common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış",linkedin:"LinkedIn",dataplan:"Yıllık İçerik & Reklam Planı"};
+const LB={brief:"Proje",common:"Ortak Bilgiler",project:"Kararlar",marketing:"Pazarlama",audit:"SEO",google:"Google",meta:"Meta",ai:"Yapay Zekâ",plan:"İçerik Planlama",creative:"Kreatif Tasarım",rivals:"Rakipler",sales:"Satış",linkedin:"LinkedIn",dataplan:"Yıllık İçerik & Reklam Planı",report:"Rapor"};
 const DESC={
+ report:"Rapor ve sunum: marka, ürün / hizmet, dijital pazarlama, SEO, içerik, satış, rakip ve yatırımcı sunumları; aylık faaliyet ve ürün performans raporları; kısa, orta ve uzun vadeli aktivite planı. Belgeler öteki menülerdeki kararlardan, kurumsal kimlik renk ve fontlarıyla kurulur; Cortex'te seçili araçlardan (GA4, Search Console, Ads, SEO araçları, CRM) veri okuyan promptlar üretilir.",
  brief:"Projenin özü: ne yapmak istediğinizi kendi cümlelerinizle anlattığınız tanım, neden, problemler, hedefler ve başarı ölçütleri ile proje türü, ek modüller, sektör, iş modeli ve hizmet coğrafyası. Diğer menülerdeki kararların çoğu bu maddelere bakılarak verilir; metin kutularını mikrofonla konuşarak da doldurabilirsiniz.",
  common:"Marka, kurum, iletişim, işletme ve pazar, marka görünümü, eylem çağrıları, dijital hesaplar, rakipler ve hedef sorgular. Proje, pazarlama ve SEO bölümleri bu bilgileri yeniden sormadan buradan okur.",
  project:"Sitenin yapılandırma kararları: başlangıç, tasarım ve arayüz, içerik ve yönetim, iş modülleri, SEO, teknik mimari, sunucu, güvenlik, performans, geliştirme süreci ve yayın.",

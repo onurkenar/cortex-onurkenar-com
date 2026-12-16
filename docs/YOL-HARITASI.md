@@ -421,6 +421,8 @@ Plan: [PAZARLAMA-PLANI.md](PAZARLAMA-PLANI.md) (kullanıcı kararları: A + B ·
 - [x] Modül tasarım taslağı ve 14 belgenin tam içerik haritası (1527 / 1527 karar bağlı) — [docs/rapor-sunum/README.md](rapor-sunum/README.md), [ICERIK-HARITASI.md](rapor-sunum/ICERIK-HARITASI.md); demo veriyle 30 slaytlık örnek deste (artifact).
 - [ ] Kullanıcı kararları (README "Kullanıcı kararı bekleyenler" 1–14) → Faz 1 veri modeli → kodlama.
 
+- [x] **14. Rapor menüsü** (2026-12-16, kullanıcı isteği: "tüm bu süreci sistematik bir şekilde (doğru sıralama ile) cortexte yeni "Rapor" modülü açarak oluşturalım"): 20 bölüm, 77 karar; 14 belge (marka, ürün, dijital pazarlama, SEO, içerik, satış, rakip, yatırımcı sunumları; aylık faaliyet, ürün performans, kurulum raporları; aktivite planı; web projesi sunumu; kreatif kılavuz) için kurumsal kimlik, dönem, veri kaynağı ve slayt iskeleti içeren promptlar; Rapor Kaydı ve geçen ayın sözleri. Ayrıntı [docs/claude-notlar/rapor.md](claude-notlar/rapor.md). Açık: önizleme, zamanlanmış aylık rapor, Hazır Prompt Kütüphanesi kartı, `mk_deck` ile tek kaynak (§42 onayı), yatırımcı sunumu için pazar büyüklüğü / finansal projeksiyon / yatırım talebi kararları.
+
 ## Kullanıcı kararı bekleyenler
 
 1. **Yanlış stile bağlı kopya görseller.** Neobrutalism, Brutalism'in görsellerini; Y2K ve Pixel Art, Vintage'ın görsellerini (etiketler de aynı); Flat 2.0, Flat Design'ın görsellerini gösteriyor. Editorial'ın 3. görseli Swiss Style'ın 3.'süyle aynı. Seçenekler: (a) kopyaları şematiğe çevir, (b) görselleri koru ve kaynağı dürüstçe etiketle, (c) `Web_Tasarimi_Donusum_ve_Marka_Stratejileri_Guncel.pptx` sağlanırsa doğru görselleri yeniden çıkar.
