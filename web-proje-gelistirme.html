@@ -99,6 +99,7 @@ body{padding-left:310px}
 
 <style id="v17-dark-mode">
 :root{color-scheme:light}
+:root[data-theme="dark"]{--wpcErr:#f97066}
 .req{color:#b42318}
 .btn.dark:hover{background:#2a2d31;border-color:#2a2d31}
 .themeBtn{width:40px;padding-left:0;padding-right:0;text-align:center;line-height:1;font-size:15px}
@@ -5793,6 +5794,24 @@ dialog.ftImp::backdrop{background:rgba(15,20,30,.45)}
 [data-theme="dark"] .rpOrder li.rpDone::marker,[data-theme="dark"] .rpOrder li.rpDone button b::after{color:#7fd49e}
 .rpOut code{font-family:inherit;font-weight:600}
 </style>
+<style id="v26-lazy-css">
+/* Tembel veri göstergesi (2026-12-16, v26-lazy-data): ortak "Yükleniyor…" göstergesi, sayfa kutusu, durum şeridi. Yalnız yayın kopyasında görünür. Açık temada değişkenler tanımsız → var() yedek renkleri şart. */
+:root{--wpcErr:#b42318}
+.wpcLoad{display:inline-flex;align-items:center;gap:6px;color:var(--muted,#5b6270);font-weight:500;white-space:nowrap}
+.wpcLoad.sm{gap:4px}
+.wpcSpin{width:.9em;height:.9em;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:wpcSpin .8s linear infinite;flex:0 0 auto}
+@keyframes wpcSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wpcSpin{animation:none;border-right-color:currentColor;opacity:.55}}
+.wpcLoad.err{color:var(--wpcErr)}
+.wpcLoad.err .wpcSpin{display:none}
+.wpcPageLoad{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0;padding:18px 20px;border:1px solid var(--border,#d6dae0);border-radius:12px;background:var(--surface,#fff);color:var(--text,#1b1f2a);font-size:15px}
+.wpcRetry{display:none}
+html.wpcErr .wpcRetry{display:inline-flex}
+html.wpcPend #rulesPage>:not(.wpcPageLoad),html.wpcPend #dlxPage>:not(.wpcPageLoad),html.wpcPend #dlPkgs>:not(.wpcPageLoad),html.wpcPend #todoPage>:not(.wpcPageLoad){display:none!important}
+#wpcBar{position:fixed;left:16px;bottom:16px;z-index:9999;max-width:min(560px,calc(100vw - 32px));display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--border,#d6dae0);border-radius:12px;background:var(--surface,#fff);color:var(--text,#1b1f2a);box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:14px;line-height:1.45}
+#wpcBar[hidden]{display:none}
+#wpcBar.err{border-color:var(--wpcErr)}
+</style>
 <style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
@@ -8374,7 +8393,7 @@ function dsBase(id){if(DS_CACHE[id])return DS_CACHE[id];let r=DS_BY[id];if(!r)re
 function skIdx(){return SK_IDX||(SK_IDX=Object.keys(DS_BY).filter(id=>!SKC_BY[id]))}
 // Eski kimlikli kayıtları (Skill Kütüphanesi'nden dizine taşınan skill'ler, DATA.skillLegacy) ve eklenti seçimlerini (state.skdir → eklentinin bütün skill'leri) bir kez taşır. Yalnız DATA ve state kullanır (yükleme sırasından bağımsız).
 var SK_MIG=[null,null,null];
-function skMig(){let S=state.skills,A=state.agents,R=state.registry,D=state.skdir,L=DATA.skillLegacy||{};if(SK_MIG[0]===S&&SK_MIG[1]===A&&SK_MIG[2]===R&&!D)return;let ch=false,rn=k=>L[k]||k;
+function skMig(){let S=state.skills,A=state.agents,R=state.registry,D=window.WPC_PEND?null:state.skdir,L=DATA.skillLegacy||{};if(SK_MIG[0]===S&&SK_MIG[1]===A&&SK_MIG[2]===R&&!D)return;let ch=false,rn=k=>L[k]||k;
  if(S&&typeof S==="object"&&!Array.isArray(S))Object.keys(S).forEach(k=>{let n=L[k];if(!n)return;let o=S[k]||{},t=S[n]||{};S[n]=Object.assign({},o,t);if(o.on||t.on)S[n].on=true;delete S[k];ch=true});
  if(A&&typeof A==="object"&&!Array.isArray(A))Object.values(A).forEach(a=>{if(!a||typeof a!=="object")return;[a,a.product].forEach(o=>{if(o&&Array.isArray(o.skills)&&o.skills.some(k=>L[k])){o.skills=[...new Set(o.skills.map(rn))];ch=true}})});
  if(R&&typeof R==="object"){if(R.skills)Object.keys(R.skills).forEach(k=>{if(L[k]){R.skills[L[k]]=R.skills[k];delete R.skills[k];ch=true}});if(R.pins)Object.values(R.pins).forEach(p=>Object.keys(p||{}).forEach(k=>{if(L[k]){p[L[k]]=p[k];delete p[k];ch=true}}))}
@@ -8700,7 +8719,32 @@ if(st==="needs-permission")h=head("Onay bekliyor","warn")+`<p><b>${E(pf.name)}</
 else if(st==="error")h=head("Kaydedilemedi","err")+`<p><b>${E(pf.name)}</b> dosyasına yazılamadı: ${E(pf.error)}. Seçimleriniz tarayıcıda saklanmaya devam ediyor.</p><div class="pfActions">${btn("Tekrar dene","pfWrite()",true)}${btn("Farklı kaydet","createProjectFile()")}${btn("Bağlantıyı kaldır ve temizle","pfClear()")}</div>`;
 else h=head(st==="saving"?"Kaydediliyor…":"Otomatik kaydediliyor","ok")+`<p>Değişiklikler <b>${E(pf.name)}</b> dosyasına yazılıyor.${pf.savedAt?" Son kayıt: "+t(pf.savedAt)+".":""}</p>${rename}<div class="pfActions">${btn("Farklı kaydet","createProjectFile()")}${btn("Mevcut proje dosyasını aç","openProjectFile()")}${btn("Bağlantıyı kaldır ve temizle","pfClear()")}</div>`}
 box.innerHTML=h}
-copyMaster.onclick=async()=>{renderRules();let ok=true;try{await navigator.clipboard.writeText(master.value)}catch(e){ok=false;showPage("rules");master.focus();master.select()}copyMaster.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı — metni elle kopyalayın";setTimeout(()=>copyMaster.textContent="Claude Promptunu Kopyala",ok?1200:3500)};function exFull(){let a=document.createElement("a"),b=new Blob([JSON.stringify(projectFileData(),null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download=pfFileName()||"web-project-config-v25.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};exportBtn.onclick=exToggle;importBtn.onclick=pfImport;fileInput.onchange=async()=>{try{let d=JSON.parse(await fileInput.files[0].text());if(d&&typeof d==="object"&&d.part){exImport(d,fileInput.files[0].name);fileInput.value="";return}let st=d&&typeof d==="object"?(d.state||d):null;if(!st||typeof st!=="object"||Array.isArray(st))throw 0;state=pfName(st,d,fileInput.files[0].name);save();renderConfig();renderRules()}catch(e){alert("Geçerli bir yapılandırma JSON'u değil.")}fileInput.value=""};fieldBox.addEventListener("click",e=>{if(projectReady())return;let f=e.target.closest(".field");if(f&&f.dataset.fieldId!=="project_name"){e.preventDefault();e.stopPropagation();requireProject()}},true);fieldBox.addEventListener("focusin",e=>{if(projectReady())return;let f=e.target.closest(".field");if(f&&f.dataset.fieldId!=="project_name"){e.target.blur();requireProject()}});renderConfig();renderRules();updateLock();themeBtn.onclick=toggleTheme;applyTheme();fileChip.onclick=()=>goToField("project","project_name");pfRestore();</script><script id="v26-ux-refresh-js">
+copyMaster.onclick=async()=>{renderRules();let ok=true;try{await navigator.clipboard.writeText(master.value)}catch(e){ok=false;showPage("rules");master.focus();master.select()}copyMaster.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı — metni elle kopyalayın";setTimeout(()=>copyMaster.textContent="Claude Promptunu Kopyala",ok?1200:3500)};function exFull(){let a=document.createElement("a"),b=new Blob([JSON.stringify(projectFileData(),null,2)],{type:"application/json"});a.href=URL.createObjectURL(b);a.download=pfFileName()||"web-project-config-v25.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};exportBtn.onclick=exToggle;importBtn.onclick=pfImport;fileInput.onchange=async()=>{try{let d=JSON.parse(await fileInput.files[0].text());if(d&&typeof d==="object"&&d.part){exImport(d,fileInput.files[0].name);fileInput.value="";return}let st=d&&typeof d==="object"?(d.state||d):null;if(!st||typeof st!=="object"||Array.isArray(st))throw 0;state=pfName(st,d,fileInput.files[0].name);save();renderConfig();renderRules()}catch(e){alert("Geçerli bir yapılandırma JSON'u değil.")}fileInput.value=""};fieldBox.addEventListener("click",e=>{if(projectReady())return;let f=e.target.closest(".field");if(f&&f.dataset.fieldId!=="project_name"){e.preventDefault();e.stopPropagation();requireProject()}},true);fieldBox.addEventListener("focusin",e=>{if(projectReady())return;let f=e.target.closest(".field");if(f&&f.dataset.fieldId!=="project_name"){e.target.blur();requireProject()}});renderConfig();renderRules();updateLock();themeBtn.onclick=toggleTheme;applyTheme();fileChip.onclick=()=>goToField("project","project_name");pfRestore();</script><script id="v26-rules-lazy">
+/* Performans — kural ve prompt üretimini erteleme (2026-12-16, Faz 2). Temel renderRules her seçimde ~850 KB Claude promptu
+   (master.value) ve ~800 KB Proje Kuralları HTML'i (#globalRules, #ruleGroups) üretiyordu (dolu projede ~70 ms). Bu blok
+   temel renderRules'u, bütün renderRules kancalarından önce sarar: çelişki / tutarlılık işaretleri, sayaçlar ve sayfalar
+   eskisi gibi her çağrıda anında çalışır; yalnız metin üretimi "kirli" işaretiyle ertelenir.
+   - Kurallar sayfası açıksa üretim hemen yapılır; kapalıysa çağrıda üretimin state'e yazan yan etkileri yine anında çalışır:
+     ocSync() ve üretimin çağırdığı "ilk erişimde oluştur" başlatıcıları (agSt, skSt, krSt, kmSt, cgSt → state.agents,
+     skills, boards, committees, workingGroups = {}; sıra üretimdekiyle aynı, JSON anahtar sırası buna bağlı) ve NAV_NUM okuması (üretim numaraları okurken fresh() görünürlük değiştiyse sol
+     menüyü yeniden çizer; dashboard sayaçları bayat kalmasın). Üretime yeni bir state başlatıcısı eklenirse INIT listesine de eklenmeli.
+   - Ertelenen üretim (rulesFlush) Kurallar sayfası açılınca (showPage("rules")) ve master.value her okunduğunda yapılır:
+     kopyalama, indirme, Dışa Aktar, JSON İndir, proje dosyası (hepsi renderRules() sonra master.value okur).
+   Türetilmiş alanların kaynağı türetilmiş değil: ocSync bir geçişte durağan olur, ertelenen üretimdeki fazladan ocSync
+   state'i değiştirmez. Kaynak docs/v26/v26-rules-lazy.js → docs/v26/perf_kural_ekle.py (--undo) */
+(function(){
+if(window.RULES_LAZY)return;window.RULES_LAZY=1;
+const _rr=renderRules;let dirty=false;
+const vis=()=>rulesPage.classList.contains("active");
+function flush(){if(!dirty)return;dirty=false;_rr()}
+window.rulesFlush=flush;
+const INIT=["agSt","skSt","krSt","kmSt","cgSt"];
+renderRules=function(){dirty=true;if(vis()){flush();return}ocSync();INIT.forEach(f=>{if(typeof window[f]==="function")window[f]()});if(window.NAV_NUM)void NAV_NUM.fld};
+const V=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,"value");
+Object.defineProperty(master,"value",{configurable:true,get(){flush();return V.get.call(this)},set(v){V.set.call(this,v)}});
+const _sp=showPage;showPage=function(p){let r=_sp.apply(this,arguments);if(p==="rules")flush();return r};
+})();
+</script><script id="v26-ux-refresh-js">
 /* V26 UI/UX yenileme — ayrıntı: v26-ux-refresh stil bloğundaki not. Var olan işlevler sarmalanır; seçim, kural, kayıt ve dışa aktarma mantığına dokunulmaz. */
 (function(){
 const V26_NG_KEY="web-project-configurator-navgroups",V26_META_KEY="web-project-configurator-optmeta",V26_SS_KEY="web-project-configurator-start-later";
@@ -10415,7 +10459,7 @@ const _sp=showPage;
 showPage=function(p){if(p==="dlx"){_sp("config");configPage.classList.add("hidden");PG.classList.add("active");render();window.scrollTo(0,0);sync();return}PG.classList.remove("active");let r=_sp.apply(this,arguments);if(p==="overview")dlPkgRender();sync();return r};
 const _ab=areaBtn;areaBtn=function(){_ab();if(isOn())sync()};
 function closePanels(){["exClose","prClose","dlClose"].forEach(n=>{try{if(typeof window[n]==="function")window[n]()}catch(e){}});try{if(typeof exClose==="function")exClose()}catch(e){}}
-window.DLX={go(k){closePanels();if(typeof closeNav==="function")closeNav();if(k&&pk(k))SEL=k;MISS=false;showPage("dlx")},sel(k){if(pk(k)){SEL=k;if(isOn())redrawCard()}},stat,modData,modImport};
+window.DLX={go(k){closePanels();if(typeof closeNav==="function")closeNav();if(k&&pk(k))SEL=k;MISS=false;showPage("dlx")},sel(k){if(pk(k)){SEL=k;if(isOn())redrawCard()}},stat,modData,modImport,redraw(){if(PG.querySelector(".dlxHead"))render()}};
 /* üst şerit: "Claude Promptu" → "Dışa Aktar" (≤ 900 px'te de görünen ana düğme); JSON İndir / Ajanları İndir gizli (CSS), programlı tıklamalar da buraya gelir */
 copyMaster.onclick=()=>DLX.go("claude");copyMaster.textContent="Dışa Aktar";copyMaster.removeAttribute("aria-haspopup");copyMaster.removeAttribute("aria-expanded");copyMaster.removeAttribute("aria-controls");copyMaster.title="Dosyaları, JSON'ları ve promptları indir";
 if(typeof exportBtn!=="undefined"&&exportBtn){exportBtn.onclick=()=>DLX.go("backup")}
@@ -20194,7 +20238,107 @@ const scope=o=>function(){if(window.SH_C)return o.apply(this,arguments);window.S
 renderSideNav=scope(renderSideNav);renderFields=scope(renderFields);renderProgress=scope(renderProgress);renderConfig=scope(renderConfig);
 })();
 </script>
-<script id="v26-area-dash">
+<script id="v26-lazy-data">
+/* Tembel veri (2026-12-16, Faz 2 — kullanıcı kararı A / A1): yayın kopyasında skillDirectory, skillCatalog ve deptFlows
+   ayrı dosyalardadır (yayin/veri_bol.py: data/<ad>.<özet>.json, DATA'da aynı anahtarlı boş yer tutucu, sayfa başında
+   window.WPC_LAZY={files:{ad:adres}}). Yerel dosyada (file://) WPC_LAZY yoktur: bu blok yalnız wpcInd()'i tanımlar,
+   başka hiçbir şeyi değiştirmez — uygulama bugünkü gibi eşzamanlı çalışır.
+   Yayında: ilk boyamadan sonra dosyalar indirilir; gelince yer tutucular yerinde doldurulur (const başvuruları aynı
+   nesneyi gösterir), türetilmiş dizinler ve önbellekler yeniden kurulur, state.skdir → state.skills göçü bir kez
+   çalışır ve kaydedilir, ekranlar yeniden çizilir. Veri gelene kadar: Kurallar / Claude promptu, Dışa Aktar ve genel
+   bakıştaki paketler, skill ya da departman akışı verisine dokunan Ajanlar görünümleri ve sekme sayaçları yerine ortak
+   gösterge (wpcInd) çıkar (Yapılacaklar sayfası da: kılavuzun adım sayısı skill'lere bağlı) — sayaç boş ya da 0 göstermez. Kopyalama / indirme / proje dosyasına yazma veriyi bekler:
+   tıklanan işlem veri gelince yeniden çalıştırılır (aynı çıktı). İndirme hatasında açık hata ve "Tekrar dene". */
+(function(){
+const W=window.WPC_LAZY,H=document.documentElement;
+const E3=x=>typeof E==="function"?E(x):String(x==null?"":x);
+let ERR="";
+window.wpcInd=function(cls){return `<span class="wpcLoad${cls?" "+cls:""}${ERR?" err":""}" role="status"><span class="wpcSpin" aria-hidden="true"></span><span class="wpcLoadT">${ERR?"Veriler yüklenemedi":"Yükleniyor…"}</span></span>`};
+window.WPC_PEND=false;
+if(!W||!W.files||!Object.keys(W.files).length)return;
+const KEYS=Object.keys(W.files);
+window.WPC_PEND=true;H.classList.add("wpcPend");
+let done;const READY=new Promise(r=>done=r);window.WPC_READY=READY;
+
+/* Dokunma izi: veri gelmeden bu işlevlerden biri çağrılırsa görünüm eksik veriyle çizilmiştir → gösterge. */
+let T=0;
+["skAll","skOn","skGet","skBase","skIdx","dsBase","skEntries","skDirP","sdIsOn","sdView","skPosDef","renderSkills","wfView","dfBar","dfView"].forEach(n=>{
+ const o=window[n];if(typeof o!=="function")return;window[n]=function(){if(window.WPC_PEND)T=1;return o.apply(this,arguments)}});
+
+const box=()=>`<div class="wpcPageLoad">${wpcInd()}<button type="button" class="btn wpcRetry" onclick="wpcRetry()">Tekrar dene</button></div>`;
+/* Ajanlar: sekme sayaçları (skill verisine bağlı olanlar) ve görünüm. */
+const _at=agTabs;
+agTabs=function(){let t=T,h=_at.apply(this,arguments);T=t;if(!window.WPC_PEND)return h;
+ return h.replace(/(AG\.kind='(skills)'[^>]*>[^<]*) <small>[^<]*<\/small>/g,(m,a)=>a+" <small>"+wpcInd("sm")+"</small>")};
+/* Veri gelmeden çizilen Ajanlar görünümleri (AG durumuyla) veri gelince aynı sırayla yeniden çizilir: gizli kalan
+   içerik ve kategori listesi (agCats) de eksik veriyle kalmaz. */
+const _ra=renderAgents,AGR=[];
+renderAgents=function(){if(!window.WPC_PEND)return _ra.apply(this,arguments);T=0;let r,j=JSON.stringify(AG),i=AGR.indexOf(j);if(i>=0)AGR.splice(i,1);AGR.push(j);
+ try{r=_ra.apply(this,arguments)}finally{if(T&&typeof agentsBox!=="undefined")agentsBox.innerHTML=lockNote()+agTabs()+box()}return r};
+/* Sayfa düzeyinde gösterge: Kurallar, Dışa Aktar, genel bakıştaki paketler. */
+function pageBoxes(){["rulesPage","dlxPage","dlPkgs","todoPage"].forEach(id=>{let p=document.getElementById(id);if(p&&!p.querySelector(":scope>.wpcPageLoad"))p.insertAdjacentHTML("afterbegin",box())})}
+let MQ=false;const MO=new MutationObserver(()=>{if(MQ)return;MQ=true;queueMicrotask(()=>{MQ=false;if(window.WPC_PEND)pageBoxes()})});
+MO.observe(document.body,{childList:true,subtree:true});pageBoxes();
+const _sp=showPage;showPage=function(){let r=_sp.apply(this,arguments);if(window.WPC_PEND)pageBoxes();return r};
+
+/* Bekleyen işlemler: veri gelmeden kopyalama / indirme istenirse son tıklama veri gelince yeniden çalıştırılır. */
+let last=null;const Q=[];
+document.addEventListener("click",e=>{last={el:e.target,t:Date.now()}},true);
+function hold(){let a=last;if(a&&Date.now()-a.t<4000&&!Q.some(x=>x.el===a.el))Q.push(a);last=null;bar()}
+const _ac=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){if(window.WPC_PEND&&this.hasAttribute("download")){hold();return}return _ac.apply(this,arguments)};
+const CB=navigator.clipboard;
+if(CB&&typeof CB.writeText==="function"){const _wt=CB.writeText.bind(CB);
+ try{Object.defineProperty(CB,"writeText",{configurable:true,writable:true,value:function(t){if(window.WPC_PEND){hold();return new Promise(()=>{})}return _wt(t)}})}catch(e){}}
+if(typeof pfWrite==="function"){const _pw=pfWrite;pfWrite=async function(){if(window.WPC_PEND)await READY;return _pw.apply(this,arguments)}}
+
+/* Durum şeridi: bekleyen işlem ya da hata varsa. */
+function bar(){let b=document.getElementById("wpcBar"),off=!window.WPC_PEND||(!ERR&&!Q.length);
+ if(off){if(b)b.remove();return}
+ if(!b){b=document.createElement("div");b.id="wpcBar";document.body.appendChild(b)}
+ b.setAttribute("role",ERR?"alert":"status");b.className=ERR?"err":"";
+ b.innerHTML=ERR?`<span>Skill ve departman verileri yüklenemedi (${E3(ERR)}). Kurallar, Claude promptu, Ajanlar ve Dışa Aktar bu veri olmadan hazırlanamaz.</span><button type="button" class="btn wpcRetry" onclick="wpcRetry()">Tekrar dene</button>`
+  :`${wpcInd()}<span>İşleminiz veri yüklenince tamamlanacak.</span>`}
+function paint(){document.querySelectorAll(".wpcLoad").forEach(el=>{el.classList.toggle("err",!!ERR);let t=el.querySelector(".wpcLoadT");if(t)t.textContent=ERR?"Veriler yüklenemedi":"Yükleniyor…"});H.classList.toggle("wpcErr",!!ERR);bar()}
+
+/* Yer tutucuyu yerinde doldur: dizi → içine ekle, nesne → anahtar anahtar ata (sıra yer tutucudakiyle aynı). */
+function fill(P,v){if(Array.isArray(P)){P.push(...v);return}Object.keys(v).forEach(k=>{if(Array.isArray(P[k])&&Array.isArray(v[k])&&!P[k].length)P[k].push(...v[k]);else P[k]=v[k]})}
+function arrive(V){
+ if(V.skillCatalog){fill(DATA.skillCatalog,V.skillCatalog);
+  SKC.forEach(c=>{if(c.src){c.body=skUnguard(c.body);if(c.files)c.files=c.files.map(f=>[f[0],skUnguard(f[1])])}});
+  SKC.forEach(c=>SKC_BY[c.id]=c)}
+ if(V.skillDirectory){fill(DATA.skillDirectory,V.skillDirectory);
+  SDI.forEach(x=>SD_BY[x.id]=x);(SD.cats||[]).forEach(c=>SD_CAT[c.id]=c);
+  SDI.forEach(p=>p.sk.forEach((s,i)=>DS_BY["dz:"+p.id+"/"+s[0]]=[p,i]))}
+ if(V.deptFlows)fill(DATA.deptFlows,V.deptFlows);
+ [DS_CACHE,DS_HAY].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
+ SK_IDX=null;SK_TC=null;SKP_DEF=null;SD_HAY=null;PAG=null;AG_MEMO=null;AG_DIRTY=true;
+ window.WPC_PEND=false;H.classList.remove("wpcPend","wpcErr");ERR="";
+ const st0=JSON.stringify(state);skMig();
+ renderRules();
+ let q=Q.splice(0);q.forEach(a=>{if(a.el&&a.el.isConnected)a.el.click()});
+ let pg=[...document.querySelectorAll("[id$='Page'].active")].map(x=>x.id);
+ MO.disconnect();document.querySelectorAll(".wpcPageLoad").forEach(x=>x.remove());
+ const setAG=j=>{Object.keys(AG).forEach(k=>delete AG[k]);Object.assign(AG,JSON.parse(j))};
+ if(AGR.length){let cur=JSON.stringify(AG);AGR.splice(0).forEach(j=>{setAG(j);try{renderAgents()}catch(e){console.error(e)}});setAG(cur);if(pg.includes("agentsPage"))renderAgents()}
+ if(window.DLX&&typeof DLX.redraw==="function")DLX.redraw();
+ if(document.getElementById("dlPkgs")&&typeof window.dlPkgRender==="function")window.dlPkgRender();
+ /* Yapılacaklar (Adım Adım Kılavuz'un adım sayısı skill'lere bağlı) açıksa yeniden çizilir; gizliyse açılınca kendisi çizer. */
+ if(pg.includes("todoPage")&&typeof window.todoRedraw==="function")window.todoRedraw();
+ /* veri gelince state değiştiyse (skdir göçü, ajanların varsayılan skill'leri) kaydedilir */
+ if(JSON.stringify(state)!==st0)save();
+ bar();done()}
+let busy=false;
+async function load(){if(busy||!window.WPC_PEND)return;busy=true;ERR="";paint();
+ try{let R=await Promise.all(KEYS.map(k=>fetch(W.files[k]).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})));
+  var V={};KEYS.forEach((k,i)=>V[k]=R[i])}
+ catch(e){ERR=e instanceof TypeError?"ağ hatası":String(e&&e.message||e);console.error("tembel veri",e);busy=false;paint();return}
+ busy=false;arrive(V)}
+window.wpcRetry=load;
+window.wpcDebug={KEYS,Q,load,arrive};
+requestAnimationFrame(()=>setTimeout(load,0));
+})();
+</script><script id="v26-area-dash">
 /* Ana menü dashboard'ları (2026-11-15, kullanıcı isteği: "her ana menünün kendi dashboardı olsun").
    Modül şeridinde ya da ≤ 900 px çekmecede bir ana menüye (1. Ortak Bilgiler … 13. İçerik Planlama) tıklanınca — yani goArea(a)
    çağrılınca — o menünün ilk / son açılan bölümü yerine menünün dashboard'u açılır. Sol menü (o alanın bölümleri) görünür kalır;

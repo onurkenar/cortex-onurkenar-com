@@ -6,15 +6,17 @@ set -eu
 cd "$(dirname "$0")"
 SRC=../web-proje-gelistirme.html
 LIMIT=26214400  # Cloudflare statik dosya sınırı: 25 MiB
-# 2026-11-11: büyük veriler (skillDirectory, skillCatalog, mcpCatalog) yayın kopyasında gzip + base64 olarak gömülür,
-# tarayıcı açılışta açar (sikistir.py). Kaynak dosya değişmez; sınır yalnız yayın kopyasına uygulanır.
+# 2026-12-16 (Performans Faz 2): skill dizini, skill kataloğu ve departman akışları yayın kopyasında ayrı dosyalardır
+# (veri_bol.py → public/data/<ad>.<özet>.json; sayfa ilk boyamadan sonra arka planda indirir). Kaynak dosya değişmez;
+# sınır yalnız yayın kopyasına ve veri dosyalarına uygulanır. Önceki yöntem (sikistir.py, 2026-11-11: gzip + base64
+# gömme) artık çağrılmıyor.
 PREV_ETAG=$(sed -n 's/.*"\([0-9a-f]*\)".*/\1/p' src/etag.js 2>/dev/null || true)
 # 2026-12-01: sürüm vXX.YY — kaynak içeriği son yayından beri değiştiyse YY bir artar (surum.py, kayıt surum.json).
 PREV_V=$(python3 -I -c 'import json;print(json.load(open("surum.json",encoding="utf-8"))["surum"])' 2>/dev/null || true)
 python3 -I surum.py "$SRC" surum.json
 # 2026-12-14: sürüm değiştiyse yenilikler.json'a kayıt (notlar git commit başlıklarından; elle: YENILIKLER="a | b").
 python3 -I yenilikler.py ekle surum.json yenilikler.json "$PREV_V"
-python3 -I sikistir.py "$SRC" public/index.html.tmp
+python3 -I veri_bol.py "$SRC" public/index.html.tmp public/data
 # 2026-12-01: üst şeritteki "Son güncelleme" — kaynak dosyanın değişme zamanı (epoch sn) <meta name="cortex-build">'e yazılır.
 # Şimdiki zaman değil: içerik değişmediyse ETag de değişmez (IndexNow gereksiz bildirim göndermez).
 python3 -I -c '
@@ -42,6 +44,17 @@ json.dump({"v":v,"build":int(os.path.getmtime(sys.argv[1])),"yenilikler":y},open
 ' "$SRC"
 echo "cortex-surum.json: $(wc -c < public/cortex-surum.json | tr -d ' ') bayt"
 echo "index.html: $SIZE bayt (sınırın %$((SIZE * 100 / LIMIT))'i; kaynak $(wc -c < "$SRC" | tr -d ' ') bayt)"
+# 2026-12-16: veri dosyaları — her biri 25 MiB'tan küçük, önceden sıkıştırılır (.br / .gz); açılınca özgünle aynı olmalı.
+node -e '
+const fs=require("fs"),z=require("zlib"),L=26214400;
+for(const f of fs.readdirSync("public/data").filter(f=>f.endsWith(".json"))){
+  const p="public/data/"+f,b=fs.readFileSync(p);
+  if(b.length>=L){console.error("HATA: "+p+" 25 MiB sınırını aşıyor");process.exit(1)}
+  if(!fs.existsSync(p+".br")||!z.brotliDecompressSync(fs.readFileSync(p+".br")).equals(b))fs.writeFileSync(p+".br",z.brotliCompressSync(b,{params:{[z.constants.BROTLI_PARAM_QUALITY]:11,[z.constants.BROTLI_PARAM_LGWIN]:24,[z.constants.BROTLI_PARAM_SIZE_HINT]:b.length,[z.constants.BROTLI_PARAM_MODE]:z.constants.BROTLI_MODE_TEXT}}));
+  if(!fs.existsSync(p+".gz")||!z.gunzipSync(fs.readFileSync(p+".gz")).equals(b))fs.writeFileSync(p+".gz",z.gzipSync(b,{level:9}));
+  if(!z.brotliDecompressSync(fs.readFileSync(p+".br")).equals(b)||!z.gunzipSync(fs.readFileSync(p+".gz")).equals(b)){console.error("HATA: "+p+" sıkıştırılmış hâli özgünle aynı değil");process.exit(1)}
+  console.log(f+": "+b.length+" bayt · br "+fs.statSync(p+".br").size+" · gz "+fs.statSync(p+".gz").size);
+}'
 node -e '
 const fs=require("fs"),z=require("zlib"),c=require("crypto");
 const b=fs.readFileSync("public/index.html");
