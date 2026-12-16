@@ -58,7 +58,16 @@ function clsMig(){let ch=0,cur=arr("mk_cls_ads"),old=cur.filter(v=>CLS_MAP[v]);
  let st=arr("mk_cls_ads_old");if(!st.length)return ch;let done=state.mpClsMig||{};
  new Set(arr("si_cls_active").concat(arr("si_cls_planned"))).forEach(p=>{if(done[p])return;st.forEach(v=>{let x=CLS_MAP[v]&&CLS_MAP[v][p];if(x&&FI[x[0]])add(x[0],x[1])});done[p]=1;ch=1});
  if(ch)state.mpClsMig=done;return ch}
-if(typeof ocSync==="function"){const _os=ocSync;ocSync=function(){let r=_os.apply(this,arguments);try{if(mig()){try{["si_mp_active","si_mp_planned","si_cls_active"].forEach(id=>FI[id]&&typeof faAuto==="function"&&faAuto(id))}catch(e){}}}catch(e){console.error("Pazar yeri taşıması",e)}try{clsMig()}catch(e){console.error("İlan portalı taşıması",e)}return r}}
+/* İlan ve hizmet portalı giriş kararı (2026-12-16, kullanıcı onayı): portal kararları artık yalnız portal aktif / planlanan
+   seçiliyse görünür. Kayıtlı seçimi olan ama giriş kararında seçili olmayan portal bir kez Aktif listeye eklenir (state.mpClsSel);
+   hiçbir değer silinmez. Boş projeye dokunulmaz: işaret yalnız portal verisi ya da giriş kararı varken konur. */
+const CLS_FLD={mk_sahibinden:"sahibinden",mk_hepsiemlak:"hepsiemlak",mk_emlakjet:"emlakjet",mk_arabam:"arabam",mk_armut:"armut",mk_lg_setup:"letgo",mk_lg_listing:"letgo",mk_lg_delivery:"letgo"};
+function filled(v){return Array.isArray(v)?v.length>0:v&&typeof v==="object"?Object.keys(v).length>0:v!==undefined&&v!==null&&String(v).trim()!==""}
+function clsSel(){if(state.mpClsSel)return 0;let ids=Object.keys(CLS_FLD).filter(k=>filled(state[k]));
+ if(!ids.length&&!state.si_cls_active&&!state.si_cls_planned)return 0;
+ let sel=new Set(arr("si_cls_active").concat(arr("si_cls_planned")));ids.forEach(k=>{let p=CLS_FLD[k];if(!sel.has(p)){add("si_cls_active",p);sel.add(p)}});
+ state.mpClsSel=new Date().toISOString().slice(0,10);return 1}
+if(typeof ocSync==="function"){const _os=ocSync;ocSync=function(){let r=_os.apply(this,arguments);try{if(mig()){try{["si_mp_active","si_mp_planned","si_cls_active"].forEach(id=>FI[id]&&typeof faAuto==="function"&&faAuto(id))}catch(e){}}}catch(e){console.error("Pazar yeri taşıması",e)}try{clsSel()}catch(e){console.error("Portal seçimi taşıması",e)}try{clsMig()}catch(e){console.error("İlan portalı taşıması",e)}return r}}
 /* --- 5) uyarı: iki listede birden --- */
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(function(){let W=[];PAIRS.forEach(([a,p])=>{if(!on(a))return;let x=arr(a).filter(v=>arr(p).includes(v));
  if(x.length)W.push({id:a,k:"Uyumsuzluk",t:"Satış",m:"Hem aktif hem planlanan seçilmiş: "+x.map(v=>((FI[a].options||[]).find(o=>o.value===v)||{}).label||v).join(", ")+". Mağazası açıksa yalnız aktif listesinde bırakın."})});return W});
@@ -85,5 +94,10 @@ function put(){let ad=document.getElementById("areaDash"),st=typeof adState==="f
 let busy=0;const obs=()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=0;try{put()}catch(e){}})};
 function attach(){let el=document.getElementById("areaDash");if(el&&!el.dataset.mpRel){el.dataset.mpRel="1";new MutationObserver(obs).observe(el,{childList:true})}obs()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attach);else setTimeout(attach,0);
-window.MP={boxOk,mig,clsMig,card};
+/* "N önceki kararınız gizlendi" notu (hiddenNote → under) yalnız showIf'e bakıyordu; pazar yeri / portal giriş kararlarına
+   showIfAny ile bağlı kararlar da sayılsın (yalnız bu dört giriş kararı için; diğer alanların davranışı aynı). */
+const GATE_IDS=["si_mp_active","si_mp_planned","si_cls_active","si_cls_planned"];
+if(typeof under==="function"){const _under=under;under=function(f,id){if(_under(f,id))return true;
+ return !!f&&GATE_IDS.includes(id)&&Array.isArray(f.showIfAny)&&f.showIfAny.some(g=>(Array.isArray(g)?g:[g]).some(c=>c&&c.field===id))}}
+window.MP={boxOk,mig,clsMig,clsSel,card};
 })();
