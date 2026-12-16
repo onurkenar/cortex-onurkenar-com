@@ -8630,10 +8630,10 @@ const MENU_ICONS={"project": "▦", "brand": "◆", "design_style": "◐", "desi
 let openSection=active;
 let activeFieldId=null;
 function renderSideNav(){
-  let ca=curArea(),groups=[];sideNav.classList.remove("searching");NAVS().forEach(s=>{let t=GRP(s),a=AREA(s),g=groups.find(x=>x.t===t&&x.a===a);if(!g)groups.push(g={t,a,list:[]});g.list.push(s)});
+  let ca=curArea(),groups=[],HK=null,hk=id=>{if(!HK){HK={};let anc=x=>{let s=new Set(),seen=new Set(),walk=y=>{if(!y||seen.has(y.id))return;seen.add(y.id);[...(y.showIf||[]),...(y.showIfAny||[]).flat()].forEach(c=>{if(c&&c.field){s.add(c.field);walk(FI[c.field])}})};walk(x);return [...s]};F.forEach(x=>{if(!x.showIf&&!x.showIfAny)return;let a=anc(x);if(a.length&&!shown(x))a.forEach(k=>{if(under(x,k))(HK[k]=HK[k]||[]).push(x)})})}return HK[id]||[]};sideNav.classList.remove("searching");NAVS().forEach(s=>{let t=GRP(s),a=AREA(s),g=groups.find(x=>x.t===t&&x.a===a);if(!g)groups.push(g={t,a,list:[]});g.list.push(s)});
   sideNav.innerHTML=(ca!=="project"?`<div class="areaBand"><b>${ca==="brief"?"Proje":ca==="audit"?"SEO":ca==="google"?"Google":ca==="meta"?"Meta":ca==="ai"?"Pazarlama › Yapay Zekâ":ca==="plan"?"İçerik Planlama":ca==="creative"?"Kreatif Tasarım":ca==="rivals"?"Rakipler":ca==="sales"?"Satış":ca==="linkedin"?"LinkedIn":ca==="dataplan"?"Yıllık İçerik & Reklam Planı":ca==="report"?"Rapor":ca==="common"?"Ortak Bilgiler":"Pazarlama"}</b><button type="button" class="linkBtn" onclick="goArea('project')">← Proje menüsü</button></div>`:"")+groups.map(g=>`<div class="navGroup" data-area="${g.a}"${g.a!==ca?" hidden":""} role="group"${g.t?` aria-label="${E((g.a==="marketing"||g.a==="ai"?"Pazarlama · ":g.a==="meta"?"Meta · ":g.a==="google"?"Google · ":g.a==="dataplan"?"Yıllık Plan · ":g.a==="report"?"Rapor · ":g.a==="sales"?"Satış · ":g.a==="brief"?"Proje · ":"")+g.t)}"`:""}>${g.t?`<div class="navGroupTitle" aria-hidden="true">${E(g.t)}</div>`:""}${g.list.map(s=>{
     let fs=F.filter(f=>f.section===s.id&&shown(f)&&navF(f)), open=s.id===openSection;
-    let children=fs.map(f=>`<button class="subItem ${f.id===activeFieldId?"active":""}${isset(f)?" done":""}" data-fid="${f.id}" data-search="${E(norm([s.name,s.en,f.label,f.en,...F.filter(x=>!shown(x)&&under(x,f.id)).flatMap(x=>[x.label,x.en])].filter(Boolean).join(" ")))}" onclick="event.stopPropagation();goToField('${s.id}','${f.id}')"><span class="subText" title="${E(f.label)}">${E(f.label)}</span></button>`).join("");
+    let children=fs.map(f=>`<button class="subItem ${f.id===activeFieldId?"active":""}${isset(f)?" done":""}" data-fid="${f.id}" data-search="${E(norm([s.name,s.en,f.label,f.en,...hk(f.id).flatMap(x=>[x.label,x.en])].filter(Boolean).join(" ")))}" onclick="event.stopPropagation();goToField('${s.id}','${f.id}')"><span class="subText" title="${E(f.label)}">${E(f.label)}</span></button>`).join("");
     return `<section class="menuSection ${open?"open":""}${fs.length&&fs.every(isset)?" done":""}" data-section="${E(s.id)}">
       <button class="menuParent" data-search="${E(norm([s.name,s.en,s.group,AREA(s)==="common"?"ortak bilgiler ortak veriler":AREA(s)!=="project"?"pazarlama marketing"+(AREA(s)==="audit"?" seo denetimi audit kurulum arama motoru optimizasyonu":AREA(s)==="google"?" google servisleri kurulum":AREA(s)==="meta"?" meta servisleri facebook instagram whatsapp kurulum":AREA(s)==="ai"?" yapay zeka ai chatgpt gemini copilot perplexity":AREA(s)==="plan"?" içerik planlama icerik plani takvim donem dışa aktarım plan dosyası":AREA(s)==="creative"?" kreatif tasarım marka çizgisi görsel kılavuz reels post broşür afiş şablon":AREA(s)==="rivals"?" rakipler rakip analizi rekabet rakip reklam takibi karşı aksiyon competitor":AREA(s)==="report"?" rapor sunum aylık faaliyet raporu yatırımcı sunumu marka sunumu ürün tanıtımı ürün performans dijital pazarlama sunumu rakip analizi aktivite planı kurumsal kimlik prompt":AREA(s)==="dataplan"?" yıllık plan içerik planı reklam planı search console analytics ads anahtar kelime fırsat rakip açığı satın alma niyeti pmax meta google 2027":AREA(s)==="linkedin"?" linkedin reklam campaign manager sponsored content insight tag lead gen form b2b reklam":AREA(s)==="sales"?" satış istihbaratı aday bulma prospecting icp ideal müşteri hedef hesap abm sinyal soğuk erişim outbound apollo crunchbase":""):""].filter(Boolean).join(" ")))}" title="${E(s.name)}" onclick="menuClick('${E(s.id)}')">
         <span class="menuIcon" aria-hidden="true">${E(MENU_ICONS[s.id]||s.icon||"•")}</span>
@@ -8778,8 +8778,8 @@ function renderOverview(){
 
 /* 3. Menü grupları: katlanır başlık + ilerleme */
 const _renderSideNav=renderSideNav;
-renderSideNav=function(){_renderSideNav();
- sideNav.querySelectorAll(".navGroup").forEach(g=>{let tt=g.querySelector(".navGroupTitle");if(!tt||(!g.hidden&&getComputedStyle(tt).display==="none")||g.dataset.area==="common")return;let t=tt.textContent.trim(),a=g.dataset.area,secs=[...g.querySelectorAll(".menuSection")].map(x=>x.dataset.section),fs=F.filter(f=>shown(f)&&navF(f)&&secs.includes(f.section)),d=fs.filter(isset).length,key=a+"|"+t,hasOpen=secs.includes(openSection)||secs.includes(active),open=hasOpen||NG[key]===true||(NG[key]===undefined&&secs.length<=1);
+renderSideNav=function(){_renderSideNav();let GV=null,gv=s=>{if(!GV){GV={};F.forEach(f=>{if(shown(f)&&navF(f))(GV[f.section]=GV[f.section]||[]).push(f)})}return GV[s]||[]};
+ sideNav.querySelectorAll(".navGroup").forEach(g=>{let tt=g.querySelector(".navGroupTitle");if(!tt||(!g.hidden&&getComputedStyle(tt).display==="none")||g.dataset.area==="common")return;let t=tt.textContent.trim(),a=g.dataset.area,secs=[...g.querySelectorAll(".menuSection")].map(x=>x.dataset.section),fs=secs.flatMap(gv),d=fs.filter(isset).length,key=a+"|"+t,hasOpen=secs.includes(openSection)||secs.includes(active),open=hasOpen||NG[key]===true||(NG[key]===undefined&&secs.length<=1);
   g.classList.toggle("ngClosed",!open);tt.classList.add("v26Hidden");
   let h=document.createElement("button");h.type="button";h.className="ngHead";h.setAttribute("aria-expanded",String(open));h.dataset.key=key;h.innerHTML=`<span class="ngT">${E(t.toLocaleUpperCase("tr"))}</span><span class="ngN">${d}/${fs.length}</span><svg class="ngChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
   h.onclick=()=>{let o=g.classList.contains("ngClosed");g.classList.toggle("ngClosed",!o);h.setAttribute("aria-expanded",String(o));NG[key]=o;ls.set(V26_NG_KEY,JSON.stringify(NG))};
@@ -13137,7 +13137,7 @@ const ocond=o=>(!o.showIf||o.showIf.every(c=>condOk(c)&&shown(FI[c.field])))&&(!
 F.forEach(f=>{if((f.options||[]).some(o=>o.showIf||o.showIfAny))f._oc=1});
 const _op=opts;opts=function(f){let L=_op.apply(this,arguments);return f&&f._oc?L.filter(ocond):L};
 function ocSwap(f,fn,self,args){let v=state[f.id];if(!f._oc||!Array.isArray(v))return fn.apply(self,args);let vis=opts(f).map(o=>o.value),k=v.filter(x=>vis.includes(x));
- if(k.length===v.length)return fn.apply(self,args);state[f.id]=k;try{return fn.apply(self,args)}finally{state[f.id]=v}}
+ if(k.length===v.length)return fn.apply(self,args);let C=window.SH_C;window.SH_C=null;state[f.id]=k;try{return fn.apply(self,args)}finally{state[f.id]=v;window.SH_C=C}}
 const _is=isset;isset=function(f){if(f&&f._oc&&Array.isArray(state[f.id]))return ocSwap(f,_is2,this,arguments);return _is2.apply(this,arguments)};
 function _is2(f){let t=T(f);if(!t||t==="n")return _is.apply(this,arguments);if(typeof noneOn==="function"&&noneOn(f))return true;return t==="m"?mxHas(f):rxRows(f).length>0}
 const _rb=ruleBase;ruleBase=function(f){if(f&&f._oc&&Array.isArray(state[f.id]))return ocSwap(f,_rb2,this,arguments);return _rb2.apply(this,arguments)};
@@ -20173,6 +20173,25 @@ function deco(){try{
 {const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);deco();return r}}
 if(typeof refreshField==="function"){const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);if(id==="si_channels"||id===AUD)deco();return r}}
 window.kitNotes=()=>[...document.querySelectorAll(".kitNote b,.kitSub")].map(x=>x.textContent);
+})();
+</script>
+<script id="v26-perf">
+/* Performans — menü çizimi (2026-12-16, Faz 1). Sol menünün her çiziminde (renderSideNav ve altındaki bütün sarmalayıcılar:
+   grup sayaçları, numaralar, görünürlük imzası, boş bölüm temizliği) shown() aynı alan için binlerce kez yeniden hesaplanıyordu.
+   Bu blok tek bir eşzamanlı çizim çağrısı (renderSideNav, renderFields, renderProgress, renderConfig; iç içe çağrılar aynı
+   önbelleği paylaşır) süresince shown() sonuçlarını önbelleğe alır (window.SH_C: alan nesnesi → sonuç); önbellek en dıştaki
+   çağrı bitince silinir, böylece state değişikliklerini izlemek gerekmez. Kural üretimi (renderRules) kapsam dışı: başında
+   ocSync() state'e yazar ve süresi shown()'dan değil metin üretiminden gelir. ocSwap state'i geçici değiştirirken
+   önbelleği kapatır (v26-field-types). Önbellek en dış shown sarmalayıcısıdır: bu blok son shown sarmalayıcısından (v26-kitle)
+   sonra, v26-area-dash'ten önce durmalı; sonradan shown sarmalayan blok eklenirse bu bloğun önüne konmalı.
+   Kaynak docs/v26/v26-perf.js → docs/v26/perf_nav_ekle.py (--undo) */
+(function(){
+if(window.PERF_NAV)return;window.PERF_NAV=1;
+window.SH_C=null;
+const _sh=shown;
+shown=function(f){let C=window.SH_C;if(C&&f&&typeof f==="object"&&arguments.length===1){let r=C.get(f);if(r===undefined){r=_sh.call(this,f);C.set(f,r)}return r}return _sh.apply(this,arguments)};
+const scope=o=>function(){if(window.SH_C)return o.apply(this,arguments);window.SH_C=new Map();try{return o.apply(this,arguments)}finally{window.SH_C=null}};
+renderSideNav=scope(renderSideNav);renderFields=scope(renderFields);renderProgress=scope(renderProgress);renderConfig=scope(renderConfig);
 })();
 </script>
 <script id="v26-area-dash">
