@@ -99,5 +99,26 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 const GATE_IDS=["si_mp_active","si_mp_planned","si_cls_active","si_cls_planned"];
 if(typeof under==="function"){const _under=under;under=function(f,id){if(_under(f,id))return true;
  return !!f&&GATE_IDS.includes(id)&&Array.isArray(f.showIfAny)&&f.showIfAny.some(g=>(Array.isArray(g)?g:[g]).some(c=>c&&c.field===id))}}
-window.MP={boxOk,mig,clsMig,clsSel,card};
+/* Öneri ve karşı liste (2026-12-16, kullanıcı bildirimi): aktif listede seçili pazar yeri / portal planlanan listesinde önerilmez
+   (ve tersi). Alanın recommend'i çalışma anında karşı listedeki değerler çıkarılarak okunur (getter; DATA değişmez) — öneri notu
+   (recNote), eksik sayısı (recPick / recNeed), "Öneriyi uygula" ve "Kararlarınıza uygun" süzgeci aynı kaynaktan okuduğu için hepsi
+   kapsanır. recAdd ayrıca karşı listedeki değeri hiç eklemez: setv sarmalı onu aktif listeden çıkarırdı. Uyumsuzluk uyarısı aynı. */
+PAIRS.forEach(p=>p.forEach((id,n)=>{let f=FI[id];if(!f||!f.recommend||Object.getOwnPropertyDescriptor(f,"recommend").get)return;let o=p[1-n],base=f.recommend;
+ Object.defineProperty(f,"recommend",{configurable:true,enumerable:true,set(v){base=v},get(){let ex=arr(o);if(!ex.length||!base)return base;
+  return [].concat(base).map(m=>m&&m.map?Object.assign({},m,{map:Object.fromEntries(Object.keys(m.map).map(k=>[k,[].concat(m.map[k]).filter(x=>!ex.includes(x))]))}):m)}})}));
+if(typeof recAdd==="function"){const _ra=recAdd;recAdd=function(id,vals){let p=PAIRS.find(x=>x.includes(id));if(p){let o=p[0]===id?p[1]:p[0];vals=[].concat(vals||[]).filter(x=>!arr(o).includes(x))}return _ra.call(this,id,vals)}}
+/* İlan ve hizmet portalı kuralı (2026-12-16, kullanıcı kararı; veri docs/v26/cls_gorunur_ekle.py): si_cls_active / si_cls_planned
+   proje türü, sektör ya da modül işaret ediyorsa görünür (showIfAny). §34: kayıtlı seçimi olan projede kural sağlanmasa da görünür
+   kalır ve not çıkar; seçim kaldırılınca gizlenir. Kararlar gizliyken Pazaryeri Mağazalarım'da bilgi satırı. */
+const CLS_G=["si_cls_active","si_cls_planned"];
+const clsSel_=()=>CLS_G.some(id=>arr(id).length>0);
+const cOk=c=>{let v=state[c.field];return (Array.isArray(v)?v.some(x=>c.in.includes(x)):c.in.includes(v))&&shown(FI[c.field])};
+const clsRule=()=>{let f=FI.si_cls_active;return !f||!Array.isArray(f.showIfAny)||f.showIfAny.some(g=>(Array.isArray(g)?g:[g]).every(cOk))};
+{const _sh=shown;shown=function(f){let r=_sh.apply(this,arguments);if(!r&&f&&CLS_G.includes(f.id)&&Array.isArray(f.showIfAny)&&clsSel_())return _sh.call(this,Object.assign({},f,{showIfAny:null}));return r}}
+if(typeof hiddenNote==="function"){const _hn=hiddenNote;hiddenNote=function(f){let h=_hn.apply(this,arguments);try{if(f&&CLS_G.includes(f.id)&&clsSel_()&&!clsRule())
+ h=`<div class="warnNote" role="note">Proje türü / sektör ilan ve hizmet portalı kullanımına işaret etmiyor; kullanmıyorsanız seçimi kaldırın.</div>`+h}catch(e){}return h}}
+const CLS_INFO=()=>`<div class="recNote mpClsInfo" role="note"><span>İlan ve hizmet portalları proje türünüze ya da sektörünüze göre açılır.</span> <button type="button" class="btn" data-v26="view" onclick='goToField("project_brief","project_type")'>Proje Türü</button> <button type="button" class="btn" data-v26="view" onclick='goToField("project_brief","sector")'>Sektör</button></div>`;
+{const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);try{if(active==="si_sellers"&&!activeFieldId&&FI.si_cls_active&&!shown(FI.si_cls_active)&&typeof fieldBox!=="undefined"&&fieldBox&&!fieldBox.querySelector(".mpClsInfo")){
+ let L=fieldBox.querySelector(".v26Lock,.lockNote");if(L)L.insertAdjacentHTML("afterend",CLS_INFO());else fieldBox.insertAdjacentHTML("afterbegin",CLS_INFO())}}catch(e){console.error("Portal bilgi satırı",e)}return r}}
+window.MP={boxOk,mig,clsMig,clsSel,card,clsRule};
 })();
