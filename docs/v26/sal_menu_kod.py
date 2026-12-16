@@ -23,7 +23,7 @@ def add(srcs, old, new, n=1):
     P.append((srcs, old, new, n))
 
 
-GRPS = "Hedef Müşteri & Segmentler, Satış İstihbaratı, Kitleye Özel Satış Kanalları, Pazar Yerleri, İlan ve Hizmet Portalları, Satış Operasyonu, Satış Destek & Firma Profilleri"
+GRPS = "Hedef Müşteri & Segmentler, Satış İstihbaratı, Kitleye Özel Satış Kanalları, Pazar Yerleri, İlan ve Hizmet Portalları, Freelancer Platformları, Online Eğitim Platformları, Özel Ders ve Mentorluk, İşe Alım Platformları, Satış Operasyonu, Satış Destek & Firma Profilleri"
 # ---- ana betik ----
 add((), 'ca==="sales"?"Satış İstihbaratı":', 'ca==="sales"?"Satış":')
 add((), '<h2 class="areaHead">Satış İstihbaratı</h2>', '<h2 class="areaHead">Satış</h2>')
@@ -34,7 +34,7 @@ add(("v26-salesmenu-core.js",), '"\\n\\nSATIŞ İSTİHBARATI VE DIŞA DÖNÜK SA
 add(("v26-area-dash.js",), 'sales:"Satış İstihbaratı",linkedin', 'sales:"Satış",linkedin', 2)
 # ---- Dokümantasyon ----
 add((), '<p><b>Satış İstihbaratı</b> (modül şeridinde 10. menü) dışa dönük B2B satışı bir arada tutar:',
-    '<p><b>Satış</b> (modül şeridinde; kararlar yedi grupta: ' + GRPS + ') dışa dönük satışı bir arada tutar:')
+    '<p><b>Satış</b> (modül şeridinde; kararlar on bir grupta: ' + GRPS + ') dışa dönük satışı bir arada tutar:')
 add((), 'Kararlar Proje Kuralları’nda <b>Satış İstihbaratı</b> başlığı altında', 'Kararlar Proje Kuralları’nda <b>Satış</b> başlığı altında')
 add((), '“SATIŞ İSTİHBARATI VE DIŞA DÖNÜK SATIŞ” bölümünde', '“SATIŞ” bölümünde')
 add((), '“Satış istihbaratı ve dışa dönük satış” fazında', '“Satış” fazında')

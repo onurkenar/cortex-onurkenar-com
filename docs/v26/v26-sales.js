@@ -34,12 +34,13 @@ const _rule=rule;rule=function(f){let t=_rule.apply(this,arguments);if(!t||!f)re
  return t};
 
 /* hesap araştırma promptu + içe aktarma */
-function secRules(sid){return (FI&&Object.values(FI)||[]).filter(f=>f.section===sid&&shown(f)&&typeof navF==="function"&&navF(f)!==false&&isset(f)).map(f=>rule(f)).filter(Boolean)}
+const B2C_SIG=["si_b2c_signals","si_b2c_signal_sources","si_b2c_signal_sla"];
+function secRules(sid,ex){return (FI&&Object.values(FI)||[]).filter(f=>f.section===sid&&!(ex&&ex.includes(f.id))&&shown(f)&&typeof navF==="function"&&navF(f)!==false&&isset(f)).map(f=>rule(f)).filter(Boolean)}
 const brand=()=>String(state.mk_brand_name||state.project_name||"").trim();
 function researchPrompt(){let R=rows(ACC),L=R.map(r=>"- "+firm(r)+(r.alan?" ("+r.alan+")":"")).join("\n")||"- (liste boş: ICP ölçütlerine uyan firmaları sen öner, en çok 20)";
  return ["ROL: B2B satış araştırmacısı. "+(brand()?brand()+" için ":"")+"hedef hesapları araştır.","",
  "İDEAL MÜŞTERİ PROFİLİ VE KURALLAR",...secRules("si_icp").map(x=>"- "+x),"",
- secRules("si_signals").length?"SATIN ALMA SİNYALLERİ\n"+secRules("si_signals").map(x=>"- "+x).join("\n")+"\n":"",
+ secRules("si_signals",B2C_SIG).length?"SATIN ALMA SİNYALLERİ\n"+secRules("si_signals",B2C_SIG).map(x=>"- "+x).join("\n")+"\n":"",
  "ARAŞTIRILACAK HESAPLAR",L,"",
  "ÇALIŞMA KURALLARI",
  "- Yalnız herkese açık ve ticari kaynakları kullan (firmanın sitesi, ticaret sicili, haberler, KAP, şirket veri tabanları). Her bilgi için kaynak adresi ve tarih yaz.",
@@ -87,7 +88,7 @@ function playbookMd(){let sel=on("si_playbook_parts")&&Array.isArray(state.si_pl
  PARTS.filter(p=>sel.includes(p)).forEach(p=>{
   if(p==="audiences"){blk("Hedef kitleler",[on("si_audiences")&&arr("si_audiences").length?"Satış hedef kitleleri: "+arr("si_audiences").map(v=>lab("si_audiences",v)).join(", ")+".":""]);
    arr("si_audiences").forEach(a=>{let s=AUD_SEC[a];if(s&&SI[s])blk(SI[s].name,secRules(s))})}
-  if(p==="segments")blk("İdeal müşteri profili ve segmentler",secRules("si_icp"));
+  if(p==="segments")blk("İdeal müşteri profili ve segmentler",[...secRules("si_icp"),...secRules("si_b2c_icp")]);
   if(p==="signals")blk("Satın alma sinyalleri",secRules("si_signals"));
   if(p==="tools_rules")blk("Araçlar, veri ve erişim kuralları",[...secRules("mk_prospect"),...secRules("si_enrich")]);
   if(p==="sequences")blk("Erişim dizileri",secRules("si_outreach").filter(x=>!/^(Ölçüm|Ölçülecek)/.test(x)));

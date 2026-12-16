@@ -25,9 +25,16 @@ add(("v26-sales.js",), 'AUD_SEC={b2c:"si_b2c",b2g:"si_b2g",channel:"si_channel",
 add(("v26-mcp-rec.js",), '["mk_amz_sell",["yes"],["amazon-selling-partner"]]', '["si_mp_active",["amazon"],["amazon-selling-partner"]]')
 add(("v26-todo.js",), '"mk_amz_sell|later":"6m"', '"si_mp_planned|amazon":"6m"')
 add(("v26-todo.js",), '"mk_etsy_sell|later":"6m"', '"si_mp_planned|etsy":"6m","si_mp_planned|ebay":"6m"')
-add(("sal_menu_kod.py",), "kararlar beş grupta: ' + GRPS + ')", "kararlar yedi grupta: ' + GRPS + ')")
-add((), "kararlar beş grupta: " + G5 + ")", "kararlar yedi grupta: " + G7 + ")")
-add(("sal_menu_kod.py",), 'GRPS = "' + G5 + '"', 'GRPS = "' + G7 + '"')
+G11 = ("Hedef Müşteri & Segmentler, Satış İstihbaratı, Kitleye Özel Satış Kanalları, Pazar Yerleri, İlan ve Hizmet Portalları, Freelancer Platformları, "
+       "Online Eğitim Platformları, Özel Ders ve Mentorluk, İşe Alım Platformları, Satış Operasyonu, Satış Destek & Firma Profilleri")
+# 2026-12-16 platform kapı soruları (platform_kapi_ekle.py): yedi → on bir grup. Sıra önemli: önce yedi → on bir, sonra beş → on bir
+# (eski HTML'de "beş" varsa ikinci girdi uygular, güncel HTML'de atlanır).
+add(("sal_menu_kod.py",), "kararlar beş grupta: ' + GRPS + ')", "kararlar on bir grupta: ' + GRPS + ')")
+add(("sal_menu_kod.py",), "kararlar yedi grupta: ' + GRPS + ')", "kararlar on bir grupta: ' + GRPS + ')")
+add((), "kararlar yedi grupta: " + G7 + ")", "kararlar on bir grupta: " + G11 + ")")
+add((), "kararlar beş grupta: " + G5 + ")", "kararlar on bir grupta: " + G11 + ")")
+add(("sal_menu_kod.py",), 'GRPS = "' + G5 + '"', 'GRPS = "' + G11 + '"')
+add(("sal_menu_kod.py",), 'GRPS = "' + G7 + '"', 'GRPS = "' + G11 + '"')
 add(("v26-area-dash.js", "sal_menu_kod.py"), "tüketici, kamu, bayi, pazar yeri ve bağışçı satışı;",
     "tüketici, kamu, bayi ve bağışçı satışı; pazar yeri mağazaları (Trendyol, Hepsiburada, Amazon …) ile ilan ve hizmet portalları;")
 

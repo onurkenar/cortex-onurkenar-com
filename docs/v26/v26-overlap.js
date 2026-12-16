@@ -28,6 +28,8 @@ const OV_REL=[
  ["design_system","css_system","Tasarım sistemi ve CSS yaklaşımı"],["design_system","component_library","Tasarım sistemi ve bileşen kütüphanesi"],
  ["commit_standard","commit_scopes","Commit mesaj biçimi"],
  ["consent_mode","gg_cm_mode","Onay Modu (Consent Mode)"],["mk_conversions","gg_ga4_events","Dönüşüm olayları ve GA4 olayları"],["gbp","gg_gbp_settings","Google İşletme Profili"],
+ ["si_b2c_criteria","mk_audience","Kitle notları ve persona açıklaması"],["si_b2c_criteria","mk_personas","Persona sayısı (segment adları persona adlarıyla aynı)"],["si_b2c_criteria","mk_income","Gelir / fiyat segmenti"],
+ ["si_committee","mk_b2b_roles","Karar verici rolleri"],["si_committee","mk_b2b_process","Satın alma süreci"],["si_b2c_scoring","si_b2c_signals","Tüketici satın alma sinyalleri ve ilgi puanı"],
  ["mk_listen_report","vp_aw_metrics","Marka anmaları ve ses payı"],["mk_listen_tools","si_signal_sources","Sosyal dinleme"],["mk_listen_tools","mk_st_links","Bağlantısız marka anmaları"],
  ["seo_bing","yz_microsoft","Bing (Webmaster kurulumu ve IndexNow SEO'da; AI Performance raporu, Bing Places ve Microsoft Merchant Center Yapay Zekâ'da)"],
  ["mk_listen_sources","mk_measure_scope","Basın yansımaları"],["mk_listen_sources","local_reviews","Müşteri yorumları"],["mk_listen_topics","mk_comp_data","Rakip bilgileri"],["mk_listen_alerts","mk_pr_spokes","Onaylı sözcüler"],

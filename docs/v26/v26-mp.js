@@ -12,22 +12,29 @@
    Kaynak docs/v26/v26-mp.{js,css} → docs/v26/mp_kod.py */
 (function(){
 if(window.MP_ON)return;window.MP_ON=1;
-const PAIRS=[["si_mp_active","si_mp_planned"],["si_cls_active","si_cls_planned"]];
+const PAIRS=[["si_mp_active","si_mp_planned"],["si_cls_active","si_cls_planned"],["si_fl_active","si_fl_planned"],["si_flh_active","si_flh_planned"],
+ ["si_edu_active","si_edu_planned"],["si_tut_active","si_tut_planned"],["si_job_active","si_job_planned"]];
 const arr=id=>Array.isArray(state[id])?state[id]:[];
 const on=id=>!!(FI[id]&&shown(FI[id]));
 /* --- 1) aktif / planlanan çakışması --- */
 const _setv=setv;setv=function(id,v,multi){let r=_setv.apply(this,arguments);try{let p=PAIRS.find(x=>x.includes(id));if(p&&multi&&arr(id).includes(v)){let o=p[0]===id?p[1]:p[0];if(arr(o).includes(v)){state[o]=arr(o).filter(x=>x!==v);if(!state[o].length)delete state[o];save();renderFields();renderProgress();renderRules()}}}catch(e){console.error("Pazar yeri seçimi",e)}return r};
 /* --- 2) adres kutuları --- */
-function boxOk(f,a){let w=a.showWhen;if(!w)return true;if(!on(w.field)||!arr(w.field).includes(w.value))return false;
+function boxOk(f,a){let w=a.showWhen;if(!w)return true;if(Array.isArray(w))return w.some(x=>boxOk(f,Object.assign({},a,{showWhen:x})));if(!on(w.field)||!arr(w.field).includes(w.value))return false;
  if(w.value==="amazon"&&on("mk_amz_stores")&&arr("mk_amz_stores").length){let st=arr("mk_amz_stores");if(a.k==="amazon_tr")return st.includes("tr");if(a.k==="amazon_global")return st.some(x=>x!=="tr")}return true}
 const gated=f=>!!(f&&f.accounts&&f.accounts.some(a=>a.showWhen));
-const otherOk=f=>!f.otherWhen||f.otherWhen.some(id=>on(id)&&arr(id).length);
+const otherOk=f=>!f.otherWhen||f.otherWhen.some(id=>on(id)&&(arr(id).length||state[id]==="yes"));
+/* Adres kutusunu açan aktif listeler (kutulardaki showWhen alanları); bağlantı ilk GÖRÜNÜR listeye gider (çıkmaz bağlantı olmaz). */
+const actF=f=>{let L=[];(f.accounts||[]).forEach(a=>[].concat(a.showWhen||[]).forEach(w=>{if(w&&w.field&&!L.includes(w.field))L.push(w.field)}));return L};
+const tgt=f=>{let L=actF(f).map(id=>FI[id]).filter(Boolean);return L.find(x=>shown(x))||L[0]};
+F.forEach(f=>{if(!gated(f)||!f.jump||Object.getOwnPropertyDescriptor(f,"jump").get)return;let base=f.jump;
+ Object.defineProperty(f,"jump",{configurable:true,enumerable:true,set(v){base=v},get(){let t=tgt(f);if(!t||!base||t.id===base.field||shown(FI[base.field]||{}))return base;
+  return {field:t.id,text:((SI[t.section]||{}).name||"")+"'da aktif platformları seçin"}}})});
 const _accRows=accRows;accRows=function(f){if(!gated(f))return _accRows.apply(this,arguments);return [f.accounts.filter(a=>boxOk(f,a))]};
 const _accList=accList;accList=function(f){if(!gated(f))return _accList.apply(this,arguments);let v=accVal(f);
  return f.accounts.filter(a=>boxOk(f,a)&&String(v[a.k]||"").trim()).map(a=>[a.label,String(v[a.k]).trim()]).concat(otherOk(f)?mkCols(v.diger).filter(x=>x[0]).map(x=>x[1]?[x[0],x[1]]:["Diğer",x[0]]):[])};
 const _accInput=accInput;accInput=function(f){if(!gated(f))return _accInput.apply(this,arguments);let v=accVal(f),hid=f.accounts.filter(a=>!boxOk(f,a)&&String(v[a.k]||"").trim()),
- vis=f.accounts.filter(a=>boxOk(f,a)),g=f.otherWhen&&FI[f.otherWhen[0]],ok=otherOk(f),x=ok?f:Object.assign({},f,{noOther:true});
- let note=(!vis.length?`<p class="accNote">Adres kutuları yalnız <button type="button" class="linkBtn" style="margin:0" data-v26="view" onclick="goToField('${g?g.section:""}','${g?g.id:""}')">Pazaryeri Mağazalarım</button>'da aktif seçilen platformlar için açılır.</p>`:"")+
+ vis=f.accounts.filter(a=>boxOk(f,a)),g=tgt(f),gs=g&&SI[g.section]||{},ok=otherOk(f),x=ok?f:Object.assign({},f,{noOther:true});
+ let note=(!vis.length?`<p class="accNote">Adres kutuları yalnız <button type="button" class="linkBtn" style="margin:0" data-v26="view" onclick="goToField('${g?g.section:""}','${g?g.id:""}')">${E(gs.name||"Satış")}</button>'da aktif seçilen platformlar için açılır.</p>`:"")+
   (hid.length?`<p class="accNote">${hid.length} adres gizli (${E(hid.map(a=>a.label).join(", "))}): platform aktif listesinde değil. Adresler silinmedi; platform yeniden aktif seçilince görünür.</p>`:"");
  let h=_accInput.call(this,x);return note?h.replace('<div class="accField">','<div class="accField">'+note):h};
 /* --- 3) boş platform bölümleri menüden düşer --- */
@@ -73,7 +80,7 @@ if(typeof ocSync==="function"){const _os=ocSync;ocSync=function(){let r=_os.appl
  if(x.length)W.push({id:a,k:"Uyumsuzluk",t:"Satış",m:"Hem aktif hem planlanan seçilmiş: "+x.map(v=>((FI[a].options||[]).find(o=>o.value===v)||{}).label||v).join(", ")+". Mağazası açıksa yalnız aktif listesinde bırakın."})});return W});
 /* --- 6) İlgili kararlar kartı --- */
 const REL=[
- {k:"stores",t:"Ortak Bilgiler › Dijital Hesaplar",why:"Pazar yeri ve ilan portalı mağaza adresleri; yalnız Pazaryeri Mağazalarım'da aktif seçilen platformların kutuları açılır. Sitedeki mağaza bağlantıları buradan alınır.",ids:()=>["oc_marketplaces","oc_classifieds"]},
+ {k:"stores",t:"Ortak Bilgiler › Dijital Hesaplar",why:"Pazar yeri ve ilan portalı mağaza adresleri; alan, kapı sorusu Evet ise görünür ve yalnız Pazaryeri Mağazalarım'da / İlan ve Hizmet Portallarım'da aktif seçilen platformların kutuları açılır. Sitedeki mağaza bağlantıları buradan alınır.",ids:()=>["oc_marketplaces","oc_classifieds"]},
  {k:"ads",t:"Pazarlama › Reklam Kanalları",why:"Pazar yeri reklamları (Trendyol, HepsiAd, N11, Amazon Ads, Etsy Ads …) Reklam Kanalları'nda seçilince platform bölümlerindeki reklam kararları açılır; aktif pazar yerlerinden öneri gelir.",ids:()=>["mk_ads_channels"]},
  {k:"plan",t:"Yıllık İçerik & Reklam Planı › Pazar yeri reklam planı",why:"Pazar yeri reklamlarının yıllık plana nasıl gireceği (çok satanlar, reklam maliyeti oranı, kampanya günleri, stok, komisyon); aktif pazar yerlerinden öneri gelir.",ids:()=>["vp_channels","vp_mp_plan"]},
  {k:"own",t:"Kararlar › Kendi pazar yeriniz ve ETBİS",why:"Kendi sitenizi pazar yeri olarak kuruyorsanız satıcı kuralları İş Modülleri › Pazar Yeri Modülü'nde; pazar yerlerinde satış ETBİS bildirimlerini de etkiler.",ids:()=>["mp_model","etbis_policy"]},
@@ -85,7 +92,7 @@ function row(f){let s=SI[f.section]||{},n=num(f.id),v="";try{v=shown(f)?ocVal(f)
 function group(g){let L=g.ids().map(id=>FI[id]).filter(Boolean);if(!L.length)return "";return `<div class="srGrp"><h4>${esc(g.t)}</h4><p class="srWhy">${esc(g.why)}</p><dl class="ocList">${L.map(row).join("")}</dl></div>`}
 function card(dash){let G=REL.map(group).filter(Boolean);if(!G.length)return "";
  return `<section class="gCard ocRef seoRel mpRel${dash?" seoRelDash":""}"><h3>İlgili kararlar</h3><p>Pazar yeri ve ilan portallarını ilgilendiren ama kendi menüsünde verilen kararlar. Burada yalnız gösterilir; değiştirmek için “Karara git” bağlantısını kullanın.</p>${G.join("")}</section>`}
-const relSec=s=>s&&(s.id==="si_sellers"||(s.nav==="sales"&&(s.navGroup==="Pazar Yerleri"||s.navGroup==="İlan ve Hizmet Portalları")));
+const relSec=s=>s&&(s.id==="si_sellers"||s.id==="si_portals"||(s.nav==="sales"&&(s.navGroup==="Pazar Yerleri"||s.navGroup==="İlan ve Hizmet Portalları")));
 window.mpRelCard=s=>relSec(s)?card(false):"";
 if(typeof ocRefBox==="function"){const _orb=ocRefBox;ocRefBox=function(s){let h=_orb.apply(this,arguments);try{h+=window.mpRelCard(s)}catch(e){}return h}}
 function put(){let ad=document.getElementById("areaDash"),st=typeof adState==="function"?adState():null;if(!ad||ad.hidden||!st||!st.on||st.area!=="sales")return;
@@ -96,7 +103,7 @@ function attach(){let el=document.getElementById("areaDash");if(el&&!el.dataset.
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attach);else setTimeout(attach,0);
 /* "N önceki kararınız gizlendi" notu (hiddenNote → under) yalnız showIf'e bakıyordu; pazar yeri / portal giriş kararlarına
    showIfAny ile bağlı kararlar da sayılsın (yalnız bu dört giriş kararı için; diğer alanların davranışı aynı). */
-const GATE_IDS=["si_mp_active","si_mp_planned","si_cls_active","si_cls_planned"];
+const GATE_IDS=[].concat(...PAIRS,["si_fl_sell","si_fl_hire"]);
 if(typeof under==="function"){const _under=under;under=function(f,id){if(_under(f,id))return true;
  return !!f&&GATE_IDS.includes(id)&&Array.isArray(f.showIfAny)&&f.showIfAny.some(g=>(Array.isArray(g)?g:[g]).some(c=>c&&c.field===id))}}
 /* Öneri ve karşı liste (2026-12-16, kullanıcı bildirimi): aktif listede seçili pazar yeri / portal planlanan listesinde önerilmez
@@ -110,15 +117,36 @@ if(typeof recAdd==="function"){const _ra=recAdd;recAdd=function(id,vals){let p=P
 /* İlan ve hizmet portalı kuralı (2026-12-16, kullanıcı kararı; veri docs/v26/cls_gorunur_ekle.py): si_cls_active / si_cls_planned
    proje türü, sektör ya da modül işaret ediyorsa görünür (showIfAny). §34: kayıtlı seçimi olan projede kural sağlanmasa da görünür
    kalır ve not çıkar; seçim kaldırılınca gizlenir. Kararlar gizliyken Pazaryeri Mağazalarım'da bilgi satırı. */
-const CLS_G=["si_cls_active","si_cls_planned"];
-const clsSel_=()=>CLS_G.some(id=>arr(id).length>0);
+/* 2026-12-16 Faz 1 (platform kapı soruları, docs/v26/platform_kapi_ekle.py): kural artık kapı sorusu si_cls_use'da; kapıda
+   kayıtlı "Evet" varsa kural sağlanmasa da kapı görünür kalır ve not çıkar. Veri katmanı yoksa eski davranış (listeler). */
+const CLS_G=FI.si_cls_use?["si_cls_use"]:["si_cls_active","si_cls_planned"];
+const clsSel_=()=>CLS_G.some(id=>arr(id).length>0||state[id]==="yes");
 const cOk=c=>{let v=state[c.field];return (Array.isArray(v)?v.some(x=>c.in.includes(x)):c.in.includes(v))&&shown(FI[c.field])};
-const clsRule=()=>{let f=FI.si_cls_active;return !f||!Array.isArray(f.showIfAny)||f.showIfAny.some(g=>(Array.isArray(g)?g:[g]).every(cOk))};
+const clsRule=()=>{let f=FI[CLS_G[0]];return !f||!Array.isArray(f.showIfAny)||f.showIfAny.some(g=>(Array.isArray(g)?g:[g]).every(cOk))};
 {const _sh=shown;shown=function(f){let r=_sh.apply(this,arguments);if(!r&&f&&CLS_G.includes(f.id)&&Array.isArray(f.showIfAny)&&clsSel_())return _sh.call(this,Object.assign({},f,{showIfAny:null}));return r}}
 if(typeof hiddenNote==="function"){const _hn=hiddenNote;hiddenNote=function(f){let h=_hn.apply(this,arguments);try{if(f&&CLS_G.includes(f.id)&&clsSel_()&&!clsRule())
  h=`<div class="warnNote" role="note">Proje türü / sektör ilan ve hizmet portalı kullanımına işaret etmiyor; kullanmıyorsanız seçimi kaldırın.</div>`+h}catch(e){}return h}}
 const CLS_INFO=()=>`<div class="recNote mpClsInfo" role="note"><span>İlan ve hizmet portalları proje türünüze ya da sektörünüze göre açılır.</span> <button type="button" class="btn" data-v26="view" onclick='goToField("project_brief","project_type")'>Proje Türü</button> <button type="button" class="btn" data-v26="view" onclick='goToField("project_brief","sector")'>Sektör</button></div>`;
-{const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);try{if(active==="si_sellers"&&!activeFieldId&&FI.si_cls_active&&!shown(FI.si_cls_active)&&typeof fieldBox!=="undefined"&&fieldBox&&!fieldBox.querySelector(".mpClsInfo")){
+{const _rf=renderFields;renderFields=function(){let r=_rf.apply(this,arguments);try{if(active==="si_sellers"&&!activeFieldId&&FI[CLS_G[0]]&&!shown(FI[CLS_G[0]])&&typeof fieldBox!=="undefined"&&fieldBox&&!fieldBox.querySelector(".mpClsInfo")){
  let L=fieldBox.querySelector(".v26Lock,.lockNote");if(L)L.insertAdjacentHTML("afterend",CLS_INFO());else fieldBox.insertAdjacentHTML("afterbegin",CLS_INFO())}}catch(e){console.error("Portal bilgi satırı",e)}return r}}
-window.MP={boxOk,mig,clsMig,clsSel,card,clsRule};
+/* Platform kapı soruları — kayıtların taşınması (2026-12-16, Faz 1; bir kez, state.platGateMig). Kapısı boş türde liste ya da
+   Ortak Bilgiler adresi doluysa kapı "yes" yapılır; dolu adres kutusunun platformu iki listede de yoksa aktif listeye eklenir.
+   oc_freelance'ta amaç bilinmez: yalnız hizmet satışı (si_fl_sell) "yes" yapılır ve serbest çalışan bulma sorusunda not çıkar.
+   Hiçbir değer silinmez; boş projeye dokunulmaz (işaret yalnız veri varken konur). Taşıma kullanıcı seçimi sayılmaz: sorumlu ajan
+   projeye eklenmez (faAuto yok), prompt yalnız kapı ve liste kurallarıyla değişir. */
+const GMIG=[{g:"si_mp_use",L:["si_mp_active","si_mp_planned"],oc:"oc_marketplaces",box:BOX},{g:"si_cls_use",L:["si_cls_active","si_cls_planned"],oc:"oc_classifieds"},
+ {g:"si_fl_sell",L:["si_fl_active","si_fl_planned"],oc:"oc_freelance",fl:1},{g:"si_fl_hire",L:["si_flh_active","si_flh_planned"]},
+ {g:"si_edu_use",L:["si_edu_active","si_edu_planned"],oc:"oc_eduplatforms"},{g:"si_tut_use",L:["si_tut_active","si_tut_planned"],oc:"oc_tutoring"},
+ {g:"si_job_use",L:["si_job_active","si_job_planned"],oc:"oc_jobboards"}];
+function gateMig(){if(state.platGateMig||!FI.si_mp_use)return 0;let any=0,fl=0,ch=[],acc=x=>{let v=state[x];return v&&typeof v==="object"?v:typeof v==="string"&&v.trim()?{diger:v}:{}};
+ GMIG.forEach(m=>{if(!FI[m.g])return;let o=m.oc?acc(m.oc):{},bx=Object.keys(o).filter(k=>k!=="diger"&&String(o[k]||"").trim()),
+  other=String(o.diger||"").trim(),lst=m.L.some(id=>arr(id).length);if(!bx.length&&!other&&!lst)return;any=1;
+  if(state[m.g]===undefined){state[m.g]="yes";ch.push(m.g);if(m.fl&&(bx.length||other))fl=1}
+  bx.forEach(k=>{let v=(m.box&&m.box[k])||k;if(!m.L.some(id=>arr(id).includes(v))&&((FI[m.L[0]]||{}).options||[]).some(op=>op.value===v)){add(m.L[0],v);if(!ch.includes(m.L[0]))ch.push(m.L[0])}})});
+ if(!any)return 0;let d=new Date().toISOString().slice(0,10);state.platGateMig=fl?{d,fl:1}:d;return ch}
+if(typeof ocSync==="function"){const _os2=ocSync;ocSync=function(){let r=_os2.apply(this,arguments);try{gateMig()}catch(e){console.error("Platform kapı taşıması",e)}return r}}
+const flNote=()=>{let m=state.platGateMig;return !!(m&&typeof m==="object"&&m.fl&&state.si_fl_hire===undefined)};
+if(typeof hiddenNote==="function"){const _hn2=hiddenNote;hiddenNote=function(f){let h=_hn2.apply(this,arguments);try{if(f&&(f.id==="si_fl_hire"||f.id==="si_fl_sell")&&flNote())
+ h=`<div class="recNote mpFlNote" role="note"><span>Ortak Bilgiler'deki freelancer profilleriniz hizmet satışı amacıyla taşındı (Freelancer Platformlarım). Freelancer platformlarından serbest çalışan da buluyorsanız İşe Alım Platformlarım'daki “Freelancer Platformlarından Serbest Çalışan Bulma” sorusunda Evet seçin.</span>${f.id==="si_fl_sell"?` <button type="button" class="btn" data-v26="view" onclick='goToField("si_hiring","si_fl_hire")'>Soruya git</button>`:""}</div>`+h}catch(e){}return h}}
+window.MP={boxOk,mig,clsMig,clsSel,card,clsRule,gateMig,tgt};
 })();
