@@ -414,7 +414,12 @@ Plan: [PAZARLAMA-PLANI.md](PAZARLAMA-PLANI.md) (kullanıcı kararları: A + B ·
 - [x] Faz 3: freelancer platform bölümleri (10 platform, 20 karar: satış kararları si_fl_active / planned, işe alım kararları si_flh_active / planned listelerine bağlı; 76 olgu doğrulandı; 2026-12-16).
 - [x] Faz 4: özel ders (2) ve iş ilanı (7) platform bölümleri (9 bölüm, 25 karar; 62 olgu doğrulandı, Yenibiris tamamen "hesaptan kontrol edilir"; Faz 2–3'teki Türkçe ek hataları düzeltildi; 2026-12-16).
 - [x] B2C Tüketici Hedef Profili + kitle görünürlüğü ve sinyal ayrımı (2026-12-16): yeni bölüm si_b2c_icp (5 karar) ve 2 B2C sinyal kararı, yalnız B2C'de B2B kararları / seçenekleri gizli (kayıt korunur), İYS notu — ayrıntı claude-notlar/menu-09-12.md.
+- [x] Kurumsal Ekosistem Kaynakları (`si_eco_sources`, 7 seçenek) + sicil / kuruluş takibi (`si_signals` new_company / registry_change, `si_signal_sources` chamber_lists, 5 `si_reg_*` kararı) (2026-12-16): yalnız B2B / B2G / kanal kitlesinde, fuar ve gazete kaynakları kartla ayrıştırıldı, 31 olgu doğrulandı (21 doğru, 10 teyit edilir) — `docs/v26/eko_ekle.py` + `eko_kod.py`.
 - [ ] Platform bölümlerinin veri `group` alanı "Satış Kanalları" (Pazarlama kural / prompt grubunun adı) olarak kaldı; prompttaki başlık "Pazar Yerleri" olsun istenirse ayrı karar.
+
+### Rapor & Sunum Modülü (tasarım, 2026-12-16)
+- [x] Modül tasarım taslağı ve 14 belgenin tam içerik haritası (1527 / 1527 karar bağlı) — [docs/rapor-sunum/README.md](rapor-sunum/README.md), [ICERIK-HARITASI.md](rapor-sunum/ICERIK-HARITASI.md); demo veriyle 30 slaytlık örnek deste (artifact).
+- [ ] Kullanıcı kararları (README "Kullanıcı kararı bekleyenler" 1–14) → Faz 1 veri modeli → kodlama.
 
 ## Kullanıcı kararı bekleyenler
 
