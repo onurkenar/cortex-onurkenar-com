@@ -117,6 +117,10 @@ def slug(t):
     return re.sub(r"[^a-z0-9]+", "_", t).strip("_")[:48]
 
 
+# Bölüm adı değişen slaytlar: kayıtlı seçim korunsun diye değer eski addan kalır, eski ad örnekte durur (seçenek araması bulur).
+# 2026-12-17: Kararlar › public "Herkese Açık Site" → "Site İçerik Standartları" (docs/v26/kararlar_menu_ekle.py).
+ESKI_AD = {"Site İçerik Standartları": ("herkese_acik_site", "Herkese Açık Site")}
+
 SECTIONS, FIELDS = [], {}
 
 
@@ -490,7 +494,11 @@ for grp, ids in (("Sunumlar", SUNUM), ("Raporlar & Planlar", RAPOR)):
             if s.get("veri"):
                 ex += " · Veri: " + ", ".join(s["veri"][:3])
             amac = s["amac"] or ("Teşekkür, iletişim bilgileri ve sonraki adım." if s["baslik"].startswith("Kapanış") else s["baslik"] + " bölümü.")
-            parts_opts.append(O(slug(s["baslik"]), s["baslik"], amac,
+            val = slug(s["baslik"])
+            if s["baslik"] in ESKI_AD:
+                val, eski = ESKI_AD[s["baslik"]]
+                ex += f" (eski adı: {eski})"
+            parts_opts.append(O(val, s["baslik"], amac,
                                 (s["tekrar"] + ". " if s.get("tekrar") else "") + (f"{nk} karara dayanır." if nk else "Kararlardan değil, dönem verisinden ya da serbest metinden hazırlanır."),
                                 ex))
         if len({o["value"] for o in parts_opts}) != len(parts_opts):

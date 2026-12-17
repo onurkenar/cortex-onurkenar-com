@@ -539,7 +539,7 @@ def md():
       "Kaynak: `web-proje-gelistirme.html` DATA. Tasarım ve açık kararlar: [README.md](README.md).")
     A("")
     tot_sl = sum(sum(s.get("tahmini_slayt", 0) for s in d["slaytlar"] if "kisim" not in s) for d in DOCS)
-    A(f"Cortex: **{len(SEC_ORDER)} bölüm, {len(all_f)} karar.** Haritada {len(DOCS)} belge, "
+    A(f"Cortex: **{len(SEC_ORDER) - len(MODUL)} bölüm, {len(all_f)} karar.** Haritada {len(DOCS)} belge, "
       f"{sum(1 for d in DOCS for s in d['slaytlar'] if 'kisim' not in s)} slayt tanımı (tekrarlananlar hariç tahmini **{tot_sl}** slayt).")
     A("")
     A(f"**Kapsama:** {len(all_f) - len(acik)} / {len(all_f)} karar en az bir slayta bağlı"
@@ -613,7 +613,7 @@ def md():
     A("")
     A("| Bölüm | Karar | Kararları listeleyen belgeler | Atıf yapan belgeler |")
     A("|---|---|---|---|")
-    for sid in SEC_ORDER:
+    for sid in [x for x in SEC_ORDER if x not in MODUL]:  # Rapor menüsünün kendi bölümleri kapsam tablosuna girmez
         A(f"| {SEC[sid]['name']} (`{sid}`) | {len(FLD[sid])} | {', '.join(sorted(seccover[sid])) or '—'} | {', '.join(sorted(seccover_ref[sid] - seccover[sid])) or '—'} |")
     A("")
     if acik:
@@ -626,7 +626,7 @@ def md():
 
 
 open(os.path.join(CIKTI, "ICERIK-HARITASI.md"), "w", encoding="utf-8").write(md())
-out = {"uretildi": "2026-12-16", "bolum": len(SEC_ORDER), "karar": len(all_f), "acik": [f["id"] for f in acik],
+out = {"uretildi": "2026-12-16", "bolum": len(SEC_ORDER) - len(MODUL), "karar": len(all_f), "acik": [f["id"] for f in acik],
        "kimlik_paketi": [{"grup": g, "kararlar": ids} for g, ids in KIMLIK], "kimlik_duzeyi": KIMLIK_DUZEY,
        "renk_rolleri": RENK_ROLLERI, "prompt_kimlik": PROMPT_KIMLIK,
        "belgeler": [{k: v for k, v in d.items()} for d in DOCS]}

@@ -115,9 +115,9 @@ Kurallar: metin / zemin kontrastı en az 4,5:1 (büyük başlıkta 3:1); tutmaya
 - Amaç: Verilen kararlar, seçimin nedeni (Cortex’teki “ne zaman doğru seçim”) ve uygulamada nasıl görüneceği (“örnek”).
 - Kararlar — **Tema, Hareket & Tasarım** (`design_approach`, 9): Renk / Yüzey Teması, Koyu Mod Zamanı, Responsive Tasarım Stratejisi, Hareket & Etkileşim Teknikleri, İleri Görsel / 3D Teknolojileri, Dönüşüm Odaklı Tasarım, F / Z Okuma Deseni, Erişilebilir / Kapsayıcı Tasarım, Sürdürülebilir Web Tasarımı
 
-**1.10 Herkese Açık Site**
+**1.10 Site İçerik Standartları**
 - Amaç: Verilen kararlar, seçimin nedeni (Cortex’teki “ne zaman doğru seçim”) ve uygulamada nasıl görüneceği (“örnek”).
-- Kararlar — **Herkese Açık Site** (`public`, 8): Marka Değerlerinin Kaynağı, Marka Yönetimi Denetimleri, Marka Yönetiminin Paneldeki Yeri, Kurumların Özelleştirebileceği Marka Öğeleri, FAQ Standardı, Hizmet Sayfalarında Sosyal Kanıt, Pop-up ve Duyuru Şeridi Politikası, Pop-up ve Şerit Kuralları
+- Kararlar — **Site İçerik Standartları** (`public`, 8): Marka Değerlerinin Kaynağı, Marka Yönetimi Denetimleri, Marka Yönetiminin Paneldeki Yeri, Kurumların Özelleştirebileceği Marka Öğeleri, FAQ Standardı, Hizmet Sayfalarında Sosyal Kanıt, Pop-up ve Duyuru Şeridi Politikası, Pop-up ve Şerit Kuralları
 
 **1.11 Erişilebilirlik**
 - Amaç: Verilen kararlar, seçimin nedeni (Cortex’teki “ne zaman doğru seçim”) ve uygulamada nasıl görüneceği (“örnek”).
@@ -1500,7 +1500,7 @@ Kurallar: metin / zemin kontrastı en az 4,5:1 (büyük başlıkta 3:1); tutmaya
 | Sayfa Tasarım Stili (`design_style`) | 10 | web | — |
 | Tasarım Parametreleri (`design_params`) | 10 | web | — |
 | Tema, Hareket & Tasarım (`design_approach`) | 9 | web | — |
-| Herkese Açık Site (`public`) | 8 | web | — |
+| Site İçerik Standartları (`public`) | 8 | web | — |
 | Erişilebilirlik (`accessibility`) | 6 | web | — |
 | CMS Yönetim Paneli (`cms`) | 10 | web | — |
 | Medya (`media`) | 1 | web | — |
