@@ -99,7 +99,7 @@ const nav=f=>{try{return typeof navF!=="function"||navF(f)!==false}catch(e){retu
 const SN=s=>{let n=snum(s.id);return (n?n+" ":"")+s.name};
 const secFields=s=>F.filter(f=>f.section===s.id&&nav(f));
 function grpOf(s){let a="";try{a=AREA(s)}catch(e){}let n=snum(s.id),parts=n.split(".").filter(Boolean),M=(window.MT_NUM||{})[a],AL=a==="project"?"Kararlar":((typeof AREA_LB!=="undefined"&&AREA_LB[a])||a);
- let secs=DATA.sections.filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}});
+ let secs=/* 2026-12-17: menü sırası */(typeof NAVS==="function"?NAVS():DATA.sections).filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}});
  if(parts.length>=3){let g=secs.filter(x=>GRP(x)===GRP(s));return {kind:"grup",num:parts.slice(0,2).join(".")+".",name:GRP(s)||AL,area:(M?M+". ":"")+AL,secs:g}}
  return {kind:"menü",num:M?M+".":"",name:AL,area:"",secs}}
 function condTxt(f){let c=(f.showIf||[]).map(x=>{let g=FI[x.field];if(!g)return "";let vs=(x.in||[]).map(v=>g.type==="boolean"?(v===true?"Evet":v===false?"Hayır":String(v)):(()=>{let o=optsOf(g).find(o=>o.value===v);return o?clean(o.label):String(v)})());return `${T(x.field)} = ${vs.join(" / ")}`}).filter(Boolean);
@@ -175,7 +175,7 @@ function secPrompt(sid,open){return promptOf("sec",sid,!!open)}
 function grpPrompt(sid,open,k){return promptOf("grp",sid,!!open,k)}
 function info(sid){let s=SI[sid];if(!s)return null;let g=grpOf(s),c=(x,o)=>cntOf(x,o);return {sec:SN(s),secN:c([s]),secOpen:c([s],true),grp:(g.num+" "+g.name).trim(),grpKind:g.kind,grpSecs:g.secs.length,grpN:c(g.secs),grpOpen:c(g.secs,true)}}
 function areaLab(a){return a==="project"?"Kararlar":((typeof AREA_LB!=="undefined"&&AREA_LB[a])||a)}
-function areaSecs(a){return DATA.sections.filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}})}
+function areaSecs(a){return /* 2026-12-17: menü sırası */(typeof NAVS==="function"?NAVS():DATA.sections).filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}})}
 function areaInfo(a){let secs=areaSecs(a),M=(window.MT_NUM||{})[a],g=[];secs.forEach(s=>{if(!g.includes(GRP(s)))g.push(GRP(s))});
  return {area:a,name:(M?M+". ":"")+areaLab(a),secs:secs.length,groups:secs[0]&&grouped(secs[0])?g.length:1,n:cntOf(secs,false),open:cntOf(secs,true)}}
 function areaPrompt(a,open,k){return promptOf("area",a,!!open,k)}

@@ -34,7 +34,7 @@ function num(f){let n="";try{n=typeof window.fieldNum==="function"?window.fieldN
  if(n)return n;let s="";try{s=typeof window.secNum==="function"?window.secNum(f.section)||"":""}catch(e){}return String(s).replace(/\.$/,"")}
 function items(){let so=new Map(S.map((s,i)=>[s.id,i])),fo=new Map(F.map((f,i)=>[f.id,i]));
  return Object.keys(IT).filter(id=>FI[id]&&SI[FI[id].section]&&FI[id].section!==SID).map(id=>{let f=FI[id],s=SI[f.section],v=vis(f),d=false;try{d=v&&!!isset(f)}catch(e){}
-  let a=AREA(s);return {id,f,s,t:IT[id],v,d,st:!v?"closed":d?"done":"open",n:num(f),grp:areaLb(s)+(a==="project"||a==="marketing"?" › "+(s.group||""):""),mo:(window.MT_NUM&&MT_NUM[a])||99,so:so.get(s.id),fo:fo.get(id)}})
+  let a=AREA(s);return {id,f,s,t:IT[id],v,d,st:!v?"closed":d?"done":"open",n:num(f),grp:areaLb(s)+(a==="project"||a==="marketing"?" › "+((a==="project"&&typeof GRP==="function"?GRP(s):s.group)||""):""),mo:(window.MT_NUM&&MT_NUM[a])||99,so:so.get(s.id),fo:fo.get(id)}})
   .sort((x,y)=>x.mo-y.mo||x.so-y.so||x.fo-y.fo)}
 function html(){let A=items(),c={done:0,open:0,closed:0};A.forEach(x=>c[x.st]++);
  let L=A.filter(x=>(!ST.t||x.t===ST.t)&&(ST.closed||x.st!=="closed")),G=[];
