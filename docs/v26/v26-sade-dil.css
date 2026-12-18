@@ -1,0 +1,73 @@
+/* Sade dil (2026-12-17) — terim işaretleme, açılır tanım, «Basitçe» kutusu, Terimler Sözlüğü sayfası, «Teknik» rozeti.
+   Kaynak docs/v26/v26-sade-dil.css → docs/v26/sade_dil_ekle.py. Renkler v17-dark-mode değişkenlerinden; koyu tema karşılıkları aşağıda. */
+.sdT{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent);cursor:help;border-radius:3px}
+.sdT:hover,.sdT[aria-expanded="true"]{text-decoration-color:currentColor;background:color-mix(in srgb,#2563eb 9%,transparent)}
+.sdT:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+.sdTip{position:fixed;z-index:2147483000;max-width:340px;padding:12px 14px 10px;border-radius:12px;border:1px solid var(--border-2,#d5d9df);background:var(--surface,#fff);color:var(--text,#111);box-shadow:0 12px 32px rgba(15,23,42,.18);font-size:13.5px;line-height:1.5;text-align:left;font-weight:450;white-space:normal}
+.sdTip[hidden]{display:none}
+.sdTipH{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:4px}
+.sdTipH b{font-size:14.5px;font-weight:700}
+.sdTipH small{font-size:12px;color:var(--muted,#5a616b)}
+.sdTip p{margin:0 0 6px}
+.sdTipW span{font-weight:650}
+.sdTipGo{font:inherit;font-size:12.5px;font-weight:650;background:none;border:0;padding:2px 0;color:#2456c9;cursor:pointer}
+.sdTipGo:hover{text-decoration:underline}
+.sdBox{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,#2563eb 5%,var(--surface,#fff));border:1px solid color-mix(in srgb,#2563eb 18%,var(--border,#e3e6ea));font-size:14px;line-height:1.55}
+.sdBox p{margin:0 0 5px}.sdBox p:last-child{margin-bottom:0}
+.sdK{font-weight:700}
+.sdWho{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.sdWhoB{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e8eefc;color:#1f3f8f;white-space:nowrap}
+.sdWhoB.sdW-u{background:#e3f4e8;color:#1d6b35}
+.sdWhoB.sdW-b{background:#fff1c2;color:#6b4a00}
+.sdWhoB.sdW-t{background:#ece8fb;color:#4b2a9a}
+.sdWhoN{font-size:13px;color:var(--muted,#5a616b)}
+.sdBulkBtn{font:inherit;font-size:13px;font-weight:650;padding:0;background:none;border:0;color:#2456c9;cursor:pointer;text-decoration:underline}
+.sdTr{display:block;margin-top:1px;font-size:12px;font-weight:600;color:var(--muted,#5a616b)}
+.sdFlash{animation:sdFlash 1.6s ease-out}
+@keyframes sdFlash{0%{box-shadow:0 0 0 3px #2563eb}100%{box-shadow:0 0 0 3px transparent}}
+@media (prefers-reduced-motion:reduce){.sdFlash{animation:none;outline:2px solid #2563eb}}
+/* Bu nedir? paneli */
+.sdWiS{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#2563eb 5%,var(--surface,#fff))}
+.sdWiS p{margin:0 0 4px;display:flex;flex-direction:column;gap:2px}
+.sdWiS .sdWhoB{align-self:flex-start}
+.sdWiL{margin:0;display:grid;gap:8px}
+.sdWiL dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0}
+.sdWiL dt small{font-size:12px;color:var(--muted,#5a616b)}
+.sdWiL dd{margin:2px 0 0;font-size:13.5px;line-height:1.5}
+.sdWiT{font:inherit;font-weight:700;padding:0;background:none;border:0;color:#2456c9;cursor:pointer;text-align:left}
+.sdWiT:hover{text-decoration:underline}
+.wiSec h3 small{font-weight:600;color:var(--muted,#5a616b);font-size:.8em;margin-left:4px}
+/* Sol menü: Teknik rozeti */
+.sdTech{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.02em;text-transform:none;background:#ece8fb;color:#4b2a9a;vertical-align:1px}
+.ngHead .sdTech,.navGroupTitle .sdTech{flex:0 0 auto}
+/* Terimler Sözlüğü sayfası */
+#glossaryPage{display:none}
+#glossaryPage.active{display:block}
+.sdGAz{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 14px}
+.sdGAz a{display:inline-flex;min-width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--border,#e3e6ea);background:var(--surface,#fff);color:var(--text,#111);font-weight:650;font-size:13px;text-decoration:none}
+.sdGAz a:hover{background:var(--hover,#f3f4f6)}
+.sdGSec{margin:0 0 18px}
+.sdGSec h2{font-size:18px;margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border,#e3e6ea);scroll-margin-top:calc(var(--hdH,76px) + 10px)}
+.sdGSec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:10px}
+.sdGSec h2{grid-column:1/-1}
+.sdGItem{padding:12px 14px;border:1px solid var(--border,#e3e6ea);border-radius:12px;background:var(--surface,#fff);scroll-margin-top:calc(var(--hdH,76px) + 10px)}
+.sdGTop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sdGTop h3{margin:0;font-size:16px}
+.sdGCat{flex:0 0 auto;font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--hover,#f1f3f5);color:var(--muted,#5a616b)}
+.sdGAka{margin:2px 0 6px;font-size:12.5px;color:var(--muted,#5a616b)}
+.sdGD{margin:0 0 6px;font-size:14px;line-height:1.55}
+.sdGW,.sdGX{margin:0 0 4px;font-size:13.5px;line-height:1.5;color:var(--text,#111)}
+.sdGW span,.sdGX span{font-weight:700}
+.sdGX{color:var(--muted,#5a616b)}
+.sdGEmpty{padding:18px 0}
+#sideGlBtn.active{font-weight:700}
+[data-theme="dark"] .sdT:hover,[data-theme="dark"] .sdT[aria-expanded="true"]{background:color-mix(in srgb,#7aa2ff 16%,transparent)}
+[data-theme="dark"] .sdTip{box-shadow:0 12px 32px rgba(0,0,0,.55)}
+[data-theme="dark"] .sdTipGo,[data-theme="dark"] .sdBulkBtn,[data-theme="dark"] .sdWiT{color:#8fb0ff}
+[data-theme="dark"] .sdBox,[data-theme="dark"] .sdWiS{background:color-mix(in srgb,#7aa2ff 8%,var(--surface));border-color:color-mix(in srgb,#7aa2ff 22%,var(--border))}
+[data-theme="dark"] .sdWhoB{background:#22305a;color:#c9d6ff}
+[data-theme="dark"] .sdWhoB.sdW-u{background:#173a24;color:#b7e8c6}
+[data-theme="dark"] .sdWhoB.sdW-b{background:#3a2d12;color:#f3d58c}
+[data-theme="dark"] .sdWhoB.sdW-t,[data-theme="dark"] .sdTech{background:#2f2450;color:#d8ccff}
+[data-theme="dark"] .sdGCat{background:var(--active)}
+.sdGSecQ h2{font-size:15px;color:var(--muted,#5b6470)}
