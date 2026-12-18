@@ -7,6 +7,8 @@
       noktalı alt çizgiyle işaretlenir (her metin bloğunda terimin yalnız ilk geçtiği yer). Başlık, seçenek adı, düğme ve bağlantıya
       dokunulmaz. Eşleştirme tek, bir kez derlenen düzenli ifadeyle metin düğümlerinde yapılır (innerHTML'e metin eklenmez — XSS yok);
       işlenen blok data-sd ile işaretlenir, ikinci kez taranmaz. #fieldBox üzerinde MutationObserver (ana betik sarmalanmaz).
+      Çizim hızı (Faz 3, 2026-12-18): bir taramada belge sırasıyla ilk ~8 ms içinde işlenen bloklar hemen işaretlenir (sayfanın
+      üstü), kalanlar boşta (requestIdleCallback, yoksa setTimeout) ≤ 12 ms'lik dilimlerle işaretlenir.
    2) Açılır tanım (#sdTip): fareyle üzerine gelince, klavye odağıyla ve dokununca / tıklayınca açılır; tıklama seçeneği seçmez.
       Escape kapatır. "Sözlükte aç" sözlük sayfasına gider.
    3) Karar kutusunda açıklamanın altında «Basitçe», «Emin değilseniz», «Kim karar verir?» (.sdBox). Teknik ekibe bırakılabilen
@@ -74,9 +76,15 @@ function fieldDeco(fe){if(fe.dataset.sdf)return;fe.dataset.sdf="1";let f=FI[fe.d
  if((f.type==="select"||f.type==="multiselect")&&Array.isArray(f.options)&&f.options.some(o=>o.sdTr)){let O;try{O=typeof opts==="function"?opts(f):f.options}catch(e){O=f.options}
   let els=optEls(fe);if(els.length===O.length)els.forEach((el,i)=>{let tr=O[i]&&O[i].sdTr;if(!tr)return;let b=el.querySelector(":scope>b");if(b&&!el.querySelector(":scope>.sdTr")){let s=document.createElement("small");s.className="sdTr";s.lang="tr";s.textContent=tr;b.after(s)}})}}
 let BUSY=false;
+let DQ=[],DQT=0;const NOW=()=>performance.now();
+function dqRun(dl){let t0=NOW();try{while(DQ.length){let el=DQ.shift();if(el.isConnected&&!el.dataset.sd)deco(el);
+ if(dl&&typeof dl.timeRemaining==="function"?dl.timeRemaining()<3||NOW()-t0>12:NOW()-t0>12)break}}catch(e){console.error("sade-dil",e)}
+ DQT=0;if(DQ.length)dqSched()}
+function dqSched(){if(DQT)return;DQT=1;if(window.requestIdleCallback)requestIdleCallback(dqRun,{timeout:500});else setTimeout(()=>dqRun(null),30)}
 function scan(root){if(BUSY)return;BUSY=true;try{root=root||document.getElementById("fieldBox");if(!root)return;
  root.querySelectorAll(".field[data-field-id]:not([data-sdf])").forEach(fieldDeco);
- root.querySelectorAll(FB_SEL).forEach(el=>{if(!el.dataset.sd)deco(el)})}catch(e){console.error("sade-dil",e)}finally{BUSY=false}}
+ let t0=NOW(),late=false;root.querySelectorAll(FB_SEL).forEach(el=>{if(el.dataset.sd)return;if(!late&&NOW()-t0<8)deco(el);else{late=true;DQ.push(el)}});
+ if(DQ.length)dqSched()}catch(e){console.error("sade-dil",e)}finally{BUSY=false}}
 const FBX=document.getElementById("fieldBox");
 if(FBX&&typeof MutationObserver==="function"){new MutationObserver(()=>scan(FBX)).observe(FBX,{childList:true,subtree:true});scan(FBX)}
 
@@ -197,5 +205,5 @@ window.sdGloss=function(id,e){if(e){e.preventDefault();e.stopPropagation()}if(ty
 
 /* İlk karar çiziminde gecikme olmasın: ifade boşta önceden derlenir ve bir kez çalıştırılır */
 (window.requestIdleCallback||(f=>setTimeout(f,400)))(()=>{try{termsIn("Sunucu, DNS ve önbellek kullanılır.",[],"project")}catch(e){}},{timeout:2500});
-window.sdDebug={terms:()=>GL.length,rx:()=>build(),termsIn:(t,a)=>termsIn(t,[],a),fieldTerms:id=>FI[id]?fieldTerms(FI[id]):[],scan:()=>scan(),deco,show:el=>show(el,true),hide,tip:()=>TIP,box:id=>FI[id]?sdBoxHtml(FI[id]):""};
+window.sdDebug={terms:()=>GL.length,rx:()=>build(),termsIn:(t,a)=>termsIn(t,[],a),fieldTerms:id=>FI[id]?fieldTerms(FI[id]):[],scan:()=>scan(),deco,show:el=>show(el,true),hide,tip:()=>TIP,box:id=>FI[id]?sdBoxHtml(FI[id]):"",pending:()=>DQ.length,flush:()=>{while(DQ.length){let el=DQ.shift();if(el.isConnected&&!el.dataset.sd)deco(el)}}};
 })();

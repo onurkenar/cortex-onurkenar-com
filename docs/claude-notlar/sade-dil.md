@@ -56,9 +56,27 @@ numaralarında kayma yok.
   işaretleme görünür alana göre ya da `requestIdleCallback` ile parçalanmalı.
 - Headless'ta `--virtual-time-budget` `performance.now`'ı dondurur; süre ölçümü sanal zamansız yapılmalı.
 
-### Faz 3 — kalan zayıf metinler (2026-12-18 sayımı)
+### Faz 3 — teknik olmayan menüler (2026-12-18)
 
-Ölçüt: karar açıklaması < 90 ve senaryosu < 45 karakter; seçenek açıklaması < 40 karakter. Kalan: 86 karar, 780
-seçenek — Kararlar'ın diğer grupları 22 / 95, Ortak Bilgiler 0 / 22, Pazarlama 0 / 12, SEO Denetimi 2 / 21,
-Google 0 / 12, Meta 0 / 8, Yapay Zekâ 0 / 10, Kreatif Tasarım 7 / 100, Rakipler 0 / 1, Satış 14 / 112,
-LinkedIn 2 / 26, Yıllık İçerik & Reklam Planı 26 / 250, Rapor 13 / 111.
+Aynı katman ve kaynak (`sade-dil.json`); ölçüt: karar açıklaması < 90 ve senaryosu < 45 karakter ya da seçenek
+açıklaması < 40 karakter → hepsi yeniden yazıldı, kalan **0**. Giriş kutusu (s / u / w) Kararlar'ın teknik olmayan
+gruplarında (Başlangıç, Tasarım & Arayüz, İçerik & Yönetim, İş Modülleri, Ölçüm & Analitik — 242) ve Ortak
+Bilgiler'de (69) bütün kararlara; diğer menülerde yalnız metni yeniden yazılan kararlara (64). Toplam sade kutulu karar
+629 (Faz 2'nin 254'ü dahil).
+
+| Menü | Giriş kutusu | Yeniden yazılan karar | Seçenek açıklaması | sdTr |
+|---|---|---|---|---|
+| Kararlar (teknik olmayan) | 242 | 22 | 95 | 48 |
+| Ortak Bilgiler + Pazarlama, Google, Meta, Yapay Zekâ, Rakipler, SEO Denetimi, LinkedIn | 73 | 4 | 112 | 1 |
+| Yıllık İçerik & Reklam Planı | 26 | 26 | 250 | 0 |
+| Satış + Rapor | 27 | 27 | 223 | 0 |
+| Kreatif Tasarım | 7 | 7 | 100 | 6 |
+
+- Yöntem: hedef listesi test kopyasından betikle çıkarıldı, menü gruplarına göre parçalar halinde yazıldı, her parça
+  biçim / uzunluk / "(önerilen)" tutarlılığı denetiminden geçti; olgusal sayı ve yasa ifadeleri seçenek etiketlerinden ya
+  da özgün açıklamalardan geldi.
+- Çizim hızı: işaretleme bir taramada ilk ~8 ms'de (sayfanın üstü) hemen, kalanı boşta ≤ 12 ms dilimlerle
+  (`sdDebug.pending()` / `sdDebug.flush()` test kancaları). Ölçüm (ms, Faz 1–2 → Faz 3): teknik olmayan bölümlerde
+  tüm kararlar medyan 33 → 32–36, seçim 46 → 47–54; en ağır bölüm Tasarım Stili (200 seçenek) en kötü 175–196 →
+  150–170 — sade dil öncesi özgün sayfada da 140–148, kalan süre ana çizimin; teknik bölümler değişmedi.
+- Eşitlik testi saat sabitlenerek yapılmalı: SEO denetim promptu o anki saati (örnek klasör adı) yazar.
