@@ -97,7 +97,7 @@ const TYP={select:"tek seçim",multiselect:"çoklu seçim",boolean:"Evet / Hayı
 const snum=id=>{try{return typeof window.secNum==="function"?window.secNum(id)||"":""}catch(e){return ""}};
 const nav=f=>{try{return typeof navF!=="function"||navF(f)!==false}catch(e){return true}};
 const SN=s=>{let n=snum(s.id);return (n?n+" ":"")+s.name};
-const secFields=s=>F.filter(f=>f.section===s.id&&nav(f));
+const SFC=new Map();const secFields=s=>{let r=SFC.get(s.id);if(!r){r=F.filter(f=>f.section===s.id&&nav(f));SFC.set(s.id,r)}return r};
 function grpOf(s){let a="";try{a=AREA(s)}catch(e){}let n=snum(s.id),parts=n.split(".").filter(Boolean),M=(window.MT_NUM||{})[a],AL=a==="project"?"Kararlar":((typeof AREA_LB!=="undefined"&&AREA_LB[a])||a);
  let secs=/* 2026-12-17: menü sırası */(typeof NAVS==="function"?NAVS():DATA.sections).filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}});
  if(parts.length>=3){let g=secs.filter(x=>GRP(x)===GRP(s));return {kind:"grup",num:parts.slice(0,2).join(".")+".",name:GRP(s)||AL,area:(M?M+". ":"")+AL,secs:g}}
@@ -442,7 +442,7 @@ function deco(){let fb=document.getElementById("fieldBox");if(!fb)return;let sin
   if(p){let t=p.querySelector(".ftPrT"),txt=prompt(id);if(t&&t.textContent!==txt)t.textContent=txt}
   if(h){let m=AI[id],live=m&&JSON.stringify(state[id])===JSON.stringify(m.v),c=h.querySelector(":scope>.ftFromAi");if(live&&!c){let b=h.querySelector(":scope>.ftCopy");let x='<span class="ftFromAi" title="Bu karar '+E(m.t)+' tarihinde Claude yanıtından içe aktarıldı'+(m.why?'. Gerekçe: '+E(cut(m.why,200)):'')+'. İçe aktarma geçmişinden geri alınabilir.">Claude\'dan</span>';if(b)b.insertAdjacentHTML("afterend",x);else h.insertAdjacentHTML("beforeend",x)}else if(!live&&c)c.remove()}})}
 let R=0;const later=()=>{if(!R)R=requestAnimationFrame(()=>{R=0;try{deco()}catch(e){console.error(e)}})};window.ftSync=()=>deco();
-["renderProgress","renderRules","renderSideNav"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){if(n==="renderProgress")STV++;let r=o.apply(this,arguments);later();laterA();return r}});
+["renderProgress","renderRules","renderSideNav"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){if(n==="renderProgress"&&(typeof window.ftStateSig!=="function"||window.ftStateSig()))STV++;let r=o.apply(this,arguments);later();laterA();return r}});
 let RA=0;const laterA=()=>{if(!RA)RA=requestAnimationFrame(()=>{RA=0;try{areaDeco()}catch(e){console.error(e)}})};
 function attach(){let fb=document.getElementById("fieldBox");if(fb)new MutationObserver(later).observe(fb,{childList:true,subtree:true});later();
  let ad=document.getElementById("areaDash");if(ad)new MutationObserver(laterA).observe(ad,{childList:true});laterA()}

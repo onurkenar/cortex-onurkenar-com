@@ -83,3 +83,22 @@ Aynı istek. Üst şeritteki "Ajan seçilmemiş" menüsünün (`naToggle`, `#naM
   - **Ağ hatası (503):** şerit, "Tekrar dene" ve gösterge çıktı; tekrar denemeden sonra veri 10 ms'de geldi ve state aynı.
   - **Görsel:** açık / koyu tema, 1440 / 500 px ekran görüntüleri önce / sonra aynı (yalnız "Son güncelleme" saati farklı).
   - Sınama araçları `_yedek/perf-test/` altında (git dışı).
+- **Bölüm çizimi (2026-12-18, Tasarım Stili görevi):** `docs/v26/perf_tasarim_ekle.py` (+ `v26-perf-ds.js`, `--undo` var, `--no-src`) `<script id="v26-perf-ds">` bloğunu ekler ve üç kanca koyar. Kancalar kaynak dosyalara da yazılır (`v26-fieldtools.js`: 1–2, `v26-sade-dil.js`: 3); `karar_araclari_ekle.py` ya da `sade_dil_ekle.py` blokları kaynaktan yeniden eklerse kaybolmazlar. Bu iki betik `--undo` edilecekse önce bu betik `--undo` edilir.
+  - **Kanca 1:** toplu prompt kartının (`.ftBulk`) ve ana menü kutusunun boyut önbelleği (`STV`) her `renderProgress`'te artıyordu. Her menü geçişinde bölüm, üst başlık, "Kararlar" menüsünün tamamı ve her parça baştan üretiliyor, gösterilen tek şey uzunluk oluyordu (dolu projede ~80 ms). Artık `STV` yalnız `JSON.stringify(state)` (+ `WPC_PEND`) değişince artar (`ftStateSig`).
+  - **Kanca 2:** `secFields(bölüm)` bölüm başına bir kez hesaplanır (`F` ve `navF` çalışırken değişmez).
+  - **Kanca 3:** sade dil terim işaretlemesinin 8 ms'lik bütçesi 200 ms içinde gelen taramalarda paylaşılır (`sdBudget` / `sdBudgetUse`). Kuyruk tekrarsızdır (`sdQd`). Bir çizimde alan kutusuna başka blokların eklemeleri MutationObserver'ı 3–4 kez tetikleyip ~30–40 ms'yi aynı kareye sığdırıyordu; kalan öğeler eskisi gibi boşta işaretlenir.
+  - **Ölçüm** (gerçek zaman, CDP, 1440 px, 9 tekrar; ortanca / en kötü ms; "kare" = çağrıdan sonraki rAF + setTimeout'a kadar; önce → sonra). Sayfa Tasarım Stili, test-proje:
+
+    | Görünüm | Eşzamanlı | Kare |
+    |---|---|---|
+    | Rehber | 123/127 → 39/42 | 149/152 → 64/71 |
+    | Tüm kararlar | 57/61 → 57/59 | 278/289 → 167/190 |
+    | Tek karar | 44/66 → 44/56 | 75/104 → 74/108 |
+
+    Boş projede rehber 88/104 → 30/39 ms. Rehber hızlanması "Kararlar"daki bütün bölümlere yansır: Tasarım Parametreleri 102 → 39, Barındırma 102 → 39 ms.
+  - **Tüm kararlar karesinde kalan:** ~100 ms tarayıcının kendi işi (12.000 düğüm, 57.000 px; Layout 58, stil 21, ayrıştırma 13 ms), ~60 ms eşzamanlı çizim (sol menü ~24 ms). `content-visibility:auto` denendi ve reddedildi: kare 110/129 ms'ye iniyor ama seçimden sonra kaydırma konumu kayıyor (seçenek 128 px → 1.911 px). Ölçüm `--virtual-time-budget` olmadan; bu bayrak `performance.now`'ı dondurur.
+  - **Sınamalar:**
+    - Faz 1 aracıyla 10 state'te önce / sonra aynı.
+    - Gerçek zamanda 5 bölümün rehber, tüm, seçim sonrası ve tek karar görünümlerinde, boşta işaretleme bittikten sonra `fieldBox` aynı (blob adresleri hariç); 916 terim işareti, işaretlenmemiş öğe 0.
+    - Toplu kart ve ana menü kutusundaki boyutlar 3 state × 60 adımda baştan üretilen promptla aynı. Tek istisna mevcut koddan geliyor: rehberde "yalnız karar verilmemişler" açıkken seçim yapılınca kart yeniden çizilir ama boyutu bir sonraki çizime kadar eski kalır; değişiklikten önce de böyle.
+    - Yayın kopyası (tembel veri) önce / sonra aynı.

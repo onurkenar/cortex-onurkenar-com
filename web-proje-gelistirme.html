@@ -18705,7 +18705,7 @@ const TYP={select:"tek seçim",multiselect:"çoklu seçim",boolean:"Evet / Hayı
 const snum=id=>{try{return typeof window.secNum==="function"?window.secNum(id)||"":""}catch(e){return ""}};
 const nav=f=>{try{return typeof navF!=="function"||navF(f)!==false}catch(e){return true}};
 const SN=s=>{let n=snum(s.id);return (n?n+" ":"")+s.name};
-const secFields=s=>F.filter(f=>f.section===s.id&&nav(f));
+const SFC=new Map();const secFields=s=>{let r=SFC.get(s.id);if(!r){r=F.filter(f=>f.section===s.id&&nav(f));SFC.set(s.id,r)}return r};
 function grpOf(s){let a="";try{a=AREA(s)}catch(e){}let n=snum(s.id),parts=n.split(".").filter(Boolean),M=(window.MT_NUM||{})[a],AL=a==="project"?"Kararlar":((typeof AREA_LB!=="undefined"&&AREA_LB[a])||a);
  let secs=/* 2026-12-17: menü sırası */(typeof NAVS==="function"?NAVS():DATA.sections).filter(x=>{try{return AREA(x)===a&&snum(x.id)&&secFields(x).length}catch(e){return false}});
  if(parts.length>=3){let g=secs.filter(x=>GRP(x)===GRP(s));return {kind:"grup",num:parts.slice(0,2).join(".")+".",name:GRP(s)||AL,area:(M?M+". ":"")+AL,secs:g}}
@@ -19050,7 +19050,7 @@ function deco(){let fb=document.getElementById("fieldBox");if(!fb)return;let sin
   if(p){let t=p.querySelector(".ftPrT"),txt=prompt(id);if(t&&t.textContent!==txt)t.textContent=txt}
   if(h){let m=AI[id],live=m&&JSON.stringify(state[id])===JSON.stringify(m.v),c=h.querySelector(":scope>.ftFromAi");if(live&&!c){let b=h.querySelector(":scope>.ftCopy");let x='<span class="ftFromAi" title="Bu karar '+E(m.t)+' tarihinde Claude yanıtından içe aktarıldı'+(m.why?'. Gerekçe: '+E(cut(m.why,200)):'')+'. İçe aktarma geçmişinden geri alınabilir.">Claude\'dan</span>';if(b)b.insertAdjacentHTML("afterend",x);else h.insertAdjacentHTML("beforeend",x)}else if(!live&&c)c.remove()}})}
 let R=0;const later=()=>{if(!R)R=requestAnimationFrame(()=>{R=0;try{deco()}catch(e){console.error(e)}})};window.ftSync=()=>deco();
-["renderProgress","renderRules","renderSideNav"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){if(n==="renderProgress")STV++;let r=o.apply(this,arguments);later();laterA();return r}});
+["renderProgress","renderRules","renderSideNav"].forEach(n=>{let o=window[n];if(typeof o==="function")window[n]=function(){if(n==="renderProgress"&&(typeof window.ftStateSig!=="function"||window.ftStateSig()))STV++;let r=o.apply(this,arguments);later();laterA();return r}});
 let RA=0;const laterA=()=>{if(!RA)RA=requestAnimationFrame(()=>{RA=0;try{areaDeco()}catch(e){console.error(e)}})};
 function attach(){let fb=document.getElementById("fieldBox");if(fb)new MutationObserver(later).observe(fb,{childList:true,subtree:true});later();
  let ad=document.getElementById("areaDash");if(ad)new MutationObserver(laterA).observe(ad,{childList:true});laterA()}
@@ -20500,7 +20500,7 @@ function dqRun(dl){let t0=NOW();try{while(DQ.length){let el=DQ.shift();if(el.isC
 function dqSched(){if(DQT)return;DQT=1;if(window.requestIdleCallback)requestIdleCallback(dqRun,{timeout:500});else setTimeout(()=>dqRun(null),30)}
 function scan(root){if(BUSY)return;BUSY=true;try{root=root||document.getElementById("fieldBox");if(!root)return;
  root.querySelectorAll(".field[data-field-id]:not([data-sdf])").forEach(fieldDeco);
- let t0=NOW(),late=false;root.querySelectorAll(FB_SEL).forEach(el=>{if(el.dataset.sd)return;if(!late&&NOW()-t0<8)deco(el);else{late=true;DQ.push(el)}});
+ let t0=NOW(),late=false,BG=typeof window.sdBudget==="function"?window.sdBudget():8;root.querySelectorAll(FB_SEL).forEach(el=>{if(el.dataset.sd)return;if(!late&&NOW()-t0<BG)deco(el);else{late=true;if(!(typeof window.sdQd==="function"&&window.sdQd(el)))DQ.push(el)}});if(typeof window.sdBudgetUse==="function")window.sdBudgetUse(NOW()-t0);
  if(DQ.length)dqSched()}catch(e){console.error("sade-dil",e)}finally{BUSY=false}}
 const FBX=document.getElementById("fieldBox");
 if(FBX&&typeof MutationObserver==="function"){new MutationObserver(()=>scan(FBX)).observe(FBX,{childList:true,subtree:true});scan(FBX)}
@@ -20623,6 +20623,25 @@ window.sdGloss=function(id,e){if(e){e.preventDefault();e.stopPropagation()}if(ty
 /* İlk karar çiziminde gecikme olmasın: ifade boşta önceden derlenir ve bir kez çalıştırılır */
 (window.requestIdleCallback||(f=>setTimeout(f,400)))(()=>{try{termsIn("Sunucu, DNS ve önbellek kullanılır.",[],"project")}catch(e){}},{timeout:2500});
 window.sdDebug={terms:()=>GL.length,rx:()=>build(),termsIn:(t,a)=>termsIn(t,[],a),fieldTerms:id=>FI[id]?fieldTerms(FI[id]):[],scan:()=>scan(),deco,show:el=>show(el,true),hide,tip:()=>TIP,box:id=>FI[id]?sdBoxHtml(FI[id]):"",pending:()=>DQ.length,flush:()=>{while(DQ.length){let el=DQ.shift();if(el.isConnected&&!el.dataset.sd)deco(el)}}};
+})();
+</script><script id="v26-perf-ds">
+/* Performans — bölüm çizimi (2026-12-18, Tasarım Stili görevi). Üç kancanın yardımcıları; kaynak docs/v26/v26-perf-ds.js →
+   docs/v26/perf_tasarim_ekle.py (--undo). Ölçüm ve gerekçe: docs/claude-notlar/arayuz.md "Performans — bölüm çizimi".
+   1. ftStateSig(): v26-fieldtools'taki toplu prompt boyut önbelleğinin sürümü (STV) her renderProgress'te artıyordu; menü
+      geçişinde de önbellek boşa düşüyor, rehber ve "tüm kararlar" kartı (.ftBulk) her çizimde bölüm + üst başlık + ana menü
+      (Kararlar: 236 karar) promptlarını baştan üretip yalnız uzunluğunu yazıyordu (dolu projede ~80 ms). Artık STV yalnız
+      state (ve yayında tembel verinin gelişi) değişince artar; prompt metni state'ten ve sabit veriden üretilir, sayılar aynı.
+   2. sdBudget() / sdBudgetUse() / sdQd(): v26-sade-dil terim işaretlemesi her taramada 8 ms harcıyordu; bir çizimde alan
+      kutusuna başka blokların eklemeleri (kopyala düğmesi vb.) MutationObserver'ı 3–4 kez tetikleyip ~30–40 ms'yi aynı kareye
+      sığdırıyordu. Bütçe 200 ms içindeki taramalarda paylaşılır; kalan öğeler eskisi gibi boşta işaretlenir (son DOM aynı),
+      aynı öğe kuyruğa bir kez girer. */
+(function(){
+let SIG=null;
+window.ftStateSig=function(){let s;try{s=JSON.stringify(state)+"|"+(window.WPC_PEND?1:0)}catch(e){return true}if(s===SIG)return false;SIG=s;return true};
+let BS=-1e9,US=0;const QD=new WeakSet();
+window.sdBudget=function(){let n=performance.now();if(n-BS>200){BS=n;US=0}return Math.max(0,8-US)};
+window.sdBudgetUse=function(d){US+=d};
+window.sdQd=function(el){if(QD.has(el))return true;QD.add(el);return false};
 })();
 </script><script id="v26-area-dash">
 /* Ana menü dashboard'ları (2026-11-15, kullanıcı isteği: "her ana menünün kendi dashboardı olsun").

@@ -83,7 +83,7 @@ function dqRun(dl){let t0=NOW();try{while(DQ.length){let el=DQ.shift();if(el.isC
 function dqSched(){if(DQT)return;DQT=1;if(window.requestIdleCallback)requestIdleCallback(dqRun,{timeout:500});else setTimeout(()=>dqRun(null),30)}
 function scan(root){if(BUSY)return;BUSY=true;try{root=root||document.getElementById("fieldBox");if(!root)return;
  root.querySelectorAll(".field[data-field-id]:not([data-sdf])").forEach(fieldDeco);
- let t0=NOW(),late=false;root.querySelectorAll(FB_SEL).forEach(el=>{if(el.dataset.sd)return;if(!late&&NOW()-t0<8)deco(el);else{late=true;DQ.push(el)}});
+ let t0=NOW(),late=false,BG=typeof window.sdBudget==="function"?window.sdBudget():8;root.querySelectorAll(FB_SEL).forEach(el=>{if(el.dataset.sd)return;if(!late&&NOW()-t0<BG)deco(el);else{late=true;if(!(typeof window.sdQd==="function"&&window.sdQd(el)))DQ.push(el)}});if(typeof window.sdBudgetUse==="function")window.sdBudgetUse(NOW()-t0);
  if(DQ.length)dqSched()}catch(e){console.error("sade-dil",e)}finally{BUSY=false}}
 const FBX=document.getElementById("fieldBox");
 if(FBX&&typeof MutationObserver==="function"){new MutationObserver(()=>scan(FBX)).observe(FBX,{childList:true,subtree:true});scan(FBX)}
