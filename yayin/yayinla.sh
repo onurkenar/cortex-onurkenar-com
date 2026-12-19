@@ -44,6 +44,10 @@ json.dump({"v":v,"build":int(os.path.getmtime(sys.argv[1])),"yenilikler":y},open
 ' "$SRC"
 echo "cortex-surum.json: $(wc -c < public/cortex-surum.json | tr -d ' ') bayt"
 echo "index.html: $SIZE bayt (sınırın %$((SIZE * 100 / LIMIT))'i; kaynak $(wc -c < "$SRC" | tr -d ' ') bayt)"
+# 2026-12-18 (Sade Dil Faz 4, kullanıcı kararı "Yalnız göstersin"): sade dil denetiminin özet satırı (hata / uyarı sayısı).
+# Sonuç yayını durdurmaz; betik çalışamazsa yalnız not düşülür. Ayrıntı: python3 -I docs/sade-dil/denetle.py
+DEN=$(python3 -I ../docs/sade-dil/denetle.py "$SRC" 2>&1 | head -1) || true
+echo "${DEN:-Sade dil denetimi çalıştırılamadı (yayın sürüyor)}"
 # 2026-12-16: veri dosyaları — her biri 25 MiB'tan küçük, önceden sıkıştırılır (.br / .gz); açılınca özgünle aynı olmalı.
 node -e '
 const fs=require("fs"),z=require("zlib"),L=26214400;

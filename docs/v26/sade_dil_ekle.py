@@ -15,6 +15,7 @@ Kaynak tek dosya: docs/sade-dil/sade-dil.json
 Görünüm: docs/v26/v26-sade-dil.{js,css} → <style id="v26-sade-dil"> (v26-mobile'dan önce), <script id="v26-sade-dil"> (v26-area-dash'ten önce).
 
 Kullanım:  python3 -I docs/v26/sade_dil_ekle.py <html> [--undo] [--src <json>]
+Uygulamadan sonra docs/sade-dil/denetle.py bilgi amaçlı çalışır (bulguları yazar, sonucu engellemez).
 Zincirin EN SONU (docs/v26/kararlar_menu_ekle.py'den sonra); zincir geri alınırken İLK --undo edilir.
 Her çalıştırmada önce kendini geri alır (tekrar çalıştırılabilir). Kayıt DATA.sadeDilKit (özgün değerler; sayfa okumaz,
 yayın kopyasına girmez); --undo DATA'yı ve HTML bloklarını birebir eski hâline döndürür.
@@ -263,6 +264,15 @@ def main():
         print("geri alındı" if had else "geri alınacak kayıt yoktu (bloklar temizlendi)")
     else:
         print("uygulandı%s: %d terim, %d karar, %d seçenek" % (" (önceki uygulama geri alındı)" if had else "", len(d.get("glossary") or []), nf, no))
+        # Sade dil denetimi (Faz 4): yalnız bilgi — sonucu ve çıkış kodunu etkilemez
+        try:
+            import importlib.util
+            sp = importlib.util.spec_from_file_location("sade_denetle", os.path.join(ROOT, "docs", "sade-dil", "denetle.py"))
+            mod = importlib.util.module_from_spec(sp)
+            sp.loader.exec_module(mod)
+            print(mod.report(mod.audit(path), 10))
+        except Exception as e:  # denetim hiçbir zaman uygulamayı durdurmaz
+            print("Sade dil denetimi çalıştırılamadı (bilgi): %s" % e)
 
 
 if __name__ == "__main__":

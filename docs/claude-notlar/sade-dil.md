@@ -80,3 +80,25 @@ Bilgiler'de (69) bütün kararlara; diğer menülerde yalnız metni yeniden yaz�
   tüm kararlar medyan 33 → 32–36, seçim 46 → 47–54; en ağır bölüm Tasarım Stili (200 seçenek) en kötü 175–196 →
   150–170 — sade dil öncesi özgün sayfada da 140–148, kalan süre ana çizimin; teknik bölümler değişmedi.
 - Eşitlik testi saat sabitlenerek yapılmalı: SEO denetim promptu o anki saati (örnek klasör adı) yazar.
+
+### Faz 4 — sade dil denetimi (2026-12-18)
+
+- `python3 -I docs/sade-dil/denetle.py [<html>] [--json] [--max N]` — **salt okur** (DATA'yı `raw_decode` ile alır,
+  hiçbir dosyaya yazmaz), ~0,4 sn. Çıkış kodu: hata varsa 1, yalnız uyarı / bilgi varsa 0, dosya okunamazsa 2.
+  Bulgu satırı: `[tür] Menü › Grup › Bölüm › Karar (alan_id[seçenek değeri]): neden`.
+- **Hata:** `bos` (karar ya da seçenekte açıklama / senaryo / örnek boş; seçenek açıklaması uygulamadaki öncelikle:
+  `option.explanation` → `descs[label]` → `descs[value]`), `zayif` (Faz 3 ölçütü: karar açıklaması < 90 ve senaryosu
+  < 45; seçenek açıklaması < 40), `kutu` (Kararlar'ın bütün grupları ve Ortak Bilgiler'de `f.sd` yok; her yerde verilmiş
+  kutu eksiksiz: s / u dolu, w ∈ u b t), `html` (DATA'nın herhangi bir metninde `</script` ya da `<!--`), `sozluk`
+  (kimlik boş / tekrar, ad / tanım boş).
+- **Uyarı:** `oneri` (Emin değilseniz "(önerilen)" seçeneği anmıyor), `uzun` (karar açıklaması > 1000, senaryo /
+  örnek / seçenek açıklaması > 500, Basitçe > 300, Emin değilseniz > 220), `sdtr` (genel İngilizce görünen seçenek
+  adında `sdTr` yok — sezgisel; marka adları arada uyarı verebilir). **Bilgi:** sözlükte olmayan büyük harfli
+  kısaltmalar (sözlük adayı; TL, KDV gibi genel kısaltmalar `ACR_SKIP`'te).
+- `sade_dil_ekle.py` uygulamadan sonra denetimi bilgi amaçlı çalıştırır (ilk 10 satır); sonucu ve çıkış kodunu
+  etkilemez, çalışamazsa yalnız not düşer. `yayinla.sh`'e bağlı değil (kullanıcı kararı bekliyor).
+- 2026-12-18 durumu (v26.103): 0 hata, 10 uyarı (uzun 7 — çoğu Satış / Ortak Bilgiler'deki platform listesi
+  açıklamaları; sdtr 3 — "for SaaS", "All in One SEO", "Premium"), 113 kısaltma adayı (SMS, PDF, HEX, SSS…).
+- Bozuk kopya testi: boş senaryo, sd'siz teknik karar, geçersiz `w`, 5 karakterlik seçenek açıklaması, zayıf karar,
+  `</script` ve `<!--` içeren metin, tekrar eden sözlük kimliği → hepsi hata (çıkış 1); aşırı uzun Basitçe → uyarı.
+
