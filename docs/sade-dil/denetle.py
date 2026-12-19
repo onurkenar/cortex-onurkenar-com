@@ -25,7 +25,8 @@ Kullanım:  python3 -I docs/sade-dil/denetle.py [<html>] [--json] [--max N]
     uzun    aşırı uzun metin: karar açıklaması > 1000, senaryo / örnek > 500, seçenek açıklaması > 500,
             Basitçe > 300, Emin değilseniz > 220 karakter (2026-12-18 dağılımında p99'un epey üstü)
     sdtr    seçenek adı genel İngilizce görünüyor ve Türkçe görünen ad notu (sdTr) yok (sezgisel; marka / ürün
-            adı, kısaltma ve iki dilli etiket — "—", "/" ya da parantezle Türkçe karşılığı olan — sayılmaz)
+            adı, kısaltma ve iki dilli etiket — "—", "/" ya da parantezle Türkçe karşılığı olan — sayılmaz;
+            elle incelenmiş ürün adları SDTR_OK listesinde)
   BİLGİ (çıkış kodunu etkilemez)
     aday    karar metinlerinde geçen, sözlükte olmayan büyük harfli kısaltmalar (sözlüğe eklenecek terim adayı)
 """
@@ -57,6 +58,11 @@ fallback always never optional required enabled disabled yes no small medium lar
 balanced aggressive conservative""".split())
 TRW = set("""ve ile yok var veya için her en az çok tek iki üç dört bir bu da de mi ya sade tam""".split())
 ACR_SKIP = set("""TL USD EUR TRY TR US AB ABD KDV YYYY AA GG SS DD MB KB GB TB A4 A3 A5 Q1 Q2 Q3 Q4 P0 P1 P2 P3 ID OK""".split())
+# sdtr istisnası: yalnız elle incelenmiş (alan, seçenek değeri) çiftleri; genel kural değişmez. Etiket değişirse istisna düşer.
+SDTR_OK = {
+    ("cf_products", "for SaaS"): "for SaaS",  # Cloudflare ürün adı (Cloudflare for SaaS)
+    ("cms_seo_plugin", "aioseo"): "All in One SEO",  # WordPress eklentisinin adı
+}
 
 
 def menu_of(s):
@@ -148,7 +154,7 @@ def audit(path):
             for k in ("scenario", "example"):
                 if not (o.get(k) or "").strip():
                     add(err, "bos", f, s, "seçenek metni boş: " + k, v)
-            if english_label(o.get("label")) and not o.get("sdTr"):
+            if english_label(o.get("label")) and not o.get("sdTr") and SDTR_OK.get((f.get("id"), v)) != o.get("label"):
                 add(warn, "sdtr", f, s, "İngilizce görünen seçenek adında Türkçe not (sdTr) yok: %s" % o.get("label"), v)
         sd = f.get("sd")
         if m in BOX_MENUS and not sd:

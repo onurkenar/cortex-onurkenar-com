@@ -96,9 +96,21 @@ Bilgiler'de (69) bütün kararlara; diğer menülerde yalnız metni yeniden yaz�
   adında `sdTr` yok — sezgisel; marka adları arada uyarı verebilir). **Bilgi:** sözlükte olmayan büyük harfli
   kısaltmalar (sözlük adayı; TL, KDV gibi genel kısaltmalar `ACR_SKIP`'te).
 - `sade_dil_ekle.py` uygulamadan sonra denetimi bilgi amaçlı çalıştırır (ilk 10 satır); sonucu ve çıkış kodunu
-  etkilemez, çalışamazsa yalnız not düşer. `yayinla.sh`'e bağlı değil (kullanıcı kararı bekliyor).
+  etkilemez, çalışamazsa yalnız not düşer. `yayinla.sh` yalnız özet satırını
+  gösterir, yayını durdurmaz (kullanıcı kararı "Yalnız göstersin", 2026-12-18).
 - 2026-12-18 durumu (v26.103): 0 hata, 10 uyarı (uzun 7 — çoğu Satış / Ortak Bilgiler'deki platform listesi
   açıklamaları; sdtr 3 — "for SaaS", "All in One SEO", "Premium"), 113 kısaltma adayı (SMS, PDF, HEX, SSS…).
 - Bozuk kopya testi: boş senaryo, sd'siz teknik karar, geçersiz `w`, 5 karakterlik seçenek açıklaması, zayıf karar,
   `</script` ve `<!--` içeren metin, tekrar eden sözlük kimliği → hepsi hata (çıkış 1); aşırı uzun Basitçe → uyarı.
 
+### Temizlik partisi (2026-12-19) — 0 hata, 0 uyarı
+
+- 7 uzun metin sınırın altına indi: `oc_b2bdirs`, `oc_companydbs` (ayrıntının bir bölümü aynı kararın senaryo / örneğine
+  taşındı: G2 ve Capterra koşulları, ortak yasaklar, startups.watch, Owler), `oc_eduplatforms`, `mk_yt_listing`, `mk_x_listing`,
+  `seo_bing[indexnow]` (anahtar biçimi ve `keyLocation` örnekte), `mk_emlakjet[package]`. `brand_personality[premium]` → `sdTr`.
+- Sözlüğe 6 terim (241): SMS, PDF, HEX, SSS, PNG, CMYK. "kısa mesaj" bilerek eş ad değil: tasarım kararındaki "Kısa mesajlar ve
+  açılışlar" ifadesini SMS diye işaretliyordu.
+- `denetle.py` › `SDTR_OK`: elle incelenmiş (alan, seçenek değeri) → etiket istisnaları (`cf_products[for SaaS]`,
+  `cms_seo_plugin[aioseo]`); etiket değişirse istisna düşer, genel kural aynı.
+- `perf_tasarim_ekle.py` `--no-src` verilmezse `v26-sade-dil.js` ve `v26-fieldtools.js` kaynaklarını da değiştirir. Test için
+  `docs/v26` ve `docs/sade-dil` klasörlerini proje dışına kopyalayıp zinciri orada çalıştır.

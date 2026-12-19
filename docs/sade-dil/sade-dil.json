@@ -2955,6 +2955,71 @@
    "d": "Markanın basın, kanaat önderleri ve kamuoyuyla ilişkilerini yöneterek reklam dışı yollarla görünürlük ve güven kazanma çalışması.",
    "w": "Haber ve röportajlar reklamdan daha inandırıcıdır ve kalıcı bağlantı kazandırır.",
    "x": "Yeni şube açılışı için basın bülteni hazırlanır; yerel haber siteleri haberi yayınlar."
+  },
+  {
+   "id": "sms",
+   "t": "SMS",
+   "a": [
+    "Short Message Service"
+   ],
+   "c": "Pazarlama",
+   "d": "Cep telefonuna gelen kısa yazılı mesaj. İnternet bağlantısı ya da uygulama gerektirmez; telefon numarası yeterlidir.",
+   "w": "Doğrulama kodu ve randevu hatırlatması gibi acil bildirimler için kullanılır; tanıtım mesajında genellikle alıcının önceden izni gerekir.",
+   "x": "Müşteri, randevusundan bir gün önce telefonuna hatırlatma mesajı alır."
+  },
+  {
+   "id": "pdf",
+   "t": "PDF",
+   "a": [
+    "Portable Document Format"
+   ],
+   "c": "Web",
+   "d": "Her cihazda aynı görünen belge dosyası. Yazı, görsel ve sayfa düzeni telefonda, bilgisayarda ve baskıda değişmez.",
+   "w": "Katalog, teklif ve sözleşme gibi düzeninin bozulmaması gereken belgeler için kullanılır; telefonda okunması web sayfasına göre zordur.",
+   "x": "Ziyaretçi ürün kataloğunu PDF olarak indirir ve çıktısını alır."
+  },
+  {
+   "id": "hex",
+   "t": "HEX renk kodu",
+   "a": [
+    "HEX"
+   ],
+   "c": "Web",
+   "d": "Bir rengin ekrandaki tam tonunu anlatan kısa kod. # işaretiyle başlar ve genellikle altı harf ya da rakamdan oluşur.",
+   "w": "“Koyu mavi” herkes için farklı olabilir; kod aynı rengin sitede ve bütün ekran tasarımlarında aynı tonda kullanılmasını sağlar.",
+   "x": "#FFFFFF beyaz, #000000 siyah, #FF0000 kırmızıdır."
+  },
+  {
+   "id": "sss",
+   "t": "SSS (Sık Sorulan Sorular)",
+   "a": [
+    "SSS",
+    "Sık Sorulan Sorular",
+    "Sıkça Sorulan Sorular"
+   ],
+   "c": "Web",
+   "d": "Müşterilerin en çok sorduğu soruların ve kısa yanıtlarının toplandığı bölüm ya da sayfa.",
+   "w": "Ziyaretçi yanıtını sizi aramadan bulur; aynı soruların destek ekibine tekrar tekrar gelmesi azalır.",
+   "x": "“Kargo kaç günde gelir?”, “İade nasıl yapılır?” gibi sorular ürün sayfasının altında yanıtlarıyla durur."
+  },
+  {
+   "id": "png",
+   "t": "PNG",
+   "a": [
+    "Portable Network Graphics"
+   ],
+   "c": "Web",
+   "d": "Görseli kalite kaybı olmadan saklayan ve saydam zemini destekleyen görsel dosya türü. Logo ve ekran görüntüsü için uygundur.",
+   "w": "Fotoğraflarda dosyası büyük olur ve sayfayı yavaşlatabilir; fotoğraf için daha küçük dosya türleri seçilir.",
+   "x": "Saydam zeminli PNG logo, renkli bir zeminin üstüne beyaz kutu olmadan yerleşir."
+  },
+  {
+   "id": "cmyk",
+   "t": "CMYK",
+   "c": "Pazarlama",
+   "d": "Baskıda kullanılan renk sistemi. Renkler camgöbeği, macenta, sarı ve siyah mürekkebin karışımıyla elde edilir.",
+   "w": "Ekrandaki renk baskıda farklı görünebilir; kartvizit ve broşür için ayrıca CMYK değeri belirlenir.",
+   "x": "Matbaa, kartvizitteki marka rengini ekran kodundan değil CMYK değerinden basar."
   }
  ],
  "fields": {
@@ -7598,7 +7663,12 @@
   "brand_personality": {
    "s": "Markanızın müşteriler tarafından nasıl algılanmak istediğini anlatan kişilik özellikleridir. Ses tonu nasıl konuşacağınızı, kişilik ise neyi temsil ettiğinizi belirler; görsel ve metin üreten herkes buna göre çalışır.",
    "u": "Müşterilerinizin sizi anlatırken kullanmasını istediğiniz en fazla üç özelliği seçin; emin değilseniz “Güvenilir” ve “Sade” iyi bir başlangıçtır.",
-   "w": "u"
+   "w": "u",
+   "options": {
+    "premium": {
+     "sdTr": "Seçkin, üst segment"
+    }
+   }
   },
   "brand_address": {
    "s": "Sitenin ziyaretçiye “siz” diye mi, “sen” diye mi sesleneceğidir. Türkçede bu seçim bütün metni değiştirir ve sayfalar arasında karışık kullanılırsa özensiz görünür.",
@@ -7965,7 +8035,8 @@
   "oc_eduplatforms": {
    "s": "Kurslarınızı ya da derslerinizi sattığınız online eğitim platformlarındaki eğitmen, kurs veya okul adreslerinizdir. Sitenizin eğitim sayfalarından doğru platforma bağlantı verilmesini sağlar.",
    "u": "Online kurs satmıyorsanız boş bırakın; satıyorsanız her platformdaki profil ya da okul adresini kendi kutusuna yazın.",
-   "w": "u"
+   "w": "u",
+   "explanation": "Kurumun ya da eğitmenlerinin ücretli / ücretsiz online kurs ya da ders sattığı platformlardaki eğitmen profili, kurs ya da okul adresleri. Türkiye'deki platformlar: Boenstitü (Boen Academy; gelir ortaklığı ya da içerik haklarının platforma devredildiği tek seferlik ödeme), Unicourse (üniversite dersleri, satıştan pay), Youthall Akademi ve Techcareer.net (başvurusu kabul edilen eğitmenler). Uluslararası pazar yerleri (Udemy, Skillshare, Domestika) kursu kendi kataloğunda satar; okul kurma araçlarında (Teachable, Thinkific, Kajabi, Podia) kurs okul adresinizde ya da kendi alan adınızda durur, bu kutulara alan adı uyarısı uygulanmaz. Coursera ve LinkedIn Learning yalnız başvurusu kabul edilen kurum ve eğitmenlerle çalışır. Listede olmayan platform “Diğer” kutusuna “Ad | adres” olarak yazılır. Birebir ders ve mentorluk portalları (Özel Ders Alanı, Mentural) Özel Ders ve Mentorluk Platformu Profilleri'nde girilir. Kurs yalnız sitenin kendi eğitim modülünde satılıyorsa boş bırakılır."
   },
   "oc_tutoring": {
    "s": "Birebir özel ders, koçluk ya da mentorluk verdiğiniz portallardaki profil adreslerinizdir. Sitenizdeki eğitmen ve ders sayfalarından bu profillere bağlantı verilmesini sağlar.",
@@ -11070,6 +11141,37 @@
     "brief": {
      "explanation": "Her yeni kreatif iş için doldurulan iş tanımı şablonudur: amaç, hedef kitle, mesaj, ölçü ve teslim tarihi gibi. Tasarımcıya eksiksiz bilgi gider, revizyon azalır.",
      "sdTr": "Kreatif iş tanımı (brief) şablonu"
+    }
+   }
+  },
+  "oc_b2bdirs": {
+   "explanation": "Firmanın B2B hizmet sağlayıcısı (yazılım geliştirme, web tasarım, mobil uygulama, dijital pazarlama, ajans) ya da yazılım ürünü olarak listelendiği dizinlerdeki profil adresleri. Hepsinde ücretsiz profil var; görünürlük ücretli planlarla artar (platform sayfaları, 2026-12-09/10). GoodFirms: ücretsiz başvuru araştırma ekibinin dört adımlı incelemesinden geçer (kabul %23), yazılım da listeler; PRO yıllık faturayla ayda 49 ABD doları, Sponsor teklifle ve sıralamada öncelikli. Clutch: yalnız etkin sitesi olan B2B hizmet firmaları; değerlendirmeyi Clutch analistleri müşteriyle görüşerek yazar; Verified rozeti ücretli, sponsorluk puanı değil varsayılan yerleşimi etkiler. DesignRush: ücretsiz temel ajans profili doğrulamadan sonra yayımlanır; Verified profil ve sponsorluk ücretli. Sortlist: profil (çalışmalar, değerlendirmeler, dizinde yer) ücretsiz; müşteri talepleri ve fırsatlar ücretli Sortlist+ üyeliğinde. Listede olmayan platform “Diğer” kutusuna “Ad | adres” olarak yazılır.",
+   "scenario": "Firma B2B hizmet ya da yazılım satıyor ve bu platformlarda profil açtıysa ya da açacaksa; satmıyorsa boş kalır. Yazılım ürünü için G2: profil ücretsiz sahiplenilir, değerlendirme teşviki en çok 100 ABD doları, “teşvikli” etiketlenir, yalnız olumluya bağlanamaz. Capterra (Gartner Digital Markets): ödemeyen yazılım da listelenir, sponsorlu profil tıklama başı ücretlidir; satıcı, çalışanı ve maddi çıkarı olan değerlendirme yazamaz. Fiyat ve planlar değişir; abonelikten önce güncel sayfaya bakın.",
+   "example": "Bir yazılım ajansı GoodFirms ve Clutch profillerini, sattığı yazılımın G2 ve Capterra sayfalarını yazar; sitedeki “Clutch'taki değerlendirmeleri gör” ve “G2 değerlendirmeleri” bağlantıları, rozetler ve teklif dosyaları bu adresleri kullanır. Proje tesliminde müşteriden e-postayla Clutch değerlendirmesi istenir. Her platformda yasak: yorum yazdırmak ya da kaldırtmak için ödeme, çalışanın kendi firmasını ya da rakibini değerlendirmesi, yalnız olumlu yorum istemek."
+  },
+  "oc_companydbs": {
+   "explanation": "Yatırımcıların, iş ortaklarının, gazetecilerin ve satış araçlarının şirket bilgisini okuduğu veri tabanlarındaki profil adresleri (platform sayfaları, 2026-12-10). Crunchbase: şirket, kurucu, yatırım turu, yatırımcı, satın alma ve haber verisi; profil ücretsiz hesapla (sosyal hesap doğrulaması) oluşturulur ya da düzenlenir, gelişmiş arama ve listeler ücretli. PitchBook: yatırımcılara yönelik özel piyasa verisi (girişim sermayesi, özel sermaye, birleşme-satın alma); profil güncelleme ücretsiz (“Update this profile”, e-posta kodu, inceleme 2–4 iş günü), platforma erişim abonelikle. Dealroom: girişim, büyüme şirketi ve yatırımcı verisi; kurucu profili ücretsiz sahiplenir, e-posta alan adı siteyle aynı olmalı, düzeltmeler elle doğrulanır. Wellfound (eski AngelList Talent): girişimlerin işe alım platformu; sayfa çalışanlarca kendiliğinden oluşmuş olabilir, sayfadaki iletişim bağlantısıyla sahiplenilir. Listede olmayan veri tabanı “Diğer” kutusuna “Ad | adres” olarak yazılır.",
+   "scenario": "Firma yatırım arıyor, yatırım almış ya da kurumsal müşterilere satış yapıyorsa ve bilgisi bu veri tabanlarında görünüyorsa doldurulur; sahiplenilip doğru tutulacak profillerin takip listesidir. Aday bulma araçları (Apollo.io, ZoomInfo) ve yapay zekâ asistanları şirketi bu kaynaklardan okur; güncel profil firmanın nasıl tanındığını etkiler. Bu araçların kullanımı Satış › Aday Bulma Araçları ve Soğuk Erişim Kuralları'nda belirlenir.",
+   "example": "Bir girişim Crunchbase ve Dealroom profillerini sahiplenip son yatırım turunu ve çalışan aralığını günceller; “Hakkımızda” sayfasının yapısal verisinde ikisi sameAs olarak yer alır. startups.watch Türkiye ve MENA girişim ve yatırım verisini tutar; Owler şirket profili, rakip ve tahmini gelir / çalışan bilgisi verir (tahmindir, profili düzenleme yolu doğrulanamadı)."
+  },
+  "mk_yt_listing": {
+   "explanation": "Markanın ürün ve hizmetlerinin YouTube kanalında nasıl listeleneceğini belirler. Fiziksel ürünler YouTube Alışveriş ile Mağaza sekmesinde, video açıklamasında, video altındaki ürün rafında ve canlı yayında gösterilir. Kanal YouTube İş Ortağı Programı'nda (YPP) olmalı: 500 abone, son 90 günde 3 herkese açık yükleme ve son 12 ayda 3.000 izlenme saati ya da son 90 günde 3 milyon Shorts izlenmesi. Kanal çocuklara yönelik olmamalı, nefret söylemi ihtarı almamış olmalı. Türkiye, YouTube Alışveriş'te ürün görüp satın alabilen izleyici ülkeleri ve YPP ülkeleri arasında; başka markaların ürünlerini komisyonla etiketleme (YouTube Shopping bağlı ortaklık programı) Türkiye'deki üreticilere açık değil. Hizmetler için ayrı listeleme özelliği yok; kanal bağlantıları, video açıklaması ve hizmet videolarıyla tanıtılır. Kaynak: YouTube Yardım Merkezi 12257682, 12258186, 10191533, 12258288, 12299016, 9162845, 13429240, 13376398, 154235, 2657964 (2026-11-26'da okundu)."
+  },
+  "mk_x_listing": {
+   "explanation": "Markanın ürün ve hizmetlerinin X profilinde nasıl gösterileceğini belirler. Profil öne çıkarma alanları (Profile Spotlights) yalnız ücretsiz Profesyonel Hesap'ta açılır. X Shopping (en çok 50 ürünlük X Shop ve profilde en çok 5 ürünlük Shop Spotlight) yalnız ABD'de kurulu olup ABD'ye fiziksel ürün satan satıcılara açıktır (2026-11-26); Türkiye'deki işletme X'te ürün listeleyemez. Satın alma her durumda satıcının sitesinde tamamlanır, X satıştan pay almaz. Location Spotlight için X'in yardım sayfası hem “US Only” başlığını hem “dünya genelinde profesyonellere açık” cümlesini taşır; açılıp açılmadığı uygulamada kontrol edilir. Hizmet listeleme bölümü yoktur: hizmetler bio, site bağlantısı, Link Spotlight ve sabitlenmiş gönderiyle tanıtılır. Kaynak: X Yardım Merkezi › Professional Accounts; X Business › Shop Spotlight ve Shopping Manager (2026-11-26'da okundu); Link Spotlight'ın resmî ayrıntı sayfası bulunamadı, bilgi Ekim 2022 basın haberlerinden (Social Media Today, TechCrunch)."
+  },
+  "seo_bing": {
+   "options": {
+    "indexnow": {
+     "explanation": "Yeni, değişen, yönlendirilen ve silinen sayfalar IndexNow ile anında bildirilir; tek bildirim katılan arama motorlarının hepsiyle (Bing, Yandex, Naver, Seznam, Yep) paylaşılır, Google katılmıyor. Sahiplik, sitenin köküne konan <anahtar>.txt dosyasıyla doğrulanır; anahtar herkese açıktır, gizli sayılmaz. Bing Webmaster ve IndexNow kurulumunun tek kaynağı bu karardır; Yapay Zekâ › Microsoft Copilot ve Bing'de yalnız AI Performance raporu, Bing Places ve Microsoft Merchant Center vardır.",
+     "example": "Yeni ürün yayımlanınca site adresi IndexNow'a gönderir; Bing ve diğer katılımcı motorlar aynı anda haberdar olur. Anahtar 8–128 karakterdir (a-z, A-Z, 0-9, tire); UTF-8 metin dosyası https://www.alanadi.com.tr/<anahtar>.txt adresinde açılınca yalnız anahtarı gösterir. Dosya başka klasördeyse keyLocation verilir ve yalnız o klasörün altındaki adresleri kapsar."
+    }
+   }
+  },
+  "mk_emlakjet": {
+   "options": {
+    "package": {
+     "explanation": "Emlakjet'te danışman paketleri Flex, Pro ve Premium; ofis paketleri Flex Ofis ve Premium Ofis'tir. Flex ve Flex Ofis'te aylık ücrete ek çağrı başına ücret, Pro ve Premium'da sabit aylık ücretle sınırsız çağrı vardır; Premium Ofis'in fiyatı ofise özeldir. Aktif ilan hakkı Flex ve Pro'da danışman başına 30, Premium'da 40, ofis paketlerinde 40 + danışman başına 10'dur. Fiyat, yükseltme ve iptal koşulları satış ekibinden ya da sözleşmeden yazılı alınır; yetki belgesi kaydı olmadan ilan girilemez."
     }
    }
   }
