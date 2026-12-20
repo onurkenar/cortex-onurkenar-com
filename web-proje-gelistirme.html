@@ -18799,7 +18799,8 @@ window.ftBulkOpen=(sid,e)=>{if(e){e.preventDefault();e.stopPropagation()}BULK_OP
 const swBtn=(on,click,lab)=>`<button type="button" class="ftOpenSw" role="switch" aria-checked="${on}" data-v26="view" onclick="${click}"><span class="ftSw" aria-hidden="true"></span>${E(lab)}</button>`;
 function partList(kind,key,sid,open){let S=scopeOf(kind,key),P=partsOf(S.secs,open);if(P.length<2)return "";let tot=P.reduce((n,p)=>n+p.n,0);
  return `<details class="ftParts"><summary>Parçalara böl — ${P.length} parça, parça başına en çok ${PART_MAX} madde${tot>PART_MAX*2?" (önerilir)":""}</summary><ol>${P.map((p,i)=>`<li><span>${E(snum(p.secs[0].id))} – ${E(snum(p.secs[p.secs.length-1].id))} · ${p.n} madde<small>${E(sizeTxt(sizeOf(kind,key,open,i)))}</small></span><button type="button" class="ftPrCopy" data-v26="view" data-ftk="${kind}P:${i}" onclick="ftCopyBulk('${kind}P:${i}','${E(sid)}',event)">${ICO}<span class="ftL">Parça ${i+1} / ${P.length}</span></button></li>`).join("")}</ol><p>Parçaları sırayla Claude'a verin; yanıtları tek tek ya da birlikte içe aktarabilirsiniz.</p></details>`}
-function bulkCard(sid){let I=info(sid);if(!I||!I.secN)return "";let O=BULK_OPEN,A=areaInfo(secArea(sid)),g=I.grpKind==="grup";
+function stvSync(){if(typeof window.ftStateSig==="function"&&window.ftStateSig())STV++}
+function bulkCard(sid){stvSync();let I=info(sid);if(!I||!I.secN)return "";let O=BULK_OPEN,A=areaInfo(secArea(sid)),g=I.grpKind==="grup";
  const sub=(n,o)=>O?(o?`${o} madde karar bekliyor`:"karar bekleyen madde yok"):`${n} madde`;
  const SK={sec:["sec",sid],grp:["grp",sid],area:["area",A.area]},szOf=k=>{let x=SK[k];return x?sizeTxt(sizeOf(x[0],x[1],O)):""};
  const item=(k,lab,sb,on)=>`<details class="ftPr ftBulkPr${on?"":" off"}" data-ftk="${k}" data-sid="${E(sid)}"><summary><span class="ftPrH">${E(lab)}<small>${E(sb)}${on&&szOf(k)?" · "+E(szOf(k)):""}</small></span>${on?`<button type="button" class="ftPrCopy" data-v26="view" data-ftk="${k}" onclick="ftCopyBulk('${k}','${E(sid)}',event)" title="Promptu panoya kopyala">${ICO}<span class="ftL">Kopyala</span></button>`:""}</summary><p class="ftPrT"></p></details>`;
@@ -19023,7 +19024,7 @@ ${cnt?`<small class="ftSz">Tümü: ${E(sizeTxt(sizeOf("area",a,O)))}</small>`:""
 ${P.length>1?`<details class="ftParts"><summary>Parçalara böl — ${P.length} parça${cnt>PART_MAX*2?" (önerilir)":""}</summary><ol>${P.map(p=>`<li><span>${E(p.from)} – ${E(p.to)} · ${p.n} madde<small>${E(sizeTxt(sizeOf("area",a,O,p.k)))}</small></span>${btn(p.k,`Parça ${p.k+1} / ${P.length}`)}</li>`).join("")}</ol></details>`:""}
 <details class="ftPr ftAreaPr"><summary><span class="ftPrH">Önizle</span></summary><p class="ftPrT"></p></details></div>`}
 function areaDeco(){let ad=document.getElementById("areaDash"),st=typeof adState==="function"?adState():null;if(!ad||ad.hidden||!st||!st.on)return;
- let side=ad.querySelector(".ovSide");if(!side)return;let a=st.area,old=side.querySelector(".ftAreaBox"),A=areaInfo(a),sig=a+"|"+A.n+"|"+A.open+"|"+BULK_OPEN+"|"+Math.floor(STV/20);
+ let side=ad.querySelector(".ovSide");if(!side)return;stvSync();let a=st.area,old=side.querySelector(".ftAreaBox"),A=areaInfo(a),sig=a+"|"+A.n+"|"+A.open+"|"+BULK_OPEN+"|"+(typeof window.ftStateSig==="function"?STV:Math.floor(STV/20));
  if(old&&old.dataset.sig===sig)return;if(old)old.remove();let h=areaBox(a);if(!h)return;
  let first=side.querySelector(".ovBox");if(first)first.insertAdjacentHTML("beforebegin",h);else side.insertAdjacentHTML("beforeend",h);
  let n=side.querySelector(".ftAreaBox");n.dataset.sig=sig;let d=n.querySelector(".ftAreaPr");d.addEventListener("toggle",()=>{if(d.open)d.querySelector(".ftPrT").textContent=areaPrompt(a,BULK_OPEN)})}
@@ -20623,6 +20624,63 @@ window.sdGloss=function(id,e){if(e){e.preventDefault();e.stopPropagation()}if(ty
 /* İlk karar çiziminde gecikme olmasın: ifade boşta önceden derlenir ve bir kez çalıştırılır */
 (window.requestIdleCallback||(f=>setTimeout(f,400)))(()=>{try{termsIn("Sunucu, DNS ve önbellek kullanılır.",[],"project")}catch(e){}},{timeout:2500});
 window.sdDebug={terms:()=>GL.length,rx:()=>build(),termsIn:(t,a)=>termsIn(t,[],a),fieldTerms:id=>FI[id]?fieldTerms(FI[id]):[],scan:()=>scan(),deco,show:el=>show(el,true),hide,tip:()=>TIP,box:id=>FI[id]?sdBoxHtml(FI[id]):"",pending:()=>DQ.length,flush:()=>{while(DQ.length){let el=DQ.shift();if(el.isConnected&&!el.dataset.sd)deco(el)}}};
+})();
+</script><script id="v26-perf-menu">
+/* Performans — sol menüyü gereksiz çizmeme (2026-12-19). Yalnız çizim zamanı değişir; menünün DOM'u, kurallar, promptlar, state ve
+   JSON aynıdır. renderSideNav, menünün bağlı olduğu hiçbir şey değişmediyse (state, açık / etkin bölüm, menü alanı, dashboard, tembel
+   veri) menüyü yeniden kurmaz; yalnız etkin karar değiştiyse "active" sınıfını taşır. Arama kullanılınca, grup elle açılıp kapatılınca
+   (.ngHead) ya da menü boşsa sonraki çizim tamdır. Sarmalayıcı en dışta olmalı (v26-area-dash da renderSideNav'ı sarar) — bu yüzden
+   DOMContentLoaded'da kurulur. window.navDirty() bir sonraki çizimi tam yaptırır: menüye state dışında bir şeye bağlı yeni bir öğe
+   ekleyen betik o şey değişince bunu çağırmalı. Toplu prompt kartının boyutu v26-fieldtools'taki stvSync kancasıyla düzelir (kart
+   çizilmeden önce state imzası denetlenir; boyut bir çizim geriden gelmez). Kurulum docs/v26/perf_menu_ekle.py. */
+(function(){
+let SIG=null,AF=null,DIRTY=true;
+window.navDirty=function(){DIRTY=true};
+function navSig(){try{let d=typeof window.adState==="function"?window.adState():null;
+ return JSON.stringify(state)+"|"+openSection+"|"+active+"|"+curArea()+"|"+(window.WPC_PEND?1:0)+"|"+(d&&d.on?d.area:"")}catch(e){return null}}
+function wrapNav(){if(typeof renderSideNav!=="function"||typeof sideNav==="undefined"||!sideNav)return;const _r=renderSideNav;
+ renderSideNav=function(){let s=navSig(),q=typeof sideSearchInput!=="undefined"&&sideSearchInput&&sideSearchInput.value;
+  if(!DIRTY&&s!==null&&s===SIG&&!q&&!sideNav.classList.contains("searching")&&sideNav.firstElementChild){
+   if(activeFieldId!==AF){sideNav.querySelectorAll(".subItem.active").forEach(b=>b.classList.remove("active"));
+    if(activeFieldId)sideNav.querySelectorAll('.subItem[data-fid="'+CSS.escape(activeFieldId)+'"]').forEach(b=>b.classList.add("active"));AF=activeFieldId}
+   return}
+  let r=_r.apply(this,arguments);SIG=q?null:s;AF=activeFieldId;DIRTY=false;return r};
+ /* arama öğelere satır içi görünürlük yazar: silinse de sonraki çizim tam */
+ if(typeof sideSearchInput!=="undefined"&&sideSearchInput&&typeof sideSearchInput.oninput==="function"){const _oi=sideSearchInput.oninput;sideSearchInput.oninput=function(){DIRTY=true;return _oi.apply(this,arguments)}}
+ sideNav.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".ngHead"))DIRTY=true},true)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wrapNav);else wrapNav();
+})();
+</script><script id="v26-perf-onizleme">
+/* Performans — kart önizlemelerini gerektikçe çizme (2026-12-19). Tüm kararlar görünümünde (showSection) stil / layout kartlarındaki
+   temsili çizimlerin içi ve sunum görselleri önce boş kutuyla çizilir. Kutunun ölçüsü CSS'teki en-boy oranından gelir (.dsm 16/9
+   overflow:hidden, .pptThumb 16/10), içerik ölçüyü değiştirmez: sayfa yüksekliği ve kaydırma konumu aynı kalır. Görünen kartlar ilk
+   boyamadan önce, kaydırınca görünecekler o karede, kalanı boşta dilimlerle dolar; hepsi dolunca DOM eskisiyle aynıdır. Yazdırma ve
+   Ctrl/⌘+F hepsini hemen doldurur (window.lzFlush). Seçim (setv → refreshField) ve öteki görünümler eskisi gibi tam çizilir.
+   Senaryo / Örnek metinleri geciktirilmez: varsayılan görünümde zaten gizlidir, yerleşimdeki payı ~%4 ölçüldü.
+   Kurulum docs/v26/perf_onizleme_ekle.py; content-visibility neden kullanılmadı: docs/claude-notlar/arayuz.md. */
+(function(){
+if(typeof showSection!=="function"||typeof dsCardPreview!=="function"||typeof dsRender!=="function"||typeof imgUrl!=="function")return;
+const PX="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",RX=/^(<div class="dsmWrap[^>]*)(><div class="dsm [^>]*>)([\s\S]*)(<\/div><\/div>)$/;
+let ON=false,IN=false,ST=[],Q=[],RID=0,RAF=0;
+const ric=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:400}):f=>setTimeout(()=>f(null),30);
+const _img=imgUrl;imgUrl=function(k){if(!IN||!DATA.pptImageStore||!DATA.pptImageStore[k])return _img.apply(this,arguments);ST.push(k);return PX+'" data-lz="'+(ST.length-1)};
+const _ren=dsRender;dsRender=function(){let h=_ren.apply(this,arguments);if(!IN)return h;let m=RX.exec(h);if(!m)return h;ST.push({h:m[3]});return m[1]+' data-lz="'+(ST.length-1)+'"'+m[2]+m[4]};
+const _card=dsCardPreview;dsCardPreview=function(){IN=ON;try{return _card.apply(this,arguments)}finally{IN=false}};
+function fill(el){let x=ST[el.dataset.lz];el.removeAttribute("data-lz");if(typeof x==="string")el.src=_img(x);else if(x)el.firstElementChild.innerHTML=x.h}
+/* Boş kutu kapsayıcı sorgusu (cqw) taşımaz: 162 kutuda stil ve düzen iç içe hesaplanmasın */
+{let st=document.createElement("style");st.id="v26-perf-onizleme-css";st.textContent=".dsmWrap[data-lz]{container-type:normal!important}.dsmWrap[data-lz]>.dsm{padding:0!important}";document.head.appendChild(st)}
+/* görünür aralık (önden pay ile): sıradaki kutuların konumu yalnız okunur, sonra topluca doldurulur */
+function near(pad){if(!Q.length)return;let h=innerHeight,F=[],K=[];for(const el of Q){if(!el.isConnected)continue;let r=el.getBoundingClientRect();(r.width&&r.bottom>-pad&&r.top<h+pad?F:K).push(el)}Q=K;F.forEach(fill)}
+function idle(d){RID=0;let n=0,t=performance.now();while(Q.length&&(n<12||(performance.now()-t<6))){let el=Q.shift();if(el.isConnected)fill(el);n++}next()}
+function next(){if(Q.length&&!RID)RID=ric(idle)}
+window.lzFlush=function(){let q=Q;Q=[];q.forEach(el=>{if(el.isConnected)fill(el)})};
+window.lzLeft=()=>Q.length;
+const _ss=showSection;showSection=function(){ST=[];Q=[];ON=true;let r;try{r=_ss.apply(this,arguments)}finally{ON=false}
+ Q=[...document.getElementById("fieldBox").querySelectorAll("[data-lz]")];if(Q.length){near(200);next()}return r};
+addEventListener("scroll",()=>{if(Q.length&&!RAF)RAF=requestAnimationFrame(()=>{RAF=0;near(600)})},{passive:true,capture:true});
+addEventListener("resize",()=>{if(Q.length)near(600)},{passive:true});
+addEventListener("beforeprint",()=>lzFlush());
+addEventListener("keydown",e=>{if(Q.length&&((e.ctrlKey||e.metaKey)&&(e.key==="f"||e.key==="F"||e.key==="g"||e.key==="p")||e.key==="F3"))lzFlush()},true);
 })();
 </script><script id="v26-perf-ds">
 /* Performans — bölüm çizimi (2026-12-18, Tasarım Stili görevi). Üç kancanın yardımcıları; kaynak docs/v26/v26-perf-ds.js →

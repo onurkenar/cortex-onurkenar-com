@@ -191,7 +191,8 @@ window.ftBulkOpen=(sid,e)=>{if(e){e.preventDefault();e.stopPropagation()}BULK_OP
 const swBtn=(on,click,lab)=>`<button type="button" class="ftOpenSw" role="switch" aria-checked="${on}" data-v26="view" onclick="${click}"><span class="ftSw" aria-hidden="true"></span>${E(lab)}</button>`;
 function partList(kind,key,sid,open){let S=scopeOf(kind,key),P=partsOf(S.secs,open);if(P.length<2)return "";let tot=P.reduce((n,p)=>n+p.n,0);
  return `<details class="ftParts"><summary>Parçalara böl — ${P.length} parça, parça başına en çok ${PART_MAX} madde${tot>PART_MAX*2?" (önerilir)":""}</summary><ol>${P.map((p,i)=>`<li><span>${E(snum(p.secs[0].id))} – ${E(snum(p.secs[p.secs.length-1].id))} · ${p.n} madde<small>${E(sizeTxt(sizeOf(kind,key,open,i)))}</small></span><button type="button" class="ftPrCopy" data-v26="view" data-ftk="${kind}P:${i}" onclick="ftCopyBulk('${kind}P:${i}','${E(sid)}',event)">${ICO}<span class="ftL">Parça ${i+1} / ${P.length}</span></button></li>`).join("")}</ol><p>Parçaları sırayla Claude'a verin; yanıtları tek tek ya da birlikte içe aktarabilirsiniz.</p></details>`}
-function bulkCard(sid){let I=info(sid);if(!I||!I.secN)return "";let O=BULK_OPEN,A=areaInfo(secArea(sid)),g=I.grpKind==="grup";
+function stvSync(){if(typeof window.ftStateSig==="function"&&window.ftStateSig())STV++}
+function bulkCard(sid){stvSync();let I=info(sid);if(!I||!I.secN)return "";let O=BULK_OPEN,A=areaInfo(secArea(sid)),g=I.grpKind==="grup";
  const sub=(n,o)=>O?(o?`${o} madde karar bekliyor`:"karar bekleyen madde yok"):`${n} madde`;
  const SK={sec:["sec",sid],grp:["grp",sid],area:["area",A.area]},szOf=k=>{let x=SK[k];return x?sizeTxt(sizeOf(x[0],x[1],O)):""};
  const item=(k,lab,sb,on)=>`<details class="ftPr ftBulkPr${on?"":" off"}" data-ftk="${k}" data-sid="${E(sid)}"><summary><span class="ftPrH">${E(lab)}<small>${E(sb)}${on&&szOf(k)?" · "+E(szOf(k)):""}</small></span>${on?`<button type="button" class="ftPrCopy" data-v26="view" data-ftk="${k}" onclick="ftCopyBulk('${k}','${E(sid)}',event)" title="Promptu panoya kopyala">${ICO}<span class="ftL">Kopyala</span></button>`:""}</summary><p class="ftPrT"></p></details>`;
@@ -415,7 +416,7 @@ ${cnt?`<small class="ftSz">Tümü: ${E(sizeTxt(sizeOf("area",a,O)))}</small>`:""
 ${P.length>1?`<details class="ftParts"><summary>Parçalara böl — ${P.length} parça${cnt>PART_MAX*2?" (önerilir)":""}</summary><ol>${P.map(p=>`<li><span>${E(p.from)} – ${E(p.to)} · ${p.n} madde<small>${E(sizeTxt(sizeOf("area",a,O,p.k)))}</small></span>${btn(p.k,`Parça ${p.k+1} / ${P.length}`)}</li>`).join("")}</ol></details>`:""}
 <details class="ftPr ftAreaPr"><summary><span class="ftPrH">Önizle</span></summary><p class="ftPrT"></p></details></div>`}
 function areaDeco(){let ad=document.getElementById("areaDash"),st=typeof adState==="function"?adState():null;if(!ad||ad.hidden||!st||!st.on)return;
- let side=ad.querySelector(".ovSide");if(!side)return;let a=st.area,old=side.querySelector(".ftAreaBox"),A=areaInfo(a),sig=a+"|"+A.n+"|"+A.open+"|"+BULK_OPEN+"|"+Math.floor(STV/20);
+ let side=ad.querySelector(".ovSide");if(!side)return;stvSync();let a=st.area,old=side.querySelector(".ftAreaBox"),A=areaInfo(a),sig=a+"|"+A.n+"|"+A.open+"|"+BULK_OPEN+"|"+(typeof window.ftStateSig==="function"?STV:Math.floor(STV/20));
  if(old&&old.dataset.sig===sig)return;if(old)old.remove();let h=areaBox(a);if(!h)return;
  let first=side.querySelector(".ovBox");if(first)first.insertAdjacentHTML("beforebegin",h);else side.insertAdjacentHTML("beforeend",h);
  let n=side.querySelector(".ftAreaBox");n.dataset.sig=sig;let d=n.querySelector(".ftAreaPr");d.addEventListener("toggle",()=>{if(d.open)d.querySelector(".ftPrT").textContent=areaPrompt(a,BULK_OPEN)})}
