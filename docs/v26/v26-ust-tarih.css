@@ -1,0 +1,19 @@
+/* Üst şeritte tarih ve prompt kartı düğmesi (2026-12-21). Tarih ve saat hiçbir genişlikte "…" ile kısalmaz: sığmazsa önce
+   "Son güncelleme:" ön eki görsel olarak düşer, o da sığmazsa satır bütünüyle gizlenir (ipucu metni ve ekran okuyucu tamını verir).
+   Yalnız > 900 px. Kurulum: docs/v26/ust_tarih_ekle.py */
+.verInfo i,.mmVer i{font-style:normal}
+@media (min-width:901px){
+ header .top>.verInfo span{min-width:max-content;max-width:none;text-overflow:clip}
+ header .top>.verInfo{flex:1 1 0;overflow:hidden;container:ver/inline-size}
+ /* v26-ust-sigar.js şerit sığmadıkça bu sınıfları sırayla ekler */
+ header .top.utAd>.brand{flex-basis:160px}
+ header .top.utMcp .mrHTxt,header .top.utAjan .naTxt,header .top.utCel .grCfTxt{display:none}
+ header .top.utAra,header .top.utAra>.actions{column-gap:4px}
+ header .top.utSurum>.verInfo.verInfo{display:block;position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+}
+@container ver (max-width:172px){header .top>.verInfo i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* yer kalmayınca sürüm bilgisi yalnız görsel olarak gizlenir */
+@container hdr (max-width:790px){header .top:has(#mrBtn:not([hidden])):has(#naBtn:not([hidden])):has(#grCfBtn:not([hidden]))>.verInfo{display:block;position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
+@container hdr (max-width:640px){header .top:has(#mrBtn:not([hidden]),#naBtn:not([hidden]),#grCfBtn:not([hidden]))>.verInfo{display:block;position:absolute;width:1px;height:1px;clip-path:inset(50%)}}
+/* prompt kartı: "Yanıtı içe aktar" sığmazsa alt satıra iner */
+.ftPr>summary{flex-wrap:wrap;justify-content:flex-end}

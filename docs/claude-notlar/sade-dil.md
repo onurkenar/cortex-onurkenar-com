@@ -125,3 +125,15 @@ Bilgiler'de (69) bütün kararlara; diğer menülerde yalnız metni yeniden yaz�
 - `denetle.py` › `BOX_MENUS` bu dört menüyü de içerir: buraya kutusuz karar eklenirse `kutu` hatası verir.
 - Zincir testi: geri alma perf_onizleme → perf_menu → perf_tasarim → sade_dil, uygulama ters sırayla. Değişiklik yapmadan
   geri al + uygula birebir aynı md5'i verir (kontrol olarak önce bunu çalıştır).
+
+### Pazarlama ve Satış kutuları (2026-12-21) — 1238 kutu
+
+- İki menüde kutusu olmayan 416 karara `s` / `u` / `w` yazıldı (Pazarlama 197, Satış 219); bu menülerde kutusuz karar
+  kalmadı. Yalnız `f.sd` eklendi; açıklama, seçenek, kural, prompt ve JSON aynı.
+- Pazar yerlerinde (Trendyol, Hepsiburada, N11, Çiçeksepeti, Pazarama, PttAVM, İdefix, eBay) hesap / listeleme / eşitleme /
+  kargo kararlarının metni ortak kalıptandır: birini değiştirince diğerlerine de bakın. eBay'in hesap, listeleme ve kargo
+  metinleri ayrıdır.
+- `denetle.py` › `BOX_MENUS` artık Pazarlama ve Satış'ı da içerir. Kutusuz karar kalan menüler: Proje, Rakipler, Kreatif
+  Tasarım, LinkedIn, Yıllık İçerik & Reklam Planı, İçerik Planlama, Rapor.
+- Zincir testi sırası (v26.108'den beri): geri alma sunum_rapor → urun_ana_liste → perf_onizleme → perf_menu →
+  perf_tasarim → sade_dil, uygulama ters sırayla.

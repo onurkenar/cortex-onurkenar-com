@@ -15,9 +15,10 @@
  function fmt(d,o){try{return d.toLocaleString("tr-TR",Object.assign({timeZone:"Europe/Istanbul",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"},o||{}))}catch(e){return d.toLocaleString("tr-TR")}}
  var d=when(),el=document.createElement("div");
  el.className="verInfo";el.id="verInfo";
- el.innerHTML='<b>Sürüm '+(V?"v"+V:"—")+'</b><span>Son güncelleme: '+(d?fmt(d):"bilinmiyor")+'</span>';
+ el.innerHTML='<b>Sürüm '+(V?"v"+V:"—")+'</b><span><i>Son güncelleme: </i>'+(d?fmt(d):"bilinmiyor")+'</span>';
  el.title=(V?"Sürüm v"+V:"Sürüm bilinmiyor")+(d?" · Son güncelleme: "+fmt(d,{second:"2-digit"})+" (Türkiye saati)":"");
  var a=top.querySelector(".actions");top.insertBefore(el,a||null);
+ var lg=document.querySelector("#modRail .mrLogo");if(lg)lg.title=el.title;
  /* ⋯ menüsü (2026-12-01, kullanıcı isteği: "mobilde ⋯ menüsüne de sürüm bilgisi ekle"): menü her açılışta yeniden
     yazıldığı için altına sürüm satırı gözlemciyle eklenir; tıklanmaz, menünün genişliğini değiştirmez. */
  var mm=document.getElementById("moreMenu");

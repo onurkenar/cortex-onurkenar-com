@@ -206,7 +206,7 @@ function menuHtml(D){let {S,H,todo}=D;
  return h}
 let T=0;function sync(){T=0;let bt=btn();if(!bt)return;let D=data(),n=D.todo.length,all=D.S.length;bt.hidden=!all&&!D.H;bt.classList.toggle("done",!n&&all>0);
  bt.innerHTML=`⇄ <span class="mrHTxt">MCP önerileri</span> ${n?`<span class="mrHN">${n}</span>`:all?`<span class="mrHOk">✓</span>`:""}`;
- bt.title=n?n+" MCP önerisi projeye eklenmedi (toplam "+all+" öneri)":all?"Önerilen "+all+" MCP'nin hepsi projede":"Gizlenen MCP önerileri: "+D.H;
+ bt.setAttribute("aria-label","MCP önerileri"+(n?" "+n:all?", hepsi projede":""));bt.title=n?n+" MCP önerisi projeye eklenmedi (toplam "+all+" öneri)":all?"Önerilen "+all+" MCP'nin hepsi projede":"Gizlenen MCP önerileri: "+D.H;
  let m=document.getElementById("mrMenu");if(m&&!m.hidden){if(bt.hidden)mrClose();else m.innerHTML=menuHtml(D)}}
 const later=()=>{if(!T)T=requestAnimationFrame(sync)};window.mrSync=sync;
 window.mrAll=function(){if(typeof showPage==="function")showPage("agents");AG.kind="mcp";AG.mcp="";AG.edit=null;AG.dept="";renderAgents();window.scrollTo(0,0)};

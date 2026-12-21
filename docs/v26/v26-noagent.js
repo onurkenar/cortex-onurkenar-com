@@ -23,7 +23,7 @@ function menuHtml(L){let off=L.filter(x=>x.A.length),ids=[...new Set(off.flatMap
   h+=`<li><span class="grCfK naK">${x.A.length?"Ajan projede değil":"Ajan atanmamış"}</span><b>${E(path(x.f))}</b>${x.A.length?`<p>Atanan: ${E(x.A.map(a=>a.name).join(", "))}</p>`:`<p>Karardaki “Sorumlu ajan” satırından ajan ekleyin.</p>`}<button type="button" class="linkBtn" onclick="naClose();goToField('${x.f.section}','${x.f.id}')">Karara git →</button>${x.A.length?` <button type="button" class="linkBtn" onclick="naAdd(${E(JSON.stringify(x.A.map(a=>a.id)))})">Projeye ekle</button>`:""}</li>`});
  return h+(g?`</ol>`:"")}
 let T=0;function sync(){T=0;let bt=btn();if(!bt)return;let L=ok()?naList():[],n=L.length;bt.hidden=!n;
- bt.innerHTML=`👤 <span class="naTxt">Ajan seçilmemiş</span> <span class="naN">${n}</span>`;bt.title=n+" verilmiş kararın kuralında sorumlu ajan yok";
+ bt.innerHTML=`👤 <span class="naTxt">Ajan seçilmemiş</span> <span class="naN">${n}</span>`;bt.setAttribute("aria-label","Ajan seçilmemiş "+n);bt.title=n+" verilmiş kararın kuralında sorumlu ajan yok";
  let m=document.getElementById("naMenu");if(m&&!m.hidden){if(n)m.innerHTML=menuHtml(L);else naClose()}}
 const later=()=>{if(!T)T=requestAnimationFrame(sync)};window.naSync=sync;
 window.naToggle=function(){let m=document.getElementById("naMenu");if(m&&!m.hidden)return naClose();
