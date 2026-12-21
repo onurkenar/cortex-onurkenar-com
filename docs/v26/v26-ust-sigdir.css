@@ -1,0 +1,17 @@
+/* Üst şerit sığdırma (2026-12-21): dolu projede "Sürüm vXX.YY" kırpılıyordu. Şeridin kendi genişliğine göre (menü açık / kapalı fark
+   eder) önce "MCP önerileri", sonra "Ajan seçilmemiş" yalnız simge ve sayıya iner; yine sığmazsa etiket yarım kalmaz, tümüyle gizlenir.
+   Yalnız > 900 px. Kurulum: docs/v26/tarayici_uyum_ekle.py */
+@media (min-width:901px){
+ header .head{container:hdr/inline-size}
+ header .top:has(.verInfo)>.verInfo{display:block;height:36px;overflow:hidden}
+ header .top>.verInfo::before{content:"";float:left;width:1px;height:100%;margin-right:-1px}
+ header .top>.verInfo b,header .top>.verInfo span{display:inline-block;vertical-align:top;line-height:18px;min-width:90px;max-width:100%;box-sizing:border-box}
+ header .top>.verInfo b{width:100%;min-width:max-content}
+}
+@container hdr (max-width:990px){header .top:has(#mrBtn:not([hidden])):has(#naBtn:not([hidden])) .mrHTxt{display:none}}
+@container hdr (max-width:905px){header .top:has(#mrBtn:not([hidden])):has(#naBtn:not([hidden])) .naTxt{display:none}}
+/* > 1500 px'te uygulama adı da şeritte */
+@media (min-width:1501px){@container hdr (max-width:1080px){header .top:has(#mrBtn:not([hidden])):has(#naBtn:not([hidden])) .naTxt{display:none}}}
+@container hdr (max-width:860px){header .top:has(#mrBtn:not([hidden])):has(#naBtn:not([hidden])){column-gap:10px}}
+@container hdr (max-width:790px){header .top:has(#mrBtn:not([hidden])):has(#naBtn:not([hidden])):has(#grCfBtn:not([hidden]))>.verInfo{display:none}}
+@container hdr (max-width:640px){header .top:has(#mrBtn:not([hidden]),#naBtn:not([hidden]),#grCfBtn:not([hidden]))>.verInfo{display:none}}

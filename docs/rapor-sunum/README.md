@@ -46,7 +46,7 @@ Her belge için ana prompt: ROL · BAĞLAM (kararların özeti, otomatik) · Kİ
 ## Kullanıcı kararı bekleyenler
 
 1. Menüdeki yer: ayrı ana menü “14. Rapor & Sunum” (öneri) mi, Pazarlama altında grup mu?
-2. `mk_deck` (Sunum) yeni modüle yalnız görünümde taşınsın, “Sunum Türleri” belge kataloğuyla tek kaynakta birleşsin mi (§42 onayı)?
+2. `mk_deck` (Sunum) yeni modüle yalnız görünümde taşınsın, “Sunum Türleri” belge kataloğuyla tek kaynakta birleşsin mi (§42 onayı)? → Karar 2026-12-21: yalnız görünümde taşındı; Sunum Türleri seçenekleri kaldı ve belge önerisi üretiyor.
 3. Dönem rakamları yalnız MCP / dosyadan mı (öneri), Cortex’e elle de girilebilsin mi?
 4. Cortex yalnız prompt mu üretsin (öneri), içinde önizleme de olsun mu?
 5. Ek belgelerden hangileri girsin?

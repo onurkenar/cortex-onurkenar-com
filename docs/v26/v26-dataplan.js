@@ -990,7 +990,7 @@ function x14Warns(){if(!active())return[];let W=[],t="Yıllık plan · enflasyon
   if(has("vp_prod_rules","margin")){let n=R0.filter(r=>num2(r.margin)==null).length;if(n)W.push({id:"vp_prod_list",k:"Eksik bilgi",t:tp,m:`${n} ürün / hizmette brüt kâr marjı girilmedi; ürün bazında başa baş ROAS hesaplanamaz.`})}
   let sn={};R0.forEach(r=>{let k=txt(r.name).toLocaleLowerCase("tr");if(sn[k])W.push({id:"vp_prod_list",k:"Uyumsuzluk",t:tp,m:`“${txt(r.name)}” tabloda birden çok kez var.`});sn[k]=1})
   /* ana listede olmayan satır (2026-12-15, kullanıcı isteği): kalem Ortak Bilgiler'de yeniden adlandırılmış ya da silinmiş olabilir */
-  {let SV=new Set(lines(state.oc_services).map(x=>x.split("|")[0].trim().toLocaleLowerCase("tr")).filter(Boolean));if(SV.size)R0.filter(r=>!SV.has(txt(r.name).toLocaleLowerCase("tr"))).forEach(r=>W.push({id:"vp_prod_list",k:"Uyumsuzluk",t:tp,m:`“${txt(r.name)}” Ortak Bilgiler › Ürün / Hizmet Listesi'nde yok: kalem yeniden adlandırılmış ya da silinmiş olabilir. Adı listedekiyle aynı yazın ya da satırı silin.`}))}}
+  {let SV=new Set(lines(state.oc_services).map(x=>x.split("|")[0].trim().toLocaleLowerCase("tr")).filter(Boolean));if(SV.size)R0.filter(r=>!SV.has(txt(r.name).toLocaleLowerCase("tr"))).forEach(r=>W.push({id:"vp_prod_list",k:"Uyumsuzluk",t:tp,m:`“${txt(r.name)}” Ortak Bilgiler › Ürün / Hizmet Listesi'nde yok: kalem yeniden adlandırılmış ya da silinmiş olabilir. Tablonun altındaki “Ana listede olmayanlar” kutusundan ana listeye ekleyin ya da bir kaleme bağlayın.`}))}}
  return W}
 (window.GR_EXTRA=window.GR_EXTRA||[]).push(x14Warns);
 /* 2026-12-14: ham veride kişisel veri ve geleneksel medya bütçesi */

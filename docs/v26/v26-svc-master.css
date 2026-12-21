@@ -1,0 +1,20 @@
+/* Ana ürün / hizmet listesi (2026-12-21) — kaynak docs/v26/v26-svc-master.css → docs/v26/urun_ana_liste_ekle.py */
+.svcM{display:grid;gap:12px;margin-top:12px;container-type:inline-size}
+.svcM .mkBtns{margin:0;align-items:center}
+.svcMAdd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:13.5px}
+.svcMAdd label{font-weight:600}
+.svcMOut{padding:12px;border:1px solid #f0b46b;border-radius:12px;background:#fff7ec}
+.svcMOut h3{margin:0 0 4px;font-size:14px}
+.svcMOut p{margin:0 0 8px;font-size:13px;color:#6b3a00}
+.svcMR{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);gap:8px;align-items:center;margin-top:8px}
+.svcMR b{overflow-wrap:anywhere}
+.svcMNote{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 12px;margin-bottom:10px;border:1px solid #a9c7ee;border-radius:12px;background:#eef5ff}
+.svcM .svcMNote{margin-bottom:0}
+.svcMNote p{margin:0;flex:1 1 260px;font-size:13.5px;color:#17324f}
+.svcMMsg{margin:8px 0 0;font-size:13px;color:var(--muted)}.svcMMsg:empty{display:none}
+@container (max-width:620px){.svcMAdd,.svcMR{grid-template-columns:minmax(0,1fr)}.svcMAdd .btn,.svcMR .btn{justify-self:start}}
+.prOrphN{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+[data-theme="dark"] .svcMOut{background:#2a1f10;border-color:#9a6a2a}
+[data-theme="dark"] .svcMOut p{color:#f3d3a4}
+[data-theme="dark"] .svcMNote{background:#142233;border-color:#35567c}
+[data-theme="dark"] .svcMNote p{color:#cfe2f7}
