@@ -7335,7 +7335,10 @@
     "none": {
      "explanation": "Müşteri yorumlarını istemek, yanıtlamak ya da izlemek için ayrı bir süreç kurulmaz. Fiziksel adresi olmayan ya da yorum almayan işletmeler için uygundur; yerel aramada görünürlük hedefleniyorsa önerilmez."
     }
-   }
+   },
+   "s": "Müşteri yorumlarını nasıl isteyeceğinizi ve yanıtlayacağınızı belirler. Hediye karşılığı ya da sahte yorum, kaydınızın askıya alınmasına yol açabilir.",
+   "u": "“Yorumu herkesten iste”, “Karşılığında ödül yok” ve “Yorumlara yanıt” seçin; olumsuz yorumlara da kibarca yanıt verin.",
+   "w": "u"
   },
   "mk_th_rival": {
    "options": {
@@ -7369,7 +7372,10 @@
     "exclude": {
      "explanation": "Meta reklamları Threads akışında gösterilmez, yalnız diğer yerleşimlerde yayınlanır. Hedef kitleniz Threads'te değilse ya da bütçeyi bilinen kanallarda tutmak istiyorsanız uygundur."
     }
-   }
+   },
+   "s": "Reklamlarınızın Meta'nın yazı ağırlıklı uygulaması Threads'te de gösterilip gösterilmeyeceğini belirler. Tek başına seçilemez; Instagram akışıyla birlikte kullanılır.",
+   "u": "“Önce sınırlı deneme” seçin; sonuç Instagram'a yakınsa sürdürün. Bütçeniz çok küçükse “Threads akışını hariç tut” daha sadedir.",
+   "w": "b"
   },
   "mk_tt_events": {
    "options": {
@@ -7418,28 +7424,40 @@
     "sistrix": {
      "explanation": "Görünürlük, Sistrix'in görünürlük endeksinden alınır. Ekip Sistrix kullanıyorsa ve zaman içindeki görünürlük eğrisini tek rakamla izlemek istiyorsanız uygundur."
     }
-   }
+   },
+   "s": "Araçlar farklı sayılar gösterdiğinde hangisinin doğru sayılacağını belirler. Her ay başka araca bakarsanız gerçekte ilerleyip ilerlemediğinizi anlayamazsınız.",
+   "u": "Ücretli aracınız yoksa “Search Console (araçlar yardımcı)” seçin; sayılar Google'ın kendi verisidir. Varsa düzenli kullandığınız aracı seçin.",
+   "w": "b"
   },
   "mk_st_access": {
    "options": {
     "seats": {
      "explanation": "Araca giren her kişiye ayrı bir kullanıcı (koltuk) açılır, ortak kullanıcı adı ve şifre paylaşılmaz. Kimin ne yaptığının izlenmesini ve ayrılan kişinin erişiminin kolayca kapatılmasını sağlar."
     }
-   }
+   },
+   "s": "Sıralama izleme aracına kimin nasıl gireceğini ve kullanım hakkının nasıl izleneceğini belirler. Ortak parola, ayrılan birinin girmeye devam etmesine yol açar.",
+   "u": "“Herkes kendi koltuğuyla girer, ortak şifre yok” ve “Ayrılanın erişimi aynı gün kaldırılır” seçin; “koltuk” kişi başı kullanım hakkıdır.",
+   "w": "b"
   },
   "mk_st_domain": {
    "options": {
     "folder": {
      "explanation": "Araçtaki proje sitenin yalnız bir bölümünü, örneğin /blog/ klasörünü kapsar. O bölüm ayrı bir ekip tarafından yönetiliyorsa ya da yalnız onun ayrıca izlenmesi gerekiyorsa uygundur."
     }
-   }
+   },
+   "s": "İzleme aracının sitenizin hangi bölümlerine bakacağını belirler. Blog ya da mağazanız ayrı bir adresteyse ve kapsama girmezse raporlar eksik çıkar.",
+   "u": "“Alan adı ve bütün alt alan adları (önerilen)” seçin; sitenizin bütün bölümlerini kapsar.",
+   "w": "t"
   },
   "mk_st_verify": {
    "options": {
     "none": {
      "explanation": "Site sahipliği araçta doğrulanmadan proje kullanılır. Bazı tarama ve veri özellikleri kısıtlı kalabilir; yalnız kısa süreli bir deneme için uygundur."
     }
-   }
+   },
+   "s": "İzleme aracına sitenin size ait olduğunu nasıl kanıtlayacağınızı belirler. Kanıtlayınca araç sitenizi daha ayrıntılı ve hızlı tarayabilir.",
+   "u": "“Search Console bağlantısı (önerilen)” seçin; Search Console kuruluysa birkaç tıklamayla biter.",
+   "w": "t"
   },
   "mk_st_audit_freq": {
    "options": {
@@ -7452,21 +7470,30 @@
     "monthly": {
      "explanation": "Site ayda bir otomatik taranır. İçeriği seyrek değişen küçük siteler için yeterlidir; bir hata fark edilmeden birkaç hafta yayında kalabilir."
     }
-   }
+   },
+   "s": "İzleme aracının sitenizi ne sıklıkla kontrol edeceğini belirler. Seyrek kontrolde bozuk bir sayfa haftalarca fark edilmeyebilir.",
+   "u": "“Haftalık (önerilen)” seçin. Siteniz çok az değişiyorsa “Aylık” da yeterlidir.",
+   "w": "b"
   },
   "mk_st_rank_freq": {
    "options": {
     "weekly": {
      "explanation": "Anahtar kelimelerdeki sıralamanız haftada bir ölçülür. Günlük dalgalanmaları gürültü olarak ayıklar ve çoğu site için eğilimi görmeye yeter."
     }
-   }
+   },
+   "s": "Google'daki yerinizin ne sıklıkla ölçüleceğini belirler. Sıralama günden güne oynar; her gün bakmak çoğu zaman gereksiz telaş yaratır.",
+   "u": "“Haftalık (önerilen)” seçin. Site taşıma ya da büyük kampanya döneminde “Kritik dönemde günlük, sonra haftalık” uygundur.",
+   "w": "b"
   },
   "mk_st_report_set": {
    "options": {
     "links": {
      "explanation": "Raporda sitenize yeni gelen, kaybolan ve en önemli dış bağlantılar özetlenir. Başka sitelerden alınan bağlantıların sıralamaya etkisini izlemek için eklenir."
     }
-   }
+   },
+   "s": "Arama sonuçlarınızla ilgili raporda nelerin bulunacağını belirler. Yalnız sayı dolu rapor, ne yapılması gerektiğini söylemez.",
+   "u": "“Gerçek veri önce: Search Console ve GA4”, “Sıralama ve görünürlük” ve “Yapılanlar ve sıradaki adımlar” seçin.",
+   "w": "b"
   },
   "au_engines": {
    "options": {
@@ -7479,28 +7506,40 @@
     "seznam": {
      "explanation": "Çekya'da kullanılan yerel arama motoru Seznam'daki görünürlük de denetlenir. Yalnız Çek pazarına hitap eden siteler için anlamlıdır."
     }
-   }
+   },
+   "s": "Kontrolün hangi arama motorları için yapılacağını belirler. Her ek motor, kendine özgü yeni kontroller demektir.",
+   "u": "“Google” seçin; “Bing” de ekleyebilirsiniz. Müşterileriniz ChatGPT gibi araçlara soruyorsa “Yapay zekâ aramaları” seçeneğini de seçin.",
+   "w": "b"
   },
   "au_period": {
    "options": {
     "m3": {
      "explanation": "Son üç ayın verisi bir önceki üç ayla karşılaştırılır. Kısa süreli dalgalanmaları yumuşatır ve düzenli denetimlerde eğilimi görmek için dengeli bir dönemdir."
     }
-   }
+   },
+   "s": "Arama ve ziyaretçi sayılarının hangi döneme ait olacağını ve neyle karşılaştırılacağını belirler. Yanlış dönem, mevsim etkisini sorun gibi gösterebilir.",
+   "u": "“Son 3 ay ve önceki 3 ay (önerilen)” seçin. İşiniz yaz-kış değişiyorsa “Son 12 ay ve önceki yıl” daha doğrudur.",
+   "w": "b"
   },
   "au_lang": {
    "options": {
     "en": {
      "explanation": "Denetim raporunun tamamı İngilizce yazılır. Raporu yabancı bir ekip ya da yabancı dil konuşan bir ajans okuyacaksa uygundur."
     }
-   }
+   },
+   "s": "Raporun hangi dilde yazılacağını belirler. Düzeltmeyi yapacak kişinin rahat okuduğu dil, yanlış anlaşılmayı önler.",
+   "u": "“Türkçe” seçin. Siteyi yurt dışındaki biri düzeltecekse “Türkçe rapor, İngilizce bulgu tablosu” uygundur.",
+   "w": "u"
   },
   "au_recheck": {
    "options": {
     "none": {
      "explanation": "Denetim bir kez yapılır, sonrasında yeniden denetim planlanmaz. Düzeltmelerin gerçekten işe yarayıp yaramadığı ölçülmez; yalnız tek seferlik bir durum tespiti gerekiyorsa uygundur."
     }
-   }
+   },
+   "s": "Kontrolün ne zaman tekrarlanacağını belirler. Tekrar bakılmazsa düzeltildi denilen sorunun sürdüğünü fark etmeyebilirsiniz.",
+   "u": "“Düzeltmelerden sonra doğrulama denetimi (önerilen)” seçin. Sık içerik ekliyorsanız “Üç ayda bir tam denetim” düşünün.",
+   "w": "b"
   },
   "gg_ga4_events": {
    "options": {
@@ -7540,7 +7579,10 @@
     "job_apply": {
      "explanation": "Ziyaretçi bir iş ilanına başvuru gönderdiğinde ölçülür. Kariyer sayfası olan ya da iş ilanı yayımlayan sitelerde başvuru sayısını izlemek için seçilir."
     }
-   }
+   },
+   "s": "Sitenizde hangi hareketlerin sayılacağını belirler: form gönderme, telefona dokunma, satın alma gibi. Sayılmayan hareket sonradan geriye dönük öğrenilemez.",
+   "u": "Size müşteri getiren hareketleri seçin: form, telefon ve WhatsApp tıklaması çoğu işletmeye yeter. Mağazanız varsa “E-ticaret hunisi” ile başlayan seçeneği ekleyin.",
+   "w": "b"
   },
   "mt_px_events": {
    "options": {
@@ -7556,7 +7598,10 @@
     "initiate_checkout": {
      "explanation": "Ziyaretçi ödeme adımına geçtiğinde Meta'ya bildirilir. Ödemeye geçip vazgeçenleri ayrı bir kitle olarak hedeflemek isteyen e-ticaret siteleri için uygundur."
     }
-   }
+   },
+   "s": "Sitenizdeki hangi hareketlerin Meta'ya bildirileceğini belirler: form, telefon tıklaması, sepete ekleme, satın alma gibi. Meta reklamı bu hareketleri yapacak kişilere göstermeye çalışır.",
+   "u": "Hizmet veriyorsanız “Lead — form gönderimi” ile iletişim tıklaması seçeneğini; mağazanız varsa sepet, ödeme ve satın alma seçeneklerini seçin.",
+   "w": "b"
   },
   "mt_ads_account": {
    "options": {
@@ -7569,7 +7614,10 @@
     "eur_market": {
      "explanation": "Harcama euro ile, raporlar hedef pazarın saat dilimine göre tutulur. Ağırlıklı olarak Avrupa pazarına reklam veren işletmeler için uygundur."
     }
-   }
+   },
+   "s": "Meta reklam hesabınızın hangi para birimiyle ve saatle çalışacağını belirler. Hesap açılırken seçilir ve sonradan değiştirilemez; yanlışsa yeni hesap gerekir.",
+   "u": "Türkiye'de fatura kesiyor ve muhasebenizi TL tutuyorsanız “TRY · İstanbul (önerilen)” seçin.",
+   "w": "u"
   },
   "yz_cg_verify": {
    "options": {
@@ -7582,7 +7630,10 @@
     "shopify": {
      "explanation": "Shopify mağazanız bağlanarak işletme sahipliği doğrulanır. Siteniz Shopify üzerinde çalışıyorsa en kısa yoldur."
     }
-   }
+   },
+   "s": "ChatGPT'deki işletme kaydının size ait olduğunu nasıl kanıtlayacağınızı belirler. Kanıtlamadan kayıttaki bilgileri değiştiremezsiniz.",
+   "u": "“DNS TXT kaydı (önerilen)” seçin; alan adı panelinize girebilen kişi kısa bir kayıt ekler. Panele ulaşamıyorsanız “İşletme e-postası” kullanın.",
+   "w": "b"
   },
   "yz_cg_profile": {
    "options": {
@@ -7592,7 +7643,10 @@
     "category": {
      "explanation": "İşletmenin asıl işini anlatan ürün ya da hizmet kategorisi belirtilir. İşletmenizin doğru sorularda önerilmesini sağladığı için önemlidir."
     }
-   }
+   },
+   "s": "ChatGPT'deki işletme kaydınızda hangi bilgilerin güncelleneceğini belirler. Bu bilgiler, sizi soran kişilere gösterilen tanıtımın temelidir.",
+   "u": "“Web sitesi”, “Açıklama”, “Ürün / hizmet kategorisi” ve “Logo ve kapak fotoğrafı” seçin; ürün satıyorsanız teslimat ve iade bilgisini ekleyin.",
+   "w": "u"
   },
   "yz_ads_goal": {
    "options": {
@@ -7602,28 +7656,40 @@
     "impressions": {
      "explanation": "Reklam bütçesi reklamın kaç kez gösterildiğine göre harcanır, yani bin gösterim başına ödenir. Amaç marka bilinirliğini artırmaksa uygundur."
     }
-   }
+   },
+   "s": "ChatGPT'de vereceğiniz reklamın parasını hangi sonuca göre ödeyeceğinizi belirler: görülme, tıklama ya da satış / başvuru. Yanlış hedef, işe yaramayan ziyaretler getirebilir.",
+   "u": "Sitenizde satış ve başvurular sayılıyorsa “Dönüşüm”, henüz sayılmıyorsa “Tıklama” seçin.",
+   "w": "b"
   },
   "yz_google": {
    "options": {
     "merchant": {
      "explanation": "Merchant Center'daki ürün fiyatı, stok durumu ve iade politikaları güncel tutulur. Online ürün satıyorsanız Google'ın yapay zekâ yanıtlarında ürünlerinizin doğru bilgiyle görünmesi için gereklidir."
     }
-   }
+   },
+   "s": "Google'ın yapay zekâ yanıtlarında doğru bilgiyle görünmek için nelerin kontrol edileceğini belirler. Özel bir dosya gerekmez; asıl iş kayıtlarınızın ve sayfalarınızın güncel olmasıdır.",
+   "u": "“İşletme Profili güncel” ve “Yapısal veri sayfayla aynı” seçin; ürün satıyorsanız “Merchant Center güncel” ekleyin.",
+   "w": "b"
   },
   "yz_apple": {
    "options": {
     "details": {
      "explanation": "Apple haritalarındaki işletme kartında logo, çalışma saatleri ve fotoğraflar Ortak Bilgiler'le aynı tutulur. Ziyaretçinin her yerde aynı ve güncel bilgiyi görmesini sağlar."
     }
-   }
+   },
+   "s": "iPhone kullananların haritada ve Siri'de gördüğü işletme bilgilerinizin nasıl düzenleneceğini belirler. Kaydı üstlenmezseniz yanlış saat ya da adres görünmeye devam edebilir.",
+   "u": "Müşteri kabul ettiğiniz bir adres varsa “Konum kartını sahiplen” ve “Logo, saatler, fotoğraflar” seçin; yoksa “Applebot'a izin” yeterlidir.",
+   "w": "u"
   },
   "yz_bots_train": {
    "options": {
     "allow": {
      "explanation": "Yapay zekâ modellerini eğitmek için içerik toplayan botların sitenizi taramasına izin verilir. İçeriğinizin bu modellerin bilgisine girmesini önemsiyorsanız uygundur; içeriğiniz bu modellerin eğitiminde kullanılabilir."
     }
-   }
+   },
+   "s": "Yazılarınızın yapay zekâ araçlarını eğitmek için toplanmasına izin verip vermeyeceğinizi belirler. Aramada görünmekten ayrı bir konudur; içeriğinizin değeriyle ilgilidir.",
+   "u": "Sıradan tanıtım sitesinde “İzin ver” seçebilirsiniz. Özgün araştırma, eğitim ya da ücretli içerik üretiyorsanız “Engelle” seçin.",
+   "w": "u"
   },
   "mk_brand_name": {
    "s": "Markanızın sitede, içeriklerde ve reklamlarda görünecek adıdır. Proje adı çoğu zaman bir iş tanımıdır; ziyaretçinin tanıdığı ad ise budur.",
@@ -11166,7 +11232,10 @@
      "explanation": "Yeni, değişen, yönlendirilen ve silinen sayfalar IndexNow ile anında bildirilir; tek bildirim katılan arama motorlarının hepsiyle (Bing, Yandex, Naver, Seznam, Yep) paylaşılır, Google katılmıyor. Sahiplik, sitenin köküne konan <anahtar>.txt dosyasıyla doğrulanır; anahtar herkese açıktır, gizli sayılmaz. Bing Webmaster ve IndexNow kurulumunun tek kaynağı bu karardır; Yapay Zekâ › Microsoft Copilot ve Bing'de yalnız AI Performance raporu, Bing Places ve Microsoft Merchant Center vardır.",
      "example": "Yeni ürün yayımlanınca site adresi IndexNow'a gönderir; Bing ve diğer katılımcı motorlar aynı anda haberdar olur. Anahtar 8–128 karakterdir (a-z, A-Z, 0-9, tire); UTF-8 metin dosyası https://www.alanadi.com.tr/<anahtar>.txt adresinde açılınca yalnız anahtarı gösterir. Dosya başka klasördeyse keyLocation verilir ve yalnız o klasörün altındaki adresleri kapsar."
     }
-   }
+   },
+   "s": "Sitenizin Microsoft'un arama motoru Bing'e nasıl tanıtılacağını belirler. Yahoo ve DuckDuckGo da sonuçlarında Bing'den yararlandığı için tek kurulum birkaç yere birden etki eder.",
+   "u": "“Site sahipliğini doğrula” ve “Site haritasını gönder” ile başlayın; “Dizine ekleme ve uyarıları izle” seçeneğini de ekleyin.",
+   "w": "t"
   },
   "mk_emlakjet": {
    "options": {
@@ -11174,6 +11243,856 @@
      "explanation": "Emlakjet'te danışman paketleri Flex, Pro ve Premium; ofis paketleri Flex Ofis ve Premium Ofis'tir. Flex ve Flex Ofis'te aylık ücrete ek çağrı başına ücret, Pro ve Premium'da sabit aylık ücretle sınırsız çağrı vardır; Premium Ofis'in fiyatı ofise özeldir. Aktif ilan hakkı Flex ve Pro'da danışman başına 30, Premium'da 40, ofis paketlerinde 40 + danışman başına 10'dur. Fiyat, yükseltme ve iptal koşulları satış ekibinden ya da sözleşmeden yazılı alınır; yetki belgesi kaydı olmadan ilan girilemez."
     }
    }
+  },
+  "mk_gads_types": {
+   "s": "Reklamınızın Google'da nerede ve nasıl görüneceğini belirler: arama sonuçlarında yazı, YouTube'da video, sitelerde görsel gibi. Hepsine birden başlamak bütçeyi böler ve hangisinin işe yaradığını görmeyi zorlaştırır.",
+   "u": "Yalnız “Arama Ağı” ile başlayın: sizin sattığınız şeyi o anda arayan kişilere ulaşır. Diğer türleri ilk sonuçları gördükten sonra ekleyin.",
+   "w": "b"
+  },
+  "mk_gads_yt": {
+   "s": "YouTube'da göstereceğiniz video reklamın süresini ve biçimini belirler. Video buna göre çekilip kurgulandığı için çekimden önce karar verilir.",
+   "u": "Tek video yaptıracaksanız “Atlanabilir yayın içi” seçin; izleyen istemezse geçer. YouTube reklamı düşünmüyorsanız boş bırakın.",
+   "w": "b"
+  },
+  "mk_gads_structure": {
+   "s": "Reklamlarınızın nasıl gruplanacağını belirler. Her grubun kendi bütçesi olur; böylece hangi hizmete ne kadar para ayırdığınızı siz yönetirsiniz.",
+   "u": "Birden çok hizmetiniz varsa “Hizmet bazında” seçin; bütçeniz küçükse ya da tek hizmetiniz varsa “Tek kampanya” yeterlidir.",
+   "w": "b"
+  },
+  "mk_gads_brand": {
+   "s": "Adınızı arayanların, rakiplerinizi arayanların ve ilgisiz aramaların reklamda nasıl ayrılacağını belirler. Ayrılmazsa sizi zaten tanıyan kişiler yeni müşteri gibi görünür, para ilgisiz aramalara gider.",
+   "u": "“Hesap düzeyi negatif liste” ile başlayın: “iş ilanı”, “ücretsiz” gibi ilgisiz aramalarda reklamınız çıkmaz. Rakip adına reklam için önce hukuki görüş alın.",
+   "w": "b"
+  },
+  "mk_gads_bidding": {
+   "s": "Google'ın bir tıklama için ne kadar ödeyeceğinize nasıl karar vereceğini belirler. Yanlış yöntem, bütçeyi sonuç getirmeden hızla bitirebilir.",
+   "u": "Yeni başlıyorsanız “Tıklamaları en üst düzeye çıkar + maks. TBM” seçin; tıklama başına üst sınırı siz koyarsınız. Satış ya da form sayıları birikince değiştirin.",
+   "w": "b"
+  },
+  "mk_gads_troas": {
+   "s": "Reklama harcadığınız her liranın kaç lira satış getirmesini istediğinizi yazarsınız. Örneğin 400 yazmak, 1 TL reklama karşılık 4 TL satış beklemek demektir.",
+   "u": "Geçmiş reklam sonuçlarınıza yakın bir sayı yazın; hiç veriniz yoksa boş bırakın. Çok yüksek hedef, reklamın neredeyse hiç gösterilmemesine yol açar.",
+   "w": "b"
+  },
+  "mk_gads_assets": {
+   "s": "Reklam yazınızın altına eklenecek ek bilgileri belirler: telefon, adres, fiyat, sayfa bağlantıları gibi. Reklamı büyütür ve kişinin aradığını tıklamadan görmesini sağlar.",
+   "u": "“Site bağlantıları”, “Açıklama metinleri” ve “İşletme bilgileri (ad ve logo)” ile başlayın; telefonla müşteri alıyorsanız “Telefon (arama)” ekleyin.",
+   "w": "b"
+  },
+  "mk_gads_lang": {
+   "s": "Google reklamlarınızın hangi dilde yazılacağını belirler. Reklam ile tıklanınca açılan sayfa aynı dilde olmalıdır; yoksa gelen kişi hemen çıkar.",
+   "u": "Müşterileriniz Türkçe konuşuyorsa “Yalnız Türkçe” seçin. İngilizceyi, sitenizin İngilizce sayfaları hazır olunca ekleyin.",
+   "w": "u"
+  },
+  "mk_gads_budget": {
+   "s": "Google reklamına bir ayda harcamayı göze aldığınız toplam tutardır. Google bunu günlere böler; baştan yazmak harcamanın sınırını belli eder.",
+   "u": "Kaybetseniz sizi zorlamayacak bir tutar yazın ve ilk ay sonucu izleyin. Henüz bilmiyorsanız boş bırakın; tahmini sayı yazmayın.",
+   "w": "u"
+  },
+  "gg_services": {
+   "s": "Bu projede Google'ın hangi ücretsiz ve ücretli hizmetlerini kullanacağınızı belirler: ziyaretçi sayımı, arama görünürlüğü, reklam, harita kaydı gibi. Yalnız seçtikleriniz için yeni sorular açılır.",
+   "u": "“Google Tag Manager”, “Google Analytics 4” ve “Search Console” ile başlayın. Müşteri kabul ettiğiniz bir adres varsa “Google İşletme Profili” ekleyin.",
+   "w": "b"
+  },
+  "gg_owner": {
+   "s": "Google hesaplarının kimin adına açılacağını belirler. Hesap kiminse veriler ve reklam geçmişi de onda kalır; çalışan ya da ajans ayrılınca bunları kaybedebilirsiniz.",
+   "u": "“Kurumun alan adlı ortak hesabı (önerilen)” seçin. Ajansınız olsa bile hesabı siz açın, ajansa yalnız kullanma yetkisi verin.",
+   "w": "u"
+  },
+  "gg_access": {
+   "s": "Google hesaplarınıza kimlerin girebileceğini ve hesapların nasıl korunacağını belirler. Tek kişide kalan ya da yalnız parolayla korunan hesap kolayca kaybedilir.",
+   "u": "İlk üç maddeyi seçin: iki sahip, iki adımlı doğrulama ve en düşük yetki. Ajansla çalışıyorsanız “Ajans ve serbest çalışan ayrı kullanıcı” ekleyin.",
+   "w": "b"
+  },
+  "gg_gc_uses": {
+   "s": "Sitenizin Google'ın bulut hizmetlerini ne için kullanacağını belirler: harita göstermek, Google hesabıyla giriş gibi. Bunların bir kısmı kullandıkça ücretlenir, bu yüzden yalnız gerekenler açılır.",
+   "u": "Sitede Google haritası ya da Google ile giriş yoksa boş bırakın. Emin değilseniz sitenizi yapan kişiye “Google Cloud'u ne için kullanacağız?” diye sorun.",
+   "w": "t"
+  },
+  "gg_gc_structure": {
+   "s": "Google bulut hizmetlerinin şirket adına mı, kişi adına mı duracağını ve deneme ile canlı sitenin ayrılıp ayrılmayacağını belirler. Şirkete bağlı olmayan yapı, açan kişi ayrılınca sahipsiz kalabilir.",
+   "u": "“Kuruluş + ortam başına ayrı proje (önerilen)” seçin; yalnız bir harita gösterecek küçük sitede “Tek proje” yeterlidir.",
+   "w": "t"
+  },
+  "gg_gc_budget": {
+   "s": "Google bulut hizmetlerine bir ayda en fazla ne kadar harcanmasını istediğinizi yazarsınız. Hata ya da kötüye kullanımda beklenmedik bir faturayı erkenden fark etmenizi sağlar.",
+   "u": "Beklediğiniz aylık tutarın biraz üstünü yazın; tutarı sitenizi yapan kişiye sorun. Ücretsiz kalmasını beklediğinizde bile düşük bir sınır yazın.",
+   "w": "b"
+  },
+  "gg_gc_cap": {
+   "s": "Belirlediğiniz aylık tutara ulaşılınca ne olacağını belirler. Yalnız uyarı e-postası harcamayı durdurmaz; durdurmak için ayrıca sınır koymak gerekir.",
+   "u": "“Uyarı + API kotalarıyla sınırlama (önerilen)” seçin: hem haber alırsınız hem kullanım sınırlanır. Tam kapatma, sitedeki haritayı da durdurabilir.",
+   "w": "b"
+  },
+  "gg_gc_billing": {
+   "s": "Google bulut faturasının kimin adına olacağını, uyarıların kime gideceğini ve harcamanın nasıl izleneceğini belirler. Uyarıyı kimse görmezse fatura fark edilmeden büyür.",
+   "u": "İlk dört maddeyi seçin: fatura kurumunuzun olsun, uyarı en az iki kişiye gitsin, tutara ayda bir bakılsın.",
+   "w": "b"
+  },
+  "gg_gc_iam": {
+   "s": "Google bulut hesabına kimin girebileceğini ve programların hangi yetkiyle çalışacağını belirler. Gereğinden geniş yetki, bir hesap çalınınca zararı büyütür.",
+   "u": "İlk beş maddeyi seçin ve kalanını teknik ekibinize bırakın. Siz “En az iki sahip / kuruluş yöneticisi” maddesindeki iki kişiyi belirleyin.",
+   "w": "t"
+  },
+  "gg_gc_apis": {
+   "s": "Sitenizin Google hizmetlerine bağlanırken kullandığı dijital anahtarların nasıl korunacağını belirler. Korunmayan anahtarı başkası kullanabilir ve faturası size gelir.",
+   "u": "İlk dört maddeyi seçin; sitede harita varsa “Ücretli API'lerde kota sınırı” ekleyin. Ayarları teknik ekibiniz yapar.",
+   "w": "t"
+  },
+  "gg_gc_oauth": {
+   "s": "Ziyaretçilerin “Google ile giriş yap” düğmesini kullanırken göreceği ekranı ve sizinle paylaşılan bilgileri belirler. Eksik ayar, giriş sırasında uyarı çıkmasına ya da girişin çalışmamasına yol açar.",
+   "u": "İlk beş maddeyi seçin; ayarları teknik ekibiniz yapar. “Yalnız temel kapsamlar”, kişiden yalnız ad ve e-posta gibi temel bilgilerin istenmesi demektir.",
+   "w": "t"
+  },
+  "gg_gc_maps": {
+   "s": "Sitenizdeki Google haritasının maliyetini, güvenliğini ve gizliliğini belirler. Harita belli bir ücretsiz kullanımdan sonra gösterim başına ücretlenir.",
+   "u": "İlk dört maddeyi seçin. Yalnız adresinizi gösterecekseniz canlı harita yerine Google Haritalar'a giden bir bağlantı yetip yetmediğini de sorun.",
+   "w": "t"
+  },
+  "gg_cm_mode": {
+   "s": "Ziyaretçi çerezlere izin vermeden önce Google'ın sayım ve reklam kodlarının çalışıp çalışmayacağını belirler. Kişisel verilerin korunması kuralları açısından önemli bir seçimdir.",
+   "u": "“Temel mod — onaya kadar Google etiketi yüklenmez (önerilen)” seçin; en temkinli yol budur. Gelişmiş modu seçmeden önce hukuk danışmanınıza sorun.",
+   "w": "b"
+  },
+  "gg_cm_defaults": {
+   "s": "Ziyaretçi çerez penceresinde bir şey seçene kadar geçerli olacak ayarları belirler. Yanlış sırada kurulursa kişi “hayır” dese bile veri gönderilebilir.",
+   "u": "İlk üç maddeyi seçin: başlangıçta her şey kapalı durur, ziyaretçi izin verince açılır. Kalanını teknik ekibiniz ihtiyaca göre ekler.",
+   "w": "t"
+  },
+  "gg_cm_checks": {
+   "s": "Çerez penceresinin gerçekten çalıştığının nasıl denetleneceğini belirler. Pencere görünse de arkada veri gönderilmeye devam edebilir; bunu yalnız deneme gösterir.",
+   "u": "Hepsini seçin; bunlar yayından önce yapılacak kontrollerdir. Teknik ekibinizden, “Reddet” seçilince veri gitmediğini size göstermesini isteyin.",
+   "w": "b"
+  },
+  "gg_gtm_method": {
+   "s": "Sayım ve reklam kodlarının ziyaretçinin tarayıcısında mı, ayrıca kendi sunucunuzda mı çalışacağını belirler. Sunuculu yapı daha çok denetim sağlar ama kurulumu ve bakımı ek iştir.",
+   "u": "“Web kapsayıcısı (önerilen)” seçin; çoğu kurumsal site ve küçük mağaza için yeterlidir.",
+   "w": "t"
+  },
+  "gg_gtm_settings": {
+   "s": "Sayım ve reklam kodlarını yöneten aracın hangi kurallarla kullanılacağını belirler. Denenmeden yapılan bir değişiklik ölçümü bozabilir ya da siteyi yavaşlatabilir.",
+   "u": "İlk beş maddeyi seçin. Birden çok kişi kullanacaksa “Adlandırma standardı” ekleyin; böylece neyin ne işe yaradığı anlaşılır.",
+   "w": "t"
+  },
+  "gg_ga4_structure": {
+   "s": "Ziyaretçi sayımının tek yerde mi, ayrı hesaplarda mı toplanacağını belirler. Aynı kişinin iki kez sayılmasını ve denemelerin gerçek rakamlara karışmasını önler.",
+   "u": "Tek siteniz varsa “Tek mülk, tek web akışı (önerilen)” seçin. Ödeme başka bir adreste yapılıyorsa bunu teknik ekibinize söyleyin.",
+   "w": "t"
+  },
+  "gg_ga4_settings": {
+   "s": "Ziyaretçi sayım aracının temel ayarlarını belirler: para birimi, saat, verinin ne kadar saklanacağı, kendi ziyaretlerinizin sayılmaması gibi. Yanlış ayar raporlardaki sayıları yanıltıcı yapar.",
+   "u": "İlk beş maddeyi ve “Kişisel veri gönderilmez” seçeneğini seçin. Ayarları teknik ekibiniz ya da ajansınız yapar.",
+   "w": "t"
+  },
+  "gg_ga4_links": {
+   "s": "Ziyaretçi sayım aracınızın başka hangi Google hizmetleriyle bilgi paylaşacağını belirler. Bağlantı kurulunca reklamın ya da aramanın kaç müşteri getirdiğini tek yerde görürsünüz.",
+   "u": "“Search Console” seçin; reklam veriyorsanız “Google Ads” ekleyin. “BigQuery” yalnız ham veriyle çalışacak bir uzmanınız varsa gerekir.",
+   "w": "b"
+  },
+  "gg_gsc_property": {
+   "s": "Google'a sitenin size ait olduğunu nasıl kanıtlayacağınızı belirler. Kanıtladıktan sonra insanların sizi hangi aramalarla bulduğunu ve sorunlu sayfaları ücretsiz görürsünüz.",
+   "u": "“Alan mülkü — DNS TXT doğrulaması (önerilen)” seçin; sitenizin bütün adreslerini kapsar. Alan adı panelinize girebilen kişi kısa bir kayıt ekler.",
+   "w": "t"
+  },
+  "gg_gsc_settings": {
+   "s": "Google'daki arama görünürlüğünüzü izleyen ücretsiz araçta yapılacak ayarları ve kontrolleri belirler. Kurulup unutulursa siteniz aramadan düştüğünde geç fark edersiniz.",
+   "u": "İlk dört maddeyi ve “Aylık rapor kontrolü” seçeneğini seçin; ayda bir bakacak kişinin adını da belirleyin.",
+   "w": "b"
+  },
+  "gg_ads_account": {
+   "s": "Google reklam hesabının nasıl açılacağını belirler. Kolay görünen basit mod, bütçenin nereye gittiği üzerindeki denetiminizi azaltır.",
+   "u": "“Kurumun yönetici hesabı altında, uzman modu (önerilen)” seçin. Ajansınız varsa hesabı onun değil, sizin adınıza açtırın.",
+   "w": "b"
+  },
+  "gg_ads_settings": {
+   "s": "Google'da reklam yayınlamadan önce yapılacak hesap ayarlarını belirler. Bazı hazır ayarlar açık kalırsa paranız istemediğiniz bölgelere ya da sitelere gidebilir.",
+   "u": "İlk altı maddeyi seçin. Yalnız belli bir şehre hizmet veriyorsanız “Konum seçeneği: Bulunma” ekleyin; reklam o bölgedeki kişilere gösterilir.",
+   "w": "b"
+  },
+  "gg_ads_conv": {
+   "s": "Reklamın kaç satış ya da başvuru getirdiğinin hangi kaynaktan sayılacağını belirler. Google bütçeyi bu sayıya göre yönettiği için yanlış sayım yanlış harcama demektir.",
+   "u": "“Google Ads dönüşüm etiketi birincil, GA4 içe aktarımı ikincil (önerilen)” seçin; küçük ve basit bir başlangıçta “GA4 anahtar etkinliklerinden içe aktarım” yeterlidir.",
+   "w": "b"
+  },
+  "gg_ads_enhanced": {
+   "s": "Formda yazılan e-posta ya da telefonun, okunamaz bir koda çevrilip Google'a gönderilmesine izin verip vermeyeceğinizi belirler. Ölçümü iyileştirir ama kişisel veri kullandığı için onay ister.",
+   "u": "“Kapalı (önerilen başlangıç)” seçin. Açmadan önce hukuk danışmanınızla aydınlatma metninizi ve onay biçimini netleştirin.",
+   "w": "b"
+  },
+  "gg_ads_links": {
+   "s": "Google reklam hesabınızın başka hangi Google hesaplarınızla birlikte çalışacağını belirler. Örneğin harita kaydınız bağlanınca reklamda adresiniz görünebilir.",
+   "u": "Yalnız kullandığınız hesapları seçin: müşteri kabul eden adresiniz varsa “İşletme Profili (konum öğesi)”, ürün satıyorsanız “Merchant Center”.",
+   "w": "b"
+  },
+  "gg_mc_feed": {
+   "s": "Ürünlerinizin adı, fiyatı ve stok bilgisinin Google'a nasıl gideceğini belirler. Bu bilgi güncel kalmazsa Google ürünlerinizi göstermeyi durdurabilir.",
+   "u": "Hazır bir mağaza sistemi kullanıyorsanız “E-ticaret platformu entegrasyonu” seçin. Siteniz özel yazıldıysa kararı teknik ekibinize bırakın.",
+   "w": "t"
+  },
+  "gg_mc_settings": {
+   "s": "Ürünlerinizin Google'da onaylanması için doldurulacak bilgileri belirler: kargo, iade, işletme bilgileri gibi. Eksik ya da sitedekinden farklı bilgi, ürünlerin reddedilmesine yol açar.",
+   "u": "İlk altı maddeyi seçin; kargo ücretinizi ve iade koşullarınızı önceden yazılı hâle getirin. “Ücretsiz listelemeler açık” seçeneğini de ekleyebilirsiniz.",
+   "w": "b"
+  },
+  "gg_gbp_type": {
+   "s": "Google Haritalar'da müşteriye bir adres mi, yoksa hizmet verdiğiniz bölge mi gösterileceğini belirler. Müşteri kabul etmediğiniz bir adresi göstermek yanlış ziyaretlere yol açar.",
+   "u": "Müşteri size geliyorsa “Fiziksel konum”, siz müşteriye gidiyorsanız “Hizmet bölgesi (adres gizli)”, ikisi de varsa karma seçeneği seçin.",
+   "w": "u"
+  },
+  "gg_gbp_settings": {
+   "s": "Google'da ve haritada görünen işletme kaydınızda nelerin doldurulacağını belirler. Yanlış saat ya da telefon, kapınıza gelen müşteriyi kaybettirir.",
+   "u": "İlk altı maddeyi ve “Yorum yanıt düzeni” seçeneğini seçin. Çoğunu kendiniz, Google İşletme Profili üzerinden yapabilirsiniz.",
+   "w": "u"
+  },
+  "gg_ds_sources": {
+   "s": "Tek ekranda göreceğiniz raporun bilgileri nereden alacağını belirler. Yalnız gerçekten kullandığınız kaynakları bağlamak raporu sade ve hızlı tutar.",
+   "u": "“Google Analytics 4” ve “Search Console” seçin; reklam veriyorsanız “Google Ads” ekleyin.",
+   "w": "b"
+  },
+  "gg_ds_settings": {
+   "s": "Raporun kime ait olacağını, kimlerin görebileceğini ve nasıl düzenleneceğini belirler. Rapor bir çalışanın kişisel hesabındaysa o kişi ayrılınca rapor da gidebilir.",
+   "u": "İlk üç maddeyi seçin. Raporu düzenli görmek istiyorsanız “Zamanlanmış e-posta gönderimi” ekleyin; rapor e-postanıza gelir.",
+   "w": "b"
+  },
+  "gg_verify": {
+   "s": "Google kurulumunun gerçekten çalıştığını gösterecek denemeleri belirler. Denenmeyen kurulum çalışıyor gibi görünür, eksikliği haftalar sonra veri yokken anlarsınız.",
+   "u": "Kurduğunuz her hizmetin kendi kontrolünü ve “Farklı tarayıcı ve cihazda deneme” seçeneğini seçin; sonuçları ekran görüntüsüyle isteyin.",
+   "w": "b"
+  },
+  "gg_handover": {
+   "s": "Google kurulumu bitince elinizde hangi belgelerin kalacağını belirler. Bu belgeler olmadan ajans ya da çalışan değiştiğinde her şey baştan araştırılır.",
+   "u": "“Erişim listesi” ve “Kimlik tablosu” seçin; ajansla çalışıyorsanız “Değişiklik kaydı” da isteyin.",
+   "w": "b"
+  },
+  "geo_aio": {
+   "s": "Sayfalarınızın ChatGPT gibi yapay zekâ araçlarının kolayca anlayıp kaynak gösterebileceği biçimde yazılıp yazılmayacağını belirler. Birçok kişi artık sorusunu arama motoru yerine bu araçlara soruyor.",
+   "u": "Müşterileriniz satın almadan önce bilgi topluyorsa açın (Evet). Asıl iş, sık sorulan sorulara sayfalarınızda açık ve doğru yanıt vermektir.",
+   "w": "b"
+  },
+  "llms_txt": {
+   "s": "Yapay zekâ araçlarına sitenizi kısaca tanıtan küçük bir metin dosyasının yayımlanıp yayımlanmayacağını belirler. Herkesin uyduğu bir kural değildir; Google bu dosyayı kullanmadığını söylüyor.",
+   "u": "“Projeye göre değerlendir” seçin; olmaması görünürlüğünüze zarar vermez. Önce sayfalarınızın içeriğini tamamlayın.",
+   "w": "t"
+  },
+  "llms_content": {
+   "s": "Yapay zekâ araçlarına sitenizi tanıtan dosyada nelerin yazacağını ve nasıl güncel tutulacağını belirler. Eski ya da sitede yazmayan bilgi, araçların sizi yanlış anlatmasına yol açabilir.",
+   "u": "“Belirtime uygun yapı”, “Özet Ortak Bilgiler'den” ve “Yalnız dizine açık, kanonik sayfalar” seçeneklerini seçin; gerisini teknik ekibiniz ekler.",
+   "w": "t"
+  },
+  "yz_services": {
+   "s": "Yapay zekâyla ilgili hangi konuların bu projede ele alınacağını belirler: ChatGPT'de görünmek, reklam vermek, sitede yanıt veren asistan gibi. Yalnız seçtikleriniz için yeni sorular açılır.",
+   "u": "“Yapay zekâ tarayıcılarına izinler” ve “Ölçüm ve takip” ile başlayın; işletme profili seçeneğini de ekleyebilirsiniz. Asistan ve reklam sonraya kalabilir.",
+   "w": "b"
+  },
+  "yz_prep": {
+   "s": "Yapay zekâ araçlarına kaydolmadan önce elinizde hazır olması gerekenleri belirler. Her yerde aynı ad, adres ve telefon yazmazsa araçlar sizi karıştırabilir.",
+   "u": "“Tek doğru kaynak: Ortak Bilgiler” ve “Alan adlı kurumsal e-posta” seçin. Kayıt açacaksanız işletme belgelerinizi de hazırlayın.",
+   "w": "b"
+  },
+  "yz_cg_claim": {
+   "s": "ChatGPT'de işletmeniz için bir kayıt varsa onu üstlenip üstlenmeyeceğinizi belirler. Üstlenmediğiniz kayıttaki yanlış bilgiyi kendiniz düzeltemezsiniz.",
+   "u": "Kaydınız varsa “Var olan kaydı sahiplen ve doğrula (önerilen)” seçin. Bu özellik ülkenizde henüz açık değilse “Uygunluk açılana kadar izle” uygundur.",
+   "w": "b"
+  },
+  "yz_cg_ops": {
+   "s": "ChatGPT'deki işletme kaydınızı kimin yöneteceğini ve sonuçlarının nasıl izleneceğini belirler. Sahibi belli olmayan kayıt zamanla eskir.",
+   "u": "“Ekip ve ajans erişimi” ve “İstatistikler aylık raporlanır” seçin. “uygunsa” yazan seçenekleri, hesabınızda gerçekten açıldıysa ekleyin.",
+   "w": "b"
+  },
+  "yz_ads_setup": {
+   "s": "ChatGPT'de reklam vermeden önce yapılacak hazırlıkları belirler: fatura, sonuçların sayılması, açılacak sayfa gibi. Hazırlık yapılmazsa reklamın işe yarayıp yaramadığı anlaşılmaz.",
+   "u": "“Kurumsal hesap ve fatura”, “UTM parametreleri” ve “Haftalık gözden geçirme” seçin. Ölçüm kodu için ziyaretçi onayı gerekir; teknik ekibinize sorun.",
+   "w": "b"
+  },
+  "yz_shop_channels": {
+   "s": "Ürünlerinizin hangi yapay zekâ araçlarında alışveriş önerisi olarak çıkabilmesi için hazırlanacağını belirler. Kanalların bir kısmı henüz her ülkede açık değildir.",
+   "u": "“Google Merchant Center (AI Mode / Gemini)” ile başlayın. Diğerlerini seçmeden önce seçenek açıklamasındaki ülke bilgisine bakın.",
+   "w": "b"
+  },
+  "yz_shop_data": {
+   "s": "Ürün bilgilerinizin yapay zekâ alışveriş kanallarında nasıl doğru tutulacağını belirler. Sitede başka, kanalda başka fiyat görünmesi ürününüzün kaldırılmasına ve şikâyete yol açabilir.",
+   "u": "“Sabit ürün kimliği”, “Zorunlu alanlar eksiksiz”, “Fiyat ve stok eşitliği” ve “Product / Offer yapısal verisi” seçin.",
+   "w": "b"
+  },
+  "yz_microsoft": {
+   "s": "Microsoft'un arama motoru Bing'de ve yapay zekâ aracı Copilot'ta görünmek için yapılacakları belirler. Copilot yanıtlarında Bing'deki bilgilerden yararlanır.",
+   "u": "“Bing Webmaster AI Performance raporu” seçin; müşteri kabul ettiğiniz bir adres varsa “Bing Places kaydı” ekleyin.",
+   "w": "b"
+  },
+  "yz_perplexity": {
+   "s": "Perplexity adlı yapay zekâ arama aracında kaynak olarak görünebilmek için yapılacakları belirler. Araç sitenizi okuyamazsa yanıtlarında sizi kaynak gösteremez.",
+   "u": "“PerplexityBot'a izin” seçin. “Merchant Program” yalnız ürün satan ve ülkesi desteklenen işletmeler içindir.",
+   "w": "b"
+  },
+  "yz_meta_ai": {
+   "s": "WhatsApp ve Messenger'da müşteri sorularını Meta'nın yapay zekâsının yanıtlayıp yanıtlamayacağını belirler. Zaman kazandırır ama yanlış yanıt verirse sorumluluk işletmenizde kalır.",
+   "u": "“Bekleme listesi / uygunluk kontrolü” seçin. Sağlık, finans ya da hukuk alanındaysanız “Kullanma” daha güvenlidir.",
+   "w": "b"
+  },
+  "yz_bots_search": {
+   "s": "Yapay zekâ arama araçlarının sitenizi okuyup yanıtlarında kaynak göstermesine izin verip vermeyeceğinizi belirler. Engellerseniz o aracın yanıtlarında görünmezsiniz.",
+   "u": "Daha çok kişiye ulaşmak istiyorsanız hepsini seçin; bu izin, sayfalarınızı zaten herkesin görebildiği hâliyle okutur.",
+   "w": "b"
+  },
+  "yz_bots_tech": {
+   "s": "Yapay zekâ araçlarına verdiğiniz izinlerin sitede gerçekten uygulanmasını sağlar. Güvenlik ayarları, izin verdiğiniz bir aracı habersizce engelleyebilir.",
+   "u": "“CDN / güvenlik duvarı uyumu”, “Loglarda doğrulama” ve “Gizli içerik erişim kontrolüyle” seçin; işi teknik ekibiniz yapar.",
+   "w": "t"
+  },
+  "yz_as_source": {
+   "s": "Sitenizdeki yapay zekâ asistanının yanıtlarını hangi bilgilere dayandıracağını belirler. Kaynağı sınırlı olmayan asistan sizin adınıza yanlış fiyat ya da söz verebilir.",
+   "u": "“Yalnız site içeriği ve onaylı belgeler (önerilen)” seçin. Mağazanız varsa sipariş durumunu gösteren seçeneği sonra değerlendirin.",
+   "w": "b"
+  },
+  "yz_as_rules": {
+   "s": "Sitenizdeki yapay zekâ asistanının uyacağı kuralları belirler: kendini tanıtma, insana aktarma, hangi bilgileri istemeyeceği gibi. Kuralsız asistan hem müşteriyi hem işletmeyi zor durumda bırakır.",
+   "u": "En az ilk dört maddeyi seçin: yapay zekâ olduğunu söylesin, isteyeni insana aktarsın, gereksiz kişisel bilgi istemesin, aydınlatma metni gösterilsin.",
+   "w": "b"
+  },
+  "yz_monitor_set": {
+   "s": "Yapay zekâ araçlarının sizden söz edip etmediğini nasıl izleyeceğinizi belirler. İzlemezseniz yanlış bilgi yayıldığını müşteriden duyarsınız.",
+   "u": "“Aylık test soruları” ile başlayın: ayda bir, müşterinizin soracağı soruları bu araçlara sorup yanıtı not edin. “Analitikte ayrı kanal” da ekleyin.",
+   "w": "b"
+  },
+  "yz_handover": {
+   "s": "Yapay zekâ ayarları bitince elinizde hangi belgelerin kalacağını belirler. Hangi hesabın nerede ve kimde olduğu yazılı değilse sonradan bulmak zordur.",
+   "u": "“Platform ve erişim listesi” ve “Üç ayda bir gözden geçirme” seçin; bu alan hızlı değiştiği için dönemsel bakış önemlidir.",
+   "w": "b"
+  },
+  "mk_meta_objectives": {
+   "s": "Facebook ve Instagram reklamınızdan ne beklediğinizi belirler: form doldurulması, mesaj gelmesi, satış ya da ziyaret. Meta reklamı, seçtiğiniz işi yapma olasılığı yüksek kişilere gösterir.",
+   "u": "Müşteriyle yazışarak satış yapıyorsanız “WhatsApp / Messenger mesaj”, sitenizden satıyorsanız “Web sitesi dönüşümü” seçin. Talep bekliyorsanız “Trafik” seçmeyin.",
+   "w": "b"
+  },
+  "mk_meta_prereq": {
+   "s": "Facebook ve Instagram'da reklam vermeden önce tamamlanması gerekenleri belirler. Eksik kalırsa reklam reddedilebilir ya da sonuçları doğru sayılmaz.",
+   "u": "En az “Canlı gizlilik / aydınlatma sayfası” ve “İşletme portföyü yetkileri (Meta Business Suite)” seçin; siteye ziyaretçi çekecekseniz “Meta Pixel” ekleyin.",
+   "w": "b"
+  },
+  "mk_meta_audience": {
+   "s": "Reklamınızın kimlere gösterileceğini belirler. Çok dar bir grup reklamı pahalılaştırır; çok genişi hizmet vermediğiniz yerlere para harcatır.",
+   "u": "Yeni başlıyorsanız “Konum + ilgi alanı” seçin ve yalnız hizmet verdiğiniz bölgeyi girin. Müşteri listesini, kişilerin izni yoksa kullanmayın.",
+   "w": "b"
+  },
+  "mk_meta_creative": {
+   "s": "Reklam görsellerinizin ve videolarınızın hangi en-boy ölçüsünde hazırlanacağını belirler. Yanlış ölçüde görselin kenarları kesilir, yazılar okunmaz.",
+   "u": "“4:5 görsel” ve “9:16 video” seçin: ilki akışta, ikincisi telefonu dolduran hikâye ve Reels alanlarında iyi görünür.",
+   "w": "b"
+  },
+  "mk_meta_form": {
+   "s": "Facebook ve Instagram'da siteye gitmeden doldurulan başvuru formunun nasıl olacağını belirler. Çok kolay form çok başvuru getirir ama bir kısmı ilgisiz olur.",
+   "u": "“Yüksek niyet (inceleme ekranı)” ve “KVKK aydınlatma + ayrı açık rıza kutusu” seçin; ilki kişinin göndermeden önce bilgilerini gözden geçirmesini sağlar.",
+   "w": "b"
+  },
+  "mk_meta_bidding": {
+   "s": "Meta'nın bütçenizi hangi kurala göre harcayacağını belirler. Sınır koyan yöntemler, elinizde geçmiş sonuç yoksa reklamın hiç gösterilmemesine yol açabilir.",
+   "u": "“En yüksek hacim (Highest volume) (önerilen)” seçin; geçmiş veri istemez. Diğerlerini sonuç başına maliyetinizi öğrendikten sonra deneyin.",
+   "w": "b"
+  },
+  "mk_meta_roas": {
+   "s": "Meta reklamına harcadığınız 1 TL'nin en az kaç liralık satış getirmesini istediğinizi yazarsınız. Örneğin 1,10 yazmak, 1 TL reklama en az 1,10 TL satış beklemek demektir.",
+   "u": "Geçmiş reklam sonucunuza yakın bir sayı yazın; veriniz yoksa boş bırakın. Hedef çok yüksekse Meta reklamı çok az gösterir.",
+   "w": "b"
+  },
+  "mk_meta_budget": {
+   "s": "Facebook ve Instagram reklamlarına bir ayda harcayacağınız toplam tutardır. Günlük harcama biraz oynayabilir; aylık tutarı baştan yazmak sınırı belli eder.",
+   "u": "Kaybetseniz sizi zorlamayacak bir tutar yazın ve ilk ay sonucu izleyin. Henüz bilmiyorsanız boş bırakın; tahmini sayı yazmayın.",
+   "w": "u"
+  },
+  "mt_services": {
+   "s": "Meta'nın (Facebook, Instagram, WhatsApp) hangi hesap ve araçlarının bu projede kurulacağını belirler. Yalnız seçtikleriniz için yeni sorular açılır.",
+   "u": "“İşletme portföyü (Meta Business Suite)” ve kullandığınız hesapları seçin. Reklam vermeyecekseniz reklam hesabını ve pikseli seçmeyin.",
+   "w": "b"
+  },
+  "mt_owner": {
+   "s": "Facebook, Instagram ve reklam hesaplarınızın kimin adına duracağını belirler. Ajansın ya da çalışanın adına duran hesapta takipçileriniz ve reklam geçmişiniz onda kalır.",
+   "u": "“Kurumun kendi işletme portföyü (önerilen)” seçin. Hesaplarınız şu an başkasındaysa kuruma taşıma seçeneğini seçip bunu ilk iş yapın.",
+   "w": "u"
+  },
+  "mt_access": {
+   "s": "Facebook, Instagram ve WhatsApp hesaplarınıza kimin hangi yetkiyle gireceğini belirler. Tek kişinin girebildiği hesap, o kişi parolasını kaybedince ulaşılamaz olabilir.",
+   "u": "“En az iki tam kontrollü yönetici” ve “Herkes için iki faktörlü doğrulama zorunlu” seçin; ajansınız varsa “Ajansa iş ortağı erişimi” ekleyin.",
+   "w": "b"
+  },
+  "mt_cm_mode": {
+   "s": "Meta'nın sitenizdeki izleme kodunun, ziyaretçi çerezlere izin vermeden önce çalışıp çalışmayacağını belirler. İzinsiz izleme, kişisel verilerin korunması açısından risklidir.",
+   "u": "“Onaydan önce piksel yüklenmez (önerilen)” seçin; en sade ve temkinli yol budur.",
+   "w": "b"
+  },
+  "mt_privacy": {
+   "s": "Meta araçlarıyla toplanan kişisel bilgiler için hangi yasal metin ve kuralların hazırlanacağını belirler. Bilgiler yurt dışına gidebildiği için ziyaretçiye bunun açıkça anlatılması gerekir.",
+   "u": "Reklam ya da izleme kodu kullanıyorsanız ilk dört maddeyi seçin ve metinleri hukuk danışmanınıza onaylatın.",
+   "w": "b"
+  },
+  "mt_msg_consent": {
+   "s": "WhatsApp, Instagram ve Messenger'dan kampanya mesajı göndermeden önce kişiden nasıl izin alınacağını belirler. İzinsiz reklam mesajı yasal yaptırıma ve hattın kapatılmasına yol açabilir.",
+   "u": "Kampanya mesajı atacaksanız “Pazarlama mesajı için önceden onay”, “Onay kaydı” ve “Ret hemen uygulanır” seçin; kuralları hukuk danışmanınıza teyit ettirin.",
+   "w": "b"
+  },
+  "mt_px_method": {
+   "s": "Reklamdan gelen satış ve başvuruları Meta'ya bildiren kodun siteye nasıl kurulacağını belirler. Yalnız tarayıcıda çalışan kod, bazı işlemleri kaçırabilir.",
+   "u": "“Piksel + kendi sunucumuzdan Conversions API (önerilen)” seçin; hazır mağaza sistemi kullanıyorsanız “Platformun resmî Meta entegrasyonu” daha kolaydır.",
+   "w": "t"
+  },
+  "mt_px_settings": {
+   "s": "Meta'nın sayım kodunun doğru ve güvenli çalışması için yapılacak ayarları belirler. Yanlış ayarda aynı satış iki kez sayılır, reklam olduğundan başarılı görünür.",
+   "u": "İlk dört maddeyi ve “Adreste ve parametrede kişisel veri yok” seçeneğini seçin; ayarları teknik ekibiniz yapar.",
+   "w": "t"
+  },
+  "mt_page_settings": {
+   "s": "Facebook Sayfanızda hangi bilgilerin doldurulacağını ve nasıl yönetileceğini belirler. Eksik iletişim bilgisi, sizi bulan kişinin ulaşamadan gitmesine yol açar.",
+   "u": "İlk altı maddeyi seçin. “Eylem düğmesi”, sayfanın üstündeki “Ara” ya da “Mesaj gönder” gibi düğmedir; size en çok müşteri getiren yolu bağlayın.",
+   "w": "u"
+  },
+  "mt_page_inbox": {
+   "s": "Facebook ve Instagram'dan gelen mesajların nasıl ve ne kadar sürede yanıtlanacağını belirler. Yanıtsız kalan mesaj çoğu zaman kaybedilen müşteridir.",
+   "u": "“Tek gelen kutusu”, “Anında yanıt ve mesai dışı mesajı” ve “Yanıt süresi hedefi” seçin; mesajlara bakacak kişiyi de belirleyin.",
+   "w": "u"
+  },
+  "mt_ig_type": {
+   "s": "Instagram hesabınızın işletme mi, içerik üreticisi mi sayılacağını belirler. İşletme hesabında telefon ve adres düğmesi gibi araçlar bulunur.",
+   "u": "Bir işletme ya da kurumsanız “İşletme hesabı (önerilen)” seçin; kendi adınızla içerik üreten biriyseniz içerik üreticisi hesabı uygundur.",
+   "w": "u"
+  },
+  "mt_ig_settings": {
+   "s": "Instagram hesabınızda yapılacak temel ayarları belirler: güvenlik, profil bilgileri, iletişim düğmeleri. Korumasız hesap çalınırsa takipçileriniz de gider.",
+   "u": "“İki faktörlü doğrulama”, “Profil: ad, kategori, biyografi” ve “İletişim düğmeleri” ile başlayın; “İşletme portföyüne ve Sayfaya bağlı” seçeneğini de ekleyin.",
+   "w": "u"
+  },
+  "mt_ig_api": {
+   "s": "Instagram gönderilerinizin sitenizde kendiliğinden görünüp görünmeyeceğini ve bunun hangi yolla yapılacağını belirler. Bağlantı zaman zaman yenilenmezse o bölüm boş kalır.",
+   "u": "“Kullanılmayacak” seçin; sitede Instagram hesabınıza giden bir bağlantı çoğu işletmeye yeter.",
+   "w": "t"
+  },
+  "mt_wa_platform": {
+   "s": "WhatsApp'ı telefondaki uygulamadan mı, yoksa yazılıma bağlı profesyonel hatla mı kullanacağınızı belirler. Profesyonel hat otomatik bildirim gönderebilir ama kurulumu ve ücreti vardır.",
+   "u": "Mesajları birkaç kişi yanıtlıyorsa “WhatsApp Business uygulaması” seçin. Çok temsilci ya da otomatik bildirim gerekince diğerlerine geçin.",
+   "w": "b"
+  },
+  "mt_wa_settings": {
+   "s": "WhatsApp hattınızın numarasını, tanıtım bilgilerini ve güvenliğini belirler. Numara bir çalışanın kişisel hattıysa ayrıldığında müşteri yazışmaları da onunla gider.",
+   "u": "“Kuruma ait numara”, “İşletme profili” ve “İki adımlı doğrulama PIN'i” seçin. “(Cloud API)” yazanlar yalnız profesyonel hat içindir.",
+   "w": "b"
+  },
+  "mt_wa_messaging": {
+   "s": "WhatsApp'tan ne zaman, hangi tür mesaj gönderilebileceğini belirler. Meta'nın kurallarına uymayan ya da çok şikâyet alan hattın mesaj göndermesi kısıtlanabilir.",
+   "u": "Uygulamayı kullanıyorsanız “Karşılama ve mesai dışı yanıtı” yeterlidir. Profesyonel hatta ilk üç maddeyi ve “Ret anahtar kelimeleri” seçeneğini ekleyin.",
+   "w": "b"
+  },
+  "mt_wa_site": {
+   "s": "Sitenizden ve reklamlarınızdan WhatsApp'a nasıl geçileceğini belirler. Tıklamalar sayılmazsa WhatsApp'ın size kaç talep getirdiğini bilemezsiniz.",
+   "u": "“wa.me bağlantısı” ve “Tıklama dönüşüm olarak ölçülür” seçin: ilki sitedeki WhatsApp düğmesi, ikincisi o düğmeye basanların sayılmasıdır.",
+   "w": "b"
+  },
+  "mt_ads_settings": {
+   "s": "Meta reklam hesabında ödeme, fatura, harcama sınırı ve kurallara uyum için yapılacakları belirler. Eksik ayar, reklamın durmasına ya da istenmeyen harcamaya yol açabilir.",
+   "u": "“Kurumun portföyünde, rollerle”, “Fatura bilgileri ve vergi”, “Ödeme yöntemi ve yedek” ve “Hesap harcama limiti” seçin.",
+   "w": "b"
+  },
+  "mt_ads_links": {
+   "s": "Meta reklam hesabınıza hangi hesapların bağlanacağını belirler. Örneğin WhatsApp numaranız bağlı değilse reklamdan WhatsApp'a mesaj alamazsınız.",
+   "u": "“Facebook Sayfası ve Instagram hesabı” ve “Veri kümesi (piksel)” seçin; yazışarak satıyorsanız “WhatsApp numarası” ekleyin.",
+   "w": "b"
+  },
+  "mt_cat_source": {
+   "s": "Ürün listenizin Facebook, Instagram ve WhatsApp'a nasıl aktarılacağını belirler. Elle girilen liste kısa sürede eskir ve yanlış fiyat gösterir.",
+   "u": "Siteniz özel yazıldıysa “Planlı veri feed'i (önerilen)”, hazır mağaza sistemi kullanıyorsanız “Platformun Meta entegrasyonu” seçin.",
+   "w": "t"
+  },
+  "mt_cat_settings": {
+   "s": "Meta'daki ürün listenizin nasıl doğru tutulacağını ve nerelerde gösterileceğini belirler. Sitedekinden farklı fiyat, hem müşteriyi kızdırır hem ürünün reddine yol açar.",
+   "u": "“Ürün kimlikleri pikselle aynı”, “Zorunlu alanlar eksiksiz”, “Fiyat ve stok sitedekiyle aynı” ve “Teşhis ekranı izlenir” seçin.",
+   "w": "b"
+  },
+  "mt_verify": {
+   "s": "Meta kurulumunun gerçekten çalıştığını gösterecek denemeleri belirler. Denenmeden açılan reklam, sonuçları sayılmadan para harcayabilir.",
+   "u": "Sitede izleme kodu varsa “Onay reddi testi” ve “Test Olayları ve tekilleştirme”; WhatsApp kurduysanız “WhatsApp test mesajı” seçin.",
+   "w": "b"
+  },
+  "mt_handover": {
+   "s": "Meta kurulumu bitince elinizde hangi belgelerin kalacağını belirler. Ajans ya da çalışan değiştiğinde hesapları yeniden aramak zorunda kalmazsınız.",
+   "u": "“Erişim listesi” ve “Varlık ve kimlik tablosu” seçin; birden çok kişi çalışıyorsa “Değişiklik kaydı” ekleyin.",
+   "w": "b"
+  },
+  "seo_engines": {
+   "s": "Sitenizin Google dışında hangi arama motorlarında da bulunmasını istediğinizi belirler. Her biri için ayrı kayıt ve bakım gerekir; kullanılmayan motorlar boşa iş çıkarır.",
+   "u": "Türkiye'deki müşteriler için “Google” ve “Bing” seçin. Diğerlerini yalnız o ülkeye o dilde satış yapıyorsanız ekleyin.",
+   "w": "b"
+  },
+  "seo_yandex": {
+   "s": "Sitenizin Rusya kökenli arama motoru Yandex'e nasıl tanıtılacağını belirler. Yandex'in bazı kuralları Google'dan farklıdır, bu yüzden ayrı kurulum ister.",
+   "u": "“Site sahipliğini doğrula”, “Site haritasını gönder” ve “Dizine ekleme ve uyarıları izle” seçin; gerisini teknik ekibiniz belirler.",
+   "w": "t"
+  },
+  "seo_naver": {
+   "s": "Sitenizin Güney Kore'nin arama motoru Naver'e nasıl tanıtılacağını belirler. Yalnız Korece içeriğiniz ve Güney Kore'de müşteriniz varsa işe yarar.",
+   "u": "“Naver Search Advisor'a ekle ve doğrula” ve “Site haritasını bildir” seçin. Güney Kore'ye satışınız yoksa hedef arama motorlarından Naver'i çıkarın.",
+   "w": "t"
+  },
+  "seo_baidu": {
+   "s": "Sitenizin Çin'in arama motoru Baidu'ya nasıl tanıtılacağını belirler. Çin'de yayın yapmak resmî kayıt ister; bu kayıt olmadan teknik hazırlık tek başına yetmez.",
+   "u": "Önce “ICP kaydı” ile başlayan seçeneği bir hukuk danışmanıyla netleştirin. Çin'e satışınız yoksa hedef arama motorlarından Baidu'yu çıkarın.",
+   "w": "b"
+  },
+  "seo_seznam": {
+   "s": "Sitenizin Çekya'nın arama motoru Seznam'a nasıl tanıtılacağını belirler. Yalnız Çekçe içeriğiniz ve Çekya'da müşteriniz varsa işe yarar.",
+   "u": "“Seznam Webmaster'da doğrula” ve “Site haritasını robots.txt'de belirt” seçin. Çekya'ya satışınız yoksa hedef arama motorlarından Seznam'ı çıkarın.",
+   "w": "t"
+  },
+  "seo_level": {
+   "s": "Sitenizin aramalarda bulunması için ne kadar çalışılacağını belirler. Seviye yükseldikçe yazı hazırlama, bakım ve maliyet de artar.",
+   "u": "“Standart” seçin; çoğu işletme sitesi için dengelidir. Müşterilerinizin çoğu Google aramasıyla gelecekse “Gelişmiş” düşünün.",
+   "w": "b"
+  },
+  "heading_rules": {
+   "s": "Sayfalardaki başlıkların düzenini belirler: bir ana başlık, altında bölüm başlıkları. Düzenli başlıklar hem Google'ın hem ekran okuyucu kullanan görme engellilerin sayfayı anlamasını sağlar.",
+   "u": "“Her sayfada tek ve görünür H1”, “Seviye atlanmaz (H2 → H3 → H4)” ve “Başlıklar açıklayıcı ve tekil” seçin.",
+   "w": "t"
+  },
+  "canonical_rules": {
+   "s": "Aynı sayfa birkaç farklı adresten açılabiliyorsa Google'a hangisinin asıl olduğunu söyler. Söylenmezse sayfalarınız birbirine rakip olur, aramada yanlış adres çıkabilir.",
+   "u": "“Her sayfada kendini gösteren mutlak canonical” ve “Tek yöntem, tutarlı sinyaller” seçin; gerisini teknik ekibiniz ekler.",
+   "w": "t"
+  },
+  "robots_meta_rules": {
+   "s": "Her sayfanın aramada görünüp görünmeyeceğini söyleyen gizli notun nasıl yönetileceğini belirler. Yanlış bırakılan tek bir not, bütün sitenin Google'dan silinmesine yol açabilir.",
+   "u": "“Test ortamında noindex, canlıda kontrol” ve “Yayın öncesi otomatik robots denetimi” seçin; en pahalı hatayı bu ikisi önler.",
+   "w": "t"
+  },
+  "noindex_page_types": {
+   "s": "Hangi sayfaların Google'da çıkmaması gerektiğini belirler: sepet, hesap, teşekkür sayfası gibi. Bu sayfalar arayan kişiye yaramaz, bazıları kişisel bilgi de içerir.",
+   "u": "Sitenizde bulunan “Sepet ve ödeme adımları”, “Hesap ve panel sayfaları” ve “Teşekkür ve onay sayfaları” türlerini seçin; hizmet ve ürün sayfalarına dokunmayın.",
+   "w": "b"
+  },
+  "og_rules": {
+   "s": "Sayfanızın bağlantısı WhatsApp'ta ya da sosyal medyada paylaşılınca çıkan görseli, başlığı ve kısa yazıyı belirler. Boş ya da yanlış görsel, bağlantıya tıklanmasını azaltır.",
+   "u": "“Temel etiket seti”, “Paylaşım görseli kuralları” ve “Varsayılan paylaşım görseli” seçin; kendi görseli olmayan sayfada bu yedek görsel çıkar.",
+   "w": "b"
+  },
+  "meta_desc_rules": {
+   "s": "Google sonuçlarında başlığın altında çıkabilen iki satırlık tanıtımın nasıl yazılacağını belirler. Sıralamayı pek etkilemez ama kişinin size tıklayıp tıklamayacağını etkiler.",
+   "u": "“Her sayfaya özgü açıklama” ve “Önce kritik sayfalar” seçin: ana sayfa ve en çok kazandıran sayfalardan başlayın.",
+   "w": "b"
+  },
+  "tenant_subdomain_seo": {
+   "s": "Sitenizdeki kurumlara verilen ayrı adreslerin Google'da nasıl görüneceğini belirler. Aynı ilan hem orada hem ana sitede çıkarsa Google hangisini göstereceğini karıştırır.",
+   "u": "“profil indekslenir, ilanlar ana siteye canonical verir” seçin: kurumun tanıtım sayfası aramada çıkar, ilanlarda ana siteniz öne geçer.",
+   "w": "t"
+  },
+  "facet_index_policy": {
+   "s": "Listelerdeki hangi süzme seçimlerinin Google'da kendi sayfasıyla çıkacağını belirler, örneğin “Ankara'daki ilanlar”. Hepsi açılırsa binlerce boş ya da benzer sayfa oluşur.",
+   "u": "“Kategori” ve “Kategori + şehir” ile başlayın. İlçe ve mahalleyi, o sayfalarda yeterince ilan ya da ürün olunca ekleyin.",
+   "w": "b"
+  },
+  "landing_pages": {
+   "s": "Belirli bir konu için hazırlanacak özel tanıtım sayfalarının listesidir. İnsanların sık aradığı bir konuya kendi sayfasını açmak, o aramada bulunma şansınızı artırır.",
+   "u": "Müşterilerinizin en sık sorduğu bir iki konuyu yazın; her sayfaya gerçekten anlatacak bilginiz olsun. Aklınıza konu gelmiyorsa boş bırakın.",
+   "w": "b"
+  },
+  "semantic_seo": {
+   "s": "İçeriğinizin tek tek kelimelere göre değil, bir konuyu bütünüyle anlatacak biçimde düzenlenip düzenlenmeyeceğini belirler. Google böylece hangi alanda bilgili olduğunuzu daha iyi anlar.",
+   "u": "Düzenli yazı yayımlayacaksanız açın (Evet). Birkaç sayfalık tanıtım sitesinde kapalı kalabilir; açık ve eksiksiz anlatım yine yeterlidir.",
+   "w": "b"
+  },
+  "semantic_rules": {
+   "s": "Yazılarınızın konu konu nasıl düzenleneceğini belirler: her sayfada tek soru, yazar bilgisi, güncelleme tarihi gibi. Aynı konuyu anlatan iki sayfa birbirinin önünü keser.",
+   "u": "“Sayfa başına tek ana arama niyeti”, “Soruya ilk paragrafta yanıt” ve “Yazar ve uzman bilgisi” ile başlayın.",
+   "w": "b"
+  },
+  "entity_profiles": {
+   "s": "Google'a ve yapay zekâ araçlarına, sosyal medya ve harita kayıtlarınızın da size ait olduğunu bildirir. Böylece adınız benzer adlı başka bir işletmeyle karışmaz.",
+   "u": "“Tek kuruluş kimliği” ve “Resmî sosyal hesaplar” seçin; harita kaydınız varsa “Harita ve işletme profilleri” ekleyin.",
+   "w": "b"
+  },
+  "internal_links": {
+   "s": "Sayfalarınızın birbirine ilgili bağlantılarla bağlanıp bağlanmayacağını belirler. Hiçbir sayfadan bağlantı almayan sayfayı ziyaretçi de Google da zor bulur.",
+   "u": "Açın (Evet); maliyeti düşük, yararı nettir. Örneğin bir yazıdan ilgili hizmet sayfanıza bağlantı verilir.",
+   "w": "b"
+  },
+  "robots_policy": {
+   "s": "Arama motorlarının sitenizin hangi bölümlerine bakabileceğini söyleyen küçük dosyanın kurallarını belirler. Bu dosya gizli bilgiyi korumaz; yalnız ziyaret eden programlara yol gösterir.",
+   "u": "“Yönetim paneli ve özel alanları kapat”, “CSS, JavaScript ve görselleri engelleme” ve “Yayından önce doğrula” seçin.",
+   "w": "t"
+  },
+  "sitemap_policy": {
+   "s": "Google'a “bunlar benim sayfalarım” diyen listenin nasıl hazırlanacağını belirler. Yeni ya da büyük sitelerde sayfaların daha çabuk bulunmasına yardım eder.",
+   "u": "“Otomatik üretim”, “Yalnız dizine eklenecek kanonik sayfalar” ve “Arama motorlarına bildir ve izle” seçin.",
+   "w": "t"
+  },
+  "news_source_policy": {
+   "s": "Sitenizdeki haberlerin nereden geleceğini belirler. Başkasının haberini izinsiz kullanmak hem telif sorunu çıkarır hem aramada güveninizi düşürür.",
+   "u": "“Yalnız kendi ürettiğimiz haberler (önerilen)” seçin. Başka kaynaktan alacaksanız önce yazılı izin ya da lisans edinin.",
+   "w": "b"
+  },
+  "video_seo": {
+   "s": "Videolarınızın Google'da bulunması için başlık, açıklama ve altyazı gibi bilgilerin eklenip eklenmeyeceğini belirler. Google videonun ne anlattığını en çok bu bilgilerden öğrenir.",
+   "u": "Sitenizde video olacaksa açın (Evet); yoksa kapalı bırakın. Altyazı, sessiz izleyenlere ve işitme engellilere de yarar.",
+   "w": "b"
+  },
+  "seo_gate": {
+   "s": "Bir yazı yayımlanmadan önce başlık ve açıklama gibi temel bilgilerin dolu olup olmadığının kontrol edilip edilmeyeceğini belirler. Eksik sayfa fark edilmeden yayına girmez.",
+   "u": "Siteye birden çok kişi içerik giriyorsa açın (Evet). Tek kişi ayda birkaç sayfa ekliyorsa kapalı kalabilir.",
+   "w": "b"
+  },
+  "local_seo": {
+   "s": "“Yakınımdaki …” ya da “Kadıköy'de …” gibi aramalarda bulunmak için çalışılıp çalışılmayacağını belirler. Müşterisi belli bir bölgeden gelen işletmeler için en değerli aramalar bunlardır.",
+   "u": "Mağazanız, muayenehaneniz ya da hizmet verdiğiniz belli bir bölge varsa açın (Evet). Yalnız internetten her yere satıyorsanız kapalı kalabilir.",
+   "w": "u"
+  },
+  "gbp": {
+   "s": "Google'da ve haritada çıkan işletme kaydınızın bu projede ele alınıp alınmayacağını belirler. Müşteri yol tarifini, telefonunuzu ve yorumları çoğu zaman önce orada görür.",
+   "u": "Müşteri kabul ettiğiniz bir adres ya da hizmet bölgeniz varsa açın (Evet); kayıt ücretsizdir.",
+   "w": "u"
+  },
+  "gbp_timing": {
+   "s": "Google'daki işletme kaydınızın hemen mi, şirket kurulunca mı açılacağını belirler. Google gerçek adres ve telefon istediği için eksik bilgiyle açılan kayıt onaylanmayabilir.",
+   "u": "Adresiniz ve telefonunuz kesinleştiyse “Şimdi”, kuruluş sürüyorsa “Şirket kuruluşu tamamlanınca” seçin.",
+   "w": "u"
+  },
+  "location_pages": {
+   "s": "Her şube ya da hizmet verdiğiniz her bölge için ayrı sayfa açılıp açılmayacağını belirler. O bölgede arama yapan kişi doğrudan kendisine uygun sayfaya gelir.",
+   "u": "Birden çok şubeniz varsa açın (Evet). Yalnız ilçe adı değişen kopya sayfalar açmayın; Google bunları olumsuz değerlendirebilir.",
+   "w": "b"
+  },
+  "location_pages_type": {
+   "s": "Bölge sayfalarınızda ilan / ürün listesi mi, yoksa şubenizi anlatan yazı mı olacağını belirler. Arayan kişi ilkinde seçenek, ikincisinde adres ve bilgi bekler.",
+   "u": "İlan ya da ürün listeliyorsanız “Listeleme sayfası (ilan / ürün)”, şubeniz varsa ya da yerinde hizmet veriyorsanız “Ayrı içerik sayfası” ile başlayanı seçin.",
+   "w": "b"
+  },
+  "local_nap": {
+   "s": "İşletme adınızın, adresinizin ve telefonunuzun internette her yerde aynı yazılmasını sağlar. Farklı yazılan bilgi müşteriyi yanlış yere götürür, haritadaki güveni düşürür.",
+   "u": "“Tek kaynak: Ortak Bilgiler”, “Her yerde aynı yazım” ve “Tıklanabilir iletişim” seçin; numaraya dokunan doğrudan arar.",
+   "w": "u"
+  },
+  "local_listings": {
+   "s": "İşletmenizin hangi harita ve rehberlerde kayıtlı olacağını belirler. Kaydı üstlenmezseniz eski adres ya da yanlış saat görünmeye devam edebilir.",
+   "u": "“Google İşletme Profili” ve “Apple Business (Apple Haritalar)” ile başlayın; ikisi de ücretsizdir. Sonra mesleğinizin rehberlerini ekleyin.",
+   "w": "u"
+  },
+  "schema_format": {
+   "s": "Sayfanızdaki fiyat, adres, tarih gibi bilgilerin Google'ın kolay okuyacağı biçimde nasıl ekleneceğini belirler. Ziyaretçi bunu görmez; yalnız arama motorları okur.",
+   "u": "“JSON-LD” seçin; en yaygın ve bakımı en kolay yoldur.",
+   "w": "t"
+  },
+  "schema_types": {
+   "s": "Google'a her sayfada ne olduğunu söyleyen etiketleri belirler: “bu bir ürün”, “bu bir makale”, “bu bir işletme” gibi. Doğru etiket, aramada ek bilgiyle görünme olanağı verir.",
+   "u": "Listede “Kararlarınıza uygun” süzgecini açıp önerilenleri seçin. Sitenizde bulunmayan bir türü işaretlemeyin.",
+   "w": "t"
+  },
+  "schema_listing": {
+   "s": "İlan ve ürün listesi sayfalarındaki bilgilerin Google'a nasıl bildirileceğini belirler. Satılmış ilanın hâlâ satılık görünmesi ya da satıcının kişisel bilgisinin yayılması böyle önlenir.",
+   "u": "“İlan başına tek ana varlık”, “Bireysel satıcının kişisel verisi yazılmaz” ve “Satılan ve süresi dolan ilan” seçin.",
+   "w": "t"
+  },
+  "schema_ops": {
+   "s": "Google için eklenen bilgi etiketlerinin nasıl üretilip kontrol edileceğini belirler. Sayfada yazan ile etikette yazan farklıysa Google bunu kural ihlali sayabilir.",
+   "u": "“CMS alanlarından otomatik üretim”, “Yalnız sayfada görünen içerik” ve “Yayından önce otomatik test” seçin.",
+   "w": "t"
+  },
+  "schema_page_map": {
+   "s": "Hangi sayfada hangi bilgi etiketinin kullanılacağını gösteren tablodur, örneğin ürün sayfası için “Product”. Siteyi yapan kişi neyi nereye ekleyeceğini buradan görür.",
+   "u": "Boş bırakıp teknik ekibinizden doldurmasını isteyin. Siz yalnız sitenizde hangi sayfa türlerinin olduğunu söyleyin.",
+   "w": "t"
+  },
+  "mk_st_tools": {
+   "s": "Google sıralamanızı ve rakiplerinizi izlemek için hangi araçların kullanılacağını belirler. Çoğu aylık ücretlidir; kullanılmayan araç boşa giderdir.",
+   "u": "Yeni başlıyorsanız “Ahrefs Webmaster Tools (ücretsiz)” yeterlidir. Ücretli aracı, verisini düzenli kullanacak biri olunca alın.",
+   "w": "b"
+  },
+  "mk_st_owner": {
+   "s": "Sıralama izleme aracının hesabının kimin adına olacağını belirler. Hesap ajanstaysa iş bitince geçmiş kayıtlarınız da onda kalır.",
+   "u": "“Şirket hesabı, kurumsal e-posta (önerilen)” seçin; ajansınıza bu hesaptan kullanıcı açın.",
+   "w": "u"
+  },
+  "mk_st_integrations": {
+   "s": "İzleme aracının hangi Google hesaplarınızla bilgi paylaşacağını belirler. Araçların sayıları tahmindir; gerçek verilerinizle yan yana görmek yanılmayı azaltır.",
+   "u": "“Google Search Console” seçin; ziyaretçi sayımınız kuruluysa “Google Analytics 4” ekleyin.",
+   "w": "b"
+  },
+  "mk_st_crawl": {
+   "s": "İzleme aracının sitenizi nasıl gezeceğini belirler. Çok hızlı gezerse siteyi yavaşlatabilir; güvenlik sistemi engellerse rapor yanlış çıkar.",
+   "u": "“Tarayıcı WAF / CDN'de izinli (IP ve kullanıcı aracısıyla)” ve “Sunucuyu yormayan tarama hızı, gece saatinde” seçin; ayarı teknik ekibiniz yapar.",
+   "w": "t"
+  },
+  "mk_st_audit_flow": {
+   "s": "Kontrolde çıkan sorunların nasıl sıralanıp kime verileceğini belirler. Sorumlusu olmayan sorun listesi raporda kalır, düzelmez.",
+   "u": "“Etkiye göre önceliklendirme”, “Kritik ve yüksek bulgular iş kaydına” ve “Düzeltme yeniden taramayla doğrulanır” seçin.",
+   "w": "b"
+  },
+  "mk_st_kw_source": {
+   "s": "Google'da hangi aramalardaki yerinizin izleneceğini ve bu listenin nereden geleceğini belirler. Herkes aynı listeye bakmazsa raporlar birbirini tutmaz.",
+   "u": "“Ortak Bilgiler › Hedef Sorgular (önerilen)” seçin ve oraya müşterinizin Google'a yazacağı kelimeleri ekleyin.",
+   "w": "b"
+  },
+  "mk_st_rank_set": {
+   "s": "Google'daki yerinizin hangi şehirde, hangi cihazda ve kimlerle karşılaştırılarak ölçüleceğini belirler. Sıralama kişinin bulunduğu yere ve cihaza göre değişir.",
+   "u": "“Konum hedef pazara göre (il / ilçe düzeyi)” ve “Mobil ve masaüstü ayrı” seçin; haritadan müşteri alıyorsanız “Yerel paket (harita) takibi” ekleyin.",
+   "w": "b"
+  },
+  "mk_st_ai_vis": {
+   "s": "ChatGPT gibi yapay zekâ araçlarının sizden ne sıklıkla söz ettiğinin izlenip izlenmeyeceğini belirler. Bu izleme çoğu araçta ek ücretlidir.",
+   "u": "Başlangıçta “Yapay zekâ görünürlüğü izlenmeyecek” seçebilirsiniz; ayda bir soruları kendiniz sorup yanıtı not etmek ücretsizdir.",
+   "w": "b"
+  },
+  "mk_st_kw": {
+   "s": "Müşterilerinizin Google'a neler yazdığının nasıl araştırılacağını belirler. Bu bilgi olmadan kimsenin aramadığı konularda sayfa hazırlayabilirsiniz.",
+   "u": "“Arama niyetine göre gruplama” ve “Soru sorguları” ile başlayan seçeneği seçin: ilki kişinin bilgi mi aradığını, satın mı almak istediğini ayırır.",
+   "w": "b"
+  },
+  "mk_st_links": {
+   "s": "Başka sitelerin size verdiği bağlantıların nasıl izleneceğini belirler. Güvenilir sitelerden gelen bağlantı itibarınızı artırır; kaybolanı geri istemek kolay bir kazançtır.",
+   "u": "“Yeni ve kayıp bağlantı bildirimleri” ve “Kayıp ve kırık bağlantının geri kazanımı” seçin. Bağlantı reddetme aracını uzmana danışmadan kullanmayın.",
+   "w": "b"
+  },
+  "mk_st_mcp": {
+   "s": "Claude'un sıralama izleme aracınızdaki verilere doğrudan bakıp bakamayacağını belirler. Kolaylık sağlar ama her soru, aracınızın kullanım hakkından düşer.",
+   "u": "Ücretli aracınız yoksa “Claude araç verisine bağlanmayacak” seçin. Bağlayacaksanız “Yalnız okuma ve analiz” ekleyin.",
+   "w": "t"
+  },
+  "au_site": {
+   "s": "Kontrolün hangi sitede yapılacağını belirler. Kendi siteniz seçiliyken adres Ortak Bilgiler'den alınır, yeniden yazmanız gerekmez.",
+   "u": "“Bu projenin canlı sitesi (önerilen)” seçeneğini bırakın. Bir rakibin ya da müşteri adayının sitesine bakacaksanız “Başka bir site” seçin.",
+   "w": "u"
+  },
+  "au_url": {
+   "s": "Kontrol edilecek diğer sitenin adresini yazarsınız. Yanlış ya da eksik adres, başka bir sayfanın incelenmesine yol açar.",
+   "u": "Siteyi tarayıcıda açın, üstteki adres çubuğunda yazanı https:// ile birlikte kopyalayıp yapıştırın.",
+   "w": "u"
+  },
+  "au_purpose": {
+   "s": "Kontrolü neden yaptırdığınızı belirler: genel durum, taşınma sonrası, ziyaretçi düşüşü ya da yayın öncesi. Nedene göre farklı şeylere bakılır.",
+   "u": "Özel bir sorununuz yoksa “Genel denetim (önerilen)” seçin. Ziyaretçiniz birden azaldıysa “Trafik düşüşü teşhisi” uygundur.",
+   "w": "u"
+  },
+  "au_old_urls": {
+   "s": "Site taşındıysa eski sayfa adreslerini ve yeni karşılıklarını yazarsınız. Eski adres yeni sayfaya gitmezse hem ziyaretçi hem Google'daki yeriniz kaybolabilir.",
+   "u": "Listeyi sitenizi taşıyan kişiden isteyin. Bulunamazsa en çok ziyaret edilen eski sayfaları yazın; yeni adresi bilmiyorsanız yalnız eskisini yazın.",
+   "w": "t"
+  },
+  "au_drop_date": {
+   "s": "Google'dan gelen ziyaretçinizin azalmaya başladığı günü yazarsınız. O gün sitede ya da Google'da ne değiştiğini bulmak için kullanılır.",
+   "u": "Tarihi yıl-ay-gün olarak yazın, örneğin 2026-03-15. Bilmiyorsanız boş bırakın; Search Console'a erişim verirseniz oradan bulunmaya çalışılır.",
+   "w": "b"
+  },
+  "au_pages": {
+   "s": "Kontrolde sitenizin hangi sayfalarına bakılacağını belirler. Aynı kalıpla yapılan sayfaların sorunu genellikle aynıdır; hepsine tek tek bakmak gerekmez.",
+   "u": "“Ana sayfa ve şablon örnekleri (önerilen)” seçin: her sayfa türünden birkaç örneğe bakılır.",
+   "w": "b"
+  },
+  "au_crawl_limit": {
+   "s": "Kontrol sırasında en çok kaç sayfaya, ne hızla bakılacağını belirler. Çok hızlı bakmak canlı siteyi yavaşlatabilir ya da güvenlik sistemine takılabilir.",
+   "u": "“En fazla 500 adres, saniyede 1 istek (önerilen)” seçin. Siteniz küçükse ya da sunucunuz zayıfsa 100 adreslik seçenek yeterlidir.",
+   "w": "t"
+  },
+  "au_page_list": {
+   "s": "Kontrolde önce hangi sayfalara bakılmasını istediğinizi yazarsınız. Size para kazandıran sayfalardaki sorunlar böylece ilk sırada çıkar.",
+   "u": "Ana sayfanızı ve en çok müşteri getiren birkaç sayfayı, her satıra bir adres olacak şekilde yazın.",
+   "w": "u"
+  },
+  "au_depth": {
+   "s": "Kontrolün ne kadar ayrıntılı olacağını belirler. Derinleştikçe daha çok sorun bulunur ama süre ve okunacak rapor da uzar.",
+   "u": "İlk kontrolde “Standart denetim (önerilen)” seçin. “Hızlı kontrol”, küçük bir değişiklikten sonra göz atmak içindir.",
+   "w": "u"
+  },
+  "au_access": {
+   "s": "Kontrol sırasında hangi hesaplarınızın verisinin kullanılabileceğini belirler. Erişim verilmeyen konu tahmin edilmez, raporda “veri yok” diye yazılır.",
+   "u": "Hiçbir hesap açmadıysanız “Yalnız herkese açık site” seçin. Search Console'unuz varsa ekleyin; en yararlı bilgi oradan gelir.",
+   "w": "b"
+  },
+  "au_env": {
+   "s": "Kontrol talimatını Claude'un hangi sürümünde çalıştıracağınızı belirler. Sürüme göre bakılabilen şeyler değişir.",
+   "u": "Teknik biri çalıştıracaksa “Claude Code (komut satırı) (önerilen)” seçin; en ayrıntılı sonuç orada çıkar. Kendiniz yapacaksanız claude.ai seçeneği daha kolaydır.",
+   "w": "b"
+  },
+  "au_crawl_checks": {
+   "s": "Google'ın sitenizdeki sayfaları bulup listesine alabildiğini gösteren kontrolleri belirler. Listeye girmeyen sayfa, içeriği ne kadar iyi olursa olsun aramada çıkmaz.",
+   "u": "Tek tek seçmek yerine “Öneriyi uygula” düğmesine basın; seçtiğiniz denetim derinliğine uygun kontroller eklenir.",
+   "w": "t"
+  },
+  "au_onpage_checks": {
+   "s": "Sayfalarınızın başlıkları, yazıları ve görselleri için hangi kontrollerin yapılacağını belirler. Arayan kişinin sorusuna yanıt vermeyen sayfa üst sıralarda kalamaz.",
+   "u": "“Öneriyi uygula” düğmesine basın. Kendiniz seçecekseniz “Başlık etiketi (title)”, “Meta açıklama” ve “Arama niyeti ve hedef sorgu” ile başlayın.",
+   "w": "b"
+  },
+  "au_serp_checks": {
+   "s": "Sitenizin Google sonuçlarında ve sosyal medya paylaşımlarında nasıl göründüğüne dair kontrolleri belirler. Yanlış başlık ya da bozuk görsel, tıklanmayı azaltır.",
+   "u": "“Öneriyi uygula” düğmesine basın. Kendiniz seçecekseniz “Arama sonucu görünümü” ve “Paylaşım önizlemesi (Open Graph / X)” ile başlayın.",
+   "w": "t"
+  },
+  "au_perf_checks": {
+   "s": "Sitenizin hızı, telefonda kullanımı ve güvenli bağlantısı için hangi kontrollerin yapılacağını belirler. Yavaş açılan sayfada ziyaretçi beklemeden çıkar.",
+   "u": "“Core Web Vitals saha verisi” ve “Mobil uyumluluk ve mobil öncelikli dizine ekleme” seçin; ilki gerçek ziyaretçilerin yaşadığı hızı gösterir.",
+   "w": "t"
+  },
+  "au_perf_device": {
+   "s": "Hız ve kullanım sorunlarında önce telefona mı, bilgisayara mı bakılacağını belirler. Ziyaretçinizin çoğunun kullandığı cihazdaki sorun daha önemlidir.",
+   "u": "“Önce mobil (önerilen)” seçin. Müşterileriniz sitenize çoğunlukla iş bilgisayarından giriyorsa “Önce masaüstü” uygundur.",
+   "w": "u"
+  },
+  "au_intl_checks": {
+   "s": "Birden çok dil ya da belli bir bölgeye hizmet için hangi kontrollerin yapılacağını belirler. Örneğin haritadaki telefonunuz sitedekiyle aynı mı, çeviriler tam mı diye bakılır.",
+   "u": "Müşteri kabul ettiğiniz adres varsa “Google İşletme Profili” ve “Ad, adres, telefon (NAP) tutarlılığı” seçin; hiçbiri size uymuyorsa boş bırakın.",
+   "w": "b"
+  },
+  "au_geo_checks": {
+   "s": "ChatGPT gibi yapay zekâ araçlarının sitenizi okuyup sizi doğru anlatabildiğine dair kontrolleri belirler. Araç sayfanızı okuyamıyorsa yanıtlarında yer almanız zorlaşır.",
+   "u": "“Yapay zekâ tarayıcı erişimi” ve “Marka ve varlık tutarlılığı” seçin; “Yapay zekâ yanıtlarında görünürlük testi” sonucu gözünüzle görmenizi sağlar.",
+   "w": "b"
+  },
+  "au_geo_queries": {
+   "s": "Yapay zekâ araçlarına sorulacak soruları yazarsınız. Yanıtlarda sizden söz ediliyor mu, bilgi doğru mu diye bakılır.",
+   "u": "Müşterinizin ağzından 5 soru yazın: “… fiyatı ne kadar?”, “… mı … mı daha iyi?” gibi. Birinde işletme adınız da geçsin.",
+   "w": "u"
+  },
+  "au_off_checks": {
+   "s": "Başka sitelerin sizden nasıl söz ettiğine ve size verdikleri bağlantılara dair kontrolleri belirler. Bunlar, internetteki itibarınızın göstergesidir.",
+   "u": "“Marka anmaları” seçin; özel araç istemez. Diğerleri için ücretli bir bağlantı analizi aracı gerekir, yoksa raporda “veri yok” yazar.",
+   "w": "b"
+  },
+  "au_data_checks": {
+   "s": "Ziyaretçi ve arama sayılarınızın doğru tutulup tutulmadığına dair kontrolleri belirler. Yanlış sayılan veriyle verilen karar da yanlış olur.",
+   "u": "“Analitik kurulumu” ve “Çerez rızası ve onay modu” seçin. Search Console erişimi verdiyseniz “Arama performansı analizi” ekleyin.",
+   "w": "b"
+  },
+  "au_format": {
+   "s": "Kontrol sonucunun hangi dosyalarla teslim edileceğini belirler. Beş temel dosya her zaman hazırlanır; burada yalnız ek istediklerinizi seçersiniz.",
+   "u": "“Markdown denetim raporu (önerilen)” zaten her durumda gelir. Düzeltmeleri başkası yapacaksa “Yeniden denetim kontrol listesi” ekleyin.",
+   "w": "b"
+  },
+  "au_priority": {
+   "s": "Bulunan sorunların hangi sıraya göre dizileceğini belirler. Sıra olmazsa önemsiz bir ayrıntı, müşteri kaybettiren sorundan önce düzeltilebilir.",
+   "u": "“P0–P3 öncelik, etki ve çaba (önerilen)” seçin: P0 hemen, P3 vakit olunca yapılacak iş demektir.",
+   "w": "b"
+  },
+  "au_fix": {
+   "s": "Raporun yalnız sorunu mu söyleyeceğini, nasıl düzeltileceğini de mi göstereceğini belirler. Örnekli rapor, düzeltmeyi yapacak kişinin işini hızlandırır.",
+   "u": "“Öneri ve örnek kod / yapılandırma (önerilen)” seçin; örnekleri siz anlamasanız da sitenizi yapan kişi kullanır.",
+   "w": "b"
+  },
+  "au_audience": {
+   "s": "Raporun kimin anlayacağı dille yazılacağını belirler. Teknik ekip ayrıntı ister, işletme sahibi sonucu ve yapılacakları görmek ister.",
+   "u": "Raporu birden çok kişi okuyacaksa “Pazarlama ve teknik ekip birlikte (önerilen)”, yalnız siz okuyacaksanız “Yönetici ve işletme sahibi” seçin.",
+   "w": "u"
+  },
+  "au_roadmap": {
+   "s": "Raporun sonuna “önce şu, sonra bu” diye zamana yayılmış bir plan eklenip eklenmeyeceğini belirler. Uzun bir sorun listesini yapılabilir adımlara çevirir.",
+   "u": "Açın (Evet); nereden başlayacağınızı gösterir. Yalnız birkaç sayfalık hızlı kontrolde kapalı kalabilir.",
+   "w": "u"
+  },
+  "au_score": {
+   "s": "Kontrolün her bölümüne 0 ile 100 arasında bir puan verilip verilmeyeceğini belirler. Puan Google'ın notu değildir; yalnız kendi gelişiminizi karşılaştırmanıza yarar.",
+   "u": "Kontrolü ileride tekrarlayacaksanız açın (Evet). Bir kez yaptıracaksanız kapalı kalabilir; asıl önemli olan sorun listesidir.",
+   "w": "u"
+  },
+  "au_compare": {
+   "s": "Bu araçta verdiğiniz kararların sitede gerçekten uygulanıp uygulanmadığına bakılıp bakılmayacağını belirler. Karar ile yapılan iş arasındaki farkı ortaya çıkarır.",
+   "u": "Kendi sitenizi bu araçla planladıysanız açın (Evet). Başka birinin sitesine bakıyorsanız kapatın.",
+   "w": "b"
+  },
+  "au_notes": {
+   "s": "Kontrolü yapacak yapay zekâya bilmesi gerekenleri kendi cümlelerinizle anlatırsınız: yeni değişen bir şey, bildiğiniz bir sorun gibi. Bu bilgi yanlış yorumları azaltır.",
+   "u": "Son aylarda sitede ne değiştiğini bir iki cümleyle yazın. Bilmediğiniz şeyi boş bırakın; parola ve müşteri bilgisi yazmayın.",
+   "w": "u"
   }
  },
  "nav": [

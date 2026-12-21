@@ -15,7 +15,7 @@ Kullanım:  python3 -I docs/sade-dil/denetle.py [<html>] [--json] [--max N]
     bos     karar ya da seçenekte açıklama / senaryo / örnek boş (seçenek açıklaması: option.explanation →
             descs[label] → descs[value], uygulamadaki öncelikle)
     zayif   karar açıklaması < 90 VE senaryosu < 45 karakter; seçenek açıklaması < 40 karakter
-    kutu    kutu zorunlu menülerde (Kararlar'ın bütün grupları, Ortak Bilgiler) «Basitçe / Emin değilseniz /
+    kutu    kutu zorunlu menülerde (Kararlar'ın bütün grupları, Ortak Bilgiler, Google, Meta, SEO Denetimi, Yapay Zekâ) «Basitçe / Emin değilseniz /
             Kim karar verir?» kutusu (f.sd) yok ya da eksik (s / u boş, w ∉ u, b, t); başka menüde verilmiş kutu da
             eksiksiz olmalı
     html    DATA'daki herhangi bir metinde </script ya da <!-- (tek satırlık DATA betiğini kırar)
@@ -47,7 +47,7 @@ NAVN = {"brief": "Proje", "sales": "Satış", "audit": "SEO Denetimi", "google":
 SUBN = {"": "Pazarlama", "ai": "Yapay Zekâ", "audit": "SEO Denetimi", "creative": "Kreatif Tasarım",
         "dataplan": "Yıllık İçerik & Reklam Planı", "google": "Google", "linkedin": "LinkedIn", "meta": "Meta",
         "report": "Rapor", "rivals": "Rakipler", "sales": "Satış"}
-BOX_MENUS = {"Kararlar", "Ortak Bilgiler"}
+BOX_MENUS = {"Kararlar", "Ortak Bilgiler", "Google", "Meta", "SEO Denetimi", "Yapay Zekâ"}
 TRCH = re.compile(r"[çğıöşüÇĞİÖŞÜâîû]")
 # Genel İngilizce kelimeler (sdTr sezgisi). Ürün / marka adlarında sık geçen kelimeler (cloud, server, page …) bilerek yok.
 EN = set("""an and or of the for with without to in by per only all any none not off full first last best custom

@@ -114,3 +114,14 @@ Bilgiler'de (69) bütün kararlara; diğer menülerde yalnız metni yeniden yaz�
   `cms_seo_plugin[aioseo]`); etiket değişirse istisna düşer, genel kural aynı.
 - `perf_tasarim_ekle.py` `--no-src` verilmezse `v26-sade-dil.js` ve `v26-fieldtools.js` kaynaklarını da değiştirir. Test için
   `docs/v26` ve `docs/sade-dil` klasörlerini proje dışına kopyalayıp zinciri orada çalıştır.
+
+### Google, Meta, SEO Denetimi ve Yapay Zekâ kutuları (2026-12-21) — 822 kutu
+
+- Dört menüde kutusu olmayan 193 karara `s` / `u` / `w` yazıldı (Google 45, Meta 34, SEO Denetimi 89, Yapay Zekâ 25); bu
+  menülerde kutusuz karar kalmadı. Yalnız `f.sd` eklendi: açıklama, seçenek, kural, prompt ve JSON aynı. Kaynak yine
+  `docs/sade-dil/sade-dil.json`.
+- `u` metninde “…” içindeki seçenek adı seçeneğin gerçek etiketidir; etiket değişirse metin de güncellenir. Uzun etiketlerde
+  yalnız baş kısmı anılır ("ile başlayan seçenek"). Evet / Hayır kararlarında "açın (Evet)" yazılır.
+- `denetle.py` › `BOX_MENUS` bu dört menüyü de içerir: buraya kutusuz karar eklenirse `kutu` hatası verir.
+- Zincir testi: geri alma perf_onizleme → perf_menu → perf_tasarim → sade_dil, uygulama ters sırayla. Değişiklik yapmadan
+  geri al + uygula birebir aynı md5'i verir (kontrol olarak önce bunu çalıştır).
