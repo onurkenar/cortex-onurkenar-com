@@ -97,10 +97,10 @@ function build(){let out=AREAS.map(([a,t])=>({a,t,n:(window.MT_NUM||{})[a]||"",G
   else{it.h=fp(r);leaf(it,f,null)}
   if(it.subs.length){let S=it.subs.map(x=>x.st);it.st=S.every(x=>x==="done")?"done":S.reduce((a,b)=>RANK[b]>RANK[a]?b:a,"done");if(it.st==="done"&&!S.every(x=>x==="done"))it.st="open"}
   let key=a+":"+s.id;if(!secs[key]){secs[key]={s,num:num(null,s.id),I:[]};
-   let gname=a==="project"?((PH.find(p=>p[1].includes(s.group))||["Diğer proje kararları"])[0]):(a==="marketing"?s.group:(a==="audit"||a==="meta"||a==="google"||a==="dataplan"||a==="sales"||a==="report")?GRP(s):"");
+   let gname=a==="project"?((PH.find(p=>p[1].includes(s.group))||["Diğer proje kararları"])[0]):(a==="marketing"?s.group:(a==="audit"||a==="meta"||a==="google"||a==="dataplan"||a==="sales"||a==="report"||a==="creative")?GRP(s):"");
    let g=A.G.find(x=>x.name===gname);if(!g){g={name:gname,S:[]};A.G.push(g)}g.S.push(secs[key])}
   secs[key].I.push(it)});
- /* 2026-12-15: Google, Meta ve Yıllık plan menü sırası (NAVS) */ if((by.meta||by.google||by.dataplan||by.sales||by.report)&&typeof NAVS==="function"){let ix={};NAVS().forEach((s,i)=>ix[s.id]=i);let c=(x,y)=>(ix[x.s.id]??0)-(ix[y.s.id]??0);["google","meta","dataplan","sales","report"].forEach(a=>{if(!by[a])return;by[a].G.forEach(g=>g.S.sort(c));by[a].G.sort((x,y)=>c(x.S[0],y.S[0]))})}
+ /* 2026-12-15: Google, Meta ve Yıllık plan menü sırası (NAVS) */ if((by.meta||by.google||by.dataplan||by.sales||by.report||by.creative)&&typeof NAVS==="function"){let ix={};NAVS().forEach((s,i)=>ix[s.id]=i);let c=(x,y)=>(ix[x.s.id]??0)-(ix[y.s.id]??0);["google","meta","dataplan","sales","report","creative"].forEach(a=>{if(!by[a])return;by[a].G.forEach(g=>g.S.sort(c));by[a].G.sort((x,y)=>c(x.S[0],y.S[0]))})}
  /* başka modüllerin görevleri (2026-12-10: SEO denetim bulguları) — window.TODO_EXT: [() => {a, s, items:[{k, t, sum, r, ag, done, dd, due, set(on), go()}]}] */
  (window.TODO_EXT||[]).forEach(fn=>{let X=null;try{X=fn()}catch(e){X=null}if(!X||!X.s||!by[X.a]||!Array.isArray(X.items)||!X.items.length)return;let A=by[X.a],s=X.s,key=X.a+":"+s.id;
   if(!secs[key]){secs[key]={s,num:num(null,s.id),I:[]};let g=A.G.find(x=>x.name==="");if(!g){g={name:"",S:[]};A.G.push(g)}g.S.push(secs[key])}

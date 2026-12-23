@@ -11,8 +11,8 @@ Pazarlama'daki Tasarım Teslim Standardı (mk_production), Video Üretimi (mk_vi
 bölümleri 2026-12-03'te kullanıcı kararıyla bu menüye taşındı (MOVE; karar kimlikleri aynı).
 Kapsam: markanın bütün kreatif çıktılarında (sosyal medya, video, reklam, e-posta, web görselleri, basılı ve mekân uygulamaları)
 ortak görsel dili. Var olan kararlar tekrar edilmez, öneri ya da bağlamla bağlanır: renkler, fontlar, CMYK kodları, logo dosyaları
-Ortak Bilgiler'de; logo varyasyonları / kullanım kuralları, ikon stili, görsel ve fotoğraf dili, ses tonu Kararlar › Kurumsal
-Kimlik'te; platform ölçü tablosu, logo kullanımı, CTA konumu, F / Z deseni, teslim formatları ve dosya adlandırma bu menünün
+Ortak Bilgiler'de; logo varyasyonları / kullanım kuralları, ikon stili, görsel ve fotoğraf dili, ses tonu Kreatif Tasarım ›
+Kurumsal Kimlik'te; platform ölçü tablosu, logo kullanımı, CTA konumu, F / Z deseni, teslim formatları ve dosya adlandırma bu menünün
 Tasarım Teslim Standardı bölümünde; video türleri, altyazı dosyası, seslendirme ve video onayı Video Üretimi bölümünde.
 Kaynak adresleri 2026-12-03'te açılarak doğrulandı (YouTube özel küçük resim önerisi 3840×2160, en az 640 px; Google Ads yüklenen
 görüntülü reklam: GIF / JPG / PNG en çok 150 KB, animasyon en çok 30 sn, döngü 30 sn'de durur, GIF 5 FPS'den yavaş).
@@ -312,13 +312,13 @@ SECTIONS.append({
     o("clean_area", "Fotoğrafın sade alanı", "Çekimde metin için boş alan (gökyüzü, duvar) bırakılır.", "Çekimi planlanan kampanya fotoğraflarında.", "Modelin solundaki boş duvara başlık."),
     o("split", "Bölünmüş düzen", "Fotoğraf ve metin ayrı alanlarda; yazı fotoğrafın üstüne binmez.", "Bilgi yoğun ve kurumsal içeriklerde.", "Üst yarı fotoğraf, alt yarı düz zeminde metin.")]},
   {"id": "kt_type_rules", "label": "Kreatif Tipografi Kuralları", "en": "Creative Typography Rules", "type": "multiselect",
-   "explanation": "Kreatiflerde yazının kullanım kuralları. Font aileleri Ortak Bilgiler › Başlık / Metin Fontu'ndan gelir. Site tipografi kuralından (Kararlar › Kurumsal Kimlik › Tipografi Kuralları) bilerek daha sıkıdır; kreatiflerde en çok üç ağırlık kullanılır.",
+   "explanation": "Kreatiflerde yazının kullanım kuralları. Font aileleri Ortak Bilgiler › Başlık / Metin Fontu'ndan gelir. Site tipografi kuralından (Kreatif Tasarım › Kurumsal Kimlik › Tipografi Kuralları) bilerek daha sıkıdır; kreatiflerde en çok üç ağırlık kullanılır.",
    "scenario": "En az iki fonta sınır, Türkçe karakter ve telefonda okunur boyut her marka için önerilir.",
    "example": "1080 px genişlikteki gönderide başlık 64 px kalın, destek metni 32 px normal ağırlıkta.",
    "rule": "Kreatif tipografi kuralları: {labels}.",
    "options": [
     o("two_fonts", "En çok iki font ailesi (marka fontları)", "Başlık ve metin fontu dışında font kullanılmaz.", "Her zaman önerilir.", "Başlık serif, metin sans-serif.", "Kreatiflerde yalnız Ortak Bilgiler'deki başlık ve metin fontu kullanılır; kampanya için yeni font eklenmez."),
-    o("weights", "En çok üç ağırlık", "Örneğin normal, orta ve kalın. Sitedeki en fazla 4 ağırlık sınırından (Kararlar › Kurumsal Kimlik › Tipografi Kuralları) bilerek daha sıkıdır.", "Tutarlı hiyerarşi için.", "Başlık kalın, destek normal, CTA orta.", "Bir kreatifte en çok üç font ağırlığı kullanılır; bu sınır site tipografi kuralındaki en fazla dört ağırlıktan bilerek daha sıkıdır."),
+    o("weights", "En çok üç ağırlık", "Örneğin normal, orta ve kalın. Sitedeki en fazla 4 ağırlık sınırından (Kreatif Tasarım › Kurumsal Kimlik › Tipografi Kuralları) bilerek daha sıkıdır.", "Tutarlı hiyerarşi için.", "Başlık kalın, destek normal, CTA orta.", "Bir kreatifte en çok üç font ağırlığı kullanılır; bu sınır site tipografi kuralındaki en fazla dört ağırlıktan bilerek daha sıkıdır."),
     o("lines", "Başlık en çok üç satır", "Uzun başlık bölünür ya da kısaltılır.", "Sosyal medya ve reklam kreatiflerinde.", "İki satırlık başlık.", "Başlık en çok üç satırdır; satır sonu anlam birimlerine göre kırılır, tek kelime satırda yalnız bırakılmaz."),
     o("min_size", "Telefonda okunur en küçük boyut", "1080 px genişlikte gövde en az 28 px, başlık en az 56 px (başlangıç önerisi).", "Telefonda görülen bütün kreatiflerde.", "Dipnot dahil hiçbir yazı 24 px'in altında değil.", "1080 px genişlikteki kreatifte gövde metni en az 28 px, başlık en az 56 px, dipnot en az 24 px'tir; diğer ölçülerde aynı oran uygulanır."),
     o("caps", "Büyük harf yalnız kısa metinde, Türkçe kurala uygun", "Büyük harf etiket ve 3 kelimeye kadar başlıkta; İ / ı doğru.", "Türkçe kreatif üreten herkes için.", "“İSTANBUL” — “ISTANBUL” değil.", "Tamamı büyük harf yalnız etiketlerde ve en çok üç kelimelik başlıklarda kullanılır; Türkçe büyük harf dönüşümü (i → İ, ı → I) doğru yapılır."),

@@ -80,7 +80,7 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
   kids:secsOf("common").map(s=>{let c=cnt(x=>x.id===s.id);return c.a?decLeaf("common-"+s.id,s.name,c):null}).filter(Boolean)});
  /* 3 — Kararlar */
  T.push({id:"s-project",sh:"Kararlar",t:"Kararlar'ı verin",mod:"project",why:"Sitenin teknik ve tasarım kararları. Proje › Proje Özü'ndeki tür ve modül seçimleri hangi soruların sorulacağını belirlediği için Kararlar ondan sonra verilir. Gruplar, Claude'un siteyi kuracağı fazlarla aynı sıradadır.",
-  kids:PHG.map(([t,gs],i)=>{let c=cnt(s=>KIND(s)==="project"&&AREA(s)==="project"&&gs.includes(s.group));return c.a?decLeaf("proj-"+(i+1),t,c,i===0?"Proje adı, ortamlar, sektör ayrıntıları, teknoloji yığını, mimari, alan adı ve sunucu.":""):null}).filter(Boolean)});
+  kids:PHG.map(([t,gs],i)=>{let c=cnt(s=>KIND(s)==="project"&&(AREA(s)==="project"||AREA(s)==="creative")&&gs.includes(s.group));return c.a?decLeaf("proj-"+(i+1),t,c,gs.includes("Tasarım & Arayüz")?"Kurumsal kimlik, sayfa tasarım stili, tasarım parametreleri, tema ve hareket, erişilebilirlik. Bu bölümler Kreatif Tasarım menüsündedir (Kurumsal Kimlik, Web Sitesi Tasarımı).":i===0?"Proje adı, ortamlar, sektör ayrıntıları, teknoloji yığını, mimari, alan adı ve sunucu.":""):null}).filter(Boolean)});
  /* 4 — Pazarlama */
  let mg=[];S.filter(s=>KIND(s)==="marketing").forEach(s=>{if(!mg.includes(s.group))mg.push(s.group)});
  T.push({id:"s-mk",sh:"Pazarlama",t:"Pazarlama kararlarını verin",mod:"marketing",why:"Hedef kitle, mesaj, kanallar, dönüşüm olayları ve reklam kampanya türleri burada belirlenir. Google ve Meta kurulum talimatları bu seçimleri kullandığı için Pazarlama, servislerden önce gelir.",
@@ -92,7 +92,7 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
   decLeaf("svc-ai","Yapay Zekâ kararları",cnt(inArea("ai")),"ChatGPT ve diğer yapay zekâ asistanlarında görünürlük, tarayıcı izinleri, sitedeki asistan.")]});
  /* 6b — Kreatif Tasarım (2026-12-03) */
  T.push({id:"s-creative",sh:"Kreatif Tasarım",t:"Kreatif Tasarım kurallarını belirleyin",mod:"creative",why:"Markanın Reels, gönderi, reklam, broşür gibi bütün kreatiflerindeki ortak çizgi. Ortak Bilgiler'deki renk, font ve logoya ve Pazarlama'daki kanal ve format seçimlerine dayanır; içerik üretimi başlamadan önce yapılır.",kids:[
-  decLeaf("creative-decide","Kreatif Tasarım kararları",cnt(inArea("creative")),"Üretilecek kreatif çıktılar, marka çizgisi, kompozisyon, tipografi ve renk, fotoğraf, video, şablonlar ve kontrol listesi. Son bölümden marka kreatif kılavuzunu (.md) indirin.")]});
+  decLeaf("creative-decide","Kreatif Tasarım kararları",cnt(s=>KIND(s)==="creative"),"Üretilecek kreatif çıktılar, marka çizgisi, kompozisyon, tipografi ve renk, fotoğraf, video, şablonlar ve kontrol listesi. Son bölümden marka kreatif kılavuzunu (.md) indirin.")]});
  /* 6c — Rakipler (2026-12-08) */
  T.push({id:"s-rivals",sh:"Rakipler",t:"Rakiplerinizi ve rakip takibini belirleyin",mod:"rivals",why:"Rakip listesi reklam, SEO ve içerik planının ortak kaynağıdır; rakip analizi, rakip reklam ve SEO takibi ve karşı aksiyonlar bu listeye dayanır. Pazarlama kararlarından sonra, kampanyalar ve içerik üretimi başlamadan önce yapılır.",kids:[
   decLeaf("rivals-decide","Rakipler kararları",cnt(inArea("rivals")),"Rakip listesi ve her rakibin ayrıntıları, rakip analizi, Google / Meta / LinkedIn rakip takibi, SEO'da rakip karşılaştırması, karşı aksiyonlar.")]});
@@ -170,8 +170,9 @@ function walk(T){let L=[],P=[];
  return {L,cur}}
 
 /* ---------- çizim ---------- */
+/* MODN: menü adı; numara MT_NUM'dan (2026-12-23 — buradaki numaralar 2026-12-15 öncesi sıradır, yalnız MT_NUM yoksa kullanılır) */
 const MODN={brief:["00","Proje"],common:["1","Ortak Bilgiler"],project:["2","Kararlar"],marketing:["3","Pazarlama"],audit:["4","SEO"],google:["5","Google"],meta:["6","Meta"],ai:["7","Yapay Zekâ"],plan:["8","İçerik Planlama"],creative:["9","Kreatif Tasarım"],rivals:["10","Rakipler"],sales:["11","Satış"],linkedin:["12","LinkedIn"],dataplan:["13","Yıllık İçerik & Reklam Planı"],report:["14","Rapor"]};
-function modTag(m){if(!m)return "";let L=Array.isArray(m)?m:[m];return L.map(k=>MODN[k]?`<span class="gdMod">Menü ${MODN[k][0]} · ${E(MODN[k][1])}</span>`:"").join("")}
+function modTag(m){if(!m)return "";let L=Array.isArray(m)?m:[m];return L.map(k=>MODN[k]?`<span class="gdMod">Menü ${E(String((window.MT_NUM||{})[k]??MODN[k][0]))} · ${E(MODN[k][1])}</span>`:"").join("")}
 function stLbl(x){if(x.st==="done")return `<span class="gdSt done">Yapıldı${G0().done&&typeof G0().done[x.id]==="string"?" · "+E(G0().done[x.id]):""}</span>`;if(x.st==="skip")return `<span class="gdSt skip">Atlandı</span>`;if(x.cur)return `<span class="gdSt cur">Sıradaki adım</span>`;return ""}
 function leafHtml(x){let dis=x.lock?" disabled":"",
  box=x.ask?`<span class="gdBoxSp" aria-hidden="true">${x.st==="done"?"✓":""}</span>`:`<input type="checkbox" data-gd-k="${E(x.id)}"${x.st==="done"?" checked":""}${dis} aria-label="${E(x.num+" "+x.t)}${x.lock?" (önce önceki adımları tamamlayın)":""}">`,
