@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "note": "Tasarım Tipografi Tablosu örneği: docs/v26/tipografi_ornek_ekle.py ile uygulanır. Yalnız placeholder / explanation / example; kural, prompt ve JSON değişmez.",
+ "set": [
+  {
+   "p": [
+    "fields",
+    "brand_type_table",
+    "placeholder"
+   ],
+   "old": "Örn. H1 | Bold | 44 pt | 52 pt\nH2 | Semibold | 36 pt | 43 pt\nGövde | Regular | 24 pt | 30 pt\nDipnot | Regular | 18 pt | 22 pt\nCTA | Semibold | 24 pt | 30 pt",
+   "new": "Örn. Seviye | Ağırlık | Boyut | Satır aralığı\nKreatif (1080 px kanvas):\nH1 | Bold | 64 px | 72 px\nGövde | Regular | 32 px | 42 px\nDipnot | Regular | 24 px | 30 px\nCTA | Semibold | 32 px | 40 px\nSunum (16:9, pt):\nH1 | Bold | 40 pt | 48 pt\nH2 | Semibold | 28 pt | 34 pt\nGövde | Regular | 20 pt | 28 pt\nDipnot | Regular | 10 pt | 14 pt",
+   "r": "Yalnız pt ve yüzeysiz örnek, kreatif sayılırsa telefon sınırının (56 / 28 / 24 px) altındaydı; iki yüzey ayrı gruplarla ve her satırda birimle gösterilir. Sunum değerleri Sunum standardının başlık (34–44 pt), alt başlık (20–28 pt) ve gövde (18–24 pt) aralığında; sunum dipnotu 10 / 14 pt, standarttaki dipnot ve kaynak aralığında (9–11 pt; 16 pt tabanı dipnot ve kaynak dışındaki metinler içindir — slayt_oran_kural). Kreatif grubu önce gelir: kutu yaklaşık beş satır gösterir, telefon sınırına uyan satırlar ilk bakışta görünür."
+  },
+  {
+   "p": [
+    "fields",
+    "brand_type_table",
+    "explanation"
+   ],
+   "old": "Kurumsal kılavuzdaki tipografi tablosunu her satıra “Seviye | ağırlık | boyut | satır aralığı” biçiminde yazın. Sosyal görsel, PDF ve sunum tasarımında kullanılır; sitenin yazı ölçeği Tipografi Ölçeği ve Gövde Metni kararlarından gelir.",
+   "new": "Kurumsal kılavuzdaki tipografi tablosunu her satıra “Seviye | ağırlık | boyut | satır aralığı” biçiminde yazın. Sosyal görsel, PDF ve sunum tasarımında kullanılır; birden çok yüzey varsa her grubu ayrı başlıkla, birimini (pt ya da px) ve kanvas ölçüsünü belirterek yazın. Kreatiflerde Kreatif Tipografi Kuralları'ndaki telefon ölçüleri (1080 px'te başlık en az 56, gövde 28, dipnot 24 px) en küçük sınırdır; sunumda Sunum standardının punto aralıkları geçerlidir. Sitenin yazı ölçeği Tipografi Ölçeği ve Gövde Metni kararlarından gelir.",
+   "r": "Yüzey grubu ve birim yazma notu; kreatifte telefon ölçülerinin en küçük sınır olduğu."
+  },
+  {
+   "p": [
+    "fields",
+    "brand_type_table",
+    "example"
+   ],
+   "old": "Bir lojistik firmasının tasarımcısı carousel başlıklarını tablodaki H1 değeriyle, CTA düğmesini CTA satırındaki ağırlıkla yazar.",
+   "new": "Bir lojistik firmasının tasarımcısı 1080 px'lik carousel başlıklarını Kreatif grubundaki H1 değeriyle (64 px), CTA düğmesini CTA satırındaki ağırlıkla yazar; sunum başlıklarında Sunum grubundaki 40 pt'yi kullanır.",
+   "r": "Örnek, yeni gruplarla uyumlu sayılar verir."
+  }
+ ]
+}

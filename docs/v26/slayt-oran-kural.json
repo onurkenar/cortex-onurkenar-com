@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "note": "Sunum Slayt Oranı kuralında 16 pt tabanı: docs/v26/slayt_oran_kural_ekle.py ile uygulanır. Bilinçli kural / prompt değişikliği; yalnız mk_deck_ratio.rule.",
+ "set": [
+  {
+   "p": [
+    "fields",
+    "mk_deck_ratio",
+    "rule"
+   ],
+   "old": "hiçbir sunum metni 16 pt'nin altına inmez",
+   "new": "dipnot ve kaynak dışındaki hiçbir sunum metni 16 pt'nin altına inmez",
+   "r": "Kural dipnot ve kaynak için 9–11 pt derken 16 pt tabanını bütün metinlere uyguluyordu. Kullanıcı kararı (2026-12-23): dipnot ve kaynak 9–11 pt kalır, taban başlık (yoğun slaytta en az 28 pt), alt başlık ve gövde içindir. Tablo ve grafik metnini 16 pt'ye bağlayan bir sunum kuralı olmadığı için onlar ayrıca sayılmadı."
+  }
+ ]
+}

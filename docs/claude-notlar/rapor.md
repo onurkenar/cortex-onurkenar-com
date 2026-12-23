@@ -46,7 +46,7 @@ Kullanıcı isteği: "şimdi tüm bu süreci sistematik bir şekilde (doğru sı
   - Kreatif Tasarım'ın altı bölümünde (`brand`, `kt_scope`, `kt_typecolor`, `kt_graphic`, `mk_production`, `kt_gov`) ilgili Sunum kararları gösterilir.
   - Hangi kararın geçerli olduğu notu, kararların kendi metnine değil, kartın nedenine (`srWhy`) yazılır. İki örnek:
     - Sunum dosyası tesliminde Sunum Teslim Çıktıları geçerlidir.
-    - Punto için Slayt Oranı geçerlidir (16 pt); Kreatif Tipografi'nin 1080 px ölçüleri sosyal kreatif içindir.
+    - Punto için Slayt Oranı geçerlidir (dipnot ve kaynak dışındaki metinler en az 16 pt); Kreatif Tipografi'nin 1080 px ölçüleri sosyal kreatif içindir.
 - `v26-overlap.js`'te `/*sunum-kreatif+*/ … /*sunum-kreatif-*/` parçası, `/*sunum-rapor-*/`'dan sonra: çakışan beş çift (`mk_deck_outputs` ↔ `mk_export_formats` / `mk_source_file`, `mk_deck_ratio` ↔ `mk_sizes`, `mk_deck_layout` ↔ `brand_deliverables`, `mk_deck_brand` ↔ `mk_logo_use`) iki kararda da "İlgili karar" kutusu alır. Çelişki uyarısı ve sayaç yok.
 - Yeni alanlar boşken mevcut kararların kural / prompt / JSON çıktısı birebir aynıdır.
 - Rapor belgelerinin KURUMSAL KİMLİK bloğundaki "Sunum standardı" listesi (`rapor-haritasi.min.json` › `kimlik`) yeni iki kararı içermez. Eklemek ayrı bir karar konusu; liste `harita_uret.py` ile üretiliyor.
@@ -58,6 +58,21 @@ Kullanıcı isteği: "şimdi tüm bu süreci sistematik bir şekilde (doğru sı
 - Çözüm yalnız açıklama metnidir (§42: seçenek etiketi, değeri, kural, ruleDetail ve sade kutusu değişmedi): 14 "summary" seçeneğinin explanation'ının sonuna "Bu sayı Sunum standardındaki kısa (5–10) ve uzun (15–35) sürümün arasındadır; Rapor belgesinde bu sayı geçerlidir."; slayt sayısı yazmayan Kurulum Raporu'nda önce "Rapor yaklaşık 10–15 slayt olur."; Yatırımcı Sunumu'nda ek cümle (Sunum standardı kısa sürüm, Rapor'daki özet belgenin kendi uzunluğu). sectionGuides.mk_deck.pitfalls'a tek madde: Rapor'daki özet ↔ Sunum standardı ↔ Pazarlama'daki 5–8 slaytlık yönetici özeti (mk_quote_delivery › Toplantı sunumu, vp_summary_format › Sunum taslağı; bu iki seçenek kısa sürümün içinde, dokunulmadı).
 - Betik `docs/v26/slayt_sayisi_not_ekle.py` (kaynak `docs/v26/slayt-sayisi-not.json`, kayıt `DATA.slideCountKit`, HTML bloğu yok). Zincirde tipografi_baglanti'dan sonra, ust_tarih'ten önce; geri almada ust_tarih'ten sonra, tipografi_baglanti'dan önce. Yalnız DATA'ya dokunduğu için tek başına geri alınıp yeniden uygulanabilir.
 - Explanation ve sectionGuides kurala, Claude promptuna, pazarlama / denetim promptuna, proje dosyasına, karar promptlarına ve Rapor belgelerine (`RP.all()`) girmez: 10 rastgele durum + 14 belgenin hepsi "Özet" seçili bir durumda bayt bayt aynı.
+
+## Slayt Oranı kuralında 16 pt tabanı (2026-12-23, kullanıcı kararı)
+
+- `mk_deck_ratio.rule` "dipnot ve kaynak 9–11 pt" ile "hiçbir sunum metni 16 pt'nin altına inmez" diyerek çelişiyordu.
+  Karar: dipnot ve kaynak 9–11 pt kalır; 16 pt tabanı başlık, alt başlık ve gövde içindir. Katman
+  `docs/v26/slayt_oran_kural_ekle.py` + `slayt-oran-kural.json` (kayıt `DATA.slideRatioRuleKit`, `--undo`; parça tam 1 kez geçmezse
+  yazmaz) kuraldaki ifadeyi "dipnot ve kaynak dışındaki hiçbir sunum metni 16 pt'nin altına inmez" yapar. Tablo ve grafik ayrıca
+  sayılmadı: onları 16 pt'ye bağlayan bir sunum kuralı yok.
+- **Bilinçli çıktı değişikliği:** Slayt Oranı seçiliyken kurallar, Claude promptu, pazarlama promptu, proje dosyası (×2) ve
+  dolu Rapor belgeleri (Sunum kuralını taşıdıkları için) yalnız bu ifadede değişir (+27 karakter / geçiş); seçili değilken
+  çıktı bayt bayt aynı.
+- Sunum ↔ Kreatif kartındaki aynı cümle kaynakta düzeltildi (`v26-deck-creative.js` › `PT`; `sunum_kreatif_ekle.py` bloğu
+  kaynaktan yeniden yazar). `mk_deck_layout` › content ruleDetail ve `sectionGuides.mk_deck` tuzak maddesi yalnız gövdeyi
+  söylediği için değişmedi.
+- Zincir: uygulamada `tipografi_ornek`'ten sonra, `ust_tarih`'ten önce; geri almada `ust_tarih`'ten sonra, `tipografi_ornek`'ten önce.
 
 ## Sıklık önerileri ve rapor takvimi (2026-12-21)
 
