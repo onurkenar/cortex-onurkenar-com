@@ -19,8 +19,8 @@ function rivRowHtml(f,w,i,j){let n=i+1,q=E(JSON.stringify(f.id)),ph=(a,b)=>E(i?a
  inp=(c,cc,v,L,l,p,x)=>`<label class="rivCell ${cc}"><span class="rivL" aria-hidden="true">${L}</span><input class="control ${c}" type="text" autocomplete="off" aria-label="Rakip ${n}: ${l}" placeholder="${p}" value="${E(v)}" oninput="rivIn(${q},this)"${x||""}></label>`,
  tur=w.tur||"",ex=w.extra&&!w.tur?w.extra:"";
  return `<div class="rivRow" role="group" aria-label="Rakip ${n}">`+
-  inp("rivName","rivCN",w.name,"Marka adı","marka adı",ph("Marka adı","Örn. Örnek Diş Kliniği"))+
-  inp("rivUrl","rivCU",w.url,"Web sitesi","web sitesi",ph("https://…","Örn. https://www.ornekdis.com")," inputmode=\"url\"")+
+  inp("rivName","rivCN",w.name,"Marka adı","marka adı",ph("Marka adı","Örn. Rakip Marka"))+
+  inp("rivUrl","rivCU",w.url,"Web sitesi","web sitesi",ph("https://…","Örn. https://www.rakipmarka.com")," inputmode=\"url\"")+
   `<label class="rivCell rivCT"><span class="rivL" aria-hidden="true">Tür</span><select class="control rivTur" data-native aria-label="Rakip ${n}: tür" onchange="rivIn(${q},this)"><option value="">Tür seçin</option>${RIV_TUR.map(t=>`<option${t===tur?" selected":""}>${t}</option>`).join("")}${ex?`<option value="${E(ex)}" selected>${E(ex)}</option>`:""}</select></label>`+
   `<button type="button" class="rivDel" aria-label="Rakip ${n} satırını sil" title="Satırı sil" onclick="rivDel(${q},this)">×</button>`+
   (RD&&RD.on()&&filled&&j>=0?RD.row(j):"")+`</div>`}

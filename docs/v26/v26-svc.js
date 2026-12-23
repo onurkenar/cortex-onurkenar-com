@@ -16,10 +16,10 @@ function svcUrlBad(u){u=String(u||"").trim();return !!u&&(!SVC_URL.test(u)||/\s/
 function svcRowHtml(f,w,i){let n=i+1,q=E(JSON.stringify(f.id)),ph=(a,b)=>E(i?a:b),bad=svcUrlBad(w.url),
  inp=(c,cc,v,L,l,p,x)=>`<label class="svcCell ${cc}"><span class="svcL" aria-hidden="true">${L}</span><input class="control ${c}" type="text" autocomplete="off" spellcheck="${c==="svcName"}" aria-label="Kalem ${n}: ${l}" placeholder="${p}" value="${E(v)}" oninput="svcIn(${q},this)"${x||""}></label>`;
  return `<div class="svcRow" role="group" aria-label="Kalem ${n}">`+
-  inp("svcName","svcCN",w.name,"Ürün / hizmet adı","ürün / hizmet adı",ph("Ürün / hizmet adı","Örn. İmplant tedavisi"))+
-  inp("svcUrl","svcCU",w.url,"Sayfa adresi (isteğe bağlı)","sayfa adresi",ph("/sayfa-adresi/","Örn. /implant-tedavisi/")," inputmode=\"url\" aria-invalid=\""+bad+"\"")+
+  inp("svcName","svcCN",w.name,"Ürün / hizmet adı","ürün / hizmet adı",ph("Ürün / hizmet adı","Örn. Mutfak dolabı yapımı"))+
+  inp("svcUrl","svcCU",w.url,"Sayfa adresi (isteğe bağlı)","sayfa adresi",ph("/sayfa-adresi/","Örn. /mutfak-dolabi/")," inputmode=\"url\" aria-invalid=\""+bad+"\"")+
   `<button type="button" class="svcDel" aria-label="Kalem ${n} satırını sil" title="Satırı sil" onclick="svcDel(${q},this)">×</button>`+
-  `<small class="svcWarn" aria-live="polite"${bad?"":" hidden"}>Sayfa adresi gibi görünmüyor. Örnek: /implant-tedavisi/ ya da https://www.ornek.com.tr/implant-tedavisi/</small></div>`}
+  `<small class="svcWarn" aria-live="polite"${bad?"":" hidden"}>Sayfa adresi gibi görünmüyor. Örnek: /mutfak-dolabi/ ya da https://www.ornek.com.tr/mutfak-dolabi/</small></div>`}
 function svcInput(f){let q=E(JSON.stringify(f.id));
  return `<div class="svcBox"><div class="svcHead" aria-hidden="true"><span>Ürün / hizmet adı</span><span>Sayfa adresi (isteğe bağlı)</span><span></span></div><div class="svcList">${svcRows(f).map((w,i)=>svcRowHtml(f,w,i)).join("")}</div><button type="button" class="svcAdd" onclick="svcAdd(${q})">+ Kalem ekle</button></div>`}
 function svcBox(id){return document.querySelector('.field[data-field-id="'+id+'"] .svcBox')}

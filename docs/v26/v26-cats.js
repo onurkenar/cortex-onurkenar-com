@@ -11,7 +11,7 @@ const KC_F={mk_categories:1},KC_DRAFT={},
  KC_T=[["","Standart"],["seri","Seri içerik"],["satışsız","Satış mesajı yok"],["seri satışsız","Seri + satış mesajı yok"]];
 (f=>{if(!f)return;f.placeholder="";
  f.explanation="İçeriklerin gruplanacağı kategoriler; her kategori ayrı satırda: adı, 3 harfli kodu ve türü. Kod içerik kimliğinin öneki olur (ör. HZM-03); süzgeçler ve raporlar kategoriye göre çalışır. Tür “Seri içerik” kategoriyi seri olarak işaretler, “Satış mesajı yok” o kategoride satış mesajı kullanılmayacağını söyler.";
- f.example="Bir diş kliniği üç satır girer: “Tedaviler” (TED), “Çocuk Diş Sağlığı” (COC) ve türü “Satış mesajı yok” olan “Hasta Hikâyeleri” (HHK); Tedaviler kategorisindeki üçüncü paylaşımın kimliği TED-03 olur."})(FI.mk_categories);
+ f.example="Bir işletme üç satır girer: “Hizmetler” (HIZ), “Nasıl Yapılır” (NAS) ve türü “Satış mesajı yok” olan “Müşteri Hikâyeleri” (MHK); Hizmetler kategorisindeki üçüncü paylaşımın kimliği HIZ-03 olur."})(FI.mk_categories);
 function kcClean(s){return String(s??"").replace(/[\r\n]+/g," ").replace(/\|/g,"/").trim()}
 function kcFlag(t){let n=norm(t||"");return (n.includes("seri")?"seri":"")+(n.includes("satis")?(n.includes("seri")?" ":"")+"satışsız":"")}
 function kcParse(v){return String(v??"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>{let p=x.split("|").map(s=>s.trim()),raw=p.slice(2).filter(Boolean).join(" | ");return {name:p[0]||"",code:p[1]||"",flag:kcFlag(raw),raw}})}

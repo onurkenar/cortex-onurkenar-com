@@ -1,0 +1,2289 @@
+{
+ "note": "Diş kliniği örneklerinin genel, markadan bağımsız örneklerle değiştirilmesi (2026-12-23, kullanıcı onayı). Yalnız örnek / yer tutucu / senaryo / açıklama / rehber metni; kurallar, ruleDetail, alan kimlikleri, seçenek değerleri değişmez. Önce nötr ifade (bir işletme, Örnek Marka, ornekmarka.com, @ornekmarka); somut işletme türü yalnız kararın konusu gerektirince, sektörler çeşitlendirilerek. r = gerekçe. Uygulayan: docs/v26/ornek_genel_ekle.py.",
+ "items": [
+  {
+   "p": [
+    "fields",
+    "sector",
+    "options",
+    "health",
+    "scenario"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği ya da fizik tedavi merkezi randevu almak ve hekimlerini",
+     "Bir fizik tedavi merkezi ya da göz kliniği randevu almak ve uzmanlarını"
+    ]
+   ],
+   "r": "konu sağlık seçeneği: sağlık kalır, diş kliniği çıkar"
+  },
+  {
+   "p": [
+    "fields",
+    "sector",
+    "scenario"
+   ],
+   "d": [
+    [
+     "bir diş kliniği ile bir lojistik",
+     "bir kafe ile bir lojistik"
+    ]
+   ],
+   "r": "iki farklı sektör karşılaştırması: kafe"
+  },
+  {
+   "p": [
+    "fields",
+    "business_model",
+    "options",
+    "b2c",
+    "scenario"
+   ],
+   "d": [
+    [
+     "ya da diş kliniği bireylere",
+     "ya da spor salonu bireylere"
+    ]
+   ],
+   "r": "bireysel müşteri listesi: spor salonu"
+  },
+  {
+   "p": [
+    "fields",
+    "project_name",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği için Gülümse Klinik Web Sitesi",
+     "Bir işletme için Örnek Marka Web Sitesi"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "sector_detail",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "Örn. Çocuk ve yetişkinlere koruyucu diş hekimliği, implant ve ortodonti hizmeti veren iki şubeli klinik.",
+     "Örn. Ev ve ofislere ısmarlama mobilya üreten, iki şubeli aile işletmesi."
+    ]
+   ],
+   "r": "faaliyet alanı somut olmalı: mobilya atölyesi"
+  },
+  {
+   "p": [
+    "fields",
+    "sector_detail",
+    "example"
+   ],
+   "d": [
+    [
+     "Sağlık sektöründe Çocuk diş hekimliği kliniği yazılırsa",
+     "Eğitim sektöründe Çocuklar için yabancı dil kursu yazılırsa"
+    ]
+   ],
+   "r": "çocuk / veli kitlesi örneği korunur: dil kursu"
+  },
+  {
+   "p": [
+    "fields",
+    "package_manager",
+    "options",
+    "npm",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin sitesini",
+     "Bir işletmenin sitesini"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "faq_required",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin implant sayfasının sonunda ‘Tedavi ağrılı mı?’ ve ‘Kaç seans sürer?’ gibi tıklayınca açılan sorular ve kısa yanıtları yer alır.",
+     "Bir hizmet sayfasının sonunda ‘Ne kadar sürer?’ ve ‘Fiyata neler dahil?’ gibi tıklayınca açılan sorular ve kısa yanıtları yer alır."
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "og_rules",
+    "options",
+    "tags",
+    "example"
+   ],
+   "d": [
+    [
+     "İmplant Tedavisi",
+     "Hizmetlerimiz"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "og_rules",
+    "options",
+    "image",
+    "example"
+   ],
+   "d": [
+    [
+     "/og/implant.jpg",
+     "/og/hizmetler.jpg"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "meta_desc_rules",
+    "options",
+    "unique",
+    "example"
+   ],
+   "d": [
+    [
+     "İmplant hizmet sayfası: “Tek seansta geçici diş, 3D tomografiyle planlama; tedavi süresi ve fiyat aralığı sayfada.” — Ana sayfa ise kliniğin tamamını anlatır.",
+     "Ofis temizliği hizmet sayfası: “Mesai dışında haftalık temizlik, sigortalı ekip; hizmet kapsamı ve fiyat aralığı sayfada.” — Ana sayfa ise işletmenin tamamını anlatır."
+    ]
+   ],
+   "r": "hizmet sayfası örneği: temizlik firması"
+  },
+  {
+   "p": [
+    "fields",
+    "meta_desc_rules",
+    "options",
+    "no_stuffing",
+    "example"
+   ],
+   "d": [
+    [
+     "Kötü: “diş implantı, implant fiyatları, implant İstanbul”. İyi: “İstanbul Şişli'de implant tedavisi: tek seansta geçici diş, fiyat aralığı ve tedavi süresi.”",
+     "Kötü: “mobilya, mobilya fiyatları, mobilya İstanbul”. İyi: “İstanbul'da ısmarlama mobilya: ölçüye göre üretim, teslim süresi ve fiyat aralığı.”"
+    ]
+   ],
+   "r": "anahtar kelime doldurma örneği: mobilya"
+  },
+  {
+   "p": [
+    "fields",
+    "meta_desc_rules",
+    "options",
+    "ai_review",
+    "example"
+   ],
+   "d": [
+    [
+     "en ucuz implantı",
+     "en hızlı kargosu"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "semantic_rules",
+    "options",
+    "intent",
+    "example"
+   ],
+   "d": [
+    [
+     "“İmplant fiyatları” sayfası fiyat ve ödeme sorusunu yanıtlar; “implant nedir” ayrı bilgi yazısıdır.",
+     "“Güneş paneli fiyatları” sayfası fiyat ve ödeme sorusunu yanıtlar; “güneş paneli nedir” ayrı bilgi yazısıdır."
+    ]
+   ],
+   "r": "arama niyeti örneği: güneş paneli"
+  },
+  {
+   "p": [
+    "fields",
+    "semantic_rules",
+    "options",
+    "cannibal",
+    "example"
+   ],
+   "d": [
+    [
+     "“Diş beyazlatma fiyatı” ve “beyazlatma ücretleri”",
+     "“Web sitesi fiyatı” ve “site yaptırma ücretleri”"
+    ]
+   ],
+   "r": "çakışan yazı örneği: web sitesi"
+  },
+  {
+   "p": [
+    "fields",
+    "semantic_rules",
+    "options",
+    "answer_first",
+    "example"
+   ],
+   "d": [
+    [
+     "“İmplant kaç günde yapılır?” başlığının altında ilk cümle: “Tek implant genellikle bir seansta yerleştirilir; iyileşme 2–4 ay sürer.”",
+     "“Kombi bakımı kaç dakika sürer?” başlığının altında ilk cümle: “Standart bir kombi bakımı genellikle 45–60 dakika sürer; parça değişimi gerekirse süre uzar.”"
+    ]
+   ],
+   "r": "soru-yanıt örneği: kombi servisi"
+  },
+  {
+   "p": [
+    "fields",
+    "semantic_rules",
+    "options",
+    "entity",
+    "example"
+   ],
+   "d": [
+    [
+     "“Kanal tedavisi” her yerde aynı adla geçer; ilk geçişte “kök kanal tedavisi (endodonti)” diye açıklanır.",
+     "“Isı pompası” her yerde aynı adla geçer; ilk geçişte “hava kaynaklı ısı pompası (havadan suya ısıtma sistemi)” diye açıklanır."
+    ]
+   ],
+   "r": "terim tutarlılığı örneği: ısıtma sistemi"
+  },
+  {
+   "p": [
+    "fields",
+    "location_pages",
+    "yes",
+    "scenario"
+   ],
+   "d": [
+    [
+     "bir diş kliniği zinciri",
+     "bir kafe zinciri"
+    ]
+   ],
+   "r": "çok şubeli işletme: kafe zinciri"
+  },
+  {
+   "p": [
+    "fields",
+    "location_pages",
+    "yes",
+    "example"
+   ],
+   "d": [
+    [
+     "fotoğrafları, hekimleri,",
+     "fotoğrafları, ekibi,"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "local_nap",
+    "options",
+    "same_format",
+    "example"
+   ],
+   "d": [
+    [
+     "Örnek Diş Kliniği ·",
+     "Örnek Marka ·"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "local_nap",
+    "options",
+    "schema",
+    "example"
+   ],
+   "d": [
+    [
+     "Dentist türünde",
+     "işletmeye uygun LocalBusiness alt türünde (ör. CafeOrCoffeeShop)"
+    ]
+   ],
+   "r": "yapısal veri türü: işletmeye göre alt tür"
+  },
+  {
+   "p": [
+    "fields",
+    "llms_content",
+    "options",
+    "spec",
+    "example"
+   ],
+   "d": [
+    [
+     "İzmir'de diş implantı ve estetik diş hekimliği kliniği.",
+     "İzmir'de ısmarlama mobilya üreten aile işletmesi."
+    ],
+    [
+     "[İmplant](https://ornekfirma.com/implant/)",
+     "[Mutfak dolabı](https://ornekfirma.com/mutfak-dolabi/)"
+    ]
+   ],
+   "r": "llms.txt örneği: mobilya atölyesi (karar içinde tutarlı)"
+  },
+  {
+   "p": [
+    "fields",
+    "llms_content",
+    "options",
+    "common_info",
+    "example"
+   ],
+   "d": [
+    [
+     "2015'ten beri diş implantı ve estetik diş hekimliği. Randevu:",
+     "2015'ten beri ısmarlama mobilya üretimi. İletişim:"
+    ]
+   ],
+   "r": "aynı kararın örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "llms_content",
+    "options",
+    "md_versions",
+    "example"
+   ],
+   "d": [
+    [
+     "ornekfirma.com/implant/ sayfasının",
+     "ornekfirma.com/mutfak-dolabi/ sayfasının"
+    ],
+    [
+     "ornekfirma.com/implant/index.md",
+     "ornekfirma.com/mutfak-dolabi/index.md"
+    ]
+   ],
+   "r": "aynı kararın örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "schema_types",
+    "options",
+    "MedicalWebPage",
+    "example"
+   ],
+   "d": [
+    [
+     "\"Diş eti çekilmesi nedir?\" sayfası MedicalWebPage; reviewedBy diş hekiminin",
+     "\"Bel fıtığı nedir?\" sayfası MedicalWebPage; reviewedBy uzman hekimin"
+    ]
+   ],
+   "r": "konu sağlık sayfası: sağlık kalır, diş çıkar"
+  },
+  {
+   "p": [
+    "fields",
+    "a11y_content",
+    "options",
+    "links",
+    "example"
+   ],
+   "d": [
+    [
+     "“İmplant tedavisi rehberini okuyun”",
+     "“Kargo ve iade rehberini okuyun”"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "definition_done",
+    "options",
+    "SEO",
+    "scenario"
+   ],
+   "d": [
+    [
+     "bir diş kliniği, avukatlık",
+     "bir mimarlık ofisi, avukatlık"
+    ]
+   ],
+   "r": "meslek listesi: mimarlık ofisi"
+  },
+  {
+   "p": [
+    "fields",
+    "definition_done",
+    "options",
+    "SEO",
+    "example"
+   ],
+   "d": [
+    [
+     "‘İmplant Tedavisi’",
+     "‘Kurumsal Web Tasarımı’"
+    ]
+   ],
+   "r": "yeni hizmet sayfası örneği"
+  },
+  {
+   "p": [
+    "fields",
+    "sql_policy",
+    "options",
+    "ORM First",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinde yeni hasta kaydı ve randevu listeleme",
+     "Bir spor salonunda yeni üye kaydı ve ders listeleme"
+    ]
+   ],
+   "r": "kayıt / listeleme örneği: spor salonu"
+  },
+  {
+   "p": [
+    "fields",
+    "secondary_layout_approaches",
+    "options",
+    "Split Screen",
+    "example"
+   ],
+   "d": [
+    [
+     "Kart tabanlı bir diş kliniği sitesinde ‘Tedavi Seçenekleri’ sayfası solda implant, sağda köprü bilgisiyle ikiye bölünür.",
+     "Kart tabanlı bir yazılım firması sitesinde ‘Paketler’ sayfası solda aylık, sağda yıllık abonelik bilgisiyle ikiye bölünür."
+    ]
+   ],
+   "r": "iki seçenekli karşılaştırma: yazılım paketleri"
+  },
+  {
+   "p": [
+    "fields",
+    "brand_logo_rules",
+    "options",
+    "NoDistort",
+    "scenario"
+   ],
+   "d": [
+    [
+     "bir diş kliniği zinciri",
+     "bir fırın zinciri"
+    ]
+   ],
+   "r": "çok şubeli işletme: fırın zinciri"
+  },
+  {
+   "p": [
+    "fields",
+    "brand_imagery",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği sitesinde girişte klinik ekibinin fotoğrafı, tedavi anlatımlarında",
+     "Bir işletmenin sitesinde girişte ekibin fotoğrafı, hizmet anlatımlarında"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_goals",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği “Teklif / randevu talebi” ve “Müşteri sadakati” hedeflerini seçer; içerik planı randevu formuna yönlendiren tedavi sayfalarına ve kontrol hatırlatma maillerine odaklanır.",
+     "Bir oto servis “Teklif / randevu talebi” ve “Müşteri sadakati” hedeflerini seçer; içerik planı randevu formuna yönlendiren hizmet sayfalarına ve bakım hatırlatma maillerine odaklanır."
+    ]
+   ],
+   "r": "randevu + sadakat hedefi: oto servis"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_plan_docs",
+    "options",
+    "channel",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin kanal planında",
+     "Bir kuaförün kanal planında"
+    ],
+    [
+     "ayda bir kontrol hatırlatmasına",
+     "ayda bir kampanya duyurusuna"
+    ]
+   ],
+   "r": "yerel hizmet: kuaför"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_age",
+    "options",
+    "35_44",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir çocuk diş kliniği hafta sonu randevularını 35–44 yaş ebeveynlere duyurur; içerikler kısa, net ve randevu düğmesine yönlendirir.",
+     "Bir çocuk yüzme kursu hafta sonu derslerini 35–44 yaş ebeveynlere duyurur; içerikler kısa, net ve kayıt düğmesine yönlendirir."
+    ]
+   ],
+   "r": "ebeveyn kitlesi: çocuk yüzme kursu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_income",
+    "options",
+    "upper",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir özel diş kliniği hekimlerin uzmanlık alanlarını, kullanılan malzemeyi ve tedavi sonrası takip sürecini ayrıntılı anlatır.",
+     "Bir mimarlık ofisi ekibinin uzmanlık alanlarını, kullanılan malzemeyi ve teslim sonrası destek sürecini ayrıntılı anlatır."
+    ]
+   ],
+   "r": "üst gelir kitlesi: mimarlık ofisi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_audience",
+    "example"
+   ],
+   "d": [
+    [
+     "Çocuğu için güvenilir diş hekimi arar.",
+     "Çocuğu için güvenilir bir etüt merkezi arar."
+    ],
+    [
+     "hafta sonu randevu, şeffaf fiyat",
+     "hafta sonu dersi, şeffaf fiyat"
+    ]
+   ],
+   "r": "persona örneği: etüt merkezi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_audience",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "güvenilir hekim arar",
+     "güvenilir bir hizmet arar"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_funnel",
+    "options",
+    "fdk",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir klinik aynı konuda üç yazı yayınlar: F ‘Diş eti neden kanar?’, D ‘Diş eti tedavisi adım adım’, K ‘Diş eti tedavisi için randevu’.",
+     "Bir işletme aynı konuda üç yazı yayınlar: F ‘Çatı neden su alır?’, D ‘Çatı yalıtımı adım adım’, K ‘Çatı yalıtımı için keşif randevusu’."
+    ]
+   ],
+   "r": "huni örneği: çatı yalıtımı"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_comp_scope",
+    "options",
+    "direct5",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği aynı semtteki beş kliniğin tedavi fiyatlarını",
+     "Bir kafe aynı semtteki beş kafenin menü fiyatlarını"
+    ]
+   ],
+   "r": "yerel rakip izleme: kafe"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_rival",
+    "options",
+    "transparency",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği rakip kliniğin alan adını arar; “İmplant tedavisinde 12 taksit”",
+     "Bir mobilya mağazası rakip mağazanın alan adını arar; “Koltuk takımlarında 12 taksit”"
+    ]
+   ],
+   "r": "taksit reklamı: mobilya mağazası"
+  },
+  {
+   "p": [
+    "fields",
+    "au_rival_checks",
+    "options",
+    "gap",
+    "example"
+   ],
+   "d": [
+    [
+     "“implant sonrası beslenme” ve “implant garanti süresi”",
+     "“klima bakımı ne zaman yapılır” ve “klima garanti süresi”"
+    ]
+   ],
+   "r": "içerik boşluğu: klima servisi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_prod_fields",
+    "options",
+    "related",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir klinik implant sayfasının sonunda “Diş beyazlatma” ve “Ortodonti” kartlarını gösterir.",
+     "Bir mağaza koltuk takımı sayfasının sonunda “Sehpa” ve “Halı” kartlarını gösterir."
+    ]
+   ],
+   "r": "ilgili ürün kartları: mağaza"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_cadence",
+    "options",
+    "w1",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği her perşembe bir yazı yayınlar: bir hafta implant bakımı, ertesi hafta çocuklarda diş fırçalama alışkanlığı.",
+     "Bir çiçekçi her perşembe bir yazı yayınlar: bir hafta saksı bitkisi bakımı, ertesi hafta mevsime göre çiçek seçimi."
+    ]
+   ],
+   "r": "haftalık blog: çiçekçi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_social_cadence",
+    "options",
+    "w3_4",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği pazartesi bilgi kartı, çarşamba kısa video, cuma hasta sorusu ve pazar klinikten bir kare paylaşır.",
+     "Bir fırın pazartesi bilgi kartı, çarşamba kısa video, cuma müşteri sorusu ve pazar dükkândan bir kare paylaşır."
+    ]
+   ],
+   "r": "haftalık paylaşım: fırın"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_derive",
+    "options",
+    "mixed",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği haftada",
+     "Bir işletme haftada"
+    ],
+    [
+     "üçüncüsünü klinik ekibini veya",
+     "üçüncüsünü ekibi veya"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_categories",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği ‘Tedaviler | TED’, ‘Çocuk Diş Sağlığı | COC’ ve ‘Hasta Hikâyeleri | HHK’ satırlarını yazar; Tedaviler kategorisindeki üçüncü paylaşımın kimliği TED-03 olur.",
+     "Bir işletme ‘Hizmetler | HIZ’, ‘Nasıl Yapılır | NAS’ ve ‘Müşteri Hikâyeleri | MHK’ satırlarını yazar; Hizmetler kategorisindeki üçüncü paylaşımın kimliği HIZ-03 olur."
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor (çalışırken v26-cats.js aynı metni yazar)"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_topic_sources",
+    "options",
+    "keywords",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği çok rekabetli ‘implant fiyatları’ yerine daha az rekabetli ‘implant sonrası ne yenir’ aramasını konu olarak seçer.",
+     "Bir bisiklet mağazası çok rekabetli ‘bisiklet fiyatları’ yerine daha az rekabetli ‘bisiklet zinciri nasıl yağlanır’ aramasını konu olarak seçer."
+    ]
+   ],
+   "r": "düşük rekabetli konu: bisiklet mağazası"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_types",
+    "options",
+    "qa",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir klinik “İmplant sonrası en sık sorulan 8 soru”",
+     "Bir dil kursu “Yurt dışında dil eğitimi hakkında en sık sorulan 8 soru”"
+    ]
+   ],
+   "r": "soru-cevap yazısı: dil kursu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_length",
+    "options",
+    "mid",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği ‘Diş beyazlatma yöntemleri’",
+     "Bir boya firması ‘Duvar boyama yöntemleri’"
+    ]
+   ],
+   "r": "orta uzunluk yazı: boya firması"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_blocks",
+    "options",
+    "short_answer",
+    "example"
+   ],
+   "d": [
+    [
+     "‘İmplant sonrası ne zaman yemek yenir?’ yazısının başında hekimin önerdiği bekleme süresini ve ilk gün yenebilecekleri özetleyen üç cümlelik bir kutu görünür.",
+     "‘Yeni ekilen çim ne zaman biçilir?’ yazısının başında uzmanın önerdiği bekleme süresini ve ilk haftalarda yapılmaması gerekenleri özetleyen üç cümlelik bir kutu görünür."
+    ]
+   ],
+   "r": "kısa yanıt kutusu: bahçe bakımı"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_blocks",
+    "options",
+    "faq",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş beyazlatma yazısının sonunda ‘Hassasiyet yapar mı?’",
+     "Bir parke cilası yazısının sonunda ‘Koku yapar mı?’"
+    ]
+   ],
+   "r": "SSS bloğu: parke cilası"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_blocks",
+    "options",
+    "author_box",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir klinik yazısının altında ‘Dt. Selin Aydın — 12 yıldır implant tedavisi yapıyor’ satırı ve hekimin profil sayfasına bağlantı bulunur.",
+     "Bir hukuk bürosu yazısının altında ‘Av. Selin Aydın — 12 yıldır kira hukuku alanında çalışıyor’ satırı ve yazarın profil sayfasına bağlantı bulunur."
+    ]
+   ],
+   "r": "yazar kutusu: hukuk bürosu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_blocks",
+    "options",
+    "internal",
+    "example"
+   ],
+   "d": [
+    [
+     "‘Diş taşı temizliği’ yazısı, metin içinde ‘diş eti hastalıkları’ yazısına ve ‘ağız ve diş bakımı’ hizmet",
+     "‘Lastik değişimi’ yazısı, metin içinde ‘kış lastiği seçimi’ yazısına ve ‘periyodik bakım’ hizmet"
+    ]
+   ],
+   "r": "iç bağlantı: oto servis"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_path",
+    "options",
+    "category",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir klinik blogunda ‘İmplant bakımı’ yazısı ornekklinik.com/implant/implant-bakimi/",
+     "Bir mağaza blogunda ‘Deri koltuk bakımı’ yazısı ornekmarka.com/koltuk/deri-koltuk-bakimi/"
+    ]
+   ],
+   "r": "kategori yolu: mağaza; ornekmarka.com"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_path",
+    "example"
+   ],
+   "d": [
+    [
+     "‘Diş beyazlatma yöntemleri’ yazısı ornekklinik.com/blog/dis-beyazlatma-yontemleri/",
+     "‘Duvar boyama yöntemleri’ yazısı ornekmarka.com/blog/duvar-boyama-yontemleri/"
+    ]
+   ],
+   "r": "ornekmarka.com"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_blog_author",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir klinik blogunda yazının altında hekimin adı, unvanı ve profil sayfasına bağlantı bulunur; okuyucu yazının bir diş hekimince yazıldığını görür.",
+     "Bir muhasebe bürosu blogunda yazının altında yazarın adı, unvanı ve profil sayfasına bağlantı bulunur; okuyucu yazının bir mali müşavirce yazıldığını görür."
+    ]
+   ],
+   "r": "uzman yazar: muhasebe bürosu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ai_content",
+    "options",
+    "assisted",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinde yapay zekâ ‘İmplant bakımı’ taslağını yazar; hekim tıbbi bilgileri düzeltir",
+     "Bir yazılım firmasında yapay zekâ ‘Yedekleme rehberi’ taslağını yazar; uzman teknik bilgileri düzeltir"
+    ]
+   ],
+   "r": "uzman denetimi: yazılım firması"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_platforms",
+    "options",
+    "google",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği “Cumartesi",
+     "Bir pastane “Cumartesi"
+    ]
+   ],
+   "r": "İşletme Profili gönderisi: pastane"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_platforms",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği Instagram",
+     "Bir işletme Instagram"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_formats",
+    "options",
+    "T",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği “Bayram",
+     "Bir tesisat firması “Bayram"
+    ]
+   ],
+   "r": "acil hat duyurusu: tesisat"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_links",
+    "example"
+   ],
+   "d": [
+    [
+     "/hizmetler/implant?",
+     "/hizmetler/kurulum?"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ig_listing",
+    "options",
+    "action_button",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği randevu",
+     "Bir güzellik salonu randevu"
+    ]
+   ],
+   "r": "rezervasyon düğmesi: güzellik salonu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_x_listing",
+    "options",
+    "location",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği adresini",
+     "Bir restoran adresini"
+    ]
+   ],
+   "r": "konum vitrini: restoran"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_brief_delivery",
+    "options",
+    "pdf",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin pazarlama",
+     "Bir işletmenin pazarlama"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_caption",
+    "example"
+   ],
+   "d": [
+    [
+     "“Diş taşı neden diş eti kanamasına yol açar?” (kanca) → iki cümlelik açıklama → “Randevu için profildeki bağlantıya tıklayın.” (CTA) → #DişSağlığı.",
+     "“Kombiniz neden geç ısınıyor?” (kanca) → iki cümlelik açıklama → “Servis için profildeki bağlantıya tıklayın.” (CTA) → #KombiBakımı."
+    ]
+   ],
+   "r": "kanca-CTA örneği: kombi servisi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_visual_meta",
+    "options",
+    "alt",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği görsele “Diş hekimi, ağız içi kamerayla çekilen görüntüyü hastaya ekranda gösteriyor”",
+     "Bir mobilya atölyesi görsele “Usta, ceviz masanın yüzeyini elle zımparalıyor”"
+    ]
+   ],
+   "r": "görsel metni: mobilya atölyesi (karar içinde tutarlı)"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_visual_meta",
+    "options",
+    "title",
+    "example"
+   ],
+   "d": [
+    [
+     "“Ağız içi kamera muayenesi”",
+     "“Ceviz masa yapımı”"
+    ]
+   ],
+   "r": "aynı kararın örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_visual_meta",
+    "options",
+    "caption",
+    "example"
+   ],
+   "d": [
+    [
+     "“Muayenede çekilen görüntü hastaya ekranda anlatılıyor.”",
+     "“Masanın yüzeyi son kat cila öncesi elle zımparalanıyor.”"
+    ]
+   ],
+   "r": "aynı kararın örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_video_script",
+    "options",
+    "scenes",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin 45",
+     "Bir kafenin 45"
+    ]
+   ],
+   "r": "kısa video: kafe"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_video_brand",
+    "options",
+    "outro",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin videosunun son 5 saniyesinde “Ücretsiz muayene randevusu”",
+     "Bir dil kursunun videosunun son 5 saniyesinde “Ücretsiz deneme dersi”"
+    ]
+   ],
+   "r": "kapanış çağrısı: dil kursu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_days_types",
+    "options",
+    "profession",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği 14 Mart'ta ekibinin fotoğrafıyla “Tüm hekimlerimizin Tıp Bayramı kutlu olsun” paylaşımı yapar.",
+     "Bir muhasebe bürosu Muhasebe Haftası'nda ekibinin fotoğrafıyla “Tüm meslektaşlarımızın Muhasebe Haftası kutlu olsun” paylaşımı yapar."
+    ]
+   ],
+   "r": "meslek günü: Özel Günler listesindeki Muhasebe Haftası"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_days_lead",
+    "options",
+    "monthly",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği 1 Mart'ta, Mart ayındaki Tıp Bayramı ve Dünya Ağız Sağlığı Günü",
+     "Bir butik 1 Mart'ta, Mart ayındaki Dünya Kadınlar Günü ve Nevruz Bayramı"
+    ]
+   ],
+   "r": "Mart günleri listede var (8 ve 21 Mart): butik"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_mail_types",
+    "options",
+    "newsletter",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği ayda bir ‘Ağız Sağlığı Bülteni’ gönderir: bir bakım ipucu, yeni hekim tanıtımı ve kontrol randevusu hatırlatması.",
+     "Bir bahçe market ayda bir ‘Bahçe Bülteni’ gönderir: bir bakım ipucu, yeni ürün tanıtımı ve mevsim indirimi hatırlatması."
+    ]
+   ],
+   "r": "aylık bülten: bahçe market"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_mail_freq",
+    "options",
+    "monthly",
+    "scenario"
+   ],
+   "d": [
+    [
+     "diş kliniği ve hukuk",
+     "mimarlık ofisi ve hukuk"
+    ]
+   ],
+   "r": "meslek listesi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_sms_on",
+    "yes",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği kontrol zamanı gelen izinli hastalarına 'Klinik adı: Kontrol zamanınız geldi.",
+     "Bir oto servis bakım zamanı gelen izinli müşterilerine 'Servis adı: Bakım zamanınız geldi."
+    ]
+   ],
+   "r": "hatırlatma SMS'i: oto servis"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ads_channels",
+    "options",
+    "google",
+    "scenario"
+   ],
+   "d": [
+    [
+     "diş kliniği, yazılım",
+     "çilingir, yazılım"
+    ]
+   ],
+   "r": "aranan hizmet listesi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ads_channels",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği yalnız Google Ads ve Meta Ads'i seçer: implant arayanlara",
+     "Bir mobilya mağazası yalnız Google Ads ve Meta Ads'i seçer: koltuk takımı arayanlara"
+    ]
+   ],
+   "r": "iki kanal seçimi: mobilya mağazası"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ads_claims",
+    "example"
+   ],
+   "d": [
+    [
+     "‘Şehrin en iyi diş kliniği’",
+     "‘Şehrin en iyi kuaförü’"
+    ],
+    [
+     "‘Ücretsiz ön muayene’",
+     "‘Ücretsiz ön görüşme’"
+    ]
+   ],
+   "r": "abartılı iddia: kuaför"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ads_landing",
+    "example"
+   ],
+   "d": [
+    [
+     "‘Kadıköy implant’ reklamına tıklayan kişi ana sayfaya değil, Kadıköy şubesinin implant sayfasına gider; sayfada fiyat aralığı, hekim bilgisi ve randevu formu vardır.",
+     "‘Kadıköy pilates dersi’ reklamına tıklayan kişi ana sayfaya değil, Kadıköy şubesinin pilates sayfasına gider; sayfada fiyat aralığı, eğitmen bilgisi ve kayıt formu vardır."
+    ]
+   ],
+   "r": "şube sayfasına yönlendirme: spor salonu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ads_split",
+    "example"
+   ],
+   "d": [
+    [
+     "bir diş kliniği ‘Arama",
+     "bir hukuk bürosu ‘Arama"
+    ]
+   ],
+   "r": "arama ağırlıklı bütçe: hukuk bürosu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ads_split",
+    "options",
+    "search",
+    "scenario"
+   ],
+   "d": [
+    [
+     "diş tedavisi,",
+     "oto çekici,"
+    ]
+   ],
+   "r": "aranan hizmet listesi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_ads_variants",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği implant reklamında",
+     "Bir gözlükçü güneş gözlüğü reklamında"
+    ]
+   ],
+   "r": "varyant testi: gözlükçü"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_types",
+    "options",
+    "search",
+    "scenario"
+   ],
+   "d": [
+    [
+     "diş kliniği, muhasebe",
+     "çekici, muhasebe"
+    ]
+   ],
+   "r": "aranan hizmet listesi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_types",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği yalnız",
+     "Bir işletme yalnız"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_structure",
+    "options",
+    "service",
+    "scenario"
+   ],
+   "d": [
+    [
+     "implant, ortodonti ve diş beyazlatma yapan bir klinik.",
+     "ev, ofis ve inşaat sonrası temizlik yapan bir temizlik firması."
+    ]
+   ],
+   "r": "hizmet başına kampanya: temizlik firması"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_structure",
+    "options",
+    "service",
+    "example"
+   ],
+   "d": [
+    [
+     "‘Arama | İmplant’, ‘Arama | Ortodonti’ ve ‘Arama | Diş beyazlatma’",
+     "‘Arama | Ev temizliği’, ‘Arama | Ofis temizliği’ ve ‘Arama | İnşaat sonrası temizlik’"
+    ]
+   ],
+   "r": "aynı kararın örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_brand",
+    "options",
+    "cross_negative",
+    "example"
+   ],
+   "d": [
+    [
+     "‘implant’ kelimesi ‘Ortodonti’ kampanyasında negatiftir; ‘implant fiyatı’ araması yalnız ‘İmplant’ kampanyasında reklam tetikler.",
+     "‘ofis’ kelimesi ‘Ev temizliği’ kampanyasında negatiftir; ‘ofis temizliği fiyatı’ araması yalnız ‘Ofis temizliği’ kampanyasında reklam tetikler."
+    ]
+   ],
+   "r": "kampanya yapısıyla aynı örnek (art arda okunur)"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_bidding",
+    "options",
+    "max_conv",
+    "example"
+   ],
+   "d": [
+    [
+     "bir diş kliniği ‘randevu formu’",
+     "bir hukuk bürosu ‘başvuru formu’"
+    ],
+    [
+     "randevu olasılığı",
+     "başvuru olasılığı"
+    ]
+   ],
+   "r": "dönüşüm odaklı teklif: hukuk bürosu"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_assets",
+    "options",
+    "business",
+    "example"
+   ],
+   "d": [
+    [
+     "kliniğin logosu ve ‘Gülümse Diş Kliniği’ adı",
+     "işletmenin logosu ve ‘Örnek Marka’ adı"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_assets",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği reklamının altında ‘İmplant’, ‘Ortodonti’,",
+     "Bir oto servis reklamının altında ‘Periyodik bakım’, ‘Lastik değişimi’,"
+    ]
+   ],
+   "r": "reklam öğeleri: oto servis"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_lang",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği Türkçe",
+     "Bir otel Türkçe"
+    ],
+    [
+     "‘dental implant istanbul’",
+     "‘boutique hotel istanbul’"
+    ]
+   ],
+   "r": "iki dilli reklam: otel"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_gads_budget",
+    "example"
+   ],
+   "d": [
+    [
+     "‘Arama | İmplant’ kampanyasına 300 TL, ‘Arama | Ortodonti’",
+     "‘Arama | Koltuk takımı’ kampanyasına 300 TL, ‘Arama | Yemek masası’"
+    ]
+   ],
+   "r": "bütçe dağılımı: mobilya"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_meta_prereq",
+    "options",
+    "pixel",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin sitesinde randevu formu",
+     "Bir işletmenin sitesinde teklif formu"
+    ],
+    [
+     "kaç randevu talebi",
+     "kaç teklif talebi"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_meta_audience",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir çocuk diş kliniği 10 km",
+     "Bir çocuk oyun atölyesi 10 km"
+    ]
+   ],
+   "r": "ebeveyn kitlesi: oyun atölyesi"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_meta_form",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin formunda ‘Hangi tedaviyle",
+     "Bir işletmenin formunda ‘Hangi hizmetle"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_measure_scope",
+    "options",
+    "gbp",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği profildeki",
+     "Bir oto yıkama profildeki"
+    ]
+   ],
+   "r": "yol tarifi ölçümü: oto yıkama"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_st_rank_set",
+    "options",
+    "tags",
+    "example"
+   ],
+   "d": [
+    [
+     "\"Hizmet: implant\"",
+     "\"Hizmet: kurulum\""
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_st_rank_set",
+    "options",
+    "target",
+    "example"
+   ],
+   "d": [
+    [
+     "\"implant fiyatları\"",
+     "\"güneş paneli fiyatları\""
+    ]
+   ],
+   "r": "hedef sayfa: güneş paneli"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_st_rank_set",
+    "options",
+    "location",
+    "example"
+   ],
+   "d": [
+    [
+     "Bornova'daki klinik",
+     "Bornova'daki işletme"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_st_kw",
+    "options",
+    "intent",
+    "example"
+   ],
+   "d": [
+    [
+     "\"implant nedir\" bilgi, \"implant fiyatları\"",
+     "\"güneş paneli nedir\" bilgi, \"güneş paneli fiyatları\""
+    ]
+   ],
+   "r": "niyet ayrımı: güneş paneli"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_st_kw",
+    "options",
+    "clusters",
+    "example"
+   ],
+   "d": [
+    [
+     "\"Diş beyazlatma\" ana",
+     "\"Su yalıtımı\" ana"
+    ]
+   ],
+   "r": "konu kümesi: su yalıtımı"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_st_kw",
+    "options",
+    "local",
+    "example"
+   ],
+   "d": [
+    [
+     "\"Bornova diş kliniği\" ve \"İzmir implant\"",
+     "\"Bornova çilingir\" ve \"İzmir anahtar kopyalama\""
+    ]
+   ],
+   "r": "yerel sorgu: çilingir"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_flow",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinde editör",
+     "Bir işletmede editör"
+    ],
+    [
+     "klinik müdürü “Onaylı”",
+     "pazarlama müdürü “Onaylı”"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_legal_scope",
+    "options",
+    "regulated",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin “ağrısız implant” paylaşımı hukuk görüşüyle bilgilendirici bir dile çevrilir; sonuç garantisi veren ifadeler çıkarılır.",
+     "Bir yatırım danışmanlığı firmasının “garantili getiri” paylaşımı hukuk görüşüyle bilgilendirici bir dile çevrilir; sonuç garantisi veren ifadeler çıkarılır."
+    ]
+   ],
+   "r": "düzenlemeye tabi sektör: finans"
+  },
+  {
+   "p": [
+    "fields",
+    "au_site",
+    "example"
+   ],
+   "d": [
+    [
+     "https://www.ornekklinik.com.tr",
+     "https://www.ornekmarka.com"
+    ]
+   ],
+   "r": "ornekmarka.com"
+  },
+  {
+   "p": [
+    "fields",
+    "au_page_list",
+    "example"
+   ],
+   "d": [
+    [
+     "/implant-tedavisi/, /fiyatlar/",
+     "/hizmetler/, /fiyatlar/"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "au_engines",
+    "options",
+    "ai",
+    "example"
+   ],
+   "d": [
+    [
+     "“İstanbul'da en iyi implant kliniği”",
+     "“İstanbul'da en iyi web tasarım ajansı”"
+    ]
+   ],
+   "r": "yapay zekâ yanıt testi: web ajansı"
+  },
+  {
+   "p": [
+    "fields",
+    "au_onpage_checks",
+    "options",
+    "intent",
+    "example"
+   ],
+   "d": [
+    [
+     "“İmplant fiyatları” sorgusunu",
+     "“Su yalıtımı fiyatları” sorgusunu"
+    ]
+   ],
+   "r": "niyet çakışması: su yalıtımı"
+  },
+  {
+   "p": [
+    "fields",
+    "au_onpage_checks",
+    "options",
+    "clusters",
+    "example"
+   ],
+   "d": [
+    [
+     "“İmplant” konusunda",
+     "“Bahçe düzenleme” konusunda"
+    ]
+   ],
+   "r": "merkez sayfa eksikliği: bahçe düzenleme"
+  },
+  {
+   "p": [
+    "fields",
+    "au_intl_checks",
+    "example"
+   ],
+   "d": [
+    [
+     "Tek şubeli bir diş kliniğinde",
+     "Tek şubeli bir kafede"
+    ]
+   ],
+   "r": "yerel denetim: kafe"
+  },
+  {
+   "p": [
+    "fields",
+    "au_geo_queries",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "İstanbul'da implant tedavisi yapan en iyi klinikler hangileri?\nİmplant tedavisi kaç seans sürer?",
+     "İzmir'de ofis temizliği yapan en iyi firmalar hangileri?\nOfis temizliği ne kadar sürer?"
+    ]
+   ],
+   "r": "test sorusu: temizlik firması"
+  },
+  {
+   "p": [
+    "fields",
+    "gg_services",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği Tag",
+     "Bir işletme Tag"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "gg_ads_settings",
+    "options",
+    "negatives",
+    "example"
+   ],
+   "d": [
+    [
+     "\"diş hekimi iş ilanı\"",
+     "\"avukat iş ilanı\""
+    ]
+   ],
+   "r": "negatif kelime: hukuk bürosu"
+  },
+  {
+   "p": [
+    "fields",
+    "gg_ads_settings",
+    "options",
+    "location",
+    "example"
+   ],
+   "d": [
+    [
+     "\"İstanbul diş kliniği\"",
+     "\"İstanbul çilingir\""
+    ]
+   ],
+   "r": "konum hedefi: çilingir"
+  },
+  {
+   "p": [
+    "fields",
+    "gg_gbp_settings",
+    "example"
+   ],
+   "d": [
+    [
+     "\"Diş kliniği\", ek kategori \"Ortodontist\"",
+     "\"Kafe\", ek kategori \"Pastane\""
+    ]
+   ],
+   "r": "İşletme Profili kategorisi: kafe"
+  },
+  {
+   "p": [
+    "fields",
+    "gg_gbp_settings",
+    "options",
+    "nap",
+    "example"
+   ],
+   "d": [
+    [
+     "Ad \"Gülen Diş Kliniği\"dir, \"Gülen Diş Kliniği – Kadıköy İmplant\" değildir.",
+     "Ad \"Örnek Kafe\"dir, \"Örnek Kafe – Kadıköy Kahvaltı Brunch\" değildir."
+    ]
+   ],
+   "r": "aynı kararın örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "gg_gc_oauth",
+    "example"
+   ],
+   "d": [
+    [
+     "\"Örnek Klinik\"",
+     "\"Örnek Marka\""
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mt_page_settings",
+    "options",
+    "identity",
+    "example"
+   ],
+   "d": [
+    [
+     "facebook.com/ornekklinik, kategori “Diş Hekimi”.",
+     "facebook.com/ornekmarka, kategori “Kafe”."
+    ]
+   ],
+   "r": "sayfa kategorisi: kafe"
+  },
+  {
+   "p": [
+    "fields",
+    "mt_ig_settings",
+    "options",
+    "profile",
+    "example"
+   ],
+   "d": [
+    [
+     "@ornekklinik · Diş Hekimi · tek cümle tanıtım.",
+     "@ornekmarka · Kafe · tek cümle tanıtım."
+    ]
+   ],
+   "r": "@ornekmarka"
+  },
+  {
+   "p": [
+    "fields",
+    "mt_wa_settings",
+    "options",
+    "display_name",
+    "example"
+   ],
+   "d": [
+    [
+     "“Örnek Klinik”",
+     "“Örnek Marka”"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "yz_services",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği ChatGPT",
+     "Bir işletme ChatGPT"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "yz_services",
+    "options",
+    "chatgpt_ads",
+    "example"
+   ],
+   "d": [
+    [
+     "“İstanbul'da diş beyazlatma” sohbetinin altında kliniğin reklamı.",
+     "“İstanbul'da hafta sonu kahvaltı” sohbetinin altında kafenin reklamı."
+    ]
+   ],
+   "r": "sohbet reklamı: kafe"
+  },
+  {
+   "p": [
+    "fields",
+    "yz_cg_profile",
+    "options",
+    "category",
+    "example"
+   ],
+   "d": [
+    [
+     "Diş hekimi · Estetik diş hekimliği.",
+     "Kafe · Kahvaltı salonu."
+    ]
+   ],
+   "r": "profil kategorisi: kafe"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_brand_name",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "Gülümse Diş Kliniği",
+     "Örnek Marka"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_brand_name",
+    "example"
+   ],
+   "d": [
+    [
+     "“Gülümse Diş Kliniği”",
+     "“Örnek Marka”"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_legal_name",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "Gülümse Ağız ve Diş Sağlığı Hizmetleri Ltd. Şti.",
+     "Örnek Marka Ticaret Ltd. Şti."
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_legal_name",
+    "example"
+   ],
+   "d": [
+    [
+     "Marka “Gülümse Diş Kliniği”, unvan “Gülümse Ağız ve Diş Sağlığı Hizmetleri Ltd. Şti.”",
+     "Marka “Örnek Marka”, unvan “Örnek Marka Ticaret Ltd. Şti.”"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_tagline",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "Örn. Kadıköy'de çocuk ve yetişkinlere koruyucu diş hekimliği, implant ve ortodonti hizmeti veren klinik.",
+     "Örn. Kadıköy'de ev ve ofislere ısmarlama mobilya üreten aile işletmesi."
+    ]
+   ],
+   "r": "Ortak Bilgiler örnek işletmesi: mobilya atölyesi"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_tagline",
+    "example"
+   ],
+   "d": [
+    [
+     "“Kadıköy'de çocuk ve yetişkinlere koruyucu diş hekimliği, implant ve ortodonti hizmeti veren klinik.”",
+     "“Kadıköy'de ev ve ofislere ısmarlama mobilya üreten aile işletmesi.”"
+    ]
+   ],
+   "r": "Ortak Bilgiler örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_branches",
+    "example"
+   ],
+   "d": [
+    [
+     "Üç şubeli bir diş kliniği",
+     "Üç şubeli bir fırın"
+    ]
+   ],
+   "r": "çok şubeli işletme: fırın"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_services",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "Örn. İmplant tedavisi | /implant-tedavisi/\nOrtodonti (şeffaf plak) | /ortodonti/\nÇocuk diş hekimliği | /cocuk-dis-hekimligi/",
+     "Örn. Mutfak dolabı yapımı | /mutfak-dolabi/\nGardırop ve vestiyer | /gardirop/\nOfis mobilyası | /ofis-mobilyasi/"
+    ]
+   ],
+   "r": "Ortak Bilgiler örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_services",
+    "explanation"
+   ],
+   "d": [
+    [
+     "“/implant-tedavisi/” gibi yol",
+     "“/mutfak-dolabi/” gibi yol"
+    ]
+   ],
+   "r": "Ortak Bilgiler örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_services",
+    "example"
+   ],
+   "d": [
+    [
+     "Adı “İmplant tedavisi”, sayfa adresi “/implant-tedavisi/”",
+     "Adı “Mutfak dolabı yapımı”, sayfa adresi “/mutfak-dolabi/”"
+    ],
+    [
+     "ve “İmplant” Google Ads",
+     "ve “Mutfak dolabı” Google Ads"
+    ]
+   ],
+   "r": "Ortak Bilgiler örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_competitors",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "Örn. Örnek Diş Kliniği | https://www.ornekdis.com | Doğrudan\nGülüş Merkezi | https://www.gulusmerkezi.com | Dolaylı",
+     "Örn. Rakip Marka | https://www.rakipmarka.com | Doğrudan\nÖrnek Rakip | https://www.ornekrakip.com | Dolaylı"
+    ]
+   ],
+   "r": "markadan bağımsız rakip adı"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_competitors",
+    "example"
+   ],
+   "d": [
+    [
+     "Marka adı “Örnek Diş Kliniği”, web sitesi https://www.ornekdis.com",
+     "Marka adı “Rakip Marka”, web sitesi https://www.rakipmarka.com"
+    ]
+   ],
+   "r": "markadan bağımsız rakip adı"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_keywords",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "Örn. implant tedavisi fiyatları | /implant-tedavisi/\nkadıköy diş kliniği | /\ndiş beyazlatma zararlı mı | /blog/dis-beyazlatma/",
+     "Örn. mutfak dolabı fiyatları | /mutfak-dolabi/\nkadıköy mobilya atölyesi | /\nmasif mi mdf mi | /blog/masif-mdf/"
+    ]
+   ],
+   "r": "Ortak Bilgiler örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_keywords",
+    "example"
+   ],
+   "d": [
+    [
+     "İmplant (ürün / hizmet) grubunda “implant tedavisi fiyatları” — /implant-tedavisi/",
+     "Mutfak dolabı (ürün / hizmet) grubunda “mutfak dolabı fiyatları” — /mutfak-dolabi/"
+    ],
+    [
+     "“İmplant” reklam grubunun",
+     "“Mutfak dolabı” reklam grubunun"
+    ],
+    [
+     "“ornek klinik” marka",
+     "“ornek marka” marka"
+    ]
+   ],
+   "r": "Ortak Bilgiler örnek işletmesi"
+  },
+  {
+   "p": [
+    "fields",
+    "oc_key_message",
+    "placeholder"
+   ],
+   "d": [
+    [
+     "Örn. Randevunuzu dakikalar içinde alın, tedaviniz boyunca aynı hekimle ilerleyin.",
+     "Örn. Teklifinizi dakikalar içinde alın, projeniz boyunca aynı uzmanla ilerleyin."
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "repo_url",
+    "example"
+   ],
+   "d": [
+    [
+     "/ornek-dis-klinigi/",
+     "/ornek-marka/"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_plan_view",
+    "options",
+    "week",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin planında",
+     "Bir işletmenin planında"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_archive",
+    "yes",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniğinin geçen",
+     "Bir işletmenin geçen"
+    ]
+   ],
+   "r": "nötr: belirli işletme gerekmiyor"
+  },
+  {
+   "p": [
+    "fields",
+    "ip_products",
+    "example"
+   ],
+   "d": [
+    [
+     "“İmplant tedavisi | /implant-tedavisi/”",
+     "“Mutfak dolabı yapımı | /mutfak-dolabi/”"
+    ],
+    [
+     "“implant tedavisi” odak",
+     "“mutfak dolabı” odak"
+    ]
+   ],
+   "r": "Ortak Bilgiler örnek işletmesiyle aynı"
+  },
+  {
+   "p": [
+    "fields",
+    "ip_daylist",
+    "example"
+   ],
+   "d": [
+    [
+     "Bir diş kliniği Ağız ve Diş Sağlığı Haftası'nı Yüksek",
+     "Bir kitabevi Kitap Günü ve Kütüphaneler Haftası'nı Yüksek"
+    ],
+    [
+     "kliniğin kuruluş",
+     "kitabevinin kuruluş"
+    ]
+   ],
+   "r": "özel gün listesi: kitabevi (gün adları listede var)"
+  },
+  {
+   "p": [
+    "sectionGuides",
+    "project",
+    "criteria",
+    3
+   ],
+   "d": [
+    [
+     "Kadıköy'de çocuk diş hekimliği kliniği",
+     "Kadıköy'de çocuklar için yüzme kursu"
+    ]
+   ],
+   "r": "faaliyet alanı cümlesi"
+  },
+  {
+   "p": [
+    "sectionGuides",
+    "local",
+    "pitfalls",
+    1
+   ],
+   "d": [
+    [
+     "'X Klinik En İyi İmplant'",
+     "'X Kafe En İyi Kahvaltı'"
+    ]
+   ],
+   "r": "ada anahtar kelime ekleme"
+  }
+ ]
+}

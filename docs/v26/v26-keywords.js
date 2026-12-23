@@ -3,7 +3,7 @@
    Ortak Bilgiler › Hedef Sorgular (oc_keywords) metin kutusu yerine gruplu satır düzenleyicisiyle çizilir: her satır tek kelime / sorgu,
    hücreler hedef sayfa, niyet, öncelik, grup; gruplar Marka, Ortak Bilgiler › Ürün / Hizmet Listesi'ndeki her kalem, Kategori / genel,
    Yerel, Bilgi / soru, Rakip (+ eski kayıtlarda Gruplanmamış). DEĞER YİNE METİNDİR — her kelime bir satır:
-   "kelime | /hedef-sayfa/ | Grup: Ürün / hizmet › İmplant | Niyet: İşlem | Öncelik: Yüksek" (boş parçalar yazılmaz, girilen "|" → "/").
+   "kelime | /hedef-sayfa/ | Grup: Ürün / hizmet › Mutfak dolabı | Niyet: İşlem | Öncelik: Yüksek" (boş parçalar yazılmaz, girilen "|" → "/").
    Eski "sorgu | hedef sayfa" satırları aynen okunur (Gruplanmamış); auKw, kural, prompt ve JSON değişmeden okur. Boş satır kayda girmez
    (KW_DRAFT, oturumluk). Kurala grup özeti eklenir ("Anahtar kelime grupları: …"). Kaynak docs/v26/v26-keywords.js → docs/v26/kimlik_ekle.py */
 (function(){
@@ -78,7 +78,7 @@ function setProd(name,list,url){let L=parse(state[FID]),seen=new Set(),keep=[];l
  let t=join(out);if(t)state[FID]=t;else delete state[FID];KW_DRAFT=null}
 function svcDeco(){let el=document.querySelector('.field[data-field-id="oc_services"] .svcBox');if(!el)return;let hd=el.querySelector(".svcHead");if(hd&&!hd.querySelector(".svcKwH"))hd.insertAdjacentHTML("beforeend",'<span class="svcKwH">Hedef anahtar kelimeler</span>');
  el.querySelectorAll(".svcRow").forEach((r,i)=>{if(r.querySelector(".svcKw"))return;let nm=r.querySelector(".svcName").value.trim();
-  r.querySelector(".svcCU").insertAdjacentHTML("afterend",`<label class="svcCell svcKw"><span class="svcL" aria-hidden="true">Hedef anahtar kelimeler</span><input class="control svcKwIn" type="text" autocomplete="off" aria-label="Kalem ${i+1}: hedef anahtar kelimeler (virgülle ayırın)" placeholder="${i?"virgülle ayırın":"Örn. implant tedavisi, implant fiyatları"}" value="${E2(nm?prodKws(nm).join(", "):"")}"></label>`)});
+  r.querySelector(".svcCU").insertAdjacentHTML("afterend",`<label class="svcCell svcKw"><span class="svcL" aria-hidden="true">Hedef anahtar kelimeler</span><input class="control svcKwIn" type="text" autocomplete="off" aria-label="Kalem ${i+1}: hedef anahtar kelimeler (virgülle ayırın)" placeholder="${i?"virgülle ayırın":"Örn. mutfak dolabı, mutfak dolabı fiyatları"}" value="${E2(nm?prodKws(nm).join(", "):"")}"></label>`)});
  if(!el.querySelector(".svcKwNote"))el.querySelector(".svcAdd").insertAdjacentHTML("afterend",`<p class="svcKwNote">Hedef anahtar kelimeler Ortak Bilgiler › <button type="button" class="linkBtn" onclick="goToField('oc_search','oc_keywords')">Hedef Sorgular</button>'daki o ürün / hizmetin grubuna yazılır; niyet, öncelik ve hedef sayfayı orada düzenleyebilirsiniz.</p>`)}
 let KT=null;
 document.addEventListener("input",e=>{let x=e.target;if(!x.classList||!x.classList.contains("svcKwIn"))return;if(!requireProject()){x.value="";return}let row=x.closest(".svcRow"),nm=row.querySelector(".svcName").value.replace(/\|/g,"/").trim(),url=row.querySelector(".svcUrl").value.trim();

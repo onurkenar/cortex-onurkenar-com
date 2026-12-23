@@ -155,3 +155,20 @@ Bilgiler'de (69) bütün kararlara; diğer menülerde yalnız metni yeniden yaz�
   "işletmemiz" örneği taşır (DATA'da doğrudan; üreten betik yok). 00.3–00.5'in ekrandaki gri örnekleri `v26-plist.js`'tedir.
 - `docs/v26/menu_ad_ekle.py` eklendikten sonra zincir testi: geri alma ust_tarih → menu_ad → sunum_rapor → …, uygulama
   … → sunum_rapor → menu_ad → ust_tarih.
+
+### Genel örnekler — diş kliniği örnekleri kaldırıldı (2026-12-23)
+
+- Katman `docs/v26/ornek_genel_ekle.py` + `docs/v26/ornek-genel.json` (146 metin; her madde `p` yol, `d` [eski parça, yeni
+  parça], `r` gerekçe). Eşleşmeyen parça hata verir, hiçbir şey yazılmaz. Kayıt `DATA.exampleNeutralKit`, `--undo` birebir.
+  Yalnız örnek / yer tutucu / senaryo / açıklama / rehber metni; kurallar, ruleDetail, kimlik ve değerler aynı.
+- Zincir sırası: uygulama … → menu_ad → kreatif_menu → **ornek_genel** → ust_tarih → tik_sabit; geri alma tik_sabit →
+  ust_tarih → **ornek_genel** → kreatif_menu → menu_ad → ….
+- İlke: önce nötr ifade (bir işletme, Örnek Marka, ornekmarka.com, @ornekmarka); somut işletme türü yalnız kararın konusu
+  gerektirince, sektörler çeşitlendirilerek. Ortak Bilgiler örnek işletmesi mobilya atölyesidir (oc_services, oc_keywords,
+  ip_products ve kod yer tutucuları birbiriyle tutarlı).
+- Kod içindeki örnekler doğrudan kaynakta: `v26-svc.js`, `v26-rivlist.js`, `v26-keywords.js`, `v26-cats.js` (mk_categories
+  örneğini çalışırken yazar); Sade Dil kutusundaki `mk_ads_split` örneği `sade-dil.json`'da.
+- Bilerek dokunulmayanlar: `schema_types` › BreadcrumbList `ruleDetail` ("Emlak › Satılık › Daire › Kadıköy"; kural çıktısı
+  değişmesin diye) ve onunla aynı yolu gösteren `schema_types.example`; Özel Günler'deki gerçek gün adları; MCP / skill
+  katalogları; `*Kit` kayıtları; sağlık sektörünün kendi metinleri ve "klinik"in birçok işletme türünden biri olduğu listeler;
+  diş kliniğiyle ilgisi olmayan yer adı örnekleri (Kadıköy, Bornova, Şişli: ilan, adres, vergi dairesi, ilçe sorguları).
