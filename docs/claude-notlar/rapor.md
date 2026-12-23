@@ -52,6 +52,13 @@ Kullanıcı isteği: "şimdi tüm bu süreci sistematik bir şekilde (doğru sı
 - Rapor belgelerinin KURUMSAL KİMLİK bloğundaki "Sunum standardı" listesi (`rapor-haritasi.min.json` › `kimlik`) yeni iki kararı içermez. Eklemek ayrı bir karar konusu; liste `harita_uret.py` ile üretiliyor.
 - Sıra: `ornek_genel_ekle.py`'den sonra, `ust_tarih_ekle.py`'den önce; geri alırken `ust_tarih`'ten sonra, `ornek_genel`'den önce.
 
+## Slayt sayısı açıklama notu (2026-12-23)
+
+- Sorun: Sunum standardında (mk_deck_types kuralı, sectionGuides.mk_deck purpose) kısa sürüm 5–10, uzun sürüm 15–35 slayttır; 11–14 slayt hiçbir sürüme girmez. Rapor menüsündeki 14 belgenin Ayrıntı Düzeyi kararındaki (rp_web_depth … rp_urunperf_depth) "Özet (≈ 10–15 slayt)" seçeneği bu boşluktadır; rp_yatirimci_depth'te bu seçenek önerilendir, oysa Sunum standardı yatırımcı sunumunu kısa sürümle hazırlar.
+- Çözüm yalnız açıklama metnidir (§42: seçenek etiketi, değeri, kural, ruleDetail ve sade kutusu değişmedi): 14 "summary" seçeneğinin explanation'ının sonuna "Bu sayı Sunum standardındaki kısa (5–10) ve uzun (15–35) sürümün arasındadır; Rapor belgesinde bu sayı geçerlidir."; slayt sayısı yazmayan Kurulum Raporu'nda önce "Rapor yaklaşık 10–15 slayt olur."; Yatırımcı Sunumu'nda ek cümle (Sunum standardı kısa sürüm, Rapor'daki özet belgenin kendi uzunluğu). sectionGuides.mk_deck.pitfalls'a tek madde: Rapor'daki özet ↔ Sunum standardı ↔ Pazarlama'daki 5–8 slaytlık yönetici özeti (mk_quote_delivery › Toplantı sunumu, vp_summary_format › Sunum taslağı; bu iki seçenek kısa sürümün içinde, dokunulmadı).
+- Betik `docs/v26/slayt_sayisi_not_ekle.py` (kaynak `docs/v26/slayt-sayisi-not.json`, kayıt `DATA.slideCountKit`, HTML bloğu yok). Zincirde tipografi_baglanti'dan sonra, ust_tarih'ten önce; geri almada ust_tarih'ten sonra, tipografi_baglanti'dan önce. Yalnız DATA'ya dokunduğu için tek başına geri alınıp yeniden uygulanabilir.
+- Explanation ve sectionGuides kurala, Claude promptuna, pazarlama / denetim promptuna, proje dosyasına, karar promptlarına ve Rapor belgelerine (`RP.all()`) girmez: 10 rastgele durum + 14 belgenin hepsi "Özet" seçili bir durumda bayt bayt aynı.
+
 ## Sıklık önerileri ve rapor takvimi (2026-12-21)
 
 - **Güncelleme Sıklığı "(önerilen)":** Dijital Pazarlama ve Satış → Yıllık, Ürün ve Hizmet Tanıtımı → Karar değişince yeni sürüm. Kaynak `docs/rapor-sunum/kaynak.py` (`FREQ_DEF`, belgeye özel senaryolar `FREQ_SC`). Seçenek `value`'ları ve kayıtlı seçimler aynı. Seçenek açıklamalarının bir kısmı `docs/sade-dil/sade-dil.json`'dadır; öneri değişirse ikisi birlikte güncellenir.
