@@ -1,0 +1,295 @@
+{
+ "note": "Sunum ↔ Kreatif Tasarım bağlantısı (2026-12-23, kullanıcı onayı). docs/v26/sunum_kreatif_ekle.py ile uygulanır (--undo). Yeni alanlar mk_deck_short_flow'dan sonra, mk_deck_outputs'tan önce.",
+ "after": "mk_deck_short_flow",
+ "before": "mk_deck_outputs",
+ "fields": [
+  {
+   "id": "mk_deck_layout",
+   "section": "mk_deck",
+   "label": "Sunum Şablonu Düzeni",
+   "en": "Presentation Template Layouts",
+   "type": "multiselect",
+   "explanation": "Sunum şablonunda hangi slayt düzenlerinin (yerleşimlerin) hazır bulunacağını belirler. Her düzen master slaytta bir kez kurulur; sunumlar yalnız bu düzenlerden üretildiği için bütün sunumlar aynı yapıda görünür.",
+   "rule": "Sunum şablonundaki slayt düzenleri: {labels}. Her düzen master slaytta ayrı yerleşim (layout) olarak kurulur; slaytlar yalnız bu yerleşimlerden üretilir, listede olmayan bir düzen gerekirse önce şablona eklenir.",
+   "scenario": "Sunum şablonu (PPTX master) hazırlanmadan ya da yenilenmeden önce; sunumları farklı kişiler hazırlıyorsa ve slaytlar birbirinden farklı görünmeye başladıysa.",
+   "example": "Bir işletmenin şablonunda kapak, bölüm ayracı, içerik, grafik ve kapanış düzenleri hazırdır; satış ekibi yeni bir sunuma başlarken yalnız bu düzenleri seçip metni ve görseli değiştirir.",
+   "showIf": [
+    {
+     "field": "mk_deck_on",
+     "in": [
+      true
+     ]
+    }
+   ],
+   "recommend": {
+    "field": "mk_deck_types",
+    "map": {
+     "corporate": [
+      "cover",
+      "section",
+      "content",
+      "quote",
+      "team",
+      "closing"
+     ],
+     "service": [
+      "cover",
+      "section",
+      "content",
+      "quote",
+      "closing"
+     ],
+     "sales": [
+      "cover",
+      "content",
+      "quote",
+      "closing"
+     ],
+     "training": [
+      "cover",
+      "section",
+      "content",
+      "closing"
+     ],
+     "webinar": [
+      "cover",
+      "section",
+      "content",
+      "closing"
+     ],
+     "management": [
+      "cover",
+      "section",
+      "content",
+      "chart",
+      "table",
+      "closing"
+     ],
+     "pitch": [
+      "cover",
+      "content",
+      "chart",
+      "table",
+      "team",
+      "closing"
+     ],
+     "report": [
+      "cover",
+      "section",
+      "content",
+      "chart",
+      "table",
+      "closing"
+     ]
+    }
+   },
+   "agents": [
+    "poz:tasarim:19.07/sunum-tasarimi-ve-yonetici-iletisimi/sunum-tasarimcisi",
+    "poz:satis:08.06/satis-icerigi-ve-araclari/satis-sunumlari-uzmani"
+   ],
+   "sd": {
+    "s": "Sunum dosyasında hazır bekleyen sayfa kalıplarını belirler: kapak, bölüm başlığı, metin sayfası, grafik sayfası gibi. Hazır kalıp olunca her sunum aynı düzende görünür.",
+    "u": "“(önerilen)” yazan dört düzeni seçin: kapak, bölüm ayracı, içerik ve kapanış. Sunumlarınızda rakam ya da tablo gösteriyorsanız grafik ve tablo düzenlerini de ekleyin.",
+    "w": "u"
+   },
+   "options": [
+    {
+     "value": "cover",
+     "label": "Kapak (önerilen)",
+     "explanation": "Sunumun ilk slaytıdır; konu, ana mesaj ve tarihle sunumu tanıtır.",
+     "scenario": "Her sunumda; kapak dinleyicinin ilk gördüğü ve PDF'te ilk açılan sayfadır.",
+     "example": "Kapakta sunumun konusu, tek cümlelik ana mesaj ve tarih bulunur; logo kapakta belirgin durur.",
+     "ruleDetail": "Kapak slaytında sunumun konusu, tek cümlelik ana mesaj ve tarih bulunur; kapakta slayt numarası gösterilmez."
+    },
+    {
+     "value": "section",
+     "label": "Bölüm ayracı (önerilen)",
+     "explanation": "Uzun sunumda yeni bir bölüme geçildiğini gösteren ara slayttır.",
+     "scenario": "15 slayttan uzun eğitim, webinar, rapor ya da tanıtım sunumlarında.",
+     "example": "Bir eğitim sunumunda her modülün başında yalnız “2. Uygulama adımları” yazan sade bir slayt bulunur.",
+     "ruleDetail": "Bölüm ayracında yalnız bölüm adı (varsa numarasıyla) ve en çok bir cümle bulunur; uzun sürüm sunumlarda her ana bölümün başında kullanılır."
+    },
+    {
+     "value": "content",
+     "label": "İçerik: başlık + metin (önerilen)",
+     "explanation": "Sunumların çoğunu oluşturan, başlık ve kısa maddelerden oluşan standart slayttır.",
+     "scenario": "Her sunumda; bilgi, fayda ya da süreç anlatan slaytlar için.",
+     "example": "Başlık “Kurulum iki haftada tamamlanır” der; altında üç kısa madde vardır.",
+     "ruleDetail": "İçerik slaytının başlığı slaytın tek ana mesajını cümle olarak söyler; gövde en çok 3–5 madde taşır ve 16 pt'nin altına inmez."
+    },
+    {
+     "value": "chart",
+     "label": "Grafik / veri",
+     "explanation": "Tek bir grafikle tek bir bulguyu gösteren slayttır.",
+     "scenario": "Rapor, yönetim ve yatırımcı sunumlarında ya da rakamla kanıt gösterilecekse.",
+     "example": "Başlık “Başvurular üç ayda iki katına çıktı” der; altında tek bir çizgi grafik ve kaynak notu vardır.",
+     "ruleDetail": "Grafik slaytında tek grafik bulunur; başlık bulguyu cümle olarak söyler, veri kaynağı slaytın altında yazılır."
+    },
+    {
+     "value": "table",
+     "label": "Tablo",
+     "explanation": "Karşılaştırma ya da takvim gibi satır satır okunan bilgiyi gösteren slayttır.",
+     "scenario": "Paket karşılaştırması, takvim ya da kısa sonuç tablosu gösterilecekse.",
+     "example": "Üç paketin özellikleri beş satırlık bir tabloda yan yana gösterilir; ayrıntılı liste ekte yer alır.",
+     "ruleDetail": "Tablo slaytı en çok 5–7 satır taşır; daha uzun tablolar eklere alınır, slaytta yalnız özeti gösterilir."
+    },
+    {
+     "value": "image",
+     "label": "Görsel ağırlıklı",
+     "explanation": "Bir fotoğrafın ya da ekran görüntüsünün slaytın büyük bölümünü kapladığı düzendir.",
+     "scenario": "Ürün, mekân, ekip çalışması ya da ekran görüntüsü göstermek gerekiyorsa.",
+     "example": "Slaytın tamamını bir ürün fotoğrafı kaplar; görselin sade köşesinde iki kelimelik başlık durur.",
+     "ruleDetail": "Görsel ağırlıklı slaytta tam ekran görsel en az 1920×1080 px'tir; metin görselin sade bölümüne yerleşir ve okunur kontrastta kalır."
+    },
+    {
+     "value": "quote",
+     "label": "Alıntı / referans",
+     "explanation": "Bir müşterinin ya da iş ortağının sözünü öne çıkaran slayttır.",
+     "scenario": "Kurumsal tanıtım, satış ve hizmet sunumlarında güven kanıtı gösterilecekse.",
+     "example": "Slaytta tek bir müşteri cümlesi büyük yazılır; altında kişinin adı ve unvanı yer alır.",
+     "ruleDetail": "Alıntı slaytında tek alıntı, kişinin adı ve unvanı bulunur; yalnız yayın izni alınmış müşteri ya da iş ortağı sözü kullanılır."
+    },
+    {
+     "value": "team",
+     "label": "Ekip",
+     "explanation": "Sunumu yapan ya da işi yürütecek kişileri tanıtan slayttır.",
+     "scenario": "Kurumsal tanıtım ve yatırımcı sunumlarında ya da proje ekibi tanıtılacaksa.",
+     "example": "Dört kişilik proje ekibi aynı boyuttaki fotoğraflarla, ad ve unvanlarıyla tek slaytta gösterilir.",
+     "ruleDetail": "Ekip slaytında fotoğraflar aynı kadraj, ışık ve arka planla kullanılır; her kişinin adı ve unvanı yazılır, kişisel iletişim bilgisi yer almaz."
+    },
+    {
+     "value": "closing",
+     "label": "Kapanış / çağrı (önerilen)",
+     "explanation": "Sunumun son slaytıdır; dinleyiciden beklenen adımı ve iletişim bilgilerini verir.",
+     "scenario": "Her sunumda; özellikle satış ve tanıtım sunumlarında.",
+     "example": "Son slaytta “Ücretsiz keşif görüşmesi planlayın” çağrısı, web adresi, telefon ve e-posta bulunur.",
+     "ruleDetail": "Kapanış slaytında tek çağrı, bağlantı, telefon ve e-posta bulunur; iletişim bilgileri Ortak Bilgiler'deki yazımla aynen kullanılır."
+    }
+   ]
+  },
+  {
+   "id": "mk_deck_brand",
+   "section": "mk_deck",
+   "label": "Sunumda Marka Kullanımı",
+   "en": "Brand Use in Presentations",
+   "type": "select",
+   "explanation": "Markanın slaytlarda nerede ve ne kadar görüneceğini belirler: logonun yeri, altbilgi, slayt numarası ve marka renginin kullanımı. Renk, font ve logonun kendisi Ortak Bilgiler ile Kurumsal Kimlik'te tanımlıdır; bu karar onları yeniden tanımlamaz, slayta nasıl uygulanacağını seçer.",
+   "rule": "Sunumda marka kullanımı: {label}. Renk, font ve logo değerleri Ortak Bilgiler ile Kurumsal Kimlik kararlarından alınır, burada yeniden tanımlanmaz. Kapak ve bölüm ayracı ana renk (ya da koyu renk) zeminli, içerik slaytı açık zeminlidir; vurgu rengi yalnız önemli sayı ve çağrıda kullanılır. Başlık ve metin fontu master slaytta tanımlanır, slaytlara elle biçim verilmez; kurumsal font yüklü değilse Ofis Belgelerinde Yedek Font kullanılır, font dosyası gönderilmez, yalnız font adı yazılır. Logo, altbilgi ve slayt numarası güvenli alanda kalır.",
+   "scenario": "Sunum şablonu kurulurken ya da sunumlar farklı kişilerce hazırlandığı için logo ve renk kullanımı sunumdan sunuma değişiyorsa.",
+   "example": "Bir işletmenin bütün sunumlarında logo kapakta ve kapanışta belirgin, içerik slaytlarında sağ altta küçük durur; slayt numarası her içerik slaytında aynı yerdedir.",
+   "showIf": [
+    {
+     "field": "mk_deck_on",
+     "in": [
+      true
+     ]
+    }
+   ],
+   "agents": [
+    "poz:tasarim:19.07/sunum-tasarimi-ve-yonetici-iletisimi/sunum-tasarimcisi",
+    "poz:satis:08.06/satis-icerigi-ve-araclari/satis-sunumlari-uzmani"
+   ],
+   "sd": {
+    "s": "Logonuzun, marka renginizin ve sayfa numaralarının sunum sayfalarında nerede ve ne kadar görüneceğini belirler. Renkleriniz ve yazı tipleriniz başka bir yerde tanımlı; burada yalnız sunumda nasıl kullanılacakları seçilir.",
+    "u": "“Dengeli” seçeneğini seçin: logo ilk ve son sayfada belirgin, öteki sayfalarda köşede küçük durur; sayfa numarası her sayfada görünür.",
+    "w": "u"
+   },
+   "options": [
+    {
+     "value": "standard",
+     "label": "Dengeli: kapak ve kapanışta belirgin logo, içerik slaytlarında altbilgide küçük logo ve slayt numarası (önerilen)",
+     "explanation": "Markayı öne çıkarırken içeriği bastırmayan dengeli kullanımdır; çoğu kurumsal sunum için uygundur.",
+     "scenario": "Satış, tanıtım, eğitim ve rapor sunumlarının çoğunda.",
+     "example": "Kapakta logo büyük durur; içerik slaytlarında altbilginin sağında küçük logo, solunda kısa sunum adı ve slayt numarası vardır.",
+     "ruleDetail": "Logo kapakta ve kapanış slaytında belirgin, içerik slaytlarında altbilginin bir köşesinde küçük kullanılır; altbilgide kısa sunum adı ve slayt numarası bulunur."
+    },
+    {
+     "value": "band",
+     "label": "Bantlı: her içerik slaytında ana renkte ince üst bant, küçük logo ve slayt numarası",
+     "explanation": "Markanın her slaytta açıkça görüldüğü, daha belirgin kullanımdır.",
+     "scenario": "Slaytlar tek tek görsel olarak paylaşılıyorsa ya da fuar ve etkinlik gibi markanın sürekli görünmesi istenen ortamlarda.",
+     "example": "Her içerik slaytının üstünde ana renkte ince bir bant vardır; logo bandın sağında, slayt numarası altbilgide durur.",
+     "ruleDetail": "İçerik slaytlarının üstünde ana renkte ince bir bant bulunur; bant bütün slaytlarda aynı yükseklikte olur ve metin alanına taşmaz, logo ve slayt numarası küçük kullanılır."
+    },
+    {
+     "value": "minimal",
+     "label": "Sade: logo yalnız kapak ve kapanışta, içerik slaytlarında yalnız slayt numarası",
+     "explanation": "Marka yalnız açılışta ve kapanışta görünür; içerik slaytları en sade hâlindedir.",
+     "scenario": "Ortak markalı sunumlarda, etkinlik ya da müşteri şablonuyla yapılan sunumlarda veya yoğun veri sunumlarında.",
+     "example": "Bir etkinlikte organizatörün şablonu kullanılır; logonuz yalnız kapakta ve son slaytta yer alır, öteki slaytlarda yalnız slayt numarası vardır.",
+     "ruleDetail": "Logo yalnız kapakta ve kapanış slaytında kullanılır; içerik slaytlarının altbilgisinde yalnız slayt numarası bulunur."
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "p": [
+    "sections",
+    "mk_deck",
+    "desc"
+   ],
+   "old": "kısa sunum akışını, teslim çıktılarını",
+   "new": "kısa sunum akışını, şablon düzenini, sunumda marka kullanımını, teslim çıktılarını"
+  },
+  {
+   "p": [
+    "fields",
+    "mk_deck_on",
+    "explanation"
+   ],
+   "old": "kısa sunum akışı, çıktılar",
+   "new": "kısa sunum akışı, şablon düzeni, sunumda marka kullanımı, çıktılar"
+  }
+ ],
+ "add": [
+  {
+   "p": [
+    "sectionGuides",
+    "mk_deck",
+    "criteria"
+   ],
+   "item": "Şablonda hangi slayt düzenleri hazır olmalı ve marka slaytlarda ne kadar görünmeli? Kapak, bölüm ayracı, içerik ve kapanış her şablonda bulunur; logo, renk ve font değerleri Ortak Bilgiler ile Kurumsal Kimlik'ten gelir."
+  },
+  {
+   "p": [
+    "sectionGuides",
+    "mk_deck",
+    "pitfalls"
+   ],
+   "item": "Renk, font ve logoyu her slayta elle vermek; master slayt kullanılmayınca sunumlar zamanla birbirinden ayrışır ve kurumsal kimlik değişince her dosya tek tek düzeltilir."
+  }
+ ],
+ "ids": [
+  "brand_deliverables",
+  "kt_tool",
+  "kt_template_rules",
+  "kt_color_ratio",
+  "kt_type_rules",
+  "kt_dataviz",
+  "mk_export_formats",
+  "mk_source_file",
+  "mk_contact_block",
+  "mk_sizes",
+  "mk_logo_use",
+  "rp_id_cover",
+  "rp_id_chart",
+  "rp_id_template",
+  "oc_font_office",
+  "mk_deck_on",
+  "mk_deck_types",
+  "mk_deck_ratio",
+  "mk_deck_outputs",
+  "mk_deck_social"
+ ],
+ "sections": [
+  "brand",
+  "kt_scope",
+  "kt_typecolor",
+  "kt_graphic",
+  "mk_production",
+  "kt_gov",
+  "rp_identity",
+  "mk_deck"
+ ]
+}

@@ -33,6 +33,25 @@ Kullanıcı isteği: "şimdi tüm bu süreci sistematik bir şekilde (doğru sı
 - Sunum Türleri seçenekleri duruyor; Üretilecek Belgeler'e `recommend` ile öneri verir (corporate → marka, service → urun, sales → satis, pitch → yatirimci, management → aylik, report → aylik + urunperf; training ve webinar karşılıksız). Belge seçiliyken Sunum Standardı boş ya da "Hayır" ise öneri uyarısı çıkar.
 - Sıra: `urun_ana_liste_ekle.py`'den sonra; geri alırken önce bu.
 
+## Sunum ↔ Kreatif Tasarım bağlantısı (2026-12-23)
+
+- `docs/v26/sunum_kreatif_ekle.py` (kaynak `docs/v26/sunum-kreatif.json`, kart `v26-deck-creative.js`, kayıt `DATA.deckCreativeKit`, `--undo`). Sunum bölümüne iki yeni karar, `mk_deck_short_flow`'dan sonra, `mk_deck_outputs`'tan önce, `mk_deck_on` kapısıyla:
+  - **Sunum Şablonu Düzeni** `mk_deck_layout` (multiselect: kapak, bölüm ayracı, içerik, grafik / veri, tablo, görsel ağırlıklı, alıntı / referans, ekip, kapanış / çağrı). Sunum Türleri'nden `recommend` verir; "Öneriyi uygula" yalnız ekler.
+  - **Sunumda Marka Kullanımı** `mk_deck_brand` (select: Dengeli (önerilen) / Bantlı / Sade). Seçenekler yalnız logonun, bandın, altbilginin ve slayt numarasının yerinde ayrışır. Renk rolleri, Rapor promptundaki sabit "Renk rolleri" tablosuyla aynıdır (`rapor-haritasi.min.json` › `roller`: kapak ve bölüm ayracı ana renk zeminli, içerik slaytı açık zeminli); biri değişirse öteki de değişmeli.
+  - Kapak içeriği, grafik renk sırası, kontrast ve şablon dosyası Kurumsal Kimlik Uygulaması'nda (`rp_id_*`) kalır; yeni karar bunları tekrarlamaz.
+- Sade kutuları sade-dil.json'da değil, bu katmanın JSON'undadır; sebebi, sade_dil zincirde önce çalışır ve o anda alanlar yoktur.
+- Bölüm açıklaması, Sunum Standardı açıklaması ve rehber metni (criteria / pitfalls) yalnız metin olarak genişledi. Bu metinler kural / prompt çıktısına girmiyor (denendi).
+- "İlgili kararlar" kartı, `ocRefBox` sarmalanarak gösterilir:
+  - Sunum rehberinde dört grup: kimlik dosyaları ve şablon sistemi; renk, tipografi ve grafik dili; tasarım teslim standardı; Rapor › Kurumsal Kimlik Uygulaması.
+  - Kreatif Tasarım'ın altı bölümünde (`brand`, `kt_scope`, `kt_typecolor`, `kt_graphic`, `mk_production`, `kt_gov`) ilgili Sunum kararları gösterilir.
+  - Hangi kararın geçerli olduğu notu, kararların kendi metnine değil, kartın nedenine (`srWhy`) yazılır. İki örnek:
+    - Sunum dosyası tesliminde Sunum Teslim Çıktıları geçerlidir.
+    - Punto için Slayt Oranı geçerlidir (16 pt); Kreatif Tipografi'nin 1080 px ölçüleri sosyal kreatif içindir.
+- `v26-overlap.js`'te `/*sunum-kreatif+*/ … /*sunum-kreatif-*/` parçası, `/*sunum-rapor-*/`'dan sonra: çakışan beş çift (`mk_deck_outputs` ↔ `mk_export_formats` / `mk_source_file`, `mk_deck_ratio` ↔ `mk_sizes`, `mk_deck_layout` ↔ `brand_deliverables`, `mk_deck_brand` ↔ `mk_logo_use`) iki kararda da "İlgili karar" kutusu alır. Çelişki uyarısı ve sayaç yok.
+- Yeni alanlar boşken mevcut kararların kural / prompt / JSON çıktısı birebir aynıdır.
+- Rapor belgelerinin KURUMSAL KİMLİK bloğundaki "Sunum standardı" listesi (`rapor-haritasi.min.json` › `kimlik`) yeni iki kararı içermez. Eklemek ayrı bir karar konusu; liste `harita_uret.py` ile üretiliyor.
+- Sıra: `ornek_genel_ekle.py`'den sonra, `ust_tarih_ekle.py`'den önce; geri alırken `ust_tarih`'ten sonra, `ornek_genel`'den önce.
+
 ## Sıklık önerileri ve rapor takvimi (2026-12-21)
 
 - **Güncelleme Sıklığı "(önerilen)":** Dijital Pazarlama ve Satış → Yıllık, Ürün ve Hizmet Tanıtımı → Karar değişince yeni sürüm. Kaynak `docs/rapor-sunum/kaynak.py` (`FREQ_DEF`, belgeye özel senaryolar `FREQ_SC`). Seçenek `value`'ları ve kayıtlı seçimler aynı. Seçenek açıklamalarının bir kısmı `docs/sade-dil/sade-dil.json`'dadır; öneri değişirse ikisi birlikte güncellenir.
