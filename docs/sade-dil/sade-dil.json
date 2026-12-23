@@ -10211,21 +10211,30 @@
     "tr": {
      "explanation": "Bütün rapor ve sunumlar Türkçe hazırlanır. Okuyucuların tamamı Türkçe konuşuyorsa tek başına yeterlidir; yabancı yatırımcı ya da müşteri varsa İngilizce de eklenir."
     }
-   }
+   },
+   "s": "Rapor ve sunumların hangi dilde hazırlanacağını belirler. İki dil seçerseniz her belge iki ayrı dosya olarak çıkar; kontrol edilecek iş de iki katına çıkar.",
+   "u": "“Türkçe” seçin. “İngilizce”yi yalnız belgeyi okuyacak yabancı bir müşteriniz, ortağınız ya da yatırımcınız varsa ekleyin.",
+   "w": "u"
   },
   "rp_filename": {
    "options": {
     "brand_doc_period": {
      "explanation": "Dosya adı marka, belge türü, dönem ve sürüm numarasından oluşur. Farklı markaların ve dönemlerin belgeleri aynı klasörde karışmadan bulunduğu için önerilen biçimdir."
     }
-   }
+   },
+   "s": "Hazırlanan dosyaların nasıl adlandırılacağını belirler. Herkes aynı kalıbı kullanınca doğru ayın belgesi ve son hâli kolayca bulunur.",
+   "u": "“{marka}-{belge}-{dönem}-v{n}” seçin; dosyanın kime, hangi aya ait olduğu ve kaçıncı düzeltme olduğu adından anlaşılır. Parantezlerin yerine gerçek bilgiler yazılır.",
+   "w": "u"
   },
   "rp_id_level": {
    "options": {
     "all": {
      "explanation": "Logo, renk gibi kurumsal kimlik bilgileri eksikse iç belgeler dahil hiçbir belge üretilmez. Bütün belgelerin kesinlikle aynı görünmesi gereken kurumsal yapılarda uygundur."
     }
-   }
+   },
+   "s": "Logonuz, renkleriniz ya da yazı tipiniz henüz belli değilse belgenin yine de hazırlanıp hazırlanmayacağını belirler.",
+   "u": "“Dışa dönük belgelerde zorunlu, iç belgelerde uyarı” seçin: müşteri özensiz bir belge görmez, şirket içi raporlar da logo beklerken gecikmez.",
+   "w": "u"
   },
   "rp_id_cover": {
    "s": "Her rapor ve sunumun kapağında hangi bilgilerin yer alacağıdır. Kapak, belgenin ne olduğunu, hangi döneme ait olduğunu ve kimlere açık olduğunu ilk bakışta gösterir.",
@@ -10254,7 +10263,10 @@
     "wd10": {
      "explanation": "Rapor, ay bittikten sonraki 10. iş gününde teslim edilir. Ciro ve gider rakamlarının muhasebe kapanışından sonra kesinleştiği işlerde uygundur."
     }
-   }
+   },
+   "s": "Aylık raporun kontrol edilmiş hâlinin en geç hangi gün teslim edileceğini belirler. Belirli bir gün olunca toplantılar da ona göre planlanır. Bu gün ile Veri Kesim Günü seçilince “ayın ilk iş günü” kuralının yerine bunlar geçer.",
+   "u": "“5. iş günü” seçin; sayılar alındıktan sonra yazmak ve kontrol etmek için zaman kalır. Teslim günü, sayıların alındığı günden önce olmamalıdır.",
+   "w": "u"
   },
   "rp_compare": {
    "options": {
@@ -10270,7 +10282,10 @@
     "trend12": {
      "explanation": "Son 12 ayın sonuçları aylık bir grafikte gösterilir. Tek tek aylardaki dalgalanmadan çok genel gidişatı görmek için uygundur."
     }
-   }
+   },
+   "s": "Raporda her sayının yanında neyle karşılaştırılacağını belirler. “120 satış” tek başına bir şey anlatmaz; geçen ay 90 ise iyi, 200 ise kötüdür.",
+   "u": "“Önceki ay” ve “Hedef” ile başlayın. Satışınız mevsime göre değişiyorsa “Geçen yılın aynı ayı”nı da ekleyin; yazı kışla karşılaştırmak yanıltır.",
+   "w": "u"
   },
   "rp_horizons": {
    "s": "Aktivite planındaki kısa, orta ve uzun vadenin hangi zaman aralıklarını kapsayacağıdır. Vadeler, planlanan işlerin hangi sırayla ve ne ayrıntıda ele alınacağını belirler.",
@@ -10430,28 +10445,40 @@
     "summary": {
      "explanation": "Marka sunumunun her bölümü tek slayta indirilir, ayrıntılar ekte kalır; yaklaşık 10–15 slayt olur. Markayı yeni bir iş ortağına ya da çalışana kısaca tanıtmak için uygundur."
     }
-   }
+   },
+   "s": "Şirket tanıtım sunumunun ne kadar uzun olacağını belirler. Uzun sunum daha çok bilgi verir ama sonuna kadar dinlenmesi zorlaşır.",
+   "u": "“Standart” seçin; önemli konular birkaç sayfada, ötekiler kısaca anlatılır. Yalnız kısa bir tanışma toplantısı içinse “Özet (≈ 10–15 slayt)” seçin.",
+   "w": "u"
   },
   "rp_dijital_depth": {
    "options": {
     "summary": {
      "explanation": "Dijital pazarlama sunumundaki her kanal ve bölüm tek slaytta özetlenir; sunum yaklaşık 10–15 slayt olur. Genel planı yönetime hızla onaylatmak için uygundur, kanal ayrıntıları ekte durur."
     }
-   }
+   },
+   "s": "İnternetteki tanıtım çalışmalarını anlatan sunumun ne kadar uzun ve ayrıntılı olacağını belirler.",
+   "u": "“Standart” seçin; ana işler ayrıntılı, ötekiler kısa anlatılır. Yalnız bütçe onayı alacaksanız “Özet (≈ 10–15 slayt)” daha uygundur.",
+   "w": "u"
   },
   "rp_seo_depth": {
    "options": {
     "summary": {
      "explanation": "SEO ve görünürlük bulguları bölüm başına tek slaytta özetlenir, teknik ayrıntılar ekte kalır; yaklaşık 10–15 slayt olur. Teknik bilgisi olmayan yöneticilere durumu kısaca anlatmak için uygundur."
     }
-   }
+   },
+   "s": "Arama motorlarındaki durumunuzu anlatan sunumun ne kadar ayrıntılı olacağını belirler. Yönetim sonucu, siteyi yapan ekip ise düzeltilecek yerleri görmek ister.",
+   "u": "“Standart” seçin; iki taraf da aradığını bulur. Yalnız siteyi düzeltecek ekip okuyacaksa “Tam (bütün kararlar ayrıntılı)” seçin.",
+   "w": "u"
   },
   "rp_kurulum_depth": {
    "options": {
     "summary": {
      "explanation": "Kurulum raporundaki her servis tek slaytta özetlenir, adım adım ayrıntılar ekte durur. Kurulumun bittiğini yönetime kısaca bildirmek için uygundur; kurulumu yapan ekip için yetersiz kalabilir."
     }
-   }
+   },
+   "s": "Hesap kurulumlarını anlatan belgenin ne kadar ayrıntılı olacağını belirler. Kurulumu yapan kişi ayrıldığında yerine gelen kişi bu belgeye bakar.",
+   "u": "“Tam (bütün kararlar ayrıntılı)” seçin; atlanan bir ayar sonradan saatlerce aranabilir. Yönetime yalnız “bitti” demek içinse “Özet (≈ 10–15 slayt)” yeter.",
+   "w": "b"
   },
   "rp_web_freq": {
    "options": {
@@ -10464,7 +10491,10 @@
     "yearly": {
      "explanation": "Sunum yılda bir ya da marka değişikliğinde yenilenir. Yayına çıkmış ve yalnız yıllık bakımla süren projeler için yeterlidir."
     }
-   }
+   },
+   "s": "Site kapsamını anlatan belgenin ne zaman yenileceğini belirler. Eski kapsamı gösteren bir belge, sonradan “bu dahil değildi” tartışmasına yol açar.",
+   "u": "“Karar değişince yeni sürüm” seçin; kapsam takvime göre değil, siz bir şeyi değiştirdiğinizde değişir.",
+   "w": "u"
   },
   "rp_marka_freq": {
    "options": {
@@ -10477,7 +10507,10 @@
     "yearly": {
      "explanation": "Marka sunumu yılda bir ya da marka değişikliği olduğunda yenilenir. Marka bilgileri nadiren değiştiği için çoğu işletmeye yeterli ve önerilen sıklıktır."
     }
-   }
+   },
+   "s": "Şirket tanıtım sunumunun ne sıklıkla yenileneceğini belirler. Kapanan bir şubeyi ya da eski logoyu gösteren sunum güven kaybettirir.",
+   "u": "“Yıllık” seçin; şirket bilgileri sık değişmez. Logo, adres ya da ürünleriniz değişirse yıl sonunu beklemeden yenileyin.",
+   "w": "u"
   },
   "rp_kreatif_freq": {
    "options": {
@@ -10490,7 +10523,10 @@
     "yearly": {
      "explanation": "Kılavuz yılda bir ya da marka yenilendiğinde güncellenir. Görsel kimliği oturmuş markalar için yeterlidir."
     }
-   }
+   },
+   "s": "Tasarım kılavuzunun ne zaman yenileceğini belirler. Eski kılavuzla çalışan bir tasarımcı eski logoyu ya da rengi kullanmaya devam eder.",
+   "u": "“Karar değişince yeni sürüm” seçin; logo, renk ya da yazı tipi değiştiği gün kılavuz da yenilenir, değişmediyse boşuna iş çıkmaz.",
+   "w": "u"
   },
   "rp_urun_freq": {
    "options": {
@@ -10498,12 +10534,15 @@
      "explanation": "Tanıtım her ay yeni fiyat ve ürünlerle güncellenir. Ürün yelpazesi ya da fiyatları sık değişen işletmeler için uygundur."
     },
     "quarterly": {
-     "explanation": "Tanıtım üç ayda bir yenilenir. Ürün ve fiyatların dönemsel değiştiği çoğu işletme için dengeli ve önerilen sıklıktır."
+     "explanation": "Tanıtım üç ayda bir yenilenir. Ürün ve fiyatları belirli dönemlerde toplu değişen işletmeler için uygundur."
     },
     "yearly": {
      "explanation": "Tanıtım yılda bir ya da büyük bir değişiklikte güncellenir. Ürün ve fiyatları uzun süre sabit kalan işler için yeterlidir."
     }
-   }
+   },
+   "s": "Ürün tanıtım belgesinin ne sıklıkla yenileneceğini belirler. Eski fiyatı ya da artık satılmayan ürünü gösteren belge müşteriyle sorun çıkarır.",
+   "u": "“Karar değişince yeni sürüm” seçin; fiyat, ürün ya da referans değiştiği gün belge de yenilenir. Değişiklikleri takip edecek biri yoksa “Çeyreklik” (üç ayda bir) düzenli kontrol sağlar.",
+   "w": "u"
   },
   "rp_dijital_freq": {
    "options": {
@@ -10511,12 +10550,15 @@
      "explanation": "Dijital pazarlama sunumu her ay, o ayın verileriyle yenilenir. Reklam bütçesi yüksek ve kanallarda sık değişiklik yapılan işletmeler için uygundur."
     },
     "quarterly": {
-     "explanation": "Sunum üç ayda bir güncellenir; plan ile sonuçlar çeyrek sonunda karşılaştırılır. Çoğu işletme için önerilen dengeli sıklıktır."
+     "explanation": "Sunum üç ayda bir güncellenir; plan ile sonuçlar çeyrek sonunda karşılaştırılır. Kanalları ya da bütçesi yıl içinde sık değişen işletmeler için uygundur."
     },
     "yearly": {
-     "explanation": "Sunum yılda bir, yıllık plan döneminde hazırlanır. Dijital pazarlaması küçük ölçekli ve sabit olan işler için yeterlidir."
+     "explanation": "Sunum yılda bir, yıllık plan döneminde hazırlanır; büyük bir değişiklikte beklenmeden yenilenir. Çoğu işletme için önerilen sıklıktır."
     }
-   }
+   },
+   "s": "İnternetteki tanıtım planını anlatan sunumun ne sıklıkla yenileneceğini belirler. Bu sunum yılın yönünü anlatır; ay ay çıkan sonuçlar aylık raporda izlenir.",
+   "u": "“Yıllık” seçin; bütçe ya da hedef yıl içinde büyük ölçüde değişirse beklemeden yenileyin. Reklama düzenli para harcıyorsanız “Çeyreklik” (üç ayda bir) de uygundur.",
+   "w": "u"
   },
   "rp_seo_freq": {
    "options": {
@@ -10529,7 +10571,10 @@
     "yearly": {
      "explanation": "Sunum yılda bir hazırlanır. Sitesi az değişen ve SEO'ya düzenli kaynak ayırmayan işletmeler için yeterlidir."
     }
-   }
+   },
+   "s": "Arama motorlarındaki durumunuzu anlatan sunumun ne sıklıkla yenileneceğini belirler. Sitede yapılan bir düzeltmenin aramalara yansıması zaman alır.",
+   "u": "“Çeyreklik” (üç ayda bir) seçin; bu sürede bir değişim görülebilir. Her ay yenilerseniz çoğu zaman aynı sayılara bakarsınız.",
+   "w": "u"
   },
   "rp_icerik_freq": {
    "options": {
@@ -10542,7 +10587,10 @@
     "yearly": {
      "explanation": "Sunum yılda bir, yıllık içerik planıyla birlikte hazırlanır. İçerik üretimi az ve düzenli olan işletmeler için yeterlidir."
     }
-   }
+   },
+   "s": "Yazı ve paylaşım planını anlatan sunumun ne sıklıkla yenileneceğini belirler. Plan bayram, sezon ve kampanyalara göre değişir.",
+   "u": "“Çeyreklik” (üç ayda bir) seçin; yaklaşan özel günler plana zamanında girer. Ayda birkaç paylaşım yapıyorsanız “Yıllık” yeter.",
+   "w": "u"
   },
   "rp_satis_freq": {
    "options": {
@@ -10550,12 +10598,15 @@
      "explanation": "Satış stratejisi sunumu her ay yeni hedef ve sonuçlarla güncellenir. Hızla büyüyen ya da yeni kanal deneyen satış ekipleri için uygundur."
     },
     "quarterly": {
-     "explanation": "Sunum üç ayda bir yenilenir; çeyrek hedefleri ve kanal sonuçları bu aralıkla değerlendirilir. Çoğu satış ekibi için önerilen sıklıktır."
+     "explanation": "Sunum üç ayda bir yenilenir; çeyrek hedefleri ve kanal sonuçları bu aralıkla değerlendirilir. Hedefleri ya da kanalları sık değişen satış ekipleri için uygundur."
     },
     "yearly": {
-     "explanation": "Sunum yılda bir, yıllık satış planıyla hazırlanır. Satış kanalları oturmuş ve az değişen işletmeler için yeterlidir."
+     "explanation": "Sunum yılda bir, yıllık satış planıyla hazırlanır; yeni bir satış kanalı eklenince beklenmeden yenilenir. Çoğu satış ekibi için önerilen sıklıktır."
     }
-   }
+   },
+   "s": "Satış planını anlatan belgenin ne sıklıkla yenileneceğini belirler. Yeni bir satış yeri açıldığında ya da biri kapandığında ekip eski belgeye göre çalışmamalıdır.",
+   "u": "“Yıllık” seçin; satış yerleriniz değişirse yıl sonunu beklemeden yenileyin. Satış yollarınız sık değişiyorsa “Çeyreklik” (üç ayda bir) daha uygundur.",
+   "w": "u"
   },
   "rp_rakip_freq": {
    "options": {
@@ -10568,7 +10619,10 @@
     "yearly": {
      "explanation": "Analiz yılda bir hazırlanır. Rakiplerin az ve yavaş değiştiği pazarlarda ya da yıllık strateji toplantısı öncesinde yeterlidir."
     }
-   }
+   },
+   "s": "Rakip incelemesinin ne sıklıkla yenileneceğini belirler. Rakipler fiyat ve ürün değiştirir; bir yıl önceki bilgiyle karar vermek yanıltır.",
+   "u": "“Çeyreklik” (üç ayda bir) seçin; önemli değişiklikler yakalanır, ekip de sürekli rakip izlemekle uğraşmaz.",
+   "w": "u"
   },
   "rp_yatirimci_freq": {
    "options": {
@@ -10581,7 +10635,10 @@
     "yearly": {
      "explanation": "Sunum yılda bir ya da büyük bir değişiklikte yenilenir. Yakın zamanda yatırım aranmıyorsa güncel bir taslak tutmak için yeterlidir."
     }
-   }
+   },
+   "s": "Yatırımcı sunumunun ne sıklıkla yenileneceğini belirler. Bu sunum her gün değil, görüşme yapılacağı zaman kullanılır.",
+   "u": "“Gerektiğinde” seçin; görüşmeden hemen önce yenilenen sunumda en güncel sayılar olur. Görüşmeler aylarca sürüyorsa “Aylık” uygundur.",
+   "w": "u"
   },
   "rp_kurulum_freq": {
    "options": {
@@ -10594,7 +10651,10 @@
     "yearly": {
      "explanation": "Rapor yılda bir gözden geçirilir. Ölçüm altyapısı oturmuş ve nadiren değişen siteler için yeterlidir."
     }
-   }
+   },
+   "s": "Hesap kurulumlarını anlatan belgenin ne zaman yenileceğini belirler. Belge gerçek ayarlardan farklıysa sorun çıktığında yanlış yere bakılır.",
+   "u": "“Karar değişince yeni sürüm” seçin; ayarlar sık değişmez, değiştiğinde de belge aynı gün yenilenmelidir.",
+   "w": "b"
   },
   "rp_aktivite_freq": {
    "options": {
@@ -10607,7 +10667,10 @@
     "yearly": {
      "explanation": "Plan yılda bir hazırlanır ve yıl boyunca aynı kalır. İş yükü sabit ve az değişen küçük işletmeler için yeterlidir."
     }
-   }
+   },
+   "s": "Pazarlama ve satış iş planının ne sıklıkla yenileneceğini belirler. Yenilenmeyen planda biten işlerle yapılmayan işler birbirine karışır.",
+   "u": "“Çeyreklik” (üç ayda bir) seçin; yapılanlar görülür, sıradaki üç ay yeniden planlanır. İşleriniz çok hızlı değişiyorsa “Aylık” uygundur.",
+   "w": "u"
   },
   "rp_urunperf_freq": {
    "options": {
@@ -10620,7 +10683,10 @@
     "yearly": {
      "explanation": "Rapor yılda bir hazırlanır. Ürün kararlarının yalnız yıllık planlamada verildiği küçük işletmeler için yeterlidir."
     }
-   }
+   },
+   "s": "Ürünlerin satış raporunun ne sıklıkla hazırlanacağını belirler. Satışı düşen bir ürün geç fark edilirse stok ve reklam parası boşa gider.",
+   "u": "“Aylık” seçin; aylık raporla aynı sayılar kullanıldığı için ek iş azdır. Birkaç ürününüz varsa ve satışlar pek değişmiyorsa “Çeyreklik” (üç ayda bir) yeter.",
+   "w": "u"
   },
   "rp_marka_parts": {
    "options": {
@@ -10630,7 +10696,10 @@
     "dijital_hesaplarimiz": {
      "explanation": "Sosyal medya hesapları ve pazar yeri gibi platformlardaki profiller tek listede gösterilir. Okuyucunun markayı dijital kanallarda bulmasını kolaylaştırır."
     }
-   }
+   },
+   "s": "Şirketinizi tanıtan sunumda hangi konuların anlatılacağını belirler. Boş bırakırsanız 16 konunun hepsi girer.",
+   "u": "İlk kez tanışacağınız biri için “Biz kimiz”, “Ürün ve hizmetler”, “Bizi farklı kılanlar”, “Referanslar ve vaka örnekleri” ve “İletişim ve çalışma saatleri” yeter.",
+   "w": "u"
   },
   "rp_urun_parts": {
    "options": {
@@ -10640,7 +10709,10 @@
     "iletisim_ve_teklif": {
      "explanation": "Belgenin sonunda iletişim bilgileri ve teklif istemek için gereken form alanları yer alır. Okuyucunun tanıtımın ardından hemen teklif istemesini kolaylaştırır."
     }
-   }
+   },
+   "s": "Müşteriye ürünlerinizi ya da hizmetlerinizi anlatan belgede hangi konuların yer alacağını belirler. Boş bırakırsanız 8 konunun hepsi girer.",
+   "u": "Boş bırakın; belge zaten kısadır. Fiyatı yalnız görüşmede söylüyorsanız “Paketler ve fiyatlandırma” dışındakileri seçin.",
+   "w": "u"
   },
   "rp_dijital_parts": {
    "options": {
@@ -10650,14 +10722,20 @@
     "sms_ve_ticari_ileti_izni": {
      "explanation": "SMS gönderim kuralları, İYS (İleti Yönetim Sistemi) kaydı ve ileti izinleri anlatılır. SMS ya da toplu ileti gönderen işletmeler için yasal uyumu gösteren bölümdür."
     }
-   }
+   },
+   "s": "İnternetteki tanıtım ve reklam çalışmalarınızı anlatan sunumda hangi konuların yer alacağını belirler. Boş bırakırsanız 38 konunun hepsi girer ve belge çok uzar.",
+   "u": "Yönetimden onay almak için “Durum ve hedefler”, “Bütçe ve senaryolar”, “İlk 90 gün” ve “Onay istenen kararlar” yeter; bunlara yalnız kullandığınız reklam yerlerini ekleyin.",
+   "w": "u"
   },
   "rp_icerik_parts": {
    "options": {
     "plan_dosyasi_ve_disa_aktarim": {
      "explanation": "İçerik planının hangi dosya biçiminde dışa aktarılacağı ve nasıl paylaşılacağı anlatılır. Plan başka bir araca ya da ajansa aktarılacaksa uygundur."
     }
-   }
+   },
+   "s": "Yazı, video ve paylaşımlarınızın planını anlatan sunumda hangi konuların yer alacağını belirler. Boş bırakırsanız 13 konunun hepsi girer.",
+   "u": "Ekibe yön vermek için “İçerik stratejisi”, “Mesaj ve metin standardı”, “Plan dönemi ve takvim” ve “İçerik ölçümü” ile başlayın.",
+   "w": "u"
   },
   "rp_satis_parts": {
    "options": {
@@ -10667,7 +10745,10 @@
     "ozel_ders_ve_mentorluk_platformlari": {
      "explanation": "Özel ders ve mentorluk platformlarındaki profil ve ders kuralları sunumda yer alır. Eğitmenlik ya da danışmanlık hizmeti veren işletmeler için uygundur."
     }
-   }
+   },
+   "s": "Kime, nereden ve nasıl satacağınızı anlatan belgede hangi konuların yer alacağını belirler. Boş bırakırsanız 26 konunun hepsi girer; çoğu size uymayabilir.",
+   "u": "“Satış hedef kitleleri” ve “Fiyat teklifi” ile başlayın, sonra yalnız gerçekten satış yaptığınız yerleri ekleyin; örneğin “Pazar yeri mağazaları”.",
+   "w": "u"
   },
   "rp_rakip_format": {
    "options": {
@@ -10677,7 +10758,10 @@
     "profile": {
      "explanation": "Tek bir rakip için ayrıntılı bir profil kartı hazırlanır. Belirli bir rakiple doğrudan yarışılan bir satış ya da ihale öncesinde uygundur."
     }
-   }
+   },
+   "s": "Rakip bilgisinin nasıl bir belge olarak hazırlanacağını belirler: uzun bir sunum, tek sayfalık bir tablo ya da kısa bir aylık not.",
+   "u": "“Karşılaştırma tablosu” ile başlayın; farkları tek bakışta gösterir. Belirli bir rakibe karşı teklif verecekseniz “Tek rakip profili” ekleyin.",
+   "w": "u"
   },
   "rp_yatirimci_parts": {
    "options": {
@@ -10696,7 +10780,10 @@
     "finansal_projeksiyon": {
      "explanation": "Önümüzdeki 3–5 yılın gelir ve gider varsayımları gösterilir. Yatırımın nasıl geri döneceğini anlatmak için genelde istenen bir bölümdür."
     }
-   }
+   },
+   "s": "İşinize para koyabilecek kişilere yapılacak sunumda hangi konuların yer alacağını belirler. Boş bırakırsanız 12 konunun hepsi girer.",
+   "u": "Boş bırakın; yatırımcılar bu konuların çoğunu sorar. Elinizde sayı yoksa konuyu çıkarmak yerine “henüz yok” diye yazın; eksik bilgiyi sonradan fark etmeleri güveni sarsar.",
+   "w": "u"
   },
   "rp_yatirimci_stage": {
    "options": {
@@ -10712,21 +10799,30 @@
     "grant": {
      "explanation": "Yatırımcı yerine hibe ya da teşvik programına başvuru için hazırlanır; içerik programın değerlendirme ölçütlerine göre düzenlenir. Kamu ya da kurum desteği aranıyorsa uygundur."
     }
-   }
+   },
+   "s": "İşinizin hangi dönemde olduğunu belirtir: fikir mi, ilk müşteriler mi var, yoksa büyüyor mu? Yatırımcı her dönemde farklı bir şeye bakar.",
+   "u": "Ürününüz henüz yoksa “Tohum öncesi”, ilk müşterileriniz varsa “Tohum”, düzenli geliriniz varsa “A serisi ve sonrası” seçin. Devlet desteği için “Hibe / teşvik başvurusu” var.",
+   "w": "u"
   },
   "rp_yatirimci_update": {
    "options": {
     "none": {
      "explanation": "Yatırım alındıktan sonra yatırımcılara düzenli bilgilendirme gönderilmez. Henüz yatırım alınmadıysa uygundur; yatırımcısı olan şirketlerde güven için düzenli bilgilendirme önerilir."
     }
-   }
+   },
+   "s": "Yatırım aldıktan sonra yatırımcılara düzenli olarak kısa bir durum notu gönderilip gönderilmeyeceğini belirler.",
+   "u": "“Çeyreklik” (üç ayda bir) seçin; yatırımcı haberdar kalır, siz de her ay yazı hazırlamazsınız. Sözleşmenizde başka bir süre yazıyorsa ona uyun. Yatırım almadıysanız “Yok” seçin.",
+   "w": "u"
   },
   "rp_kurulum_parts": {
    "options": {
     "kurulum_dogrulama_kontrol_listesi": {
      "explanation": "Her servisin kurulumunun nasıl doğrulanacağı ve şu anki durumu tek bir kontrol listesinde gösterilir. Kurulumun eksiksiz bittiğini kanıtlamak için uygundur."
     }
-   }
+   },
+   "s": "Google ve Meta (Facebook, Instagram) hesaplarının nasıl kurulduğunu anlatan belgede hangi konuların yer alacağını belirler. Boş bırakırsanız 14 konunun hepsi girer.",
+   "u": "Boş bırakın. Yalnız bir tarafı kullanıyorsanız ötekinin konularını çıkarın, ama “Kapsam, hesaplar ve erişim” ile “Kurulum doğrulama kontrol listesi” kalsın.",
+   "w": "t"
   },
   "rp_aktivite_parts": {
    "options": {
@@ -10739,7 +10835,10 @@
     "firsat_havuzu": {
      "explanation": "Henüz plana alınmamış ama değerlendirilebilecek fikirler ayrı bir listede toplanır. İyi fikirlerin unutulmaması ve sonraki dönemde ele alınması için uygundur."
     }
-   }
+   },
+   "s": "Pazarlama ve satışta kimin ne zaman ne yapacağını anlatan planda hangi konuların yer alacağını belirler. Boş bırakırsanız 10 konunun hepsi girer.",
+   "u": "İlk planınızsa “Kısa vade: 0–90 gün”, “Kanal planları” ve “Plan takibi: hedef ve gerçekleşen” ile başlayın; uzak dönemi sonra eklersiniz.",
+   "w": "u"
   },
   "rp_aylik_parts": {
    "options": {
@@ -10761,7 +10860,10 @@
     "onay_bekleyen_kararlar": {
      "explanation": "Bütçe, kanal ya da kampanya gibi yönetimin onayını bekleyen kararlar listelenir. Raporun karar toplantısında kullanıldığı işletmeler için uygundur."
     }
-   }
+   },
+   "s": "Her ay hazırlanan raporda hangi konuların yer alacağını belirler. Boş bırakırsanız 25 konunun hepsi girer; çok uzun rapor çoğu zaman okunmaz.",
+   "u": "“Yönetici özeti”, “Ciro ve satış”, “Hedef ve gerçekleşen” ve “Gelecek ay planı” ile başlayın. Reklam veriyorsanız “Ücretli reklamlar özeti”ni ekleyin.",
+   "w": "u"
   },
   "rp_aylik_kpis": {
    "options": {
@@ -10792,7 +10894,10 @@
     "email": {
      "explanation": "E-posta kampanyalarındaki bağlantı tıklamaları gösterilir; açılma sayısı güvenilir olmadığı için kullanılmaz. Düzenli e-posta gönderen işletmeler için uygundur."
     }
-   }
+   },
+   "s": "Aylık raporun ilk sayfasında hangi sayıların duracağını belirler. Yönetici çoğu zaman yalnız bu sayfaya bakar.",
+   "u": "En çok altı sayı seçin. “Ciro” ve “Sipariş / satış adedi” ile başlayın; teklifle çalışıyorsanız “Talep (lead)” (sizinle ilgilenip bilgi bırakan kişi sayısı) ekleyin.",
+   "w": "u"
   },
   "rp_urunperf_parts": {
    "options": {
@@ -10802,7 +10907,10 @@
     "ciro_yogunlasmasi": {
      "explanation": "Cironun büyük kısmını, örneğin %80'ini getiren ürünler ayrıca gösterilir. Gelirin birkaç ürüne bağımlı olup olmadığını görmek için uygundur."
     }
-   }
+   },
+   "s": "Hangi ürünün ne kadar sattığını ve kazandırdığını anlatan raporda hangi konuların yer alacağını belirler. Boş bırakırsanız 9 konunun hepsi girer.",
+   "u": "“Özet”, “Ürün portföy tablosu” (bütün ürünler yan yana) ve “Ürün bazında aksiyonlar” (her ürün için yapılacak iş) ile başlayın. Stok tutuyorsanız stok uyarılarını da ekleyin.",
+   "w": "u"
   },
   "rp_steps": {
    "options": {
@@ -10812,14 +10920,20 @@
     "email": {
      "explanation": "Belgeyle birlikte gönderilecek kısa bir e-posta metni hazırlanır. Raporlar e-postayla yönetime ya da müşteriye gönderiliyorsa uygundur."
     }
-   }
+   },
+   "s": "Belgenin tek seferde mi, yoksa parça parça kontrol edilerek mi hazırlanacağını belirler. Seçtiğiniz her adımdan sonra yapay zekâ durur ve onayınızı bekler.",
+   "u": "“Veriyi topla ve doğrula” ile “Eleştirel okuma” seçin: yanlış sayı yazıya geçmeden, kalan hatalar da gönderilmeden önce yakalanır.",
+   "w": "u"
   },
   "rp_schedule": {
    "options": {
     "manual": {
      "explanation": "Rapor için hatırlatma ya da otomatik görev kurulmaz; hazırlanması tamamen sorumlu kişiye bırakılır. Raporu düzenli olarak kendiliğinden hazırlayan deneyimli ekipler için uygundur."
     }
-   }
+   },
+   "s": "Aylık raporun her ay nasıl hatırlanacağını belirler: size bir görev mi açılsın, kendiliğinden mi başlasın, yoksa siz mi hatırlayın?",
+   "u": "“Yapılacaklar'da aylık hatırlatma” seçin; rapor unutulmaz ama siz başlatmadan da bir şey çalışmaz. İlk birkaç rapor sorunsuz çıkınca kendiliğinden başlatmayı düşünebilirsiniz.",
+   "w": "u"
   },
   "kt_dataviz": {
    "s": "Rakam, oran, süreç ve karşılaştırma içeren görsellerin hangi kurallarla çizileceğidir. Doğru kurulmuş bir grafik tek bakışta anlaşılır; yanlış ölçek ya da kaynaksız rakam güveni zedeler.",
@@ -14088,6 +14202,216 @@
   "ip_leads": {
    "s": "Müşteriniz olabilecek kişi ve firmaların listesidir: adı, telefonu, hangi aşamada olduğu ve en son ne zaman görüşüldüğü.",
    "u": "İlk on adayı elle ekleyin ve her görüşmeden sonra durumunu güncelleyin. Telefon ve e-posta kişisel veridir; dosyayı herkesle paylaşmayın.",
+   "w": "u"
+  },
+  "project_summary": {
+   "s": "Ne yaptırmak istediğinizi kendi cümlelerinizle anlattığınız yerdir: bu nedir, kimin içindir, gelen kişi ne yapabilecek? Sonraki bütün kararlar buraya bakılarak yorumlanır.",
+   "u": "Üç dört düz cümle yeter. Örnek: “İşletmemizi tanıtan bir site. Mahallemizdeki aileler hizmetlerimizi ve fiyatlarımızı görecek, isteyen siteden randevu alacak.”",
+   "w": "u"
+  },
+  "project_purpose": {
+   "s": "Bu işe neden şimdi giriştiğinizi anlattığınız yerdir: bugün ne eksik, ne değişti? Neden belli olunca hangi özelliğin gerçekten gerekli, hangisinin bekleyebileceği kolayca anlaşılır.",
+   "u": "“Bunu yapmazsak ne olur?” sorusunu yanıtlayın. Örnek: “Eski sitemiz telefonda okunmuyor, müşteriler bizi bulamayınca başkasına gidiyor. Yazın ikinci şubemiz açılacak.”",
+   "w": "u"
+  },
+  "project_problems": {
+   "s": "Müşterilerinizin ya da çalışanlarınızın bugün yaşadığı sıkıntıları yazdığınız yerdir. Yazdığınız her sıkıntı için siteye onu çözen bir sayfa ya da özellik düşünülebilir.",
+   "u": "Size en çok sorulan soruları ve en sık duyduğunuz şikâyetleri yazın. Örnek: “Herkes fiyat sormak için arıyor. Akşam gelen mesajlar ertesi güne kalıyor.”",
+   "w": "u"
+  },
+  "project_goals": {
+   "s": "Bu işin sonunda neyin değişmesini istediğinizi yazdığınız yerdir. Para ya da süre yetmezse önce hangi sayfanın yapılacağına bu hedeflere bakılarak karar verilir.",
+   "u": "En çok üç hedef yazın, en önemlisini başa koyun. Örnek: “Altı ay içinde siteden her ay 30 teklif isteği almak. Telefonla gelen fiyat sorularını azaltmak.”",
+   "w": "u"
+  },
+  "project_success": {
+   "s": "“Bu iş işe yaradı mı?” sorusunu hangi sayıya bakarak yanıtlayacağınızı yazdığınız yerdir. Site yayına girince bu sayılar izlenir ve raporlarda gösterilir.",
+   "u": "Bugünkü sayıyı ve ulaşmak istediğinizi yan yana yazın. Örnek: “Şu an ayda 10 teklif isteği geliyor, altı ay sonra 30 olsun.” Bugünkü sayıyı bilmiyorsanız “bilmiyorum” yazın.",
+   "w": "u"
+  },
+  "project_type": {
+   "s": "Nasıl bir şey kurulacağını belirler: işinizi tanıtan bir site mi, ürün satan bir mağaza mı, üyelerin giriş yapıp işlem yaptığı bir sistem mi? Bütçe, süre ve sonraki soruların çoğu buna bağlıdır.",
+   "u": "Gelen kişinin en çok ne yapacağını düşünün. Sizi tanıyıp arayacaksa “Kurumsal Web Sitesi”, sepete ürün atıp ödeyecekse “E-Ticaret”, gün ve saat seçecekse “Rezervasyon / Randevu Platformu” seçin.",
+   "w": "b"
+  },
+  "modules_extra": {
+   "s": "Sitenin tanıtım dışında hangi işleri de göreceğini belirler: ürün satmak, randevu almak, iş başvurusu toplamak gibi. Her ek iş, yapım süresini ve maliyeti artırır.",
+   "u": "Yalnız ilk günden kullanacaklarınızı seçin; ötekiler sonradan eklenebilir. Tanıtım ve iletişim formu size yetiyorsa “Ek modül yok” seçin.",
+   "w": "b"
+  },
+  "sector": {
+   "s": "İşinizin hangi alanda olduğunu belirtir. Ziyaretçinin görmek istediği bilgiler ve uymanız gereken yasal kurallar alandan alana değişir; örneğin sağlıkta tanıtım kuralları mağazacılıktakinden farklıdır.",
+   "u": "Gelirinizin çoğunu hangi işten kazanıyorsanız onu seçin. Listede yoksa “Diğer” deyip işinizi Proje Tanımı'nda anlatın.",
+   "w": "u"
+  },
+  "business_model": {
+   "s": "Kime sattığınızı belirtir: tek tek kişilere mi, şirketlere mi, devlet kurumlarına mı? Kişi çoğu zaman hemen karar verir; şirkette ise teklif ve onay süreci olur. Sitenin dili ve formları buna göre hazırlanır.",
+   "u": "Faturayı kime kestiğinize bakın: çoğunlukla kişilereyse “Bireysel müşteriye satış (B2C)”, şirketlereyse “Kurumsal müşteriye satış (B2B)” seçin.",
+   "w": "u"
+  },
+  "operating_region": {
+   "s": "Müşterilerinizin nerede olduğunu belirtir. Haritada görünme, reklamların kimlere gösterileceği ve sitenin kaç dilde olacağı buna göre ayarlanır.",
+   "u": "Bugün gerçekten hizmet verdiğiniz yeri seçin, ileride istediğinizi değil. Müşteri dükkânınıza geliyorsa “Yerel (ilçe / semt)”, her yere kargo yapıyorsanız “Türkiye geneli” uygundur.",
+   "w": "u"
+  },
+  "rp_docs": {
+   "s": "Burada verdiğiniz kararlardan hangi hazır belgelerin çıkarılacağını belirler: müşteriye gösterilecek bir sunum, yönetime gidecek bir aylık rapor gibi. Seçtiğiniz her belge için ayrıca birkaç soru açılır.",
+   "u": "Önümüzdeki ay gerçekten kullanacağınız bir iki belgeyle başlayın. Kendinizi tanıtacaksanız “Marka Sunumu”, sonuçları izleyecekseniz “Aylık Faaliyet Raporu” seçin.",
+   "w": "u"
+  },
+  "rp_owner": {
+   "s": "Raporları hazırlayan ve içindeki sayıların doğruluğundan sorumlu olan kişidir. Sorumlusu belli olmayan rapor zamanla gecikir ya da hiç çıkmaz.",
+   "u": "Kişi adı yerine görevi yazın; çalışan değişse de geçerli kalır. Örnek: “Pazarlama sorumlusu, izinliyken satış sorumlusu.” Tek başınızaysanız “İşletme sahibi” yazın.",
+   "w": "u"
+  },
+  "rp_approval": {
+   "s": "Bir belge gönderilmeden önce onu kimin kontrol edeceğini belirler. Yanlış bir rakam müşteriye ya da yönetime gittikten sonra düzeltmek zordur.",
+   "u": "“Hazırlayan + onaylayan (4 göz)” seçin: ikinci bir kişi, hazırlayanın gözünden kaçanı görür. Tek başınıza çalışıyorsanız “Yalnız hazırlayan” seçin.",
+   "w": "u"
+  },
+  "rp_privacy": {
+   "s": "Dışarıya verilen belgelerde hangi bilgilerin görünmeyeceğini belirler. Müşteriye giden bir sunumda kazancınızın ya da çalışanlarınızın telefonunun yer alması istenmez.",
+   "u": "Hepsini seçin; bir bilgiyi sonradan açmak kolaydır, yayılan bilgiyi geri almak zordur. Şirket içi raporlarda bu bilgiler yine görünür.",
+   "w": "u"
+  },
+  "rp_id_contrast": {
+   "s": "Yazının arka plandan ne kadar belirgin ayrılacağını belirler. Açık gri yazı beyaz zeminde zor okunur; bu kural öyle renk çiftlerinin kullanılmasını önler.",
+   "u": "“WCAG AA — 4,5:1, büyük başlıkta 3:1” seçin; yaygın okunabilirlik ölçüsüdür. Kamu kurumuysanız ya da az gören okurlarınız çoksa daha sıkı olan AAA uygundur.",
+   "w": "b"
+  },
+  "rp_id_chart": {
+   "s": "Raporlardaki grafiklerin hangi renklerle çizileceğini belirler. Aynı bilgi her belgede aynı renkte olursa okuyan kişi her seferinde açıklamaya bakmak zorunda kalmaz.",
+   "u": "“Ana → İkincil → Vurgu → palet tonları” seçin: grafikler markanızın renkleriyle çizilir ve çizgiler birbirinden kolay ayrılır.",
+   "w": "u"
+  },
+  "rp_id_template": {
+   "s": "Şirketinizin hazır bir sunum dosyası varsa bağlantısını buraya koyarsınız; yeni belgeler onun görünümüyle hazırlanır.",
+   "u": "Yoksa boş bırakın; belgeler marka renkleriniz ve logonuzla sıfırdan hazırlanır. Varsa dosyanın paylaşım bağlantısını yapıştırın ve açma izni verildiğinden emin olun.",
+   "w": "u"
+  },
+  "rp_access": {
+   "s": "Raporlardaki sayıların reklam, site ve satış programlarından nasıl alınacağını belirler. Kimi doğrudan bağlanır (MCP), kimine aracı bir hizmetle (toplayıcı) ya da Google'ın veri deposuyla (BigQuery) ulaşılır, kiminden dosya indirilir.",
+   "u": "“Resmî MCP → toplayıcı → BigQuery → dosya → elle” seçin: her program için önce en az elle iş isteyen yol denenir. Hiç bağlantı kurulmayacaksa “Yalnız dışa aktarılan dosyalar” seçin.",
+   "w": "t"
+  },
+  "rp_aggregator": {
+   "s": "Farklı reklam ve ölçüm programlarındaki sayıları tek yerde toplayan bir aracı hizmet kullanılıp kullanılmayacağını belirler. Bu hizmetler çoğunlukla ayrı bir abonelik ister.",
+   "u": "Tek bir yerde reklam veriyorsanız “Toplayıcı yok” seçin. Üç dört ayrı yerden her ay elle sayı topluyorsanız bu hizmetlerin fiyatını ve bağladığı programları karşılaştırın.",
+   "w": "b"
+  },
+  "rp_gsc_path": {
+   "s": "Google aramalarında kaç kez göründüğünüz ve kaç kişinin tıkladığı bilgisinin rapora nasıl geleceğini belirler. Bu bilgiyi Google'ın ücretsiz Search Console aracı tutar.",
+   "u": "“BigQuery toplu aktarım” seçin; bilgiler Google'ın veri deposunda her gün kendiliğinden birikir. Bunu kuracak teknik biri yoksa “Aylık dışa aktarım dosyası” yeter: ayda bir dosya indirilir.",
+   "w": "t"
+  },
+  "rp_ads_path": {
+   "s": "Raporu yazan programa doğrudan bağlanamayan reklam ve pazar yeri hesaplarındaki sayıların nasıl alınacağını belirler.",
+   "u": "“Toplayıcı MCP” seçin; sayıları tek yerde toplayan aracı hizmet elle yazma hatasını azaltır. Böyle bir aboneliğiniz yoksa “Aylık dışa aktarım dosyası” seçin.",
+   "w": "b"
+  },
+  "rp_sales_source": {
+   "s": "“Bu ay ne kadar sattık?” sorusunda hangi kaydın doğru sayılacağını belirler. Site ölçümü, muhasebe ve satış listesi farklı sayı verebilir; birini esas almazsanız her toplantıda bu tartışılır.",
+   "u": "Yalnız sitenizden satıyorsanız “E-ticaret altyapısının siparişleri”, bütün satışlarınıza fatura kesiyorsanız “Muhasebe / ERP” (muhasebe programınız) seçin.",
+   "w": "u"
+  },
+  "rp_cost": {
+   "s": "Bazı araştırma araçları her soruda ücret ya da kullanım hakkı düşer. Bu karar, rapor hazırlanırken bu hakkın kime sorularak harcanacağını belirler.",
+   "u": "“Tahmini birimi bildir, onay al” seçin; ne kadar harcanacağını önceden görürsünüz ve hakkınız fark etmeden bitmez.",
+   "w": "u"
+  },
+  "rp_raw_store": {
+   "s": "Raporda kullanılan sayıların asıl kayıtlarının nerede saklanacağını belirler. Kayıt durursa geçen ayla karşılaştırma yapılabilir ve “bu sayı nereden çıktı?” sorusu yanıtlanır.",
+   "u": "“Proje klasörü: raporlar/YYYY-AA/veri/” seçin; her ay kendi klasöründe durur, ek program gerekmez. Ekip farklı yerlerden çalışıyorsa “Google Drive klasörü” uygundur.",
+   "w": "b"
+  },
+  "rp_cutoff": {
+   "s": "Geçen ayın sayılarının hangi gün alınacağını belirler. Çok erken alınırsa son günlerin satışları ve iptalleri eksik kalır, geç alınırsa rapor gecikir. Bu gün ile Teslim Günü seçilince aylık raporda “ayın ilk iş günü” kuralının yerine bunlar geçer.",
+   "u": "“Ayın 3. iş günü” seçin; sayıların çoğu yerine oturmuş olur, rapor da fazla beklemez. İade ve iptaliniz çoksa “Ayın 5. iş günü” daha doğru sonuç verir.",
+   "w": "u"
+  },
+  "rp_money": {
+   "s": "Rapordaki tutarların vergili mi vergisiz mi ve yabancı paranın hangi kurla gösterileceğini belirler. Her raporda aynı kural kullanılmazsa aylar karşılaştırılamaz.",
+   "u": "“KDV hariç TL; döviz TCMB aylık ortalama kuruyla” seçin; KDV sizin geliriniz olmadığı için gerçek durum daha net görünür. Muhasebecinize de sorun.",
+   "w": "b"
+  },
+  "rp_prod_map": {
+   "s": "Aynı ürün sitenizde, reklam hesabınızda ve kasa programınızda farklı kodlarla durabilir. Bu tablo o kodları yan yana yazar; böylece bir ürünün bütün sayıları tek satırda toplanır.",
+   "u": "Ürün adlarını listenizden getirin, bildiğiniz kodları yazın, bilmediklerinizi boş bırakın. Önce en çok satan beş on ürünü doldurun. Ürün bazında rapor istemiyorsanız atlayın.",
+   "w": "b"
+  },
+  "rp_tracking": {
+   "s": "Raporda görmek istediğiniz ama bugün kaydı tutulmayan bilgileri belirler. Kaydı tutulmayan bilgi sonradan geri getirilemez; kurulana kadar raporda o yer boş görünür.",
+   "u": "Müşteri sizi arıyor ya da yazıyorsa “Telefon ve WhatsApp talep kaynağı” seçin: sizi nereden bulduğu görülür. Siteden satıyorsanız “Siparişte kaynak / UTM alanı” (sipariş hangi reklamdan geldi) ekleyin.",
+   "w": "b"
+  },
+  "rp_web_parts": {
+   "s": "Yaptırılacak sitenin kapsamını anlatan belgede hangi konuların yer alacağını belirler. Boş bırakırsanız 57 konunun hepsi girer.",
+   "u": "Teklif ya da sözleşme için kullanılacaksa boş bırakın, kapsam tam görünsün. Yönetime kısa anlatım için “Proje özü”, “Kapsam bir bakışta” ve “Fazlar, takvim ve kabul kriterleri” yeter.",
+   "w": "b"
+  },
+  "rp_kreatif_parts": {
+   "s": "Tasarımcılara verilen kılavuzda hangi konuların anlatılacağını belirler: logo nasıl kullanılır, hangi renkler seçilir, fotoğraflar nasıl olur gibi. Boş bırakırsanız 15 konunun hepsi girer.",
+   "u": "Boş bırakın; tasarımcı aradığı kuralı bulamazsa kendi yorumunu katar. Basılı işiniz yoksa “Basılı Materyaller & Mekân Uygulamaları” dışındakileri seçin.",
+   "w": "u"
+  },
+  "rp_seo_parts": {
+   "s": "Google gibi arama motorlarında nasıl göründüğünüzü anlatan sunumda hangi konuların yer alacağını belirler. Boş bırakırsanız 24 konunun hepsi girer; çoğu teknik ekip içindir.",
+   "u": "Yönetime anlatacaksanız “Hedef sorgular ve hedefler”, “Sıralama takibi” ve “SEO yol haritası” yeter; “sorgu”, insanların arama kutusuna yazdığı sözdür. Siteyi yapan ekip için boş bırakın.",
+   "w": "b"
+  },
+  "rp_rakip_parts": {
+   "s": "Rakiplerinizi anlatan belgede hangi konuların yer alacağını belirler. Boş bırakırsanız 14 konunun hepsi girer.",
+   "u": "“Rakip evreni” (kimlerle yarıştığınız), “Ürün, özellik ve fiyat karşılaştırması” ve “Karşı aksiyonlar” (sizin ne yapacağınız) ile başlayın; sonuç çıkmayan karşılaştırma işe yaramaz.",
+   "w": "u"
+  },
+  "rp_aylik_promises": {
+   "s": "Her raporun sonunda gelecek ay yapılacak işlerin yazılıp bir sonraki raporda “yapıldı mı?” diye bakılmasını sağlar.",
+   "u": "Açın (Evet). Yazılan söz unutulmaz, yapılmayan iş de hemen görülür. Rapor yalnız bilgi vermek içinse kapalı bırakabilirsiniz.",
+   "w": "u"
+  },
+  "rp_exec": {
+   "s": "Bu araç belgeyi kendisi yazmaz; yapay zekâya verilecek hazır talimatı (prompt) üretir. Bu karar, talimatı hangi programda çalıştıracağınızı belirler.",
+   "u": "“Claude Code” (bilgisayara kurulan program) seçin; dosyaları kendisi kaydeder. Kurulumla uğraşmak istemiyorsanız “claude.ai (bağlayıcılarla)” seçin: tarayıcıda sohbet eder gibi kullanılır.",
+   "w": "b"
+  },
+  "rp_log": {
+   "s": "Hazırlanan her raporun yazıldığı defterdir: hangi ayın raporu, kim onayladı, dosya nerede? Sonraki rapor, geçen ay verilen sözleri buradan okur.",
+   "u": "Her belge gönderildiğinde bir satır ekleyin. Örnek: “Kasım, Aylık rapor, onaylandı, 1. sürüm, onaylayan: işletme sahibi, söz: teklif formu kısaltılacak.”",
+   "w": "u"
+  },
+  "mk_deck_on": {
+   "s": "Şirketinizin bütün sunumlarının aynı düzende hazırlanıp hazırlanmayacağını belirler. Açarsanız sunumların uzunluğu, boyutu ve teslim biçimiyle ilgili sorular gelir.",
+   "u": "Müşteriye, ekibe ya da yönetime ara sıra bile sunum yapıyorsanız açın (Evet): her sunum sıfırdan tasarlanmaz. Hiç sunum yapmıyorsanız kapalı bırakın.",
+   "w": "u"
+  },
+  "mk_deck_types": {
+   "s": "Şirketinizde düzenli olarak hangi sunumların yapıldığını belirler. Her birinin uzunluğu farklıdır: satış sunumu kısa, eğitim sunumu uzun olur.",
+   "u": "Son bir yılda gerçekten yaptıklarınızı seçin. Yeni başlıyorsanız “Kurumsal tanıtım” (şirketinizi anlatan) ve “Satış” yeter.",
+   "w": "u"
+  },
+  "mk_deck_ratio": {
+   "s": "Sunum sayfalarının enini ve boyunu belirler. Yanlış seçilirse ekranın yanlarında siyah boşluk kalır ya da yazılar küçülür.",
+   "u": "“16:9 geniş ekran (1920×1080)” seçin; bugünkü bilgisayar, televizyon ve görüntülü toplantı ekranlarının çoğu bu biçimdedir. Eski, kareye yakın bir projeksiyonunuz varsa 4:3 uygundur.",
+   "w": "u"
+  },
+  "mk_deck_short_flow": {
+   "s": "Kısa sunumlarda konuların hangi sırayla anlatılacağını belirler. Hazır bir sıra olunca sunumu yapan kişi önemli bir şeyi atlamaz.",
+   "u": "“7 slayt” ile başlayan seçeneği seçin: sorunu, çözümünüzü ve ne istediğinizi en kısa yoldan anlatır. Dinleyeni tanımıyorsanız ona bir sayfa ayıran 8 slaytlık sıra uygundur.",
+   "w": "u"
+  },
+  "mk_deck_outputs": {
+   "s": "Sunum bitince hangi dosyaların verileceğini belirler. Kimi dosya sonradan değiştirilebilir, kimi yalnız okunur.",
+   "u": "“PPTX kaynak dosya” (sonradan değiştirebileceğiniz PowerPoint dosyası) ile “PDF” (her cihazda aynı görünen, göndermeye uygun dosya) seçin.",
+   "w": "u"
+  },
+  "mk_deck_notes": {
+   "s": "Sunumu yapan kişi için, ekranda görünmeyen anlatım notları hazırlanıp hazırlanmayacağını belirler. Notlar sayesinde sunumu başka biri de aynı biçimde anlatabilir.",
+   "u": "“Her sunumda konuşmacı notu, süre planı ve geçiş cümlesi” seçin; hazırlayan o gün gelemezse sunum aksamaz. Sunumları yalnız e-postayla gönderiyorsanız not gerekmez.",
+   "w": "u"
+  },
+  "mk_deck_social": {
+   "s": "Hazırladığınız sunumlardan sosyal medya paylaşımı da çıkarılıp çıkarılmayacağını belirler: kaydırmalı görseller ya da kısa bir video gibi.",
+   "u": "Sosyal medyada düzenli paylaşım yapıyorsanız açın (Evet); aynı bilgi ikinci kez işe yarar. Sunumlarınızda müşteriye özel bilgi varsa kapalı bırakın.",
    "w": "u"
   }
  },

@@ -13,8 +13,8 @@
 (function(){
 if(window.LINKEDIN_REL_ON)return;window.LINKEDIN_REL_ON=1;
 const REL=[
- {k:"page",t:"Pazarlama › Sosyal Medya › Mecralar",why:"Mecralar'da LinkedIn seçilince 11. LinkedIn › LinkedIn Sayfası kararları açılır; mecra seçimi bütün sosyal medya kararlarıyla birlikte Pazarlama'da.",ids:()=>["mk_platforms"]},
- {k:"ads",t:"Pazarlama › Reklam ve Ölçüm",why:"Reklam kanalları (LinkedIn Ads seçimi 11. LinkedIn'in bütün kararlarını açar), dönüşüm olayları (Insight Tag dönüşümleri bunlardan kurulur) ve ölçülecek veriler; Pazarlama'da.",ids:()=>["mk_ads_channels","mk_conversions","mk_measure_scope"]},
+ {k:"page",t:"Pazarlama › Sosyal Medya › Mecralar",why:"Mecralar'da LinkedIn seçilince LinkedIn › LinkedIn Sayfası kararları açılır; mecra seçimi bütün sosyal medya kararlarıyla birlikte Pazarlama'da.",ids:()=>["mk_platforms"]},
+ {k:"ads",t:"Pazarlama › Reklam ve Ölçüm",why:"Reklam kanalları (LinkedIn Ads seçimi LinkedIn menüsünün bütün kararlarını açar), dönüşüm olayları (Insight Tag dönüşümleri bunlardan kurulur) ve ölçülecek veriler; Pazarlama'da.",ids:()=>["mk_ads_channels","mk_conversions","mk_measure_scope"]},
  {k:"site",t:"Kararlar › LinkedIn ile giriş, panelden paylaşım ve CRM",why:"LinkedIn ile üye girişi, sitenin panelinden LinkedIn sayfasına / profiline API ile paylaşım ve CRM'de lead kaynakları (Lead Gen Form kayıtları buraya akar); sitenin iş modülleri olduğu için Kararlar'da.",ids:()=>["member_social","sp_platforms","crm_lead_sources"]},
  {k:"sales",t:"Satış › Sales Navigator ve LinkedIn erişimi",why:"Sales Navigator uyarıları ve LinkedIn sayfası gibi sinyal kaynakları, aday bulma araçları, LinkedIn'de kazıma / otomasyon kuralı, erişim kanalı olarak LinkedIn ve reklam formlarıyla izin toplama; Satış menüsünde.",ids:()=>["si_signal_sources","mk_prospect_tools","mk_prospect_rules","si_channels","si_b2c_capture"]},
  {k:"ids",t:"Ortak Bilgiler › Dijital Hesaplar",why:"LinkedIn şirket sayfası adresi ile LinkedIn kimlikleri (reklam hesabı, Insight Tag partner kimliği); bütün menüler buradan okur.",ids:()=>["mk_accounts","mk_ids"]},

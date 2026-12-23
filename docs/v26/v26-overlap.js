@@ -66,7 +66,7 @@ function conflicts(){let W=[],C="Çelişki",U="Uyumsuzluk",pair=(a,b,k,t,m)=>{W.
  if(on("ai_data_policy")&&on("yz_as_rules")){let d=[];
   if(has("ai_data_policy","human_handoff")!==has("yz_as_rules","handoff"))d.push("insana devir / insan temsilciye geçiş");
   if(has("ai_data_policy","no_pii_in_prompt")!==has("yz_as_rules","no_sensitive"))d.push("kişisel / hassas veri istenmemesi");
-  if(d.length)pair("ai_data_policy","yz_as_rules",U,"Yapay zekâ asistanı kuralları uyumsuz","Teknoloji Yığını › Yapay Zekâ Veri Kuralları ile 7. Yapay Zekâ › Şeffaflık, Veri ve Güvenlik Kuralları aynı asistanı anlatıyor, ama şu maddede farklı: "+d.join(", ")+". İki kararda aynı seçimi yapın.")}
+  if(d.length)pair("ai_data_policy","yz_as_rules",U,"Yapay zekâ asistanı kuralları uyumsuz","Teknoloji Yığını › Yapay Zekâ Veri Kuralları ile Yapay Zekâ › Şeffaflık, Veri ve Güvenlik Kuralları aynı asistanı anlatıyor, ama şu maddede farklı: "+d.join(", ")+". İki kararda aynı seçimi yapın.")}
  // 4. Emlak ve taşıt ilanı mevzuatı
  if(on("mk_listing_law")){let none=has("mk_listing_law","none"),re=has("mk_listing_law","realestate"),ve=has("mk_listing_law","vehicle");
   if(on("il_categories")){let cr=has("il_categories","realestate"),cv=has("il_categories","vehicle");
@@ -81,8 +81,8 @@ function conflicts(){let W=[],C="Çelişki",U="Uyumsuzluk",pair=(a,b,k,t,m)=>{W.
   else if(st("mk_tt_shop")==="abroad"&&!has("mk_tt_listing","shop"))pair("mk_tt_listing","mk_tt_shop",U,"TikTok Shop kararıyla uyumsuz","TikTok Shop bir yurt dışı pazarında kullanılacak, ama TikTok'ta Listeleme'de TikTok Shop ve Showcase seçili değil.")}
  // 6. Instagram / Facebook mağazası ↔ Meta kataloğu
  if(on("mt_services")&&!has("mt_services","catalog")){
-  if(on("mk_ig_listing")&&has("mk_ig_listing","shop_tags"))pair("mk_ig_listing","mt_services",U,"Meta kataloğu kurulmuyor","Instagram'da ürün etiketi ve mağaza seçili, ama 6. Meta › Kurulacak Meta Servisleri'nde Katalog yok; ürün etiketleri katalogsuz çalışmaz.");
-  if(on("mk_fb_listing")&&has("mk_fb_listing","shop"))pair("mk_fb_listing","mt_services",U,"Meta kataloğu kurulmuyor","Facebook mağazası seçili, ama 6. Meta › Kurulacak Meta Servisleri'nde Katalog yok; mağaza katalogsuz açılmaz.")}
+  if(on("mk_ig_listing")&&has("mk_ig_listing","shop_tags"))pair("mk_ig_listing","mt_services",U,"Meta kataloğu kurulmuyor","Instagram'da ürün etiketi ve mağaza seçili, ama Meta › Kurulacak Meta Servisleri'nde Katalog yok; ürün etiketleri katalogsuz çalışmaz.");
+  if(on("mk_fb_listing")&&has("mk_fb_listing","shop"))pair("mk_fb_listing","mt_services",U,"Meta kataloğu kurulmuyor","Facebook mağazası seçili, ama Meta › Kurulacak Meta Servisleri'nde Katalog yok; mağaza katalogsuz açılmaz.")}
  if(on("mt_cat_settings")&&has("mt_cat_settings","ig_tags")&&on("mk_ig_listing")&&!has("mk_ig_listing","shop_tags"))
   pair("mt_cat_settings","mk_ig_listing",U,"Instagram ürün etiketi kararıyla uyumsuz","Meta kataloğu Instagram ürün etiketlerinde kullanılacak, ama Sosyal Medya › Instagram'da Listeleme'de ürün etiketi ve mağaza seçili değil.");
  // 7. Core Web Vitals

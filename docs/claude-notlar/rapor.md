@@ -25,10 +25,15 @@ Kullanıcı isteği: "şimdi tüm bu süreci sistematik bir şekilde (doğru sı
 
 - Kaynak `docs/v26/v26-report.js`, HTML'e `arayuz_ekle.py` ile. Gerçek bir projede denenen aylık rapor promptundaki yedi eksik kapatıldı: (1) hesap kimlikleri ve rakip adları VERİ'de (`accBlock`, `rivalBlock`), girilmeyen kimlik "Kimliği Cortex'te girilmemiş" satırında; (2) kaynak dönemi kapsamıyorsa ne yapılacağı; (3) teslim tarihinde DÖNEM bloğu geçerli, tek klasör `raporlar/<dönem>/` (`folder`); (4) kaynaklar ve pazar yeri slaytları kararlara göre süzülür, çıkanlar "Kapsam dışı" satırında (`SRC`, `scopeOut`); kullanıcının parçalarda seçtiği slayt çıkmaz; (5) verisi olmayan slaytlar tek tabloda; (6) grafik serileri için tekrarsız HEX sırası (`chartSeq`); (7) kurallar özet ve bir kez (`brief`, `once`); web ve kurulum belgelerinde tam metin kalır.
 - Test kancasına `RP.out` (kapsam dışı slaytlar) ve `RP.seq` (seri renkleri) eklendi.
-- Ritim kararlarının DATA'daki kural metni "ayın ilk iş günü" der; çelişkiyi promptta DÖNEM önceliği çözer.
+- Rapor Ritmi (`mk_report_rhythm`) aylık seçeneklerinin kural metni "ayın ilk iş günü" der; 2026-12-21'den beri devamında Rapor'daki Veri Kesim Günü ve Teslim Günü seçildiyse o günlerin geçerli olduğu yazar. Rapor promptunda DÖNEM bloğu önceliklidir. Bu alanın kaynak betiği yoktur, metin doğrudan DATA'dadır.
 
 ## Sunum bölümü Rapor'da (2026-12-21)
 
 - `docs/v26/sunum_rapor_ekle.py` (+ `v26-deck-related.js`; kayıt `DATA.deckNavKit`): `mk_deck` menüde Rapor › Kapsam & Standartlar'da (`nav`, `navAfter: rp_identity`), yalnız görünüm; KIND, kod, kural ve prompt sırası aynı (Yapılacaklar menü sırasını izler). Pazarlama › Satış Dokümanları'nda "İlgili kararlar" kartı.
 - Sunum Türleri seçenekleri duruyor; Üretilecek Belgeler'e `recommend` ile öneri verir (corporate → marka, service → urun, sales → satis, pitch → yatirimci, management → aylik, report → aylik + urunperf; training ve webinar karşılıksız). Belge seçiliyken Sunum Standardı boş ya da "Hayır" ise öneri uyarısı çıkar.
 - Sıra: `urun_ana_liste_ekle.py`'den sonra; geri alırken önce bu.
+
+## Sıklık önerileri ve rapor takvimi (2026-12-21)
+
+- **Güncelleme Sıklığı "(önerilen)":** Dijital Pazarlama ve Satış → Yıllık, Ürün ve Hizmet Tanıtımı → Karar değişince yeni sürüm. Kaynak `docs/rapor-sunum/kaynak.py` (`FREQ_DEF`, belgeye özel senaryolar `FREQ_SC`). Seçenek `value`'ları ve kayıtlı seçimler aynı. Seçenek açıklamalarının bir kısmı `docs/sade-dil/sade-dil.json`'dadır; öneri değişirse ikisi birlikte güncellenir.
+- **Teslim Günü → İçerik Planlama › Rapor Takvimi:** `rp_delivery` (`wd3` … `wd10`) seçiliyse aylık raporlar ayın o iş gününe yazılır (hafta sonu ve resmî tatil sayılmaz); seçili değilse ayın ilk iş günü. Dönemdeki rapor sayısı değişmez. Kaynak `docs/v26/v26-measure.js` (`delN`, `reps`); takvim, ICS, kural ve plan çıktısı aynı hesabı kullanır.

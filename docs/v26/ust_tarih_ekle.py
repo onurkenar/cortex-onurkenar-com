@@ -9,7 +9,8 @@
   5. <script id="v26-ust-sigar"> (v26-area-dash'ten önce, kaynak v26-ust-sigar.js): durum düğmelerinin her görünür / gizli
      birleşiminde şerit tek satırda kalır; sığmadıkça sırayla daraltır.
 Kaynaklara da yazılır (v26-version.js, v26-mcp-rec.js, v26-noagent.js, v26-global-rules.js); --no-src yalnız HTML'e uygular.
-Sıra: tarayici_uyum_ekle.py'den sonra; geri alırken önce bu. Öteki betiklerle sıra bağımlılığı yok.
+Sıra: uygulamada zincirin en sonunda (tarayici_uyum_ekle.py'den de sonra), geri almada en önce. v26-ust-sigar bloğu
+v26-perf-ds ile v26-area-dash arasına girdiği için uygulanmışken perf_tasarim_ekle.py --undo hata verir.
 
 Kullanım:  python3 -I ust_tarih_ekle.py [html] [--no-src] [--undo]
 """

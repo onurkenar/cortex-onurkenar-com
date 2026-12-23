@@ -137,3 +137,21 @@ Bilgiler'de (69) bütün kararlara; diğer menülerde yalnız metni yeniden yaz�
   Tasarım, LinkedIn, Yıllık İçerik & Reklam Planı, İçerik Planlama, Rapor.
 - Zincir testi sırası (v26.108'den beri): geri alma sunum_rapor → urun_ana_liste → perf_onizleme → perf_menu →
   perf_tasarim → sade_dil, uygulama ters sırayla.
+
+### Proje Özü ve Rapor kutuları (2026-12-21) — 1318 kutu
+
+- Kutusu olmayan 80 karara `s` / `u` / `w` yazıldı (Proje Özü 10, Rapor 70; Rapor'un 7'si Sunum Kapsam & Standartlar).
+  Yalnız `f.sd` eklendi; kural, prompt ve JSON aynı.
+- Proje Özü'nün beş serbest metin alanında "Emin değilseniz" satırı kısa ve sektörsüz bir örnek cümle taşır.
+- "Belgeye Girecek Bölümler" kutularında bölüm sayısı yazılıdır (57, 16, 15 …); `rp_*_parts` seçenekleri değişirse metni
+  güncelleyin.
+- Veri Kesim Günü ve Teslim Günü kutuları Rapor Ritmi kuralına bağlıdır: ikisi seçilince "ayın ilk iş günü" yerine geçer.
+- `denetle.py` › `BOX_MENUS` Proje ve Rapor'u da içerir (`NAVN`'da `report` = Rapor). Kutusuz karar kalan menüler (285): Rakipler, Kreatif Tasarım,
+  LinkedIn, Yıllık İçerik & Reklam Planı, İçerik Planlama.
+- Zincir testi sırası (v26.109'dan beri): geri almada en önce, uygulamada en sonda `ust_tarih`; `v26-ust-sigar` bloğu
+  `v26-perf-ds` ile `v26-area-dash` arasına girdiği için o geri alınmadan perf_tasarim geri alınamaz.
+- Aynı gün, ikinci adım: `rp_dijital_freq` ve `rp_satis_freq` kutuları "Yıllık", `rp_urun_freq` kutusu "Karar değişince yeni
+  sürüm" önerisine göre yenilendi. 00.1–00.5'in `placeholder` ve `example` metinleri belirli bir işletme / semt yerine genel
+  "işletmemiz" örneği taşır (DATA'da doğrudan; üreten betik yok). 00.3–00.5'in ekrandaki gri örnekleri `v26-plist.js`'tedir.
+- `docs/v26/menu_ad_ekle.py` eklendikten sonra zincir testi: geri alma ust_tarih → menu_ad → sunum_rapor → …, uygulama
+  … → sunum_rapor → menu_ad → ust_tarih.

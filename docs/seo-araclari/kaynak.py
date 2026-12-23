@@ -475,7 +475,7 @@ fields.append({
     'explanation': 'Markanın yapay zekâ aramalarında (Google AI Overviews ve AI Mode, ChatGPT, Perplexity, Gemini, Copilot) ne sıklıkla anıldığının ve kaynak gösterildiğinin izlenmesi. Ahrefs Brand Radar (ek paket) ve Semrush AI Visibility Toolkit bu iş içindir. Sitenin yapay zekâ ayarları 7. Yapay Zekâ menüsündedir.',
     'scenario': 'Yapay zekâ aramasından gelen görünürlük işiniz için önemliyse ve 7. Yapay Zekâ menüsünde izleme kararı verdiyseniz.',
     'example': 'Semrush AI Visibility Toolkit\'te 30 müşteri sorusu (prompt) günlük izlenir; markanın anılma oranı ve rakiplerle karşılaştırması aylık raporda.',
-    'rule': 'Yapay zekâ aramasında görünürlük takibi: {labels}. Bu ölçümler aracın seçtiği soru örneklemine dayanan tahmindir; sitenin yapay zekâ ayarları 7. Yapay Zekâ menüsündeki kararlara göre yapılır.',
+    'rule': 'Yapay zekâ aramasında görünürlük takibi: {labels}. Bu ölçümler aracın seçtiği soru örneklemine dayanan tahmindir; sitenin yapay zekâ ayarları Yapay Zekâ menüsündeki kararlara göre yapılır.',
     'agents': [AIV, SEO],
     'showIf': [{'field': 'mk_st_tools', 'in': ['ahrefs', 'semrush']}],
     'options': [

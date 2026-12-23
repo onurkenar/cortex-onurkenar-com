@@ -462,9 +462,15 @@ EN = {"web": "Web Project Deck", "marka": "Brand Deck", "kreatif": "Brand & Crea
       "dijital": "Digital Marketing Deck", "seo": "SEO & Visibility Deck", "icerik": "Content Strategy Deck", "satis": "Sales Strategy Deck",
       "rakip": "Competitor Analysis", "yatirimci": "Investor Deck", "kurulum": "Tracking Setup Report", "aktivite": "Activity Plan",
       "aylik": "Monthly Activity Report", "urunperf": "Product Performance Report"}
-FREQ_DEF = {"web": "on_change", "marka": "yearly", "kreatif": "on_change", "urun": "quarterly", "dijital": "quarterly", "seo": "quarterly",
-            "icerik": "quarterly", "satis": "quarterly", "rakip": "quarterly", "yatirimci": "on_demand", "kurulum": "on_change",
+FREQ_DEF = {"web": "on_change", "marka": "yearly", "kreatif": "on_change", "urun": "on_change", "dijital": "yearly", "seo": "quarterly",
+            "icerik": "quarterly", "satis": "yearly", "rakip": "quarterly", "yatirimci": "on_demand", "kurulum": "on_change",
             "aktivite": "quarterly", "urunperf": "monthly"}
+# Belgeye özel "ne zaman seçilir" metni (öneri genel metinle çelişmesin)
+FREQ_SC = {("urun", "on_change"): "Ürün, fiyat ya da referans bilgileri değiştikçe.",
+           ("dijital", "yearly"): "Yıllık pazarlama planı hazırlanırken; büyük bir değişiklikte ayrıca.",
+           ("dijital", "quarterly"): "Kanallar ya da reklam bütçesi yıl içinde sık değişiyorsa.",
+           ("satis", "yearly"): "Yıllık satış planı hazırlanırken; yeni kanal eklenince ayrıca.",
+           ("satis", "quarterly"): "Satış hedefleri ya da kanalları yıl içinde sık değişiyorsa."}
 DEPTH_DEF = {"web": "full", "marka": "standard", "kreatif": "full", "urun": "standard", "dijital": "standard", "seo": "standard",
              "icerik": "standard", "satis": "standard", "rakip": "standard", "yatirimci": "summary", "kurulum": "full",
              "aktivite": "standard", "aylik": "standard", "urunperf": "standard"}
@@ -521,7 +527,7 @@ for grp, ids in (("Sunumlar", SUNUM), ("Raporlar & Planlar", RAPOR)):
                         "Belge düzenli güncellenecekse.",
                         f"{name}: {dict((k, l) for k, l, _, _ in FREQ)[FREQ_DEF[d]]}.",
                         f"{name} şu sıklıkla güncellenir: {{label}}.", ag("rapor", *DOC_AG[d][:1]), showIf=DOCSEL(d),
-                        options=[O(k, l + (" (önerilen)" if k == FREQ_DEF[d] else ""), e, sc, f"{name} — {l.lower()}.") for k, l, e, sc in FREQ]))
+                        options=[O(k, l + (" (önerilen)" if k == FREQ_DEF[d] else ""), e, FREQ_SC.get((d, k), sc), f"{name} — {l.lower()}.") for k, l, e, sc in FREQ]))
         if d == "aylik":
             fl += [F("rp_aylik_kpis", "Yönetici Özetindeki Göstergeler", "Headline KPIs", "multiselect",
                      "Aylık raporun ilk sayfasındaki ana göstergeleri seçer (en çok 6 önerilir). Her gösterge karşılaştırmalar ve durum etiketiyle gösterilir.",

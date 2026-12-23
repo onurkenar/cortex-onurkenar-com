@@ -3085,7 +3085,7 @@
     "type": "select",
     "explanation": "Ürün ve Hizmet Tanıtımı belgesinin ne sıklıkla yeniden üretileceğini belirler. Haritadaki öneri: Ürün / fiyat / referans değişince.",
     "scenario": "Belge düzenli güncellenecekse.",
-    "example": "Ürün ve Hizmet Tanıtımı: Çeyreklik.",
+    "example": "Ürün ve Hizmet Tanıtımı: Karar değişince yeni sürüm.",
     "rule": "Ürün ve Hizmet Tanıtımı şu sıklıkla güncellenir: {label}.",
     "agents": [
      "poz:pazarlama:marketing_operations_crm_martech/pazarlama-verisi-ve-raporlama-muduru",
@@ -3102,9 +3102,9 @@
     "options": [
      {
       "value": "on_change",
-      "label": "Karar değişince yeni sürüm",
+      "label": "Karar değişince yeni sürüm (önerilen)",
       "explanation": "Belge kararlar değiştikçe yeniden üretilir; sürüm numarası artar.",
-      "scenario": "Kapsam ve kurulum belgelerinde.",
+      "scenario": "Ürün, fiyat ya da referans bilgileri değiştikçe.",
       "example": "Ürün ve Hizmet Tanıtımı — karar değişince yeni sürüm."
      },
      {
@@ -3116,7 +3116,7 @@
      },
      {
       "value": "quarterly",
-      "label": "Çeyreklik (önerilen)",
+      "label": "Çeyreklik",
       "explanation": "Üç ayda bir güncellenir.",
       "scenario": "Strateji ve plan sunumlarında.",
       "example": "Ürün ve Hizmet Tanıtımı — çeyreklik."
@@ -3481,7 +3481,7 @@
     "type": "select",
     "explanation": "Dijital Pazarlama Sunumu belgesinin ne sıklıkla yeniden üretileceğini belirler. Haritadaki öneri: Yılda bir + büyük değişiklikte.",
     "scenario": "Belge düzenli güncellenecekse.",
-    "example": "Dijital Pazarlama Sunumu: Çeyreklik.",
+    "example": "Dijital Pazarlama Sunumu: Yıllık.",
     "rule": "Dijital Pazarlama Sunumu şu sıklıkla güncellenir: {label}.",
     "agents": [
      "poz:pazarlama:marketing_operations_crm_martech/pazarlama-verisi-ve-raporlama-muduru",
@@ -3512,16 +3512,16 @@
      },
      {
       "value": "quarterly",
-      "label": "Çeyreklik (önerilen)",
+      "label": "Çeyreklik",
       "explanation": "Üç ayda bir güncellenir.",
-      "scenario": "Strateji ve plan sunumlarında.",
+      "scenario": "Kanallar ya da reklam bütçesi yıl içinde sık değişiyorsa.",
       "example": "Dijital Pazarlama Sunumu — çeyreklik."
      },
      {
       "value": "yearly",
-      "label": "Yıllık",
+      "label": "Yıllık (önerilen)",
       "explanation": "Yılda bir ya da marka değişikliğinde.",
-      "scenario": "Marka sunumunda.",
+      "scenario": "Yıllık pazarlama planı hazırlanırken; büyük bir değişiklikte ayrıca.",
       "example": "Dijital Pazarlama Sunumu — yıllık."
      },
      {
@@ -4312,7 +4312,7 @@
     "type": "select",
     "explanation": "Satış Stratejisi ve Satış Kanalları belgesinin ne sıklıkla yeniden üretileceğini belirler. Haritadaki öneri: Yılda bir + kanal eklenince.",
     "scenario": "Belge düzenli güncellenecekse.",
-    "example": "Satış Stratejisi ve Satış Kanalları: Çeyreklik.",
+    "example": "Satış Stratejisi ve Satış Kanalları: Yıllık.",
     "rule": "Satış Stratejisi ve Satış Kanalları şu sıklıkla güncellenir: {label}.",
     "agents": [
      "poz:pazarlama:marketing_operations_crm_martech/pazarlama-verisi-ve-raporlama-muduru",
@@ -4343,16 +4343,16 @@
      },
      {
       "value": "quarterly",
-      "label": "Çeyreklik (önerilen)",
+      "label": "Çeyreklik",
       "explanation": "Üç ayda bir güncellenir.",
-      "scenario": "Strateji ve plan sunumlarında.",
+      "scenario": "Satış hedefleri ya da kanalları yıl içinde sık değişiyorsa.",
       "example": "Satış Stratejisi ve Satış Kanalları — çeyreklik."
      },
      {
       "value": "yearly",
-      "label": "Yıllık",
+      "label": "Yıllık (önerilen)",
       "explanation": "Yılda bir ya da marka değişikliğinde.",
-      "scenario": "Marka sunumunda.",
+      "scenario": "Yıllık satış planı hazırlanırken; yeni kanal eklenince ayrıca.",
       "example": "Satış Stratejisi ve Satış Kanalları — yıllık."
      },
      {

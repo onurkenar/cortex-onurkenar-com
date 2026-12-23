@@ -66,7 +66,7 @@ SRC = {
                     ' report:"Rapor ve sunum kuralları')],
 }
 DOC_OLD = 'fazında yer alır.</p></div><div class="rulegroup"><h3>Görünüm</h3>'
-DOC_NEW = ('fazında yer alır.</p><p><b>Rapor</b> (modül şeridinde 14. menü) öteki menülerdeki kararlardan sunum, rapor ve plan üretir: marka, '
+DOC_NEW = ('fazında yer alır.</p><p><b>Rapor</b> (modül şeridinde) öteki menülerdeki kararlardan sunum, rapor ve plan üretir: marka, '
            'ürün / hizmet, dijital pazarlama, SEO, içerik, satış, rakip ve yatırımcı sunumları; aylık faaliyet ve ürün performans raporları; '
            'kısa, orta ve uzun vadeli aktivite planı. Belgeler kurumsal kimlikteki renk kodları ve fontlarla kurulur; veri, Cortex’te seçili '
            'araçlardan (GA4, Search Console, Ads, SEO araçları, CRM) okunur. Kararlar Proje Kuralları’nda <b>Rapor</b> başlığı altında, Claude '

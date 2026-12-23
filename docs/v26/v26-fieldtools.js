@@ -260,7 +260,7 @@ function cellVal(c,cv){if(cv==null||cv==="")return undefined;if(c.type==="number
  return typeof cv==="object"?undefined:String(cv).trim()||undefined}
 function impVal(f,x){let t=f.type,bad=m=>({err:m});
  if(f.derive&&FI[f.derive.from]&&has(FI[f.derive.from]))return bad("türetilen madde — kaynağından gelir");
- if(isRec(f))return bad("8. menü kaydı — kendi ekranından girin");
+ if(isRec(f))return bad("İçerik Planlama kaydı — kendi ekranından girin");
  if(IMP_SKIP.includes(t)||(t==="records"&&!Array.isArray(f.columns)))return bad("içe aktarılamayan içerik alanı — elle girin");
  let H=[];try{H=typeof window.grHidden==="function"?window.grHidden(f.id)||[]:[]}catch(e){}
  if(t==="records"){let a=Array.isArray(x)?x:(x&&Array.isArray(x.satirlar)?x.satirlar:null);if(!a)return bad("tablo satırları dizi olmalı: [{\"sütun adı\":değer}]");
