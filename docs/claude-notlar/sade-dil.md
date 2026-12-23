@@ -156,6 +156,19 @@ Bilgiler'de (69) bütün kararlara; diğer menülerde yalnız metni yeniden yaz�
 - `docs/v26/menu_ad_ekle.py` eklendikten sonra zincir testi: geri alma ust_tarih → menu_ad → sunum_rapor → …, uygulama
   … → sunum_rapor → menu_ad → ust_tarih.
 
+### Kalan beş menünün kutuları (2026-12-23) — 1605 kutu
+
+- Kutusu olmayan 285 karara `s` / `u` / `w` yazıldı: Yıllık İçerik & Reklam Planı 136, Kreatif Tasarım 72, LinkedIn 29,
+  İçerik Planlama 28, Rakipler 20. Artık bütün kararlar kutulu (1605 / 1605). Yalnız `f.sd` eklendi; kural, prompt, pazarlama
+  promptu, Rapor ve JSON çıktıları 11 durumda aynı.
+- 103'ü `sade-dil.json`'da zaten yalnız `options` (seçenek çevirisi) taşıyan kayda eklendi; 182 kayıt yeni.
+- Sayı önerisi veren kutular alanın `default` değerine göre yazıldı (ör. `vp_cr_due` 7 gün, `vp_min_volume` 100,
+  `vp_max_kd` 60, `vp_cr_alert` %30, `vp_promo_lead` 21 gün). Varsayılan değişirse kutuyu da güncelleyin. Varsayılanı olmayan
+  sayılarda (`vp_score`, `vp_mix`, `vp_cr_need`) öneri genel tutuldu.
+- `denetle.py`: `NAVN`'a `creative` = Kreatif Tasarım (kreatif_menu'nün taşıdığı 66 Kararlar alanı daha önce "creative"
+  adıyla zorunluluk dışında kalıyordu), `SUBN`'a `plan` = İçerik Planlama; `BOX_MENUS` bütün menüleri içerir. Yeni karar
+  eklenince kutusu yazılmazsa denetim hata verir.
+
 ### Genel örnekler — diş kliniği örnekleri kaldırıldı (2026-12-23)
 
 - Katman `docs/v26/ornek_genel_ekle.py` + `docs/v26/ornek-genel.json` (146 metin; her madde `p` yol, `d` [eski parça, yeni

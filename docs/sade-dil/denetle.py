@@ -16,8 +16,9 @@ Kullanım:  python3 -I docs/sade-dil/denetle.py [<html>] [--json] [--max N]
             descs[label] → descs[value], uygulamadaki öncelikle)
     zayif   karar açıklaması < 90 VE senaryosu < 45 karakter; seçenek açıklaması < 40 karakter
     kutu    kutu zorunlu menülerde (Kararlar'ın bütün grupları, Ortak Bilgiler, Google, Meta, SEO Denetimi, Yapay Zekâ,
-            Pazarlama, Satış, Proje, Rapor) «Basitçe / Emin değilseniz /
-            Kim karar verir?» kutusu (f.sd) yok ya da eksik (s / u boş, w ∉ u, b, t); başka menüde verilmiş kutu da
+            Pazarlama, Satış, Proje, Rapor, Kreatif Tasarım, Rakipler, LinkedIn,
+            Yıllık İçerik & Reklam Planı, İçerik Planlama — 2026-12-23'ten beri bütün menüler) «Basitçe / Emin
+            değilseniz / Kim karar verir?» kutusu (f.sd) yok ya da eksik (s / u boş, w ∉ u, b, t); başka menüde verilmiş kutu da
             eksiksiz olmalı
     html    DATA'daki herhangi bir metinde </script ya da <!-- (tek satırlık DATA betiğini kırar)
     sozluk  sözlük kaydında ad / tanım boş ya da kimlik tekrarı
@@ -44,12 +45,13 @@ FK = ("explanation", "scenario", "example")
 WHO = {"u", "b", "t"}
 MIN_FE, MIN_FS, MIN_OE = 90, 45, 40
 LONG = {"explanation": 1000, "scenario": 500, "example": 500, "opt": 500, "s": 300, "u": 220}
-NAVN = {"brief": "Proje", "report": "Rapor", "sales": "Satış", "audit": "SEO Denetimi", "google": "Google", "meta": "Meta", "ai": "Yapay Zekâ"}
+NAVN = {"brief": "Proje", "creative": "Kreatif Tasarım", "report": "Rapor", "sales": "Satış", "audit": "SEO Denetimi", "google": "Google", "meta": "Meta", "ai": "Yapay Zekâ"}
 SUBN = {"": "Pazarlama", "ai": "Yapay Zekâ", "audit": "SEO Denetimi", "creative": "Kreatif Tasarım",
         "dataplan": "Yıllık İçerik & Reklam Planı", "google": "Google", "linkedin": "LinkedIn", "meta": "Meta",
-        "report": "Rapor", "rivals": "Rakipler", "sales": "Satış"}
+        "plan": "İçerik Planlama", "report": "Rapor", "rivals": "Rakipler", "sales": "Satış"}
 BOX_MENUS = {"Kararlar", "Ortak Bilgiler", "Google", "Meta", "SEO Denetimi", "Yapay Zekâ", "Pazarlama", "Satış",
-             "Proje", "Rapor"}
+             "Proje", "Rapor", "Kreatif Tasarım", "Rakipler", "LinkedIn", "Yıllık İçerik & Reklam Planı",
+             "İçerik Planlama"}
 TRCH = re.compile(r"[çğıöşüÇĞİÖŞÜâîû]")
 # Genel İngilizce kelimeler (sdTr sezgisi). Ürün / marka adlarında sık geçen kelimeler (cloud, server, page …) bilerek yok.
 EN = set("""an and or of the for with without to in by per only all any none not off full first last best custom
