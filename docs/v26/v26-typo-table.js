@@ -84,15 +84,15 @@ function cellN(it,i,what,lab){let raw=it.c[i],p=pN(raw),u=p?p.u:"",tk=it.id+":"+
  let us=(lh?["px","pt","rem",""]:["px","pt","rem"]).concat(!lh&&p&&!p.u?[""]:[]);
  let uo=us.map(x=>`<option value="${x}"${p&&p.u===x?" selected":""}>${x||(lh?"oran":"birimsiz")}</option>`).join("")+(p?"":`<option value="?" selected>—</option>`);
  let so=(p?"":`<option value="__raw" selected>${esc(raw||"(boş)")}</option>`)+optN(p,p?u:"px")+`<option value="__own">Özel değer…</option>`;
- return `<span class="ttPair tt-${what}"><select class="ttS" data-tk="${tk}" data-r="${it.id}" data-c="${what}" aria-label="${esc(lab)}" onchange="TT.ch(this)">${so}</select>`+
-  `<select class="ttS ttU" data-tk="${tk}u" data-r="${it.id}" data-c="${what}u" aria-label="${esc(lab)} birimi" onchange="TT.ch(this)">${uo}</select></span>`}
+ return `<span class="ttPair tt-${what}"><select class="ttS" data-tk="${tk}" data-v="tt:${tk}" data-r="${it.id}" data-c="${what}" aria-label="${esc(lab)}" onchange="TT.ch(this)">${so}</select>`+
+  `<select class="ttS ttU" data-tk="${tk}u" data-v="tt:${tk}u" data-r="${it.id}" data-c="${what}u" aria-label="${esc(lab)} birimi" onchange="TT.ch(this)">${uo}</select></span>`}
 function rowHtml(g,it,k,n){let lv=lvKey(it.c[0]),w=pW(it.c[1]),name=it.c[0]||"Satır",lab=`${name} satırı`;
  let lo=(lv?"":`<option value="__raw" selected>${esc(it.c[0])}</option>`)+LV.map(x=>`<option value="${esc(x)}"${x===lv?" selected":""}>${esc(x)}</option>`).join("")+`<option value="__own">Özel seviye…</option>`;
  let wo=(w?"":`<option value="__raw" selected>${esc(it.c[1]||"(boş)")}</option>`)+WT.map(([v,a])=>`<option value="${v}"${v===w?" selected":""}>${a} (${v})</option>`).join("");
  let ws=warn(g,it);
  return `<div class="ttRow" role="group" aria-label="${esc(lab)}" data-r="${it.id}">`+
-  `<select class="ttS ttLv" data-tk="${it.id}:lv" data-r="${it.id}" data-c="lv" aria-label="${esc(lab)} — seviye" onchange="TT.ch(this)">${lo}</select>`+
-  `<select class="ttS ttW" data-tk="${it.id}:w" data-r="${it.id}" data-c="w" aria-label="${esc(lab)} — ağırlık" onchange="TT.ch(this)">${wo}</select>`+
+  `<select class="ttS ttLv" data-tk="${it.id}:lv" data-v="tt:${it.id}:lv" data-r="${it.id}" data-c="lv" aria-label="${esc(lab)} — seviye" onchange="TT.ch(this)">${lo}</select>`+
+  `<select class="ttS ttW" data-tk="${it.id}:w" data-v="tt:${it.id}:w" data-r="${it.id}" data-c="w" aria-label="${esc(lab)} — ağırlık" onchange="TT.ch(this)">${wo}</select>`+
   cellN(it,2,"sz",lab+" — boyut")+cellN(it,3,"lh",lab+" — satır aralığı")+
   `<span class="ttAct"><button type="button" class="ttIco" data-tk="${it.id}:up" aria-label="${esc(name)} satırını yukarı taşı" title="Yukarı taşı" onclick="TT.mv(${it.id},-1)"${k?"":" disabled"}>↑</button>`+
   `<button type="button" class="ttIco" data-tk="${it.id}:dn" aria-label="${esc(name)} satırını aşağı taşı" title="Aşağı taşı" onclick="TT.mv(${it.id},1)"${k<n-1?"":" disabled"}>↓</button>`+
@@ -104,7 +104,7 @@ function grpHtml(g){let it=g.hi>=0?M[g.hi]:null,gk=it?it.id:0,cur=it?(it.s==="cu
  let so=(it?"":`<option value=""${cur===""?" selected":""}>Yüzey belirtilmemiş</option>`)+Object.keys(SF).map(s=>`<option value="${s}"${cur===s?" selected":""}>${esc(SF[s].name)}</option>`).join("")+
   (it&&it.s==="custom"?`<option value="__c" selected>${esc(it.name)}</option>`:"")+(it?`<option value="">Başlığı kaldır</option>`:"");
  let note=noteHtml(g);
- return `<fieldset class="ttGrp" data-g="${gk}"><legend class="ttLeg"><label>Yüzey <select class="ttS ttSurf" data-tk="g${gk}:s" data-g="${gk}" aria-label="Yüzey grubu" onchange="TT.sf(this)">${so}</select></label></legend>`+
+ return `<fieldset class="ttGrp" data-g="${gk}"><legend class="ttLeg"><label>Yüzey <select class="ttS ttSurf" data-tk="g${gk}:s" data-v="tt:g${gk}:s" data-g="${gk}" aria-label="Yüzey grubu" onchange="TT.sf(this)">${so}</select></label></legend>`+
   (g.rows.length?`<div class="ttCols" aria-hidden="true"><span>Seviye</span><span>Ağırlık</span><span>Boyut</span><span>Satır aralığı</span><span></span></div>`:"")+
   g.rows.map((i,k)=>rowHtml(g,M[i],k,g.rows.length)).join("")+note+
   `<div class="ttGrpAct"><button type="button" class="ttAdd" data-tk="g${gk}:add" onclick="TT.add(${gk})">+ Satır ekle</button>`+
@@ -120,7 +120,7 @@ function presetHtml(){let w=webPreset(),why="";
 function formHtml(){let G=groups(),raw=M.filter(it=>it.k==="raw").map(it=>it.raw);
  let used=new Set(G.map(g=>g.s)),av=Object.keys(SF).filter(s=>!used.has(s));
  return presetHtml()+(G.length?G.map(grpHtml).join(""):`<p class="ttEmpty">Henüz satır yok. Önerilen yapılardan birini ekleyin ya da yeni bir yüzey grubu açın.</p>`)+
-  (av.length?`<div class="ttNew"><label>Yeni yüzey grubu <select class="ttS" id="ttNewS" data-tk="new:s" aria-label="Yeni yüzey grubu">${av.map(s=>`<option value="${s}">${esc(SF[s].name)}</option>`).join("")}</select></label><button type="button" class="ttAdd" data-tk="new:add" onclick="TT.addg()">+ Grup ekle</button></div>`:"")+
+  (av.length?`<div class="ttNew"><label>Yeni yüzey grubu <select class="ttS" id="ttNewS" data-tk="new:s" data-v="tt:new:s" aria-label="Yeni yüzey grubu">${av.map(s=>`<option value="${s}">${esc(SF[s].name)}</option>`).join("")}</select></label><button type="button" class="ttAdd" data-tk="new:add" onclick="TT.addg()">+ Grup ekle</button></div>`:"")+
   (raw.length?`<div class="ttRawW"><label class="ttRawL" for="ttRaw">Tanınmayan satırlar <small>(biçime uymayan metin; olduğu gibi korunur, kurala girer)</small></label><textarea class="control ttRaw" id="ttRaw" data-tk="raw" rows="${Math.min(8,raw.length+1)}" oninput="TT.raw(this,0)" onchange="TT.raw(this,1)">${esc(raw.join("\n"))}</textarea></div>`:"")+
   `<p class="ttMsg" role="status" aria-live="polite">${esc(MSG)}</p>`}
 function boxHtml(ta){M=parse(state[K]);MSG="";
@@ -141,6 +141,8 @@ function guard(){if(typeof requireProject==="function"&&!requireProject()){sync(
 const ix=id=>M.findIndex(it=>it.id===id);
 function setCell(it,i,v){it.c[i]=v;it.raw=null}
 /* hücre seçimi: form yeniden çizilmez (odaktaki liste yerinde kalır — WebKit yeniden odaklarken sayfayı bir an kaydırıyordu);
+   seçim kutuları sabit data-v="tt:<data-tk>" taşır (2026-12-23 düzeltmesi): v26-tik-sabit tıklanan öğeyi data-v ya da aria-label ile
+   bulur; seviye değişince aria-label güncellendiği ve başka grupta aynı adlı satır olabildiği için yanlış satırı tutup sayfayı kaydırıyordu;
    yalnız satırın etiketleri, birim değişince sayı listesi, satır uyarısı ve grup notu güncellenir */
 function patch(it,el,c){let row=el.closest(".ttRow");if(!row)return draw();let g=groups().find(x=>x.rows.includes(ix(it.id)));if(!g)return draw();
  if(c==="lv"){let name=it.c[0]||"Satır",lab=name+" satırı";row.setAttribute("aria-label",lab);

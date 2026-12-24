@@ -1,0 +1,41 @@
+/* v26-row-tables — Özel Ölçü Tablosu ve Özel Adlandırma Şablonu seçimli satır formları (2026-12-23). Kaynak docs/v26/v26-row-tables.css → docs/v26/satir_tablo_ekle.py */
+.rtBox{display:grid;gap:10px;max-width:980px}
+.rtHint{margin:0;font-size:13px;color:#6b727c}
+.rtForm{display:grid;gap:8px;container-type:inline-size}
+.rtPre{display:grid;gap:6px;padding:10px 12px;border:1px dashed #c9ced4;border-radius:14px}
+.rtPreT{font-size:14px;font-weight:700}.rtPreT small{font-weight:500;color:#6b727c}
+.rtPreB{display:flex;flex-wrap:wrap;gap:8px}
+.rtPb{font-size:13.5px;padding:8px 12px;min-height:38px}
+.rtCols,.rtRow{display:grid;gap:6px;align-items:center}
+.rtCols.rtSz,.rtRow.rtSz{grid-template-columns:minmax(150px,1.3fr) minmax(120px,.9fr) minmax(150px,1.4fr) auto}
+.rtCols.rtNm,.rtRow.rtNm{grid-template-columns:minmax(150px,1fr) minmax(200px,2fr) auto}
+.rtCols{font-size:12px;font-weight:700;color:#6b727c;text-transform:uppercase;letter-spacing:.02em;padding:0 2px}
+.rtBox select.rtS,.rtBox input.rtIn{box-sizing:border-box;width:100%;min-width:0;height:38px;padding:0 8px;border:1px solid #dde0e4;border-radius:9px;background:#fff;color:inherit;font:inherit;font-size:14px;text-overflow:ellipsis}
+.rtBox select.rtS:focus-visible,.rtBox input.rtIn:focus-visible{outline:2px solid #1f6feb;outline-offset:1px}
+.rtAct{display:flex;gap:4px;justify-content:flex-end}
+.rtIco{width:36px;height:38px;border:1px solid #dde0e4;border-radius:9px;background:#fff;color:#6b727c;font-size:16px;line-height:1;cursor:pointer}
+.rtIco[disabled]{opacity:.35;cursor:default}
+.rtIco.rtFoc{outline:2px solid #1f6feb;outline-offset:1px}
+.rtIco:not([disabled]):hover,.rtIco:focus-visible{border-color:#1f6feb;color:#1f6feb}
+.rtDel{font-size:20px}.rtDel:hover,.rtDel:focus-visible{border-color:#d93025!important;color:#d93025!important}
+.rtGrpAct{display:flex;flex-wrap:wrap;gap:8px}
+.rtAdd{padding:7px 12px;border:1px dashed #9aa3ad;border-radius:10px;background:transparent;color:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.rtAdd:hover,.rtAdd:focus-visible{border-color:#1f6feb;color:#1f6feb}
+.rtEmpty{margin:0;font-size:13.5px;color:#6b727c}
+.rtRawW{display:grid;gap:6px}.rtRawL{font-size:13.5px;font-weight:700}.rtRawL small{font-weight:500;color:#6b727c}
+.rtRaw{max-width:none;width:100%;box-sizing:border-box;resize:vertical}
+.rtMsg{margin:0;min-height:1em;font-size:13px;color:#1e7e34}
+.rtTxt summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:4px 0}
+.rtTxt .rtText{margin-top:6px;width:100%;box-sizing:border-box}
+/* dar karar sütunu: satır iki sıra */
+@container (max-width:640px){.rtCols{display:none}.rtRow{padding:8px 0 2px;border-top:1px solid #eef0f2}
+ .rtRow.rtSz{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.rtRow.rtSz .rt-p{grid-column:1/4;grid-row:1}.rtRow.rtSz .rt-s{grid-column:1;grid-row:2}.rtRow.rtSz .rt-a{grid-column:2;grid-row:2}.rtRow.rtSz .rtAct{grid-column:3;grid-row:2}
+ .rtRow.rtNm{grid-template-columns:minmax(0,1fr) auto}.rtRow.rtNm .rt-t{grid-column:1;grid-row:1}.rtRow.rtNm .rtAct{grid-column:2;grid-row:1}.rtRow.rtNm .rt-k{grid-column:1/3;grid-row:2}
+ .rtIco{width:32px}.rtAct{gap:3px}}
+[data-theme="dark"] .rtHint,[data-theme="dark"] .rtPreT small,[data-theme="dark"] .rtCols,[data-theme="dark"] .rtEmpty,[data-theme="dark"] .rtRawL small{color:var(--muted)}
+[data-theme="dark"] .rtPre,[data-theme="dark"] .rtAdd,[data-theme="dark"] .rtRow{border-color:var(--border)}
+[data-theme="dark"] .rtBox select.rtS,[data-theme="dark"] .rtBox input.rtIn,[data-theme="dark"] .rtIco{background:var(--surface);border-color:var(--border);color:var(--text)}
+[data-theme="dark"] .rtIco{color:var(--muted)}
+[data-theme="dark"] .rtMsg{color:#81c995}
+[data-theme="dark"] .rtIco.rtFoc,[data-theme="dark"] .rtBox select.rtS:focus-visible,[data-theme="dark"] .rtBox input.rtIn:focus-visible{outline-color:#8ab4f8}
+[data-theme="dark"] .rtIco:not([disabled]):hover,[data-theme="dark"] .rtAdd:hover{color:#8ab4f8}
