@@ -385,7 +385,7 @@ window.ftImpDir=async other=>{let x=document.getElementById("ftImpDirR"),say=h=>
  if(L.length===1)return ftImpDirPick(0)};
 window.ftImpDirPick=i=>{let o=IMP_DL[i];if(!o)return;return o.f.text().then(t=>{document.getElementById("ftImpT").value=t;let x=document.getElementById("ftImpDirR");if(x)x.innerHTML=`<p class="ftImpHint">Yüklendi: ${E(o.n)}</p>`;ftImpPreview()})};
 const logDraw=()=>{let x=document.getElementById("ftImpLog");if(x)x.innerHTML=logHtml()};
-window.ftImpOpen=e=>{if(e){e.preventDefault();e.stopPropagation()}let d=impDlg();let r=document.getElementById("ftImpR");if(!IMP_UNDO)r.innerHTML="";logDraw();if(!d.open)d.showModal();setTimeout(()=>document.getElementById("ftImpT").focus(),0)};
+window.ftImpOpen=e=>{if(e){e.preventDefault();e.stopPropagation()}let d=impDlg();let r=document.getElementById("ftImpR");/* 2026-12-25: son içe aktarmanın sonucu da sonraki açılışta görünmez (geri alma İçe aktarma geçmişinde durur) */r.innerHTML="";logDraw();if(!d.open)d.showModal();setTimeout(()=>document.getElementById("ftImpT").focus(),0)};
 window.ftImpClose=()=>{let d=document.getElementById("ftImp");if(d&&d.open)d.close()};
 window.ftImpGoField=id=>{let f=FI[id];if(!f)return;ftImpClose();try{goToField(f.section,id)}catch(e){}};
 window.ftLogUndo=(ei,id)=>{let r=logUndo(ei,id);logDraw();let x=document.getElementById("ftImpR");if(r&&x)x.innerHTML=`<p class="ftImpDone" role="status">${r.done} madde geri alındı${r.skip?`; ${r.skip} madde sonradan değiştiği için geri alınmadı`:""}.</p>`};

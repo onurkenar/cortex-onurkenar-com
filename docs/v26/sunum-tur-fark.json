@@ -1,0 +1,260 @@
+{
+ "after": "mk_deck_brand",
+ "before": "mk_deck_outputs",
+ "field": {
+  "id": "mk_deck_by_type",
+  "section": "mk_deck",
+  "label": "Türe Göre Fark",
+  "en": "Differences by Presentation Type",
+  "type": "matrix",
+  "explanation": "Sunum Şablonu Düzeni ve Sunumda Marka Kullanımı bütün sunum türlerine ortak uygulanır. Bu tabloda yalnız ortak ayardan farklı görünmesi istenen türler doldurulur: o türün slayt düzenleri ve markanın slaytta kullanımı. Boş bırakılan hücrede ortak ayar geçerlidir.",
+  "rule": "Türe göre sunum farkı: {rows}. Ortak ayardan farklı seçilen türlerde o türün ayarı geçerlidir; seçilmeyen tür ortak ayarı (Sunum Şablonu Düzeni ve Sunumda Marka Kullanımı) kullanır.",
+  "scenario": "Farklı kitlelere farklı sunum yapılıyorsa: müşteriye giden satış sunumu daha görsel ve markalı, yönetime giden rapor sunumu daha sade ve veri ağırlıklı olacaksa.",
+  "example": "Ortak ayar Dengeli marka kullanımıdır. Satış sunumunda her içerik slaytında üst bant ve müşteri alıntısı slaytı bulunur; yönetim sunumunda logo yalnız kapak ve kapanışta durur, grafik ve tablo slaytları ağırlıktadır. Eğitim sunumu ortak ayarla hazırlanır.",
+  "showIf": [
+   {
+    "field": "mk_deck_on",
+    "in": [
+     true
+    ]
+   },
+   {
+    "field": "mk_deck_types",
+    "in": [
+     "corporate",
+     "service",
+     "sales",
+     "training",
+     "webinar",
+     "management",
+     "pitch",
+     "report"
+    ]
+   }
+  ],
+  "rowsFrom": "mk_deck_types",
+  "rowHead": "Sunum türü",
+  "rows": [
+   {
+    "id": "corporate",
+    "label": "Kurumsal tanıtım"
+   },
+   {
+    "id": "service",
+    "label": "Hizmet / ürün tanıtımı"
+   },
+   {
+    "id": "sales",
+    "label": "Satış"
+   },
+   {
+    "id": "training",
+    "label": "Eğitim"
+   },
+   {
+    "id": "webinar",
+    "label": "Webinar / etkinlik"
+   },
+   {
+    "id": "management",
+    "label": "Yönetim"
+   },
+   {
+    "id": "pitch",
+    "label": "Yatırımcı (pitch)"
+   },
+   {
+    "id": "report",
+    "label": "Rapor"
+   }
+  ],
+  "cols": [
+   {
+    "id": "layout",
+    "label": "Slayt düzenleri",
+    "type": "multiselect",
+    "options": [
+     {
+      "value": "cover",
+      "label": "Kapak",
+      "explanation": "Sunumun ilk slaytıdır; konu, ana mesaj ve tarihle sunumu tanıtır.",
+      "scenario": "Her sunumda; kapak dinleyicinin ilk gördüğü ve PDF'te ilk açılan sayfadır.",
+      "example": "Kapakta sunumun konusu, tek cümlelik ana mesaj ve tarih bulunur; logo kapakta belirgin durur."
+     },
+     {
+      "value": "section",
+      "label": "Bölüm ayracı",
+      "explanation": "Uzun sunumda yeni bir bölüme geçildiğini gösteren ara slayttır.",
+      "scenario": "15 slayttan uzun eğitim, webinar, rapor ya da tanıtım sunumlarında.",
+      "example": "Bir eğitim sunumunda her modülün başında yalnız “2. Uygulama adımları” yazan sade bir slayt bulunur."
+     },
+     {
+      "value": "content",
+      "label": "İçerik: başlık + metin",
+      "explanation": "Sunumların çoğunu oluşturan, başlık ve kısa maddelerden oluşan standart slayttır.",
+      "scenario": "Her sunumda; bilgi, fayda ya da süreç anlatan slaytlar için.",
+      "example": "Başlık “Kurulum iki haftada tamamlanır” der; altında üç kısa madde vardır."
+     },
+     {
+      "value": "chart",
+      "label": "Grafik / veri",
+      "explanation": "Tek bir grafikle tek bir bulguyu gösteren slayttır.",
+      "scenario": "Rapor, yönetim ve yatırımcı sunumlarında ya da rakamla kanıt gösterilecekse.",
+      "example": "Başlık “Başvurular üç ayda iki katına çıktı” der; altında tek bir çizgi grafik ve kaynak notu vardır."
+     },
+     {
+      "value": "table",
+      "label": "Tablo",
+      "explanation": "Karşılaştırma ya da takvim gibi satır satır okunan bilgiyi gösteren slayttır.",
+      "scenario": "Paket karşılaştırması, takvim ya da kısa sonuç tablosu gösterilecekse.",
+      "example": "Üç paketin özellikleri beş satırlık bir tabloda yan yana gösterilir; ayrıntılı liste ekte yer alır."
+     },
+     {
+      "value": "image",
+      "label": "Görsel ağırlıklı",
+      "explanation": "Bir fotoğrafın ya da ekran görüntüsünün slaytın büyük bölümünü kapladığı düzendir.",
+      "scenario": "Ürün, mekân, ekip çalışması ya da ekran görüntüsü göstermek gerekiyorsa.",
+      "example": "Slaytın tamamını bir ürün fotoğrafı kaplar; görselin sade köşesinde iki kelimelik başlık durur."
+     },
+     {
+      "value": "quote",
+      "label": "Alıntı / referans",
+      "explanation": "Bir müşterinin ya da iş ortağının sözünü öne çıkaran slayttır.",
+      "scenario": "Kurumsal tanıtım, satış ve hizmet sunumlarında güven kanıtı gösterilecekse.",
+      "example": "Slaytta tek bir müşteri cümlesi büyük yazılır; altında kişinin adı ve unvanı yer alır."
+     },
+     {
+      "value": "team",
+      "label": "Ekip",
+      "explanation": "Sunumu yapan ya da işi yürütecek kişileri tanıtan slayttır.",
+      "scenario": "Kurumsal tanıtım ve yatırımcı sunumlarında ya da proje ekibi tanıtılacaksa.",
+      "example": "Dört kişilik proje ekibi aynı boyuttaki fotoğraflarla, ad ve unvanlarıyla tek slaytta gösterilir."
+     },
+     {
+      "value": "closing",
+      "label": "Kapanış / çağrı",
+      "explanation": "Sunumun son slaytıdır; dinleyiciden beklenen adımı ve iletişim bilgilerini verir.",
+      "scenario": "Her sunumda; özellikle satış ve tanıtım sunumlarında.",
+      "example": "Son slaytta “Ücretsiz keşif görüşmesi planlayın” çağrısı, web adresi, telefon ve e-posta bulunur."
+     }
+    ]
+   },
+   {
+    "id": "brand",
+    "label": "Marka kullanımı",
+    "type": "select",
+    "empty": "Ortak ayarı kullan",
+    "options": [
+     {
+      "value": "standard",
+      "label": "Dengeli (altbilgide küçük logo ve slayt numarası)",
+      "explanation": "Markayı öne çıkarırken içeriği bastırmayan dengeli kullanımdır; çoğu kurumsal sunum için uygundur.",
+      "scenario": "Satış, tanıtım, eğitim ve rapor sunumlarının çoğunda.",
+      "example": "Kapakta logo büyük durur; içerik slaytlarında altbilginin sağında küçük logo, solunda kısa sunum adı ve slayt numarası vardır."
+     },
+     {
+      "value": "band",
+      "label": "Bantlı (her içerik slaytında ana renkte üst bant)",
+      "explanation": "Markanın her slaytta açıkça görüldüğü, daha belirgin kullanımdır.",
+      "scenario": "Slaytlar tek tek görsel olarak paylaşılıyorsa ya da fuar ve etkinlik gibi markanın sürekli görünmesi istenen ortamlarda.",
+      "example": "Her içerik slaytının üstünde ana renkte ince bir bant vardır; logo bandın sağında, slayt numarası altbilgide durur."
+     },
+     {
+      "value": "minimal",
+      "label": "Sade (logo yalnız kapak ve kapanışta)",
+      "explanation": "Marka yalnız açılışta ve kapanışta görünür; içerik slaytları en sade hâlindedir.",
+      "scenario": "Ortak markalı sunumlarda, etkinlik ya da müşteri şablonuyla yapılan sunumlarda veya yoğun veri sunumlarında.",
+      "example": "Bir etkinlikte organizatörün şablonu kullanılır; logonuz yalnız kapakta ve son slaytta yer alır, öteki slaytlarda yalnız slayt numarası vardır."
+     }
+    ]
+   }
+  ],
+  "mxNote": "Yalnız farklı görünmesi istenen türü doldurun. Slayt düzeni seçilmezse Sunum Şablonu Düzeni, marka kullanımı “Ortak ayarı kullan” kalırsa Sunumda Marka Kullanımı geçerlidir.",
+  "typeRec": {
+   "field": "mk_deck_types",
+   "map": {
+    "sales": {
+     "layout": [
+      "image",
+      "quote",
+      "closing"
+     ],
+     "brand": "band"
+    },
+    "service": {
+     "layout": [
+      "image",
+      "quote",
+      "closing"
+     ],
+     "brand": "band"
+    },
+    "corporate": {
+     "layout": [
+      "image",
+      "quote",
+      "closing"
+     ],
+     "brand": "band"
+    },
+    "pitch": {
+     "layout": [
+      "chart",
+      "team",
+      "closing"
+     ],
+     "brand": "standard"
+    },
+    "management": {
+     "layout": [
+      "chart",
+      "table"
+     ],
+     "brand": "minimal"
+    },
+    "report": {
+     "layout": [
+      "chart",
+      "table"
+     ],
+     "brand": "minimal"
+    },
+    "training": {
+     "layout": [
+      "section",
+      "content"
+     ],
+     "brand": "standard"
+    },
+    "webinar": {
+     "layout": [
+      "section",
+      "content"
+     ],
+     "brand": "standard"
+    }
+   }
+  },
+  "agents": [
+   "poz:tasarim:19.07/sunum-tasarimi-ve-yonetici-iletisimi/sunum-tasarimcisi",
+   "poz:satis:08.06/satis-icerigi-ve-araclari/satis-sunumlari-uzmani"
+  ],
+  "sd": {
+   "s": "Farklı sunum türleri farklı görünebilir: müşteriye giden satış sunumu daha görsel ve markalı, yönetime giden rapor sunumu daha sade olabilir. Bu tabloda yalnız farklı olması gereken türleri doldurursunuz; ötekiler ortak ayarla hazırlanır.",
+   "u": "Boş bırakın; bütün sunumlar ortak ayarla hazırlanır. Fark istiyorsanız yalnız o türün satırını doldurun ya da “Öneriyi uygula” ile önerilen farkı ekleyin.",
+   "w": "u"
+  }
+ },
+ "pairs": [
+  [
+   "mk_deck_by_type",
+   "mk_deck_layout",
+   "Sunumun slayt düzenleri (ortak ayar varsayılandır; Türe Göre Fark'ta seçilen türde o türün ayarı geçerlidir)"
+  ],
+  [
+   "mk_deck_by_type",
+   "mk_deck_brand",
+   "Sunumda marka kullanımı (ortak ayar varsayılandır; Türe Göre Fark'ta seçilen türde o türün ayarı geçerlidir)"
+  ]
+ ]
+}

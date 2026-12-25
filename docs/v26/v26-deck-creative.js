@@ -24,6 +24,7 @@ const KT={
  kt_graphic:["Grafik ve tablo slaytları Sunum Şablonu Düzeni'nde seçilir; infografik ve veri görselleştirme kuralları bu slaytlarda da uygulanır.",["mk_deck_layout","mk_deck_brand"]],
  mk_production:[TS,["mk_deck_outputs","mk_deck_ratio","mk_deck_social"]],
  kt_gov:["Sunum şablonu da bu bölümdeki şablon aracı ve kilitli alan kurallarıyla yönetilir; şablondaki slayt düzenleri ve markanın slaytta kullanımı Sunum bölümünde seçilir.",["mk_deck_layout","mk_deck_brand"]]};
+/*sunum-tur-fark+*/Object.values(KT).forEach(k=>{if(k[1].some(id=>id==="mk_deck_layout"||id==="mk_deck_brand")){k[1].push("mk_deck_by_type");k[0]+=" Belirli sunum türlerinde farklı slayt düzeni ya da marka kullanımı Türe Göre Fark'ta seçilir; seçilmeyen tür ortak ayarı kullanır."}});/*sunum-tur-fark-*/
 const card=(p,body)=>body?`<section class="gCard ocRef seoRel deckRel deckCr"><h3>İlgili kararlar</h3><p>${p} Burada yalnız gösterilir; değiştirmek için “Karara git” bağlantısını kullanın.</p>${body}</section>`:"";
 window.deckCreativeCard=s=>{if(!s||!SI.mk_deck)return"";
  if(s.id==="mk_deck")return card("Sunum şablonunu ve slaytların görünümünü ilgilendiren, başka bölümlerde verilen kararlar.",DECK.map(([h,w,ids])=>grp(h?area(ids[0])+" › "+h:area(ids[0])+" › "+((SI.rp_identity||{}).name||""),w,ids)).join(""));

@@ -51,6 +51,25 @@ Kullanıcı isteği: "şimdi tüm bu süreci sistematik bir şekilde (doğru sı
 - Yeni alanlar boşken mevcut kararların kural / prompt / JSON çıktısı birebir aynıdır.
 - Rapor belgelerinin KURUMSAL KİMLİK bloğundaki "Sunum standardı" listesi (`rapor-haritasi.min.json` › `kimlik`) yeni iki kararı içermez. Eklemek ayrı bir karar konusu; liste `harita_uret.py` ile üretiliyor.
 - Sıra: `ornek_genel_ekle.py`'den sonra, `ust_tarih_ekle.py`'den önce; geri alırken `ust_tarih`'ten sonra, `ornek_genel`'den önce.
+- **Türe Göre Fark (2026-12-25, kullanıcı kararı seçenek C — bilinçli kural eklemesi):**
+  - Betik `docs/v26/sunum_tur_fark_ekle.py`: kaynak `docs/v26/sunum-tur-fark.json`, blok `v26-deck-type.js`, kayıt `DATA.deckTypeKit`, `--undo`, `--no-src`.
+  - Karar: `mk_deck_by_type`, genel `matrix` tipi; `mk_deck_brand`'den sonra, `mk_deck_outputs`'tan önce.
+  - Satırlar Sunum Türleri'nde seçilenlerden gelir (`rowsFrom: mk_deck_types`).
+  - Sütunlar: `layout` (çoklu seçim, `mk_deck_layout` seçenekleri) ve `brand` (seçim, `mk_deck_brand` seçenekleri kısa etiketle). Sütundaki `empty: "Ortak ayarı kullan"` boş seçeneğin adıdır.
+  - showIf: `mk_deck_on` = true ve `mk_deck_types` dolu. Gizlenince ya da tür seçimden çıkınca değer silinmez, satır gizlenir.
+  - Kayıt `{tür: {layout: [...], brand: "..."}}`. Kural cümlesi: ortak ayardan farklı seçilen türde o türün ayarı geçerlidir, seçilmeyen tür ortak ayarı kullanır.
+  - `v26-deck-type.js` `one(f)`'i sarmalar ve iki iş yapar:
+    - Matris seçim sütununda `empty` adını yazar (genel; her matrix için geçerli).
+    - `typeRec` önerisini gösterir; yalnız "Öneriyi uygula" (`deckTypeRec()`) ile uygulanır. Boş düzen hücresine ortak düzen + önerilen düzenler gelir, dolu hücreye yalnız eksikler eklenir; marka yalnız boşsa doldurulur.
+    - Öneri yalnız ortak ayardan farklıysa görünür. Uygulanınca aynı yükseklikte "Öneri uygulandı" onayı kalır (sayfa kısalıp kaymasın).
+  - İşaretli parçalar:
+    - `v26-overlap.js` `/*sunum-tur-fark±*/` (`/*sunum-kreatif-*/`'dan sonra): Türe Göre Fark ↔ Sunum Şablonu Düzeni / Sunumda Marka Kullanımı.
+    - `v26-deck-creative.js` `/*sunum-tur-fark±*/`: Kreatif'in `brand`, `kt_typecolor`, `kt_graphic`, `kt_gov` kartlarına yeni karar ve bir cümle (yalnız görünüm).
+  - Yeni karar boşken kurallar, pazarlama promptu (RAPOR VE SUNUM), master / proje / tam prompt, JSON, proje dosyası ve `RP.all()` aynıdır. Kaçınılmaz farklar:
+    - Sonraki Sunum kararlarının numarası bir kayar (14.1.3.7 → .8).
+    - Rapor'un toplu karar promptunda karar açık madde olarak listelenir.
+  - `RP.all()`'a girmez (Sunum Şablonu Düzeni ve Marka Kullanımı da girmez; Rapor belgelerinin karar listesi kapsam dışı).
+  - Sıra: `freshsignal_ekle.py`'den sonra, `ust_tarih_ekle.py`'den önce. Geri alırken `ust_tarih`'ten sonra, `freshsignal`'dan önce. `sunum_kreatif --undo`'dan önce mutlaka geri alınır.
 
 ## Slayt sayısı açıklama notu (2026-12-23)
 
