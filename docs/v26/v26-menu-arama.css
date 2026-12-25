@@ -1,0 +1,20 @@
+/* Sol menü araması: mikrofon düğmesi ve seçenek içeriği sonuçları (2026-12-25). Kaynak docs/v26/v26-menu-arama.css →
+   docs/v26/menu_arama_ekle.py. Renkler tema değişkenlerinden; koyu temada ayrıca kural gerekmez. */
+.sideSearch{position:relative}
+.sideSearch.hasMic input{padding-right:42px}
+.sideMic{position:absolute;right:19px;top:16px;width:30px;height:30px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted,#5b616b);cursor:pointer}
+.sideMic[hidden]{display:none}
+.sideMic svg{width:16px;height:16px}
+.sideMic:hover{color:var(--text,#17191c)}
+.sideMic:focus-visible{outline:2px solid #2453d6;outline-offset:1px}
+.sideMic.rec,.sideMic.rec:hover{background:#d92d20;color:#fff;animation:micPulse 1.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.sideMic.rec{animation:none}}
+#micTip.own{z-index:1200}
+.optHits{margin:12px 0 4px;border-top:1px solid var(--border,#e4e7ec);padding-top:8px}
+.optHits .ohTitle{padding:2px 8px 6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5b616b)}
+.optHits .ohItem{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text,#17191c);padding:6px 8px;border-radius:8px;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+.optHits .ohItem:hover,.optHits .ohItem:focus-visible{background:var(--surface-2,#f2f4f7)}
+.optHits .ohName{display:block;font-size:12px;font-weight:650;line-height:1.35}
+.optHits .ohPath{display:block;font-size:10.5px;color:var(--muted,#5b616b);line-height:1.35}
+.optHits .ohOpt{display:block;font-size:11px;color:var(--muted,#5b616b);font-style:italic;line-height:1.4}
+.optHits .ohMore{display:block;width:100%;margin-top:4px;padding:7px;border:1px dashed var(--border-2,#d0d5dd);border-radius:8px;background:transparent;color:var(--muted,#5b616b);cursor:pointer;font:inherit;font-size:11.5px}
