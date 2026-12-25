@@ -5,6 +5,7 @@
   <script id="v26-row-tables"> (v26-area-dash'ten hemen önce, kaynak v26-row-tables.js): Tasarım Teslim Standardı ›
   Özel Ölçü Tablosu (mk_sizes_custom) ve Özel Adlandırma Şablonu (mk_file_naming_custom) satır satır seçimli formla
   düzenlenir; değer yine düz metindir, dokunulmayan kayıt bayt bayt aynı kalır. Ayrıntı kaynağın başında.
+  2026-12-25: " | " biçimli 12 karar daha aynı formla (liste kaynağın başında).
 Sıra bağımlılığı yok: bloklar yalnız kendi metinleriyle eklenir / kaldırılır; başka betiğin aradığı metne dokunmaz.
 DATA'ya dokunmaz (alan tipi, seçenek, kural, id aynı). v26-typo-table, v26-textgrow ve v26-tik-sabit ile aralarında sıra yok;
 pratikte uygulamada en sonda, geri almada en önce.

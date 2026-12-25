@@ -1,5 +1,6 @@
 /* Sol menü araması: mikrofon düğmesi ve seçenek içeriği sonuçları (2026-12-25). Kaynak docs/v26/v26-menu-arama.css →
-   docs/v26/menu_arama_ekle.py. Renkler tema değişkenlerinden; koyu temada ayrıca kural gerekmez. */
+   docs/v26/menu_arama_ekle.py. Renkler tema değişkenlerinden; vurgu zemini koyu temada ayrı kural ister (menü satırlarıyla aynı
+   var(--hover)): uygulamada --surface-2 tanımlı değildir, yedek açık renk koyu temaya da sızıyordu. */
 .sideSearch{position:relative}
 .sideSearch.hasMic input{padding-right:42px}
 .sideMic{position:absolute;right:19px;top:16px;width:30px;height:30px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted,#5b616b);cursor:pointer}
@@ -13,7 +14,9 @@
 .optHits{margin:12px 0 4px;border-top:1px solid var(--border,#e4e7ec);padding-top:8px}
 .optHits .ohTitle{padding:2px 8px 6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5b616b)}
 .optHits .ohItem{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text,#17191c);padding:6px 8px;border-radius:8px;cursor:pointer;font:inherit;overflow-wrap:anywhere}
-.optHits .ohItem:hover,.optHits .ohItem:focus-visible{background:var(--surface-2,#f2f4f7)}
+.optHits .ohItem:hover,.optHits .ohItem:focus-visible,.optHits .ohMore:hover,.optHits .ohMore:focus-visible{background:#f2f4f7}
+[data-theme="dark"] .optHits .ohItem:hover,[data-theme="dark"] .optHits .ohItem:focus-visible,
+[data-theme="dark"] .optHits .ohMore:hover,[data-theme="dark"] .optHits .ohMore:focus-visible{background:var(--hover);color:var(--text)}
 .optHits .ohName{display:block;font-size:12px;font-weight:650;line-height:1.35}
 .optHits .ohPath{display:block;font-size:10.5px;color:var(--muted,#5b616b);line-height:1.35}
 .optHits .ohOpt{display:block;font-size:11px;color:var(--muted,#5b616b);font-style:italic;line-height:1.4}
