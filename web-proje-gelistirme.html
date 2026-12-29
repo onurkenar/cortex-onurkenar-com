@@ -6161,6 +6161,16 @@ textarea.control.tgrow{min-height:0;resize:none;overflow:hidden;overflow-wrap:an
 [data-theme="dark"] .etBadge.past{background:#262b33;color:#b7bec9}
 @media (max-width:640px){.etA>code{grid-row:1/6}.etPr{grid-row:5}.etA .etPr select{flex:1 1 150px;width:auto}}
 </style>
+<style id="v26-social-gorsel">
+/* Sosyal Paylaşım Kayıtları görsel / medya alanları (2026-12-29). Önizleme .blPrev stilleri blogla ortaktır.
+   Kaynak docs/v26/v26-social-gorsel.css → docs/v26/sosyal_gorsel_ekle.py */
+.sgDl:empty,.sgFiles:empty{display:none}
+.sgDl{margin-top:4px;font-size:13px}
+.sgList{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.sgList li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0;font-size:13px}
+.sgList a{min-width:0;overflow-wrap:anywhere}
+.sgList .sgCopy{padding:3px 10px;font-size:12px}
+</style>
 <style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
@@ -11945,11 +11955,11 @@ const URL_PUB=/^https?:\/\/[^\s\/?#]+\.[^\s\/?#]+(?:[\/?#]\S*)?$/i,URL_IMG=/^(?:
 function fileFrom(u){let s=String(u||"").trim().split(/[?#]/)[0].replace(/^https?:\/\/[^\/]*/i,"").split("/").pop()||"";try{s=decodeURIComponent(s)}catch(e){}
  let m=s.match(/^(.+)\.(webp|avif|jpe?g|png|gif|svg)$/i);if(!m)return "";let t=norm(m[1]).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return t?t+"."+m[2].toLowerCase():""}
 const IMG_INFO=[["filename","gorselDosya","dosya adı"],["alt","gorselAlt","alternatif metin"],["title","gorselBaslik","başlık"],["caption","gorselAltyazi","altyazı"],["description","gorselAciklama","açıklama metni"]];
-function warn(p,r){let v=String(r[p]||"").trim();
+function warn(p,r,noCover){let v=String(r[p]||"").trim();
  if(p==="yayinAdres")return v&&!URL_PUB.test(v)?"https:// ile başlayan tam adres girin (örn. https://ornek.com/blog/yazi-adi).":"";
  if(p==="gorselUrl")return v&&!URL_IMG.test(v)?"Bağlantı https:// ile ya da / ile başlamalı, boşluk içermemeli.":"";
  if(p==="gorselDosya"){if(!v)return "";if(!FILE_RE.test(v))return "Dosya adı küçük harf, tireli ve uzantılı olmalı (örn. ornek-gorsel.webp).";
-  return String(sv("mk_blog_cover")?lab(FI.mk_blog_cover,state.mk_blog_cover):"").includes("WebP")&&!/\.(webp|avif)$/.test(v)?"Kapak Görseli kararı WebP; bu dosya başka biçimde.":""}
+  return !noCover&&String(sv("mk_blog_cover")?lab(FI.mk_blog_cover,state.mk_blog_cover):"").includes("WebP")&&!/\.(webp|avif)$/.test(v)?"Kapak Görseli kararı WebP; bu dosya başka biçimde.":""}
  if(p==="html")return /data:image\//i.test(r.html||"")?"İçerikte gömülü (base64) görsel var; tarayıcı deposunu hızla doldurur. Görseli dosya olarak yükleyip bağlantısını verin.":(r.html||"").length>100000?"İçerik çok büyük; tarayıcı deposu (yaklaşık 5 MB) dolabilir.":"";
  if(p==="gorselEksik"){let M=sv("mk_visual_meta");if(!Array.isArray(M)||!(r.gorselUrl||r.gorselDosya))return "";let e=IMG_INFO.filter(([k,f])=>M.includes(k)&&!String(r[f]||"").trim()).map(x=>x[2]);return e.length?"Görsel Bilgileri kararına göre eksik: "+e.join(", ")+".":""}
  return ""}
@@ -12093,7 +12103,7 @@ if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_m
  if(nt.length)L.push(`${nt.length} blog yazısının başlığı yok — ${c}.`);if(nd.length)L.push(`${nd.length} blog yazısının tarihi yok ya da YYYY-AA-GG biçiminde değil; plan sayfasında tarihsiz görünür — ${c}.`);if(out.length)L.push(`${out.length} blog yazısının tarihi plan döneminin dışında; dönem süzgecinde hiçbir döneme düşmez — ${c}.`);return L}}
 window.blExport=()=>exportList(mkPlanData());window.blImport=imp;window.blPrompt=impPrompt;
 /* 13.4 Sosyal Paylaşımlar ortak seçenekleri buradan kullanır */
-window.BL={cats,hunis,days,period,prods,meter,store,sorted,types,open:id=>OPEN.add(id)};
+window.BL={cats,hunis,days,period,prods,meter,store,sorted,types,open:id=>OPEN.add(id),img:{URL_IMG,fileFrom,preview,warn,meter:fm}};
 })();
 </script>
 <script id="v26-social-plat">
@@ -12209,7 +12219,7 @@ function badges(r){return `<span class="spBadges">${r.yayinlandi?`<span class="s
 /* kayıt değişince formu yerinde güncelle */
 function onPut(id,p,d,r){if(!d)return;
  if(p==="onay"||p==="yayinlandi"||p==="hukuk"){let b=d.querySelector(":scope>summary .spBadges");if(b)b.outerHTML=badges(r)}
- if(p==="hukuk"||p==="cap"||p==="title"||p==="hook"||p==="cta"){let w=d.querySelector(".spHW");if(w)w.textContent=legalWarn(id,r)}
+ if(p==="hukuk"||p==="cap"||p==="title"||p==="hook"||p==="cta"||/^gorsel(Alt|Baslik|Altyazi|Aciklama)$/.test(p)){let w=d.querySelector(".spHW");if(w)w.textContent=legalWarn(id,r)}
  if(p==="f"){let t=placeText(r),a=d.querySelector(".spPlace");if(a){a.textContent=t;a.hidden=!t}let s=d.querySelector(".spSure");if(s)s.hidden=!DUR_F.includes(r.f)}
  if(p==="sure"){let w=d.querySelector(".spSureW");if(w)w.textContent=sureMsg(r)}
  let c=null;d.querySelectorAll(".spMeter").forEach(m=>{let x=plats().find(z=>z.k===m.dataset.spm);if(!x)return;c=c||formCtx(id);let v=meter(r,x,c);m.textContent=v.text;m.classList.toggle("bad",v.bad)});
@@ -12260,6 +12270,83 @@ if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_m
 window.SPX={sections,formatExtra,badges,onPut,allCap:r=>{let P=plats();return P.length>0&&P.every(p=>has(r,"cap_"+p.k))},texts:r=>Object.keys(r).filter(k=>/^cap_/.test(k)).map(k=>r[k]),legalLabel,imp,promptLines,rule,mark,exp,compose,count};
 })();
 </script>
+<script id="v26-social-gorsel">
+/* Sosyal Paylaşım Kayıtları görsel / medya alanları (2026-12-29, kullanıcı isteği): paylaşım başına öne çıkan görsel
+   (gorselUrl, gorselDosya, gorselAlt, gorselBaslik, gorselAltyazi, gorselAciklama — blogdaki alanlar; denetim, dosya adı önerisi,
+   sayaç ve önizleme window.BL.img ile blogla ORTAK) ve "Dosyalar" listesi (dosyalar: satır başına "bağlantı" ya da "Ad | bağlantı").
+   Form v26-social.js'tedir; bu blok window.SPG kancalarını sağlar. Plan dosyası: paylasimlar[].gorsel {yol, alt, baslik, altyazi,
+   aciklama, dosyalar[{yol, ad}]} (KILAVUZ 18.9). Şablon görsel penceresi kapak olmadan bozuk resim gösterdiği için görsel bağlantısı
+   yoksa dosyalar paylaşımın notuna yazılır. Dosya adının şablonda alanı yok; yalnız proje dosyasında kalır.
+   Kaynak docs/v26/v26-social-gorsel.{js,css} → docs/v26/sosyal_gorsel_ekle.py */
+(function(){
+const FID="ip_posts";
+if(!FI[FID]||!window.BL||!window.BL.img)return;
+const IMG=window.BL.img;
+const KEYS=["gorselUrl","gorselDosya","gorselAlt","gorselBaslik","gorselAltyazi","gorselAciklama"];
+const TXT=["gorselAlt","gorselBaslik","gorselAltyazi","gorselAciklama"];
+const SHORT=[["gorselUrl","yol"],["gorselAlt","alt"],["gorselBaslik","baslik"],["gorselAltyazi","altyazi"],["gorselAciklama","aciklama"]];
+const VIDEO=["R","S","V","L"];
+const q=k=>`data-r='${E(JSON.stringify(k))}'`;
+const val=(r,p)=>String((r||{})[p]||"");
+const trim=(r,p)=>val(r,p).trim();
+const cut=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1)+"…":t};
+const okUrl=v=>IMG.URL_IMG.test(v)||/^http:\/\/[^\s\/?#]+\.[^\s\/?#]+(?:[\/?#]\S*)?$/i.test(v);
+function nameOf(u){let s=String(u).split(/[?#]/)[0].replace(/^https?:\/\/[^\/]*/i,"").replace(/\/+$/,"").split("/").pop()||"";try{s=decodeURIComponent(s)}catch(e){}return s}
+/* satır: "bağlantı" ya da "Ad | bağlantı" */
+function files(r){return val(r,"dosyalar").split(/\r?\n/).map((s,i)=>({n:i+1,s:s.trim()})).filter(x=>x.s).map(x=>{let k=x.s.lastIndexOf("|"),url=(k<0?x.s:x.s.slice(k+1)).trim(),ad=k<0?"":x.s.slice(0,k).trim();
+ return {n:x.n,url,ad:ad||nameOf(url)||url,ok:okUrl(url)}})}
+const has=r=>KEYS.concat("dosyalar").some(k=>trim(r,k));
+function fileRows(id,r){let L=files(r);if(!L.length)return "";
+ return `<ul class="sgList">${L.map(f=>`<li>${f.ok?`<a class="linkBtn" href="${E(f.url)}" target="_blank" rel="noopener noreferrer">${E(f.ad)}</a> <button type="button" class="prAdd sgCopy" data-sgcopy="${E(f.url)}">Bağlantıyı kopyala</button>`:`<span class="prMeter bad">${f.n}. satır: bağlantı http(s):// ya da / ile başlamalı, boşluk içermemeli.</span>`}</li>`).join("")}</ul>`}
+function dl(r){let u=trim(r,"gorselUrl");return /^https:/i.test(u)&&IMG.URL_IMG.test(u)?`<a class="linkBtn" href="${E(u)}" download target="_blank" rel="noopener noreferrer">Görseli indir</a>`:""}
+const vHint=r=>VIDEO.includes(r.f)?"Video dosyasının bağlantısını buraya girin.":"Video, belge ya da ek dosyaların bağlantısı; her satıra bir tane.";
+function inp(id,r,p,label,ph,extra){return `<label class="prF"><span>${E(label)}</span><input class="control" type="text" data-s="${p}" ${q(id)} aria-label="${E(label)}" value="${E(val(r,p))}" placeholder="${E(ph||"")}" autocomplete="off"></label>${extra||""}`}
+const wn=(p,r)=>`<small class="prMeter bad" data-sgw="${p}" aria-live="polite">${E(IMG.warn(p,r,true))}</small>`;
+function section(id,r){return inp(id,r,"gorselUrl","Görsel bağlantısı","https://ornek.com/gorseller/ornek-gorsel.webp",wn("gorselUrl",r))+
+ `<div class="blPrev">${IMG.preview(r)}</div><div class="sgDl">${dl(r)}</div>`+
+ inp(id,r,"gorselDosya","Dosya adı","ornek-gorsel.webp",wn("gorselDosya",r))+
+ inp(id,r,"gorselAlt","Alternatif metin","Görselde ne olduğunu anlatan kısa cümle",IMG.meter("gorselAlt",val(r,"gorselAlt")))+
+ `<div class="blGrid">${inp(id,r,"gorselBaslik","Görsel başlığı (title)")}${inp(id,r,"gorselAltyazi","Görsel altyazısı")}</div>`+
+ `<label class="prF"><span>Açıklama metni</span><textarea class="control" rows="3" data-s="gorselAciklama" ${q(id)} aria-label="Açıklama metni">\n${E(val(r,"gorselAciklama"))}</textarea></label>${wn("gorselEksik",r)}`+
+ `<label class="prF"><span>Dosyalar (her satıra bir bağlantı; isterseniz “Ad | bağlantı”)</span><textarea class="control" rows="3" data-s="dosyalar" ${q(id)} aria-label="Dosyalar" placeholder="https://ornek.com/videolar/ornek-video.mp4&#10;Sunum dosyası | /belgeler/ornek-sunum.pdf" spellcheck="false">\n${E(val(r,"dosyalar"))}</textarea></label><p class="prHint sgVH">${E(vHint(r))}</p><div class="sgFiles">${fileRows(id,r)}</div>`}
+function onPut(id,p,d,r){if(!d)return;
+ if(p==="gorselUrl"){let w=d.querySelector(".sgDl");if(w)w.innerHTML=dl(r)}
+ if(p==="dosyalar"){let w=d.querySelector(".sgFiles");if(w)w.innerHTML=fileRows(id,r)}
+ if(p==="f"){let w=d.querySelector(".sgVH");if(w)w.textContent=vHint(r)}
+ if(p==="gorselAlt"){let m=d.querySelector('[data-s="gorselAlt"]'),x=m&&m.closest(".prF").nextElementSibling;if(x&&x.matches(".prMeter")){let t=document.createElement("div");t.innerHTML=IMG.meter("gorselAlt",val(r,"gorselAlt"));x.replaceWith(t.firstChild)}}
+ d.querySelectorAll("[data-sgw]").forEach(w=>w.textContent=IMG.warn(w.dataset.sgw,r,true))}
+/* önizleme ve dosya adı önerisi bağlantı yazımı bitince (change) */
+document.addEventListener("change",e=>{let t=e.target;if(!t.matches||!t.matches('.spBox input[data-s="gorselUrl"]'))return;let box=t.closest(".prRec");if(!box)return;
+ let id=JSON.parse(t.dataset.r),r=(window.SP?SP.store():{})[id]||{},x=box.querySelector('[data-s="gorselDosya"]');
+ if(x&&!r.gorselDosya&&IMG.URL_IMG.test(t.value.trim())){let n=IMG.fileFrom(t.value);if(n){x.value=n;x.dispatchEvent(new Event("input",{bubbles:true}))}}
+ let pv=box.querySelector(".blPrev");if(pv)pv.innerHTML=IMG.preview((window.SP?SP.store():{})[id]||{})},true);
+document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".spBox [data-sgcopy]");if(!b)return;let u=b.dataset.sgcopy,done=()=>{b.textContent="Kopyalandı"},fail=()=>{window.prompt("Bağlantıyı kopyalayın:",u)};
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(done,fail)},true);
+/* içe aktarma: düz anahtarlar, plan biçimi gorsel{} ve dosyalar dizisi */
+function imp(x,r){KEYS.forEach(k=>{if(typeof x[k]==="string"&&x[k].trim())r[k]=x[k].trim()});
+ let g=x.gorsel&&typeof x.gorsel==="object"&&!Array.isArray(x.gorsel)?x.gorsel:null;
+ if(g)SHORT.concat([["gorselDosya","dosya"],["gorselUrl","url"]]).forEach(([k,a])=>{if(!r[k]&&typeof g[a]==="string"&&g[a].trim())r[k]=g[a].trim()});
+ let F=x.dosyalar||(g&&g.dosyalar);if(typeof F==="string")F=[F];
+ if(Array.isArray(F)){let L=F.map(f=>{if(typeof f==="string")return f.trim();if(f&&typeof f.yol==="string"){let u=f.yol.trim(),ad=String(f.ad||"").replace(/[|\r\n]/g," ").trim();return ad&&ad!==nameOf(u)?ad+" | "+u:u}return ""}).filter(Boolean);if(L.length)r.dosyalar=L.join("\n")}}
+function promptLines(){return `\n- gorselDosya (küçük harf, tireli, uzantılı), gorselAlt (125 karakterin altında), gorselBaslik, gorselAltyazi, gorselAciklama (isteğe bağlı); gorselUrl ve dosyalar yazma (gerçek adres bilinmeden uydurulmaz)`}
+/* kural: kayıt başına dosya adı + alternatif metin; ayrıntı yazılmaz */
+function rule(S){let ids=window.SP?SP.sorted():Object.keys(S),pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase(),L=[];
+ ids.forEach((id,i)=>{let r=S[id];if(!r||!has(r))return;let a=[],F=files(r).filter(f=>f.ok).length;
+  if(trim(r,"gorselDosya")||trim(r,"gorselUrl"))a.push(cut(trim(r,"gorselDosya")||"görsel bağlantısı girildi",80));if(trim(r,"gorselAlt"))a.push(`alt “${cut(r.gorselAlt,125)}”`);if(F)a.push(F+" dosya");
+  if(a.length)L.push(`${pre}-SM-${String(i+1).padStart(3,"0")}: ${a.join(", ")}`)});
+ return L.length?` Görsel / medya: ${L.slice(0,8).join("; ")}${L.length>8?` ve ${L.length-8} paylaşım daha`:""}.`:""}
+/* plan dosyası */
+function put(o,r,B){let site=String((B.marka||{}).site||"").replace(/\/$/,""),abs=u=>u[0]==="/"&&site&&!site.includes("{{")?site+u:u,
+  url=trim(r,"gorselUrl"),F=files(r).filter(f=>f.ok).map(f=>({yol:abs(f.url),ad:f.ad}));
+ if(url&&IMG.URL_IMG.test(url)){let g={yol:abs(url)};SHORT.slice(1).forEach(([k,a])=>{let v=trim(r,k);if(v)g[a]=v});if(F.length)g.dosyalar=F;o.gorsel=g;return}
+ let n=[o.note];if(F.length)n.push("Dosyalar: "+F.map(f=>f.ad+" — "+f.yol).join("; "));let T=SHORT.slice(1).map(([k,a])=>trim(r,k)?({alt:"alt metin",baslik:"başlık",altyazi:"altyazı",aciklama:"açıklama"}[a])+": "+trim(r,k):"").filter(Boolean);if(T.length)n.push("Görsel — "+T.join("; "));
+ n=n.filter(Boolean).join("\n");if(n)o.note=n}
+const bad=r=>{let u=trim(r,"gorselUrl");return (u&&!IMG.URL_IMG.test(u))||files(r).some(f=>!f.ok)};
+if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments);try{if(!window.SP||!shown(FI[FID]))return L;let S=SP.store(),n=Object.keys(S).filter(i=>bad(S[i])).length;
+  if(n)L.push(`${n} paylaşımda görsel ya da dosya bağlantısı hatalı biçimde; hatalı bağlantı plan dosyasına aktarılmaz — <button type="button" class="linkBtn" onclick="goToField('ip_social','${FID}')">İçerik Planlama › Sosyal Paylaşımlar</button>.`)}catch(e){console.error("Paylaşım görsel denetimi",e)}return L}}
+window.SPG={section,onPut,imp,promptLines,rule,put,texts:r=>TXT.map(k=>val(r,k)).filter(Boolean),files};
+})();
+</script>
 <script id="v26-social">
 /* 13.4 Sosyal Paylaşımlar — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: kayıt derinliği plan + içerik planı (sahne /
    slayt planı, gönderi metni, etiketler); paylaşımlar blog kaydından taslak olarak türetilebilir (İçerik Türetme Modeli her blogdan
@@ -12301,7 +12388,7 @@ function form(id,r){let g=p=>r[p]||"",h=BL.hunis(),Bl=blogs(),Pr=BL.prods(),Dy=B
   inp(id,"cap",window.SPX?"Ortak metin":"Gönderi metni","lines",g("cap"),null,cap)+inp(id,"tags",window.SPX?"Ortak etiketler (#Etiket #Etiket)":"Etiketler (#Etiket #Etiket)","text",g("tags"))+inp(id,"note","Üretim notu","area",g("note"));
  let ex=(Pr.length?sel(id,"urun","İlgili ürün / hizmet",Pr,g("urun"),"İlişki yok"):"")+(Dy.length?sel(id,"ozelGun","Özel gün",Dy,g("ozelGun"),"Bağlı değil"):"")+(Rf.length?sel(id,"ref","Referans firma (müşteri hikâyesi)",Rf,g("ref"),"Yok"):"")+
   (sv("mk_lead_magnet")===true?`<label class="blChk"><input type="checkbox" data-s="dl" ${q(id)}${g("dl")?" checked":""}> 📥 İndirilebilir içeriğe yönlendirir</label>`:"");
- return [["Plan",plan],["İçerik planı",ip],...(window.SPX?SPX.sections(id,r):[]),["Bağlantılar",ex||`<p class="prHint">Ek bağlantı yok (ürün kaydı, özel gün takvimi ya da referans tanımlı değil).</p>`]].map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct"><button type="button" class="prAdd blDelRec" data-del ${q(id)}>Paylaşımı sil</button></div>`}
+ return [["Plan",plan],["İçerik planı",ip],...(window.SPG?[["Görsel / medya",SPG.section(id,r)]]:[]),...(window.SPX?SPX.sections(id,r):[]),["Bağlantılar",ex||`<p class="prHint">Ek bağlantı yok (ürün kaydı, özel gün takvimi ya da referans tanımlı değil).</p>`]].map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct"><button type="button" class="prAdd blDelRec" data-del ${q(id)}>Paylaşımı sil</button></div>`}
 function sorted(){let S=store();return Object.keys(S).sort((a,b)=>{let x=(S[a].tarih||"9999")+(S[a].saat||""),y=(S[b].tarih||"9999")+(S[b].saat||"");return x<y?-1:x>y?1:a<b?-1:1})}
 function fillPct(r){let P=["tarih","f","kategori","title","hook","plan","cap"];if(BL.hunis())P.push("huni");return Math.round(P.filter(p=>String(r[p]||"").trim()||(p==="cap"&&window.SPX&&SPX.allCap(r))).length/P.length*100)}
 function storyNote(){let fs=sv("mk_formats");if(!Array.isArray(fs)||!fs.includes("S"))return "Story formatı seçilmedi; plan sayfasında story türetilmez.";return storySel()?"Story'ler ayrı kayıt olarak (format Story) girilir.":"Story'ler plan sayfasında her paylaşımdan kendiliğinden türetilir (Pazarlama › Story Kullanımı).";}
@@ -12314,7 +12401,7 @@ function nextId(){let S=store(),n=Object.keys(S).map(k=>+((k.match(/^P-(\d+)$/)|
 function commit(redraw){let S=store();if(Object.keys(S).length)state[FID]=S;else delete state[FID];faAuto(FID);save();renderRules();renderProgress();if(redraw)refreshField(FID)}
 function put(id,p,v){let S=store();S[id]=S[id]||{};if(v===""||v===false)delete S[id][p];else S[id][p]=v;state[FID]=S;commit(false);
  let d=document.querySelector(`.prRec[data-pid="${CSS.escape(id)}"]`);if(!d)return;let k=S[id],pc=d.querySelector(".prPct");if(pc){let x=fillPct(k);pc.textContent="%"+x;pc.classList.toggle("ok",x===100)}
- if(p==="title"){let n=d.querySelector(".prName");if(n)n.textContent=v||"Başlıksız paylaşım"}if(p==="tarih"||p==="saat"){let w=d.querySelector(".spDW");if(w)w.textContent=dateWarn(k).join(" ")}if(p==="f"){let h=d.querySelector(".spFH");if(h)h.textContent=fmtHint(v)}if(window.SPX)SPX.onPut(id,p,d,k)}
+ if(p==="title"){let n=d.querySelector(".prName");if(n)n.textContent=v||"Başlıksız paylaşım"}if(p==="tarih"||p==="saat"){let w=d.querySelector(".spDW");if(w)w.textContent=dateWarn(k).join(" ")}if(p==="f"){let h=d.querySelector(".spFH");if(h)h.textContent=fmtHint(v)}if(window.SPX)SPX.onPut(id,p,d,k);if(window.SPG)SPG.onPut(id,p,d,k)}
 document.addEventListener("toggle",e=>{let d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.dataset.pid)return;let id=d.dataset.pid;if(d.open){OPEN.add(id);let b=d.querySelector(".prBody");if(b&&!b.children.length)b.innerHTML=form(id,store()[id]||{})}else OPEN.delete(id)},true);
 document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".spBox")||!t.dataset.s)return;if(!requireProject()){refreshField(FID);return}let id=JSON.parse(t.dataset.r);put(id,t.dataset.s,t.type==="checkbox"?(t.checked?"1":""):t.value);
  if(t.dataset.s==="cta"){let m=t.parentElement.querySelector(".prMeter");if(m){let w=document.createElement("div");w.innerHTML=BL.meter(t.value,{w:[2,6]});m.replaceWith(w.firstChild)}}},true);
@@ -12333,7 +12420,7 @@ function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: 
  let S=store(),add=0,upd=0,skip=0,pm={},pi=typeof window.prIdMap==="function"?window.prIdMap():{};Object.entries(pi).forEach(([k,v])=>pm[v]=k);
  L.forEach(x0=>{if(!x0||typeof x0!=="object"){skip++;return}let x={};Object.entries(x0).forEach(([k,v])=>x[MAP[k]||k]=v);let id=String(x.id||"").trim();if(!/^[A-Za-z0-9_-]{1,40}$/.test(id))id="";
   if(!x.title&&!(id&&S[id])){skip++;return}let r={};AL.forEach(k=>{if(x[k]!=null&&String(x[k]).trim())r[k]=String(x[k]).trim()});["plan","cap"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});
-  if(Array.isArray(x.tags))r.tags=x.tags.join(" ");if(r.urun)r.urun=pm[r.urun]||r.urun;if(x.dl===true||x.dl==="1")r.dl="1";if(window.SPX)SPX.imp(x,r);
+  if(Array.isArray(x.tags))r.tags=x.tags.join(" ");if(r.urun)r.urun=pm[r.urun]||r.urun;if(x.dl===true||x.dl==="1")r.dl="1";if(window.SPX)SPX.imp(x,r);if(window.SPG)SPG.imp(x,r);
   if(r.tarih&&!DRE.test(r.tarih)){skip++;return}if(id&&S[id]){Object.assign(S[id],r);upd++}else{let n=id&&!S[id]?id:nextId();S[n]=r;state[FID]=S;add++}});
  commit(true);return `${add} paylaşım eklendi, ${upd} paylaşım güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}
 function impPrompt(){let P=BL.period(),c=BL.cats().map(x=>x[0]+" ("+x[1]+")").join(", "),h=(BL.hunis()||[]).map(x=>x[1]).join(", "),b=blogs().map(x=>x[1]).slice(0,40).join("\n  ");
@@ -12344,7 +12431,7 @@ function impPrompt(){let P=BL.period(),c=BL.cats().map(x=>x[0]+" ("+x[1]+")").jo
 - cat: kategori anahtarı: ${c||"—"}${h?`\n- h: huni (${h})`:""}
 - title: konu, hook: ilk 3 saniye / ilk satır, plan: dizi (Reels'te sahneler, Carousel'de slaytlar, tek görselde görsel maddeleri)
 - cap: gönderi metni; bağlantının geleceği yere {link} yaz${sv("mk_caption")==="structured"?" (kanca + ana mesaj + CTA + etiketler yapısında)":""}
-- cta, link (hedef sayfa), tags ("#Etiket #Etiket")${window.SPX?SPX.promptLines():""}${b?`\n- konu: bağlı blog yazısının kimliği (varsa):\n  ${b}`:""}
+- cta, link (hedef sayfa), tags ("#Etiket #Etiket")${window.SPX?SPX.promptLines():""}${window.SPG?SPG.promptLines():""}${b?`\n- konu: bağlı blog yazısının kimliği (varsa):\n  ${b}`:""}
 Rakam, fiyat ve müşteri adı uydurma; müşteri adı yalnız yazılı onaylı referanslar için kullanılır.`}
 document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".spBox button");if(!b)return;
  if(b.hasAttribute("data-add")){if(!requireProject())return;let id=nextId(),S=store(),P=BL.period();S[id]={title:""};if(P)S[id].tarih=P[0];let f=fmts()[0];if(f)S[id].f=f[0];state[FID]=S;OPEN.add(id);commit(true);let x=document.querySelector(`.prRec[data-pid="${CSS.escape(id)}"] [data-s="title"]`);if(x)x.focus()}
@@ -12357,12 +12444,12 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
 function dist(){let S=store(),c={};Object.values(S).forEach(r=>{let k=FMT_AD[r.f]||r.f||"format yok";c[k]=(c[k]||0)+1});return Object.entries(c).map(([k,n])=>k+" "+n).join(", ")}
 function recSum(){let n=Object.keys(store()).length;return n?n+" paylaşım":""}
 function recRule(){let S=store(),ids=sorted(),d=ids.map(i=>S[i].tarih).filter(Boolean);
- return `Sosyal paylaşım kayıtları: ${ids.length} paylaşım${d.length?` (${d[0]} – ${d[d.length-1]})`:""}; format dağılımı: ${dist()}. Her kaydın tarihi, formatı, kategorisi, hunisi, kancası, sahne / slayt planı ve gönderi metni plan dosyasının Konular › Sosyal paylaşımlar bölümüne aktarılır; mecra metinleri bu gönderi metninden mecranın karakter sınırına ve bağlantı davranışına göre uyarlanır. ${storyNote()}${window.SPX?SPX.rule(S):""}`}
+ return `Sosyal paylaşım kayıtları: ${ids.length} paylaşım${d.length?` (${d[0]} – ${d[d.length-1]})`:""}; format dağılımı: ${dist()}. Her kaydın tarihi, formatı, kategorisi, hunisi, kancası, sahne / slayt planı ve gönderi metni plan dosyasının Konular › Sosyal paylaşımlar bölümüne aktarılır; mecra metinleri bu gönderi metninden mecranın karakter sınırına ve bağlantı davranışına göre uyarlanır. ${storyNote()}${window.SPX?SPX.rule(S):""}${window.SPG?SPG.rule(S):""}`}
 window.REC[FID]={isset:()=>Object.keys(store()).some(k=>filled(store()[k])),rule:recRule,sum:recSum,box};
 /* plan dosyasına aktarım */
 function exportList(B){let S=store(),pm=typeof window.prIdMap==="function"?window.prIdMap():{},K=Object.keys(B.kategoriler||{}),og=B.ozelGunler?new Set((B.ozelGunler.liste||[]).map(x=>x.id)):null,bl=new Set((B.bloglar||[]).map(x=>x.id)),FS=Object.keys(B.formatlar||{});
  return sorted().filter(id=>{let f=S[id].f;return f&&(f==="S"?storySel():FS.includes(f))}).map(id=>{let r=S[id],o={f:r.f};if(r.tarih)o.d=r.tarih;if(r.saat)o.t=r.saat;if(r.kategori&&K.includes(r.kategori))o.cat=r.kategori;if(r.huni&&BL.hunis())o.h=r.huni;if(r.dl)o.dl=true;
-  ["title","hook","cap","cta","link","tags","note","ref"].forEach(k=>{if(r[k])o[k]=r[k]});if(r.plan)o.plan=lines(r.plan);if(r.konu&&bl.has(r.konu))o.konu=r.konu;if(r.urun&&B.urunler&&pm[r.urun])o.urun=pm[r.urun];if(r.ozelGun&&og&&og.has(r.ozelGun))o.ozelGun=r.ozelGun;if(window.SPX)SPX.mark(o,id);return o})}
+  ["title","hook","cap","cta","link","tags","note","ref"].forEach(k=>{if(r[k])o[k]=r[k]});if(r.plan)o.plan=lines(r.plan);if(r.konu&&bl.has(r.konu))o.konu=r.konu;if(r.urun&&B.urunler&&pm[r.urun])o.urun=pm[r.urun];if(r.ozelGun&&og&&og.has(r.ozelGun))o.ozelGun=r.ozelGun;if(window.SPG)SPG.put(o,r,B);if(window.SPX)SPX.mark(o,id);return o})}
 if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{let L=exportList(B);if(window.SPX)L=SPX.exp(L,B);if(L.length)B.paylasimlar=L;let fs=Array.isArray(state.mk_formats)?state.mk_formats:[];if(!fs.includes("S")||storySel())B.storyTuret=false}catch(e){console.error("Paylaşım kayıtları aktarımı",e)}return B}}
 if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments),S=store(),ids=Object.keys(S),c=`<button type="button" class="linkBtn" onclick="goToField('ip_social','${FID}')">İçerik Planlama › Sosyal Paylaşımlar</button>`,F0=fmts().map(x=>x[0]);if(storySel())F0.push("S");
  let nf=ids.filter(i=>!S[i].f||!F0.includes(S[i].f)),nd=ids.filter(i=>!S[i].tarih||!DRE.test(S[i].tarih)),P=BL.period(),out=P?ids.filter(i=>S[i].tarih&&DRE.test(S[i].tarih)&&(S[i].tarih<P[0]||S[i].tarih>P[1])):[];
@@ -13687,7 +13774,7 @@ function scanC(t){let r=riv().join("|");if(r!==SCR||SC.size>1000){SC.clear();SCR
 const SCOPE={ads:["ads","meta"],product:["urun"],event_forms:["etkinlik"],commercial_msg:["mailing"]},TRIG={comparative:"rakip",personal_data:"kisisel",regulated:"duzen"};
 function items(){let o=[],pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase(),j=(...a)=>a.filter(Boolean).join("\n");
  if(FI.ip_blogs&&shown(FI.ip_blogs)){let S=BL.store();BL.sorted().forEach(id=>{let r=S[id];o.push({tur:"blog",ref:id,d:r.tarih,ad:r.baslik||id,tx:j(r.baslik,r.metaTitle,r.metaDesc,r.ozet,r.h2,r.cta,r.toc,r.gorselAlt,r.gorselBaslik,r.gorselAltyazi,r.gorselAciklama),hx:htmlText(r.html),hn:String(r.html||"").length})})}
- if(window.SP&&FI.ip_posts&&shown(FI.ip_posts)){let S=SP.store();SP.sorted().forEach((id,n)=>{let r=S[id];o.push({tur:"sosyal",ref:`${pre}-SM-${String(n+1).padStart(3,"0")}`,d:r.tarih,ad:r.title||id,tx:j(r.title,r.hook,r.cap,r.cta,...(window.SPX?SPX.texts(r):[])),ref2:r.ref,hk:String(r.hukuk||""),hkn:String(r.hukukNot||"")})})}
+ if(window.SP&&FI.ip_posts&&shown(FI.ip_posts)){let S=SP.store();SP.sorted().forEach((id,n)=>{let r=S[id];o.push({tur:"sosyal",ref:`${pre}-SM-${String(n+1).padStart(3,"0")}`,d:r.tarih,ad:r.title||id,tx:j(r.title,r.hook,r.cap,r.cta,...(window.SPX?SPX.texts(r):[]),...(window.SPG?SPG.texts(r):[])),ref2:r.ref,hk:String(r.hukuk||""),hkn:String(r.hukukNot||"")})})}
  if(window.ML&&FI.ip_mails&&shown(FI.ip_mails)){let S=ML.store();ML.sorted().forEach(id=>{let r=S[id];o.push({tur:"mailing",ref:id,d:r.tarih,ad:r.subject||id,tx:j(r.subject,r.preheader,r.giris,r.bolumler,r.ctaM)})})}
  if(FI.ip_products&&shown(FI.ip_products)&&typeof window.prItems==="function"){let P=state.ip_products||{},M=typeof window.prIdMap==="function"?window.prIdMap():{};window.prItems().forEach(it=>{let r=P[it.k];if(!r)return;o.push({tur:"urun",ref:M[it.k]||it.k,d:"",ad:it.ad,tx:j(it.ad,r.slogan,r.ozet,r.deger,r.faydalar,r.kanit,r.fiyat,r.sss,r["x.rakamlar"],r["x.vakalar"])})})}
  if(window.ET&&FI.ip_events_rec&&shown(FI.ip_events_rec)){let S=ET.store();ET.sorted().forEach(id=>{let r=S[id];o.push({tur:"etkinlik",ref:id,d:r.d,ad:r.ad||id,tx:j(r.ad,r.ozet,r.ucret,r.sunulanlar,r.notlar)})});if(window.ETX)o.push(...ETX.legalItems())}

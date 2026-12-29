@@ -43,11 +43,11 @@ const URL_PUB=/^https?:\/\/[^\s\/?#]+\.[^\s\/?#]+(?:[\/?#]\S*)?$/i,URL_IMG=/^(?:
 function fileFrom(u){let s=String(u||"").trim().split(/[?#]/)[0].replace(/^https?:\/\/[^\/]*/i,"").split("/").pop()||"";try{s=decodeURIComponent(s)}catch(e){}
  let m=s.match(/^(.+)\.(webp|avif|jpe?g|png|gif|svg)$/i);if(!m)return "";let t=norm(m[1]).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return t?t+"."+m[2].toLowerCase():""}
 const IMG_INFO=[["filename","gorselDosya","dosya adı"],["alt","gorselAlt","alternatif metin"],["title","gorselBaslik","başlık"],["caption","gorselAltyazi","altyazı"],["description","gorselAciklama","açıklama metni"]];
-function warn(p,r){let v=String(r[p]||"").trim();
+function warn(p,r,noCover){let v=String(r[p]||"").trim();
  if(p==="yayinAdres")return v&&!URL_PUB.test(v)?"https:// ile başlayan tam adres girin (örn. https://ornek.com/blog/yazi-adi).":"";
  if(p==="gorselUrl")return v&&!URL_IMG.test(v)?"Bağlantı https:// ile ya da / ile başlamalı, boşluk içermemeli.":"";
  if(p==="gorselDosya"){if(!v)return "";if(!FILE_RE.test(v))return "Dosya adı küçük harf, tireli ve uzantılı olmalı (örn. ornek-gorsel.webp).";
-  return String(sv("mk_blog_cover")?lab(FI.mk_blog_cover,state.mk_blog_cover):"").includes("WebP")&&!/\.(webp|avif)$/.test(v)?"Kapak Görseli kararı WebP; bu dosya başka biçimde.":""}
+  return !noCover&&String(sv("mk_blog_cover")?lab(FI.mk_blog_cover,state.mk_blog_cover):"").includes("WebP")&&!/\.(webp|avif)$/.test(v)?"Kapak Görseli kararı WebP; bu dosya başka biçimde.":""}
  if(p==="html")return /data:image\//i.test(r.html||"")?"İçerikte gömülü (base64) görsel var; tarayıcı deposunu hızla doldurur. Görseli dosya olarak yükleyip bağlantısını verin.":(r.html||"").length>100000?"İçerik çok büyük; tarayıcı deposu (yaklaşık 5 MB) dolabilir.":"";
  if(p==="gorselEksik"){let M=sv("mk_visual_meta");if(!Array.isArray(M)||!(r.gorselUrl||r.gorselDosya))return "";let e=IMG_INFO.filter(([k,f])=>M.includes(k)&&!String(r[f]||"").trim()).map(x=>x[2]);return e.length?"Görsel Bilgileri kararına göre eksik: "+e.join(", ")+".":""}
  return ""}
@@ -191,5 +191,5 @@ if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_m
  if(nt.length)L.push(`${nt.length} blog yazısının başlığı yok — ${c}.`);if(nd.length)L.push(`${nd.length} blog yazısının tarihi yok ya da YYYY-AA-GG biçiminde değil; plan sayfasında tarihsiz görünür — ${c}.`);if(out.length)L.push(`${out.length} blog yazısının tarihi plan döneminin dışında; dönem süzgecinde hiçbir döneme düşmez — ${c}.`);return L}}
 window.blExport=()=>exportList(mkPlanData());window.blImport=imp;window.blPrompt=impPrompt;
 /* 13.4 Sosyal Paylaşımlar ortak seçenekleri buradan kullanır */
-window.BL={cats,hunis,days,period,prods,meter,store,sorted,types,open:id=>OPEN.add(id)};
+window.BL={cats,hunis,days,period,prods,meter,store,sorted,types,open:id=>OPEN.add(id),img:{URL_IMG,fileFrom,preview,warn,meter:fm}};
 })();

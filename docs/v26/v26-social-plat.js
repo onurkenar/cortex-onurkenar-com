@@ -110,7 +110,7 @@ function badges(r){return `<span class="spBadges">${r.yayinlandi?`<span class="s
 /* kayıt değişince formu yerinde güncelle */
 function onPut(id,p,d,r){if(!d)return;
  if(p==="onay"||p==="yayinlandi"||p==="hukuk"){let b=d.querySelector(":scope>summary .spBadges");if(b)b.outerHTML=badges(r)}
- if(p==="hukuk"||p==="cap"||p==="title"||p==="hook"||p==="cta"){let w=d.querySelector(".spHW");if(w)w.textContent=legalWarn(id,r)}
+ if(p==="hukuk"||p==="cap"||p==="title"||p==="hook"||p==="cta"||/^gorsel(Alt|Baslik|Altyazi|Aciklama)$/.test(p)){let w=d.querySelector(".spHW");if(w)w.textContent=legalWarn(id,r)}
  if(p==="f"){let t=placeText(r),a=d.querySelector(".spPlace");if(a){a.textContent=t;a.hidden=!t}let s=d.querySelector(".spSure");if(s)s.hidden=!DUR_F.includes(r.f)}
  if(p==="sure"){let w=d.querySelector(".spSureW");if(w)w.textContent=sureMsg(r)}
  let c=null;d.querySelectorAll(".spMeter").forEach(m=>{let x=plats().find(z=>z.k===m.dataset.spm);if(!x)return;c=c||formCtx(id);let v=meter(r,x,c);m.textContent=v.text;m.classList.toggle("bad",v.bad)});
