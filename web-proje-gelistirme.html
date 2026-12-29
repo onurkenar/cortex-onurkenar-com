@@ -4018,6 +4018,7 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 .prF{display:grid;gap:4px}
 .prF>span{font-size:13px;font-weight:700;color:#3f454d}
 .prF .control{max-width:none;width:100%;box-sizing:border-box}
+.prKod{max-width:420px}
 .prMeter{font-size:12px;color:#5c636c}
 .prMeter.bad{color:#a35200;font-weight:700}
 .prHint{margin:0;font-size:12.5px;color:#5c636c}
@@ -4074,6 +4075,11 @@ select[aria-expanded="true"]{outline:2px solid #2b4fd8;outline-offset:1px}
 .blBox .prRec>summary .prPath:first-of-type{font-weight:700}
 [data-theme="dark"] .blImp{background:#151c2c;border-color:#2c3a5c}
 [data-theme="dark"] .blDelRec{color:#f28b82;border-color:#6b3a37}
+.blBox textarea.blHtml{min-height:220px;resize:vertical;overflow-wrap:anywhere}
+.blPrev:empty,.blBox .prMeter:empty{display:none}
+.blPrev img{display:block;max-width:100%;max-height:200px;border-radius:10px;border:1px solid #d9e0ee}
+[data-theme="dark"] .blPrev img{border-color:#2c3a5c}
+.blBox .prHint .linkBtn{font-size:inherit}
 </style>
 <style id="v26-social">
 /* 8.4 Sosyal Paylaşımlar (2026-11-15) — 8.2 / 8.3'ün pr* ve bl* sınıflarını kullanır; burada yalnız ekler.
@@ -6096,6 +6102,64 @@ textarea.control.tgrow{min-height:0;resize:none;overflow:hidden;overflow-wrap:an
 .optHits .ohPath{display:block;font-size:10.5px;color:var(--muted,#5b616b);line-height:1.35}
 .optHits .ohOpt{display:block;font-size:11px;color:var(--muted,#5b616b);font-style:italic;line-height:1.4}
 .optHits .ohMore{display:block;width:100%;margin-top:4px;padding:7px;border:1px dashed var(--border-2,#d0d5dd);border-radius:8px;background:transparent;color:var(--muted,#5b616b);cursor:pointer;font:inherit;font-size:11.5px}
+</style>
+<style id="v26-social-plat">
+/* Sosyal Paylaşım Kayıtları ek alanları (2026-12-29): platform sekmeleri, hesap satırı, durum rozetleri.
+   Renkler v17 değişkenlerinden; kaynak docs/v26/v26-social-plat.css → docs/v26/sosyal_alan_ekle.py */
+.spBox [hidden]{display:none!important}
+.spTabs{display:flex;flex-wrap:wrap;gap:6px}
+.spTab{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}
+.spTab.on{border-color:#1a56db;background:#edf2ff;color:#1d45b8}
+[data-theme="dark"] .spTab.on{border-color:#8ab4f8;background:#1a2440;color:#9db8ff}
+.spDot{font-size:9px;vertical-align:2px}
+.spPanel{display:grid;gap:10px;min-width:0}
+.spAcc{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0}
+.spAcc a,.spAcc>span{overflow-wrap:anywhere;min-width:0}
+.spAcc a{color:#1a56db}
+[data-theme="dark"] .spAcc a{color:#8ab4f8}
+.spAcc .linkBtn,.spBox .prSec .prHint .linkBtn{margin:0}
+.spMeter{overflow-wrap:anywhere}
+.spSure{max-width:240px}
+.spBox .prSec{min-width:0}
+.spBadges:empty{display:none}
+.spBadges{display:inline-flex;flex-wrap:wrap;gap:4px}
+.spBadge{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#edf2ff;color:#1d45b8}
+.spBadge.ok{background:#e6f6ec;color:#146c3a}
+.spBadge.pub{background:#146c3a;color:#fff}
+.spBadge.warn{background:#fff4e5;color:#8a4b00}
+[data-theme="dark"] .spBadge{background:#1a2440;color:#9db8ff}
+[data-theme="dark"] .spBadge.ok{background:#12301f;color:#7ddca0}
+[data-theme="dark"] .spBadge.pub{background:#1f7a45;color:#fff}
+[data-theme="dark"] .spBadge.warn{background:#3a2a12;color:#f5b971}
+</style>
+<style id="v26-events-plus">
+/* Etkinlik Kayıtları ek alanları (2026-12-29): aktivite ilerleme satırı, süzgeç, durum rozetleri.
+   Kaynak docs/v26/v26-events-plus.css → docs/v26/etkinlik_alan_ekle.py */
+.etBox .etA[hidden]{display:none}
+.etPr{grid-row:3;grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
+/* .etA input[data-a]{grid-row:2} bu satıra uygulanmasın */
+.etA .etPr input[data-a]{grid-row:auto}
+.etA .etPr .control{height:34px;min-width:0;padding:4px 8px;font-size:13px}
+.etA .etPr input.etSure{flex:0 0 118px;width:118px}.etA .etPr select{flex:0 0 172px;width:172px}.etA .etPr input.etHn{flex:1 1 160px;width:auto}
+.etPr .blChk{font-size:13px;white-space:nowrap;margin:0}
+.etPr input[aria-invalid="true"]{border-color:#c0392b}
+.etA>code{grid-row:1/4}
+.etFilt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.etFilt .control{flex:1 1 150px;min-width:0;height:36px;padding:4px 8px;font-size:13px}
+.etFlags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.etFlags:empty{display:none}
+.etBadge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.5;background:#edf2ff;color:#1d45b8}
+.etBadge.late{background:#fdecea;color:#a1271a}
+.etBadge.warn,.etBadge.hint{background:#fff4e5;color:#8a4b00}
+.etBadge.hint{font-weight:600}
+.etBadge.ok{background:#e6f6ec;color:#146c3a}
+.etBadge.past{background:#eef0f3;color:#4a515c}
+[data-theme="dark"] .etBadge{background:#1a2440;color:#9db8ff}
+[data-theme="dark"] .etBadge.late{background:#3b1a17;color:#ff9d92}
+[data-theme="dark"] .etBadge.warn,[data-theme="dark"] .etBadge.hint{background:#3a2a12;color:#f5b971}
+[data-theme="dark"] .etBadge.ok{background:#12301f;color:#7ddca0}
+[data-theme="dark"] .etBadge.past{background:#262b33;color:#b7bec9}
+@media (max-width:640px){.etA>code{grid-row:1/6}.etPr{grid-row:5}.etA .etPr select{flex:1 1 150px;width:auto}}
 </style>
 <style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
@@ -11770,7 +11834,8 @@ function recForm(it,r){let k=it.k,g=p=>r[p]||"",T=typesOn(),secs=[];
  let M=mecralar();secs.push(["Sosyal medya metinleri",M.length?M.map(m=>inp(k,"sosyal."+m.k,m.ad,"lines",g("sosyal."+m.k),m.max?{max:m.max}:null)).join(""):`<p class="prHint">Pazarlama › Sosyal Medya › Mecralar seçilmedi. <button type="button" class="linkBtn" onclick="goToField('mk_social','mk_platforms')">Kararı aç →</button></p>`]);
  if(sv("mk_prod_mail")===true)secs.push(["Tanıtım maili",inp(k,"mail.konu","Konu satırı","text",g("mail.konu"))+inp(k,"mail.onizleme","Ön izleme metni (konuyu tekrar etmez)","text",g("mail.onizleme"))+inp(k,"mail.selamlama","Selamlama","text",g("mail.selamlama"),null,"Merhaba {ad},")+inp(k,"mail.giris","Giriş","area",g("mail.giris"))+inp(k,"mail.maddeler","Maddeler (her satıra bir madde)","lines",g("mail.maddeler"))+inp(k,"mail.ctaM","Mail CTA metni","text",g("mail.ctaM"))+inp(k,"mail.ctaYol","Mail CTA adresi","text",g("mail.ctaYol"))+inp(k,"mail.kapanis","Kapanış","area",g("mail.kapanis"))]);
  secs.push(["Sorumlu ve not",inp(k,"sorumlu","Sorumlu","text",g("sorumlu"))+inp(k,"editorNotu","Editör notu","area",g("editorNotu"))]);
- return secs.map(([t,h])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${h}</fieldset>`).join("")}
+ let kod=`<div class="prKod">${inp(k,"kod","Ürün / hizmet kodu (SKU)","text",g("kod"),null,"ör. ABC-1024")}</div>`;
+ return kod+secs.map(([t,h])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${h}</fieldset>`).join("")}
 function fillPct(r){let n=0,c=0,P=["sayfa.h1","sayfa.metaTitle","sayfa.metaDesc","cta.m"].concat((sv("mk_prod_fields")||[]).filter(x=>PF[x]).map(x=>PF[x][0]));P.forEach(p=>{c++;if(String(r[p]||"").trim())n++});return c?Math.round(n/c*100):0}
 function recBox(f){kwMig();let L=items(),S=store(),T=typesOn(),ks=new Set(L.map(x=>x.k)),orph=Object.keys(S).filter(k=>!ks.has(k)&&filled(S[k]));
  let head=`<div class="prHead"><p>Kalemler <b>Ortak Bilgiler › Ürün / Hizmet Listesi</b>'nden gelir; ad ve sayfa adresi orada düzenlenir.</p><button type="button" class="linkBtn" onclick="goToField('oc_market','oc_services')">Listeyi düzenle →</button></div>`;
@@ -11786,6 +11851,7 @@ function setPath(k,p,v){let r=rec(k);if(String(v).trim()==="")delete r[p];else r
 document.addEventListener("toggle",e=>{let d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.classList.contains("prRec"))return;let k=d.dataset.key;if(d.open){OPEN.add(k);let b=d.querySelector(".prBody");if(b&&!b.children.length){let it=items().find(x=>x.k===k);if(it)b.innerHTML=recForm(it,store()[k]||{})}}else OPEN.delete(k)},true);
 document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".prBox"))return;
  if(t.dataset.k){if(!requireProject()){refreshField(FID);return}let k=JSON.parse(t.dataset.r);setPath(k,t.dataset.k,t.value);let m=t.parentElement.querySelector(".prMeter"),o=METER[t.dataset.k]||(t.dataset.k.startsWith("sosyal.")?(()=>{let mm=mecralar().find(x=>"sosyal."+x.k===t.dataset.k);return mm&&mm.max?{max:mm.max}:null})():Object.values(PF).find(x=>x[0]===t.dataset.k)?.[3]);if(m&&o){let w=document.createElement("div");w.innerHTML=meter(t.value,o);m.replaceWith(w.firstChild)}
+  if(t.dataset.k==="kod"){let f=FI[FID],r=rule(f),b=document.querySelector(`.field[data-field-id="${FID}"] .rule`);if(b&&r)b.innerHTML="<b>BU SEÇİMDEN OLUŞAN KURAL</b>"+E(r);else if(b)b.remove();else refreshRule(f)}
   if(t.dataset.k==="kat"){let d=t.closest(".prRec"),c=d&&d.querySelector(".prChip");if(c)c.textContent=(TYPES[t.value]||TYPES.service)[1]}return}
  if(t.dataset.kw!==undefined){if(!requireProject())return;let k=JSON.parse(t.dataset.r),r=rec(k),L=r.kw=Array.isArray(r.kw)?r.kw:[],n=+t.dataset.kw;L[n]=L[n]||{};if(String(t.value).trim()==="")delete L[n][t.dataset.f];else L[n][t.dataset.f]=t.value;commit(k)}},true);
 document.addEventListener("change",e=>{let t=e.target;if(!t.closest||!t.closest(".prBox"))return;
@@ -11801,7 +11867,7 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
  else if(b.dataset.orphdel){if(!requireProject())return;let k=JSON.parse(b.dataset.orphdel),S=store();delete S[k];if(Object.keys(S).length)state[FID]=S;else delete state[FID];save();renderRules();renderProgress();refreshField(FID)}},true);
 /* kayıt alanı çekirdeğine kayıt (v26-records.js: isset, kural, Yapılacaklar özeti, düzenleyici, kapalı alt menü) */
 function recSum(){let S=store(),L=items().filter(x=>filled(S[x.k]));return L.length?L.map(x=>x.ad).join(", "):""}
-function recRule(){let S=store(),L=items().filter(x=>filled(S[x.k])).map(x=>{let r=S[x.k],t=(TYPES[r.kat||typesOn()[0]]||TYPES.service)[1].toLocaleLowerCase("tr");return `${x.ad} (${t}${x.yol?", "+x.yol:""})`});
+function recRule(){let S=store(),L=items().filter(x=>filled(S[x.k])).map(x=>{let r=S[x.k],t=(TYPES[r.kat||typesOn()[0]]||TYPES.service)[1].toLocaleLowerCase("tr");let kod=String(r.kod||"").replace(/\s+/g," ").trim();return `${x.ad} (${t}${x.yol?", "+x.yol:""}${kod?", Kod: "+kod:""})`});
  return `Ürün ve hizmet kayıtları: ${L.join("; ")}. Kalemlerin adı ve sayfa adresi Ortak Bilgiler › Ürün / Hizmet Listesi'ndedir; her kaydın tanıtım metinleri, sayfa başlığı ve meta alanları, CTA'sı, anahtar kelimeleri, brief'i, sosyal medya metinleri ve tanıtım maili plan dosyasının Ürün ve Hizmetler bölümüne aktarılır. İçerik ve sayfa üretiminde bu kayıtlardaki değer önerisi, faydalar, kanıtlar ve fiyat ifadesi esas alınır; kayıtta olmayan rakam, fiyat ya da müşteri adı eklenmez.`}
 window.REC[FID]={isset:()=>{let S=store();return Object.keys(S).some(k=>filled(S[k]))},rule:recRule,sum:recSum,box:recBox,
  closed:`<section class="gCard"><h3>Bu alt menü şu an kapalı</h3><p>Ürün ve Hizmetler, Pazarlama › Ürün / Hizmet Tanıtımı “Evet” iken kullanılır.</p><p><button type="button" class="btn dark" onclick="goToField('mk_prod','mk_prod_on')">Kararı aç →</button></p></section>`};
@@ -11844,7 +11910,12 @@ window.prIdMap=()=>{let L=items(),ids=rid(L),o={};L.forEach((x,n)=>o[x.k]=ids[n]
    şablona huni.S olarak gider), yazı türü ← Yazı Türleri, ölçüler ← Meta Alan ve Başlık Ölçüleri, 📥 ← İndirilebilir İçerik,
    özel gün ← Özel Gün Takvimi (plan dönemindeki günler). Aktarım bloglar[] (KILAVUZ 18.4). Kaynak docs/v26/v26-blog.js →
    docs/v26/blog_ekle.py. Blog kaydında "Paylaşım taslakları oluştur" (İçerik Türetme Modeli her blogdan türeyen / karma iken; window.spDerive,
-   v26-social.js); seçenek yardımcıları window.BL ile 13.4'e açılır. */
+   v26-social.js); seçenek yardımcıları window.BL ile 13.4'e açılır.
+   2026-12-29 (kullanıcı isteği): kayda kitle, ton (boşsa genel karar: Kitle Notları / Marka Ses Tonu), yayinAdres (yayındaki tam adres;
+   link = CTA hedefi ayrı kalır), html (olduğu gibi saklanır; kurala ve prompta yalnız dolu / boş + karakter sayısı), toc ve öne çıkan
+   görsel (gorselUrl, gorselDosya, gorselAlt, gorselBaslik, gorselAltyazi, gorselAciklama) eklendi. Ölçü ve zorunlu bilgiler için ikinci
+   karar açılmaz: Kapak Görseli ve Görsel Bilgileri kararları gösterilir. Yeni alanlar doluluk yüzdesine girmez (plan + SEO ölçüsü).
+   Plan JSON'una yalnız şablonun tanıdığı kitle ve gorsel{} gider (gorsel.url ek anahtardır); html plan JSON'una yazılmaz. */
 (function(){
 const FID="ip_blogs";
 if(!FI[FID]||!window.REC)return;
@@ -11864,6 +11935,35 @@ LIM.chars_px=LIM.chars;
 const lim=()=>LIM[sv("mk_blog_limits")]||LIM.template;
 function meter(v,o){if(!o)return "";let c=String(v||"").length,w=words(v),bad=(o.c&&c&&(c<o.c[0]||c>o.c[1]))||(o.w&&w&&(w<o.w[0]||w>o.w[1]))||(o.max&&c>o.max);
  let t=[o.c?`${c} karakter (hedef ${o.c[0]}–${o.c[1]})`:"",o.max?`${c} / en çok ${o.max} karakter`:"",o.w?`${w} kelime (hedef ${o.w[0]}–${o.w[1]})`:""].filter(Boolean).join(" · ");return `<small class="prMeter${bad?" bad":""}" aria-live="polite">${t}${bad?" — ölçü dışı":""}</small>`}
+/* yeni kayıt alanlarının sayaçları ve uyarıları */
+const num=n=>n.toLocaleString("tr-TR"),cut=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1)+"…":t};
+function fm(p,v){let c=String(v||"").length;
+ if(p==="html")return `<small class="prMeter" aria-live="polite">${num(c)} karakter</small>`;
+ if(p==="gorselAlt")return `<small class="prMeter${c>125?" bad":""}" aria-live="polite">${num(c)} karakter (öneri: 125'in altında)${c>125?" — uzun":""}</small>`;
+ return meter(v,lim()[p])}
+const URL_PUB=/^https?:\/\/[^\s\/?#]+\.[^\s\/?#]+(?:[\/?#]\S*)?$/i,URL_IMG=/^(?:https:\/\/[^\s\/?#]+\.[^\s\/?#]+(?:[\/?#]\S*)?|\/(?!\/)\S*)$/i,FILE_RE=/^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|avif|jpe?g|png|gif|svg)$/;
+function fileFrom(u){let s=String(u||"").trim().split(/[?#]/)[0].replace(/^https?:\/\/[^\/]*/i,"").split("/").pop()||"";try{s=decodeURIComponent(s)}catch(e){}
+ let m=s.match(/^(.+)\.(webp|avif|jpe?g|png|gif|svg)$/i);if(!m)return "";let t=norm(m[1]).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return t?t+"."+m[2].toLowerCase():""}
+const IMG_INFO=[["filename","gorselDosya","dosya adı"],["alt","gorselAlt","alternatif metin"],["title","gorselBaslik","başlık"],["caption","gorselAltyazi","altyazı"],["description","gorselAciklama","açıklama metni"]];
+function warn(p,r){let v=String(r[p]||"").trim();
+ if(p==="yayinAdres")return v&&!URL_PUB.test(v)?"https:// ile başlayan tam adres girin (örn. https://ornek.com/blog/yazi-adi).":"";
+ if(p==="gorselUrl")return v&&!URL_IMG.test(v)?"Bağlantı https:// ile ya da / ile başlamalı, boşluk içermemeli.":"";
+ if(p==="gorselDosya"){if(!v)return "";if(!FILE_RE.test(v))return "Dosya adı küçük harf, tireli ve uzantılı olmalı (örn. ornek-gorsel.webp).";
+  return String(sv("mk_blog_cover")?lab(FI.mk_blog_cover,state.mk_blog_cover):"").includes("WebP")&&!/\.(webp|avif)$/.test(v)?"Kapak Görseli kararı WebP; bu dosya başka biçimde.":""}
+ if(p==="html")return /data:image\//i.test(r.html||"")?"İçerikte gömülü (base64) görsel var; tarayıcı deposunu hızla doldurur. Görseli dosya olarak yükleyip bağlantısını verin.":(r.html||"").length>100000?"İçerik çok büyük; tarayıcı deposu (yaklaşık 5 MB) dolabilir.":"";
+ if(p==="gorselEksik"){let M=sv("mk_visual_meta");if(!Array.isArray(M)||!(r.gorselUrl||r.gorselDosya))return "";let e=IMG_INFO.filter(([k,f])=>M.includes(k)&&!String(r[f]||"").trim()).map(x=>x[2]);return e.length?"Görsel Bilgileri kararına göre eksik: "+e.join(", ")+".":""}
+ return ""}
+const wn=(p,r)=>`<small class="prMeter bad" data-w="${p}" aria-live="polite">${E(warn(p,r))}</small>`;
+function preview(r){let u=String(r.gorselUrl||"").trim();return /^https:/i.test(u)&&URL_IMG.test(u)?`<img src="${E(u)}" alt="${E(r.gorselAlt||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}
+/* genel kararlar — ikinci giriş açılmaz, yer tutucu ve bağlantı olarak gösterilir */
+function genKitle(){let v=String(sv("mk_audience")||""),n=[...v.matchAll(/^\s*Persona:\s*([^|\n]+)/gm)].map(m=>m[1].trim());return cut(n.length?n.join(", "):lines(v)[0]||"",90)}
+function genTon(){let v=sv("brand_tone");return v?clean(lab(FI.brand_tone,v)):""}
+function dlink(fid,t){let f=FI[fid];return f&&shown(f)?`<button type="button" class="linkBtn" onclick="goToField('${f.section}','${fid}')">${E(t||f.label)} →</button>`:""}
+function genHint(fid,val){let l=dlink(fid);return l?`<small class="prHint">${val?"Boşsa genel karar geçerli":"Genel karar henüz verilmedi"}; yalnız bu yazıya özelse doldurun. ${l}</small>`:""}
+function imgHint(){let o=[],c=sv("mk_blog_cover"),M=sv("mk_visual_meta");
+ if(dlink("mk_blog_cover"))o.push("Oran ve ölçü: "+(c?E(clean(lab(FI.mk_blog_cover,c)))+" · ":"")+dlink("mk_blog_cover"));
+ if(dlink("mk_visual_meta"))o.push((Array.isArray(M)&&M.length?"Her görselde: "+E(M.map(x=>clean(lab(FI.mk_visual_meta,x))).join(", "))+" · ":"Zorunlu bilgiler: ")+dlink("mk_visual_meta"));
+ return o.map(x=>`<small class="prHint">${x}</small>`).join("")}
 /* seçenekler */
 function cats(){let L=typeof mkCols==="function"&&sv("mk_categories")?mkCols(sv("mk_categories")):[],o=[],used={};
  L.forEach(c=>{if(!c[0])return;let k=mkSlug(c[0])||"kategori",x=k,i=2;while(used[x])x=k+"-"+i++;used[x]=1;o.push([x,c[0],norm(c[2]||"").includes("satis")])});
@@ -11880,16 +11980,23 @@ function days(){if(sv("mk_days_on")!==true||!MKT.ozelGunler)return [];if(window.
  if(!P)return L.map(g=>[g.id,g.ad]);let y0=+P[0].slice(0,4),y1=+P[1].slice(0,4),o=[];L.forEach(g=>{for(let y=y0;y<=y1;y++){let d=ogDate(g,y);if(d&&d>=P[0]&&d<=P[1])o.push([g.id,`${d} · ${g.ad}`,d])}});return o.sort((a,b)=>a[2]<b[2]?-1:1).map(x=>[x[0],x[1]])}
 /* biçim */
 const q=k=>`data-r='${E(JSON.stringify(k))}'`;
-function inp(id,p,label,kind,val,o,ph){let a=`data-b="${E(p)}" ${q(id)} aria-label="${E(label)}"`,ctl=kind==="text"?`<input class="control" type="text" ${a} value="${E(val||"")}" placeholder="${E(ph||"")}" autocomplete="off">`:`<textarea class="control" rows="${kind==="area"?3:4}" ${a} placeholder="${E(ph||"")}">${E(val||"")}</textarea>`;
- return `<label class="prF"><span>${E(label)}</span>${ctl}${meter(val,o)}</label>`}
+function inp(id,p,label,kind,val,o,ph){let a=`data-b="${E(p)}" ${q(id)} aria-label="${E(label)}"`,ctl=kind==="text"?`<input class="control" type="text" ${a} value="${E(val||"")}" placeholder="${E(ph||"")}" autocomplete="off">`:`<textarea class="control${kind==="html"?" blHtml":""}" rows="${kind==="area"?3:kind==="html"?10:4}" ${a}${kind==="html"?' spellcheck="false"':""} placeholder="${E(ph||"")}">\n${E(val||"")}</textarea>`;
+ return `<label class="prF"><span>${E(label)}</span>${ctl}${p==="html"||p==="gorselAlt"?fm(p,val):meter(val,o)}</label>`}
 function sel(id,p,label,opts,val,empty){return `<label class="prF"><span>${E(label)}</span><select class="control" data-native data-b="${E(p)}" ${q(id)} aria-label="${E(label)}"><option value="">${E(empty||"Seçin")}</option>${opts.map(([v,t])=>`<option value="${E(v)}"${v===val?" selected":""}>${E(t)}</option>`).join("")}</select></label>`}
 function dateWarn(r){let w=[],P=period();if(r.tarih&&!DRE.test(r.tarih))w.push("Tarih YYYY-AA-GG biçiminde olmalı.");else if(r.tarih&&P&&(r.tarih<P[0]||r.tarih>P[1]))w.push(`Tarih plan döneminin (${P[0]} – ${P[1]}) dışında.`);if(r.saat&&!TRE.test(r.saat))w.push("Saat SS:DD biçiminde olmalı.");return w}
 function form(id,r){let L=lim(),g=p=>r[p]||"",h=hunis(),T=types(),Pr=prods(),Dy=days(),secs=[];
  secs.push(["Plan",`<div class="blGrid">${inp(id,"tarih","Yayın tarihi","text",g("tarih"),null,"YYYY-AA-GG")}${inp(id,"saat","Saat","text",g("saat"),null,"SS:DD")}</div><small class="prMeter bad blDW" aria-live="polite">${E(dateWarn(r).join(" "))}</small>`+
   `<div class="blGrid">${sel(id,"kategori","Kategori",cats(),g("kategori"))}${h?sel(id,"huni","Huni",h,g("huni")):""}</div>`+
   inp(id,"grup","Başlık grubu (aynı konunun yazıları)","text",g("grup"),null,"Örn. Süreç Otomasyonu")+inp(id,"baslik","Başlık","text",g("baslik"),L.baslik)+inp(id,"anahtar","Odak anahtar kelime","text",g("anahtar"),L.anahtar)+
-  inp(id,"h2","H2 planı (her satıra bir ara başlık; son madde SSS + CTA)","lines",g("h2"))+inp(id,"link","Hedef sayfa (CTA'nın gideceği adres)","text",g("link"),null,"/iletisim")]);
- secs.push(["SEO alanları",inp(id,"slug","Adres (slug)","text",g("slug"),L.slug,"kucuk-harf-tireli")+inp(id,"metaTitle","Meta title","text",g("metaTitle"),L.metaTitle)+inp(id,"metaDesc","Meta description","area",g("metaDesc"),L.metaDesc)+inp(id,"ozet","Sayfa özeti","area",g("ozet"),L.ozet)+inp(id,"cta","CTA önerisi","text",g("cta"),L.cta)]);
+  inp(id,"h2","H2 planı (her satıra bir ara başlık; son madde SSS + CTA)","lines",g("h2"))+
+  inp(id,"kitle","Hedef kitle","text",g("kitle"),null,genKitle()||"Bu yazının okuru")+genHint("mk_audience",genKitle())+
+  inp(id,"ton","Ton","text",g("ton"),null,genTon()||"Örn. sade ve öğretici")+genHint("brand_tone",genTon())+inp(id,"link","Hedef sayfa (CTA'nın gideceği adres)","text",g("link"),null,"/iletisim")]);
+ secs.push(["SEO alanları",inp(id,"slug","Adres (slug)","text",g("slug"),L.slug,"kucuk-harf-tireli")+inp(id,"yayinAdres","Yayındaki adres (yazı yayımlanınca tam URL)","text",g("yayinAdres"),null,"https://ornek.com/blog/yazi-adi")+wn("yayinAdres",r)+inp(id,"metaTitle","Meta title","text",g("metaTitle"),L.metaTitle)+inp(id,"metaDesc","Meta description","area",g("metaDesc"),L.metaDesc)+inp(id,"ozet","Sayfa özeti","area",g("ozet"),L.ozet)+inp(id,"cta","CTA önerisi","text",g("cta"),L.cta)]);
+ secs.push(["İçerik",inp(id,"html","İçerik (HTML)","html",g("html"),null,"<h2>Ara başlık</h2>\n<p>Paragraf…</p>")+wn("html",r)+
+  inp(id,"toc","İçindekiler (her satıra bir başlık)","lines",g("toc"))+`<div class="blAct"><button type="button" class="prAdd" data-toc ${q(id)}>H2 planından oluştur</button><small class="prHint blTocMsg" aria-live="polite"></small></div>`]);
+ secs.push(["Öne çıkan görsel",imgHint()+inp(id,"gorselUrl","Görsel bağlantısı","text",g("gorselUrl"),null,"https://ornek.com/gorseller/ornek-gorsel.webp")+wn("gorselUrl",r)+`<div class="blPrev">${preview(r)}</div>`+
+  inp(id,"gorselDosya","Dosya adı","text",g("gorselDosya"),null,"ornek-gorsel.webp")+wn("gorselDosya",r)+inp(id,"gorselAlt","Alternatif metin","text",g("gorselAlt"),null,"Görselde ne olduğunu anlatan kısa cümle")+
+  inp(id,"gorselBaslik","Görsel başlığı (title)","text",g("gorselBaslik"))+inp(id,"gorselAltyazi","Görsel altyazısı","text",g("gorselAltyazi"))+inp(id,"gorselAciklama","Açıklama metni","area",g("gorselAciklama"))+wn("gorselEksik",r)]);
  let ex=(T.length?sel(id,"tur","Yazı türü",T,g("tur")):"")+(Pr.length?sel(id,"urun","İlgili ürün / hizmet",Pr,g("urun"),"İlişki yok"):"")+(Dy.length?sel(id,"ozelGun","Özel gün",Dy,g("ozelGun"),"Bağlı değil"):"")+
   inp(id,"yardimci","Yardımcı anahtar kelimeler (her satıra bir kelime)","lines",g("yardimci"))+inp(id,"etiketler","Etiketler (her satıra bir etiket)","lines",g("etiketler"))+
   (sv("mk_lead_magnet")===true?`<label class="blChk"><input type="checkbox" data-b="dl" ${q(id)}${g("dl")?" checked":""}> 📥 İndirilebilir içerik (e-posta karşılığı)</label>`:"");
@@ -11903,26 +12010,38 @@ function box(f){let S=store(),ids=sorted(),pre=String(mkT("mk_prefix")||"ÖNEK")
  return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox blBox"><div class="prHead"><p><b>${ids.length}</b> yazı · seri numaraları tarih sırasından üretilir (önek Plan & Dönem'den).</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Yazı ekle</button><button type="button" class="prAdd" data-imp>İçe aktar (JSON)</button></div></div>${imp}${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz yazı yok. “+ Yazı ekle” ile tek tek ekleyin ya da Claude'un ürettiği planı içe aktarın.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
 /* kayıt işlemleri */
 function nextId(){let S=store(),n=Object.keys(S).map(k=>+((k.match(/^B-(\d+)$/)||[])[1]||0)).reduce((a,b)=>Math.max(a,b),0);return "B-"+String(n+1).padStart(3,"0")}
-function commit(id,redraw){let S=store();if(id&&S[id]&&!filled(S[id]))delete S[id];if(Object.keys(S).length)state[FID]=S;else delete state[FID];faAuto(FID);save();renderRules();renderProgress();if(redraw)refreshField(FID)}
-function setv(id,p,v){let S=store();S[id]=S[id]||{};if(v===""||v===false)delete S[id][p];else S[id][p]=v;state[FID]=S;let k=S[id];commit(null);
+const FULL="Tarayıcı deposu dolu: ";
+function commit(id,redraw){let S=store();if(id&&S[id]&&!filled(S[id]))delete S[id];if(Object.keys(S).length)state[FID]=S;else delete state[FID];faAuto(FID);let ok=true;try{save()}catch(e){ok=false;console.error("Blog kaydı saklanamadı",e)}renderRules();renderProgress();if(redraw)refreshField(FID);return ok}
+function setv(id,p,v){let S=store();S[id]=S[id]||{};let old=S[id][p];if(v===""||v===false)delete S[id][p];else S[id][p]=v;state[FID]=S;let k=S[id],ok=commit(null);
+ if(!ok){if(old===undefined)delete k[p];else k[p]=old;commit(null)}
  let d=document.querySelector(`.prRec[data-bid="${CSS.escape(id)}"]`);if(!d)return;let pc=d.querySelector(".prPct");if(pc){let x=fillPct(k);pc.textContent="%"+x;pc.classList.toggle("ok",x===100)}
- if(p==="baslik"){let n=d.querySelector(".prName");if(n)n.textContent=v||"Başlıksız yazı"}if(p==="tarih"||p==="saat"){let w=d.querySelector(".blDW");if(w)w.textContent=dateWarn(k).join(" ")}}
+ if(p==="baslik"){let n=d.querySelector(".prName");if(n)n.textContent=v||"Başlıksız yazı"}if(p==="tarih"||p==="saat"){let w=d.querySelector(".blDW");if(w)w.textContent=dateWarn(k).join(" ")}
+ d.querySelectorAll("[data-w]").forEach(w=>w.textContent=warn(w.dataset.w,k));
+ if(!ok){let w=d.querySelector(`[data-b="${p}"]`);w=w&&w.closest(".prF");if(w){let m=w.nextElementSibling;if(!m||!m.matches(".blFull")){w.insertAdjacentHTML("afterend",'<small class="prMeter bad blFull" role="alert"></small>');m=w.nextElementSibling}m.textContent=FULL+"bu değişiklik kaydedilmedi. Metni kısaltın ya da eski yazıların HTML içeriğini boşaltın."}}
+ else d.querySelectorAll(".blFull").forEach(x=>x.remove())}
+function shotSync(id){let d=document.querySelector(`.prRec[data-bid="${CSS.escape(id)}"] .blPrev`);if(d)d.innerHTML=preview(store()[id]||{})}
+document.addEventListener("error",e=>{let t=e.target;if(t instanceof HTMLImageElement&&t.parentElement&&t.parentElement.matches(".blPrev"))t.parentElement.innerHTML='<small class="prHint">Görsel yüklenemedi; bağlantıyı kontrol edin.</small>'},true);
 document.addEventListener("toggle",e=>{let d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.dataset.bid)return;let id=d.dataset.bid;if(d.open){OPEN.add(id);let b=d.querySelector(".prBody");if(b&&!b.children.length)b.innerHTML=form(id,store()[id]||{})}else OPEN.delete(id)},true);
 document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".blBox")||!t.dataset.b)return;if(!requireProject()){refreshField(FID);return}let id=JSON.parse(t.dataset.r),v=t.type==="checkbox"?(t.checked?"1":""):t.value;setv(id,t.dataset.b,v);
- let m=t.parentElement.querySelector(".prMeter"),o=lim()[t.dataset.b];if(m&&o){let w=document.createElement("div");w.innerHTML=meter(t.value,o);m.replaceWith(w.firstChild)}},true);
-document.addEventListener("change",e=>{let t=e.target;if(t.closest&&t.closest(".blBox")&&t.matches("select[data-b],input[type=checkbox][data-b]"))t.dispatchEvent(new Event("input",{bubbles:true}))},true);
+ let m=t.parentElement.querySelector(".prMeter"),h=m&&fm(t.dataset.b,t.value);if(h){let w=document.createElement("div");w.innerHTML=h;m.replaceWith(w.firstChild)}},true);
+document.addEventListener("change",e=>{let t=e.target;if(!t.closest||!t.closest(".blBox"))return;if(t.matches("select[data-b],input[type=checkbox][data-b]"))t.dispatchEvent(new Event("input",{bubbles:true}));
+ else if(t.dataset.b==="gorselUrl"){let id=JSON.parse(t.dataset.r),r=store()[id];if(r&&!r.gorselDosya&&URL_IMG.test(t.value.trim())){let n=fileFrom(t.value),x=t.closest(".prRec").querySelector('[data-b="gorselDosya"]');if(n&&x){x.value=n;setv(id,"gorselDosya",n)}}shotSync(id)}},true);
 /* içe aktarma */
-const AL=["tarih","saat","kategori","grup","huni","baslik","anahtar","link","slug","metaTitle","metaDesc","ozet","cta","tur","ozelGun"];
+const AL=["tarih","saat","kategori","grup","huni","baslik","anahtar","link","slug","metaTitle","metaDesc","ozet","cta","tur","ozelGun","kitle","ton","yayinAdres","gorselUrl","gorselDosya","gorselAlt","gorselBaslik","gorselAltyazi","gorselAciklama"];
+const IMG_KEY=[["dosya","gorselDosya"],["alt","gorselAlt"],["baslik","gorselBaslik"],["altyazi","gorselAltyazi"],["aciklama","gorselAciklama"],["url","gorselUrl"]];
 function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: "+e.message}let L=Array.isArray(d)?d:d&&Array.isArray(d.bloglar)?d.bloglar:null;if(!L)return "Bir dizi ya da {\"bloglar\": […]} bekleniyor.";
- let S=store(),add=0,upd=0,skip=0,pm={},pi=typeof window.prIdMap==="function"?window.prIdMap():{};Object.entries(pi).forEach(([k,v])=>pm[v]=k);
+ let snap=JSON.stringify(state[FID]||null),S=store(),add=0,upd=0,skip=0,pm={},pi=typeof window.prIdMap==="function"?window.prIdMap():{};Object.entries(pi).forEach(([k,v])=>pm[v]=k);
  L.forEach(x=>{if(!x||typeof x!=="object"){skip++;return}let id=String(x.id||"").trim();if(!/^[A-Za-z0-9_-]{1,40}$/.test(id))id="";
   if(!(x.baslik||x.title)&&!(id&&S[id])){skip++;return}
   let r={};AL.forEach(k=>{if(x[k]!=null&&String(x[k]).trim())r[k]=String(x[k]).trim()});if(!r.baslik&&x.title)r.baslik=String(x.title);
-  ["h2","yardimci","etiketler"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});
+  ["h2","yardimci","etiketler","toc"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});
+  let H=[x.html,x.govdeHtml].find(v=>typeof v==="string"&&v.trim());if(H)r.html=H;
+  if(x.gorsel&&typeof x.gorsel==="object")IMG_KEY.forEach(([a,k])=>{let v=x.gorsel[a];if(!r[k]&&typeof v==="string"&&v.trim())r[k]=v.trim()});
   if(!r.tur&&x.alanlar&&x.alanlar.tip)r.tur=String(x.alanlar.tip);if(r.tur){let t=types().find(([v,l])=>v===r.tur||norm(l)===norm(r.tur));if(t)r.tur=t[0];else delete r.tur}
   if(x.urun){let k=pm[x.urun]||x.urun;if(prods().some(p=>p[0]===k))r.urun=k}if(x.dl===true||x.dl==="1")r.dl="1";
   if(r.tarih&&!DRE.test(r.tarih)){skip++;return}if(id&&S[id]){Object.assign(S[id],r);upd++}else{let n=id&&!S[id]?id:nextId();S[n]=r;state[FID]=S;add++}});
- commit(null,true);return `${add} yazı eklendi, ${upd} yazı güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}
+ if(!commit(null)){let o=JSON.parse(snap);if(o)state[FID]=o;else delete state[FID];commit(null);return FULL+"hiçbir kayıt içe aktarılmadı. Planı parçalara bölün ya da HTML içeriklerini çıkarın."}
+ refreshField(FID);return `${add} yazı eklendi, ${upd} yazı güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}
 function impPrompt(){let c=cats().map(x=>x[0]+" ("+x[1]+")").join(", "),h=(hunis()||[]).map(x=>x[1]).join(", "),t=types().map(x=>x[0]+" ("+x[1]+")").join(", "),p=typeof window.prIdMap==="function"?Object.entries(window.prIdMap()).map(([k,v])=>v+" ("+((window.prItems().find(i=>i.k===k)||{}).ad||k)+")").join(", "):"",P=period(),L=lim();
  return `Blog içerik planını yalnız JSON olarak ver (açıklama yazma): {"bloglar": [ … ]}. Her yazı bir nesne:
 - id: kalıcı kimlik (B-001, B-002 …; mevcut yazıyı güncelliyorsan onun kimliği)
@@ -11932,10 +12051,15 @@ ${h?`- huni: F, D ya da K${h.includes("S —")?" ya da S":""} (${h}); aynı baş
 - baslik (${L.baslik.c?L.baslik.c.join("–")+" karakter":"en çok "+L.baslik.max+" karakter"}), anahtar (odak anahtar kelime), h2 (ara başlık dizisi; son madde "Sık Sorulan Sorular + CTA"), link (CTA'nın gideceği sayfa)
 - slug (küçük harf, tireli, Türkçe karaktersiz), metaTitle, metaDesc, ozet, cta (3–6 kelime, fiille biter)
 ${t?`- tur: ${t}\n`:""}${p?`- urun: ilgili ürün / hizmet kimliği: ${p}\n`:""}- yardimci (dizi), etiketler (dizi)${sv("mk_lead_magnet")===true?", dl (indirilebilir içerikse true)":""}
+- kitle, ton: yalnız yazı genel hedef kitle ve ses tonundan ayrılıyorsa${genKitle()?` (genel kitle: ${genKitle()})`:""}${genTon()?` (genel ton: ${genTon()})`:""}
+- toc (içindekiler dizisi), gorselDosya (küçük harf, tireli, uzantılı), gorselAlt (125 karakterin altında), gorselBaslik, gorselAltyazi, gorselAciklama
+- yayinAdres ve gorselUrl alanlarını yazma (gerçek adres bilinmeden uydurulmaz)
 Rakam, fiyat ve müşteri adı uydurma; kaynak gerektiren iddiayı yazma.`}
 document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".blBox button");if(!b)return;
  if(b.hasAttribute("data-add")){if(!requireProject())return;let id=nextId(),S=store(),P=period();S[id]={tarih:P?P[0]:""};if(!S[id].tarih)delete S[id].tarih;S[id].baslik="";state[FID]=S;OPEN.add(id);commit(null);refreshField(FID);let d=document.querySelector(`.prRec[data-bid="${CSS.escape(id)}"] [data-b="baslik"]`);if(d)d.focus()}
  else if(b.hasAttribute("data-del")){if(!requireProject())return;let id=JSON.parse(b.dataset.r);if(!confirm("Bu yazı kaydı silinsin mi?"))return;let S=store();delete S[id];OPEN.delete(id);state[FID]=S;commit(null,true)}
+ else if(b.hasAttribute("data-toc")){if(!requireProject())return;let id=JSON.parse(b.dataset.r),r=store()[id]||{},h=lines(r.h2),m=b.parentElement.querySelector(".blTocMsg"),x=b.closest(".prRec").querySelector('[data-b="toc"]');
+  if(String(r.toc||"").trim()||x.value.trim()){if(m)m.textContent="İçindekiler dolu; üzerine yazılmadı."}else if(!h.length){if(m)m.textContent="Önce H2 planını girin."}else{x.value=h.join("\n");setv(id,"toc",x.value);if(m)m.textContent=h.length+" başlık yazıldı."}}
  else if(b.hasAttribute("data-derive")){if(!requireProject())return;let id=JSON.parse(b.dataset.r),m=window.spDerive(id),x=b.parentElement.querySelector(".blDerMsg");if(x)x.textContent=m}
  else if(b.hasAttribute("data-mlderive")){if(!requireProject())return;let id=JSON.parse(b.dataset.r),m=window.mlDerive(id),x=b.parentElement.querySelector(".blMlMsg");if(x)x.textContent=m}
  else if(b.hasAttribute("data-imp")){IMP=true;refreshField(FID);let t=document.getElementById("blImpTx");if(t)t.focus()}
@@ -11944,8 +12068,15 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
  else if(b.hasAttribute("data-impcopy")){let x=impPrompt();(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>{let m=document.getElementById("blImpMsg");if(m)m.textContent="Talimat kopyalandı; Claude'a yapıştırın, gelen JSON'u buraya yapıştırın."},()=>{let t=document.getElementById("blImpTx");if(t){t.value=x;t.select()}})}},true);
 /* kural, özet, kayıt */
 function recSum(){let n=Object.keys(store()).length;return n?n+" yazı":""}
+const EXTRA=["kitle","ton","yayinAdres","html","toc","gorselUrl","gorselDosya","gorselAlt","gorselBaslik","gorselAltyazi","gorselAciklama"];
+function recExtra(S,ids){let X=ids.filter(i=>EXTRA.some(k=>S[i][k]));if(!X.length)return "";
+ let L=X.slice(0,12).map(i=>{let r=S[i],a=[r.html?`içerik dolu (${num(r.html.length)} karakter)`:"içerik boş"],g=[];
+  if(r.kitle)a.push("hedef kitle: "+cut(r.kitle,80));if(r.ton)a.push("ton: "+cut(r.ton,60));if(r.toc)a.push(`içindekiler: ${lines(r.toc).length} başlık`);if(r.yayinAdres)a.push("yayındaki adres: "+cut(r.yayinAdres,120));
+  if(r.gorselDosya||r.gorselUrl)g.push(r.gorselDosya?cut(r.gorselDosya,80):"bağlantı girildi");if(r.gorselAlt)g.push(`alt “${cut(r.gorselAlt,125)}”`);if(r.gorselBaslik)g.push(`başlık “${cut(r.gorselBaslik,80)}”`);if(r.gorselAltyazi)g.push("altyazı var");if(r.gorselAciklama)g.push("açıklama var");
+  if(g.length)a.push("görsel: "+g.join(", "));return `${i} — ${a.join("; ")}`});
+ return ` Yazı ayrıntıları: ${L.join(" | ")}${X.length>12?` | ve ${X.length-12} yazı daha`:""}.${X.some(i=>S[i].html)?" İçeriği dolu yazıların gövdesi hazırdır, yeniden üretilmez; HTML bu metne eklenmez, proje dosyasındadır.":""}`}
 function recRule(){let S=store(),ids=sorted(),d=ids.map(i=>S[i].tarih).filter(Boolean),T=ids.map(i=>S[i].baslik).filter(Boolean);
- return `Blog yazısı kayıtları: ${ids.length} yazı${d.length?` (${d[0]} – ${d[d.length-1]})`:""}${T.length?`; başlıklar: ${T.slice(0,12).join("; ")}${T.length>12?` ve ${T.length-12} yazı daha`:""}`:""}. Her kaydın tarihi, kategorisi, hunisi, odak anahtar kelimesi, H2 planı ve SEO alanları plan dosyasının Konular › Blog yazıları bölümüne aktarılır; yazının gövdesi bu H2 planına ve SEO alanlarına uyularak üretilir, iç bağlantı yalnız yayımlanmış yazılara verilir.`}
+ return `Blog yazısı kayıtları: ${ids.length} yazı${d.length?` (${d[0]} – ${d[d.length-1]})`:""}${T.length?`; başlıklar: ${T.slice(0,12).join("; ")}${T.length>12?` ve ${T.length-12} yazı daha`:""}`:""}. Her kaydın tarihi, kategorisi, hunisi, odak anahtar kelimesi, H2 planı ve SEO alanları plan dosyasının Konular › Blog yazıları bölümüne aktarılır; yazının gövdesi bu H2 planına ve SEO alanlarına uyularak üretilir, iç bağlantı yalnız yayımlanmış yazılara verilir.`+recExtra(S,ids)}
 window.REC[FID]={isset:()=>Object.keys(store()).some(k=>filled(store()[k])),rule:recRule,sum:recSum,box,hide:()=>state.mk_blog_cadence==="none",
  closed:`<section class="gCard"><h3>Bu alt menü şu an kapalı</h3><p>Blog Yazıları, Pazarlama › İçerik Stratejisi › Blog Yayın Sıklığı “Blog yok” seçiliyken kullanılmaz.</p><p><button type="button" class="btn dark" onclick="goToField('mk_content','mk_blog_cadence')">Kararı aç →</button></p></section>`};
 /* plan dosyasına aktarım */
@@ -11953,6 +12084,7 @@ function exportList(B){let S=store(),pm=typeof window.prIdMap==="function"?windo
  let L=sorted().map(id=>{let r=S[id],o={id};["tarih","saat"].forEach(k=>{if(r[k])o[k]=r[k]});if(r.kategori&&K.includes(r.kategori))o.kategori=r.kategori;if(r.grup)o.grup=r.grup;
   if(r.huni&&hunis()){o.huni=r.huni;if(r.huni==="S")usedS=true}if(r.dl)o.dl=true;["baslik","slug","anahtar","metaTitle","metaDesc","ozet","cta","link"].forEach(k=>{if(r[k])o[k]=r[k]});
   ["yardimci","etiketler","h2"].forEach(k=>{if(r[k])o[k]=lines(r[k])});if(r.tur){let t=types().find(x=>x[0]===r.tur);if(t)o.alanlar={tip:t[1]}}
+  if(r.kitle)o.kitle=r.kitle;let G={};IMG_KEY.forEach(([a,k])=>{if(r[k])G[a]=r[k]});if(Object.keys(G).length)o.gorsel=G;
   if(r.urun&&B.urunler&&pm[r.urun])o.urun=pm[r.urun];if(r.ozelGun&&og&&og.has(r.ozelGun))o.ozelGun=r.ozelGun;return o});
  if(usedS)B.huni=Object.assign({},B.huni,{S:"Sadakat"});return L}
 if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{if(shown(FI[FID])){let L=exportList(B);if(L.length)B.bloglar=L}}catch(e){console.error("Blog kayıtları aktarımı",e)}return B}}
@@ -11962,6 +12094,170 @@ if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_m
 window.blExport=()=>exportList(mkPlanData());window.blImport=imp;window.blPrompt=impPrompt;
 /* 13.4 Sosyal Paylaşımlar ortak seçenekleri buradan kullanır */
 window.BL={cats,hunis,days,period,prods,meter,store,sorted,types,open:id=>OPEN.add(id)};
+})();
+</script>
+<script id="v26-social-plat">
+/* Sosyal Paylaşım Kayıtları ek alanları (2026-12-29, kullanıcı isteği): platform başına gönderi metni ve etiketler
+   (cap_<mecra>, tags_<mecra>; boşsa ortak metin / ortak etiketler), platform hesap adresi (mk_accounts, salt okunur), Onaylı (onay),
+   Yayınlandı (yayinlandi), Süre (sure, sn), Hukuk görüşü (hukuk, hukukNot) ve türetilen "Format ve yerleşim" satırı.
+   Form v26-social.js'tedir; bu blok window.SPX kancalarını sağlar. Karakter sınırları yalnız platformun resmî belgesinden
+   doğrulananlardır (2026-12-29); diğerlerinde plan şablonundaki mecra ölçüsü "plan sınırı" olarak gösterilir.
+   Kaynak docs/v26/v26-social-plat.{js,css} → docs/v26/sosyal_alan_ekle.py */
+(function(){
+const FID="ip_posts";
+if(!FI[FID]||!window.BL)return;
+const TAB={};
+const sv=id=>{let f=FI[id];return f&&shown(f)?state[id]:undefined};
+const q=k=>`data-r='${E(JSON.stringify(k))}'`;
+const val=(r,p)=>String((r||{})[p]||"");
+const has=(r,p)=>val(r,p).trim()!=="";
+const nf=n=>n.toLocaleString("tr-TR");
+/* resmî sınırlar: Instagram Graph API (2200 karakter, 30 etiket), LinkedIn yardım a528176 (3000), X geliştirici belgesi (280 ağırlıklı,
+   bağlantı 23, emoji ve CJK 2), Threads geliştirici belgesi (500, emoji UTF-8 baytı, tek konu etiketi), YouTube Data API (açıklama 5000;
+   60'tan çok etikette hepsi yok sayılır), TikTok Content Posting API (2200 UTF-16 birimi) */
+const HARD={instagram:2200,linkedin:3000,x:280,threads:500,youtube:5000,tiktok:2200};
+const HTAG={instagram:30,youtube:60};
+const HUK={yok:"Gerekli değil",bekliyor:"Bekliyor",uygun:"Uygun",degisiklik:"Değişiklik gerekli"};
+const DUR_F=["R","S","V","L"];
+const legalLabel=k=>HUK[k]||k;
+const legalOn=()=>state.mk_legal_on===true||state.mk_flow==="legal";
+function mecra(o){return (MKT.mecralar||[]).find(m=>m.k===o.value)||o.mecra||{}}
+function plats(){let f=FI.mk_platforms,v=sv("mk_platforms");if(!f||!Array.isArray(v))return [];
+ return opts(f).filter(o=>v.includes(o.value)).map(o=>{let m=mecra(o);return {k:o.value,ad:m.ad||o.label,max:m.max,linksiz:!!m.linksiz||sv("mk_links")==="profile"}})}
+function allName(k){let f=FI.mk_platforms,o=f&&opts(f).find(x=>x.value===k);return o?(mecra(o).ad||o.label):k}
+/* sayaç */
+let SEG=null;
+const graph=t=>{if(typeof Intl!=="undefined"&&Intl.Segmenter){SEG=SEG||new Intl.Segmenter("tr",{granularity:"grapheme"});return Array.from(SEG.segment(t),x=>x.segment)}return Array.from(t)};
+const EMO=/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;
+const X1=c=>c<=4351||(c>=8192&&c<=8205)||(c>=8208&&c<=8223)||(c>=8242&&c<=8247);
+function xlen(t){let n=0;t=String(t).normalize("NFC").replace(/https?:\/\/\S+/g,()=>{n+=23;return ""});
+ for(let g of graph(t)){if(EMO.test(g)){n+=2;continue}for(let ch of g)n+=X1(ch.codePointAt(0))?1:2}return n}
+function count(k,t){t=String(t);if(k==="x")return xlen(t);if(k==="tiktok")return t.length;
+ if(k==="threads"){let n=0,enc=new TextEncoder();for(let g of graph(t))n+=EMO.test(g)?enc.encode(g).length:Array.from(g).length;return n}
+ return Array.from(t).length}
+const tagsIn=t=>String(t).match(/(^|\s)#[^\s#]+/g)||[];
+/* kategori satıcısız mı (13.3'ün kategori anahtarlarıyla aynı üretim) */
+function catSat(key){if(!key)return false;let v=sv("mk_categories"),L=v&&typeof mkCols==="function"?mkCols(v):[],used={},o={},n=0;
+ L.forEach(c=>{if(!c[0])return;let k=mkSlug(c[0])||"kategori",x=k,i=2;while(used[x])x=k+"-"+i++;used[x]=1;n++;o[x]=norm(c[2]||"").includes("satis")});
+ if(!n){let K=(MKT.bos&&MKT.bos.kategoriler)||{};return !!(K[key]||{}).saticisiz}
+ return key==="ozel"&&!(key in o)?sv("mk_days_on")===true:!!o[key]}
+function brandTag(){if(sv("mk_hashtags")==="none")return "";let t=String(mkT("mk_brand_hashtag")||"").trim();return t&&t[0]!=="#"?"#"+t.replace(/\s+/g,""):t}
+/* bağlantı: plan şablonunun utm() işleviyle aynı; tam adresin başına site eklenmez */
+function utm(link,src,content,site,camp){if(!link)return "";let m=String(link).match(/^([^#]*)(#.*)?$/);if(!m)return String(link);
+ return (/^https?:\/\//i.test(link)?"":site)+m[1]+(m[1].includes("?")?"&":"?")+"utm_source="+src+"&utm_medium=social&utm_campaign="+camp+"&utm_content="+content+(m[2]||"")}
+function formCtx(id){let site=String(state.domain_name||"").trim();if(site&&!/^https?:\/\//i.test(site))site="https://"+site.replace(/^\/+/,"");
+ let ids=window.SP?SP.sorted():[],pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase(),et=mkT("mk_period_label");
+ return {site:site.replace(/\/$/,""),camp:mkT("mk_utm_campaign")||(et?mkSlug(et):"sosyal"),no:(pre+"-SM-"+String(ids.indexOf(id)+1).padStart(3,"0")).toLowerCase(),tag:brandTag(),sat:catSat}}
+/* bir mecrada yayınlanacak tam metin: kendi metni, yoksa ortak metin (X'te plan şablonu gibi kanca + CTA + bağlantı), etiketlerle */
+function compose(r,p,c){let k=p.k,own=has(r,"cap_"+k),ownT=has(r,"tags_"+k),sat=c.sat(r.kategori),
+  link=r.link?(p.linksiz?"Link profilde 👆":utm(r.link,k,c.no,c.site,c.camp)):"",
+  tagTxt=(ownT?val(r,"tags_"+k):sat?"":val(r,"tags")).trim(),brand=sat?"":c.tag;
+ const add=(body,list)=>{let seen=new Set(tagsIn(body).map(x=>x.trim().toLocaleLowerCase("tr")));
+  return list.join(" ").split(/\s+/).filter(Boolean).filter(t=>{let l=t.toLocaleLowerCase("tr");if(seen.has(l))return false;seen.add(l);return true})};
+ if(k==="x"&&!own){let body=[val(r,"hook")||val(r,"title"),r.cta&&r.cta!=="—"&&!sat?"👉 "+r.cta:""].filter(Boolean).join("\n\n"),
+   T=add(body,[brand,tagTxt]);if(!ownT)T=T.slice(0,2);
+  let tail=(r.link&&!p.linksiz?"\n\n🔗 "+link:"")+(T.length?"\n"+T.join(" "):""),a=Array.from(body);
+  if(xlen(body+tail)>280){while(a.length>20&&xlen(a.join("")+"…"+tail)>280)a.pop();body=a.join("").trimEnd()+"…"}
+  return (body+tail).trim()}
+ let body=(own?val(r,"cap_"+k):val(r,"cap")||val(r,"hook")||val(r,"title")).split("{link}").join(link),
+  T=add(body,[brand,tagTxt]);
+ return (body+(T.length?"\n\n"+T.join(" "):"")).trim()}
+/* formda gösterilen sayaç ve notlar */
+function meter(r,p,c){let k=p.k,own=has(r,"cap_"+k),text=compose(r,p,c),n=count(k,text),hard=HARD[k],bad=false,out=[],notes=[];
+ let src=own?"platform metni":k==="x"?"kanca ve CTA'dan üretilen metin":has(r,"cap")?"ortak metin":"metin girilmedi";
+ if(hard){out.push(`${nf(n)} / ${nf(hard)} karakter (platform sınırı)`);bad=n>hard}else out.push(`${nf(n)} karakter`);
+ if(p.max&&p.max!==hard){out.push(`plan sınırı ${nf(p.max)}${hard?"":" (resmî sınır doğrulanmadı)"}`);if(n>p.max)bad=true}
+ let tc=tagsIn(text).length,m=HTAG[k];out.push(`${tc} etiket${m?` (en çok ${m})`:""}`);
+ if(m&&tc>m){bad=true;notes.push(k==="youtube"?"YouTube 60'tan çok etikette hepsini yok sayar.":`${p.ad} en çok ${m} etiket kabul eder.`)}
+ if(k==="threads"&&tc>1){bad=true;notes.push("Threads bir gönderide tek konu etiketi kabul eder.")}
+ let pol=sv("mk_hashtags");if(pol==="none"&&tc)notes.push("Etiket Politikası: etiket kullanılmaz.");
+ if(pol==="per_platform"){let o=opts(FI.mk_hashtags).find(x=>x.value===pol),re=((o&&o.label)||"").match(new RegExp(p.ad.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+" (\\d+–\\d+)"));if(re)notes.push(`Etiket Politikası: ${p.ad} ${re[1]} etiket.`)}
+ return {bad,text:`${src}: ${out.join(" · ")}${bad?" — ölçü dışı":""}${notes.length?" · "+notes.join(" "):""}`}}
+/* hesap adresi (Ortak Bilgiler › Sosyal Hesap Adresleri; salt okunur) */
+function account(id,p){let f=FI.mk_accounts,raw=f&&shown(f)?String(accVal(f)[p.k]||"").trim():"",url=mkUrl(raw),
+  go=`<button type="button" class="linkBtn" onclick="goToField('oc_accounts','mk_accounts')">Kararı aç</button>`;
+ if(!raw)return `<p class="prHint spAcc">Hesap: adres girilmemiş ${go}</p>`;
+ return `<p class="prHint spAcc">Hesap: ${url?`<a href="${E(url)}" target="_blank" rel="noopener noreferrer">${E(raw)}</a>`:`<span>${E(raw)}</span>`} ${go} <button type="button" class="prAdd spAccAdd" data-spacc="${E(p.k)}" ${q(id)}>Adresi metne ekle</button> <span class="spAccMsg" aria-live="polite"></span></p>`}
+function hidden(r){let on=new Set(plats().map(p=>p.k)),K=[...new Set(Object.keys(r).map(k=>(k.match(/^(?:cap|tags)_(.+)$/)||[])[1]).filter(k=>k&&!on.has(k)&&(has(r,"cap_"+k)||has(r,"tags_"+k))))];
+ return K.length?`<p class="prHint">Seçili olmayan platformların girdileri saklanıyor: ${E(K.map(allName).join(", "))}. Mecralar'da yeniden seçilince görünür.</p>`:""}
+const ownMark=(r,k)=>has(r,"cap_"+k)||has(r,"tags_"+k);
+function platBox(id,r){let P=plats();
+ if(!P.length)return `<p class="prHint">Platform seçilmemiş. <button type="button" class="linkBtn" onclick="goToField('mk_social','mk_platforms')">Pazarlama › Sosyal Medya › Mecralar</button> kararında seçilen platformlar burada sekme olur.</p>`+hidden(r);
+ let cur=P.some(p=>p.k===TAB[id])?TAB[id]:P[0].k,c=formCtx(id),sid=E(id);
+ let tabs=`<div class="spTabs" role="tablist" aria-label="Platform">${P.map(p=>`<button type="button" role="tab" class="spTab${p.k===cur?" on":""}" id="spt-${sid}-${p.k}" aria-controls="spp-${sid}-${p.k}" aria-selected="${p.k===cur}" tabindex="${p.k===cur?0:-1}" data-sptab="${p.k}" ${q(id)}>${E(p.ad)}<span class="spDot"${ownMark(r,p.k)?"":" hidden"} title="Bu platforma özel metin ya da etiket var"> ●</span></button>`).join("")}</div>`;
+ let panels=P.map(p=>{let m=meter(r,p,c),a=s=>`data-s="${s}" ${q(id)} aria-label="${E(p.ad)} ${s.startsWith("cap")?"gönderi metni":"etiketleri"}"`,
+   ph=p.k==="x"?"Boş bırakılırsa plan sayfasında kanca, CTA ve bağlantıdan üretilir (ortak metin X'te kullanılmaz)":"Boş bırakılırsa ortak metin kullanılır; {link} yazılan yere bağlantı gelir";
+  return `<div class="spPanel" role="tabpanel" id="spp-${sid}-${p.k}" aria-labelledby="spt-${sid}-${p.k}" data-sppanel="${p.k}"${p.k===cur?"":" hidden"}>${account(id,p)}${p.linksiz?`<p class="prHint">Bu mecrada tıklanabilir bağlantı yok; {link} yerine “Link profilde 👆” yazılır.</p>`:""}<label class="prF"><span>${E(p.ad)} gönderi metni</span><textarea class="control" rows="5" ${a("cap_"+p.k)} placeholder="${E(ph)}">${E(val(r,"cap_"+p.k))}</textarea></label><label class="prF"><span>${E(p.ad)} etiketleri</span><input class="control" type="text" ${a("tags_"+p.k)} value="${E(val(r,"tags_"+p.k))}" placeholder="Boş bırakılırsa ortak etiketler kullanılır" autocomplete="off"></label><small class="prMeter spMeter${m.bad?" bad":""}" data-spm="${p.k}">${E(m.text)}</small></div>`}).join("");
+ return tabs+panels+hidden(r)}
+/* format ve yerleşim: İçerik Formatları'ndaki formatın, seçili platformlardaki yerleşimleri */
+function placeText(r){let x=(MKT.formatlar||{})[r.f],P=plats();if(!x||!Array.isArray(x.plat)||!P.length)return "";
+ let wa=P.some(p=>p.k.startsWith("whatsapp")),L=x.plat.filter(t=>P.some(p=>t===p.ad||t.startsWith(p.ad+" "))||(wa&&t.startsWith("WhatsApp Durum")));
+ return L.length?`Format ve yerleşim · ${x.ad||(window.SP?SP.fmtAd(r.f):r.f)}: ${L.join(", ")}`:""}
+const sureOk=v=>/^[1-9]\d{0,4}$/.test(String(v).trim());
+const sureMsg=r=>has(r,"sure")&&!sureOk(r.sure)?"Süre tam sayı (saniye) olmalı.":"";
+function formatExtra(id,r){let t=placeText(r);
+ return `<p class="prHint spPlace"${t?"":" hidden"}>${E(t)}</p><div class="spSure"${DUR_F.includes(r.f)?"":" hidden"}><label class="prF"><span>Süre (saniye)</span><input class="control" type="text" inputmode="numeric" data-s="sure" ${q(id)} aria-label="Süre (saniye)" value="${E(val(r,"sure"))}" placeholder="ör. 30" autocomplete="off"></label><small class="prMeter bad spSureW" aria-live="polite">${E(sureMsg(r))}</small></div>`}
+/* hukuk görüşü ve yayın durumu */
+function flagged(id){if(!window.LG||!legalOn())return "";let c=formCtx(id).no.toUpperCase(),x=LG.items().find(i=>i.tur==="sosyal"&&i.ref.toUpperCase()===c);if(!x)return "";
+ return x.why.filter(w=>w[0]!=="kayit"&&w[0]!=="kapsam"&&w[2].length).map(w=>w[1]).join("; ")}
+function legalWarn(id,r){if(r.hukuk!=="yok")return "";let w=flagged(id);return w?`Metinde işaretlenen ifadeler var (${w}); “Gerekli değil” seçimi bu paylaşımı hukuk bekleyenlerden düşürür.`:""}
+function statusBox(id,r){let chk=(p,t)=>`<label class="blChk"><input type="checkbox" data-s="${p}" ${q(id)}${r[p]?" checked":""}> ${t}</label>`,
+  go=legalOn()?`<button type="button" class="linkBtn" onclick="goToField('ip_legal','ip_lg_review')">Hukuk İnceleme Listesi</button>`:`<span>Hukuk Değerlendirmesi kararı kapalı.</span> <button type="button" class="linkBtn" onclick="goToField('mk_legal','mk_legal_on')">Kararı aç</button>`;
+ return `<div class="blAct">${chk("onay","Onaylı")}${chk("yayinlandi","Yayınlandı")}</div><div class="blGrid"><label class="prF"><span>Hukuk görüşü</span><select class="control" data-native data-s="hukuk" ${q(id)} aria-label="Hukuk görüşü"><option value="">Seçin</option>${Object.entries(HUK).map(([v,t])=>`<option value="${v}"${v===r.hukuk?" selected":""}>${t}</option>`).join("")}</select></label><label class="prF"><span>Hukuk notu</span><input class="control" type="text" data-s="hukukNot" ${q(id)} aria-label="Hukuk notu" value="${E(val(r,"hukukNot"))}" placeholder="Kısa not" autocomplete="off"></label></div><small class="prMeter bad spHW" aria-live="polite">${E(legalWarn(id,r))}</small><p class="prHint">${go}</p>`}
+function sections(id,r){return [["Platforma göre metin",platBox(id,r)],["Yayın durumu",statusBox(id,r)]]}
+function badges(r){return `<span class="spBadges">${r.yayinlandi?`<span class="spBadge pub">Yayınlandı</span>`:""}${r.onay?`<span class="spBadge ok">Onaylı</span>`:""}${r.hukuk==="bekliyor"?`<span class="spBadge warn">Hukuk bekliyor</span>`:r.hukuk==="degisiklik"?`<span class="spBadge warn">Hukuk: değişiklik</span>`:""}</span>`}
+/* kayıt değişince formu yerinde güncelle */
+function onPut(id,p,d,r){if(!d)return;
+ if(p==="onay"||p==="yayinlandi"||p==="hukuk"){let b=d.querySelector(":scope>summary .spBadges");if(b)b.outerHTML=badges(r)}
+ if(p==="hukuk"||p==="cap"||p==="title"||p==="hook"||p==="cta"){let w=d.querySelector(".spHW");if(w)w.textContent=legalWarn(id,r)}
+ if(p==="f"){let t=placeText(r),a=d.querySelector(".spPlace");if(a){a.textContent=t;a.hidden=!t}let s=d.querySelector(".spSure");if(s)s.hidden=!DUR_F.includes(r.f)}
+ if(p==="sure"){let w=d.querySelector(".spSureW");if(w)w.textContent=sureMsg(r)}
+ let c=null;d.querySelectorAll(".spMeter").forEach(m=>{let x=plats().find(z=>z.k===m.dataset.spm);if(!x)return;c=c||formCtx(id);let v=meter(r,x,c);m.textContent=v.text;m.classList.toggle("bad",v.bad)});
+ d.querySelectorAll("[data-sptab]").forEach(t=>{let s=t.querySelector(".spDot");if(s)s.hidden=!ownMark(r,t.dataset.sptab)})}
+function show(btn){let box=btn.closest(".prBody"),id=JSON.parse(btn.dataset.r),k=btn.dataset.sptab;if(!box)return;TAB[id]=k;
+ box.querySelectorAll("[data-sptab]").forEach(t=>{let on=t.dataset.sptab===k;t.classList.toggle("on",on);t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1});
+ box.querySelectorAll("[data-sppanel]").forEach(x=>x.hidden=x.dataset.sppanel!==k)}
+document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".spBox [data-sptab],.spBox [data-spacc]");if(!b)return;
+ if(b.hasAttribute("data-sptab")){show(b);return}
+ if(!requireProject())return;
+ let id=JSON.parse(b.dataset.r),k=b.dataset.spacc,r=(window.SP?SP.store():{})[id];if(!r)return;
+ let url=mkUrl(String(accVal(FI.mk_accounts)[k]||"").trim())||String(accVal(FI.mk_accounts)[k]||"").trim(),
+  ta=b.closest(".spPanel").querySelector(`textarea[data-s="cap_${k}"]`),msg=b.parentElement.querySelector(".spAccMsg");if(!url||!ta)return;
+ let base=ta.value.trim()||(k==="x"?[r.hook||r.title,r.cta&&r.cta!=="—"?"👉 "+r.cta:"",r.link?"🔗 {link}":""].filter(Boolean).join("\n\n"):String(r.cap||"").trim());
+ if(base.includes(url)){if(msg)msg.textContent="Adres metinde zaten var.";return}
+ ta.value=base?base+"\n\n"+url:url;ta.dispatchEvent(new Event("input",{bubbles:true}));if(msg)msg.textContent="Adres eklendi."},true);
+document.addEventListener("keydown",e=>{let t=e.target;if(!t.matches||!t.matches(".spBox [data-sptab]")||!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+ let L=[...t.parentElement.querySelectorAll("[data-sptab]")],i=L.indexOf(t),n=e.key==="Home"?0:e.key==="End"?L.length-1:(i+(e.key==="ArrowRight"?1:-1)+L.length)%L.length;e.preventDefault();show(L[n]);L[n].focus()});
+/* içe aktarma, kural */
+function imp(x,r){const map=(o,pre)=>{if(o&&typeof o==="object"&&!Array.isArray(o))Object.entries(o).forEach(([k,v])=>{if(/^[a-z_]{1,30}$/.test(k)&&FI.mk_platforms.options.some(z=>z.value===k)){let t=Array.isArray(v)?v.join(pre==="tags_"?" ":"\n"):String(v==null?"":v).trim();if(t)r[pre+k]=t}})};
+ map(x.sosyal,"cap_");map(x.etiketler,"tags_");["sure","hukukNot"].forEach(k=>{if(x[k]!=null&&String(x[k]).trim())r[k]=String(x[k]).trim()})}
+function promptLines(){let P=plats();return (P.length?`\n- sosyal (isteğe bağlı): {"mecra": "o mecraya özel gönderi metni"}; etiketler (isteğe bağlı): {"mecra": "#Etiket"}; mecra anahtarları: ${P.map(p=>p.k+" ("+p.ad+(HARD[p.k]?", en çok "+HARD[p.k]+" karakter":p.max?", plan sınırı "+p.max:"")+")").join(", ")}. Yazılmayan mecrada cap ve tags kullanılır`:"")+"\n- sure (isteğe bağlı): Reels / video / Story süresi, saniye. Onay, yayınlandı ve hukuk görüşü yazma; bunlar elle işaretlenir"}
+function rule(S){let R=Object.values(S),own=R.filter(r=>Object.keys(r).some(k=>/^(cap|tags)_/.test(k)&&has(r,k))).length,ap=R.filter(r=>r.onay).length,pub=R.filter(r=>r.yayinlandi).length,
+  h=Object.entries(HUK).map(([k,t])=>[t.toLocaleLowerCase("tr"),R.filter(r=>r.hukuk===k).length]).filter(x=>x[1]),out=[];
+ if(own)out.push(`${own} paylaşımda platforma özel metin ya da etiket var (boş mecralarda ortak metin ve etiketler kullanılır; X'te metin kanca ve CTA'dan üretilir)`);
+ if(ap)out.push(`${ap} paylaşım onaylı`);if(pub)out.push(`${pub} paylaşım yayınlandı`);if(h.length)out.push(`hukuk görüşü: ${h.map(x=>x[0]+" "+x[1]).join(", ")}`);
+ return out.length?" "+out.join("; ").replace(/^./,c=>c.toLocaleUpperCase("tr"))+".":""}
+/* plan dosyası: paylasimlar[] üzerine sosyal{mecra}, yayinlandi; onay, süre ve (hukuk modülü kapalıysa) hukuk görüşü note'a */
+function mark(o,id){Object.defineProperty(o,"__sp",{value:id,enumerable:false})}
+function exp(L,B){let S=window.SP?SP.store():{},M=B.marka||{},SB=M.seriBasamak||3,PFX=String(M.onek||"MRK").toUpperCase(),
+  key=x=>String((x.d||x.tarih||"")+""+(x.t||x.saat||"")),order=L.slice().sort((a,b)=>key(a).localeCompare(key(b))),
+  site=String(M.site||"").replace(/\/$/,""),tag=String(M.etiket||"");if(tag.includes("{{"))tag="";
+ let mec=(B.mecralar||[]),sel=plats(),K=B.kategoriler||{},anyPub=false;
+ L.forEach(o=>{let r=S[o.__sp];if(!r)return;let c={site,camp:(B.donem||{}).utm||"sosyal",no:(PFX+"-SM-"+String(order.indexOf(o)+1).padStart(SB,"0")).toLowerCase(),tag,sat:k=>!!(K[k]||{}).saticisiz},out={};
+  sel.forEach(p=>{if(!ownMark(r,p.k))return;let m=mec.find(x=>x.k===p.k);if(!m||(m.format&&!m.format.includes(r.f)))return;let t=compose(r,{k:p.k,linksiz:!!m.linksiz},c);if(t)out[p.k]=t});
+  if(Object.keys(out).length)o.sosyal=out;
+  if(r.yayinlandi){o.yayinlandi=true;anyPub=true}
+  let n=[o.note,r.onay?"Onay: onaylı olarak işaretlendi.":"",DUR_F.includes(r.f)&&sureOk(val(r,"sure"))?`Süre: ${val(r,"sure").trim()} sn.`:"",
+   !legalOn()&&HUK[r.hukuk]?`Hukuk görüşü: ${HUK[r.hukuk].toLocaleLowerCase("tr")}${has(r,"hukukNot")?" — "+val(r,"hukukNot").trim():""}.`:""].filter(Boolean).join("\n");
+  if(n)o.note=n});
+ if(anyPub&&sv("mk_flow_published")!==false)B.yayinlandiKutusu=true;
+ return L}
+/* eksikler */
+if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments);try{if(!window.SP||!shown(FI[FID]))return L;let S=SP.store(),ids=Object.keys(S),go=`<button type="button" class="linkBtn" onclick="goToField('ip_social','${FID}')">İçerik Planlama › Sosyal Paylaşımlar</button>`,P=plats(),
+   over=ids.filter(i=>P.some(p=>ownMark(S[i],p.k)&&meter(S[i],p,formCtx(i)).bad)).length,pub=ids.filter(i=>S[i].yayinlandi).length;
+  if(over)L.push(`${over} paylaşımda platforma özel metin ya da etiket ölçü dışı — ${go}.`);
+  if(pub&&sv("mk_flow_published")===false)L.push(`${pub} paylaşım “Yayınlandı” işaretli ama Onay Akışı'nda yayınlandı işareti kapalı; plan sayfası kutuyu göstermez — ${go}.`)}catch(e){console.error("Paylaşım platform denetimi",e)}return L}}
+window.SPX={sections,formatExtra,badges,onPut,allCap:r=>{let P=plats();return P.length>0&&P.every(p=>has(r,"cap_"+p.k))},texts:r=>Object.keys(r).filter(k=>/^cap_/.test(k)).map(k=>r[k]),legalLabel,imp,promptLines,rule,mark,exp,compose,count};
 })();
 </script>
 <script id="v26-social">
@@ -11998,19 +12294,19 @@ function dateWarn(r){let w=[],P=BL.period();if(r.tarih&&!DRE.test(r.tarih))w.pus
 function fmtHint(f){let x=(typeof MKT!=="undefined"&&MKT.formatlar||{})[f];return x?[x.olcu,x.sure].filter(Boolean).join(" · "):""}
 function form(id,r){let g=p=>r[p]||"",h=BL.hunis(),Bl=blogs(),Pr=BL.prods(),Dy=BL.days(),Rf=refs(),cap=sv("mk_caption")==="structured"?"Kanca (ilk satır)\n\nAna mesaj\n\nCTA: {link}":"Gönderi metni; {link} yazılan yere UTM'li bağlantı gelir";
  let plan=`<div class="blGrid">${inp(id,"tarih","Yayın tarihi","text",g("tarih"),null,"YYYY-AA-GG")}${inp(id,"saat","Saat","text",g("saat"),null,"SS:DD")}</div><small class="prMeter bad spDW" aria-live="polite">${E(dateWarn(r).join(" "))}</small>`+
-  `<div class="blGrid">${sel(id,"f","Format",fmts(),g("f"))}${sel(id,"kategori","Kategori",BL.cats(),g("kategori"))}</div>`+(h?sel(id,"huni","Huni",h,g("huni")):"")+
+  `<div class="blGrid">${sel(id,"f","Format",fmts(),g("f"))}${sel(id,"kategori","Kategori",BL.cats(),g("kategori"))}</div>`+(h?sel(id,"huni","Huni",h,g("huni")):"")+(window.SPX?SPX.formatExtra(id,r):"")+
   inp(id,"title","Başlık (konu)","text",g("title"))+inp(id,"hook","Kanca (ilk 3 saniye / ilk satır)","area",g("hook"))+
   (Bl.length?sel(id,"konu","Bağlı blog yazısı",Bl,g("konu"),"Bağlı değil"):"")+`<div class="blGrid">${inp(id,"cta","CTA","text",g("cta"),{w:[2,6]})}${inp(id,"link","Bağlantı (hedef sayfa)","text",g("link"),null,"/blog/…")}</div>`;
  let ip=`<p class="prHint spFH">${E(fmtHint(g("f")))}</p>`+inp(id,"plan",g("f")==="C"?"Slayt planı (her satıra bir slayt)":g("f")==="R"?"Sahne planı (her satıra bir sahne)":"Görsel / içerik planı (her satıra bir madde)","lines",g("plan"),null,PLAN_PH[g("f")]||"")+
-  inp(id,"cap","Gönderi metni","lines",g("cap"),null,cap)+inp(id,"tags","Etiketler (#Etiket #Etiket)","text",g("tags"))+inp(id,"note","Üretim notu","area",g("note"));
+  inp(id,"cap",window.SPX?"Ortak metin":"Gönderi metni","lines",g("cap"),null,cap)+inp(id,"tags",window.SPX?"Ortak etiketler (#Etiket #Etiket)":"Etiketler (#Etiket #Etiket)","text",g("tags"))+inp(id,"note","Üretim notu","area",g("note"));
  let ex=(Pr.length?sel(id,"urun","İlgili ürün / hizmet",Pr,g("urun"),"İlişki yok"):"")+(Dy.length?sel(id,"ozelGun","Özel gün",Dy,g("ozelGun"),"Bağlı değil"):"")+(Rf.length?sel(id,"ref","Referans firma (müşteri hikâyesi)",Rf,g("ref"),"Yok"):"")+
   (sv("mk_lead_magnet")===true?`<label class="blChk"><input type="checkbox" data-s="dl" ${q(id)}${g("dl")?" checked":""}> 📥 İndirilebilir içeriğe yönlendirir</label>`:"");
- return [["Plan",plan],["İçerik planı",ip],["Bağlantılar",ex||`<p class="prHint">Ek bağlantı yok (ürün kaydı, özel gün takvimi ya da referans tanımlı değil).</p>`]].map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct"><button type="button" class="prAdd blDelRec" data-del ${q(id)}>Paylaşımı sil</button></div>`}
+ return [["Plan",plan],["İçerik planı",ip],...(window.SPX?SPX.sections(id,r):[]),["Bağlantılar",ex||`<p class="prHint">Ek bağlantı yok (ürün kaydı, özel gün takvimi ya da referans tanımlı değil).</p>`]].map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct"><button type="button" class="prAdd blDelRec" data-del ${q(id)}>Paylaşımı sil</button></div>`}
 function sorted(){let S=store();return Object.keys(S).sort((a,b)=>{let x=(S[a].tarih||"9999")+(S[a].saat||""),y=(S[b].tarih||"9999")+(S[b].saat||"");return x<y?-1:x>y?1:a<b?-1:1})}
-function fillPct(r){let P=["tarih","f","kategori","title","hook","plan","cap"];if(BL.hunis())P.push("huni");return Math.round(P.filter(p=>String(r[p]||"").trim()).length/P.length*100)}
+function fillPct(r){let P=["tarih","f","kategori","title","hook","plan","cap"];if(BL.hunis())P.push("huni");return Math.round(P.filter(p=>String(r[p]||"").trim()||(p==="cap"&&window.SPX&&SPX.allCap(r))).length/P.length*100)}
 function storyNote(){let fs=sv("mk_formats");if(!Array.isArray(fs)||!fs.includes("S"))return "Story formatı seçilmedi; plan sayfasında story türetilmez.";return storySel()?"Story'ler ayrı kayıt olarak (format Story) girilir.":"Story'ler plan sayfasında her paylaşımdan kendiliğinden türetilir (Pazarlama › Story Kullanımı).";}
 function box(f){let S=store(),ids=sorted(),pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase();
- let rows=ids.map((id,n)=>{let r=S[id],pc=fillPct(r);return `<details class="prRec" data-pid="${E(id)}"${OPEN.has(id)?" open":""}><summary><span class="prPath">${E(pre)}-SM-${String(n+1).padStart(3,"0")}</span><span class="prPath">${E(r.tarih||"tarih yok")}${r.saat?" "+E(r.saat):""}</span>${r.f?`<span class="prChip">${E(FMT_AD[r.f]||r.f)}</span>`:""}${r.huni?`<span class="prChip">${E(r.huni)}</span>`:""}<span class="prName">${E(r.title||"Başlıksız paylaşım")}</span>${r.konu?`<code class="prPath">${E(r.konu)}</code>`:""}<span class="prPct${pc===100?" ok":""}" title="Plan ve içerik alanlarının doluluğu">%${pc}</span></summary><div class="prBody">${OPEN.has(id)?form(id,r):""}</div></details>`}).join("");
+ let rows=ids.map((id,n)=>{let r=S[id],pc=fillPct(r);return `<details class="prRec" data-pid="${E(id)}"${OPEN.has(id)?" open":""}><summary><span class="prPath">${E(pre)}-SM-${String(n+1).padStart(3,"0")}</span><span class="prPath">${E(r.tarih||"tarih yok")}${r.saat?" "+E(r.saat):""}</span>${r.f?`<span class="prChip">${E(FMT_AD[r.f]||r.f)}</span>`:""}${r.huni?`<span class="prChip">${E(r.huni)}</span>`:""}<span class="prName">${E(r.title||"Başlıksız paylaşım")}</span>${window.SPX?SPX.badges(r):""}${r.konu?`<code class="prPath">${E(r.konu)}</code>`:""}<span class="prPct${pc===100?" ok":""}" title="Plan ve içerik alanlarının doluluğu">%${pc}</span></summary><div class="prBody">${OPEN.has(id)?form(id,r):""}</div></details>`}).join("");
  let imp=IMP?`<div class="blImp"><label class="prF"><span>Claude'un ürettiği paylaşım planını yapıştırın (JSON dizi ya da {"paylasimlar": […]})</span><textarea class="control" rows="8" id="spImpTx" aria-label="İçe aktarılacak JSON"></textarea></label><div class="blAct"><button type="button" class="btn dark" data-impgo>İçe aktar</button><button type="button" class="btn" data-impcopy>Claude için talimatı kopyala</button><button type="button" class="btn" data-impx>Vazgeç</button></div><p class="prHint" id="spImpMsg" aria-live="polite"></p></div>`:"";
  return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox spBox"><div class="prHead"><p><b>${ids.length}</b> paylaşım · ${E(storyNote())}</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Paylaşım ekle</button><button type="button" class="prAdd" data-imp>İçe aktar (JSON)</button></div></div>${imp}${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz paylaşım yok. “+ Paylaşım ekle” ile ekleyin, Claude'un ürettiği planı içe aktarın${["hub","mixed"].includes(sv("mk_derive"))?" ya da İçerik Planlama › Blog Yazıları'nda bir yazının “Paylaşım taslakları oluştur” düğmesini kullanın":""}.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
 /* kayıt işlemleri */
@@ -12018,7 +12314,7 @@ function nextId(){let S=store(),n=Object.keys(S).map(k=>+((k.match(/^P-(\d+)$/)|
 function commit(redraw){let S=store();if(Object.keys(S).length)state[FID]=S;else delete state[FID];faAuto(FID);save();renderRules();renderProgress();if(redraw)refreshField(FID)}
 function put(id,p,v){let S=store();S[id]=S[id]||{};if(v===""||v===false)delete S[id][p];else S[id][p]=v;state[FID]=S;commit(false);
  let d=document.querySelector(`.prRec[data-pid="${CSS.escape(id)}"]`);if(!d)return;let k=S[id],pc=d.querySelector(".prPct");if(pc){let x=fillPct(k);pc.textContent="%"+x;pc.classList.toggle("ok",x===100)}
- if(p==="title"){let n=d.querySelector(".prName");if(n)n.textContent=v||"Başlıksız paylaşım"}if(p==="tarih"||p==="saat"){let w=d.querySelector(".spDW");if(w)w.textContent=dateWarn(k).join(" ")}if(p==="f"){let h=d.querySelector(".spFH");if(h)h.textContent=fmtHint(v)}}
+ if(p==="title"){let n=d.querySelector(".prName");if(n)n.textContent=v||"Başlıksız paylaşım"}if(p==="tarih"||p==="saat"){let w=d.querySelector(".spDW");if(w)w.textContent=dateWarn(k).join(" ")}if(p==="f"){let h=d.querySelector(".spFH");if(h)h.textContent=fmtHint(v)}if(window.SPX)SPX.onPut(id,p,d,k)}
 document.addEventListener("toggle",e=>{let d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.dataset.pid)return;let id=d.dataset.pid;if(d.open){OPEN.add(id);let b=d.querySelector(".prBody");if(b&&!b.children.length)b.innerHTML=form(id,store()[id]||{})}else OPEN.delete(id)},true);
 document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".spBox")||!t.dataset.s)return;if(!requireProject()){refreshField(FID);return}let id=JSON.parse(t.dataset.r);put(id,t.dataset.s,t.type==="checkbox"?(t.checked?"1":""):t.value);
  if(t.dataset.s==="cta"){let m=t.parentElement.querySelector(".prMeter");if(m){let w=document.createElement("div");w.innerHTML=BL.meter(t.value,{w:[2,6]});m.replaceWith(w.firstChild)}}},true);
@@ -12037,7 +12333,7 @@ function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: 
  let S=store(),add=0,upd=0,skip=0,pm={},pi=typeof window.prIdMap==="function"?window.prIdMap():{};Object.entries(pi).forEach(([k,v])=>pm[v]=k);
  L.forEach(x0=>{if(!x0||typeof x0!=="object"){skip++;return}let x={};Object.entries(x0).forEach(([k,v])=>x[MAP[k]||k]=v);let id=String(x.id||"").trim();if(!/^[A-Za-z0-9_-]{1,40}$/.test(id))id="";
   if(!x.title&&!(id&&S[id])){skip++;return}let r={};AL.forEach(k=>{if(x[k]!=null&&String(x[k]).trim())r[k]=String(x[k]).trim()});["plan","cap"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});
-  if(Array.isArray(x.tags))r.tags=x.tags.join(" ");if(r.urun)r.urun=pm[r.urun]||r.urun;if(x.dl===true||x.dl==="1")r.dl="1";
+  if(Array.isArray(x.tags))r.tags=x.tags.join(" ");if(r.urun)r.urun=pm[r.urun]||r.urun;if(x.dl===true||x.dl==="1")r.dl="1";if(window.SPX)SPX.imp(x,r);
   if(r.tarih&&!DRE.test(r.tarih)){skip++;return}if(id&&S[id]){Object.assign(S[id],r);upd++}else{let n=id&&!S[id]?id:nextId();S[n]=r;state[FID]=S;add++}});
  commit(true);return `${add} paylaşım eklendi, ${upd} paylaşım güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}
 function impPrompt(){let P=BL.period(),c=BL.cats().map(x=>x[0]+" ("+x[1]+")").join(", "),h=(BL.hunis()||[]).map(x=>x[1]).join(", "),b=blogs().map(x=>x[1]).slice(0,40).join("\n  ");
@@ -12048,7 +12344,7 @@ function impPrompt(){let P=BL.period(),c=BL.cats().map(x=>x[0]+" ("+x[1]+")").jo
 - cat: kategori anahtarı: ${c||"—"}${h?`\n- h: huni (${h})`:""}
 - title: konu, hook: ilk 3 saniye / ilk satır, plan: dizi (Reels'te sahneler, Carousel'de slaytlar, tek görselde görsel maddeleri)
 - cap: gönderi metni; bağlantının geleceği yere {link} yaz${sv("mk_caption")==="structured"?" (kanca + ana mesaj + CTA + etiketler yapısında)":""}
-- cta, link (hedef sayfa), tags ("#Etiket #Etiket")${b?`\n- konu: bağlı blog yazısının kimliği (varsa):\n  ${b}`:""}
+- cta, link (hedef sayfa), tags ("#Etiket #Etiket")${window.SPX?SPX.promptLines():""}${b?`\n- konu: bağlı blog yazısının kimliği (varsa):\n  ${b}`:""}
 Rakam, fiyat ve müşteri adı uydurma; müşteri adı yalnız yazılı onaylı referanslar için kullanılır.`}
 document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".spBox button");if(!b)return;
  if(b.hasAttribute("data-add")){if(!requireProject())return;let id=nextId(),S=store(),P=BL.period();S[id]={title:""};if(P)S[id].tarih=P[0];let f=fmts()[0];if(f)S[id].f=f[0];state[FID]=S;OPEN.add(id);commit(true);let x=document.querySelector(`.prRec[data-pid="${CSS.escape(id)}"] [data-s="title"]`);if(x)x.focus()}
@@ -12061,13 +12357,13 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
 function dist(){let S=store(),c={};Object.values(S).forEach(r=>{let k=FMT_AD[r.f]||r.f||"format yok";c[k]=(c[k]||0)+1});return Object.entries(c).map(([k,n])=>k+" "+n).join(", ")}
 function recSum(){let n=Object.keys(store()).length;return n?n+" paylaşım":""}
 function recRule(){let S=store(),ids=sorted(),d=ids.map(i=>S[i].tarih).filter(Boolean);
- return `Sosyal paylaşım kayıtları: ${ids.length} paylaşım${d.length?` (${d[0]} – ${d[d.length-1]})`:""}; format dağılımı: ${dist()}. Her kaydın tarihi, formatı, kategorisi, hunisi, kancası, sahne / slayt planı ve gönderi metni plan dosyasının Konular › Sosyal paylaşımlar bölümüne aktarılır; mecra metinleri bu gönderi metninden mecranın karakter sınırına ve bağlantı davranışına göre uyarlanır. ${storyNote()}`}
+ return `Sosyal paylaşım kayıtları: ${ids.length} paylaşım${d.length?` (${d[0]} – ${d[d.length-1]})`:""}; format dağılımı: ${dist()}. Her kaydın tarihi, formatı, kategorisi, hunisi, kancası, sahne / slayt planı ve gönderi metni plan dosyasının Konular › Sosyal paylaşımlar bölümüne aktarılır; mecra metinleri bu gönderi metninden mecranın karakter sınırına ve bağlantı davranışına göre uyarlanır. ${storyNote()}${window.SPX?SPX.rule(S):""}`}
 window.REC[FID]={isset:()=>Object.keys(store()).some(k=>filled(store()[k])),rule:recRule,sum:recSum,box};
 /* plan dosyasına aktarım */
 function exportList(B){let S=store(),pm=typeof window.prIdMap==="function"?window.prIdMap():{},K=Object.keys(B.kategoriler||{}),og=B.ozelGunler?new Set((B.ozelGunler.liste||[]).map(x=>x.id)):null,bl=new Set((B.bloglar||[]).map(x=>x.id)),FS=Object.keys(B.formatlar||{});
  return sorted().filter(id=>{let f=S[id].f;return f&&(f==="S"?storySel():FS.includes(f))}).map(id=>{let r=S[id],o={f:r.f};if(r.tarih)o.d=r.tarih;if(r.saat)o.t=r.saat;if(r.kategori&&K.includes(r.kategori))o.cat=r.kategori;if(r.huni&&BL.hunis())o.h=r.huni;if(r.dl)o.dl=true;
-  ["title","hook","cap","cta","link","tags","note","ref"].forEach(k=>{if(r[k])o[k]=r[k]});if(r.plan)o.plan=lines(r.plan);if(r.konu&&bl.has(r.konu))o.konu=r.konu;if(r.urun&&B.urunler&&pm[r.urun])o.urun=pm[r.urun];if(r.ozelGun&&og&&og.has(r.ozelGun))o.ozelGun=r.ozelGun;return o})}
-if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{let L=exportList(B);if(L.length)B.paylasimlar=L;let fs=Array.isArray(state.mk_formats)?state.mk_formats:[];if(!fs.includes("S")||storySel())B.storyTuret=false}catch(e){console.error("Paylaşım kayıtları aktarımı",e)}return B}}
+  ["title","hook","cap","cta","link","tags","note","ref"].forEach(k=>{if(r[k])o[k]=r[k]});if(r.plan)o.plan=lines(r.plan);if(r.konu&&bl.has(r.konu))o.konu=r.konu;if(r.urun&&B.urunler&&pm[r.urun])o.urun=pm[r.urun];if(r.ozelGun&&og&&og.has(r.ozelGun))o.ozelGun=r.ozelGun;if(window.SPX)SPX.mark(o,id);return o})}
+if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{let L=exportList(B);if(window.SPX)L=SPX.exp(L,B);if(L.length)B.paylasimlar=L;let fs=Array.isArray(state.mk_formats)?state.mk_formats:[];if(!fs.includes("S")||storySel())B.storyTuret=false}catch(e){console.error("Paylaşım kayıtları aktarımı",e)}return B}}
 if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments),S=store(),ids=Object.keys(S),c=`<button type="button" class="linkBtn" onclick="goToField('ip_social','${FID}')">İçerik Planlama › Sosyal Paylaşımlar</button>`,F0=fmts().map(x=>x[0]);if(storySel())F0.push("S");
  let nf=ids.filter(i=>!S[i].f||!F0.includes(S[i].f)),nd=ids.filter(i=>!S[i].tarih||!DRE.test(S[i].tarih)),P=BL.period(),out=P?ids.filter(i=>S[i].tarih&&DRE.test(S[i].tarih)&&(S[i].tarih<P[0]||S[i].tarih>P[1])):[];
  if(nf.length)L.push(`${nf.length} paylaşımın formatı yok ya da İçerik Formatları'nda seçili değil; bu paylaşımlar plan dosyasına aktarılmaz — ${c}.`);if(nd.length)L.push(`${nd.length} paylaşımın tarihi yok ya da YYYY-AA-GG biçiminde değil — ${c}.`);if(out.length)L.push(`${out.length} paylaşımın tarihi plan döneminin dışında — ${c}.`);return L}}
@@ -12353,6 +12649,100 @@ if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_m
 window.mlImport=imp;window.mlPrompt=impPrompt;window.ML={store,sorted};
 })();
 </script>
+<script id="v26-events-plus">
+/* Etkinlik Kayıtları ek alanları (2026-12-29, kullanıcı isteği): katılım / oturum kaydı bağlantısı ve üç çıkarım (plan
+   metinlerindeki [KATILIM BAĞLANTISI], [KAYIT BAĞLANTISI], [3 ÇIKARIM] yer tutucularını doldurur), aktivite başına Yapıldı / Süre /
+   Hukuk durumu (akt kaydında ok, sure, hukuk, hnot), aktivite süzgeci, "Tarihi geçti" ve metin–tarih uyarısı, kalan gün durumu.
+   Form v26-events.js'tedir; bu blok window.ETX kancalarını sağlar. Plan dosyası: süre isGucu.kayitlar'a, hukuk durumu (modül
+   açıkken) hukuk.kayitlar'a aktivite koduyla yazılır (KILAVUZ 18.11 / 18.12); modül kapalıysa aktivitenin notuna.
+   Kaynak docs/v26/v26-events-plus.{js,css} → docs/v26/etkinlik_alan_ekle.py */
+(function(){
+const FID="ip_events_rec";
+if(!FI[FID])return;
+const F={};/* etkinlik başına süzgeç (kaydedilmez) */
+const DRE=/^\d{4}-\d{2}-\d{2}$/,URLRE=/^(https?:\/\/\S+|\/(?!\/)\S*)$/i;
+const FAZ={hazirlik:"Hazırlık",duyuru:"Duyuru ve kayıt",hatirlatma:"Hatırlatma",gun:"Etkinlik günü",sonrasi:"Etkinlik sonrası"};
+const KAN={ic:"İç iş",eposta:"E-posta",linkedin:"LinkedIn",instagram:"Instagram",facebook:"Facebook",x:"X",whatsapp:"WhatsApp Kanalı",meta:"Meta Ads",google:"Google Ads"};
+const HUK={yok:"Gerekli değil",bek:"Beklemede",inc:"İncelemede",uygun:"Uygun",sartli:"Şartlı uygun",duzelt:"Düzeltme gerekli",red:"Uygun değil"};
+/* aktivite sırasına göre (0 tabanlı) öneri: A01, A02, A04, A10, A11, A24 */
+const HINT={0:"form ve ticari ileti izin kutusu",1:"konuşmacı fotoğrafı onayı",3:"ticari elektronik ileti",9:"reklam metni ve hedefleme",10:"reklam metni",23:"katılımcı verisinin CRM'e aktarımı"};
+/* sabit zaman ifadesi: [ifade, etkinlikten kaç gün önce] — A13, A15, A16, A17, A18, A19, A20 */
+const SAY={12:["bir hafta",7],14:["son 2 gün",2],15:["yarın",1],16:["yarın",1],17:["yarın",1],18:["bugün",0],19:["30 dakika sonra",0]};
+const q=k=>`data-r='${E(JSON.stringify(k))}'`;
+const val=(r,p)=>String((r||{})[p]||"");
+const lines=s=>String(s||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const store=()=>window.ET?ET.store():{};
+const akt=(r,aid)=>((r&&r.akt)||{})[aid]||{};
+const legalOn=()=>state.mk_legal_on===true||state.mk_flow==="legal";
+function today(){if(window.__etToday)return window.__etToday;let n=new Date(),p=x=>String(x).padStart(2,"0");return n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate())}
+const days=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/864e5);
+function mins(v){v=String(v||"").trim();let m,n=0;if(/^\d{1,4}$/.test(v))n=+v;else if((m=v.match(/^(\d{1,2}):([0-5]\d)$/)))n=+m[1]*60+ +m[2];return n>=1&&n<=1440?n:0}
+const sureTxt=n=>n>=60?`${Math.floor(n/60)} sa${n%60?" "+n%60+" dk":""}`:`${n} dk`;
+const live=(id,r)=>window.ET?ET.acts(id,r).filter(a=>!a.x):[];
+const done=(r,a)=>!!akt(r,a.aid).ok;
+/* ---- bağlantılar ve çıkarımlar ---- */
+function linkWarn(r,p){let v=val(r,p).trim();return v&&!URLRE.test(v)?"Adres http(s):// ya da / ile başlamalı; hatalıyken plan metnindeki yer tutucu olduğu gibi kalır.":""}
+function links(id,r){const inp=(p,label,ph)=>`<div><label class="prF"><span>${label}</span><input class="control" type="text" inputmode="url" data-m="${p}" ${q(id)} aria-label="${label}" value="${E(val(r,p))}" placeholder="${ph}" autocomplete="off"></label><small class="prMeter bad etLW" data-w="${p}" aria-live="polite">${E(linkWarn(r,p))}</small></div>`;
+ return `<div class="blGrid">${inp("katilim","Katılım bağlantısı","https://…")}${inp("kayit","Oturum kaydı bağlantısı (etkinlikten sonra)","https://… ya da /yol/")}</div><label class="prF"><span>Üç ana çıkarım (her satıra bir çıkarım)</span><textarea class="control" rows="3" data-m="cikarim" ${q(id)} aria-label="Üç ana çıkarım" placeholder="Birinci çıkarım\nİkinci çıkarım\nÜçüncü çıkarım">${E(val(r,"cikarim"))}</textarea></label><p class="prHint">Dolu olan alan, plan dosyasındaki aktivite metinlerinde [KATILIM BAĞLANTISI], [KAYIT BAĞLANTISI] ve [3 ÇIKARIM] yerine yazılır; boş olan yer tutucu olarak kalır.</p>`}
+/* ---- aktivite satırı ---- */
+function flags(r,a){let o=akt(r,a.aid),out=[];
+ if(!o.ok&&a.d<today())out.push(`<span class="etBadge late">Tarihi geçti</span>`);
+ let s=SAY[a.i];if(s&&DRE.test(a.d)&&DRE.test(r.d||"")){let n=days(a.d,r.d);if(n!==s[1])out.push(`<span class="etBadge warn">Metin “${s[0]}” diyor ama tarih ${n===0?"etkinlik günü":"etkinlikten "+Math.abs(n)+" gün "+(n>0?"önce":"sonra")}</span>`)}
+ if(HINT[a.i]&&!o.hukuk)out.push(`<span class="etBadge hint">Hukuk incelemesi önerilir: ${HINT[a.i]}</span>`);
+ return `<span class="etFlags">${out.join("")}</span>`}
+function prog(id,r,a){let o=akt(r,a.aid),k=q([id,a.aid]),sv=String(o.sure||"");
+ return `<div class="etPr"><label class="blChk"><input type="checkbox" data-a="ok" ${k}${o.ok?" checked":""} aria-label="${E(a.baslik+" — yapıldı")}"> Yapıldı</label>`+
+  `<input class="control etSure" type="text" data-a="sure" ${k} value="${E(sv)}" aria-label="${E(a.baslik+" — süre (dakika ya da sa:dk)")}" placeholder="Süre: 45 / 1:30" title="Dakika (45) ya da sa:dk (1:30), en çok 1440 dakika" autocomplete="off">`+
+  `<select class="control" data-native data-a="hukuk" ${k} aria-label="${E(a.baslik+" — hukuk durumu")}"><option value="">Hukuk: seçin</option>${Object.entries(HUK).map(([v,t])=>`<option value="${v}"${o.hukuk===v?" selected":""}>${t}</option>`).join("")}</select>`+
+  `<input class="control etHn" type="text" data-a="hnot" ${k} value="${E(o.hnot||"")}" aria-label="${E(a.baslik+" — hukuk notu")}" placeholder="Hukuk notu" autocomplete="off"></div>`}
+function valid(t,v){if(t.dataset.a!=="sure")return true;let ok=!v||!!mins(v);t.setAttribute("aria-invalid",ok?"false":"true");return ok}
+/* ---- süzgeç ---- */
+const flt=id=>F[id]||(F[id]={faz:"",kanal:"",dur:"",q:""});
+function match(id,r,a){let f=flt(id),o=akt(r,a.aid);if(f.faz&&a.faz!==f.faz)return false;if(f.kanal&&a.kanal!==f.kanal)return false;if(f.dur==="bek"&&o.ok)return false;if(f.dur==="ok"&&!o.ok)return false;
+ let s=norm(f.q||"").trim();return !s||norm([a.aid,a.baslik,a.tur,a.sorumlu,KAN[a.kanal]||a.kanal].join(" ")).includes(s)}
+function total(r,A){let n=0,c=0;A.forEach(a=>{let m=mins(akt(r,a.aid).sure);if(m){n+=m;c++}});return n?`Toplam süre: ${sureTxt(n)} (${c} aktivite)`:""}
+const shownTxt=(id,r,A)=>{let n=A.filter(a=>match(id,r,a)).length;return n===A.length?"":`${n} / ${A.length} aktivite gösteriliyor`};
+function bar(id,r,A){let f=flt(id),sel=(k,label,opts)=>`<select class="control" data-native data-etf="${k}" ${q(id)} aria-label="${label}"><option value="">${label}: tümü</option>${opts.map(([v,t])=>`<option value="${v}"${f[k]===v?" selected":""}>${E(t)}</option>`).join("")}</select>`,
+  faz=Object.entries(FAZ).filter(([v])=>A.some(a=>a.faz===v)),kan=Object.entries(KAN).filter(([v])=>A.some(a=>a.kanal===v));
+ return `<div class="etFilt">${sel("faz","Aşama",faz)}${sel("kanal","Kanal",kan)}${sel("dur","Durum",[["bek","Bekleyen"],["ok","Yapılan"]])}<input class="control" type="search" data-etf="q" ${q(id)} value="${E(f.q)}" placeholder="Aktivite ara" aria-label="Aktivite ara"></div><p class="prHint"><span class="etTot">${E(total(r,A))}</span> <span class="etShown" aria-live="polite">${E(shownTxt(id,r,A))}</span></p>`}
+function apply(box,id){let r=store()[id];if(!r)return;let A=live(id,r),M=new Map(A.map(a=>[a.aid,a]));
+ box.querySelectorAll(".etAL>li.etA[data-aid]").forEach(li=>{let a=M.get(li.dataset.aid);if(a)li.hidden=!match(id,r,a)});
+ let s=box.querySelector(".etShown");if(s)s.textContent=shownTxt(id,r,A)}
+["input","change"].forEach(ev=>document.addEventListener(ev,e=>{let t=e.target;if(!t.closest||!t.dataset.etf||!t.closest(".etBox"))return;let id=JSON.parse(t.dataset.r);flt(id)[t.dataset.etf]=t.value;let box=t.closest(".prBody");if(box)apply(box,id)},true));
+/* ---- başlık ve yerinde güncelleme ---- */
+function head(id,r){if(!DRE.test(r.d||""))return "";let n=days(today(),r.d),A=live(id,r),y=A.filter(a=>done(r,a)).length;
+ return `<span class="etBadge ${n>0?"plan":n===0?"late":"past"}">${n>0?"Planlandı · "+n+" gün":n===0?"Bugün":"Tamamlandı"}</span>${A.length?`<span class="etBadge ${y===A.length?"ok":"plan"}">${y}/${A.length} yapıldı</span>`:""}`}
+function onAct(id,aid){let r=store()[id],li=document.querySelector(`.etA[data-aid="${CSS.escape(aid)}"]`);if(!r||!li)return;let A=live(id,r),a=A.find(x=>x.aid===aid);if(!a)return;
+ let fl=li.querySelector(".etFlags");if(fl)fl.outerHTML=flags(r,a);
+ let box=li.closest(".prBody"),t=box&&box.querySelector(".etTot");if(t)t.textContent=total(r,A);
+ let d=li.closest(".prRec"),h=d&&d.querySelector(":scope>summary"),H=document.createElement("div");H.innerHTML=head(id,r);
+ if(h){let old=[...h.querySelectorAll(".etBadge")],nw=[...H.children];if(old.length===nw.length)old.forEach((x,i)=>{x.className=nw[i].className;x.textContent=nw[i].textContent})}}
+function onPut(id,p,d){let r=store()[id]||{};if(p==="katilim"||p==="kayit"){let w=d.querySelector(`.etLW[data-w="${p}"]`);if(w)w.textContent=linkWarn(r,p)}}
+/* ---- kural ---- */
+function rule(S,ids){let n=0,y=0,m=0,h={},links=0;ids.forEach(id=>{let r=S[id];live(id,r).forEach(a=>{let o=akt(r,a.aid);n++;if(o.ok)y++;m+=mins(o.sure);if(HUK[o.hukuk])h[o.hukuk]=(h[o.hukuk]||0)+1});if(["katilim","kayit","cikarim"].some(k=>val(r,k).trim()))links++});
+ let out=[];if(y)out.push(`${y}/${n} aktivite yapıldı`);if(m)out.push(`kaydedilen iş süresi ${sureTxt(m)}`);let H=Object.entries(HUK).filter(([k])=>h[k]).map(([k,t])=>t.toLocaleLowerCase("tr")+" "+h[k]);if(H.length)out.push(`aktivite hukuk durumu: ${H.join(", ")}`);if(links)out.push(`${links} etkinlikte katılım / kayıt bağlantısı ya da çıkarım girildi`);
+ return out.length?" "+out.join("; ").replace(/^./,c=>c.toLocaleUpperCase("tr"))+".":""}
+/* ---- plan dosyası ---- */
+function reps(r,site){let o=[],url=p=>{let v=val(r,p).trim();if(!v||!URLRE.test(v))return "";return v[0]==="/"?(site?site+v:""):v},C=lines(r.cikarim);
+ let k=url("katilim"),o2=url("kayit");if(k)o.push(["[KATILIM BAĞLANTISI]",k]);if(o2)o.push(["[KAYIT BAĞLANTISI]",o2]);if(C.length)o.push(["[3 ÇIKARIM]",C.length>1?"\n"+C.map((x,i)=>`${i+1}) ${x}`).join("\n"):C[0]]);return o}
+function sub(v,R){if(typeof v==="string"){R.forEach(([a,b])=>v=v.split(a).join(b));return v}if(Array.isArray(v))return v.map(x=>sub(x,R));return v}
+function plan(B,L){let S=store(),site=String((B.marka||{}).site||"").replace(/\/$/,""),ig=[];if(site.includes("{{"))site="";
+ L.forEach(e=>{let r=S[e.id];if(!r)return;let R=reps(r,site);
+  (e.aktiviteler||[]).forEach(a=>{let o=akt(r,a.id),note=[];
+   if(R.length){["alanlar","maddeler"].forEach(k=>{if(a[k])a[k]=sub(a[k],R)});if(a.not&&R.some(x=>a.not.includes(x[0])))delete a.not}
+   if(a.not)note.push(a.not);
+   if(o.ok)note.push("Yapıldı olarak işaretlendi.");
+   let m=mins(o.sure);if(m){if(B.isGucu)ig.push({id:"ig-"+a.id.toLowerCase(),tur:"etkinlik",ref:a.id,d:a.d,dk:m,kisi:a.sorumlu||"",not:"Etkinlik aktivite planından"});else note.push(`Süre: ${sureTxt(m)}.`)}
+   if(!legalOn()&&HUK[o.hukuk])note.push(`Hukuk durumu: ${HUK[o.hukuk].toLocaleLowerCase("tr")}${o.hnot?" — "+o.hnot:""}.`);
+   if(note.length)a.not=note.join("\n")})});
+ if(ig.length)B.isGucu.kayitlar=(Array.isArray(B.isGucu.kayitlar)?B.isGucu.kayitlar:[]).concat(ig)}
+/* ---- hukuk inceleme listesi: durumu girilen aktiviteler ---- */
+function legalItems(){let S=store(),out=[];Object.keys(S).forEach(id=>{let r=S[id];live(id,r).forEach(a=>{let o=akt(r,a.aid);if(!o.hukuk||o.hukuk==="yok"||!HUK[o.hukuk])return;
+  let ek=a.ek||{},tx=[r.ad,a.baslik].concat((ek.alanlar||[]).map(x=>x[1]),ek.maddeler||[]).filter(Boolean).join("\n").split("{ad}").join(r.ad||"").split("{kisaAd}").join(r.kisaAd||r.ad||"").split("{ucret}").join(r.ucret||"").split("{format}").join(r.format||"");
+  out.push({tur:"etkinlik",ref:a.aid,d:a.d,ad:`${r.ad||id} · ${a.baslik}`,tx,hk:o.hukuk,hkl:HUK[o.hukuk],hkn:o.hnot||""})})});return out}
+window.ETX={links,flags,prog,valid,match,bar,head,onAct,onPut,rule,plan,legalItems,mins,label:k=>HUK[k]||k};
+})();
+</script>
 <script id="v26-events">
 /* 13.8 Etkinlikler — kayıt düzenleyicisi (2026-11-15). Kullanıcı kararları: bilgi + program (ad, kısa ad, tür, sayfa yolu, tarih,
    başlangıç / bitiş saati, format, ücret, son kayıt, konuşmacılar, program, konular, hedef kitle, sunulanlar, notlar); aktivite
@@ -12415,10 +12805,10 @@ function warn(r){let w=[],P=BL.period();["d","kayitSon"].forEach(k=>{if(r[k]&&!D
  if(TRE.test(r.bas||"")&&TRE.test(r.bit||"")&&r.bit<r.bas)w.push("Bitiş saati başlangıçtan önce.");return w}
 function actHtml(id,r){let A=acts(id,r),m=planMode();if(m==="none")return `<p class="prHint">Pazarlama › Etkinlikler › Aktivite Planı “Plan yok”; aktivite kurulmaz. Plan için kararı değiştirin.</p>`;
  if(!r.d||!DRE.test(r.d))return `<p class="prHint">Aktivite planı etkinlik tarihi girilince kurulur.</p>`;
- let on=A.filter(a=>!a.x),off=A.filter(a=>a.x),row=a=>`<li class="etA${a.ed?" etEd":""}" data-aid="${E(a.aid)}"><code class="prPath" title="Etkinliğe göre gün farkı">${E(tLab(a.gun))}</code><span class="etTi"><span class="prChip">${E(KAN[a.kanal]||a.kanal)}</span> ${E(a.baslik)}<small>${E(FAZ[a.faz]||a.faz)} · ${E(a.tur)} · ${E(a.aid)}</small></span>`+
+ let on=A.filter(a=>!a.x),off=A.filter(a=>a.x),row=a=>`<li class="etA${a.ed?" etEd":""}" data-aid="${E(a.aid)}"${window.ETX&&!ETX.match(id,r,a)?" hidden":""}><code class="prPath" title="Etkinliğe göre gün farkı">${E(tLab(a.gun))}</code><span class="etTi"><span class="prChip">${E(KAN[a.kanal]||a.kanal)}</span> ${E(a.baslik)}<small>${E(FAZ[a.faz]||a.faz)} · ${E(a.tur)} · ${E(a.aid)}</small>${window.ETX?ETX.flags(r,a):""}</span>`+
   `<input class="control" type="text" data-a="d" ${q([id,a.aid])} value="${E(a.d)}" aria-label="${E(a.baslik+" — tarih")}" placeholder="YYYY-AA-GG"><input class="control" type="text" data-a="t" ${q([id,a.aid])} value="${E(a.t)}" aria-label="${E(a.baslik+" — saat")}" placeholder="SS:DD"><input class="control" type="text" data-a="s" ${q([id,a.aid])} value="${E(a.sorumlu)}" aria-label="${E(a.baslik+" — sorumlu")}">`+
-  `<span class="etBt">${a.ed?`<button type="button" class="linkBtn" data-ar ${q([id,a.aid])} title="Elle girilen tarih, saat ve sorumluyu siler; hesaplanan değerlere döner">Sıfırla</button>`:""}<button type="button" class="linkBtn" data-ax ${q([id,a.aid])}>Çıkar</button></span></li>`;
- return `<p class="prHint">${m==="short"?"Kısa plan":"Standart plan"} · ${on.length} aktivite (${E(on[0]?on[0].d:"")} – ${E(on.length?on[on.length-1].d:"")}). Hafta sonu ve resmî tatile düşen aktivite en yakın iş gününe kayar; elle değiştirdiğiniz tarih, saat ve sorumlu etkinlik tarihi değişince korunur. Metinler (e-posta, gönderi, reklam) plan dosyasında, şablonun Etkinlikler sekmesinde açılır.</p><ul class="etAL">${on.map(row).join("")}</ul>`+
+  `<span class="etBt">${a.ed?`<button type="button" class="linkBtn" data-ar ${q([id,a.aid])} title="Elle girilen tarih, saat ve sorumluyu siler; hesaplanan değerlere döner">Sıfırla</button>`:""}<button type="button" class="linkBtn" data-ax ${q([id,a.aid])}>Çıkar</button></span>${window.ETX?ETX.prog(id,r,a):""}</li>`;
+ return `<p class="prHint">${m==="short"?"Kısa plan":"Standart plan"} · ${on.length} aktivite (${E(on[0]?on[0].d:"")} – ${E(on.length?on[on.length-1].d:"")}). Hafta sonu ve resmî tatile düşen aktivite en yakın iş gününe kayar; elle değiştirdiğiniz tarih, saat ve sorumlu etkinlik tarihi değişince korunur. Metinler (e-posta, gönderi, reklam) plan dosyasında, şablonun Etkinlikler sekmesinde açılır.</p>${window.ETX?ETX.bar(id,r,on):""}<ul class="etAL">${on.map(row).join("")}</ul>`+
   (off.length?`<details class="etOff"><summary>Plandan çıkarılan aktiviteler (${off.length})</summary><ul class="etAL">${off.map(a=>`<li class="etA etX"><code class="prPath">${E(tLab(a.gun))}</code><span class="etTi"><span class="prChip">${E(KAN[a.kanal]||a.kanal)}</span> ${E(a.baslik)}</span><span class="etBt"><button type="button" class="linkBtn" data-au ${q([id,a.aid])}>Geri al</button></span></li>`).join("")}</ul></details>`:"")}
 const OLC="Kayıt sayısı | 150 | Kayıt formu gönderimi (form_submit); utm_source ve utm_content ile kanal kırılımı\nKatılım oranı | %40 | Katılımcı raporundaki katılan ÷ kayıtlı kişi sayısı\nE-posta performansı | %30 açılma, %5 tıklama | Açılma ve tıklama oranı; utm_content = aktivite kodu";
 function form(id,r){let g=p=>r[p]||"",T=types(),Pr=BL.prods(),Bl=blogs();
@@ -12430,10 +12820,10 @@ function form(id,r){let g=p=>r[p]||"",T=types(),Pr=BL.prods(),Bl=blogs();
   inp(id,"konular","Konular (her satıra bir konu)","lines",g("konular"))+`<div class="blGrid">${inp(id,"hedefKitle","Hedef kitle (her satıra bir grup)","lines",g("hedefKitle"))}${inp(id,"sunulanlar","Katılımcılara sunulanlar (her satıra bir öğe)","lines",g("sunulanlar"))}</div>`+inp(id,"notlar","Notlar (her satıra bir not)","lines",g("notlar"));
  let olc=inp(id,"olcum","Ölçüm hedefleri (her satıra: Gösterge | Hedef | Nasıl ölçülür)","lines",g("olcum"))+(g("olcum")?"":`<div class="blAct"><button type="button" class="prAdd" data-olc ${q(id)}>Önerilen göstergeleri ekle</button></div>`)+
   `<div class="blGrid">${Pr.length?sel(id,"urun","Bağlı ürün / hizmet",Pr,g("urun"),"İlişki yok"):""}${Bl.length?sel(id,"blog","Bağlı blog yazısı",Bl,g("blog"),"Bağlı değil"):""}</div>`;
- return [["Bilgi",bil],["Program ve içerik",prg],["Ölçüm ve bağlantılar",olc],["Aktivite planı",`<div class="etActs">${actHtml(id,r)}</div>`]].map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct"><button type="button" class="prAdd blDelRec" data-del ${q(id)}>Etkinliği sil</button></div>`}
+ return [["Bilgi",bil],["Program ve içerik",prg],...(window.ETX?[["Bağlantılar ve çıkarımlar",ETX.links(id,r)]]:[]),["Ölçüm ve bağlantılar",olc],["Aktivite planı",`<div class="etActs">${actHtml(id,r)}</div>`]].map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct"><button type="button" class="prAdd blDelRec" data-del ${q(id)}>Etkinliği sil</button></div>`}
 function sorted(){let S=store();return Object.keys(S).sort((a,b)=>{let x=(S[a].d||"9999")+(S[a].bas||""),y=(S[b].d||"9999")+(S[b].bas||"");return x<y?-1:x>y?1:a<b?-1:1})}
 function fillPct(r){let P=["ad","d","bas","bit","format","yol","program","olcum"];return Math.round(P.filter(p=>String(r[p]||"").trim()).length/P.length*100)}
-function head(id,r,T){let pc=fillPct(r),n=acts(id,r).filter(a=>!a.x).length;return `<span class="prPath">${E(id)}</span><span class="prPath">${E(r.d||"tarih yok")}${r.bas?" "+E(r.bas):""}</span>${r.tur&&T[r.tur]?`<span class="prChip">${E(T[r.tur])}</span>`:""}<span class="prName">${E(r.ad||"Adsız etkinlik")}</span><span class="prChip etN">${n} aktivite</span><span class="prPct${pc===100?" ok":""}" title="Bilgi, program ve ölçüm alanlarının doluluğu">%${pc}</span>`}
+function head(id,r,T){let pc=fillPct(r),n=acts(id,r).filter(a=>!a.x).length;return `<span class="prPath">${E(id)}</span><span class="prPath">${E(r.d||"tarih yok")}${r.bas?" "+E(r.bas):""}</span>${r.tur&&T[r.tur]?`<span class="prChip">${E(T[r.tur])}</span>`:""}<span class="prName">${E(r.ad||"Adsız etkinlik")}</span><span class="prChip etN">${n} aktivite</span>${window.ETX?ETX.head(id,r):""}<span class="prPct${pc===100?" ok":""}" title="Bilgi, program ve ölçüm alanlarının doluluğu">%${pc}</span>`}
 function box(f){let S=store(),ids=sorted(),T=Object.fromEntries(types());
  let rows=ids.map(id=>`<details class="prRec" data-eid="${E(id)}"${OPEN.has(id)?" open":""}><summary>${head(id,S[id],T)}</summary><div class="prBody">${OPEN.has(id)?form(id,S[id]):""}</div></details>`).join("");
  return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox etBox"><div class="prHead"><p><b>${ids.length}</b> etkinlik · aktivite planı: ${planMode()==="short"?"kısa":planMode()==="none"?"yok":"standart"} (Pazarlama › Etkinlikler).</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Etkinlik ekle</button></div></div>${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz etkinlik yok. “+ Etkinlik ekle” ile ekleyin; tarih girilince aktivite planı kendiliğinden kurulur.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
@@ -12442,15 +12832,15 @@ function nextId(){let n=Object.keys(store()).map(k=>+((k.match(/^E-(\d+)$/)||[])
 function commit(redraw){let S=store();if(Object.keys(S).length)state[KEY]=S;else delete state[KEY];faAuto(FID);save();renderRules();renderProgress();if(redraw)refreshField(FID)}
 function rec(id){return document.querySelector(`.prRec[data-eid="${CSS.escape(id)}"]`)}
 function redrawActs(id){let d=rec(id),r=store()[id]||{};if(!d)return;let a=d.querySelector(".etActs");if(a&&!a.contains(document.activeElement))a.innerHTML=actHtml(id,r);let s=d.querySelector("summary");if(s)s.innerHTML=head(id,r,Object.fromEntries(types()))}
-function put(id,p,v){let S=store();S[id]=S[id]||{};if(v==="")delete S[id][p];else S[id][p]=v;state[KEY]=S;commit(false);let d=rec(id);if(!d)return;let w=d.querySelector(".etW");if(w)w.textContent=warn(S[id]).join(" ");
+function put(id,p,v){let S=store();S[id]=S[id]||{};if(v==="")delete S[id][p];else S[id][p]=v;state[KEY]=S;commit(false);let d=rec(id);if(!d)return;let w=d.querySelector(".etW");if(w)w.textContent=warn(S[id]).join(" ");if(window.ETX)ETX.onPut(id,p,d);
  if(["d","bas","tur"].includes(p))redrawActs(id);else{let s=d.querySelector("summary");if(s)s.innerHTML=head(id,S[id],Object.fromEntries(types()))}}
 function putA(id,aid,p,v){let S=store(),r=S[id];if(!r)return;let O=r.akt=r.akt||{},o=O[aid]=O[aid]||{},A=acts(id,Object.assign({},r,{akt:{}})).find(a=>a.aid===aid),base=A?{d:A.d,t:A.t,s:A.sorumlu}[p]:"";
- if(v===""||v===base)delete o[p];else o[p]=v;if(!Object.keys(o).length)delete O[aid];if(!Object.keys(O).length)delete r.akt;state[KEY]=S;commit(false);let li=document.querySelector(`.etA[data-aid="${CSS.escape(aid)}"]`);if(li)li.classList.toggle("etEd",!!(O[aid]&&(O[aid].d||O[aid].t||O[aid].s)))}
+ if(v===""||v===base)delete o[p];else o[p]=v;if(!Object.keys(o).length)delete O[aid];if(!Object.keys(O).length)delete r.akt;state[KEY]=S;commit(false);let li=document.querySelector(`.etA[data-aid="${CSS.escape(aid)}"]`);if(li)li.classList.toggle("etEd",!!(O[aid]&&(O[aid].d||O[aid].t||O[aid].s)));if(window.ETX)ETX.onAct(id,aid)}
 const MO={ad:{max:100},kisaAd:{max:40}};
 document.addEventListener("toggle",e=>{let d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.dataset.eid)return;let id=d.dataset.eid;if(d.open){OPEN.add(id);let b=d.querySelector(".prBody");if(b&&!b.children.length)b.innerHTML=form(id,store()[id]||{})}else OPEN.delete(id)},true);
-document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".etBox"))return;if(t.dataset.a){if(!requireProject()){refreshField(FID);return}let [id,aid]=JSON.parse(t.dataset.r),v=t.value.trim();if(t.dataset.a==="d"&&v&&!DRE.test(v))return;if(t.dataset.a==="t"&&v&&!TRE.test(v))return;putA(id,aid,t.dataset.a,v);return}
+document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".etBox"))return;if(t.dataset.a){if(!requireProject()){refreshField(FID);return}let [id,aid]=JSON.parse(t.dataset.r),v=t.type==="checkbox"?(t.checked?"1":""):t.value.trim();if(t.dataset.a==="d"&&v&&!DRE.test(v))return;if(t.dataset.a==="t"&&v&&!TRE.test(v))return;if(window.ETX&&!ETX.valid(t,v))return;putA(id,aid,t.dataset.a,v);return}
  if(!t.dataset.m)return;if(!requireProject()){refreshField(FID);return}put(JSON.parse(t.dataset.r),t.dataset.m,t.value);let o=MO[t.dataset.m],m=t.parentElement.querySelector(".prMeter");if(o&&m){let w=document.createElement("div");w.innerHTML=BL.meter(t.value,o);m.replaceWith(w.firstChild)}},true);
-document.addEventListener("change",e=>{let t=e.target;if(!t.closest||!t.closest(".etBox"))return;if(t.matches("select[data-m]"))t.dispatchEvent(new Event("input",{bubbles:true}));else if(t.dataset.a){let [id]=JSON.parse(t.dataset.r);setTimeout(()=>redrawActs(id),0)}},true);
+document.addEventListener("change",e=>{let t=e.target;if(!t.closest||!t.closest(".etBox"))return;if(t.matches("select[data-m]"))t.dispatchEvent(new Event("input",{bubbles:true}));else if(t.dataset.a&&t.dataset.a!=="sure"&&t.dataset.a!=="hnot"){let [id]=JSON.parse(t.dataset.r);setTimeout(()=>redrawActs(id),0)}},true);
 document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".etBox button");if(!b)return;
  if(b.hasAttribute("data-add")){if(!requireProject())return;let id=nextId(),S=store(),P=BL.period(),T=types();S[id]={ad:""};if(T.length===1)S[id].tur=T[0][0];if(P)S[id].d=P[0];state[KEY]=S;OPEN.add(id);commit(true);let x=rec(id);x=x&&x.querySelector('[data-m="ad"]');if(x)x.focus();return}
  if(!requireProject())return;let k=JSON.parse(b.dataset.r||"null");
@@ -12462,7 +12852,7 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
 /* kural, özet, kayıt */
 function recSum(){let n=Object.keys(store()).length;return n?n+" etkinlik":""}
 function recRule(){let S=store(),ids=sorted(),T=Object.fromEntries(types()),L=ids.map(i=>`${S[i].ad||"Adsız"}${S[i].d?" ("+S[i].d+(S[i].tur&&T[S[i].tur]?", "+T[S[i].tur]:"")+")":""}`),n=ids.reduce((a,i)=>a+acts(i,S[i]).filter(x=>!x.x).length,0),o=ids.filter(i=>S[i].olcum).length;
- return `Etkinlik kayıtları: ${ids.length} etkinlik${L.length?` — ${L.slice(0,6).join("; ")}${L.length>6?` ve ${L.length-6} etkinlik daha`:""}`:""}. Aktivite planı ${planMode()==="short"?"kısa plan":planMode()==="none"?"kurulmaz":"standart plan"}${n?` (${n} aktivite)`:""}; aktiviteler etkinlik gününe göre gün farkıyla sıralanır, hafta sonu ve resmî tatile düşen aktivite en yakın iş gününe kayar. Son kayıt günü etkinlikten sonra olamaz; her kanalın kayıt bağlantısı ayrı UTM taşır (utm_content = aktivite kodu).${o?` ${o} etkinlikte ölçüm hedefi var.`:""} Kayıtlar plan dosyasının Etkinlikler bölümüne aktarılır.`}
+ return `Etkinlik kayıtları: ${ids.length} etkinlik${L.length?` — ${L.slice(0,6).join("; ")}${L.length>6?` ve ${L.length-6} etkinlik daha`:""}`:""}. Aktivite planı ${planMode()==="short"?"kısa plan":planMode()==="none"?"kurulmaz":"standart plan"}${n?` (${n} aktivite)`:""}; aktiviteler etkinlik gününe göre gün farkıyla sıralanır, hafta sonu ve resmî tatile düşen aktivite en yakın iş gününe kayar. Son kayıt günü etkinlikten sonra olamaz; her kanalın kayıt bağlantısı ayrı UTM taşır (utm_content = aktivite kodu).${o?` ${o} etkinlikte ölçüm hedefi var.`:""} Kayıtlar plan dosyasının Etkinlikler bölümüne aktarılır.${window.ETX?ETX.rule(S,ids):""}`}
 window.REC[FID]={isset:()=>Object.keys(store()).some(k=>filled(store()[k])),rule:recRule,sum:recSum,box,
  closed:`<section class="gCard"><h3>Bu alt menü şu an kapalı</h3><p>Etkinlikler, Pazarlama › Etkinlikler › Etkinlik Planlaması “Evet” iken kullanılır.</p><p><button type="button" class="btn dark" onclick="goToField('mk_events','mk_evt_on')">Kararı aç →</button></p></section>`};
 /* takvim (13.5) */
@@ -12482,7 +12872,7 @@ function exportList(B){let S=store(),pm=typeof window.prIdMap==="function"?windo
   o.olcum=lines(r.olcum).map(x=>{let c=cells(x);return c.length>2?[c[0]+(c[1]?" — hedef: "+c[1]:""),c[2]]:[c[0],c[1]||""]});
   o.aktiviteler=acts(id,r).filter(a=>!a.x).map(a=>{let ek=fill(JSON.parse(JSON.stringify(a.ek||{})),M),x=extra(a.i,M);if(x.length)ek.maddeler=(ek.maddeler||[]).concat(x);return Object.assign({id:a.aid,d:a.d,t:a.t,faz:a.faz,kanal:a.kanal,tur:a.tur,baslik:a.baslik,sorumlu:a.sorumlu},ek)});return o});
  return {L,skip}}
-if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{if(B.etkinlikler&&shown(FI[FID])){let {L}=exportList(B);if(L.length)B.etkinlikler.liste=L}}catch(e){console.error("Etkinlik aktarımı",e)}return B}}
+if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{if(B.etkinlikler&&shown(FI[FID])){let {L}=exportList(B);if(L.length){B.etkinlikler.liste=L;if(window.ETX)ETX.plan(B,L)}}}catch(e){console.error("Etkinlik aktarımı",e)}return B}}
 if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments);if(!shown(FI[FID]))return L;let S=store(),ids=Object.keys(S),c=`<button type="button" class="linkBtn" onclick="goToField('ip_events','${FID}')">İçerik Planlama › ${E(SI.ip_events.name)}</button>`;
  let nd=ids.filter(i=>!DRE.test(S[i].d||"")||!TRE.test(S[i].bas||"")||!TRE.test(S[i].bit||"")||S[i].bit<S[i].bas),ks=ids.filter(i=>DRE.test(S[i].kayitSon||"")&&DRE.test(S[i].d||"")&&S[i].kayitSon>S[i].d);
  if(nd.length)L.push(`${nd.length} etkinliğin tarihi ya da başlangıç / bitiş saati eksik veya hatalı; bu etkinlikler dosyaya aktarılmaz — ${c}.`);if(ks.length)L.push(`${ks.length} etkinlikte son kayıt günü etkinlikten sonra; dosyaya yazılmaz — ${c}.`);return L}}
@@ -13234,6 +13624,10 @@ if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_m
    etkinlik kimliği, Google Ads kampanya kimliği (grupların metinleri birlikte taranır), Meta kampanya adı
    ip_lb_plan    = {sure: {tur: dk}, rol: {tur: rol}, kap: {rol: saat}}         — showIf mk_labor_on
    Aktarım hukuk.genel[] / kayitlar[] (durum "bek") / kisiler / notlar, akis.hukukZorunlu, isGucu.notlar (kapasite özeti).
+   2026-12-29 (kullanıcı isteği): blog yazısının İçerik (HTML) alanı da taranır — yalnız okurun gördüğü metin ve alt / title
+   (etiket, sınıf, adres, script / style taranmaz). İçindekiler ve öne çıkan görselin alternatif metni, başlığı,
+   altyazısı ve açıklaması da taranır (bağlantı ve dosya adı taranmaz). Ön inceleme talimatına gövdenin tamamı değil, işaretlenen yerlerden en çok beş
+   kısa alıntı girer.
    Kaynak docs/v26/v26-legal.{js,css} → docs/v26/hukuk_ekle.py */
 (function(){
 const FG="ip_lg_general",FV="ip_lg_review",FP="ip_lb_plan";
@@ -13274,28 +13668,40 @@ const QUOTE=/“[^”]{3,}”\s*[—-]\s*\S+/gu,RIVW=W("rakip\\p{L}*|diğer firm
 function riv(){return typeof ocRivals==="function"?ocRivals().map(x=>x.ad).filter(n=>n&&n.length>2):[]}
 function scan(text){let t=String(text||""),hit=[];PAT.forEach(([k,l,re])=>{let m=[...new Set((t.match(re)||[]).concat(k==="kisisel"?t.match(QUOTE)||[]:[]).map(x=>x.trim().toLocaleLowerCase("tr")))];if(m.length)hit.push([k,l,m.slice(0,5)])});
  let R=riv().filter(n=>t.toLocaleLowerCase("tr").includes(n.toLocaleLowerCase("tr")));if(R.length||RIVW.test(t))hit.push(["rakip","Karşılaştırma / rakip adı",R.length?R:[(t.match(RIVW)||[""])[0].toLocaleLowerCase("tr")]]);return hit}
+/* HTML gövdesinin görünen metni (DOMParser betik çalıştırmaz, kaynak yüklemez); liste her tuş vuruşunda yeniden hesaplandığı için önbellekli */
+const HC=new Map();
+function htmlText(h){if(!h)return "";let t=HC.get(h);if(t===undefined){let d=new DOMParser().parseFromString(String(h).replace(/<(?=\/?(?:p|div|h[1-6]|li|ul|ol|br|hr|tr|td|th|table|section|article|blockquote|figure|figcaption|dt|dd|pre)\b)/gi,"\n<"),"text/html");
+ d.querySelectorAll("script,style,template,noscript").forEach(e=>e.remove());
+ let a=[...d.querySelectorAll("[alt],[title]")].flatMap(e=>[e.getAttribute("alt"),e.getAttribute("title")]).filter(Boolean);
+ t=[d.body.textContent,...a].join("\n").replace(/[^\S\n]+/g," ").replace(/ ?\n[ \n]*/g,"\n").trim();if(HC.size>1000)HC.clear();HC.set(h,t)}return t}
+function excerpt(x){let low=x.hx.toLocaleLowerCase("tr"),o=[],end=-1,pos=[...new Set(x.why.flatMap(w=>w[2]).map(z=>z?low.indexOf(z.toLocaleLowerCase("tr")):-1).filter(i=>i>=0))].sort((a,b)=>a-b);
+ for(let i of pos){if(i<end)continue;end=i+100;o.push("…"+x.hx.slice(Math.max(0,i-60),end).replace(/\n/g," ").trim()+"…");if(o.length===5)break}return o.join("\n")}
+/* aynı metin yeniden taranmaz; rakip listesi değişince önbellek boşalır. Dönen dizi kopyadır (items() ekleme yapar) */
+const SC=new Map();let SCR="";
+function scanC(t){let r=riv().join("|");if(r!==SCR||SC.size>1000){SC.clear();SCR=r}let h=SC.get(t);if(!h){h=scan(t);SC.set(t,h)}return h.slice()}
 const SCOPE={ads:["ads","meta"],product:["urun"],event_forms:["etkinlik"],commercial_msg:["mailing"]},TRIG={comparative:"rakip",personal_data:"kisisel",regulated:"duzen"};
 function items(){let o=[],pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase(),j=(...a)=>a.filter(Boolean).join("\n");
- if(FI.ip_blogs&&shown(FI.ip_blogs)){let S=BL.store();BL.sorted().forEach(id=>{let r=S[id];o.push({tur:"blog",ref:id,d:r.tarih,ad:r.baslik||id,tx:j(r.baslik,r.metaTitle,r.metaDesc,r.ozet,r.h2,r.cta)})})}
- if(window.SP&&FI.ip_posts&&shown(FI.ip_posts)){let S=SP.store();SP.sorted().forEach((id,n)=>{let r=S[id];o.push({tur:"sosyal",ref:`${pre}-SM-${String(n+1).padStart(3,"0")}`,d:r.tarih,ad:r.title||id,tx:j(r.title,r.hook,r.cap,r.cta),ref2:r.ref})})}
+ if(FI.ip_blogs&&shown(FI.ip_blogs)){let S=BL.store();BL.sorted().forEach(id=>{let r=S[id];o.push({tur:"blog",ref:id,d:r.tarih,ad:r.baslik||id,tx:j(r.baslik,r.metaTitle,r.metaDesc,r.ozet,r.h2,r.cta,r.toc,r.gorselAlt,r.gorselBaslik,r.gorselAltyazi,r.gorselAciklama),hx:htmlText(r.html),hn:String(r.html||"").length})})}
+ if(window.SP&&FI.ip_posts&&shown(FI.ip_posts)){let S=SP.store();SP.sorted().forEach((id,n)=>{let r=S[id];o.push({tur:"sosyal",ref:`${pre}-SM-${String(n+1).padStart(3,"0")}`,d:r.tarih,ad:r.title||id,tx:j(r.title,r.hook,r.cap,r.cta,...(window.SPX?SPX.texts(r):[])),ref2:r.ref,hk:String(r.hukuk||""),hkn:String(r.hukukNot||"")})})}
  if(window.ML&&FI.ip_mails&&shown(FI.ip_mails)){let S=ML.store();ML.sorted().forEach(id=>{let r=S[id];o.push({tur:"mailing",ref:id,d:r.tarih,ad:r.subject||id,tx:j(r.subject,r.preheader,r.giris,r.bolumler,r.ctaM)})})}
  if(FI.ip_products&&shown(FI.ip_products)&&typeof window.prItems==="function"){let P=state.ip_products||{},M=typeof window.prIdMap==="function"?window.prIdMap():{};window.prItems().forEach(it=>{let r=P[it.k];if(!r)return;o.push({tur:"urun",ref:M[it.k]||it.k,d:"",ad:it.ad,tx:j(it.ad,r.slogan,r.ozet,r.deger,r.faydalar,r.kanit,r.fiyat,r.sss,r["x.rakamlar"],r["x.vakalar"])})})}
- if(window.ET&&FI.ip_events_rec&&shown(FI.ip_events_rec)){let S=ET.store();ET.sorted().forEach(id=>{let r=S[id];o.push({tur:"etkinlik",ref:id,d:r.d,ad:r.ad||id,tx:j(r.ad,r.ozet,r.ucret,r.sunulanlar,r.notlar)})})}
+ if(window.ET&&FI.ip_events_rec&&shown(FI.ip_events_rec)){let S=ET.store();ET.sorted().forEach(id=>{let r=S[id];o.push({tur:"etkinlik",ref:id,d:r.d,ad:r.ad||id,tx:j(r.ad,r.ozet,r.ucret,r.sunulanlar,r.notlar)})});if(window.ETX)o.push(...ETX.legalItems())}
  if(window.GA&&FI.ip_gads_rec&&shown(FI.ip_gads_rec)){let S=GA.store();GA.sorted().forEach(id=>{let r=S[id],G=Object.values(r.g||{});o.push({tur:"ads",ref:id,d:"",ad:String(r.ad||"").trim()||GA.suggest(r),tx:j(...G.map(x=>j(x.basliklar,x.uzunBasliklar,x.aciklamalar)),r.callout,r.sitelinks)})})}
  if(window.MTA&&FI.ip_meta_kr&&shown(FI.ip_meta_kr)){let K=st("ip_meta_kr"),C=st("ip_meta_camps");Object.keys(K).forEach(id=>{let r=K[id],c=C[r.kampanya],cn=c?String(c.ad||"").trim()||MTA.suggest(c):"";o.push({tur:"meta",ref:cn||id,d:"",ad:`${id} · ${r.ad||r.baslik||""}`,tx:j(r.birincil,r.baslik,r.aciklama)})})}
  let sc=sv("mk_legal_scope")||[],all=sc.includes("all"),types=new Set(sc.flatMap(s=>SCOPE[s]||[])),trig=sc.filter(s=>TRIG[s]).map(s=>TRIG[s]),anyTrig=!sc.length||all||["iddia","fiyat"].some(()=>true);
- return o.map(x=>{let h=scan(x.tx);if(x.ref2)h.push(["kisisel","Referans firma adı",[x.ref2]]);let why=h.filter(z=>!sc.length||all||trig.includes(z[0])||["iddia","fiyat","rakip"].includes(z[0]));
-  if(all||types.has(x.tur))why.unshift(["kapsam","Kapsamda: "+TUR[x.tur],[]]);return Object.assign(x,{key:x.tur+":"+x.ref,why})}).filter(x=>x.why.length&&anyTrig)}
+ return o.map(x=>{let h=scanC(j(x.tx,x.hx));if(x.ref2)h.push(["kisisel","Referans firma adı",[x.ref2]]);let why=h.filter(z=>!sc.length||all||trig.includes(z[0])||["iddia","fiyat","rakip"].includes(z[0]));
+  if(all||types.has(x.tur))why.unshift(["kapsam","Kapsamda: "+TUR[x.tur],[]]);if(x.hk&&x.hk!=="yok"&&window.SPX)why.push(["kayit","Kayıtta hukuk görüşü: "+(x.hkl||SPX.legalLabel(x.hk)),[]]);return Object.assign(x,{key:x.tur+":"+x.ref,why})}).filter(x=>x.why.length&&anyTrig)}
+const done=x=>x.hk==="uygun"||x.hk==="yok"||x.hk==="sartli";
 function rvBox(f){let L=items(),S=st(FV),on=L.filter(x=>!(S[x.key]||{}).x),off=L.filter(x=>(S[x.key]||{}).x);
- const row=x=>`<details class="prRec" data-lk="${E(x.key)}"${OPEN.has(x.key)?" open":""}><summary><span class="prChip">${E(TUR[x.tur])}</span><code class="prPath">${E(x.ref)}</code><span class="prName">${E(x.ad)}</span><span class="prPct">${x.why.length} neden</span></summary><div class="prBody">${OPEN.has(x.key)?rvForm(x,S[x.key]||{}):""}</div></details>`;
- return shell(f,"lgRev",`<div class="prHead"><p><b>${on.length}</b> içerik hukuk incelemesi bekliyor${off.length?` · ${off.length} listeden çıkarıldı`:""}. Liste İçerik Planlama kayıtlarından her açılışta yeniden hesaplanır: Hukuk Kapsamı'ndaki içerik türleri ve metinde riskli ifade (üstünlük iddiası, fiyat / ücretsiz, sağlık / finans, kişisel veri, rakip adı) geçenler.</p><div class="blAct"><button type="button" class="prAdd" data-lprompt>Claude ön inceleme talimatını kopyala</button></div></div><p class="prHint">Tarama yalnız ifadeleri işaretler; hukuki değerlendirme yerine geçmez. Listeler plan dosyasının Hukuk sekmesine “Beklemede” görüş olarak gider.</p>`,(on.length?`<div class="prList">${on.map(row).join("")}</div>`:`<p class="prEmpty">İnceleme bekleyen içerik yok.</p>`)+(off.length?`<details class="lgOff"><summary>Listeden çıkarılanlar (${off.length})</summary><div class="prList">${off.map(row).join("")}</div></details>`:""))}
+ const row=x=>`<details class="prRec" data-lk="${E(x.key)}"${OPEN.has(x.key)?" open":""}><summary><span class="prChip">${E(TUR[x.tur])}</span><code class="prPath">${E(x.ref)}</code><span class="prName">${E(x.ad)}</span><span class="prPct">${x.why.length} neden${x.hk&&window.SPX?" · "+E(x.hkl||SPX.legalLabel(x.hk)):""}</span></summary><div class="prBody">${OPEN.has(x.key)?rvForm(x,S[x.key]||{}):""}</div></details>`;
+ return shell(f,"lgRev",`<div class="prHead"><p><b>${on.filter(x=>!done(x)).length}</b> içerik hukuk incelemesi bekliyor${on.some(done)?` · ${on.filter(done).length} kayıtta görüş girilmiş`:""}${off.length?` · ${off.length} listeden çıkarıldı`:""}. Liste İçerik Planlama kayıtlarından her açılışta yeniden hesaplanır: Hukuk Kapsamı'ndaki içerik türleri ve metinde riskli ifade (üstünlük iddiası, fiyat / ücretsiz, sağlık / finans, kişisel veri, rakip adı) geçenler.</p><div class="blAct"><button type="button" class="prAdd" data-lprompt>Claude ön inceleme talimatını kopyala</button></div></div><p class="prHint">Tarama yalnız ifadeleri işaretler; hukuki değerlendirme yerine geçmez. Listeler plan dosyasının Hukuk sekmesine “Beklemede” görüş olarak gider.</p>`,(on.length?`<div class="prList">${on.map(row).join("")}</div>`:`<p class="prEmpty">İnceleme bekleyen içerik yok.</p>`)+(off.length?`<details class="lgOff"><summary>Listeden çıkarılanlar (${off.length})</summary><div class="prList">${off.map(row).join("")}</div></details>`:""))}
 function rvForm(x,o){return `<ul class="lgWhy">${x.why.map(([k,l,m])=>`<li><b>${E(l)}</b>${m.length?`: ${m.map(z=>`<code>${E(z)}</code>`).join(" ")}`:""}</li>`).join("")}</ul><div class="lgGrid">${ctl(FV,x.key,"kisi","İnceleyecek kişi","text",o.kisi)}${ctl(FV,x.key,"not","Not","text",o.not)}</div><div class="blAct"><button type="button" class="prAdd" data-lx ${q(x.key)}>${o.x?"Listeye geri al":"Listeden çıkar (inceleme gerekmiyor)"}</button></div>`}
-function prompt(){let L=items().filter(x=>!(st(FV)[x.key]||{}).x),B=labs("mk_legal_basis").map(x=>x[1]);
+function prompt(){let L=items().filter(x=>!(st(FV)[x.key]||{}).x&&!done(x)),B=labs("mk_legal_basis").map(x=>x[1]);
  return `Aşağıdaki pazarlama içeriklerini Türk hukuku açısından ön incelemeden geçir (bu bir hukuki görüş değildir; son kararı hukukçu verir). Dayanaklar: ${B.join(", ")||"KVKK, Ticari Reklam ve Haksız Ticari Uygulamalar Yönetmeliği, 6563 sayılı Kanun (İYS)"}.
 Her içerik için JSON ver: {"tur", "ref", "durum": "uygun" | "sartli" | "duzelt" | "red", "gorus", "dayanak", "maddeler": [düzeltme önerileri]}. Kanıtsız üstünlük iddiası, fiyat / indirim doğruluğu, sağlık / finans vaadi, onaysız kişisel veri / müşteri adı, rakip markası ve ticari ileti izni (İYS, çıkış bağlantısı) noktalarına bak.
-${L.map(x=>`--- ${TUR[x.tur]} ${x.ref} · ${x.ad}\nİşaretlenen: ${x.why.map(w=>w[1]+(w[2].length?" ("+w[2].join(", ")+")":"")).join("; ")}\nMetin:\n${String(x.tx).slice(0,1500)}`).join("\n\n")}`}
-function rvRule(){let L=items(),S=st(FV),on=L.filter(x=>!(S[x.key]||{}).x),by=t=>on.filter(x=>x.tur===t).length;return on.length?`Hukuk inceleme listesi: ${on.length} içerik (${Object.keys(TUR).filter(t=>by(t)).map(t=>TUR[t]+" "+by(t)).join(", ")}). Kapsamdaki içerikler ve riskli ifade içerenler yayından önce hukuk görüşünden geçer; görüşü olmayan içerik yayınlanmaz.`:""}
-window.REC[FV]={isset:()=>items().length>0,rule:rvRule,sum:()=>{let n=items().filter(x=>!(st(FV)[x.key]||{}).x).length;return n?n+" içerik incelemede":""},box:rvBox,hide:()=>!legalOn()};
+${L.map(x=>`--- ${TUR[x.tur]} ${x.ref} · ${x.ad}\nİşaretlenen: ${x.why.map(w=>w[1]+(w[2].length?" ("+w[2].join(", ")+")":"")).join("; ")}\nMetin:\n${String(x.tx).slice(0,1500)}${x.hn?`\nİçerik (HTML): ${x.hn.toLocaleString("tr-TR")} karakter; tamamı bu talimata eklenmedi, gövdeyi ayrıca incele.${excerpt(x)?`\nİşaretlenen ifadelerin çevresinden alıntılar:\n${excerpt(x)}`:""}`:""}`).join("\n\n")}`}
+function rvRule(){let L=items(),S=st(FV),on=L.filter(x=>!(S[x.key]||{}).x&&!done(x)),by=t=>on.filter(x=>x.tur===t).length;return on.length?`Hukuk inceleme listesi: ${on.length} içerik (${Object.keys(TUR).filter(t=>by(t)).map(t=>TUR[t]+" "+by(t)).join(", ")}). Kapsamdaki içerikler ve riskli ifade içerenler yayından önce hukuk görüşünden geçer; görüşü olmayan içerik yayınlanmaz.`:""}
+window.REC[FV]={isset:()=>items().length>0,rule:rvRule,sum:()=>{let n=items().filter(x=>!(st(FV)[x.key]||{}).x&&!done(x)).length;return n?n+" içerik incelemede":""},box:rvBox,hide:()=>!legalOn()};
 /* ---------- 3) Kapasite planı ---------- */
 const PT=[["blog","Blog yazısı",240,["editor","copywriter","seo"]],["sosyal","Sosyal paylaşım",60,["social","designer","copywriter"]],["mailing","Mailing",90,["crm","copywriter"]],["etkinlik","Etkinlik",960,["manager","social"]],["urun","Ürün / hizmet sayfası",180,["copywriter","editor","web"]],["ads","Google Ads grubu",45,["ads"]],["meta","Meta kreatifi",60,["designer","ads"]]];
 function counts(){let c={};c.blog=FI.ip_blogs&&shown(FI.ip_blogs)?BL.sorted().length:0;c.sosyal=window.SP&&FI.ip_posts&&shown(FI.ip_posts)?SP.sorted().length:0;c.mailing=window.ML&&FI.ip_mails&&shown(FI.ip_mails)?ML.sorted().length:0;c.etkinlik=window.ET&&FI.ip_events_rec&&shown(FI.ip_events_rec)?ET.sorted().length:0;
@@ -13328,15 +13734,15 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
 /* ---------- aktarım ---------- */
 function exportAll(B){if(B.hukuk&&legalOn()){let H=B.hukuk,G=st(FG),bs=labs("mk_legal_basis").map(x=>x[1]).join(", ");
   let gn=sortK(G).map(i=>{let r=G[i];return {id:i.toLowerCase(),d:DRE.test(r.d||"")?r.d:today(),durum:DL[r.durum]?r.durum:"bek",kisi:r.kisi||"",kapsam:r.kapsam||"",gorus:r.gorus||"",dayanak:r.dayanak||"",maddeler:lines(r.maddeler)}});if(gn.length)H.genel=gn;
-  let S=st(FV),L=items().filter(x=>!(S[x.key]||{}).x);if(L.length)H.kayitlar=L.map((x,i)=>({id:"hk-"+String(i+1).padStart(3,"0"),tur:x.tur,ref:x.ref,d:DRE.test(x.d||"")?x.d:today(),durum:"bek",kisi:(S[x.key]||{}).kisi||"",gorus:"Ön tarama: "+x.why.map(w=>w[1]).join("; ")+"."+((S[x.key]||{}).not?" Not: "+S[x.key].not:""),dayanak:bs,maddeler:x.why.filter(w=>w[2].length).map(w=>`${w[1]}: ${w[2].join(", ")} — kanıt / izin yoksa düzeltin`)}));
+  let S=st(FV),L=items().filter(x=>!(S[x.key]||{}).x&&x.hk!=="yok");if(L.length)H.kayitlar=L.map((x,i)=>({id:"hk-"+String(i+1).padStart(3,"0"),tur:x.tur,ref:x.ref,d:DRE.test(x.d||"")?x.d:today(),durum:{uygun:"uygun",degisiklik:"duzelt",inc:"inc",sartli:"sartli",duzelt:"duzelt",red:"red"}[x.hk]||"bek",kisi:(S[x.key]||{}).kisi||"",gorus:"Ön tarama: "+x.why.map(w=>w[1]).join("; ")+"."+((S[x.key]||{}).not?" Not: "+S[x.key].not:"")+(x.hkn?" Kayıt notu: "+x.hkn:""),dayanak:bs,maddeler:x.why.filter(w=>w[2].length).map(w=>`${w[1]}: ${w[2].join(", ")} — kanıt / izin yoksa düzeltin`)}));
   let K=[...new Set(gn.map(g=>g.kisi).concat(L.map(x=>(S[x.key]||{}).kisi)).filter(Boolean))];if(K.length)H.kisiler=[...new Set((H.kisiler||[]).concat(K))];
-  if(L.length)H.notlar=(Array.isArray(H.notlar)?H.notlar:[]).concat([`İnceleme listesi İçerik Planlama'dan çıkarıldı: ${L.length} içerik “Beklemede”. İşaretler otomatik ön taramadır; görüşü hukukçu yazar.`]);
+  if(L.length)H.notlar=(Array.isArray(H.notlar)?H.notlar:[]).concat([`İnceleme listesi İçerik Planlama'dan çıkarıldı: ${L.length} içerik, ${L.filter(x=>!x.hk||x.hk==="bek"||x.hk==="bekliyor").length} tanesi “Beklemede”. İşaretler otomatik ön taramadır; görüşü hukukçu yazar.`]);
   if(state.mk_flow==="legal"||state.mk_flow_legal_required===true)B.akis=Object.assign({},B.akis,{hukukZorunlu:true})}
  if(B.isGucu&&FI[FP]&&shown(FI[FP])){let P=plan();if(P.tot){let ov=P.rr.filter(x=>x.p!=null&&x.p>100);B.isGucu.notlar=["Süreler içerik penceresindeki ⏱ Süre gir düğmesinden dakika olarak girilir.",`Dönem tahmini: ${f1(P.tot)} saat — ${P.rows.filter(x=>x.n).map(x=>`${x.l} ${x.n} × ${x.dk} dk`).join(", ")}.`,`Rol başına: ${P.rr.filter(x=>x.h).map(x=>`${x.l} ${f1(x.h)} sa${x.k?` / kapasite ${f1(x.k)} sa`:""}`).join(", ")}.`].concat(ov.length?[`Kapasite aşımı: ${ov.map(x=>x.l+" %"+Math.round(x.p)).join(", ")}.`]:[])}}}
 if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{exportAll(B)}catch(e){console.error("Hukuk / iş gücü aktarımı",e)}return B}}
 if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments);let c=(fid,t)=>`<button type="button" class="linkBtn" onclick="goToField('ip_legal','${fid}')">İçerik Planlama › Hukuk & İş Gücü › ${t}</button>`;
  if(FI[FP]&&shown(FI[FP])){let ov=plan().rr.filter(x=>x.p!=null&&x.p>100);if(ov.length)L.push(`İş gücü kapasite aşımı: ${ov.map(x=>`${x.l} %${Math.round(x.p)}`).join(", ")} — ${c(FP,"Kapasite Planı")}.`)}
- if(legalOn()&&(state.mk_flow==="legal"||state.mk_flow_legal_required===true)){let n=items().filter(x=>!(st(FV)[x.key]||{}).x).length;if(n)L.push(`${n} içerik hukuk incelemesi bekliyor; onay akışında hukuk zorunlu — ${c(FV,"İnceleme Listesi")}.`)}return L}}
+ if(legalOn()&&(state.mk_flow==="legal"||state.mk_flow_legal_required===true)){let n=items().filter(x=>!(st(FV)[x.key]||{}).x&&!done(x)).length;if(n)L.push(`${n} içerik hukuk incelemesi bekliyor; onay akışında hukuk zorunlu — ${c(FV,"İnceleme Listesi")}.`)}return L}}
 window.LG={items,scan,plan,prompt};
 })();
 </script><script id="v26-field-types">/* Genel alan tipleri (2026-12-01, Cortex Geliştirme Talimatı G6 + G5).

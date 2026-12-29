@@ -1,0 +1,27 @@
+/* Etkinlik Kayıtları ek alanları (2026-12-29): aktivite ilerleme satırı, süzgeç, durum rozetleri.
+   Kaynak docs/v26/v26-events-plus.css → docs/v26/etkinlik_alan_ekle.py */
+.etBox .etA[hidden]{display:none}
+.etPr{grid-row:3;grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-width:0}
+/* .etA input[data-a]{grid-row:2} bu satıra uygulanmasın */
+.etA .etPr input[data-a]{grid-row:auto}
+.etA .etPr .control{height:34px;min-width:0;padding:4px 8px;font-size:13px}
+.etA .etPr input.etSure{flex:0 0 118px;width:118px}.etA .etPr select{flex:0 0 172px;width:172px}.etA .etPr input.etHn{flex:1 1 160px;width:auto}
+.etPr .blChk{font-size:13px;white-space:nowrap;margin:0}
+.etPr input[aria-invalid="true"]{border-color:#c0392b}
+.etA>code{grid-row:1/4}
+.etFilt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.etFilt .control{flex:1 1 150px;min-width:0;height:36px;padding:4px 8px;font-size:13px}
+.etFlags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.etFlags:empty{display:none}
+.etBadge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.5;background:#edf2ff;color:#1d45b8}
+.etBadge.late{background:#fdecea;color:#a1271a}
+.etBadge.warn,.etBadge.hint{background:#fff4e5;color:#8a4b00}
+.etBadge.hint{font-weight:600}
+.etBadge.ok{background:#e6f6ec;color:#146c3a}
+.etBadge.past{background:#eef0f3;color:#4a515c}
+[data-theme="dark"] .etBadge{background:#1a2440;color:#9db8ff}
+[data-theme="dark"] .etBadge.late{background:#3b1a17;color:#ff9d92}
+[data-theme="dark"] .etBadge.warn,[data-theme="dark"] .etBadge.hint{background:#3a2a12;color:#f5b971}
+[data-theme="dark"] .etBadge.ok{background:#12301f;color:#7ddca0}
+[data-theme="dark"] .etBadge.past{background:#262b33;color:#b7bec9}
+@media (max-width:640px){.etA>code{grid-row:1/6}.etPr{grid-row:5}.etA .etPr select{flex:1 1 150px;width:auto}}

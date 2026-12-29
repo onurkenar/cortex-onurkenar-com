@@ -22,12 +22,13 @@ for a in ('<style id="v26-mobile">', '<script id="v26-mobile">', '<script id="v2
 def put(s, pattern, block, anchor):
     m = re.search(pattern, s, flags=re.S)
     if m:
-        return s[:m.start()] + block + s[m.end():]
+        # kapanıştan sonra satır sonu olmayabilir; onu aramak sonraki blokları da siliyordu (2026-12-29)
+        return s[:m.start()] + block.rstrip("\n") + s[m.end():]
     return s.replace(anchor, block + anchor)
 
 
-s = put(s, r'<style id="v26-blog">.*?</style>\n', '<style id="v26-blog">\n' + CSS + "\n</style>\n", '<style id="v26-mobile">')
-s = put(s, r'<script id="v26-blog">.*?</script>\n', '<script id="v26-blog">\n' + JS + "\n</script>\n", '<script id="v26-mobile">')
+s = put(s, r'<style id="v26-blog">.*?</style>', '<style id="v26-blog">\n' + CSS + "\n</style>\n", '<style id="v26-mobile">')
+s = put(s, r'<script id="v26-blog">.*?</script>', '<script id="v26-blog">\n' + JS + "\n</script>\n", '<script id="v26-mobile">')
 if s.index('<script id="v26-blog">') < s.index('<script id="v26-products">'):
     sys.exit("HATA: v26-blog, v26-products'tan sonra olmalı")
 open(p, "w", encoding="utf-8").write(s)

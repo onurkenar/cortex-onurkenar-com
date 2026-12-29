@@ -8,7 +8,12 @@
    şablona huni.S olarak gider), yazı türü ← Yazı Türleri, ölçüler ← Meta Alan ve Başlık Ölçüleri, 📥 ← İndirilebilir İçerik,
    özel gün ← Özel Gün Takvimi (plan dönemindeki günler). Aktarım bloglar[] (KILAVUZ 18.4). Kaynak docs/v26/v26-blog.js →
    docs/v26/blog_ekle.py. Blog kaydında "Paylaşım taslakları oluştur" (İçerik Türetme Modeli her blogdan türeyen / karma iken; window.spDerive,
-   v26-social.js); seçenek yardımcıları window.BL ile 13.4'e açılır. */
+   v26-social.js); seçenek yardımcıları window.BL ile 13.4'e açılır.
+   2026-12-29 (kullanıcı isteği): kayda kitle, ton (boşsa genel karar: Kitle Notları / Marka Ses Tonu), yayinAdres (yayındaki tam adres;
+   link = CTA hedefi ayrı kalır), html (olduğu gibi saklanır; kurala ve prompta yalnız dolu / boş + karakter sayısı), toc ve öne çıkan
+   görsel (gorselUrl, gorselDosya, gorselAlt, gorselBaslik, gorselAltyazi, gorselAciklama) eklendi. Ölçü ve zorunlu bilgiler için ikinci
+   karar açılmaz: Kapak Görseli ve Görsel Bilgileri kararları gösterilir. Yeni alanlar doluluk yüzdesine girmez (plan + SEO ölçüsü).
+   Plan JSON'una yalnız şablonun tanıdığı kitle ve gorsel{} gider (gorsel.url ek anahtardır); html plan JSON'una yazılmaz. */
 (function(){
 const FID="ip_blogs";
 if(!FI[FID]||!window.REC)return;
@@ -28,6 +33,35 @@ LIM.chars_px=LIM.chars;
 const lim=()=>LIM[sv("mk_blog_limits")]||LIM.template;
 function meter(v,o){if(!o)return "";let c=String(v||"").length,w=words(v),bad=(o.c&&c&&(c<o.c[0]||c>o.c[1]))||(o.w&&w&&(w<o.w[0]||w>o.w[1]))||(o.max&&c>o.max);
  let t=[o.c?`${c} karakter (hedef ${o.c[0]}–${o.c[1]})`:"",o.max?`${c} / en çok ${o.max} karakter`:"",o.w?`${w} kelime (hedef ${o.w[0]}–${o.w[1]})`:""].filter(Boolean).join(" · ");return `<small class="prMeter${bad?" bad":""}" aria-live="polite">${t}${bad?" — ölçü dışı":""}</small>`}
+/* yeni kayıt alanlarının sayaçları ve uyarıları */
+const num=n=>n.toLocaleString("tr-TR"),cut=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1)+"…":t};
+function fm(p,v){let c=String(v||"").length;
+ if(p==="html")return `<small class="prMeter" aria-live="polite">${num(c)} karakter</small>`;
+ if(p==="gorselAlt")return `<small class="prMeter${c>125?" bad":""}" aria-live="polite">${num(c)} karakter (öneri: 125'in altında)${c>125?" — uzun":""}</small>`;
+ return meter(v,lim()[p])}
+const URL_PUB=/^https?:\/\/[^\s\/?#]+\.[^\s\/?#]+(?:[\/?#]\S*)?$/i,URL_IMG=/^(?:https:\/\/[^\s\/?#]+\.[^\s\/?#]+(?:[\/?#]\S*)?|\/(?!\/)\S*)$/i,FILE_RE=/^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:webp|avif|jpe?g|png|gif|svg)$/;
+function fileFrom(u){let s=String(u||"").trim().split(/[?#]/)[0].replace(/^https?:\/\/[^\/]*/i,"").split("/").pop()||"";try{s=decodeURIComponent(s)}catch(e){}
+ let m=s.match(/^(.+)\.(webp|avif|jpe?g|png|gif|svg)$/i);if(!m)return "";let t=norm(m[1]).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return t?t+"."+m[2].toLowerCase():""}
+const IMG_INFO=[["filename","gorselDosya","dosya adı"],["alt","gorselAlt","alternatif metin"],["title","gorselBaslik","başlık"],["caption","gorselAltyazi","altyazı"],["description","gorselAciklama","açıklama metni"]];
+function warn(p,r){let v=String(r[p]||"").trim();
+ if(p==="yayinAdres")return v&&!URL_PUB.test(v)?"https:// ile başlayan tam adres girin (örn. https://ornek.com/blog/yazi-adi).":"";
+ if(p==="gorselUrl")return v&&!URL_IMG.test(v)?"Bağlantı https:// ile ya da / ile başlamalı, boşluk içermemeli.":"";
+ if(p==="gorselDosya"){if(!v)return "";if(!FILE_RE.test(v))return "Dosya adı küçük harf, tireli ve uzantılı olmalı (örn. ornek-gorsel.webp).";
+  return String(sv("mk_blog_cover")?lab(FI.mk_blog_cover,state.mk_blog_cover):"").includes("WebP")&&!/\.(webp|avif)$/.test(v)?"Kapak Görseli kararı WebP; bu dosya başka biçimde.":""}
+ if(p==="html")return /data:image\//i.test(r.html||"")?"İçerikte gömülü (base64) görsel var; tarayıcı deposunu hızla doldurur. Görseli dosya olarak yükleyip bağlantısını verin.":(r.html||"").length>100000?"İçerik çok büyük; tarayıcı deposu (yaklaşık 5 MB) dolabilir.":"";
+ if(p==="gorselEksik"){let M=sv("mk_visual_meta");if(!Array.isArray(M)||!(r.gorselUrl||r.gorselDosya))return "";let e=IMG_INFO.filter(([k,f])=>M.includes(k)&&!String(r[f]||"").trim()).map(x=>x[2]);return e.length?"Görsel Bilgileri kararına göre eksik: "+e.join(", ")+".":""}
+ return ""}
+const wn=(p,r)=>`<small class="prMeter bad" data-w="${p}" aria-live="polite">${E(warn(p,r))}</small>`;
+function preview(r){let u=String(r.gorselUrl||"").trim();return /^https:/i.test(u)&&URL_IMG.test(u)?`<img src="${E(u)}" alt="${E(r.gorselAlt||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}
+/* genel kararlar — ikinci giriş açılmaz, yer tutucu ve bağlantı olarak gösterilir */
+function genKitle(){let v=String(sv("mk_audience")||""),n=[...v.matchAll(/^\s*Persona:\s*([^|\n]+)/gm)].map(m=>m[1].trim());return cut(n.length?n.join(", "):lines(v)[0]||"",90)}
+function genTon(){let v=sv("brand_tone");return v?clean(lab(FI.brand_tone,v)):""}
+function dlink(fid,t){let f=FI[fid];return f&&shown(f)?`<button type="button" class="linkBtn" onclick="goToField('${f.section}','${fid}')">${E(t||f.label)} →</button>`:""}
+function genHint(fid,val){let l=dlink(fid);return l?`<small class="prHint">${val?"Boşsa genel karar geçerli":"Genel karar henüz verilmedi"}; yalnız bu yazıya özelse doldurun. ${l}</small>`:""}
+function imgHint(){let o=[],c=sv("mk_blog_cover"),M=sv("mk_visual_meta");
+ if(dlink("mk_blog_cover"))o.push("Oran ve ölçü: "+(c?E(clean(lab(FI.mk_blog_cover,c)))+" · ":"")+dlink("mk_blog_cover"));
+ if(dlink("mk_visual_meta"))o.push((Array.isArray(M)&&M.length?"Her görselde: "+E(M.map(x=>clean(lab(FI.mk_visual_meta,x))).join(", "))+" · ":"Zorunlu bilgiler: ")+dlink("mk_visual_meta"));
+ return o.map(x=>`<small class="prHint">${x}</small>`).join("")}
 /* seçenekler */
 function cats(){let L=typeof mkCols==="function"&&sv("mk_categories")?mkCols(sv("mk_categories")):[],o=[],used={};
  L.forEach(c=>{if(!c[0])return;let k=mkSlug(c[0])||"kategori",x=k,i=2;while(used[x])x=k+"-"+i++;used[x]=1;o.push([x,c[0],norm(c[2]||"").includes("satis")])});
@@ -44,16 +78,23 @@ function days(){if(sv("mk_days_on")!==true||!MKT.ozelGunler)return [];if(window.
  if(!P)return L.map(g=>[g.id,g.ad]);let y0=+P[0].slice(0,4),y1=+P[1].slice(0,4),o=[];L.forEach(g=>{for(let y=y0;y<=y1;y++){let d=ogDate(g,y);if(d&&d>=P[0]&&d<=P[1])o.push([g.id,`${d} · ${g.ad}`,d])}});return o.sort((a,b)=>a[2]<b[2]?-1:1).map(x=>[x[0],x[1]])}
 /* biçim */
 const q=k=>`data-r='${E(JSON.stringify(k))}'`;
-function inp(id,p,label,kind,val,o,ph){let a=`data-b="${E(p)}" ${q(id)} aria-label="${E(label)}"`,ctl=kind==="text"?`<input class="control" type="text" ${a} value="${E(val||"")}" placeholder="${E(ph||"")}" autocomplete="off">`:`<textarea class="control" rows="${kind==="area"?3:4}" ${a} placeholder="${E(ph||"")}">${E(val||"")}</textarea>`;
- return `<label class="prF"><span>${E(label)}</span>${ctl}${meter(val,o)}</label>`}
+function inp(id,p,label,kind,val,o,ph){let a=`data-b="${E(p)}" ${q(id)} aria-label="${E(label)}"`,ctl=kind==="text"?`<input class="control" type="text" ${a} value="${E(val||"")}" placeholder="${E(ph||"")}" autocomplete="off">`:`<textarea class="control${kind==="html"?" blHtml":""}" rows="${kind==="area"?3:kind==="html"?10:4}" ${a}${kind==="html"?' spellcheck="false"':""} placeholder="${E(ph||"")}">\n${E(val||"")}</textarea>`;
+ return `<label class="prF"><span>${E(label)}</span>${ctl}${p==="html"||p==="gorselAlt"?fm(p,val):meter(val,o)}</label>`}
 function sel(id,p,label,opts,val,empty){return `<label class="prF"><span>${E(label)}</span><select class="control" data-native data-b="${E(p)}" ${q(id)} aria-label="${E(label)}"><option value="">${E(empty||"Seçin")}</option>${opts.map(([v,t])=>`<option value="${E(v)}"${v===val?" selected":""}>${E(t)}</option>`).join("")}</select></label>`}
 function dateWarn(r){let w=[],P=period();if(r.tarih&&!DRE.test(r.tarih))w.push("Tarih YYYY-AA-GG biçiminde olmalı.");else if(r.tarih&&P&&(r.tarih<P[0]||r.tarih>P[1]))w.push(`Tarih plan döneminin (${P[0]} – ${P[1]}) dışında.`);if(r.saat&&!TRE.test(r.saat))w.push("Saat SS:DD biçiminde olmalı.");return w}
 function form(id,r){let L=lim(),g=p=>r[p]||"",h=hunis(),T=types(),Pr=prods(),Dy=days(),secs=[];
  secs.push(["Plan",`<div class="blGrid">${inp(id,"tarih","Yayın tarihi","text",g("tarih"),null,"YYYY-AA-GG")}${inp(id,"saat","Saat","text",g("saat"),null,"SS:DD")}</div><small class="prMeter bad blDW" aria-live="polite">${E(dateWarn(r).join(" "))}</small>`+
   `<div class="blGrid">${sel(id,"kategori","Kategori",cats(),g("kategori"))}${h?sel(id,"huni","Huni",h,g("huni")):""}</div>`+
   inp(id,"grup","Başlık grubu (aynı konunun yazıları)","text",g("grup"),null,"Örn. Süreç Otomasyonu")+inp(id,"baslik","Başlık","text",g("baslik"),L.baslik)+inp(id,"anahtar","Odak anahtar kelime","text",g("anahtar"),L.anahtar)+
-  inp(id,"h2","H2 planı (her satıra bir ara başlık; son madde SSS + CTA)","lines",g("h2"))+inp(id,"link","Hedef sayfa (CTA'nın gideceği adres)","text",g("link"),null,"/iletisim")]);
- secs.push(["SEO alanları",inp(id,"slug","Adres (slug)","text",g("slug"),L.slug,"kucuk-harf-tireli")+inp(id,"metaTitle","Meta title","text",g("metaTitle"),L.metaTitle)+inp(id,"metaDesc","Meta description","area",g("metaDesc"),L.metaDesc)+inp(id,"ozet","Sayfa özeti","area",g("ozet"),L.ozet)+inp(id,"cta","CTA önerisi","text",g("cta"),L.cta)]);
+  inp(id,"h2","H2 planı (her satıra bir ara başlık; son madde SSS + CTA)","lines",g("h2"))+
+  inp(id,"kitle","Hedef kitle","text",g("kitle"),null,genKitle()||"Bu yazının okuru")+genHint("mk_audience",genKitle())+
+  inp(id,"ton","Ton","text",g("ton"),null,genTon()||"Örn. sade ve öğretici")+genHint("brand_tone",genTon())+inp(id,"link","Hedef sayfa (CTA'nın gideceği adres)","text",g("link"),null,"/iletisim")]);
+ secs.push(["SEO alanları",inp(id,"slug","Adres (slug)","text",g("slug"),L.slug,"kucuk-harf-tireli")+inp(id,"yayinAdres","Yayındaki adres (yazı yayımlanınca tam URL)","text",g("yayinAdres"),null,"https://ornek.com/blog/yazi-adi")+wn("yayinAdres",r)+inp(id,"metaTitle","Meta title","text",g("metaTitle"),L.metaTitle)+inp(id,"metaDesc","Meta description","area",g("metaDesc"),L.metaDesc)+inp(id,"ozet","Sayfa özeti","area",g("ozet"),L.ozet)+inp(id,"cta","CTA önerisi","text",g("cta"),L.cta)]);
+ secs.push(["İçerik",inp(id,"html","İçerik (HTML)","html",g("html"),null,"<h2>Ara başlık</h2>\n<p>Paragraf…</p>")+wn("html",r)+
+  inp(id,"toc","İçindekiler (her satıra bir başlık)","lines",g("toc"))+`<div class="blAct"><button type="button" class="prAdd" data-toc ${q(id)}>H2 planından oluştur</button><small class="prHint blTocMsg" aria-live="polite"></small></div>`]);
+ secs.push(["Öne çıkan görsel",imgHint()+inp(id,"gorselUrl","Görsel bağlantısı","text",g("gorselUrl"),null,"https://ornek.com/gorseller/ornek-gorsel.webp")+wn("gorselUrl",r)+`<div class="blPrev">${preview(r)}</div>`+
+  inp(id,"gorselDosya","Dosya adı","text",g("gorselDosya"),null,"ornek-gorsel.webp")+wn("gorselDosya",r)+inp(id,"gorselAlt","Alternatif metin","text",g("gorselAlt"),null,"Görselde ne olduğunu anlatan kısa cümle")+
+  inp(id,"gorselBaslik","Görsel başlığı (title)","text",g("gorselBaslik"))+inp(id,"gorselAltyazi","Görsel altyazısı","text",g("gorselAltyazi"))+inp(id,"gorselAciklama","Açıklama metni","area",g("gorselAciklama"))+wn("gorselEksik",r)]);
  let ex=(T.length?sel(id,"tur","Yazı türü",T,g("tur")):"")+(Pr.length?sel(id,"urun","İlgili ürün / hizmet",Pr,g("urun"),"İlişki yok"):"")+(Dy.length?sel(id,"ozelGun","Özel gün",Dy,g("ozelGun"),"Bağlı değil"):"")+
   inp(id,"yardimci","Yardımcı anahtar kelimeler (her satıra bir kelime)","lines",g("yardimci"))+inp(id,"etiketler","Etiketler (her satıra bir etiket)","lines",g("etiketler"))+
   (sv("mk_lead_magnet")===true?`<label class="blChk"><input type="checkbox" data-b="dl" ${q(id)}${g("dl")?" checked":""}> 📥 İndirilebilir içerik (e-posta karşılığı)</label>`:"");
@@ -67,26 +108,38 @@ function box(f){let S=store(),ids=sorted(),pre=String(mkT("mk_prefix")||"ÖNEK")
  return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox blBox"><div class="prHead"><p><b>${ids.length}</b> yazı · seri numaraları tarih sırasından üretilir (önek Plan & Dönem'den).</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Yazı ekle</button><button type="button" class="prAdd" data-imp>İçe aktar (JSON)</button></div></div>${imp}${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz yazı yok. “+ Yazı ekle” ile tek tek ekleyin ya da Claude'un ürettiği planı içe aktarın.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
 /* kayıt işlemleri */
 function nextId(){let S=store(),n=Object.keys(S).map(k=>+((k.match(/^B-(\d+)$/)||[])[1]||0)).reduce((a,b)=>Math.max(a,b),0);return "B-"+String(n+1).padStart(3,"0")}
-function commit(id,redraw){let S=store();if(id&&S[id]&&!filled(S[id]))delete S[id];if(Object.keys(S).length)state[FID]=S;else delete state[FID];faAuto(FID);save();renderRules();renderProgress();if(redraw)refreshField(FID)}
-function setv(id,p,v){let S=store();S[id]=S[id]||{};if(v===""||v===false)delete S[id][p];else S[id][p]=v;state[FID]=S;let k=S[id];commit(null);
+const FULL="Tarayıcı deposu dolu: ";
+function commit(id,redraw){let S=store();if(id&&S[id]&&!filled(S[id]))delete S[id];if(Object.keys(S).length)state[FID]=S;else delete state[FID];faAuto(FID);let ok=true;try{save()}catch(e){ok=false;console.error("Blog kaydı saklanamadı",e)}renderRules();renderProgress();if(redraw)refreshField(FID);return ok}
+function setv(id,p,v){let S=store();S[id]=S[id]||{};let old=S[id][p];if(v===""||v===false)delete S[id][p];else S[id][p]=v;state[FID]=S;let k=S[id],ok=commit(null);
+ if(!ok){if(old===undefined)delete k[p];else k[p]=old;commit(null)}
  let d=document.querySelector(`.prRec[data-bid="${CSS.escape(id)}"]`);if(!d)return;let pc=d.querySelector(".prPct");if(pc){let x=fillPct(k);pc.textContent="%"+x;pc.classList.toggle("ok",x===100)}
- if(p==="baslik"){let n=d.querySelector(".prName");if(n)n.textContent=v||"Başlıksız yazı"}if(p==="tarih"||p==="saat"){let w=d.querySelector(".blDW");if(w)w.textContent=dateWarn(k).join(" ")}}
+ if(p==="baslik"){let n=d.querySelector(".prName");if(n)n.textContent=v||"Başlıksız yazı"}if(p==="tarih"||p==="saat"){let w=d.querySelector(".blDW");if(w)w.textContent=dateWarn(k).join(" ")}
+ d.querySelectorAll("[data-w]").forEach(w=>w.textContent=warn(w.dataset.w,k));
+ if(!ok){let w=d.querySelector(`[data-b="${p}"]`);w=w&&w.closest(".prF");if(w){let m=w.nextElementSibling;if(!m||!m.matches(".blFull")){w.insertAdjacentHTML("afterend",'<small class="prMeter bad blFull" role="alert"></small>');m=w.nextElementSibling}m.textContent=FULL+"bu değişiklik kaydedilmedi. Metni kısaltın ya da eski yazıların HTML içeriğini boşaltın."}}
+ else d.querySelectorAll(".blFull").forEach(x=>x.remove())}
+function shotSync(id){let d=document.querySelector(`.prRec[data-bid="${CSS.escape(id)}"] .blPrev`);if(d)d.innerHTML=preview(store()[id]||{})}
+document.addEventListener("error",e=>{let t=e.target;if(t instanceof HTMLImageElement&&t.parentElement&&t.parentElement.matches(".blPrev"))t.parentElement.innerHTML='<small class="prHint">Görsel yüklenemedi; bağlantıyı kontrol edin.</small>'},true);
 document.addEventListener("toggle",e=>{let d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.dataset.bid)return;let id=d.dataset.bid;if(d.open){OPEN.add(id);let b=d.querySelector(".prBody");if(b&&!b.children.length)b.innerHTML=form(id,store()[id]||{})}else OPEN.delete(id)},true);
 document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".blBox")||!t.dataset.b)return;if(!requireProject()){refreshField(FID);return}let id=JSON.parse(t.dataset.r),v=t.type==="checkbox"?(t.checked?"1":""):t.value;setv(id,t.dataset.b,v);
- let m=t.parentElement.querySelector(".prMeter"),o=lim()[t.dataset.b];if(m&&o){let w=document.createElement("div");w.innerHTML=meter(t.value,o);m.replaceWith(w.firstChild)}},true);
-document.addEventListener("change",e=>{let t=e.target;if(t.closest&&t.closest(".blBox")&&t.matches("select[data-b],input[type=checkbox][data-b]"))t.dispatchEvent(new Event("input",{bubbles:true}))},true);
+ let m=t.parentElement.querySelector(".prMeter"),h=m&&fm(t.dataset.b,t.value);if(h){let w=document.createElement("div");w.innerHTML=h;m.replaceWith(w.firstChild)}},true);
+document.addEventListener("change",e=>{let t=e.target;if(!t.closest||!t.closest(".blBox"))return;if(t.matches("select[data-b],input[type=checkbox][data-b]"))t.dispatchEvent(new Event("input",{bubbles:true}));
+ else if(t.dataset.b==="gorselUrl"){let id=JSON.parse(t.dataset.r),r=store()[id];if(r&&!r.gorselDosya&&URL_IMG.test(t.value.trim())){let n=fileFrom(t.value),x=t.closest(".prRec").querySelector('[data-b="gorselDosya"]');if(n&&x){x.value=n;setv(id,"gorselDosya",n)}}shotSync(id)}},true);
 /* içe aktarma */
-const AL=["tarih","saat","kategori","grup","huni","baslik","anahtar","link","slug","metaTitle","metaDesc","ozet","cta","tur","ozelGun"];
+const AL=["tarih","saat","kategori","grup","huni","baslik","anahtar","link","slug","metaTitle","metaDesc","ozet","cta","tur","ozelGun","kitle","ton","yayinAdres","gorselUrl","gorselDosya","gorselAlt","gorselBaslik","gorselAltyazi","gorselAciklama"];
+const IMG_KEY=[["dosya","gorselDosya"],["alt","gorselAlt"],["baslik","gorselBaslik"],["altyazi","gorselAltyazi"],["aciklama","gorselAciklama"],["url","gorselUrl"]];
 function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: "+e.message}let L=Array.isArray(d)?d:d&&Array.isArray(d.bloglar)?d.bloglar:null;if(!L)return "Bir dizi ya da {\"bloglar\": […]} bekleniyor.";
- let S=store(),add=0,upd=0,skip=0,pm={},pi=typeof window.prIdMap==="function"?window.prIdMap():{};Object.entries(pi).forEach(([k,v])=>pm[v]=k);
+ let snap=JSON.stringify(state[FID]||null),S=store(),add=0,upd=0,skip=0,pm={},pi=typeof window.prIdMap==="function"?window.prIdMap():{};Object.entries(pi).forEach(([k,v])=>pm[v]=k);
  L.forEach(x=>{if(!x||typeof x!=="object"){skip++;return}let id=String(x.id||"").trim();if(!/^[A-Za-z0-9_-]{1,40}$/.test(id))id="";
   if(!(x.baslik||x.title)&&!(id&&S[id])){skip++;return}
   let r={};AL.forEach(k=>{if(x[k]!=null&&String(x[k]).trim())r[k]=String(x[k]).trim()});if(!r.baslik&&x.title)r.baslik=String(x.title);
-  ["h2","yardimci","etiketler"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});
+  ["h2","yardimci","etiketler","toc"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});
+  let H=[x.html,x.govdeHtml].find(v=>typeof v==="string"&&v.trim());if(H)r.html=H;
+  if(x.gorsel&&typeof x.gorsel==="object")IMG_KEY.forEach(([a,k])=>{let v=x.gorsel[a];if(!r[k]&&typeof v==="string"&&v.trim())r[k]=v.trim()});
   if(!r.tur&&x.alanlar&&x.alanlar.tip)r.tur=String(x.alanlar.tip);if(r.tur){let t=types().find(([v,l])=>v===r.tur||norm(l)===norm(r.tur));if(t)r.tur=t[0];else delete r.tur}
   if(x.urun){let k=pm[x.urun]||x.urun;if(prods().some(p=>p[0]===k))r.urun=k}if(x.dl===true||x.dl==="1")r.dl="1";
   if(r.tarih&&!DRE.test(r.tarih)){skip++;return}if(id&&S[id]){Object.assign(S[id],r);upd++}else{let n=id&&!S[id]?id:nextId();S[n]=r;state[FID]=S;add++}});
- commit(null,true);return `${add} yazı eklendi, ${upd} yazı güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}
+ if(!commit(null)){let o=JSON.parse(snap);if(o)state[FID]=o;else delete state[FID];commit(null);return FULL+"hiçbir kayıt içe aktarılmadı. Planı parçalara bölün ya da HTML içeriklerini çıkarın."}
+ refreshField(FID);return `${add} yazı eklendi, ${upd} yazı güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}
 function impPrompt(){let c=cats().map(x=>x[0]+" ("+x[1]+")").join(", "),h=(hunis()||[]).map(x=>x[1]).join(", "),t=types().map(x=>x[0]+" ("+x[1]+")").join(", "),p=typeof window.prIdMap==="function"?Object.entries(window.prIdMap()).map(([k,v])=>v+" ("+((window.prItems().find(i=>i.k===k)||{}).ad||k)+")").join(", "):"",P=period(),L=lim();
  return `Blog içerik planını yalnız JSON olarak ver (açıklama yazma): {"bloglar": [ … ]}. Her yazı bir nesne:
 - id: kalıcı kimlik (B-001, B-002 …; mevcut yazıyı güncelliyorsan onun kimliği)
@@ -96,10 +149,15 @@ ${h?`- huni: F, D ya da K${h.includes("S —")?" ya da S":""} (${h}); aynı baş
 - baslik (${L.baslik.c?L.baslik.c.join("–")+" karakter":"en çok "+L.baslik.max+" karakter"}), anahtar (odak anahtar kelime), h2 (ara başlık dizisi; son madde "Sık Sorulan Sorular + CTA"), link (CTA'nın gideceği sayfa)
 - slug (küçük harf, tireli, Türkçe karaktersiz), metaTitle, metaDesc, ozet, cta (3–6 kelime, fiille biter)
 ${t?`- tur: ${t}\n`:""}${p?`- urun: ilgili ürün / hizmet kimliği: ${p}\n`:""}- yardimci (dizi), etiketler (dizi)${sv("mk_lead_magnet")===true?", dl (indirilebilir içerikse true)":""}
+- kitle, ton: yalnız yazı genel hedef kitle ve ses tonundan ayrılıyorsa${genKitle()?` (genel kitle: ${genKitle()})`:""}${genTon()?` (genel ton: ${genTon()})`:""}
+- toc (içindekiler dizisi), gorselDosya (küçük harf, tireli, uzantılı), gorselAlt (125 karakterin altında), gorselBaslik, gorselAltyazi, gorselAciklama
+- yayinAdres ve gorselUrl alanlarını yazma (gerçek adres bilinmeden uydurulmaz)
 Rakam, fiyat ve müşteri adı uydurma; kaynak gerektiren iddiayı yazma.`}
 document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".blBox button");if(!b)return;
  if(b.hasAttribute("data-add")){if(!requireProject())return;let id=nextId(),S=store(),P=period();S[id]={tarih:P?P[0]:""};if(!S[id].tarih)delete S[id].tarih;S[id].baslik="";state[FID]=S;OPEN.add(id);commit(null);refreshField(FID);let d=document.querySelector(`.prRec[data-bid="${CSS.escape(id)}"] [data-b="baslik"]`);if(d)d.focus()}
  else if(b.hasAttribute("data-del")){if(!requireProject())return;let id=JSON.parse(b.dataset.r);if(!confirm("Bu yazı kaydı silinsin mi?"))return;let S=store();delete S[id];OPEN.delete(id);state[FID]=S;commit(null,true)}
+ else if(b.hasAttribute("data-toc")){if(!requireProject())return;let id=JSON.parse(b.dataset.r),r=store()[id]||{},h=lines(r.h2),m=b.parentElement.querySelector(".blTocMsg"),x=b.closest(".prRec").querySelector('[data-b="toc"]');
+  if(String(r.toc||"").trim()||x.value.trim()){if(m)m.textContent="İçindekiler dolu; üzerine yazılmadı."}else if(!h.length){if(m)m.textContent="Önce H2 planını girin."}else{x.value=h.join("\n");setv(id,"toc",x.value);if(m)m.textContent=h.length+" başlık yazıldı."}}
  else if(b.hasAttribute("data-derive")){if(!requireProject())return;let id=JSON.parse(b.dataset.r),m=window.spDerive(id),x=b.parentElement.querySelector(".blDerMsg");if(x)x.textContent=m}
  else if(b.hasAttribute("data-mlderive")){if(!requireProject())return;let id=JSON.parse(b.dataset.r),m=window.mlDerive(id),x=b.parentElement.querySelector(".blMlMsg");if(x)x.textContent=m}
  else if(b.hasAttribute("data-imp")){IMP=true;refreshField(FID);let t=document.getElementById("blImpTx");if(t)t.focus()}
@@ -108,8 +166,15 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
  else if(b.hasAttribute("data-impcopy")){let x=impPrompt();(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>{let m=document.getElementById("blImpMsg");if(m)m.textContent="Talimat kopyalandı; Claude'a yapıştırın, gelen JSON'u buraya yapıştırın."},()=>{let t=document.getElementById("blImpTx");if(t){t.value=x;t.select()}})}},true);
 /* kural, özet, kayıt */
 function recSum(){let n=Object.keys(store()).length;return n?n+" yazı":""}
+const EXTRA=["kitle","ton","yayinAdres","html","toc","gorselUrl","gorselDosya","gorselAlt","gorselBaslik","gorselAltyazi","gorselAciklama"];
+function recExtra(S,ids){let X=ids.filter(i=>EXTRA.some(k=>S[i][k]));if(!X.length)return "";
+ let L=X.slice(0,12).map(i=>{let r=S[i],a=[r.html?`içerik dolu (${num(r.html.length)} karakter)`:"içerik boş"],g=[];
+  if(r.kitle)a.push("hedef kitle: "+cut(r.kitle,80));if(r.ton)a.push("ton: "+cut(r.ton,60));if(r.toc)a.push(`içindekiler: ${lines(r.toc).length} başlık`);if(r.yayinAdres)a.push("yayındaki adres: "+cut(r.yayinAdres,120));
+  if(r.gorselDosya||r.gorselUrl)g.push(r.gorselDosya?cut(r.gorselDosya,80):"bağlantı girildi");if(r.gorselAlt)g.push(`alt “${cut(r.gorselAlt,125)}”`);if(r.gorselBaslik)g.push(`başlık “${cut(r.gorselBaslik,80)}”`);if(r.gorselAltyazi)g.push("altyazı var");if(r.gorselAciklama)g.push("açıklama var");
+  if(g.length)a.push("görsel: "+g.join(", "));return `${i} — ${a.join("; ")}`});
+ return ` Yazı ayrıntıları: ${L.join(" | ")}${X.length>12?` | ve ${X.length-12} yazı daha`:""}.${X.some(i=>S[i].html)?" İçeriği dolu yazıların gövdesi hazırdır, yeniden üretilmez; HTML bu metne eklenmez, proje dosyasındadır.":""}`}
 function recRule(){let S=store(),ids=sorted(),d=ids.map(i=>S[i].tarih).filter(Boolean),T=ids.map(i=>S[i].baslik).filter(Boolean);
- return `Blog yazısı kayıtları: ${ids.length} yazı${d.length?` (${d[0]} – ${d[d.length-1]})`:""}${T.length?`; başlıklar: ${T.slice(0,12).join("; ")}${T.length>12?` ve ${T.length-12} yazı daha`:""}`:""}. Her kaydın tarihi, kategorisi, hunisi, odak anahtar kelimesi, H2 planı ve SEO alanları plan dosyasının Konular › Blog yazıları bölümüne aktarılır; yazının gövdesi bu H2 planına ve SEO alanlarına uyularak üretilir, iç bağlantı yalnız yayımlanmış yazılara verilir.`}
+ return `Blog yazısı kayıtları: ${ids.length} yazı${d.length?` (${d[0]} – ${d[d.length-1]})`:""}${T.length?`; başlıklar: ${T.slice(0,12).join("; ")}${T.length>12?` ve ${T.length-12} yazı daha`:""}`:""}. Her kaydın tarihi, kategorisi, hunisi, odak anahtar kelimesi, H2 planı ve SEO alanları plan dosyasının Konular › Blog yazıları bölümüne aktarılır; yazının gövdesi bu H2 planına ve SEO alanlarına uyularak üretilir, iç bağlantı yalnız yayımlanmış yazılara verilir.`+recExtra(S,ids)}
 window.REC[FID]={isset:()=>Object.keys(store()).some(k=>filled(store()[k])),rule:recRule,sum:recSum,box,hide:()=>state.mk_blog_cadence==="none",
  closed:`<section class="gCard"><h3>Bu alt menü şu an kapalı</h3><p>Blog Yazıları, Pazarlama › İçerik Stratejisi › Blog Yayın Sıklığı “Blog yok” seçiliyken kullanılmaz.</p><p><button type="button" class="btn dark" onclick="goToField('mk_content','mk_blog_cadence')">Kararı aç →</button></p></section>`};
 /* plan dosyasına aktarım */
@@ -117,6 +182,7 @@ function exportList(B){let S=store(),pm=typeof window.prIdMap==="function"?windo
  let L=sorted().map(id=>{let r=S[id],o={id};["tarih","saat"].forEach(k=>{if(r[k])o[k]=r[k]});if(r.kategori&&K.includes(r.kategori))o.kategori=r.kategori;if(r.grup)o.grup=r.grup;
   if(r.huni&&hunis()){o.huni=r.huni;if(r.huni==="S")usedS=true}if(r.dl)o.dl=true;["baslik","slug","anahtar","metaTitle","metaDesc","ozet","cta","link"].forEach(k=>{if(r[k])o[k]=r[k]});
   ["yardimci","etiketler","h2"].forEach(k=>{if(r[k])o[k]=lines(r[k])});if(r.tur){let t=types().find(x=>x[0]===r.tur);if(t)o.alanlar={tip:t[1]}}
+  if(r.kitle)o.kitle=r.kitle;let G={};IMG_KEY.forEach(([a,k])=>{if(r[k])G[a]=r[k]});if(Object.keys(G).length)o.gorsel=G;
   if(r.urun&&B.urunler&&pm[r.urun])o.urun=pm[r.urun];if(r.ozelGun&&og&&og.has(r.ozelGun))o.ozelGun=r.ozelGun;return o});
  if(usedS)B.huni=Object.assign({},B.huni,{S:"Sadakat"});return L}
 if(typeof mkPlanData==="function"){const _pd=mkPlanData;mkPlanData=function(){let B=_pd.apply(this,arguments);try{if(shown(FI[FID])){let L=exportList(B);if(L.length)B.bloglar=L}}catch(e){console.error("Blog kayıtları aktarımı",e)}return B}}

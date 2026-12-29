@@ -1,0 +1,27 @@
+/* Sosyal Paylaşım Kayıtları ek alanları (2026-12-29): platform sekmeleri, hesap satırı, durum rozetleri.
+   Renkler v17 değişkenlerinden; kaynak docs/v26/v26-social-plat.css → docs/v26/sosyal_alan_ekle.py */
+.spBox [hidden]{display:none!important}
+.spTabs{display:flex;flex-wrap:wrap;gap:6px}
+.spTab{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}
+.spTab.on{border-color:#1a56db;background:#edf2ff;color:#1d45b8}
+[data-theme="dark"] .spTab.on{border-color:#8ab4f8;background:#1a2440;color:#9db8ff}
+.spDot{font-size:9px;vertical-align:2px}
+.spPanel{display:grid;gap:10px;min-width:0}
+.spAcc{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0}
+.spAcc a,.spAcc>span{overflow-wrap:anywhere;min-width:0}
+.spAcc a{color:#1a56db}
+[data-theme="dark"] .spAcc a{color:#8ab4f8}
+.spAcc .linkBtn,.spBox .prSec .prHint .linkBtn{margin:0}
+.spMeter{overflow-wrap:anywhere}
+.spSure{max-width:240px}
+.spBox .prSec{min-width:0}
+.spBadges:empty{display:none}
+.spBadges{display:inline-flex;flex-wrap:wrap;gap:4px}
+.spBadge{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#edf2ff;color:#1d45b8}
+.spBadge.ok{background:#e6f6ec;color:#146c3a}
+.spBadge.pub{background:#146c3a;color:#fff}
+.spBadge.warn{background:#fff4e5;color:#8a4b00}
+[data-theme="dark"] .spBadge{background:#1a2440;color:#9db8ff}
+[data-theme="dark"] .spBadge.ok{background:#12301f;color:#7ddca0}
+[data-theme="dark"] .spBadge.pub{background:#1f7a45;color:#fff}
+[data-theme="dark"] .spBadge.warn{background:#3a2a12;color:#f5b971}
