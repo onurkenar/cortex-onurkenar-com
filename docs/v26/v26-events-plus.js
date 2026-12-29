@@ -74,9 +74,14 @@ function rule(S,ids){let n=0,y=0,m=0,h={},links=0;ids.forEach(id=>{let r=S[id];l
 function reps(r,site){let o=[],url=p=>{let v=val(r,p).trim();if(!v||!URLRE.test(v))return "";return v[0]==="/"?(site?site+v:""):v},C=lines(r.cikarim);
  let k=url("katilim"),o2=url("kayit");if(k)o.push(["[KATILIM BAĞLANTISI]",k]);if(o2)o.push(["[KAYIT BAĞLANTISI]",o2]);if(C.length)o.push(["[3 ÇIKARIM]",C.length>1?"\n"+C.map((x,i)=>`${i+1}) ${x}`).join("\n"):C[0]]);return o}
 function sub(v,R){if(typeof v==="string"){R.forEach(([a,b])=>v=v.split(a).join(b));return v}if(Array.isArray(v))return v.map(x=>sub(x,R));return v}
+/* başka kanalın aktivitesindeki WhatsApp metni (A20): şablon {link}'i aktivitenin kanalıyla (linkedin) kurar; bağlantı burada
+   şablonun etUrl biçimiyle, WhatsApp kaynağıyla yazılır (2026-12-29, kullanıcı isteği). Şablon planı değişmez. */
+function waLink(B,e,a){if(a.kanal==="whatsapp"||!a.alanlar)return;let c=(((B.etkinlikler||{}).kanallar)||[]).find(x=>x.k==="whatsapp")||{kaynak:"whatsapp",ortam:"social"},u=String((B.marka||{}).site||"").replace(/\/$/,"")+e.yol;
+ u+=(u.includes("?")?"&":"?")+"utm_source="+c.kaynak+"&utm_medium="+c.ortam+"&utm_campaign="+(e.utm||("etkinlik-"+e.id.toLowerCase()))+"&utm_content="+String(a.id).toLowerCase();
+ a.alanlar=a.alanlar.map(x=>/^WhatsApp/.test(x[0])?[x[0],String(x[1]).split("{link}").join(u)].concat(x.slice(2)):x)}
 function plan(B,L){let S=store(),site=String((B.marka||{}).site||"").replace(/\/$/,""),ig=[];if(site.includes("{{"))site="";
  L.forEach(e=>{let r=S[e.id];if(!r)return;let R=reps(r,site);
-  (e.aktiviteler||[]).forEach(a=>{let o=akt(r,a.id),note=[];
+  (e.aktiviteler||[]).forEach(a=>{let o=akt(r,a.id),note=[];waLink(B,e,a);
    if(R.length){["alanlar","maddeler"].forEach(k=>{if(a[k])a[k]=sub(a[k],R)});if(a.not&&R.some(x=>a.not.includes(x[0])))delete a.not}
    if(a.not)note.push(a.not);
    if(o.ok)note.push("Yapıldı olarak işaretlendi.");
