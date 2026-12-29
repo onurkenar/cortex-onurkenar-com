@@ -6,7 +6,8 @@
    üstündeki başlık; gorselBaslik görsel dosyasının title'ıdır), br.logo, br.yasak (satır satır) ve sosyalde br.kitle (blogda kayıttaki
    kitle kullanılır). Brief Biçimi “Brief kullanılmaz” iken bölüm, kural, aktarım ve hukuk taraması kapanır; değerler silinmez.
    Yeni alanlar doluluk yüzdesine girmez. Plan JSON'u: şablonun tanıdığı brief / briefOzet (bölüm, [anahtar, değer] listesi), brf,
-   kitle ve onay (özel onay) alanları; yalnız br.* dolu kayıtta brief yazılır, diğer kayıtlarda şablon kendi brief'ini üretir.
+   kitle ve onay (özel onay) alanları. Brief kullanan projede (Brief Biçimi “Brief kullanılmaz” değilse) brief bütün kayıtlara
+   yazılır, br.* boş olan da (2026-12-29, kullanıcı kararı; şablonun kendi brief'i teslimi 2 iş günü hesaplar).
    Kaynak docs/v26/v26-kayit-brief.{js,css} → docs/v26/kayit_brief_ekle.py */
 (function(){
 if(!window.REC)return;
@@ -28,7 +29,7 @@ const DKEYS=ADV_KEYS.concat(FMT_ALL);KEYS.push(...DKEYS);
 const SEL={"br.oncelik":[["dusuk","Düşük"],["normal","Normal"],["yuksek","Yüksek"]],"br.sertlik":[["dusuk","Düşük"],["orta","Orta"],["yuksek","Yüksek"]],
  "br.patern":[["f","F düzeni"],["z","Z düzeni"],["diger","Diğer"]],"br.reklam":[["organik","Organik paylaşım"],["reklam","Reklama çıkacak"]]};
 const selLab=(k,v)=>((SEL[k]||[]).find(o=>o[0]===v)||[])[1]||v||"";
-const CONTENT=KEYS.filter(k=>k!=="br.kitle"&&k!=="br.ozelOnay"),LEGAL=["br.fikir","br.mesaj","br.slogan","br.gbaslik","br.kanit","br.altacik","br.altbaslik"];
+const LEGAL=["br.fikir","br.mesaj","br.slogan","br.gbaslik","br.kanit","br.altacik","br.altbaslik"];
 /* kaydın formatında kullanılan formata özel alanlar (blog kaydında yoktur) */
 const fmtKeys=(kind,r)=>kind==="social"?FMT_KEYS[r.f]||[]:[];
 const advKeys=(kind,r)=>ADV_KEYS.concat(fmtKeys(kind,r));
@@ -36,7 +37,6 @@ const advOn=(kind,r)=>advKeys(kind,r).some(k=>has(r,k));
 const ADV=new Set();
 const has=(r,k)=>String(r[k]||"").trim()!=="";
 const store=kind=>{if(kind==="blog")return window.BL?BL.store():{};return window.SP?SP.store():{}};
-const inUse=()=>!off()&&["blog","social"].some(k=>Object.values(store(k)).some(r=>KEYS.some(p=>has(r,p))));
 /* şablonun brief varsayılanları (icerik-plani-SABLON.html briefOf) */
 const AMAC={F:"Erişim, kaydetme ve paylaşım; markayı konuda güvenilir kaynak olarak konumlamak.",D:"Güven kurmak; hizmet sayfasına ve profile trafik.",K:"Teklif formu ve telefon araması."};
 const TON={F:"Bilgilendirici, sakin, pratik. Korku dili yok.",D:"Uzman, açıklayıcı, adım adım. Kaynak yazılı.",K:"Güven veren, net çağrı. Kanıtsız iddia yok."};
@@ -226,12 +226,12 @@ function sections(kind,o,id,r,B,no,sid){let M=B.marka||{},blog=kind==="blog",F=(
  S.unshift(["Kapak özeti",[["Brief no",bno],["Konu",title||"—"],["Format",fk],["Yayın",yayin],["Platformlar",pl.join(", ")||"—"],["Amaç",amac],["CTA",cta],["CTA linki",link],["Telefon",tel],["Ana fikir",fikir]]]);
  return {ozet,S}}
 /* aktarım listesi tamamlandıktan sonra: seri no şablonla aynı sırayla (tarih + saat) hesaplanır */
-function finish(kind,L,B){if(off())return L;let use=inUse(),S=store(kind),M=B.marka||{},SB=M.seriBasamak||3,PFX=String(M.onek||"MRK").toUpperCase(),
+function finish(kind,L,B){if(off())return L;let S=store(kind),M=B.marka||{},SB=M.seriBasamak||3,PFX=String(M.onek||"MRK").toUpperCase(),
  key=x=>String((x.d||x.tarih||"")+(x.t||x.saat||"")),order=L.slice().sort((a,b)=>key(a).localeCompare(key(b))),sid=new Map(),cnt={};
  /* sosyal kimlik şablonla aynı: kategori kodu + kategori içi sıra */
  order.forEach(x=>{let k=((B.kategoriler||{})[x.cat]||{}).kod||"GEN";cnt[k]=(cnt[k]||0)+1;sid.set(x,x.id||(kind==="blog"?"":k+"-"+String(cnt[k]).padStart(2,"0")))});
  L.forEach(o=>{let id=o.__br,r=id&&S[id];if(!r)return;if(has(r,"br.ozelOnay"))o.onay=r["br.ozelOnay"].trim();if(kind==="social"&&has(r,"br.kitle"))o.kitle=r["br.kitle"].trim();
-  if(!use)return;let bno=briefNo(kind,id,r);if(bno)o.brf=bno;if(!CONTENT.some(k=>has(r,k)))return;
+  let bno=briefNo(kind,id,r);if(bno)o.brf=bno;
   let no=PFX+(kind==="blog"?"-BLG-":"-SM-")+String(order.indexOf(o)+1).padStart(SB,"0"),x=sections(kind,o,id,r,B,no,sid.get(o)||id);o.brief=x.S;o.briefOzet=x.ozet});
  return L}
 /* açık kalan ayrıntılı kutu yeniden çizimde açık kalır; boşaltılan teslim alanı odaktan çıkınca kural tarihine döner */

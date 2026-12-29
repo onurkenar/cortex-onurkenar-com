@@ -1,0 +1,20 @@
+/* Etkinlik Kayıtları — aktivite metinleri (2026-12-29). Kaynak docs/v26/v26-events-metin.css → docs/v26/etkinlik_metin_ekle.py */
+.etA:not(.etX)>code{grid-row:1/5}
+.etTx{grid-row:4;grid-column:2/-1;min-width:0;font-size:13px}
+.etTx>summary{cursor:pointer;width:max-content;font-weight:700;font-size:12.5px;padding:2px 0}
+.etTxB{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:6px}
+.etTxB p{margin:0}
+.etTxS h5{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;margin:0 0 4px;font-size:12.5px}
+.etTxt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 10px;border:1px solid var(--line,#d9dde5);border-radius:8px;background:var(--surface,#fff);line-height:1.45}
+ul.etTxt{white-space:normal;padding-left:26px}
+.etTxW{padding:6px 10px;border-radius:8px;background:#fff4e5;color:#8a4b00}
+.etTxW .linkBtn{font-size:12.5px;line-height:inherit;min-height:0;height:auto;padding:0;margin:0;vertical-align:baseline}
+.etPh{background:#ffe79a;color:#4d3200;border-radius:3px;padding:0 2px;font-weight:700}
+.etCnt{font-weight:600;opacity:.75;margin-left:4px}.etCnt.bad{color:#a1271a;opacity:1}
+.etTxN{white-space:pre-wrap}
+.etTxC:empty{display:none}
+[data-theme="dark"] .etTxW{background:#3a2a12;color:#f5b971}
+[data-theme="dark"] .etTxW .linkBtn{color:#ffd9a3}
+[data-theme="dark"] .etPh{background:#5a430f;color:#ffe2a0}
+[data-theme="dark"] .etCnt.bad{color:#ff9d92}
+@media (max-width:640px){.etA:not(.etX)>code{grid-row:1/7}.etTx{grid-row:6}}
