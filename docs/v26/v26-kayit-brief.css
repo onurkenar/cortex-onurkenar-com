@@ -1,0 +1,33 @@
+/* Blog ve Sosyal Paylaşım kayıtlarında kısa ve ayrıntılı brief bölümü (2026-12-29). Kaynak docs/v26/v26-kayit-brief.css → docs/v26/kayit_brief_ekle.py */
+.brBox{display:grid;gap:10px;min-width:0}
+.brBox .prMeter:empty{display:none}
+.brStat{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:13px;overflow-wrap:anywhere}
+.brPct{margin:0;color:#8a4b00}
+.brPct.ok{color:#146c3a}
+.brChip{justify-self:start;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#edf2ff;color:#1d45b8}
+.brChip.warn{background:#fff4e5;color:#8a4b00}
+.brWarn{margin:0;padding-left:18px;color:#a35200;font-weight:600}
+.brH{margin:6px 0 0;font-size:13px;font-weight:800}
+.brRo{display:grid;gap:4px;font-size:13px;min-width:0;overflow-wrap:anywhere;justify-items:start}
+.brRo>span{font-weight:700}
+.brRo p,.brRo ul{margin:0}
+.brRo ul{padding-left:18px}
+.brBox .linkBtn{font-size:inherit}
+.brColor{display:inline-flex;align-items:center;gap:4px;margin-right:8px}
+.brColor i{width:12px;height:12px;border-radius:3px;border:1px solid var(--border)}
+.brFile{margin:0;font-size:13px;overflow-wrap:anywhere}
+.brFile code{font-family:inherit;font-weight:700}
+.brAdv{border:1px solid var(--border);border-radius:10px;padding:0 12px;min-width:0}
+.brAdv>summary{cursor:pointer;padding:10px 0;font-size:14px}
+.brAdvN{font-size:12px;color:var(--muted);margin-left:6px}
+.brAdvBody{display:grid;gap:10px;padding:0 0 12px;min-width:0}
+.brAdvBody>div{min-width:0}
+.brAdvBody>div[data-brfmt]{display:grid;gap:10px}
+.brAdvBody>div[data-brfmt]:empty,.brBox .prHint:empty{display:none}
+.brAdvMiss{margin:0;color:var(--muted)}
+.brSteps{margin:0;padding-left:18px;font-size:13px}
+[data-theme="dark"] .brPct{color:#ffc46b}
+[data-theme="dark"] .brPct.ok{color:#7ee2a8}
+[data-theme="dark"] .brChip{background:#1a2440;color:#9db8ff}
+[data-theme="dark"] .brChip.warn{background:#2f2412;color:#ffc46b}
+[data-theme="dark"] .brWarn{color:#ffc46b}
