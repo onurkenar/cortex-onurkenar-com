@@ -58,7 +58,7 @@ function recForm(it,r){let k=it.k,g=p=>r[p]||"",T=typesOn(),secs=[];
  let core=(T.length>1?sel(k,"kat","Kayıt türü",T.map(x=>[x,TYPES[x][1]]),g("kat")||T[0]):"")+inp(k,"sayfa.h1","Sayfa başlığı (H1)","text",g("sayfa.h1"))+inp(k,"sayfa.metaTitle","Meta title","text",g("sayfa.metaTitle"))+inp(k,"sayfa.metaDesc","Meta description","area",g("sayfa.metaDesc"))+
   inp(k,"cta.m","CTA metni","text",g("cta.m"),null,clean(lab(FI.oc_cta_primary,state.oc_cta_primary))||"Örn. Teklif alın")+inp(k,"cta.yol","CTA adresi","text",g("cta.yol"),null,String(state.oc_cta_url||"/iletisim"));
  secs.push(["Sayfa alanları ve CTA",core]);
- let pf=sv("mk_prod_fields")||[],tf=pf.filter(x=>PF[x]).map(x=>{let [p,l,kind,o]=PF[x];return inp(k,p,l,kind,g(p),o)}).join(""),skip=pf.filter(x=>!PF[x]&&x!=="cta").map(x=>clean(lab(FI.mk_prod_fields,x)));
+ let pf=sv("mk_prod_fields")||[],tf=pf.filter(x=>PF[x]).map(x=>{let [p,l,kind,o]=PF[x];return inp(k,p,l,kind,g(p),o)+(p==="hedefKitle"&&window.PKT?window.PKT.html(k,r):"")}).join(""),skip=pf.filter(x=>!PF[x]&&x!=="cta").map(x=>clean(lab(FI.mk_prod_fields,x)));
  secs.push(["Tanıtım sayfası",tf?tf+(skip.length?`<p class="prHint">${E(skip.join(", "))} sayfa üretiminde kullanılır; burada metin girilmez.</p>`:""):`<p class="prHint">Pazarlama › Tanıtım Sayfası Alanları'nda metin alanı seçilmedi. <button type="button" class="linkBtn" onclick="goToField('mk_prod','mk_prod_fields')">Kararı aç →</button></p>`]);
  let kp=sv("mk_prod_keywords");
  if(kp!=="none")secs.push(["Anahtar kelimeler",inp(k,"anahtar","Odak anahtar kelime","text",g("anahtar"))+(kp==="main"?"":kwTable(k,r))]);
@@ -68,7 +68,7 @@ function recForm(it,r){let k=it.k,g=p=>r[p]||"",T=typesOn(),secs=[];
  secs.push(["Sorumlu ve not",inp(k,"sorumlu","Sorumlu","text",g("sorumlu"))+inp(k,"editorNotu","Editör notu","area",g("editorNotu"))]);
  let kod=`<div class="prKod">${inp(k,"kod","Ürün / hizmet kodu (SKU)","text",g("kod"),null,"ör. ABC-1024")}</div>`;
  return kod+secs.map(([t,h])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${h}</fieldset>`).join("")}
-function fillPct(r){let n=0,c=0,P=["sayfa.h1","sayfa.metaTitle","sayfa.metaDesc","cta.m"].concat((sv("mk_prod_fields")||[]).filter(x=>PF[x]).map(x=>PF[x][0]));P.forEach(p=>{c++;if(String(r[p]||"").trim())n++});return c?Math.round(n/c*100):0}
+function fillPct(r){let n=0,c=0,P=["sayfa.h1","sayfa.metaTitle","sayfa.metaDesc","cta.m"].concat((sv("mk_prod_fields")||[]).filter(x=>PF[x]).map(x=>PF[x][0]));P.forEach(p=>{c++;if(String(r[p]||"").trim()||(p==="hedefKitle"&&window.PKT&&window.PKT.live(r).length))n++});return c?Math.round(n/c*100):0}
 function recBox(f){kwMig();let L=items(),S=store(),T=typesOn(),ks=new Set(L.map(x=>x.k)),orph=Object.keys(S).filter(k=>!ks.has(k)&&filled(S[k]));
  let head=`<div class="prHead"><p>Kalemler <b>Ortak Bilgiler › Ürün / Hizmet Listesi</b>'nden gelir; ad ve sayfa adresi orada düzenlenir.</p><button type="button" class="linkBtn" onclick="goToField('oc_market','oc_services')">Listeyi düzenle →</button></div>`;
  if(!L.length)return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox">${head}<p class="prEmpty">Ortak Bilgiler › Ürün / Hizmet Listesi boş. Önce kalemleri orada “Ad | sayfa adresi” biçiminde yazın.</p></div></div>`;
@@ -100,7 +100,7 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
 /* kayıt alanı çekirdeğine kayıt (v26-records.js: isset, kural, Yapılacaklar özeti, düzenleyici, kapalı alt menü) */
 function recSum(){let S=store(),L=items().filter(x=>filled(S[x.k]));return L.length?L.map(x=>x.ad).join(", "):""}
 function recRule(){let S=store(),L=items().filter(x=>filled(S[x.k])).map(x=>{let r=S[x.k],t=(TYPES[r.kat||typesOn()[0]]||TYPES.service)[1].toLocaleLowerCase("tr");let kod=String(r.kod||"").replace(/\s+/g," ").trim();return `${x.ad} (${t}${x.yol?", "+x.yol:""}${kod?", Kod: "+kod:""})`});
- return `Ürün ve hizmet kayıtları: ${L.join("; ")}. Kalemlerin adı ve sayfa adresi Ortak Bilgiler › Ürün / Hizmet Listesi'ndedir; her kaydın tanıtım metinleri, sayfa başlığı ve meta alanları, CTA'sı, anahtar kelimeleri, brief'i, sosyal medya metinleri ve tanıtım maili plan dosyasının Ürün ve Hizmetler bölümüne aktarılır. İçerik ve sayfa üretiminde bu kayıtlardaki değer önerisi, faydalar, kanıtlar ve fiyat ifadesi esas alınır; kayıtta olmayan rakam, fiyat ya da müşteri adı eklenmez.`}
+ return `Ürün ve hizmet kayıtları: ${L.join("; ")}. Kalemlerin adı ve sayfa adresi Ortak Bilgiler › Ürün / Hizmet Listesi'ndedir; her kaydın tanıtım metinleri, sayfa başlığı ve meta alanları, CTA'sı, anahtar kelimeleri, brief'i, sosyal medya metinleri ve tanıtım maili plan dosyasının Ürün ve Hizmetler bölümüne aktarılır. İçerik ve sayfa üretiminde bu kayıtlardaki değer önerisi, faydalar, kanıtlar ve fiyat ifadesi esas alınır; kayıtta olmayan rakam, fiyat ya da müşteri adı eklenmez.${window.PKT?window.PKT.sentence():""}`}
 window.REC[FID]={isset:()=>{let S=store();return Object.keys(S).some(k=>filled(S[k]))},rule:recRule,sum:recSum,box:recBox,
  closed:`<section class="gCard"><h3>Bu alt menü şu an kapalı</h3><p>Ürün ve Hizmetler, Pazarlama › Ürün / Hizmet Tanıtımı “Evet” iken kullanılır.</p><p><button type="button" class="btn dark" onclick="goToField('mk_prod','mk_prod_on')">Kararı aç →</button></p></section>`};
 /* plan dosyasına aktarım */
@@ -110,7 +110,7 @@ function rid(L){let used={};return L.map(x=>{let b="U-"+(x.k.replace(/-/g,"").to
 function exportList(){kwMig();let L=items(),S=store(),T=typesOn(),ids=rid(L),M=mecralar();
  return L.map((it,n)=>{let r=S[it.k]||{},g=p=>String(r[p]||"").trim(),o={id:ids[n],kat:(TYPES[r.kat||T[0]]||TYPES.service)[0],ad:it.ad};if(it.yol)o.yol=it.yol;
   ["slogan","ozet","deger","fiyat"].forEach(p=>{if(g(p))o[p]=g(p)});
-  if(g("hedefKitle"))o.hedefKitle=lines(r.hedefKitle);["faydalar","ozellikler","surec"].forEach(p=>{if(g(p))o[p]=pairs(r[p])});
+  {let hk=window.PKT?window.PKT.merge(r):lines(r.hedefKitle);if(hk.length)o.hedefKitle=hk}["faydalar","ozellikler","surec"].forEach(p=>{if(g(p))o[p]=pairs(r[p])});
   if(g("kanit"))o.kanit=lines(r.kanit);if(g("sss"))o.sss=pairs(r.sss).map(x=>[x.b,x.m]);
   if(g("cta.m")||g("cta.yol"))o.cta={m:g("cta.m"),yol:g("cta.yol")};
   let sy={};if(g("sayfa.h1"))sy.h1=g("sayfa.h1");if(g("sayfa.metaTitle"))sy.metaTitle=g("sayfa.metaTitle");if(g("sayfa.metaDesc"))sy.metaDesc=g("sayfa.metaDesc");
@@ -127,6 +127,6 @@ if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_m
   if(!I.length)L.push(`Ürün / hizmet tanıtımı açık ama Ortak Bilgiler › Ürün / Hizmet Listesi boş; plan sayfasının Ürün ve Hizmetler sekmesi boş gelir.`);
   else{let e=I.filter(x=>!filled(S[x.k]));if(e.length)L.push(`${e.length} ürün / hizmet kaleminin ayrıntısı girilmedi (${E(e.map(x=>x.ad).join(", "))}); plan sayfasında yalnız adıyla görünür — ${c}.`)}}return L}}
 kwMig();
-window.prItems=items;window.prExport=exportList;window.prKwMig=kwMig;
+window.prItems=items;window.prExport=exportList;window.prKwMig=kwMig;window.prFill=fillPct;
 window.prIdMap=()=>{let L=items(),ids=rid(L),o={};L.forEach((x,n)=>o[x.k]=ids[n]);return o};
 })();

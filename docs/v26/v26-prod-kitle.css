@@ -1,0 +1,17 @@
+/* Ürün kayıtları ↔ Hedef Kitle seçici (2026-12-30). Kaynak docs/v26/v26-prod-kitle.css → docs/v26/urun_kitle_ekle.py */
+.pkBox{display:grid;gap:6px;min-width:0}
+.pkT{font-size:13px;font-weight:700;color:#3f454d}
+.pkList{display:flex;flex-wrap:wrap;gap:6px}
+.pkC{display:inline-flex;align-items:center;gap:7px;min-height:34px;max-width:100%;box-sizing:border-box;padding:6px 12px;border:1px solid #d7dbe0;border-radius:999px;font-size:13px;cursor:pointer}
+.pkC span{min-width:0;overflow-wrap:anywhere}
+.pkC input{margin:0;flex:none}
+.pkC:has(input:checked){border-color:#1f6feb;background:#edf2ff}
+.pkC:focus-within{outline:2px solid #1f6feb;outline-offset:1px}
+.pkC.pkGone{border-color:#c77800;background:#fff7ec;color:#8a5300}
+.pkBox .prHint{margin:0}
+.pkWarn{color:#8a5300}
+[data-theme="dark"] .pkT{color:var(--muted)}
+[data-theme="dark"] .pkC{border-color:var(--border)}
+[data-theme="dark"] .pkC:has(input:checked){border-color:#4c8dff;background:#1a2440}
+[data-theme="dark"] .pkC.pkGone{border-color:#c77800;background:#2a1f10;color:#f0b860}
+[data-theme="dark"] .pkWarn{color:#f0b860}
