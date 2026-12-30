@@ -79,7 +79,7 @@ function fieldWarn(p,kind,r){let v=String(r[p]||"").trim();
   if(norm(v.replace(/[.!?…]+$/,""))===norm(titleOf(kind,r).replace(/[.!?…]+$/,"")))o.push("başlığın aynısı; içeriğin özünü yazın");return o.join(" · ")}
  if(p==="br.mesaj"&&v)return (v.replace(/[.!?…]+["”')]?$/,"").match(/[.!?…]\s/)?"Tek cümle yazın; akılda kalacak tek mesaj olmalı.":"");
  if(p==="br.slogan"&&v){let n=norm(v),pn=norm(state.project_name||"");return /(icerik|reklam|kampanya|yayin) (ve reklam )?(plani|takvimi)/.test(n)||(pn&&(n===pn+" plani"||n===pn+" kampanyasi"))?"Plan ya da kampanya adı gibi görünüyor; görsele yazılacak gerçek sloganı girin ya da boş bırakın.":""}
- if(p==="br.teslim"&&v){if(!validD(v))return "Tarih YYYY-AA-GG biçiminde olmalı.";let l=late(r);return l==="after"?"Teslim tarihi yayın tarihinden sonra.":l?`Teslim tarihi yayından ${LEAD} iş günü kuralından geç; en geç ${fmtD(due(r))}.`:""}
+ if(p==="br.teslim"&&v){if(!validD(v))return "Tarih GG.AA.YYYY biçiminde olmalı.";let l=late(r);return l==="after"?"Teslim tarihi yayın tarihinden sonra.":l?`Teslim tarihi yayından ${LEAD} iş günü kuralından geç; en geç ${fmtD(due(r))}.`:""}
  if((p==="br.kaynak"||p==="br.ref")&&v){let bad=lines(v).filter(x=>!/^https?:\/\/[^\s\/]+\.[^\s]+$/i.test(x.split("|").pop().trim()));return bad.length?`Geçerli bağlantı değil (http:// ya da https:// ile başlamalı): ${one(bad[0],60)}`:""}
  if(p==="br.fayda"&&lines(v).length>3)return "En çok 3 kısa fayda mesajı yazın.";
  if(p==="br.slayt"&&v){let bad=lines(v).map((x,i)=>x.split("|").filter(y=>y.trim()).length<2?i+1:0).filter(Boolean);return bad.length?`${bad.join(", ")}. satır: “Başlık | Mesaj | Görsel yönlendirme” biçiminde yazın.`:""}
@@ -163,7 +163,7 @@ function section(kind,id,r){if(off())return [];
   inp("br.amac","Amaç (ölçülebilir sonuç)",2,"Örn. 4 haftada iletişim sayfasına 50 tıklama")+inp("br.fikir","Ana fikir (1–2 tamamlanmış cümle)",2,"İçeriğin özünü anlatan 10–40 kelime")+inp("br.mesaj","Ana mesaj (tek cümle)",0,"Akılda kalması istenen cümle")+
   (kind==="social"?inp("br.kitle","Hedef kitle",0,audOf("social",Object.assign({},r,{"br.kitle":""}))||"Bu paylaşımın okuru"):`<p class="prHint">Hedef kitle: yukarıdaki Plan bölümündeki alan (boşsa genel karar).</p>`)+
   inp("br.gerekce","Format gerekçesi",0,why(kind,r)||"Bu format neden seçildi?")+
-  `<div class="blGrid"><div>${inp("br.teslim","Tasarım teslim tarihi",0,due(r)||"YYYY-AA-GG",teslimOf(r))}</div><div>${inp("br.ozelOnay","Özel onay (yoksa boş)",0,"Örn. hukuk birimi")}</div></div><p class="prHint" data-brteslim>${E(teslimHint(r))}</p>`+
+  `<div class="blGrid"><div>${inp("br.teslim","Tasarım teslim tarihi",0,TRD.fmt(due(r))||"GG.AA.YYYY",TRD.fmt(teslimOf(r)))}</div><div>${inp("br.ozelOnay","Özel onay (yoksa boş)",0,"Örn. hukuk birimi")}</div></div><p class="prHint" data-brteslim>${E(teslimHint(r))}</p>`+
   `<h4 class="brH">Görsel yön</h4>`+inp("br.slogan","Slogan (görselde geçecek kısa cümle)",0,real(sv("mk_slogan"))||"Gerçek slogan; yoksa boş bırakın")+inp("br.gbaslik","Görsel başlık (görselin üstündeki ana başlık)",0,titleOf(kind,r)||"Boşsa kayıt başlığı")+inp("br.logo","Logo yeri",0,LOGO)+identity()+
   banned()+inp("br.yasak","Bu kayda özel kullanılmayacaklar (her satıra bir madde)",2,"Örn. stok fotoğraf kullanılmayacak")+
   `<h4 class="brH">Teslim</h4><p class="brFile">Dosya adı önerisi: <code data-brfile>${E(fileName(kind,id,r))}</code></p>`+
@@ -173,7 +173,7 @@ function onPut(kind,id,p,d,r){if(!d)return;let s=d.querySelector("[data-brstat]"
  d.querySelectorAll("[data-brw]").forEach(w=>w.textContent=fieldWarn(w.dataset.brw,kind,r));
  let f=d.querySelector("[data-brfile]");if(f)f.textContent=fileName(kind,id,r);let h=d.querySelector("[data-brteslim]");if(h)h.textContent=teslimHint(r);
  const at=k=>d.querySelector(`.brBox [data-b="${k}"],.brBox [data-s="${k}"]`),ph=(k,v)=>{let el=at(k);if(el)el.placeholder=v};
- if(p!=="br.teslim"&&!has(r,"br.teslim")){let el=at("br.teslim");if(el&&el!==document.activeElement){el.value=due(r);el.placeholder=due(r)||"YYYY-AA-GG"}}
+ if(p!=="br.teslim"&&!has(r,"br.teslim")){let el=at("br.teslim");if(el&&el!==document.activeElement){el.value=TRD.fmt(due(r));el.placeholder=TRD.fmt(due(r))||"GG.AA.YYYY"}}
  if(p==="f"){let x=d.querySelector("[data-brfmt]");if(x)x.innerHTML=fmtBlock(kind,id,r)}
  let n=d.querySelector(".brAdvN");if(n)n.textContent=advSum(kind,r);let hk=d.querySelector("[data-brhuk]");if(hk)hk.textContent=hukNote(kind,r);let rk=d.querySelector("[data-brrek]");if(rk)rk.textContent=r["br.reklam"]==="reklam"?"Reklama çıkacak içerik için ayrı reklam brief'i gerekir.":"";
  ph("br.gbaslik",titleOf(kind,r)||"Boşsa kayıt başlığı");ph("br.gerekce",why(kind,r)||"Bu format neden seçildi?");if(kind==="social")ph("br.kitle",audOf(kind,Object.assign({},r,{"br.kitle":""}))||"Bu paylaşımın okuru")}
