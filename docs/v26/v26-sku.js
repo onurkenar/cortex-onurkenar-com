@@ -34,6 +34,8 @@ function move(M){let ch=0;if(!M.size)return 0;
  let G=obj(state.ip_lg_review)?state.ip_lg_review:null;
  if(G)[...M].forEach(([o,n])=>{let a="urun:"+o,b="urun:"+n;if(a!==b&&G[a]!==undefined){if(G[b]===undefined)G[b]=G[a];delete G[a];ch++}});
  pool().forEach(r=>{if(typeof r.prod==="string"&&M.has(r.prod)&&M.get(r.prod)!==r.prod){r.prod=M.get(r.prod);ch++}});
+ if(obj(state.oc_cross)){const to=c=>M.has(c)?M.get(c):c,N={};Object.keys(state.oc_cross).forEach(k=>{const n=to(k),v=(Array.isArray(state.oc_cross[k])?state.oc_cross[k]:[]).map(to);N[n]=[...new Set((N[n]||[]).concat(v))].filter(c=>c!==n)});
+  if(JSON.stringify(N)!==JSON.stringify(state.oc_cross)){state.oc_cross=N;ch++}}
  return ch}
 /* görülmüş kodlar (oturumluk): liste kodsuz olarak yeniden yazılırsa (Claude yanıtını içe aktarma, eski parça dosyası, satırı silip
    yeniden ekleme) aynı adlı kalem eski kodunu geri alır; yoksa yeni kod verilir ve bağlı kayıtlar sahipsiz kalırdı. */
@@ -52,7 +54,7 @@ function assign(){let W=svcParse(state[MID]),L=W.filter(w=>w.name),taken=new Set
  let S=obj(state[PID])?state[PID]:{},{K}=legacy(),max=0;
  const see=v=>{let m=/^UH-(\d+)/i.exec(txt(v));if(m)max=Math.max(max,+m[1])};
  taken.forEach(see);Object.keys(S).forEach(see);SEEN.forEach(see);walkRefs((o,k)=>see(o[k]));trows("vp_prod_list").concat(trows("vp_promo_list"),trows("rp_prod_map")).forEach(r=>see(r.ukod));
- kwRows().forEach(r=>see(r.s));pool().forEach(r=>see(r.prod));Object.keys(obj(state.ip_lg_review)?state.ip_lg_review:{}).forEach(k=>see(k.replace(/^urun:/,"")));
+ kwRows().forEach(r=>see(r.s));pool().forEach(r=>see(r.prod));Object.entries(obj(state.oc_cross)?state.oc_cross:{}).forEach(([k,v])=>[k].concat(v).forEach(see));Object.keys(obj(state.ip_lg_review)?state.ip_lg_review:{}).forEach(k=>see(k.replace(/^urun:/,"")));
  need.forEach(w=>{let r=S[K[L.indexOf(w)]],want=r?svcClean(String(r.kod||"").replace(/\s+/g," ")):"";
   let old=SEEN.get(NK[L.indexOf(w)]);
   if(want&&!taken.has(low(want)))w.sku=want;else if(old&&!taken.has(low(old)))w.sku=old;else{do{w.sku="UH-"+String(++max).padStart(3,"0")}while(taken.has(low(w.sku)))}taken.add(low(w.sku))});

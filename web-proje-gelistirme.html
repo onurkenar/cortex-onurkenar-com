@@ -6373,6 +6373,22 @@ body.singleField .prMore{grid-column:1/-1}
 #sideNav:not(.searching) .menuSection[data-section="ip_products"]{display:none}
 .prExtra>.field>h2>.navNum{display:none}
 </style>
+<style id="v26-urun-capraz">
+/* Ürün / Hizmet Listesi'nde çapraz ürün ilişkisi (2026-12-30) — docs/v26/urun_capraz_ekle.py */
+.field[data-field-id="oc_services"] .svcRow>.xsBox{grid-column:1/-1;grid-area:auto/1/auto/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;margin:0 0 4px}
+.xsL{font-size:12.5px;font-weight:700;color:var(--muted)}
+.xsChip{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0;padding:2px 3px 2px 11px;border:1px solid #d9dde3;border-radius:999px;font-size:13px}
+.xsChip>span{min-width:0;overflow-wrap:anywhere}
+.xsChip small{color:var(--muted)}
+.xsChip.miss{border-style:dashed}
+.xsChip button{flex:0 0 auto;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:inherit;font-size:16px;cursor:pointer}
+.xsChip button:hover{background:rgba(127,127,127,.16)}
+.xsBox select{min-height:32px;max-width:100%;min-width:0;padding:4px 8px;border:1px solid #d9dde3;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px}
+.xsRev{flex-basis:100%;margin:0;font-size:12.5px;color:var(--muted)}
+.xsNote{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+[data-theme="dark"] .xsChip,[data-theme="dark"] .xsBox select{border-color:var(--border)}
+[data-theme="dark"] .xsBox select{background:var(--surface);color:var(--text)}
+</style>
 <style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
@@ -23379,6 +23395,8 @@ function move(M){let ch=0;if(!M.size)return 0;
  let G=obj(state.ip_lg_review)?state.ip_lg_review:null;
  if(G)[...M].forEach(([o,n])=>{let a="urun:"+o,b="urun:"+n;if(a!==b&&G[a]!==undefined){if(G[b]===undefined)G[b]=G[a];delete G[a];ch++}});
  pool().forEach(r=>{if(typeof r.prod==="string"&&M.has(r.prod)&&M.get(r.prod)!==r.prod){r.prod=M.get(r.prod);ch++}});
+ if(obj(state.oc_cross)){const to=c=>M.has(c)?M.get(c):c,N={};Object.keys(state.oc_cross).forEach(k=>{const n=to(k),v=(Array.isArray(state.oc_cross[k])?state.oc_cross[k]:[]).map(to);N[n]=[...new Set((N[n]||[]).concat(v))].filter(c=>c!==n)});
+  if(JSON.stringify(N)!==JSON.stringify(state.oc_cross)){state.oc_cross=N;ch++}}
  return ch}
 /* görülmüş kodlar (oturumluk): liste kodsuz olarak yeniden yazılırsa (Claude yanıtını içe aktarma, eski parça dosyası, satırı silip
    yeniden ekleme) aynı adlı kalem eski kodunu geri alır; yoksa yeni kod verilir ve bağlı kayıtlar sahipsiz kalırdı. */
@@ -23397,7 +23415,7 @@ function assign(){let W=svcParse(state[MID]),L=W.filter(w=>w.name),taken=new Set
  let S=obj(state[PID])?state[PID]:{},{K}=legacy(),max=0;
  const see=v=>{let m=/^UH-(\d+)/i.exec(txt(v));if(m)max=Math.max(max,+m[1])};
  taken.forEach(see);Object.keys(S).forEach(see);SEEN.forEach(see);walkRefs((o,k)=>see(o[k]));trows("vp_prod_list").concat(trows("vp_promo_list"),trows("rp_prod_map")).forEach(r=>see(r.ukod));
- kwRows().forEach(r=>see(r.s));pool().forEach(r=>see(r.prod));Object.keys(obj(state.ip_lg_review)?state.ip_lg_review:{}).forEach(k=>see(k.replace(/^urun:/,"")));
+ kwRows().forEach(r=>see(r.s));pool().forEach(r=>see(r.prod));Object.entries(obj(state.oc_cross)?state.oc_cross:{}).forEach(([k,v])=>[k].concat(v).forEach(see));Object.keys(obj(state.ip_lg_review)?state.ip_lg_review:{}).forEach(k=>see(k.replace(/^urun:/,"")));
  need.forEach(w=>{let r=S[K[L.indexOf(w)]],want=r?svcClean(String(r.kod||"").replace(/\s+/g," ")):"";
   let old=SEEN.get(NK[L.indexOf(w)]);
   if(want&&!taken.has(low(want)))w.sku=want;else if(old&&!taken.has(low(old)))w.sku=old;else{do{w.sku="UH-"+String(++max).padStart(3,"0")}while(taken.has(low(w.sku)))}taken.add(low(w.sku))});
@@ -23535,6 +23553,60 @@ const _rp=renderProgress;renderProgress=function(){const r=_rp.apply(this,argume
 document.addEventListener("focusout",e=>{if(e.target.closest&&e.target.closest('.field[data-field-id="'+MID+'"] .svcRow'))setTimeout(later,0)});
 window.UB={decorate};
 if(active===PSEC)renderConfig();else decorate(true);
+})();
+</script>
+<script id="v26-urun-capraz">
+/* Ürün / Hizmet Listesi'nde çapraz ürün ilişkisi (2026-12-30, kullanıcı isteği: "2.1.1 ürün hizmet listesinde çapraz ürün ilişkisi ekle").
+   Her kalemin satırında, o kalemin yanında önerilecek diğer kalemler seçilir. İlişki tek yönlüdür (telefon → kılıf); karşı yönde
+   yalnız bilgi satırı görünür. Veri state.oc_cross = {SKU: [SKU, …]}; liste satırlarının biçimi (oc_services) değişmez. İlişkiler
+   listenin kuralının sonuna eklenir (Proje Kuralları, Claude promptu, pazarlama ve denetim promptu). Kod değişince ilişkinin taşınması
+   ve kullanılan kodun yeniden verilmemesi v26-sku'dadır (urun_capraz_ekle.py yaması). Kaynak docs/v26/v26-urun-capraz.{js,css} →
+   docs/v26/urun_capraz_ekle.py */
+(function(){
+const MID="oc_services",KEY="oc_cross";
+if(!FI[MID])return;
+const txt=v=>String(v??"").trim(),low=s=>txt(s).toLocaleLowerCase("tr"),obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+const list=()=>svcParse(state[MID]).filter(w=>w.name);
+const map=()=>obj(state[KEY])?state[KEY]:{};
+const rel=k=>Array.isArray(map()[k])?map()[k]:[];
+const same=(a,b)=>low(a)===low(b);
+/* kurala yazılan satırlar: yalnız listede duran kalemler */
+function pairs(){const L=list().filter(w=>w.sku),by=new Map(L.map(w=>[low(w.sku),w])),tag=w=>w.sku+" "+w.name;
+ return L.map(w=>{const T=rel(w.sku).map(c=>by.get(low(c))).filter(x=>x&&x!==w);return T.length?tag(w)+" → "+T.map(tag).join(", "):""}).filter(Boolean)}
+function inner(w,n,L){const by=new Map(L.map(x=>[low(x.sku),x])),sel=rel(w.sku).filter(c=>!same(c,w.sku));
+ const chips=sel.map(c=>{const t=by.get(low(c));return `<span class="xsChip${t?"":" miss"}"><span>${t?E(t.name)+" <small>"+E(t.sku)+"</small>":E(c)+" <small>listede yok</small>"}</span><button type="button" data-xs="del" data-c="${E(c)}" aria-label="${E(t?t.name:c)} ilişkisini kaldır">×</button></span>`}).join("");
+ const opts=L.filter(x=>x.sku&&x!==w&&!sel.some(c=>same(c,x.sku))).map(x=>`<option value="${E(x.sku)}">${E(x.name)} (${E(x.sku)})</option>`).join("");
+ const rev=L.filter(x=>x!==w&&x.sku&&rel(x.sku).some(c=>same(c,w.sku))).map(x=>x.name);
+ return `<span class="xsL">Çapraz ürünler</span>${chips}${opts?`<select data-xs="add" aria-label="Kalem ${n}: birlikte önerilecek kalem ekle"><option value="">+ Birlikte önerilecek ekle</option>${opts}</select>`:""}${rev.length?`<p class="xsRev">Şu kalemlerin yanında öneriliyor: ${E(rev.join(", "))}</p>`:""}`}
+function decorate(){const box=document.querySelector('.field[data-field-id="'+MID+'"] .svcBox');if(!box)return;
+ const L=list(),rows=[...box.querySelectorAll(".svcRow")],named=rows.filter(r=>{const n=r.querySelector(".svcName");return n&&n.value.trim()});
+ rows.forEach((r,ri)=>{const i=named.indexOf(r),w=i<0?null:L[i];let b=r.querySelector(":scope>.xsBox");
+  if(L.length<2||!w||!w.sku){if(b)b.remove();return}
+  const h=inner(w,ri+1,L);
+  if(!b){b=document.createElement("div");b.className="xsBox";r.insertBefore(b,r.querySelector(":scope>.prIn"))}
+  b.dataset.k=w.sku;if(b.dataset.sig!==h){b.innerHTML=h;b.dataset.sig=h}});
+ let note=box.querySelector(":scope>.xsNote");
+ if(L.length<2){if(!note){note=document.createElement("p");note.className="xsNote";note.textContent="Çapraz ürün ilişkisi kurmak için listede en az iki kalem olmalı.";box.appendChild(note)}}
+ else if(note)note.remove()}
+function set(k,a){if(!requireProject())return;const X=Object.assign({},map());if(a.length)X[k]=a;else delete X[k];
+ if(Object.keys(X).length)state[KEY]=X;else delete state[KEY];
+ save();renderRules();renderProgress();svcRule(FI[MID]);decorate();
+ const b=[...document.querySelectorAll(".xsBox")].find(x=>x.dataset.k===k),t=b&&(b.querySelector("select")||b.querySelector("button"));if(t)t.focus({preventScroll:true})}
+document.addEventListener("change",e=>{const t=e.target;if(!t.matches||!t.matches('.xsBox select[data-xs="add"]')||!t.value)return;
+ const k=t.closest(".xsBox").dataset.k;set(k,[...rel(k).filter(c=>!same(c,t.value)),t.value]);t.value=""});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('.xsBox button[data-xs="del"]');if(!t)return;
+ const k=t.closest(".xsBox").dataset.k;set(k,rel(k).filter(c=>c!==t.dataset.c))});
+let Q=0;const later=()=>{if(Q)return;Q=setTimeout(()=>{Q=0;decorate()},0)};
+const _rc=renderConfig;renderConfig=function(){const r=_rc.apply(this,arguments);decorate();return r};
+const _rf=renderFields;renderFields=function(){const r=_rf.apply(this,arguments);decorate();return r};
+const _rfd=refreshField;refreshField=function(){const r=_rfd.apply(this,arguments);decorate();return r};
+/* save sabittir; her kayıttan sonra çağrılan ilerleme çizimine bağlanır */
+const _rp=renderProgress;renderProgress=function(){const r=_rp.apply(this,arguments);if(document.querySelector('.field[data-field-id="'+MID+'"]'))later();return r};
+if(typeof rule==="function"){const _r=rule;rule=function(f){const r=_r.apply(this,arguments);if(!r||!f||f.id!==MID)return r;const P=pairs();
+ return P.length?r.replace(/\s*$/,"")+" Çapraz ürün ilişkileri (kalem → birlikte önerilecekler): "+P.join("; ")+". Öneri alanları, sayfa içi bağlantılar, sepet / teklif önerileri ve çapraz satış içerikleri bu ilişkilere göre kurulur.":r}}
+window.XS={decorate,pairs};
+decorate();
+if(state[KEY]){renderRules();if(document.querySelector('.field[data-field-id="'+MID+'"]'))svcRule(FI[MID])}
 })();
 </script>
 <script id="v26-area-dash">
