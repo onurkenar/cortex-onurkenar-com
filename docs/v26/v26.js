@@ -14,9 +14,9 @@ const ICON={
  agents:"M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM21 19v-1a4 4 0 0 0-3-3.9M15.5 3.2a3.5 3.5 0 0 1 0 6.6",
  marketing:"M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1ZM17 8a5 5 0 0 1 0 8",
  audit:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4M8 13l2-2 2 1 2-3",
- common:"M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3ZM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",
+ products:"M21 8l-9-5-9 5v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8", common:"M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3ZM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",
  docs:"M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h12M8 7h6"};
-const MODS=[["overview","Dashboard","v26Overview()"],["brief","Proje","goArea('brief')"],["common","Ortak Bilgiler","goArea('common')"],["config","Kararlar","goArea('project')"],["marketing","Pazarlama","goArea('marketing')"],["audit","SEO","goArea('audit')"],["rules","Kurallar","showPage('rules')"],["docs","Doküman","showPage('docs')"],["agents","Ajanlar","showPage('agents')"]];
+const MODS=[["overview","Dashboard","v26Overview()"],["brief","Proje","goArea('brief')"],["common","Ortak Bilgiler","goArea('common')"],["products","Ürün ve Hizmetler","goArea('products')"],["config","Kararlar","goArea('project')"],["marketing","Pazarlama","goArea('marketing')"],["audit","SEO","goArea('audit')"],["rules","Kurallar","showPage('rules')"],["docs","Doküman","showPage('docs')"],["agents","Ajanlar","showPage('agents')"]];
 
 /* 1. Modül şeridi */
 const rail=document.createElement("nav");rail.id="modRail";rail.setAttribute("aria-label","Modüller");
@@ -47,7 +47,7 @@ function renderOverview(){
  let V=areaFields("brief").concat(areaFields("project")),n=V.filter(isset).length,t=V.length,p=t?Math.round(n/t*100):0,name=String(state.project_name||"").trim(),nx=V.find(f=>!isset(f))||null,req=V.filter(f=>f.required&&!isset(f)),C=2*Math.PI*54,dash=(C*p/100).toFixed(1);
  let groups=[];/* 2026-12-17: Kararlar menü sırası (NAVS) ve görünen grup (GRP) */(typeof NAVS==="function"?NAVS():S).filter(s=>AREA(s)==="project").forEach(s=>{let g=groups.find(x=>x.t===GRP(s));if(!g)groups.push(g={t:GRP(s),list:[]});g.list.push(s)});
  let gcard=(g,i)=>{let fs=V.filter(f=>g.list.some(s=>s.id===f.section)),d=fs.filter(isset).length,first=g.list.find(s=>fs.some(f=>f.section===s.id&&!isset(f)))||g.list[0],nm=g.list.map(s=>s.name),desc=nm.slice(0,4).join(", ")+(nm.length>4?` ve ${nm.length-4} bölüm daha`:"");return `<button type="button" class="ovCard${d?" on":""}" onclick="goStep('${E(first.id)}')"><span class="t"><span class="no">${i+1}</span>${E(g.t||"Proje")}</span><span class="d">${E(desc)}</span><span class="m"><span>${d} / ${fs.length} karar</span><span>${d===fs.length&&fs.length?"Tamamlandı":d?"Devam ediyor":"Başlanmadı"}</span></span><span class="ovBar"><i style="width:${fs.length?Math.round(d/fs.length*100):0}%"></i></span></button>`};
- let ap=a=>{let X=areaFields(a);return [X.filter(isset).length,X.length]},mk=ap("marketing"),au=ap("audit"),oc=ap("common"),bf=ap("brief"),rc=F.filter(f=>shown(f)&&isset(f)&&!auF(f)).length;
+ let ap=a=>{let X=areaFields(a);return [X.filter(isset).length,X.length]},mk=ap("marketing"),au=ap("audit"),oc=ap("common"),bf=ap("brief"),prd=ap("products"),rc=F.filter(f=>shown(f)&&isset(f)&&!auF(f)).length;
  let mod=(t,d,cta,fn)=>`<button type="button" class="ovCard" onclick="${fn}"><span class="t">${E(t)}</span><span class="d">${E(d)}</span><span class="go">${E(cta)} →</span></button>`;
  ov.innerHTML=`<div class="intro"><div class="eyebrow">DASHBOARD</div></div>
  ${pnCard()}
@@ -60,7 +60,7 @@ function renderOverview(){
  <div class="ovH2"><h2>Proje yapılandırması · ${groups.length} aşama</h2><span>${S.filter(s=>AREA(s)==="project").length} bölüm, ${t} karar</span></div>
  <div class="ovGrid">${groups.map(gcard).join("")}</div>
  <div class="ovH2"><h2>Diğer modüller ve çıktılar</h2></div>
- <div class="ovGrid">${mod("Proje Kuralları",`Kararlarınızdan oluşan kural seti ve Claude promptu. Şu an ${rc} kural.`,"Kuralları incele","showPage('rules')")}${mod("Ajanlar","Ajan yapısı, kurullar, komiteler, skill dizini, MCP bağlantıları ve kurulum kılavuzu.","Ajanlara git","showPage('agents')")}${mod("Pazarlama Kararları",`${mk[0]} / ${mk[1]} karar verildi.`,"Pazarlamaya git","goArea('marketing')")}${mod("SEO",`${au[0]} / ${au[1]} karar verildi.`,"Denetimi planla","goArea('audit')")}${mod("JSON dosyaları","Proje Kararları, Pazarlama Kararları ve SEO Denetimi ayrı dosyalar olarak indirilir.","Dosyaları indir","exportBtn.click()")}</div>`;
+ <div class="ovGrid">${mod("Proje Kuralları",`Kararlarınızdan oluşan kural seti ve Claude promptu. Şu an ${rc} kural.`,"Kuralları incele","showPage('rules')")}${mod("Ajanlar","Ajan yapısı, kurullar, komiteler, skill dizini, MCP bağlantıları ve kurulum kılavuzu.","Ajanlara git","showPage('agents')")}${mod("Ürün ve Hizmetler",`${prd[0]} / ${prd[1]} karar verildi.`,"Ürünleri aç","goArea('products')")}${mod("Pazarlama Kararları",`${mk[0]} / ${mk[1]} karar verildi.`,"Pazarlamaya git","goArea('marketing')")}${mod("SEO",`${au[0]} / ${au[1]} karar verildi.`,"Denetimi planla","goArea('audit')")}${mod("JSON dosyaları","Proje Kararları, Pazarlama Kararları ve SEO Denetimi ayrı dosyalar olarak indirilir.","Dosyaları indir","exportBtn.click()")}</div>`;
  renderFileBox();
 }
 
@@ -145,7 +145,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!mm.hidden)mmClose(
 sideSearchInput.placeholder="Menüde ara… (⌘K)";
 
 /* 8. Ajan kurulum paketi (üst şerit "Ajanları İndir") ve indirme uyarısı — 2026-11-07 kullanıcı istekleri: yalnız projede seçili ajanların Claude kurulum dosyalarını indirme alanı; ajanları ve JSON dosyalarını indirirken projedeki bütün maddelerin tamamlanmış olmasına dikkat uyarısı. agZip() artık paneli açar, zip'i agZip(true) indirir. */
-const DL_AREAS=[["brief","Proje Özü"],["project","Proje Kararları"],["common","Ortak Bilgiler"],["marketing","Pazarlama Kararları"],["audit","SEO"]];
+const DL_AREAS=[["brief","Proje Özü"],["project","Proje Kararları"],["common","Ortak Bilgiler"],["products","Ürün ve Hizmetler"],["marketing","Pazarlama Kararları"],["audit","SEO"]];
 function dlStat(){let L=DL_AREAS.map(([a,t])=>{let X=areaFields(a);return {t,n:X.filter(isset).length,c:X.length}}),req=F.filter(f=>shown(f)&&navF(f)&&f.required&&!isset(f)),nm=!String(state.project_name||"").trim();return {L,req,nm,done:!nm&&!req.length&&L.every(x=>x.n===x.c)}}
 function dlWarn(){let s=dlStat();if(s.done)return `<div class="dlWarn ok" role="note"><b>Bütün maddeler tamamlandı.</b><span>Projedeki bütün kararlar verildi; indirilen dosyalar projenin tamamını yansıtır.</span></div>`;
  return `<div class="dlWarn" role="note"><b>İndirmeden önce projedeki bütün maddelerin tamamlanmış olmasına dikkat edin.</b><span>Verilmemiş kararlar kurallara, Claude promptuna, ajan dosyalarına ve JSON dosyalarına yansımaz; sonradan tamamlarsanız dosyaları yeniden indirmeniz gerekir.</span><ul>${s.nm?'<li class="req">Proje adı yazılmadı</li>':""}${s.L.map(x=>`<li${x.n===x.c?' class="ok"':""}>${E(x.t)}: <b>${x.n} / ${x.c}</b></li>`).join("")}${s.req.length?`<li class="req">Eksik zorunlu karar: <b>${s.req.length}</b></li>`:""}</ul><button type="button" class="linkBtn" onclick="dlGo()">Eksik kararlara git →</button></div>`}

@@ -76,7 +76,7 @@ function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: 
  let S=store(),add=0,upd=0,skip=0,pm={},pi=typeof window.prIdMap==="function"?window.prIdMap():{};Object.entries(pi).forEach(([k,v])=>pm[v]=k);
  L.forEach(x=>{if(!x||typeof x!=="object"){skip++;return}let id=String(x.id||"").trim();if(!/^[A-Za-z0-9_-]{1,40}$/.test(id))id="";if(!x.subject&&!(id&&S[id])){skip++;return}
   let r={},s=(k,v)=>{if(v!=null&&String(v).trim())r[k]=String(v).trim()};s("tarih",x.d||x.tarih);s("saat",x.t||x.saat);s("kategori",x.kat||x.kategori);["segment","konu","blog","subject","preheader","selam","giris","subjectB","preheaderB"].forEach(k=>s(k,x[k]));
-  if(x.sira!=null)s("sira",String(x.sira));if(x.tur){let t=types().find(([v,l])=>v===x.tur||norm(l)===norm(x.tur));if(t)r.tur=t[0]}if(x.urun)r.urun=pm[x.urun]||String(x.urun);
+  if(x.sira!=null)s("sira",String(x.sira));if(x.tur){let t=types().find(([v,l])=>v===x.tur||norm(l)===norm(x.tur));if(t)r.tur=t[0]}if(x.urun)r.urun=pm[x.urun]||String(window.SKU?window.SKU.ref(x.urun):x.urun);
   if(Array.isArray(x.bolumler))r.bolumler=x.bolumler.map(b=>typeof b==="object"?`${b.h||""} | ${b.m||""}`:String(b)).join("\n");if(x.cta){s("ctaM",x.cta.m);s("ctaYol",x.cta.yol)}if(x.ikinci){s("ikinciM",x.ikinci.m);s("ikinciYol",x.ikinci.yol)}
   if(Array.isArray(x.ilgili))r.ilgili=x.ilgili.map(b=>`${b.m||""} | ${b.yol||""}`).join("\n");if(r.tarih&&!DRE.test(r.tarih)){skip++;return}
   if(id&&S[id]){Object.assign(S[id],r);upd++}else{let n=id&&!S[id]?id:nextId();S[n]=r;state[FID]=S;add++}});

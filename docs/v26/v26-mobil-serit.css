@@ -1,0 +1,18 @@
+
+/* Dar ekranda üst şerit (2026-12-30): "⋯" ve "Dışa Aktar" sağda sabit; sayaçlar arada yatay kayar, kaydırılabildiği
+   kenar solması ve ‹ › işaretiyle belli olur. Yalnız ≤ 900 px. Kaynak: docs/v26/v26-mobil-serit.css */
+@media (max-width:900px){
+  header .actions{--mtBg:#fff}
+  [data-theme="dark"] header .actions{--mtBg:var(--bg,#0e1013)}
+  /* "Çelişkiler" yazısı diğer rozetler gibi gizli; erişilebilir ad düğmede kalır */
+  header .grCfBtn{position:relative}
+  header .grCfBtn .grCfTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header .actions>#moreBtn{position:sticky;right:calc(var(--mtC,75px) + var(--mtG,5px));z-index:2}
+  header .actions>#copyMaster{position:sticky;right:0;z-index:2}
+  /* iki sabit düğmenin arasındaki boşluk ⋯ düğmesine aittir: altındaki sayaca dokunulmaz */
+  header .actions.mtTas>#moreBtn::after{content:"";position:absolute;left:100%;top:-1px;bottom:-1px;width:calc(var(--mtG,5px) + 1px)}
+  /* sabit düğmelerin arkasındaki zemin; yer kaplamaz (eksi boşluk kendi genişliğini geri alır) */
+  header .actions.mtTas::after{content:"";position:sticky;right:0;z-index:1;align-self:stretch;box-sizing:border-box;flex:0 0 calc(var(--mtP,120px) + 24px);margin-left:calc(-1 * (var(--mtP,120px) + 24px + var(--mtG,5px)));padding-left:12px;display:flex;align-items:center;pointer-events:none;font-size:22px;font-weight:700;line-height:1;color:var(--text,#1c2024);background:linear-gradient(90deg,transparent 24px,var(--mtBg) 24px)}
+  header .actions.mtTas.mtSag::after{content:"›";background:linear-gradient(90deg,transparent 0,var(--mtBg) 13px)}
+  header .actions.mtTas.mtSol::before{content:"‹";position:sticky;left:0;z-index:1;align-self:stretch;box-sizing:border-box;flex:0 0 24px;margin-right:calc(-1 * (24px + var(--mtG,5px)));padding-left:1px;display:flex;align-items:center;pointer-events:none;font-size:22px;font-weight:700;line-height:1;color:var(--text,#1c2024);background:linear-gradient(90deg,var(--mtBg) 11px,transparent)}
+}

@@ -127,7 +127,7 @@ function krRule(){let S=st(FK),ids=sortK(S),by=a=>ids.filter(i=>S[i].aci===a).le
 window.REC[FK]={isset:()=>Object.keys(st(FK)).length>0,rule:krRule,sum:()=>{let n=Object.keys(st(FK)).length;return n?n+" kreatif":""},box:krBox};
 function nk(S){return "KR-"+String(Object.keys(S).map(k=>+((k.match(/^KR-(\d+)$/)||[])[1]||0)).reduce((a,b)=>Math.max(a,b),0)+1).padStart(2,"0")}
 function leadCamp(){let C=st(FC);return sortK(C).find(k=>["instant_form","website"].includes(C[k].amac))||sortK(C)[0]||""}
-function kProd(){let I=items();if(!I.length)return "Önce Ortak Bilgiler › Ürün / Hizmet Listesi'ni doldurun.";let S=st(FK),n={three:3,two:2,one:1}[sv("mk_ads_variants")]||2,btn=CTA2BTN[state.oc_cta_primary]||"Daha Fazla Bilgi Al",ol=(sv("mk_meta_creative")||[])[0]||"",kc=leadCamp(),made=0,skip=[];
+function kProd(){let I=items();if(!I.length)return "Önce Ürün ve Hizmetler › Ürün / Hizmet Listesi'ni doldurun.";let S=st(FK),n={three:3,two:2,one:1}[sv("mk_ads_variants")]||2,btn=CTA2BTN[state.oc_cta_primary]||"Daha Fazla Bilgi Al",ol=(sv("mk_meta_creative")||[])[0]||"",kc=leadCamp(),made=0,skip=[];
  I.forEach(it=>{let P=(state.ip_products||{})[it.k]||{},fay=lines(P.faydalar).map(cells),pb=lines(P["x.problemler"]),kn=lines(P.kanit)[0]||"",lead=P.deger||first(P.ozet)||"",c=0;
   const add=(aci,o)=>{if(c>=n)return;c++;if(Object.values(S).some(x=>x.urun===it.k&&x.aci===aci))return;let id=nk(S);S[id]=Object.assign({ad:`${it.ad} · ${ANG[aci]}`,urun:it.k,aci,buton:btn,olcu:ol,kampanya:kc},o);Object.keys(S[id]).forEach(x=>{if(!S[id][x])delete S[id][x]});made++};
   const bas=[P.slogan,it.ad].find(x=>x&&len(x)<=40)||"",ac=[fay[0]&&fay[0][0],ctaLab()].find(x=>x&&len(x)<=30)||"";

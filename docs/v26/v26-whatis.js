@@ -104,7 +104,7 @@ function effectHtml(f){let a=[],s=sec(f),ar=areaOf(s),r="";try{r=has(f)?rule(f):
  if(r)a.push(`<div class="wiRule"><b>Şu anki kural</b><p>${E(r)}</p></div>`);
  else if(f.rule&&!AU(s))a.push(`<div class="wiRule"><b>Karar verilince yazılacak kural kalıbı</b><p>${E(String(f.rule).replace(/\{[a-z]+\}/gi,"[seçiminiz]"))}</p></div>`);
  if(OUT[kindOf(s)])a.push(`<p><span class="wiK">Kuralın gittiği yerler</span>${E(OUT[kindOf(s)])}</p>`);
- if(ar==="common"){let u=S.filter(x=>(x.refs||[]).includes(f.id));if(u.length)a.push(`<p><span class="wiK">Bu bilgiyi kullanan bölümler (${u.length})</span>${E(u.slice(0,14).map(x=>x.name).join(", "))}${u.length>14?" …":""}</p>`)}
+ if(kindOf(s)==="common"){let u=S.filter(x=>(x.refs||[]).includes(f.id));if(u.length)a.push(`<p><span class="wiK">Bu bilgiyi kullanan bölümler (${u.length})</span>${E(u.slice(0,14).map(x=>x.name).join(", "))}${u.length>14?" …":""}</p>`)}
  let opens=[],optOpens=[];F.forEach(g=>{if(g===f)return;[...(g.showIf||[]).map(c=>[c]),...(g.showIfAny||[])].forEach(grp=>{(Array.isArray(grp)?grp:[grp]).forEach(c=>{if(c&&c.field===f.id)opens.push([g,c])})});
   (g.options||[]).forEach(o=>{(o.showIf||[]).forEach(c=>{if(c.field===f.id)optOpens.push([g,o,c])})})});
  if(opens.length){let seen=new Set();a.push(`<p><span class="wiK">Bu karara göre açılan kararlar (${new Set(opens.map(x=>x[0].id)).size})</span></p>`+ul(opens.filter(([g])=>!seen.has(g.id)&&seen.add(g.id)).slice(0,30).map(([g,c])=>`<b>${E((c.in||[]).map(v=>vlab(f,v)).join(" / "))}</b> seçilirse → ${fLink(g)}`)))}

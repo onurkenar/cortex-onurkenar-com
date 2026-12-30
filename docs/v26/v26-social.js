@@ -70,7 +70,7 @@ function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: 
  let S=store(),add=0,upd=0,skip=0,pm={},pi=typeof window.prIdMap==="function"?window.prIdMap():{};Object.entries(pi).forEach(([k,v])=>pm[v]=k);
  L.forEach(x0=>{if(!x0||typeof x0!=="object"){skip++;return}let x={};Object.entries(x0).forEach(([k,v])=>x[MAP[k]||k]=v);let id=String(x.id||"").trim();if(!/^[A-Za-z0-9_-]{1,40}$/.test(id))id="";
   if(!x.title&&!(id&&S[id])){skip++;return}let r={};AL.forEach(k=>{if(x[k]!=null&&String(x[k]).trim())r[k]=String(x[k]).trim()});["plan","cap"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});
-  if(Array.isArray(x.tags))r.tags=x.tags.join(" ");if(r.urun)r.urun=pm[r.urun]||r.urun;if(x.dl===true||x.dl==="1")r.dl="1";if(window.SPX)SPX.imp(x,r);if(window.SPG)SPG.imp(x,r);if(window.BR)BR.imp("social",x,r);
+  if(Array.isArray(x.tags))r.tags=x.tags.join(" ");if(r.urun)r.urun=pm[r.urun]||(window.SKU?window.SKU.ref(r.urun):r.urun);if(x.dl===true||x.dl==="1")r.dl="1";if(window.SPX)SPX.imp(x,r);if(window.SPG)SPG.imp(x,r);if(window.BR)BR.imp("social",x,r);
   if(r.tarih&&!DRE.test(r.tarih)){skip++;return}if(id&&S[id]){Object.assign(S[id],r);upd++}else{let n=id&&!S[id]?id:nextId();S[n]=r;state[FID]=S;add++}});
  commit(true);return `${add} paylaşım eklendi, ${upd} paylaşım güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}
 function impPrompt(){let P=BL.period(),c=BL.cats().map(x=>x[0]+" ("+x[1]+")").join(", "),h=(BL.hunis()||[]).map(x=>x[1]).join(", "),b=blogs().map(x=>x[1]).slice(0,40).join("\n  ");

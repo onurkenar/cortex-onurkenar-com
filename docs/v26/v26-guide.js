@@ -78,13 +78,16 @@ function tree(){let g=G0(),ex=g.ex,T=[],PH=phases(),fz=PH.slice(1,-1),f0=PH[0],f
  /* 2 — Ortak Bilgiler */
  T.push({id:"s-common",sh:"Ortak Bilgiler",t:"Ortak Bilgiler'i doldurun",mod:"common",why:"Marka adı, iletişim bilgileri, renkler, hesaplar ve rakipler bütün promptlarda ve kurulum talimatlarında kullanılır. Önce bunlar girilir; böylece hiçbir adımda bilgi eksik kalmaz ve Claude değer uydurmaz.",
   kids:secsOf("common").map(s=>{let c=cnt(x=>x.id===s.id);return c.a?decLeaf("common-"+s.id,s.name,c):null}).filter(Boolean)});
+ /* 2b — Ürün ve Hizmetler (2026-12-30) */
+ T.push({id:"s-products",sh:"Ürün ve Hizmetler",t:"Ürün ve hizmetlerinizi tanımlayın",mod:"products",why:"Satılan ürün ve hizmetlerin listesi, tanıtım sayfası kararları ve her kalemin kaydı. Reklam taslakları, içerik planı, yıllık plan ve raporlar bu adları ve metinleri kullanır.",
+  kids:secsOf("products").map(s=>{let c=cnt(x=>x.id===s.id);return c.a?decLeaf("products-"+s.id,s.name,c):null}).filter(Boolean)});
  /* 3 — Kararlar */
  T.push({id:"s-project",sh:"Kararlar",t:"Kararlar'ı verin",mod:"project",why:"Sitenin teknik ve tasarım kararları. Proje › Proje Özü'ndeki tür ve modül seçimleri hangi soruların sorulacağını belirlediği için Kararlar ondan sonra verilir. Gruplar, Claude'un siteyi kuracağı fazlarla aynı sıradadır.",
   kids:PHG.map(([t,gs],i)=>{let c=cnt(s=>KIND(s)==="project"&&(AREA(s)==="project"||AREA(s)==="creative")&&gs.includes(s.group));return c.a?decLeaf("proj-"+(i+1),t,c,gs.includes("Tasarım & Arayüz")?"Kurumsal kimlik, sayfa tasarım stili, tasarım parametreleri, tema ve hareket, erişilebilirlik. Bu bölümler Kreatif Tasarım menüsündedir (Kurumsal Kimlik, Web Sitesi Tasarımı).":i===0?"Proje adı, ortamlar, sektör ayrıntıları, teknoloji yığını, mimari, alan adı ve sunucu.":""):null}).filter(Boolean)});
  /* 4 — Pazarlama */
- let mg=[];S.filter(s=>KIND(s)==="marketing").forEach(s=>{if(!mg.includes(s.group))mg.push(s.group)});
+ let mg=[];S.filter(s=>KIND(s)==="marketing"&&AREA(s)!=="products").forEach(s=>{if(!mg.includes(s.group))mg.push(s.group)});
  T.push({id:"s-mk",sh:"Pazarlama",t:"Pazarlama kararlarını verin",mod:"marketing",why:"Hedef kitle, mesaj, kanallar, dönüşüm olayları ve reklam kampanya türleri burada belirlenir. Google ve Meta kurulum talimatları bu seçimleri kullandığı için Pazarlama, servislerden önce gelir.",
-  kids:mg.map(gn=>{let c=cnt(s=>KIND(s)==="marketing"&&s.group===gn);return c.a?decLeaf("mk-"+slugT(gn),gn,c):null}).filter(Boolean)});
+  kids:mg.map(gn=>{let c=cnt(s=>KIND(s)==="marketing"&&AREA(s)!=="products"&&s.group===gn);return c.a?decLeaf("mk-"+slugT(gn),gn,c):null}).filter(Boolean)});
  /* 5 — Google, Meta, Yapay Zekâ */
  T.push({id:"s-svc",sh:"Google · Meta · Yapay Zekâ",t:"Google, Meta ve Yapay Zekâ kararlarını verin",mod:["google","meta","ai"],why:"Ölçüm ve reklam altyapısı. Google önce gelir: Tag Manager ve Onay Modu, Meta Pikseli dahil diğer etiketlerin de taşıyıcısıdır. Meta, Google'dan sonra; Yapay Zekâ görünürlüğü ise Search Console, Merchant Center ve İşletme Profili gibi kayıtlara dayandığı için en son.",kids:[
   decLeaf("svc-google","Google kararları",cnt(s=>KIND(s)==="google"),"Tag Manager, Analytics 4, Onay Modu, Search Console, Ads, Merchant Center, İşletme Profili. Kullanmayacağınız servisi kapsam bölümünde kapatın."),
@@ -171,7 +174,7 @@ function walk(T){let L=[],P=[];
 
 /* ---------- çizim ---------- */
 /* MODN: menü adı; numara MT_NUM'dan (2026-12-23 — buradaki numaralar 2026-12-15 öncesi sıradır, yalnız MT_NUM yoksa kullanılır) */
-const MODN={brief:["00","Proje"],common:["1","Ortak Bilgiler"],project:["2","Kararlar"],marketing:["3","Pazarlama"],audit:["4","SEO"],google:["5","Google"],meta:["6","Meta"],ai:["7","Yapay Zekâ"],plan:["8","İçerik Planlama"],creative:["9","Kreatif Tasarım"],rivals:["10","Rakipler"],sales:["11","Satış"],linkedin:["12","LinkedIn"],dataplan:["13","Yıllık İçerik & Reklam Planı"],report:["14","Rapor"]};
+const MODN={brief:["00","Proje"],common:["1","Ortak Bilgiler"],products:["2","Ürün ve Hizmetler"],project:["2","Kararlar"],marketing:["3","Pazarlama"],audit:["4","SEO"],google:["5","Google"],meta:["6","Meta"],ai:["7","Yapay Zekâ"],plan:["8","İçerik Planlama"],creative:["9","Kreatif Tasarım"],rivals:["10","Rakipler"],sales:["11","Satış"],linkedin:["12","LinkedIn"],dataplan:["13","Yıllık İçerik & Reklam Planı"],report:["14","Rapor"]};
 function modTag(m){if(!m)return "";let L=Array.isArray(m)?m:[m];return L.map(k=>MODN[k]?`<span class="gdMod">Menü ${E(String((window.MT_NUM||{})[k]??MODN[k][0]))} · ${E(MODN[k][1])}</span>`:"").join("")}
 function stLbl(x){if(x.st==="done")return `<span class="gdSt done">Yapıldı${G0().done&&typeof G0().done[x.id]==="string"?" · "+E(G0().done[x.id]):""}</span>`;if(x.st==="skip")return `<span class="gdSt skip">Atlandı</span>`;if(x.cur)return `<span class="gdSt cur">Sıradaki adım</span>`;return ""}
 function leafHtml(x){let dis=x.lock?" disabled":"",

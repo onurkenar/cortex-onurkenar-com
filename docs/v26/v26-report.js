@@ -244,7 +244,7 @@ const ORDER=[["rp_scope","rp_docs","Belgeleri seçin","Hangi sunum, rapor ve pla
  ["rp_identity","rp_id_level","Kimlik uygulamasını belirleyin","Hangi belgelerde zorunlu, kontrast, grafik renkleri, kapak."],
  ["rp_data","rp_access","Veri erişimini belirleyin","Cortex'te seçili araçlardan (GA4, Search Console, Ads, SEO araçları, CRM) verinin nasıl okunacağı."],
  ["rp_period","rp_cutoff","Dönem ve karşılaştırma","Aylık raporun kesim ve teslim günü, karşılaştırma dönemleri, para birimi."],
- ["oc_market","oc_services","Ürün listesi ve kimlikler","Ürün adları Ortak Bilgiler › Ürün / Hizmet Listesi'nden gelir; ürün raporu için ardından Rapor › Ürün Kimliği Eşlemesi."],
+ ["pr_list","oc_services","Ürün listesi ve kimlikler","Ürün adları Ürün ve Hizmetler › Ürün / Hizmet Listesi'nden gelir; ürün raporu için ardından Rapor › Ürün Kimliği Eşlemesi."],
  ["rp_output","rp_exec","Promptları alın","Belge başına ayarlar (Sunumlar, Raporlar & Planlar) ve ardından belge promptları."]];
 function scopeBox(){const st=(s,f)=>{let x=FI[f];return x&&isset(x)};
  return `<section class="gCard rpOrder"><h3>Çalışma sırası</h3><p>Rapor modülü öteki menülerdeki kararları okur; yeni bilgi yalnız rapor ayarları için istenir. Bu sırayla ilerleyin:</p><ol>${ORDER.map(([s,f,t,d])=>`<li class="${st(s,f)?"rpDone":""}"><button type="button" data-v26="view" onclick="goToField('${s}','${f}')"><b>${E(t)}</b></button><span>${E(d)}</span></li>`).join("")}</ol></section>`}

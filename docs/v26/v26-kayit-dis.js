@@ -44,7 +44,7 @@ function platKeys(ids){let S=store("social"),o=[...platforms()];ids.forEach(id=>
 function account(k){let f=FI.mk_accounts;if(!f||!shown(f)||typeof accVal!=="function")return "";return str(accVal(f)[k]).trim()}
 /* ---- seçim adları ve hesaplanan alanlar ---- */
 function names(kind){let BL=window.BL,n={kategori:pairs(BL.cats()),huni:pairs(BL.hunis()||[]),ozelGun:pairs(BL.days()),urun:{},tur:pairs(BL.types()),konu:{},f:{},hukuk:{}};
- if(typeof window.prItems==="function")window.prItems().forEach(x=>n.urun[x.k]=x.ad);
+ if(typeof window.prItems==="function")window.prItems().forEach(x=>n.urun[x.k]=x.ad+(x.sku?" ("+x.sku+")":""));
  if(kind==="social"){let B=BL.store();Object.keys(B).forEach(id=>n.konu[id]=id+" · "+(B[id].baslik||"Başlıksız"))}
  return n}
 function label(n,kind,k,v){if(!v)return "";if(BR_SEL[k])return BR_SEL[k][v]||v;if(k==="f")return window.SP?SP.fmtAd(v):v;if(k==="hukuk")return window.SPX&&SPX.legalLabel?SPX.legalLabel(v):v;return (n[k]&&Object.prototype.hasOwnProperty.call(n[k],v))?n[k][v]:v}

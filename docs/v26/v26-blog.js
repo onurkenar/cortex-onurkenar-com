@@ -136,7 +136,7 @@ function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: 
   let H=[x.html,x.govdeHtml].find(v=>typeof v==="string"&&v.trim());if(H)r.html=H;
   if(x.gorsel&&typeof x.gorsel==="object")IMG_KEY.forEach(([a,k])=>{let v=x.gorsel[a];if(!r[k]&&typeof v==="string"&&v.trim())r[k]=v.trim()});
   if(!r.tur&&x.alanlar&&x.alanlar.tip)r.tur=String(x.alanlar.tip);if(r.tur){let t=types().find(([v,l])=>v===r.tur||norm(l)===norm(r.tur));if(t)r.tur=t[0];else delete r.tur}
-  if(x.urun){let k=pm[x.urun]||x.urun;if(prods().some(p=>p[0]===k))r.urun=k}if(x.dl===true||x.dl==="1")r.dl="1";if(window.BR)BR.imp("blog",x,r);
+  if(x.urun){let k=pm[x.urun]||(window.SKU?window.SKU.ref(x.urun):x.urun);if(prods().some(p=>p[0]===k))r.urun=k}if(x.dl===true||x.dl==="1")r.dl="1";if(window.BR)BR.imp("blog",x,r);
   if(r.tarih&&!DRE.test(r.tarih)){skip++;return}if(id&&S[id]){Object.assign(S[id],r);upd++}else{let n=id&&!S[id]?id:nextId();S[n]=r;state[FID]=S;add++}});
  if(!commit(null)){let o=JSON.parse(snap);if(o)state[FID]=o;else delete state[FID];commit(null);return FULL+"hiçbir kayıt içe aktarılmadı. Planı parçalara bölün ya da HTML içeriklerini çıkarın."}
  refreshField(FID);return `${add} yazı eklendi, ${upd} yazı güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}

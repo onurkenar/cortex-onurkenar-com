@@ -1,7 +1,7 @@
 /* Anahtar kelime grupları (2026-12-01, kullanıcı isteği: "Anahtar kelimeler ve hedef sorgular her bir alana 1 hedef girilmeli, örneğin 1 anahtar
    kelime bir hücreye eklenmeli, marka, ürün / hizmet bazında detaylı olarak anahtar kelime grupları oluşturulmalı").
    Ortak Bilgiler › Hedef Sorgular (oc_keywords) metin kutusu yerine gruplu satır düzenleyicisiyle çizilir: her satır tek kelime / sorgu,
-   hücreler hedef sayfa, niyet, öncelik, grup; gruplar Marka, Ortak Bilgiler › Ürün / Hizmet Listesi'ndeki her kalem, Kategori / genel,
+   hücreler hedef sayfa, niyet, öncelik, grup; gruplar Marka, Ürün ve Hizmetler › Ürün / Hizmet Listesi'ndeki her kalem, Kategori / genel,
    Yerel, Bilgi / soru, Rakip (+ eski kayıtlarda Gruplanmamış). DEĞER YİNE METİNDİR — her kelime bir satır:
    "kelime | /hedef-sayfa/ | Grup: Ürün / hizmet › Mutfak dolabı | Niyet: İşlem | Öncelik: Yüksek" (boş parçalar yazılmaz, girilen "|" → "/").
    Eski "sorgu | hedef sayfa" satırları aynen okunur (Gruplanmamış); auKw, kural, prompt ve JSON değişmeden okur. Boş satır kayda girmez
@@ -17,9 +17,10 @@ const val=(L,l)=>{l=norm(String(l||"").trim());let x=L.find(y=>y[0]&&norm(y[1])=
 function prods(){return String(state.oc_services||"").split(/\r?\n/).map(x=>x.split("|")[0].trim()).filter(Boolean)}
 function parse(t){return String(t||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(line=>{let p=line.split("|").map(x=>x.trim()),r={k:p[0]||"",g:"",p:"",u:"",n:"",o:""};
  p.slice(1).forEach(x=>{let m;if(!x)return;if((m=x.match(/^Grup:\s*(.*)$/i))){let g=m[1].trim(),pm=g.match(/^Ürün\s*\/\s*hizmet\s*›\s*(.+)$/i);if(pm){r.g="product";r.p=pm[1].trim()}else{r.g=val(G,g)||"";if(!r.g)r.g="category"}}
+  else if((m=x.match(/^SKU:\s*(.*)$/i)))r.s=m[1].trim();
   else if((m=x.match(/^Niyet:\s*(.*)$/i)))r.n=val(INT,m[1]);else if((m=x.match(/^Öncelik:\s*(.*)$/i)))r.o=val(PRI,m[1]);else if(!r.u)r.u=x;else r.u+=" / "+x});return r}).filter(r=>r.k)}
 function line(r){let c=s=>String(s||"").replace(/\|/g,"/").replace(/\s+/g," ").trim(),k=c(r.k);if(!k)return "";let a=[k];if(c(r.u))a.push(c(r.u));
- if(r.g)a.push("Grup: "+(r.g==="product"?"Ürün / hizmet › "+(c(r.p)||"Belirtilmedi"):GL[r.g]));if(r.n)a.push("Niyet: "+lab(INT,r.n));if(r.o)a.push("Öncelik: "+lab(PRI,r.o));return a.join(" | ")}
+ if(r.g)a.push("Grup: "+(r.g==="product"?"Ürün / hizmet › "+(c(r.p)||"Belirtilmedi"):GL[r.g]));if(r.g==="product"&&c(r.s))a.push("SKU: "+c(r.s));if(r.n)a.push("Niyet: "+lab(INT,r.n));if(r.o)a.push("Öncelik: "+lab(PRI,r.o));return a.join(" | ")}
 function join(L){return L.map(line).filter(Boolean).join("\n")}
 let KW_DRAFT=null;
 function rows(){let cur=String(state[FID]||"");if(KW_DRAFT&&join(KW_DRAFT)===join(parse(cur)))return KW_DRAFT;KW_DRAFT=parse(cur);return KW_DRAFT}
@@ -46,14 +47,14 @@ function editor(){let L=rows(),Gs=groups(L),filled=Gs.filter(g=>g.idx.length),em
  <div class="kwHead" aria-hidden="true"><span>Anahtar kelime</span><span>Hedef sayfa</span><span>Niyet</span><span>Öncelik</span><span>Grup</span><span></span></div>
  ${g.idx.map(j=>rowHtml(L[j],j)).join("")}<button type="button" class="linkBtn" onclick="kwAdd(${E2(JSON.stringify(g.k))})">+ ${E2(gName(g.k).replace(/ — ürün \/ hizmet$/,""))} grubuna kelime ekle</button></section>`).join("")}
  ${empty.length?`<div class="kwNew"><span>Grup başlat:</span> ${empty.map(g=>`<button type="button" class="kwChip" onclick="kwAdd(${E2(JSON.stringify(g.k))})">+ ${E2(gName(g.k).replace(/ — ürün \/ hizmet$/," (ürün / hizmet)"))}</button>`).join("")}</div>`:""}
- ${!prods().length?`<p class="kwNote">Ürün / hizmet grupları Ortak Bilgiler › <button type="button" class="linkBtn" onclick="goToField('oc_market','oc_services')">Ürün / Hizmet Listesi</button>'ndeki kalemlerden oluşur.</p>`:""}</div>`}
+ ${!prods().length?`<p class="kwNote">Ürün / hizmet grupları Ürün ve Hizmetler › <button type="button" class="linkBtn" onclick="goToField('pr_list','oc_services')">Ürün / Hizmet Listesi</button>'ndeki kalemlerden oluşur.</p>`:""}</div>`}
 function mount(root){let el=(root||document).querySelector('.field[data-field-id="'+FID+'"]');if(!el)return;let ta=[...el.querySelectorAll("textarea.control")].find(t=>!t.classList.contains("fnText")&&!t.closest(".fnBox,.g8Box,.kwEd"));
  let old=el.querySelector(".kwEd"),h=document.createElement("div");h.innerHTML=editor();let ed=h.firstElementChild;
  if(old)old.replaceWith(ed);else if(ta){ta.hidden=true;ta.setAttribute("aria-hidden","true");let w=ta.closest(".wordHint")||ta;w.after(ed)}}
 function store(){if(!requireProject())return false;let t=join(KW_DRAFT||[]);if(t)state[FID]=t;else delete state[FID];save();renderRules();renderProgress();let f=FI[FID];if(f)refreshRule(f);
  let el=document.querySelector('.field[data-field-id="'+FID+'"] .kwN');if(el){let L=KW_DRAFT||[];el.textContent=L.filter(r=>String(r.k).trim()).length+" anahtar kelime · "+groups(L).filter(g=>g.idx.some(j=>String(L[j].k).trim())).length+" grup"}return true}
 window.kwIn=function(j,p,el){let L=rows();if(!L[j])return;let old=L[j][p];L[j][p]=el.value;if(!store()){L[j][p]=old;el.value=old||""}};
-window.kwGrp=function(j,v){let L=rows();if(!L[j])return;if(v.startsWith("product:")){L[j].g="product";L[j].p=v.slice(8)}else{L[j].g=v;L[j].p=""}if(!L[j].u&&L[j].g==="product"){let it=String(state.oc_services||"").split(/\r?\n/).map(x=>x.split("|").map(y=>y.trim())).find(x=>x[0]===L[j].p);if(it&&it[1])L[j].u=it[1]}store();mount()};
+window.kwGrp=function(j,v){let L=rows();if(!L[j])return;if(v.startsWith("product:")){L[j].g="product";L[j].p=v.slice(8)}else{L[j].g=v;L[j].p=""}L[j].s="";if(!L[j].u&&L[j].g==="product"){let it=String(state.oc_services||"").split(/\r?\n/).map(x=>x.split("|").map(y=>y.trim())).find(x=>x[0]===L[j].p);if(it&&it[1])L[j].u=it[1]}store();mount()};
 window.kwAdd=function(k){if(!requireProject())return;let L=rows(),r={k:"",u:"",n:"",o:"",g:"",p:""};if(k.startsWith("product:")){r.g="product";r.p=k.slice(8);let it=String(state.oc_services||"").split(/\r?\n/).map(x=>x.split("|").map(y=>y.trim())).find(x=>x[0]===r.p);if(it&&it[1])r.u=it[1]}else r.g=k;
  if(k==="brand")r.n="navigational";L.push(r);mount();let x=document.querySelector('.kwRow[data-j="'+(L.length-1)+'"] input');if(x)x.focus()};
 window.kwDel=function(j){let L=rows();if(!L[j])return;let r=L.splice(j,1)[0];if(!store()){L.splice(j,0,r);return}mount()};
@@ -73,7 +74,7 @@ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,argument
 function prodKws(name){return parse(state[FID]).filter(r=>r.g==="product"&&r.p===name).map(r=>r.k)}
 function setProd(name,list,url){let L=parse(state[FID]),seen=new Set(),keep=[];list=list.map(x=>x.replace(/\|/g,"/").replace(/\s+/g," ").trim()).filter(x=>{let n=norm(x);if(!x||seen.has(n))return false;seen.add(n);return true});
  let mine=L.filter(r=>r.g==="product"&&r.p===name),rest=L.filter(r=>!(r.g==="product"&&r.p===name));
- let rows=list.map(k=>{let n=norm(k),m=mine.find(r=>norm(r.k)===n);if(m)return m;let o=rest.find(r=>norm(r.k)===n);if(o){rest.splice(rest.indexOf(o),1);o.g="product";o.p=name;if(!o.u&&url)o.u=url;return o}return {k,u:url||"",n:"",o:"",g:"product",p:name}});
+ let rows=list.map(k=>{let n=norm(k),m=mine.find(r=>norm(r.k)===n);if(m)return m;let o=rest.find(r=>norm(r.k)===n);if(o){rest.splice(rest.indexOf(o),1);o.g="product";o.p=name;o.s="";if(!o.u&&url)o.u=url;return o}return {k,u:url||"",n:"",o:"",g:"product",p:name}});
  let firstIdx=L.findIndex(r=>r.g==="product"&&r.p===name),out=rest.slice();if(firstIdx<0)out=out.concat(rows);else{let pos=L.slice(0,firstIdx).filter(r=>rest.includes(r)).length;out.splice(pos,0,...rows)}
  let t=join(out);if(t)state[FID]=t;else delete state[FID];KW_DRAFT=null}
 function svcDeco(){let el=document.querySelector('.field[data-field-id="oc_services"] .svcBox');if(!el)return;let hd=el.querySelector(".svcHead");if(hd&&!hd.querySelector(".svcKwH"))hd.insertAdjacentHTML("beforeend",'<span class="svcKwH">Hedef anahtar kelimeler</span>');

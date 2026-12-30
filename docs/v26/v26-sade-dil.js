@@ -48,7 +48,7 @@ const inArea=(g,a)=>!a||((!g.ar||g.ar.includes(a))&&(!g.nar||!g.nar.includes(a))
 const pick=(L,a)=>{if(!L)return null;for(const id of L)if(inArea(GI[id],a))return id;return null};
 function look(w,a){let id=pick(AMAP.get(w),a);if(id)return id;if(AMAP.has(w))return null;for(let k=w.length;k>=2;k--){let L=SFX.get(w.slice(0,k));if(L)return pick(L,a)}return null}
 function areaOfEl(el){let fe=el&&el.closest?el.closest("[data-field-id]"):null,f=fe&&FI[fe.dataset.fieldId];return f?areaOfF(f):""}
-function areaOfF(f){try{let s=SI[f.section];return s?(typeof AREA==="function"?AREA(s):s.area||"project"):""}catch(e){return ""}}
+function areaOfF(f){try{let s=SI[f.section];return s?(typeof AREA==="function"?(AREA(s)==="products"?KIND(s):AREA(s)):s.area||"project"):""}catch(e){return ""}}
 /* Metindeki terimler (ilk geçiş sırasıyla) */
 function termsIn(txt,out,a){let rx=build();if(!rx||!txt)return out;rx.lastIndex=0;let s=String(txt),m;
  while((m=rx.exec(s))){if(m.index>0&&WCH.test(s.charAt(m.index-1)))continue;let id=look(m[0],a);if(id&&!out.includes(id))out.push(id)}return out}

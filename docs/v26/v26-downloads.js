@@ -25,7 +25,7 @@ const J=o=>JSON.stringify(o,null,2);
 const pfBase=()=>(typeof pfFileName==="function"&&pfFileName().replace(/\.json$/,""))||slug();
 
 /* ---------- kararlar ---------- */
-const AREAS=[["brief","Proje"],["common","Ortak Bilgiler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO"],["google","Google"],["meta","Meta"],["ai","Yapay Zekâ"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"],["plan","İçerik Planlama"],["report","Rapor"]];
+const AREAS=[["brief","Proje"],["common","Ortak Bilgiler"],["products","Ürün ve Hizmetler"],["project","Kararlar"],["marketing","Pazarlama"],["audit","SEO"],["google","Google"],["meta","Meta"],["ai","Yapay Zekâ"],["creative","Kreatif Tasarım"],["rivals","Rakipler"],["sales","Satış"],["linkedin","LinkedIn"],["dataplan","Yıllık İçerik & Reklam Planı"],["plan","İçerik Planlama"],["report","Rapor"]];
 const ALB=Object.fromEntries(AREAS);
 function fieldsOf(a){try{return F.filter(f=>shown(f)&&navF(f)&&AREA(SI[f.section])===a)}catch(e){return []}}
 function fieldsIn(areas){/* 2026-12-15: paket içeriği KIND'e göre (menüde taşınan bölümler kendi paketinde kalır) */try{return areas.flatMap(a=>F.filter(f=>shown(f)&&navF(f)&&KIND(SI[f.section])===a))}catch(e){return []}}
@@ -55,7 +55,7 @@ function modImport(d,fn){let a=d.part,P=MODP[a];if(!d.state||typeof d.state!=="o
  Object.keys(s).forEach(k=>{if(k!=="fieldAgents"&&k!=="fieldNotes"&&modOwn(k)===a)delete s[k]});Object.keys(fa).forEach(k=>{if(modOwn(k)===a)delete fa[k]});Object.keys(fnn).forEach(k=>{if(modOwn(k)===a)delete fnn[k]});
  Object.entries(d.state).forEach(([k,v])=>{if(k==="fieldAgents"){if(v&&typeof v==="object")Object.keys(v).forEach(x=>{if(modOwn(x)===a)fa[x]=v[x]})}else if(k==="fieldNotes"){if(v&&typeof v==="object")Object.keys(v).forEach(x=>{if(modOwn(x)===a&&typeof v[x]==="string")fnn[x]=v[x]})}else if(modOwn(k)===a)s[k]=v});
  if(Object.keys(fa).length)s.fieldAgents=fa;else delete s.fieldAgents;if(Object.keys(fnn).length)s.fieldNotes=fnn;else delete s.fieldNotes;
- if(d.common&&typeof d.common==="object")Object.entries(d.common).forEach(([k,v])=>{let f=FI[k];if(f&&AREA(SI[f.section])==="common"&&empty(s[k]))s[k]=v});
+ if(d.common&&typeof d.common==="object")Object.entries(d.common).forEach(([k,v])=>{let f=FI[k];if(f&&KIND(SI[f.section])==="common"&&empty(s[k]))s[k]=v});
  state=pfName(s,d,fn);save();renderConfig();renderRules();return true}
 if(typeof exImport==="function"){const _ei=exImport;exImport=function(d,fn){if(d&&typeof d==="object"&&MODP[d.part])return modImport(d,fn);return _ei.apply(this,arguments)}}
 

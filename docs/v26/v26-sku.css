@@ -1,0 +1,16 @@
+/* Ürün / Hizmet Listesi'nde kod (SKU) sütunu (2026-12-30) — docs/v26/sku_esle_ekle.py */
+.field[data-field-id="oc_services"] .svcBox{max-width:1200px}
+.field[data-field-id="oc_services"] .svcHead,.field[data-field-id="oc_services"] .svcRow{grid-template-columns:minmax(140px,1fr) minmax(96px,.55fr) minmax(140px,1fr) minmax(180px,1.4fr) 40px;grid-template-areas:"nm sk ur kw del" "wr wr wr wr wr"}
+.field[data-field-id="oc_services"] .svcHead{grid-template-areas:"nm sk ur kw del"}
+.field[data-field-id="oc_services"] .svcCS{grid-area:sk}
+/* başlık satırı: anahtar kelime başlığı kendi sütununda dursun */
+.field[data-field-id="oc_services"] .svcHead .svcKwH{grid-area:kw}
+.field[data-field-id="oc_services"] .svcHead span:empty{grid-area:del}
+.svcKodNote,.skuMsg{margin:0;font-size:12.5px;color:var(--muted)}
+.skuMsg{flex-basis:100%}
+@container (max-width:799px){
+.field[data-field-id="oc_services"] .svcRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"nm sk del" "ur ur del" "kw kw del" "wr wr wr"}
+}
+@container (max-width:479px){
+.field[data-field-id="oc_services"] .svcRow{grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"nm del" "sk del" "ur del" "kw kw" "wr wr"}
+}

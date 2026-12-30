@@ -228,7 +228,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 const E2=x=>typeof E==="function"?E(x):String(x==null?"":x);
 const q=v=>E2(JSON.stringify(v));
 const G_IDS=["google-analytics","google-ads","bigquery"];
-function areaOf(fid){let f=FI[fid],s=f&&SI[f.section];return s?AREA(s):""}
+function areaOf(fid){let f=FI[fid],s=f&&SI[f.section];return s?(AREA(s)==="products"?KIND(s):AREA(s)):""}
 function list(a){if(typeof mrList!=="function")return [];let L=mrList().filter(o=>!o.hidden);if(!a)return L;return L.filter(o=>o.fids.some(f=>areaOf(f)===a)||(a==="google"&&G_IDS.includes(o.id)))}
 function box(a){let L=list(a);if(!L.length)return "";let on=L.filter(o=>o.x.on).length,todo=L.filter(o=>!o.x.on),T=(todo.length?todo:L).slice(0,4);
  return `<div class="ovBox mrDash"><b class="k">MCP ÖNERİLERİ</b><span>${L.length} öneri${on?` · ${on} projede`:""}${todo.length?` · ${todo.length} eklenmedi`:""}. Kararlarınıza göre; kendiliğinden eklenmez.</span>
