@@ -1,0 +1,9 @@
+/* Etkinlik Kayıtları — kopyalama ve CSV düğmeleri (2026-12-29). Kaynak docs/v26/v26-events-arac.css → docs/v26/etkinlik_arac_ekle.py */
+.etTool{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px}
+.etTool .prAdd{margin:0}
+.etTool .prHint{margin:0}
+.etTool .prAdd:disabled{opacity:.5;cursor:not-allowed}
+.etToolN{flex:1 1 100%;margin:0;padding:6px 10px;border-radius:8px;background:#e6f6ec;color:#146c3a;font-size:13px;overflow-wrap:anywhere}
+.etToolN:empty{display:none}
+.etSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-theme="dark"] .etToolN{background:#12301f;color:#7ddca0}

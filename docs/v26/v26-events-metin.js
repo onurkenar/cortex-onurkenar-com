@@ -54,6 +54,7 @@ function body(id,aid){let D=data(id,aid);if(!D)return `<p class="prHint">Metinle
   (D.note?`<p class="prHint etTxN">${mark(D.note)}</p>`:"")+
   (D.fields.length?`<div class="etTxA"><button type="button" class="prAdd" data-etcp="all">Tümünü kopyala</button></div>`:"")+
   `<p class="etTxC" aria-live="polite"></p>`}
+window.ETM={data,clen};
 const _prog=ETX.prog;
 ETX.prog=function(id,r,a){let o=OPEN.has(a.aid),h="";if(o)try{h=body(id,a.aid)}catch(e){console.error("Etkinlik metinleri",e)}
  return _prog.apply(this,arguments)+`<details class="etTx" data-tx="${E(a.aid)}" data-id="${E(id)}"${o?" open":""}><summary aria-label="${E(a.baslik+" — metinler")}">Metinler</summary><div class="etTxB">${h}</div></details>`};

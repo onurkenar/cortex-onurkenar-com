@@ -6228,6 +6228,17 @@ ul.etTxt{white-space:normal;padding-left:26px}
 [data-theme="dark"] .etCnt.bad{color:#ff9d92}
 @media (max-width:640px){.etA:not(.etX)>code{grid-row:1/7}.etTx{grid-row:6}}
 </style>
+<style id="v26-events-arac">
+/* Etkinlik Kayıtları — kopyalama ve CSV düğmeleri (2026-12-29). Kaynak docs/v26/v26-events-arac.css → docs/v26/etkinlik_arac_ekle.py */
+.etTool{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px}
+.etTool .prAdd{margin:0}
+.etTool .prHint{margin:0}
+.etTool .prAdd:disabled{opacity:.5;cursor:not-allowed}
+.etToolN{flex:1 1 100%;margin:0;padding:6px 10px;border-radius:8px;background:#e6f6ec;color:#146c3a;font-size:13px;overflow-wrap:anywhere}
+.etToolN:empty{display:none}
+.etSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-theme="dark"] .etToolN{background:#12301f;color:#7ddca0}
+</style>
 <style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
@@ -13192,6 +13203,7 @@ function body(id,aid){let D=data(id,aid);if(!D)return `<p class="prHint">Metinle
   (D.note?`<p class="prHint etTxN">${mark(D.note)}</p>`:"")+
   (D.fields.length?`<div class="etTxA"><button type="button" class="prAdd" data-etcp="all">Tümünü kopyala</button></div>`:"")+
   `<p class="etTxC" aria-live="polite"></p>`}
+window.ETM={data,clen};
 const _prog=ETX.prog;
 ETX.prog=function(id,r,a){let o=OPEN.has(a.aid),h="";if(o)try{h=body(id,a.aid)}catch(e){console.error("Etkinlik metinleri",e)}
  return _prog.apply(this,arguments)+`<details class="etTx" data-tx="${E(a.aid)}" data-id="${E(id)}"${o?" open":""}><summary aria-label="${E(a.baslik+" — metinler")}">Metinler</summary><div class="etTxB">${h}</div></details>`};
@@ -13214,6 +13226,52 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
  if(b.hasAttribute("data-etcp"))return copy(d,b);
  if(b.hasAttribute("data-etd"))return goToField("oc_identity","domain_name");
  let rec=b.closest(".prRec"),x=rec&&rec.querySelector(`[data-m="${b.dataset.etf2}"]`);if(x){x.scrollIntoView({block:"center"});x.focus({preventScroll:true})}},true);
+})();
+</script>
+<script id="v26-events-arac">
+/* Etkinlik Kayıtları — kopyalama ve aktivite CSV'si (2026-12-29, kullanıcı isteği; etkinlik kılavuzu bölüm 3 ve 4.1). Açık kaydın
+   üstünde iki düğme. "Etkinliği kopyala": sıradaki E-kodu, ad + " (kopya)"; tarih, son kayıt, UTM adı, bağlantılar, çıkarımlar ve
+   aktivite değişiklikleri (akt) kopyalanmaz. "Aktiviteleri CSV indir": plana dahil aktiviteler; UTF-8 BOM, ";" ayraç, CRLF,
+   formül enjeksiyonu korumalı. Yeni alan ya da ayar yok; plan JSON'u değişmez.
+   Kaynak docs/v26/v26-events-arac.{js,css} → docs/v26/etkinlik_arac_ekle.py */
+(function(){
+if(!FI.ip_events_rec||!window.ETX||!window.ETM)return;
+const DRE=/^\d{4}-\d{2}-\d{2}$/;
+const COPY=["kisaAd","tur","yol","bas","bit","format","ucret","konusmacilar","program","konular","hedefKitle","sunulanlar","notlar","olcum","urun","blog","ozet"];
+const HEAD=["Aktivite kodu","Gün farkı","Tarih","Saat","Aşama","Kanal","Tür","Başlık","Sorumlu","Yapıldı","Süre (dk)","Hukuk durumu","UTM'li bağlantı","WhatsApp bağlantısı","Karakter sınırı aşıldı mı"];
+let NOTE=null;
+const live=(id,r)=>window.ET?ET.acts(id,r).filter(a=>!a.x):[];
+const why=(id,r)=>!DRE.test(r.d||"")?"CSV için etkinlik tarihini girin.":live(id,r).length?"":"Plana dahil aktivite yok.";
+function bar(id,r){let w=why(id,r),n=String(r.ad||"").trim()||"Adsız",note=NOTE&&NOTE.r===r?NOTE.t:"";
+ return `<div class="etTool"><button type="button" class="prAdd" data-eta="kopya" data-id="${E(id)}" aria-label="${E(n+" etkinliğini kopyala")}">Etkinliği kopyala</button>`+
+  `<button type="button" class="prAdd" data-eta="csv" data-id="${E(id)}" aria-label="${E(n+" aktivitelerini CSV olarak indir")}"${w?` disabled title="${E(w)}" aria-describedby="etaW-${E(id)}"`:""}>Aktiviteleri CSV indir</button>`+
+  `${w?`<span class="prHint" id="etaW-${E(id)}">${E(w)}</span>`:""}<p class="etToolN">${E(note)}</p></div>`}
+/* ---- CSV ---- */
+const cell=v=>{v=String(v==null?"":v);if(/^[=+\-@\t\r\n]/.test(v))v="'"+v;return '"'+v.split('"').join('""')+'"'};
+const days=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/864e5);
+const tLab=g=>g===0?"T":g<0?"T"+g:"T+"+g;
+function csv(id){let r=ET.store()[id];if(!r||why(id,r))return null;
+ let rows=live(id,r).map(a=>{let o=(r.akt||{})[a.aid]||{},D=ETM.data(id,a.aid),link=i=>{let x=D&&D.links[i]?D.links[i][1]:"";return x==="{link}"?"":x},
+  L=D?D.fields.filter(x=>x[2]):[],over=L.map(x=>[x,ETM.clen(x[0],x[1])]).filter(([x,n])=>n>x[2]);
+  return [a.aid,tLab(days(r.d,a.d)),a.d,a.t,ET.FAZ[a.faz]||a.faz,ET.KAN[a.kanal]||a.kanal,a.tur,a.baslik,a.sorumlu,o.ok?"Evet":"Hayır",ETX.mins(o.sure)||"",o.hukuk?ETX.label(o.hukuk):"",link(0),link(1),
+   over.length?"Evet: "+over.map(([x,n])=>`${x[0]} ${n}/${x[2]}`).join(", "):L.length?"Hayır":""]});
+ return {name:`${id}-aktiviteler-${r.d.replace(/-/g,"")}.csv`,text:"\uFEFF"+[HEAD,...rows].map(x=>x.map(cell).join(";")).join("\r\n")+"\r\n"}}
+function save(f){let u=URL.createObjectURL(new Blob([f.text],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+/* ---- kopyalama ---- */
+function copy(id){let S=ET.store(),r=S[id];if(!r)return null;let n=ET.nextId(),c={ad:(String(r.ad||"").trim()||"Adsız")+" (kopya)"};
+ COPY.forEach(k=>{if(r[k]!==undefined&&r[k]!=="")c[k]=r[k]});S[n]=c;state.ip_events=S;NOTE={r:c,t:`Kopyalandı: ${n}. Tarihi, etkinlik sayfasını ve kayıt bağlantılarını kontrol edin.`};ET.open(n);ET.commit(true);return n}
+let SR=null;
+function say(t){if(!SR){SR=document.createElement("div");SR.className="etSr";SR.setAttribute("role","status");SR.setAttribute("aria-live","polite");document.body.appendChild(SR)}SR.textContent="";setTimeout(()=>SR.textContent=t,50)}
+/* v26-events'in düğme dinleyicisinden önce */
+document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".etBox [data-eta]");if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+ let id=b.dataset.id;
+ if(b.dataset.eta==="csv"){let f=csv(id);if(!f)return;save(f);let p=b.parentElement.querySelector(".etToolN");if(p)p.textContent="CSV indirildi: "+f.name;say("CSV indirildi: "+f.name);return}
+ if(!requireProject())return;let n=copy(id);if(!n)return;say(NOTE.t);
+ let d=document.querySelector(`.prRec[data-eid="${CSS.escape(n)}"]`),x=d&&d.querySelector('[data-m="d"]');if(d)d.scrollIntoView({block:"start"});if(x)x.focus({preventScroll:true})},true);
+/* tarih ya da ad değişince düğme durumu */
+const _put=ETX.onPut;
+ETX.onPut=function(id,p,d){_put.apply(this,arguments);if(p!=="d"&&p!=="ad")return;let t=d.querySelector(".etTool"),r=ET.store()[id];if(t&&r)t.outerHTML=bar(id,r)};
+window.ETA={bar,csv,copy};
 })();
 </script>
 <script id="v26-events">
@@ -13293,7 +13351,7 @@ function form(id,r){let g=p=>r[p]||"",T=types(),Pr=BL.prods(),Bl=blogs();
   inp(id,"konular","Konular (her satıra bir konu)","lines",g("konular"))+`<div class="blGrid">${inp(id,"hedefKitle","Hedef kitle (her satıra bir grup)","lines",g("hedefKitle"))}${inp(id,"sunulanlar","Katılımcılara sunulanlar (her satıra bir öğe)","lines",g("sunulanlar"))}</div>`+inp(id,"notlar","Notlar (her satıra bir not)","lines",g("notlar"));
  let olc=inp(id,"olcum","Ölçüm hedefleri (her satıra: Gösterge | Hedef | Nasıl ölçülür)","lines",g("olcum"))+(g("olcum")?"":`<div class="blAct"><button type="button" class="prAdd" data-olc ${q(id)}>Önerilen göstergeleri ekle</button></div>`)+
   `<div class="blGrid">${Pr.length?sel(id,"urun","Bağlı ürün / hizmet",Pr,g("urun"),"İlişki yok"):""}${Bl.length?sel(id,"blog","Bağlı blog yazısı",Bl,g("blog"),"Bağlı değil"):""}</div>`;
- return [["Bilgi",bil],["Program ve içerik",prg],...(window.ETX?[["Bağlantılar ve çıkarımlar",ETX.links(id,r)]]:[]),["Ölçüm ve bağlantılar",olc],["Aktivite planı",`<div class="etActs">${actHtml(id,r)}</div>`]].map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct"><button type="button" class="prAdd blDelRec" data-del ${q(id)}>Etkinliği sil</button></div>`}
+ return (window.ETA?ETA.bar(id,r):"")+[["Bilgi",bil],["Program ve içerik",prg],...(window.ETX?[["Bağlantılar ve çıkarımlar",ETX.links(id,r)]]:[]),["Ölçüm ve bağlantılar",olc],["Aktivite planı",`<div class="etActs">${actHtml(id,r)}</div>`]].map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct"><button type="button" class="prAdd blDelRec" data-del ${q(id)}>Etkinliği sil</button></div>`}
 function sorted(){let S=store();return Object.keys(S).sort((a,b)=>{let x=(S[a].d||"9999")+(S[a].bas||""),y=(S[b].d||"9999")+(S[b].bas||"");return x<y?-1:x>y?1:a<b?-1:1})}
 function fillPct(r){let P=["ad","d","bas","bit","format","yol","program","olcum"];return Math.round(P.filter(p=>String(r[p]||"").trim()).length/P.length*100)}
 function head(id,r,T){let pc=fillPct(r),n=acts(id,r).filter(a=>!a.x).length;return `<span class="prPath">${E(id)}</span><span class="prPath">${E(r.d||"tarih yok")}${r.bas?" "+E(r.bas):""}</span>${r.tur&&T[r.tur]?`<span class="prChip">${E(T[r.tur])}</span>`:""}<span class="prName">${E(r.ad||"Adsız etkinlik")}</span><span class="prChip etN">${n} aktivite</span>${window.ETX?ETX.head(id,r):""}<span class="prPct${pc===100?" ok":""}" title="Bilgi, program ve ölçüm alanlarının doluluğu">%${pc}</span>`}
@@ -13331,7 +13389,7 @@ window.REC[FID]={isset:()=>Object.keys(store()).some(k=>filled(store()[k])),rule
 /* takvim (13.5) */
 function cal(){if(!shown(FI[FID]))return [];let S=store(),T=Object.fromEntries(types()),o=[];sorted().forEach(id=>{let r=S[id];if(!r.d||!DRE.test(r.d))return;o.push({k:"evt",d:r.d,t:TRE.test(r.bas||"")?r.bas:"",te:TRE.test(r.bit||"")?r.bit:"",id,no:id,title:r.ad||"Adsız etkinlik",chip:r.tur&&T[r.tur]?T[r.tur]:"Etkinlik"});
  acts(id,r).filter(a=>!a.x).forEach(a=>o.push({k:"act",d:a.d,t:a.t,id,no:a.aid,title:a.baslik,chip:KAN[a.kanal]||a.kanal}))});return o}
-window.ET={store,sorted,acts,cal,open:id=>OPEN.add(id)};
+window.ET={store,sorted,acts,cal,open:id=>OPEN.add(id),nextId,commit,FAZ,KAN};
 /* plan dosyasına aktarım */
 function fill(v,M){if(typeof v==="string"){let s=v.split("{marka}").join(M.marka).split("{onek}").join(M.onek);return M.etiket?s.split("{etiket}").join(M.etiket):s.replace(/[ \t]*\n*[ \t]*\{etiket\}/g,"")}if(Array.isArray(v))return v.map(x=>fill(x,M));if(v&&typeof v==="object"){let o={};Object.keys(v).forEach(k=>o[k]=fill(v[k],M));return o}return v}
 function extra(i,M){let x=[];if(i===0&&M.pr.includes("retention"))x.push("Katılımcı listesinin saklama süresini aydınlatma metnine yazın; süre dolunca liste silinir.");if(i===21&&M.pr.includes("recording"))x.push("Oturum başında fotoğraf / video kaydı yapıldığını duyurun.");if(i===24&&M.af.includes("survey"))x.push("Memnuniyet anketi bağlantısını ekleyin (en çok 5 soru).");return x}
