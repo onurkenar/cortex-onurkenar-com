@@ -6294,6 +6294,25 @@ html.cvFull .cvC .cvTi{white-space:normal;overflow-wrap:anywhere}
 [data-theme="dark"] .pkC.pkGone{border-color:#c77800;background:#2a1f10;color:#f0b860}
 [data-theme="dark"] .pkWarn{color:#f0b860}
 </style>
+<style id="v26-mobil-tasma">
+/* Dar ekranda yatay taşma (2026-12-30): sayfa yatay kaydırılmasın; bölünemeyen uzun dizgiler (adres, JSON, dosya adı)
+   kendi kutusunda alt satıra geçer. Yalnız ≤ 900 px; masaüstü görünümü değişmez. Kaynak: docs/v26/v26-mobil-tasma.css */
+@media (max-width:900px){
+  main{overflow-wrap:break-word}
+  /* esnek / ızgara öğelerinde break-word en dar genişliği küçültmez; bu kutularda anywhere gerekir */
+  main .optMeta p,main .v26Why .fieldMeta p,main .ovTxt h1,main .rulegroup li,main .vpCtxRow span,main .sdTx,main .recNote span{overflow-wrap:anywhere}
+  /* "kullandığı kararlar" satırı: var olan @container (≤ 560 px) alt alta dizilimi devreye girsin (kapsayıcı tanımlı değildi) */
+  main .vpCtx{container-type:inline-size}
+  /* sayaç çipi sözcüğü bölmeden alt satıra geçer */
+  main .pqStats span{min-width:min-content}
+  /* takvim araç satırı (tam ekran düğmesine ayrılan boşlukla) kartın dışına çıkmaz */
+  main .cvBox>*,main .cvBox .blAct{min-width:0}
+}
+/* 320–360 px: tek uzun sözcükten oluşan bölüm başlıkları sığsın */
+@media (max-width:360px){
+  main #title{font-size:clamp(22px,7.8vw,28px)}
+}
+</style>
 <style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
