@@ -1,0 +1,15 @@
+/* Blog ve Sosyal Paylaşım Kayıtları — dışa aktarma çubuğu (2026-12-30). Kaynak docs/v26/v26-kayit-dis.css → docs/v26/kayit_dis_ekle.py */
+.rxBar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line,#dfe3ea);border-radius:10px;min-width:0}
+.rxT{font-weight:600;font-size:13px}
+.rxScope{display:flex;min-width:0;max-width:100%}
+.rxScope select.control{width:auto;max-width:100%;margin:0}
+.rxBtns{display:flex;flex-wrap:wrap;gap:6px}
+.rxBtns .prAdd{margin:0}
+.rxBtns .prAdd:disabled{opacity:.5;cursor:not-allowed}
+.rxWhy{flex:1 1 100%;margin:0}
+.rxMsg{flex:1 1 100%;margin:0;padding:6px 10px;border-radius:8px;background:#e6f6ec;color:#146c3a;font-size:13px;overflow-wrap:anywhere}
+.rxMsg:empty{display:none}
+.rxManual{flex:1 1 100%}
+.rxSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-theme="dark"] .rxBar{border-color:var(--line,#2c333d)}
+[data-theme="dark"] .rxMsg{background:#12301f;color:#7ddca0}

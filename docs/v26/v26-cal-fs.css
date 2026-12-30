@@ -1,0 +1,17 @@
+/* Takvim tam ekran (2026-12-30). Kaynak docs/v26/v26-cal-fs.css → docs/v26/takvim_tam_ekran_ekle.py */
+.cvBox{position:relative}
+.cvBox .cvBar{padding-right:46px}
+.cvFsBtn{position:absolute;top:16px;right:18px;z-index:3;width:36px;height:36px;padding:0;display:grid;place-items:center;border:1px solid #d7dbe0;border-radius:9px;background:#fff;color:#1f2328;cursor:pointer}
+.cvFsBtn:hover{background:#f1f3f5}
+.cvFsBtn:focus-visible{outline:2px solid #1f6feb;outline-offset:2px}
+[data-theme="dark"] .cvFsBtn{background:var(--surface);color:var(--text);border-color:var(--border)}
+[data-theme="dark"] .cvFsBtn:hover{background:#1a2440}
+html.cvFull,html.cvFull body{overflow:hidden}
+html.cvFull .cvBox{position:fixed;inset:0;z-index:1100;box-sizing:border-box;width:auto;max-width:none;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+html.cvFull .cvBox>*{flex:0 0 auto}
+html.cvFull .cvFsBtn{position:sticky;top:0;right:auto;align-self:flex-end;margin-bottom:-48px}
+html.cvFull .cvBox .cvM{flex:1 0 auto;grid-template-rows:max-content;grid-auto-rows:auto}
+html.cvFull .cvC{overflow:visible;min-height:96px}
+html.cvFull .cvC .cvI{flex-wrap:wrap;overflow:visible}
+html.cvFull .cvC .cvTi{white-space:normal;overflow-wrap:anywhere}
+@container (max-width:620px){html.cvFull .cvC{min-height:56px}}
