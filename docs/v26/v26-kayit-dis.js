@@ -22,6 +22,9 @@ const sorted=kind=>mod(kind)?mod(kind).sorted():[];
 const on=kind=>!!(FI[K[kind].fid]&&mod(kind));
 const d2=s=>DRE.test(s)?TRD.fmt(s):s;
 const pairs=L=>Object.fromEntries(L||[]);
+const KWF=["k","tur","niyet","oncelik","durum","hacim","zorluk","cpc","guven"];
+/* anahtar kelime tablosu (r.kw) → okunur metin; her kelime ayrı satır (kayit_dis_kelime_ekle.py) */
+function kwText(L){return (Array.isArray(L)?L:[]).filter(x=>x&&str(x.k).trim()).map(x=>{let a=[x.tur,x.niyet,x.oncelik,x.durum].filter(Boolean),b=[["hacim","Hacim"],["zorluk","KD"],["cpc","TBM"]].filter(([f])=>str(x[f]).trim()).map(([f,l])=>l+" "+str(x[f]).trim());if(x.guven)b.push("Güven: "+x.guven);a=a.concat(b);return str(x.k).trim()+(a.length?" — "+a.join(" · "):"")}).join("\n")}
 /* ---- alanlar (form sırası) ---- */
 /* [anahtar, başlık, tür] — tür: date, time, long, html, bool */
 const BR_F=[["br.amac","Amaç","long"],["br.fikir","Ana fikir","long"],["br.mesaj","Ana mesaj"],["br.kitle","Hedef kitle"],["br.gerekce","Format gerekçesi"],["br.teslim","Tasarım teslim tarihi (elle)","date"],["br.ozelOnay","Özel onay"],["br.slogan","Slogan"],["br.gbaslik","Görsel başlık"],["br.logo","Logo yeri"],["br.yasak","Kullanılmayacaklar","long"],
@@ -32,11 +35,11 @@ const BR_F=[["br.amac","Amaç","long"],["br.fikir","Ana fikir","long"],["br.mesa
 const BR_SEL={"br.oncelik":{dusuk:"Düşük",normal:"Normal",yuksek:"Yüksek"},"br.sertlik":{dusuk:"Düşük",orta:"Orta",yuksek:"Yüksek"},"br.patern":{f:"F düzeni",z:"Z düzeni",diger:"Diğer"},"br.reklam":{organik:"Organik paylaşım",reklam:"Reklama çıkacak"}};
 const BR_SOCIAL=["br.kitle","br.sahne","br.slayt","br.ana","br.destek","br.fayda","br.vurgu","br.dipnot"];
 const IMG_F=[["gorselUrl","Görsel bağlantısı"],["gorselDosya","Görsel dosya adı"],["gorselAlt","Görsel alternatif metni"],["gorselBaslik","Görsel başlığı (title)"],["gorselAltyazi","Görsel altyazısı"],["gorselAciklama","Görsel açıklama metni","long"]];
-const BLOG_F=[["tarih","Yayın tarihi","date"],["saat","Saat","time"],["kategori","Kategori"],["huni","Huni"],["grup","Başlık grubu"],["baslik","Başlık"],["anahtar","Odak anahtar kelime"],["h2","H2 planı","long"],["kitle","Hedef kitle"],["ton","Ton"],["link","Hedef sayfa (CTA)"],
+const BLOG_F=[["tarih","Yayın tarihi","date"],["saat","Saat","time"],["kategori","Kategori"],["huni","Huni"],["grup","Başlık grubu"],["baslik","Başlık"],["anahtar","Odak anahtar kelime"],["kw","Anahtar kelimeler","long"],["h2","H2 planı","long"],["kitle","Hedef kitle"],["ton","Ton"],["link","Hedef sayfa (CTA)"],
  ["slug","Adres (slug)"],["yayinAdres","Yayındaki adres"],["metaTitle","Meta title"],["metaDesc","Meta description","long"],["ozet","Sayfa özeti","long"],["cta","CTA önerisi"],["html","İçerik (HTML)","html"],["toc","İçindekiler","long"],...IMG_F,
  ["tur","Yazı türü"],["urun","İlgili ürün / hizmet"],["ozelGun","Özel gün"],["yardimci","Yardımcı anahtar kelimeler","long"],["etiketler","Etiketler","long"],["dl","İndirilebilir içerik","bool"]];
 const SOCIAL_F=[["tarih","Yayın tarihi","date"],["saat","Saat","time"],["f","Format"],["kategori","Kategori"],["huni","Huni"],["sure","Süre (saniye)"],["title","Başlık (konu)"],["hook","Kanca","long"],["konu","Bağlı blog yazısı"],["cta","CTA"],["link","Bağlantı (hedef sayfa)"],
- ["plan","Görsel / içerik planı","long"],["cap","Ortak metin","long"],["tags","Ortak etiketler"],["note","Üretim notu","long"],...IMG_F,["dosyalar","Dosyalar","long"],["onay","Onaylı","bool"],["yayinlandi","Yayınlandı","bool"],["hukuk","Hukuk görüşü"],["hukukNot","Hukuk notu"],
+ ["plan","Görsel / içerik planı","long"],["cap","Ortak metin","long"],["tags","Ortak etiketler"],["note","Üretim notu","long"],...IMG_F,["dosyalar","Dosyalar","long"],["kw","Anahtar kelimeler","long"],["onay","Onaylı","bool"],["yayinlandi","Yayınlandı","bool"],["hukuk","Hukuk görüşü"],["hukukNot","Hukuk notu"],
  ["urun","İlgili ürün / hizmet"],["ozelGun","Özel gün"],["ref","Referans firma"],["dl","İndirilebilir içeriğe yönlendirir","bool"]];
 function platforms(){let f=FI.mk_platforms,v=sv("mk_platforms");return f&&Array.isArray(v)?v:[]}
 function platName(k){let f=FI.mk_platforms,o=f&&opts(f).find(x=>x.value===k),m=((typeof MKT!=="undefined"&&MKT.mecralar)||[]).find(x=>x.k===k)||(o&&o.mecra)||{};return m.ad||(o&&o.label)||k}
@@ -76,7 +79,7 @@ function table(kind,sel){let S=store(kind),all=sorted(kind),ids=sel||all,n=names
  let cols=base.concat(br),known=new Set(cols.map(c=>c[0]));
  ids.forEach(id=>Object.keys(S[id]||{}).forEach(k=>{if(!known.has(k)){known.add(k);cols.push([k,"Diğer: "+k,"long"])}}));
  let rows=ids.map(id=>{let r=S[id]||{},serial=serialOf(kind,id,all),vals={};
-  cols.forEach(([k,,t])=>{let v=r[k];v=v==null?"":typeof v==="object"?JSON.stringify(v):String(v);
+  cols.forEach(([k,,t])=>{if(k==="kw"){vals[k]=kwText(r.kw);return}let v=r[k];v=v==null?"":typeof v==="object"?JSON.stringify(v):String(v);
    if(t==="bool")vals[k]=v?"Evet":"";else if(t==="date"||t==="time")vals[k]=v;else vals[k]=label(n,kind,k,v)});
   return {id,serial,vals,der:derived(kind,id,r,serial,LM)}});
  let dk=[];rows.forEach(x=>x.der.forEach(([k,l,,t])=>{if(!dk.some(c=>c[0]==="~"+k))dk.push(["~"+k,l,t])}));
@@ -168,7 +171,7 @@ function restore(kind,d){let C=K[kind];
  let L=d[C.list];if(!Array.isArray(L))return {ok:false,msg:"Dosyada kayıt listesi yok."};
  let snap=JSON.stringify(state[C.fid]||null),S=Object.assign({},store(kind)),add=0,upd=0,skip=0;
  const next=()=>{let n=Object.keys(S).map(k=>+((k.match(new RegExp("^"+C.idp+"-(\\d+)$"))||[])[1]||0)).reduce((a,b)=>Math.max(a,b),0);return C.idp+"-"+String(n+1).padStart(3,"0")};
- L.forEach(x=>{if(!x||typeof x!=="object"||Array.isArray(x)){skip++;return}let r={};Object.keys(x).forEach(k=>{if(NO.includes(k)||!KEY_RE.test(k))return;let v=x[k];if(typeof v==="number"||v===true)v=v===true?"1":String(v);if(typeof v==="string"&&v!=="")r[k]=v});
+ L.forEach(x=>{if(!x||typeof x!=="object"||Array.isArray(x)){skip++;return}let r={};Object.keys(x).forEach(k=>{if(NO.includes(k)||!KEY_RE.test(k))return;let v=x[k];if(k==="kw"){let L=(Array.isArray(v)?v:[]).filter(o=>o&&typeof o==="object"&&!Array.isArray(o)).map(o=>{let y={};KWF.forEach(f=>{let z=o[f];if(typeof z==="number")z=String(z);if(typeof z==="string"&&z.trim())y[f]=z});return y}).filter(y=>y.k);if(L.length)r.kw=L;return}if(typeof v==="number"||v===true)v=v===true?"1":String(v);if(typeof v==="string"&&v!=="")r[k]=v});
   if(!Object.keys(r).length){skip++;return}let id=ID_RE.test(str(x.id))&&!NO.includes(x.id)?String(x.id):next();
   if(Object.prototype.hasOwnProperty.call(S,id)){S[id]=Object.assign({},S[id],r);upd++}else{S[id]=r;add++}});
  if(!add&&!upd)return {ok:false,msg:"İçe aktarılacak kayıt bulunamadı."};

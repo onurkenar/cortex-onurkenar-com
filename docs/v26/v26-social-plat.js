@@ -58,7 +58,7 @@ function compose(r,p,c){let k=p.k,own=has(r,"cap_"+k),ownT=has(r,"tags_"+k),sat=
  if(k==="x"&&!own){let body=[val(r,"hook")||val(r,"title"),r.cta&&r.cta!=="—"&&!sat?"👉 "+r.cta:""].filter(Boolean).join("\n\n"),
    T=add(body,[brand,tagTxt]);if(!ownT)T=T.slice(0,2);
   let tail=(r.link&&!p.linksiz?"\n\n🔗 "+link:"")+(T.length?"\n"+T.join(" "):""),a=Array.from(body);
-  if(xlen(body+tail)>280){let lo=Math.min(20,a.length),hi=a.length;/* ikili arama: en uzun sığan önek (eskiden karakter karakter, her adımda baştan sayılıyordu) */while(lo<hi){const m=(lo+hi+1)>>1;if(xlen(a.slice(0,m).join("")+"…"+tail)>280)hi=m-1;else lo=m}a.length=lo;body=a.join("").trimEnd()+"…"}
+  if(xlen(body+tail)>280){const size=n=>xlen(a.slice(0,n).join("").trimEnd()+"…"+tail);let lo=Math.min(20,a.length),hi=a.length;/* en uzun sığan önek: ikili aramayla 320 sınırına inilir, oradan 280 e geri gelinir. Ölçülen, çıktıya giden kırpılmış metindir. Sayım her zaman artmaz (adressiz "https://" sondaki "…" ile bağlantı sayılır, tuş emojisi parçaları birleşir); 40 lık pay bunu karşılar */while(lo<hi){const m=(lo+hi+1)>>1;if(size(m)<=320)lo=m;else hi=m-1}while(lo>20&&size(lo)>280){do lo--;while(lo>20&&/\s/.test(a[lo-1]))}a.length=lo;body=a.join("").trimEnd()+"…"}
   return (body+tail).trim()}
  let body=(own?val(r,"cap_"+k):val(r,"cap")||val(r,"hook")||val(r,"title")).split("{link}").join(link),
   T=add(body,[brand,tagTxt]);
