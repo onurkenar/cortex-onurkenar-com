@@ -1,0 +1,27 @@
+/* Ürün / Hizmet Listesi kart görünümü (2026-12-30, kullanıcı isteği: "görünümü iyileştir") — docs/v26/urun_kart_ekle.py
+   Yalnız görünüm: her kalem kendi kartında; ad + kod üstte, adres + anahtar kelimeler altında, çapraz ürün ve sayfa içeriği
+   ince çizgiyle ayrılan alt bölümde. Yerleşim listenin genişliğine göre değişir (container query). */
+.field[data-field-id="oc_services"] .svcBox .svcHead{display:none}
+.field[data-field-id="oc_services"] .svcBox .svcList{display:grid;gap:14px}
+.field[data-field-id="oc_services"] .svcBox .svcL{display:block;font-weight:600}
+.field[data-field-id="oc_services"] .svcBox .svcRow{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(170px,.55fr) 36px;grid-template-areas:"nm nm sk del" "ur kw kw kw" "wr wr wr wr";gap:12px 10px;padding:16px;border:1px solid #e1e4e8;border-radius:5px;background:rgba(127,127,127,.04);transition:border-color .15s}
+.field[data-field-id="oc_services"] .svcBox .svcRow:focus-within{border-color:#1f6feb}
+.field[data-field-id="oc_services"] .svcBox .svcCN .control{font-weight:700}
+.field[data-field-id="oc_services"] .svcBox .svcDel{align-self:end;width:36px;height:36px;margin:0 0 4px;border-color:transparent;background:transparent}
+.field[data-field-id="oc_services"] .svcBox .svcDel:hover,.field[data-field-id="oc_services"] .svcBox .svcDel:focus-visible{border-color:#d93025;color:#d93025}
+/* alt bölüm: çapraz ürünler ve sayfa içeriği */
+.field[data-field-id="oc_services"] .svcBox .svcRow>.xsBox{margin:0;padding-top:12px;border-top:1px solid #e9ecef}
+.field[data-field-id="oc_services"] .svcBox .svcRow>.prIn{margin:0 0 -6px;border-top:1px solid #e9ecef}
+.field[data-field-id="oc_services"] .svcBox .prIn .prRec{border:0;background:transparent}
+.field[data-field-id="oc_services"] .svcBox .prIn .prRec>summary{padding:10px 2px 4px}
+.field[data-field-id="oc_services"] .svcBox .prIn .prBody{padding:8px 0 6px}
+@container (min-width:900px){
+.field[data-field-id="oc_services"] .svcBox .svcRow{grid-template-columns:minmax(140px,1fr) minmax(170px,.5fr) minmax(140px,1fr) minmax(180px,1.4fr) 36px;grid-template-areas:"nm sk ur kw del" "wr wr wr wr wr"}
+}
+@container (max-width:559px){
+.field[data-field-id="oc_services"] .svcBox .svcRow{grid-template-columns:minmax(0,1fr) 36px;grid-template-areas:"nm del" "sk sk" "ur ur" "kw kw" "wr wr";padding:12px}
+}
+[data-theme="dark"] .field[data-field-id="oc_services"] .svcBox .svcRow{border-color:var(--border)}
+[data-theme="dark"] .field[data-field-id="oc_services"] .svcBox .svcRow:focus-within{border-color:#8ab4f8}
+[data-theme="dark"] .field[data-field-id="oc_services"] .svcBox .svcDel:hover,[data-theme="dark"] .field[data-field-id="oc_services"] .svcBox .svcDel:focus-visible{border-color:#f28b82;color:#f28b82}
+[data-theme="dark"] .field[data-field-id="oc_services"] .svcBox .svcRow>.xsBox,[data-theme="dark"] .field[data-field-id="oc_services"] .svcBox .svcRow>.prIn{border-top-color:var(--border)}
