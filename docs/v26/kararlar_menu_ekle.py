@@ -28,7 +28,7 @@ MOVES = [  # (bölüm, görünen grup, arkasına geleceği bölüm)
     ("service_registry", "Güvenlik & Gizlilik", "privacy"),
     ("public", "İçerik & Yönetim", "cms"),
 ]
-RENAME = {"public": {"name": "Site İçerik Standartları", "en": "Public Site (Herkese Açık Site)"}}
+RENAME = {"public": {"name": "Site İçerik Standartları", "en": "Public Site"}}
 
 PAIRS = [
     # 5) Site İçerik Standartları › marka yönetimi ↔ Panel & Portal Mimarisi

@@ -672,3 +672,64 @@ function kcSumCopy(btn){let t=kcSumMd(),done=()=>{let o=btn.textContent;btn.text
 function kcSumFallback(t){let a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
 {const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);document.querySelectorAll(".kcBox").forEach(b=>{let old=b.querySelector(":scope>.kcSum"),h=kcSumHtml();if(!h){if(old)old.remove();return}
   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){if(old.contains(document.activeElement)&&document.activeElement.tagName!=="SUMMARY")return;old.replaceWith(n);return}b.appendChild(n)})}}
+/* Mailing ↔ İçerik Kategorileri bağlantısı (2026-12-30, kullanıcı isteği: "Mailing kararını içerik kategorileriyle bağla").
+   Pazarlama › Mailing › Mail Türleri (mk_mail_types, multiselect; E-posta Pazarlaması açıkken görünür) kararının altında
+   "Kategorilere göre mail türleri" tablosu (.kcMlBox, aynı çip sınıfları): satırlar kategoriler, sütunlar kararda seçili mail türleri;
+   çipte İçerik Planlama › Mail Kayıtları'nda o kategori ve türdeki mail sayısı (r.kategori + r.tur). Kayıt state.mk_cat_mail =
+   {norm(kategori adı): [tür değerleri]} (alan dışı mk_ anahtarı → Pazarlama Kararları JSON'u; ad değişince KC_MAPK ile taşınır).
+   Eşleme varsa Mail Türleri kuralına "Kategorilere göre mail türleri: Ad — Tür, Tür; …"; abonelik kategorileri seçiliyse
+   (ml_subscription › categories, E-posta Aboneliği bölümü) o kurala "Abonelik kategorileri İçerik Kategorileri'yle aynı adı taşır:
+   …" (mail türü atanan kategoriler). Kategori düzenleyicisinde .kcStat.kcMlStat, özet kartında "Mail türleri" satırı. Öneri
+   (GR_EXTRA, başlık "Mail türü"): türü atanmamış kategori, hiçbir kategoriye atanmamış tür, Mail Kayıtları'nda eşlemede olmayan
+   kategori + tür bileşimindeki mailler, "Satış mesajı yok" kategorisinde satış odaklı mail türü (ürün / hizmet tanıtımı,
+   kampanya duyurusu, yeniden pazarlama). Eşleme yoksa kural eki ve uyarı yok. */
+const KC_MLK="mk_cat_mail",KC_ML_SALE=["product","campaign","retargeting"];
+KC_MAPK.push(KC_MLK);
+function kcMlLinkOn(){let a=FI.mk_mail_types,b=FI.mk_categories;return !!(a&&b&&shown(a)&&shown(b))}
+function kcMlSel(){let v=state.mk_mail_types;if(!Array.isArray(v))return [];let O=typeof opts==="function"?opts(FI.mk_mail_types):FI.mk_mail_types.options||[];return O.filter(o=>v.includes(o.value)).map(o=>[o.value,String(o.label).replace(/\s*\(önerilen\)\s*/i,"").trim()])}
+function kcMlMap(){let m=state[KC_MLK];return m&&typeof m==="object"&&!Array.isArray(m)?m:{}}
+function kcMlOf(x){let S=kcMlSel().map(s=>s[0]),a=kcMlMap()[kcSrcKey(x)];return Array.isArray(a)?a.filter(v=>S.includes(v)):[]}
+function kcMlLab(v){let o=kcMlSel().find(s=>s[0]===v);return o?o[1]:v}
+function kcMlUsed(){return kcCats().some(x=>kcMlOf(x).length)}
+function kcMlCount(x,t){let k=kcBtKey(x),v=state.ip_mails;if(!k||!v||typeof v!=="object"||Array.isArray(v))return 0;return Object.values(v).filter(r=>r&&r.kategori===k&&r.tur===t).length}
+function kcMlText(){return kcCats().map(x=>{let a=kcMlOf(x);return a.length?kcClean(x.name)+" — "+a.map(kcMlLab).join(", "):""}).filter(Boolean).join("; ")}
+function kcMlSubOn(){let f=FI.ml_subscription,v=state.ml_subscription;return !!(f&&shown(f)&&Array.isArray(v)&&v.includes("categories"))}
+function kcMlSubNames(){return kcCats().filter(x=>kcMlOf(x).length).map(x=>kcClean(x.name))}
+function kcMlGaps(){let z={noT:[],unused:[],off:[],sale:[]};if(!kcMlLinkOn()||!kcMlUsed())return z;let C=kcCats(),S=kcMlSel(),used=new Set(C.flatMap(kcMlOf));
+ z.noT=C.filter(x=>!kcMlOf(x).length).map(x=>kcClean(x.name));z.unused=S.filter(s=>!used.has(s[0])).map(s=>s[1]);
+ C.forEach(x=>{let a=kcMlOf(x);S.forEach(([v,l])=>{let n=kcMlCount(x,v);if(n&&!a.includes(v))z.off.push(`${kcClean(x.name)} › ${l} (${n})`)});if(kcIsNoSale(x))a.filter(v=>KC_ML_SALE.includes(v)).forEach(v=>z.sale.push(`${kcClean(x.name)} › ${kcMlLab(v)}`))});return z}
+function kcMlBoxHtml(){if(!kcMlLinkOn())return "";let C=kcCats(),S=kcMlSel(),go=kcGo("mk_categories","İçerik Kategorileri’ne git →");
+ if(!C.length||!S.length)return `<div class="kcRel kcMlBox"><b>Kategorilere göre mail türleri</b> <span>${!C.length?"İçerik Kategorileri girilince her kategoride hangi mail türlerinin gönderileceğini burada seçebilirsiniz.":"Yukarıdan en az bir mail türü seçin; sonra türleri kategorilere atayın."}</span>${!C.length?go:""}</div>`;
+ let g=kcMlGaps(),warn=g.noT.length||g.unused.length||g.off.length||g.sale.length,
+  rows=C.map(x=>{let a=kcMlOf(x),k=kcSrcKey(x),kq=E(JSON.stringify(k)),nm=kcClean(x.name);
+   return `<div class="kcSrcRow" role="group" aria-label="${E(nm)} mail türleri"><span class="kcSrcName">${E(nm)}${kcCodeOf(x)?` <small>${E(kcCodeOf(x))}</small>`:""}</span><span class="kcSrcChips">`+
+    S.map(([v,l])=>{let n=kcMlCount(x,v);return `<button type="button" class="kcSrcChip${a.includes(v)?" on":""}" data-fk="${E("ml|"+k+"|"+v)}" aria-pressed="${a.includes(v)}" data-v26="view" onclick="kcMlToggle(${kq},${E(JSON.stringify(v))})">${E(l)}${n?` <small>· ${n}</small>`:""}</button>`}).join("")+
+    `</span><span class="kcSrcAct"><button type="button" class="linkBtn" data-fk="${E("ml|"+k+"|*")}" data-v26="view" onclick="kcMlAll(${kq},true)">Hepsi</button>${a.length?`<button type="button" class="linkBtn" data-fk="${E("ml|"+k+"|-")}" data-v26="view" onclick="kcMlAll(${kq},false)">Temizle</button>`:""}</span></div>`}).join("");
+ let note=!kcMlUsed()?"Her kategoride hangi mail türlerinin gönderileceğini seçin (isteğe bağlı). Çipteki sayı İçerik Planlama › Mail Kayıtları'ndaki maillerdir."
+  :[g.noT.length?`Mail türü atanmamış kategori: ${E(g.noT.join(", "))}.`:"",g.unused.length?`Hiçbir kategoriye atanmamış tür: ${E(g.unused.join(", "))}.`:"",g.off.length?`Mail Kayıtları'nda eşlemede olmayan mailler: ${E(g.off.join("; "))}.`:"",g.sale.length?`“Satış mesajı yok” kategorisinde satış odaklı mail türü: ${E(g.sale.join("; "))}.`:""].filter(Boolean).join(" ")||"Bütün kategorilere mail türü atandı.";
+ let sub=kcMlSubOn()&&kcMlUsed()?` <span class="kcMlSub">Abonelik kategorileri açık: abonelere mail türü atanan kategoriler sunulur (${E(kcMlSubNames().join(", "))}).</span>`:"";
+ return `<div class="kcRel kcMlBox${warn?" kcRel-warn":""}"><b>Kategorilere göre mail türleri</b> <span>${note}</span>${sub}${go}<div class="kcSrcList">${rows}</div></div>`}
+function kcMlStatHtml(){if(!kcMlLinkOn()||!kcCats().length)return "";let S=kcMlSel();if(!S.length&&!kcMlUsed())return "";let C=kcCats(),n=C.filter(x=>kcMlOf(x).length).length,g=kcMlGaps(),go=kcGo("mk_mail_types","Mail Türleri kararına git →");
+ let m=!S.length?"Mail Türleri kararında tür seçilmedi.":!kcMlUsed()?`${S.length} mail türü seçili; kategorilere henüz atanmadı (isteğe bağlı).`:`mail türü atanan kategori: ${n} / ${C.length}.`+(g.noT.length?` Türü olmayan: ${E(g.noT.join(", "))}.`:"");
+ let w=g.noT.length||g.unused.length||g.off.length||g.sale.length;return `<div class="kcStat kcMlStat kcStat-${kcMlUsed()&&w?"warn":kcMlUsed()?"ok":"none"}" aria-live="polite"><span>Mailing: ${m}</span>${go}</div>`}
+function kcMlWrite(k,a){let ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null;let m=Object.assign({},kcMlMap());if(a.length)m[k]=a;else delete m[k];if(Object.keys(m).length)state[KC_MLK]=m;else delete state[KC_MLK];save();renderRules();renderProgress();kcSync();
+ try{if(!fk)return;let L=[...document.querySelectorAll(".kcMlBox [data-fk]")],t=L.find(x=>x.dataset.fk===fk)||L.find(x=>x.dataset.fk.startsWith(fk.split("|").slice(0,2).join("|")+"|"));if(t)t.focus()}catch(e){}}
+function kcMlToggle(k,v){if(!requireProject())return;let a=(kcMlMap()[k]||[]).slice(),i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);let S=kcMlSel().map(s=>s[0]);kcMlWrite(k,S.filter(x=>a.includes(x)).concat(a.filter(x=>!S.includes(x))))}
+function kcMlAll(k,on){if(!requireProject())return;let S=kcMlSel().map(s=>s[0]),keep=(kcMlMap()[k]||[]).filter(x=>!S.includes(x));kcMlWrite(k,on?S.concat(keep):keep)}
+{const _kd=kcDeco;kcDeco=function(root){_kd.apply(this,arguments);
+  (root||document).querySelectorAll('.field[data-field-id="mk_mail_types"]').forEach(el=>{let old=el.querySelector(".kcMlBox"),h=kcMlBoxHtml();if(!h){if(old)old.remove();return}
+   let w=document.createElement("div");w.innerHTML=h;let n=w.firstElementChild;if(old){old.replaceWith(n);return}let o=el.querySelector(".options");if(o&&o.parentNode)o.parentNode.insertBefore(n,o.nextSibling);else el.appendChild(n)});
+  document.querySelectorAll(".kcBox").forEach(b=>{b.querySelectorAll(":scope>.kcMlStat").forEach(x=>x.remove());let h=kcMlStatHtml();if(!h)return;let w=document.createElement("div");w.innerHTML=h;
+   let s=[...b.querySelectorAll(":scope>.kcStat:not(.kcOrStat)")].pop();b.insertBefore(w.firstElementChild,s?s.nextSibling:b.firstChild)})};
+ const _ks=kcSync;kcSync=function(){_ks.apply(this,arguments);try{["mk_mail_types","ml_subscription"].forEach(id=>{let f=FI[id];if(f&&document.querySelector('.field[data-field-id="'+id+'"] .rule'))kcRule(f)})}catch(e){}};
+ const _rfd=refreshField;refreshField=function(id){let r=_rfd.apply(this,arguments);try{if(id==="mk_mail_types"||id==="ml_subscription")kcDeco(document)}catch(e){}return r};
+ const _sv=setv;setv=function(id){let r=_sv.apply(this,arguments);if(id==="mk_mail_types"||id==="ml_subscription"||id==="mk_mail_on")kcSync();return r};
+ const _rb=ruleBase;ruleBase=function(f){let r=_rb.apply(this,arguments);if(!f||!r||!kcMlLinkOn())return r;
+  if(f.id==="mk_mail_types"){let t=kcMlText();if(t)r+=" Kategorilere göre mail türleri: "+t+"."}
+  else if(f.id==="ml_subscription"&&kcMlSubOn()){let L=kcMlSubNames();if(L.length)r+=" Abonelik kategorileri İçerik Kategorileri'yle aynı adı taşır: "+L.join(", ")+"."}return r};
+ const _sd=kcSumDims;kcSumDims=function(){let L=_sd.apply(this,arguments);if(kcMlLinkOn()){let i=L.findIndex(d=>d.fid==="mk_platforms");L.splice(i<0?L.length:i+1,0,{lab:"Mail türleri",fid:"mk_mail_types",val:x=>kcMlOf(x).map(kcMlLab).join(", ")})}return L}}
+(window.GR_EXTRA=window.GR_EXTRA||[]).push(()=>{let g=kcMlGaps(),t="Mail türü",m=[g.noT.length?`Kategorilere göre mail türleri eşlemesinde türü atanmamış kategori var: ${g.noT.join(", ")}.`:"",
+  g.unused.length?`Mail Türleri'nde seçili ama hiçbir kategoriye atanmamış tür var: ${g.unused.join(", ")}.`:"",
+  g.off.length?`Mail Kayıtları'nda eşlemede olmayan kategori ve tür bileşiminde mailler var: ${g.off.join("; ")}.`:"",
+  g.sale.length?`“Satış mesajı yok” türündeki kategoriye satış odaklı mail türü atanmış: ${g.sale.join("; ")}.`:""].filter(Boolean).join(" ");
+ return m?[{id:"mk_mail_types",flag:"mk_categories",k:"Öneri",t,m},{id:"mk_categories",flag:"mk_mail_types",k:"Öneri",t,m}]:[]});
