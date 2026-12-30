@@ -24,7 +24,37 @@ const lines=s=>String(s||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 const words=s=>String(s||"").trim().split(/\s+/).filter(Boolean).length;
 const DRE=/^\d{4}-\d{2}-\d{2}$/,TRE=/^([01]\d|2[0-3]):[0-5]\d$/;
 function store(){let v=state[FID];return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
-function filled(r){return !!r&&Object.values(r).some(v=>String(v||"").trim()!=="")}
+function filled(r){return !!r&&Object.entries(r).some(([k,v])=>k==="kw"?kwOf(r).some(x=>x&&String(x.k||"").trim()):String(v||"").trim()!=="")}
+/* Anahtar kelime tablosu (2026-12-31, kullanıcı isteği: "hizmet sayfalarındaki gibi anahtar kelime ekleyebilmeliyim"): ürün kayıtlarının
+   tablosuyla aynı hücreler ve pr* sınıfları; değer r.kw = [{k, tur, niyet, oncelik, durum, hacim, zorluk, cpc, guven}]. Eski "yardimci"
+   metni bir kez “Yardımcı” satırlarına taşınır; yardimci artık tablodaki Yardımcı satırlarından türer. Kaynak: docs/v26/blog_kelime_ekle.py */
+const KW={tur:["Odak","Yardımcı","Uzun kuyruk","Marka","Etiket","Negatif"],niyet:["Bilgi","Ticari","İşlem","Marka"],oncelik:["P1","P2","P3"],durum:["Hedefleniyor","Planlı","Önerilen","Bırakıldı"],guven:["Kesin","Olası","Tahmin"]};
+const KWL={k:"Kelime",tur:"Tür",niyet:"Niyet",oncelik:"Öncelik",durum:"Durum",hacim:"Hacim",zorluk:"KD",cpc:"TBM",guven:"Güven"},KWF=Object.keys(KWL);
+function kwOf(r){return Array.isArray(r&&r.kw)?r.kw:[]}
+function kwSync(r){if(!r||!Array.isArray(r.kw))return;let y=r.kw.filter(x=>x&&x.tur==="Yardımcı"&&x.durum!=="Bırakıldı"&&String(x.k||"").trim()).map(x=>String(x.k).trim());if(y.length)r.yardimci=y.join("\n");else delete r.yardimci;if(!r.kw.length)delete r.kw}
+function kwMig(r){if(!r||!String(r.yardimci||"").trim())return false;let L=kwOf(r).slice(),have=new Set(L.map(x=>norm(String(x&&x.k||"").trim()))),ch=false;
+ String(r.yardimci).split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(k=>{let n=norm(k);if(!have.has(n)){have.add(n);L.push({k,tur:"Yardımcı"});ch=true}});if(ch)r.kw=L;return ch}
+function kwMigAll(){let S=store(),ch=0;Object.values(S).forEach(r=>{if(!r||typeof r!=="object")return;let a=r.yardimci,m=kwMig(r);kwSync(r);if(m||r.yardimci!==a)ch++});
+ if(ch){state[FID]=S;if(typeof projectReady!=="function"||projectReady())try{save()}catch(e){console.error("Blog anahtar kelimeleri taşınamadı",e)}}}
+function kwIn(L){let o=[],have=new Set();(Array.isArray(L)?L:[]).forEach(x=>{if(typeof x==="string")x={k:x};if(!x||typeof x!=="object")return;let k=String(x.k||x.kelime||"").trim(),n=norm(k);if(!k||have.has(n))return;have.add(n);
+ let y={k};["tur","niyet","oncelik","durum","guven"].forEach(f=>{let v=norm(String(x[f]||"").trim()),m=v&&KW[f].find(z=>norm(z)===v);if(m)y[f]=m});["hacim","zorluk","cpc"].forEach(f=>{if(x[f]!=null&&String(x[f]).trim())y[f]=String(x[f]).trim()});o.push(y)});return o}
+function kwOut(r){return kwOf(r).filter(x=>x&&String(x.k||"").trim()).map(x=>{let y={k:String(x.k).trim()};["tur","niyet","oncelik","durum","guven"].forEach(z=>{if(x[z])y[z]=x[z]});
+ ["hacim","zorluk","cpc"].forEach(z=>{let v=String(x[z]||"").replace(/\./g,"").replace(",",".").trim();if(v&&Number.isFinite(+v))y[z]=+v});return y})}
+function kwTable(id,r){let L=kwOf(r),a=`data-r='${E(JSON.stringify(id))}'`,c=(f,h)=>`<label class="prKwC"><span class="prKwL" aria-hidden="true">${KWL[f]}</span>${h}</label>`,
+ s=(n,f,v)=>c(f,`<select class="control" data-native data-bkw="${n}" data-f="${f}" ${a} aria-label="Kelime ${n+1}: ${KWL[f]}"><option value="">—</option>${KW[f].map(x=>`<option${x===v?" selected":""}>${E(x)}</option>`).join("")}</select>`),
+ t=(n,f,v,ph)=>c(f,`<input class="control" type="text" data-bkw="${n}" data-f="${f}" ${a} value="${E(v||"")}" placeholder="${E(ph)}" aria-label="Kelime ${n+1}: ${KWL[f]}" autocomplete="off">`);
+ return `${L.length?"":`<p class="prHint">Henüz kelime yok. Her kelimeyi “+ Kelime ekle” ile ayrı satıra girin ya da aşağıdaki “Toplu ekle” kutusuna yapıştırın.</p>`}<div class="prKw" role="table" aria-label="Anahtar kelimeler"><div class="prKwH" role="row">${KWF.map(f=>`<span>${KWL[f]}</span>`).join("")}<span></span></div>${L.map((x,n)=>`<div class="prKwR" role="row">${t(n,"k",x.k,"Kelime")}${s(n,"tur",x.tur)}${s(n,"niyet",x.niyet)}${s(n,"oncelik",x.oncelik)}${s(n,"durum",x.durum)}${t(n,"hacim",x.hacim,"—")}${t(n,"zorluk",x.zorluk,"0–100")}${t(n,"cpc",x.cpc,"—")}${s(n,"guven",x.guven)}<button type="button" class="prDel" data-bkwdel="${n}" ${a} aria-label="Kelime ${n+1} satırını sil" title="Sil">×</button></div>`).join("")}</div>`+
+ `<button type="button" class="prAdd" data-bkwadd ${a}>+ Kelime ekle</button><details class="prKwBulk"><summary>Toplu ekle (her satıra bir kelime)</summary><textarea class="control" rows="4" data-bkwbulk aria-label="Toplu kelime ekle: her satıra bir kelime" placeholder="ana konu nedir&#10;ana konu nasıl yapılır"></textarea><button type="button" class="prAdd" data-bkwbulkadd ${a}>Satır olarak ekle</button><p class="prHint">Her satır “Yardımcı” türünde ayrı bir kelime satırı olur; tabloda zaten olan kelime yeniden eklenmez. Tür, niyet ve diğer hücreleri sonra tabloda seçin.</p></details><p class="prHint">Hacim, KD ve TBM yalnız araçtan (Anahtar Kelime Planlayıcı, Semrush, Ahrefs) alınır; tahmin yazılmaz, kaynağı Güven sütununda belirtilir.</p>`}
+function kwEdit(id,fn){let S=store(),r=S[id]=S[id]||{},snap=JSON.stringify(r);fn(r);kwSync(r);state[FID]=S;
+ if(!commit(id)){let o=store();o[id]=JSON.parse(snap);state[FID]=o;commit(null);refreshField(FID);console.error("Blog anahtar kelimesi saklanamadı: tarayıcı deposu dolu")}}
+document.addEventListener("input",e=>{let t=e.target;if(!t.closest||!t.closest(".blBox")||t.dataset.bkw===undefined)return;if(!requireProject()){refreshField(FID);return}
+ let id=JSON.parse(t.dataset.r),n=+t.dataset.bkw,f=t.dataset.f;if(!KWF.includes(f))return;kwEdit(id,r=>{let L=r.kw=kwOf(r);L[n]=L[n]||{};if(String(t.value).trim()==="")delete L[n][f];else L[n][f]=t.value})},true);
+document.addEventListener("change",e=>{let t=e.target;if(t.matches&&t.matches(".blBox select[data-bkw]"))t.dispatchEvent(new Event("input",{bubbles:true}))},true);
+document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest(".blBox button");if(!b||!(b.hasAttribute("data-bkwadd")||b.hasAttribute("data-bkwbulkadd")||b.dataset.bkwdel!==undefined))return;if(!requireProject())return;let id=JSON.parse(b.dataset.r);
+ if(b.hasAttribute("data-bkwadd")){kwEdit(id,r=>{r.kw=kwOf(r).concat([{}])});OPEN.add(id);refreshField(FID);let rr=document.querySelectorAll(`.prRec[data-bid="${CSS.escape(id)}"] .prKwR`);if(rr.length)rr[rr.length-1].querySelector("input").focus()}
+ else if(b.hasAttribute("data-bkwbulkadd")){let ta=b.parentElement.querySelector("textarea[data-bkwbulk]"),add=String(ta&&ta.value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!add.length){if(ta)ta.focus();return}
+  kwEdit(id,r=>{let L=r.kw=kwOf(r),have=new Set(L.map(x=>norm(String(x&&x.k||"").trim())));add.forEach(w=>{let n=norm(w);if(!have.has(n)){have.add(n);L.push({k:w,tur:"Yardımcı"})}})});OPEN.add(id);refreshField(FID)}
+ else{kwEdit(id,r=>{kwOf(r).splice(+b.dataset.bkwdel,1)});OPEN.add(id);refreshField(FID)}},true);
 /* ölçüler — Pazarlama › Meta Alan ve Başlık Ölçüleri */
 const LIM={template:{baslik:{c:[35,65]},slug:{c:[20,60],w:[2,6]},metaTitle:{c:[45,60]},metaDesc:{c:[140,160]},ozet:{w:[40,70],c:[250,450]},cta:{w:[3,6],c:[15,35]},anahtar:{w:[2,5]}},
  chars:{baslik:{max:64},slug:{max:75},metaTitle:{c:[35,60]},metaDesc:{c:[120,160]},ozet:{w:[40,60]},cta:{w:[3,6],c:[15,35]},anahtar:{w:[1,3]}},
@@ -85,10 +115,11 @@ function dateWarn(r){let w=[],P=period();if(r.tarih&&!DRE.test(r.tarih))w.push("
 function form(id,r){let L=lim(),g=p=>r[p]||"",h=hunis(),T=types(),Pr=prods(),Dy=days(),secs=[];
  secs.push(["Plan",`<div class="blGrid">${inp(id,"tarih","Yayın tarihi","text",TRD.fmt(g("tarih")),null,"GG.AA.YYYY")}${inp(id,"saat","Saat","text",g("saat"),null,"SS:DD")}</div><small class="prMeter bad blDW" aria-live="polite">${E(dateWarn(r).join(" "))}</small>`+
   `<div class="blGrid">${sel(id,"kategori","Kategori",cats(),g("kategori"))}${h?sel(id,"huni","Huni",h,g("huni")):""}</div>`+
-  inp(id,"grup","Başlık grubu (aynı konunun yazıları)","text",g("grup"),null,"Örn. Süreç Otomasyonu")+inp(id,"baslik","Başlık","text",g("baslik"),L.baslik)+inp(id,"anahtar","Odak anahtar kelime","text",g("anahtar"),L.anahtar)+
+  inp(id,"grup","Başlık grubu (aynı konunun yazıları)","text",g("grup"),null,"Örn. Süreç Otomasyonu")+inp(id,"baslik","Başlık","text",g("baslik"),L.baslik)+
   inp(id,"h2","H2 planı (her satıra bir ara başlık; son madde SSS + CTA)","lines",g("h2"))+
   inp(id,"kitle","Hedef kitle","text",g("kitle"),null,genKitle()||"Bu yazının okuru")+genHint("mk_audience",genKitle())+
   inp(id,"ton","Ton","text",g("ton"),null,genTon()||"Örn. sade ve öğretici")+genHint("brand_tone",genTon())+inp(id,"link","Hedef sayfa (CTA'nın gideceği adres)","text",g("link"),null,"/iletisim")]);
+ secs.push(["Anahtar kelimeler",inp(id,"anahtar","Odak anahtar kelime","text",g("anahtar"),L.anahtar)+kwTable(id,r)]);
  secs.push(["SEO alanları",inp(id,"slug","Adres (slug)","text",g("slug"),L.slug,"kucuk-harf-tireli")+inp(id,"yayinAdres","Yayındaki adres (yazı yayımlanınca tam URL)","text",g("yayinAdres"),null,"https://ornek.com/blog/yazi-adi")+wn("yayinAdres",r)+inp(id,"metaTitle","Meta title","text",g("metaTitle"),L.metaTitle)+inp(id,"metaDesc","Meta description","area",g("metaDesc"),L.metaDesc)+inp(id,"ozet","Sayfa özeti","area",g("ozet"),L.ozet)+inp(id,"cta","CTA önerisi","text",g("cta"),L.cta)]);
  secs.push(["İçerik",inp(id,"html","İçerik (HTML)","html",g("html"),null,"<h2>Ara başlık</h2>\n<p>Paragraf…</p>")+wn("html",r)+
   inp(id,"toc","İçindekiler (her satıra bir başlık)","lines",g("toc"))+`<div class="blAct"><button type="button" class="prAdd" data-toc ${q(id)}>H2 planından oluştur</button><small class="prHint blTocMsg" aria-live="polite"></small></div>`]);
@@ -96,13 +127,13 @@ function form(id,r){let L=lim(),g=p=>r[p]||"",h=hunis(),T=types(),Pr=prods(),Dy=
   inp(id,"gorselDosya","Dosya adı","text",g("gorselDosya"),null,"ornek-gorsel.webp")+wn("gorselDosya",r)+inp(id,"gorselAlt","Alternatif metin","text",g("gorselAlt"),null,"Görselde ne olduğunu anlatan kısa cümle")+
   inp(id,"gorselBaslik","Görsel başlığı (title)","text",g("gorselBaslik"))+inp(id,"gorselAltyazi","Görsel altyazısı","text",g("gorselAltyazi"))+inp(id,"gorselAciklama","Açıklama metni","area",g("gorselAciklama"))+wn("gorselEksik",r)]);
  let ex=(T.length?sel(id,"tur","Yazı türü",T,g("tur")):"")+(Pr.length?sel(id,"urun","İlgili ürün / hizmet",Pr,g("urun"),"İlişki yok"):"")+(Dy.length?sel(id,"ozelGun","Özel gün",Dy,g("ozelGun"),"Bağlı değil"):"")+
-  inp(id,"yardimci","Yardımcı anahtar kelimeler (her satıra bir kelime)","lines",g("yardimci"))+inp(id,"etiketler","Etiketler (her satıra bir etiket)","lines",g("etiketler"))+
+  inp(id,"etiketler","Etiketler (her satıra bir etiket)","lines",g("etiketler"))+
   (sv("mk_lead_magnet")===true?`<label class="blChk"><input type="checkbox" data-b="dl" ${q(id)}${g("dl")?" checked":""}> 📥 İndirilebilir içerik (e-posta karşılığı)</label>`:"");
  if(window.BR)secs.push(...BR.section("blog",id,r));secs.push(["Bağlantılar ve etiketler",ex]);
  return secs.map(([t,x])=>`<fieldset class="prSec"><legend>${E(t)}</legend>${x}</fieldset>`).join("")+`<div class="blAct">${typeof window.spDerive==="function"&&["hub","mixed"].includes(sv("mk_derive"))?`<button type="button" class="prAdd" data-derive ${q(id)}>Paylaşım taslakları oluştur</button><small class="prHint blDerMsg" aria-live="polite"></small>`:""}${typeof window.mlDerive==="function"&&sv("mk_mail_on")===true?`<button type="button" class="prAdd" data-mlderive ${q(id)}>Mailing taslakları oluştur</button><small class="prHint blMlMsg" aria-live="polite"></small>`:""}<button type="button" class="prAdd blDelRec" data-del ${q(id)}>Yazıyı sil</button></div>`}
 function sorted(){let S=store();return Object.keys(S).sort((a,b)=>{let x=(S[a].tarih||"9999")+(S[a].saat||""),y=(S[b].tarih||"9999")+(S[b].saat||"");return x<y?-1:x>y?1:a<b?-1:1})}
 function fillPct(r){let P=["tarih","kategori","baslik","anahtar","h2","slug","metaTitle","metaDesc","ozet","cta"];if(hunis())P.push("huni");return Math.round(P.filter(p=>String(r[p]||"").trim()).length/P.length*100)}
-function box(f){let S=store(),ids=sorted(),pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase(),hl=Object.fromEntries((hunis()||[]).map(x=>[x[0],x[0]]));
+function box(f){kwMigAll();let S=store(),ids=sorted(),pre=String(mkT("mk_prefix")||"ÖNEK").toUpperCase(),hl=Object.fromEntries((hunis()||[]).map(x=>[x[0],x[0]]));
  let rows=ids.map((id,n)=>{let r=S[id],pc=fillPct(r);return `<details class="prRec" data-bid="${E(id)}"${OPEN.has(id)?" open":""}><summary><span class="prPath">${E(pre)}-BLG-${String(n+1).padStart(3,"0")}</span><span class="prPath">${E(TRD.fmt(r.tarih)||"tarih yok")}${r.saat?" "+E(r.saat):""}</span>${r.huni&&hl[r.huni]?`<span class="prChip">${E(r.huni)}</span>`:""}<span class="prName">${E(r.baslik||"Başlıksız yazı")}</span><span class="prPct${pc===100?" ok":""}" title="Plan ve SEO alanlarının doluluğu">%${pc}</span></summary><div class="prBody">${OPEN.has(id)?form(id,r):""}</div></details>`}).join("");
  let imp=IMP?`<div class="blImp"><label class="prF"><span>Claude'un ürettiği blog planını yapıştırın (JSON dizi ya da {"bloglar": […]})</span><textarea class="control" rows="8" id="blImpTx" aria-label="İçe aktarılacak JSON"></textarea></label><div class="blAct"><button type="button" class="btn dark" data-impgo>İçe aktar</button><button type="button" class="btn" data-impcopy>Claude için talimatı kopyala</button><button type="button" class="btn" data-impx>Vazgeç</button></div><p class="prHint" id="blImpMsg" aria-live="polite"></p></div>`:"";
  return `<div class="field" data-field-id="${FID}"><h2>${E(f.label)}</h2><div class="explain">${E(f.explanation)}</div><div class="prBox blBox"><div class="prHead"><p><b>${ids.length}</b> yazı · seri numaraları tarih sırasından üretilir (önek Plan & Dönem'den).</p><div class="blAct"><button type="button" class="prAdd" data-add>+ Yazı ekle</button><button type="button" class="prAdd" data-imp>İçe aktar (JSON)</button></div></div>${imp}${ids.length?`<div class="prList">${rows}</div>`:`<p class="prEmpty">Henüz yazı yok. “+ Yazı ekle” ile tek tek ekleyin ya da Claude'un ürettiği planı içe aktarın.</p>`}</div>${rule(f)?`<div class="rule"><b>BU SEÇİMDEN OLUŞAN KURAL</b>${E(rule(f))}</div>`:""}</div>`}
@@ -132,12 +163,13 @@ function imp(txt){let d;try{d=JSON.parse(txt)}catch(e){return "JSON okunamadı: 
  L.forEach(x=>{if(!x||typeof x!=="object"){skip++;return}let id=String(x.id||"").trim();if(!/^[A-Za-z0-9_-]{1,40}$/.test(id))id="";
   if(!(x.baslik||x.title)&&!(id&&S[id])){skip++;return}
   let r={};AL.forEach(k=>{if(x[k]!=null&&String(x[k]).trim())r[k]=String(x[k]).trim()});if(!r.baslik&&x.title)r.baslik=String(x.title);
-  ["h2","yardimci","etiketler","toc"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});
+  ["h2","yardimci","etiketler","toc"].forEach(k=>{if(Array.isArray(x[k]))r[k]=x[k].map(String).join("\n");else if(x[k])r[k]=String(x[k])});if(Array.isArray(x.kelimeler)){let K=kwIn(x.kelimeler);if(K.length)r.kw=K}
   let H=[x.html,x.govdeHtml].find(v=>typeof v==="string"&&v.trim());if(H)r.html=H;
   if(x.gorsel&&typeof x.gorsel==="object")IMG_KEY.forEach(([a,k])=>{let v=x.gorsel[a];if(!r[k]&&typeof v==="string"&&v.trim())r[k]=v.trim()});
   if(!r.tur&&x.alanlar&&x.alanlar.tip)r.tur=String(x.alanlar.tip);if(r.tur){let t=types().find(([v,l])=>v===r.tur||norm(l)===norm(r.tur));if(t)r.tur=t[0];else delete r.tur}
   if(x.urun){let k=pm[x.urun]||(window.SKU?window.SKU.ref(x.urun):x.urun);if(prods().some(p=>p[0]===k))r.urun=k}if(x.dl===true||x.dl==="1")r.dl="1";if(window.BR)BR.imp("blog",x,r);
   if(r.tarih&&!DRE.test(r.tarih)){skip++;return}if(id&&S[id]){Object.assign(S[id],r);upd++}else{let n=id&&!S[id]?id:nextId();S[n]=r;state[FID]=S;add++}});
+ Object.values(S).forEach(r=>{if(r&&typeof r==="object"){kwMig(r);kwSync(r)}});
  if(!commit(null)){let o=JSON.parse(snap);if(o)state[FID]=o;else delete state[FID];commit(null);return FULL+"hiçbir kayıt içe aktarılmadı. Planı parçalara bölün ya da HTML içeriklerini çıkarın."}
  refreshField(FID);return `${add} yazı eklendi, ${upd} yazı güncellendi${skip?`, ${skip} kayıt atlandı (başlık ya da geçerli tarih yok)`:""}.`}
 function impPrompt(){let c=cats().map(x=>x[0]+" ("+x[1]+")").join(", "),h=(hunis()||[]).map(x=>x[1]).join(", "),t=types().map(x=>x[0]+" ("+x[1]+")").join(", "),p=typeof window.prIdMap==="function"?Object.entries(window.prIdMap()).map(([k,v])=>v+" ("+((window.prItems().find(i=>i.k===k)||{}).ad||k)+")").join(", "):"",P=period(),L=lim();
@@ -148,7 +180,7 @@ function impPrompt(){let c=cats().map(x=>x[0]+" ("+x[1]+")").join(", "),h=(hunis
 ${h?`- huni: F, D ya da K${h.includes("S —")?" ya da S":""} (${h}); aynı başlık grubunun yazıları F → D → K sırasıyla yayımlanır\n`:""}- grup: başlık grubu (aynı konunun yazıları için ortak ad)
 - baslik (${L.baslik.c?L.baslik.c.join("–")+" karakter":"en çok "+L.baslik.max+" karakter"}), anahtar (odak anahtar kelime), h2 (ara başlık dizisi; son madde "Sık Sorulan Sorular + CTA"), link (CTA'nın gideceği sayfa)
 - slug (küçük harf, tireli, Türkçe karaktersiz), metaTitle, metaDesc, ozet, cta (3–6 kelime, fiille biter)
-${t?`- tur: ${t}\n`:""}${p?`- urun: ilgili ürün / hizmet kimliği: ${p}\n`:""}- yardimci (dizi), etiketler (dizi)${sv("mk_lead_magnet")===true?", dl (indirilebilir içerikse true)":""}
+${t?`- tur: ${t}\n`:""}${p?`- urun: ilgili ürün / hizmet kimliği: ${p}\n`:""}- yardimci (dizi), kelimeler (isteğe bağlı dizi: {k, tur, niyet, oncelik, durum}; tur: Odak / Yardımcı / Uzun kuyruk / Marka / Etiket / Negatif; hacim, zorluk ve cpc yazma — yalnız araçtan girilir), etiketler (dizi)${sv("mk_lead_magnet")===true?", dl (indirilebilir içerikse true)":""}
 - kitle, ton: yalnız yazı genel hedef kitle ve ses tonundan ayrılıyorsa${genKitle()?` (genel kitle: ${genKitle()})`:""}${genTon()?` (genel ton: ${genTon()})`:""}
 - toc (içindekiler dizisi), gorselDosya (küçük harf, tireli, uzantılı), gorselAlt (125 karakterin altında), gorselBaslik, gorselAltyazi, gorselAciklama${window.BR?BR.promptLines("blog"):""}
 - yayinAdres ve gorselUrl alanlarını yazma (gerçek adres bilinmeden uydurulmaz)
@@ -181,7 +213,7 @@ window.REC[FID]={isset:()=>Object.keys(store()).some(k=>filled(store()[k])),rule
 function exportList(B){let S=store(),pm=typeof window.prIdMap==="function"?window.prIdMap():{},K=Object.keys(B.kategoriler||{}),og=B.ozelGunler?new Set((B.ozelGunler.liste||[]).map(x=>x.id)):null,usedS=false;
  let L=sorted().map(id=>{let r=S[id],o={id};["tarih","saat"].forEach(k=>{if(r[k])o[k]=r[k]});if(r.kategori&&K.includes(r.kategori))o.kategori=r.kategori;if(r.grup)o.grup=r.grup;
   if(r.huni&&hunis()){o.huni=r.huni;if(r.huni==="S")usedS=true}if(r.dl)o.dl=true;["baslik","slug","anahtar","metaTitle","metaDesc","ozet","cta","link"].forEach(k=>{if(r[k])o[k]=r[k]});
-  ["yardimci","etiketler","h2"].forEach(k=>{if(r[k])o[k]=lines(r[k])});if(r.tur){let t=types().find(x=>x[0]===r.tur);if(t)o.alanlar={tip:t[1]}}
+  ["yardimci","etiketler","h2"].forEach(k=>{if(r[k])o[k]=lines(r[k])});{let kw=kwOut(r);if(kw.length)o.kelimeler=kw}if(r.tur){let t=types().find(x=>x[0]===r.tur);if(t)o.alanlar={tip:t[1]}}
   if(r.kitle)o.kitle=r.kitle;let G={};IMG_KEY.forEach(([a,k])=>{if(r[k])G[a]=r[k]});if(Object.keys(G).length)o.gorsel=G;
   if(r.urun&&B.urunler&&pm[r.urun])o.urun=pm[r.urun];if(r.ozelGun&&og&&og.has(r.ozelGun))o.ozelGun=r.ozelGun;if(window.BR)BR.mark(o,id);return o});
  if(usedS)B.huni=Object.assign({},B.huni,{S:"Sadakat"});return L}
