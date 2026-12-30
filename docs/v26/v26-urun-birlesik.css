@@ -1,0 +1,16 @@
+/* Ürün / hizmet listesi + kayıt formları tek ekranda (2026-12-30) — docs/v26/urun_birlesik_ekle.py */
+.field[data-field-id="oc_services"] .svcRow>.prIn{grid-column:1/-1;grid-area:auto/1/auto/-1;min-width:0;max-width:none;margin:2px 0 6px;container-type:inline-size}
+.prIn .prRec>summary{padding:8px 12px}
+.prIn .prName{font-size:13.5px;font-weight:700}
+.prIn .prKod{display:none}
+.prOff{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.prMore{display:grid;gap:12px;margin-top:14px;max-width:1200px;min-width:0}
+body.singleField .prMore{grid-column:1/-1}
+.prExtra{border:1px solid #e1e4e8;border-radius:12px}
+.prExtra>summary{padding:12px 14px;cursor:pointer;font-weight:700;font-size:14px}
+.prExtra>.field{margin:0;padding:0 14px 14px;border:0;box-shadow:none;background:transparent}
+.prExtra>.field>h2{font-size:16px}
+[data-theme="dark"] .prExtra{border-color:var(--border)}
+/* ayrı menü satırı yok; numara ve sayım için DOM'da durur, menü aramasında görünür */
+#sideNav:not(.searching) .menuSection[data-section="ip_products"]{display:none}
+.prExtra>.field>h2>.navNum{display:none}
