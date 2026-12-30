@@ -6336,6 +6336,25 @@ html.cvFull .cvC .cvTi{white-space:normal;overflow-wrap:anywhere}
 .field[data-field-id="oc_services"] .svcRow{grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"nm del" "sk del" "ur del" "kw kw" "wr wr"}
 }
 </style>
+<style id="v26-mobil-serit">
+/* Dar ekranda üst şerit (2026-12-30): "⋯" ve "Dışa Aktar" sağda sabit; sayaçlar arada yatay kayar, kaydırılabildiği
+   kenar solması ve ‹ › işaretiyle belli olur. Yalnız ≤ 900 px. Kaynak: docs/v26/v26-mobil-serit.css */
+@media (max-width:900px){
+  header .actions{--mtBg:#fff}
+  [data-theme="dark"] header .actions{--mtBg:var(--bg,#0e1013)}
+  /* "Çelişkiler" yazısı diğer rozetler gibi gizli; erişilebilir ad düğmede kalır */
+  header .grCfBtn{position:relative}
+  header .grCfBtn .grCfTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header .actions>#moreBtn{position:sticky;right:calc(var(--mtC,75px) + var(--mtG,5px));z-index:2}
+  header .actions>#copyMaster{position:sticky;right:0;z-index:2}
+  /* iki sabit düğmenin arasındaki boşluk ⋯ düğmesine aittir: altındaki sayaca dokunulmaz */
+  header .actions.mtTas>#moreBtn::after{content:"";position:absolute;left:100%;top:-1px;bottom:-1px;width:calc(var(--mtG,5px) + 1px)}
+  /* sabit düğmelerin arkasındaki zemin; yer kaplamaz (eksi boşluk kendi genişliğini geri alır) */
+  header .actions.mtTas::after{content:"";position:sticky;right:0;z-index:1;align-self:stretch;box-sizing:border-box;flex:0 0 calc(var(--mtP,120px) + 24px);margin-left:calc(-1 * (var(--mtP,120px) + 24px + var(--mtG,5px)));padding-left:12px;display:flex;align-items:center;pointer-events:none;font-size:22px;font-weight:700;line-height:1;color:var(--text,#1c2024);background:linear-gradient(90deg,transparent 24px,var(--mtBg) 24px)}
+  header .actions.mtTas.mtSag::after{content:"›";background:linear-gradient(90deg,transparent 0,var(--mtBg) 13px)}
+  header .actions.mtTas.mtSol::before{content:"‹";position:sticky;left:0;z-index:1;align-self:stretch;box-sizing:border-box;flex:0 0 24px;margin-right:calc(-1 * (24px + var(--mtG,5px)));padding-left:1px;display:flex;align-items:center;pointer-events:none;font-size:22px;font-weight:700;line-height:1;color:var(--text,#1c2024);background:linear-gradient(90deg,var(--mtBg) 11px,transparent)}
+}
+</style>
 <style id="v26-mobile">
 /* V26 mobil kullanım (2026-11-12, kullanıcı isteği: "mobil cihazlarda kullanımı iyileştir").
    Yalnız ≤ 900 px ve dokunmatik ekran; masaüstü görünümü değişmez. */
@@ -19235,6 +19254,31 @@ const safe=()=>{try{tag()}catch(e){console.error("Persona kimlikleri",e)}};
 if(typeof mkIssues==="function"){const _mi=mkIssues;mkIssues=function(){let L=_mi.apply(this,arguments),f=FI[FID];if(f&&shown(f)){let S=prods(),B=items().map(x=>{let g=pick(S[x.k]).gone;return g.length?`${x.ad} (${g.map(y=>y.ad).join(", ")})`:""}).filter(Boolean);
   if(B.length)L.push(`Ürün / hizmet kaydında artık bulunamayan persona seçimi var: ${E(B.join("; "))} — <button type="button" class="linkBtn" onclick="goToField('ip_products','ip_products')">Ürün ve Hizmet Kayıtları</button>.`)}return L}}
 window.PKT={html,merge,live,sentence};
+})();
+</script>
+<script id="v26-mobil-serit">
+/* V26 dar ekranda üst şerit (2026-12-30): sayaç satırının taşma / kaydırma durumunu sınıfla bildirir (görünüm CSS'te)
+   ve klavye odağı sabit düğmelerin altında kalan sayacı görünür yere kaydırır. Kaynak: docs/v26/v26-mobil-serit.js */
+(function(){
+const A=document.querySelector("header .actions");if(!A)return;
+const mq=window.matchMedia("(max-width:900px)"),PAY=24;let raf=0;
+function upd(){raf=0;
+const mb=document.getElementById("moreBtn"),cm=document.getElementById("copyMaster"),on=!!(mq.matches&&mb&&cm&&A.scrollWidth>A.clientWidth+1);
+if(on){const g=parseFloat(getComputedStyle(A).columnGap)||0;A.style.setProperty("--mtG",g+"px");A.style.setProperty("--mtC",cm.offsetWidth+"px");A.style.setProperty("--mtP",(mb.offsetWidth+g+cm.offsetWidth)+"px")}
+A.classList.toggle("mtTas",on);A.classList.toggle("mtSol",on&&A.scrollLeft>1);A.classList.toggle("mtSag",on&&A.scrollLeft<A.scrollWidth-A.clientWidth-1)}
+function plan(){if(!raf)raf=requestAnimationFrame(upd)}
+function odak(t){
+const mb=document.getElementById("moreBtn");
+if(!A.classList.contains("mtTas")||!mb||t===mb||t.id==="copyMaster"||t.parentNode!==A||!t.matches(":focus-visible"))return;
+const sol=A.getBoundingClientRect().left+PAY,sag=mb.getBoundingClientRect().left-PAY,r=t.getBoundingClientRect();
+if(r.right>sag)A.scrollLeft+=Math.ceil(r.right-sag);else if(r.left<sol)A.scrollLeft-=Math.ceil(sol-r.left)}
+A.addEventListener("focusin",e=>requestAnimationFrame(()=>odak(e.target)));
+A.addEventListener("scroll",plan,{passive:true});
+window.addEventListener("resize",plan);
+new MutationObserver(plan).observe(A,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden"]});
+if(window.ResizeObserver)new ResizeObserver(plan).observe(A);
+if(document.fonts)document.fonts.ready.then(plan);
+plan();
 })();
 </script>
 <script id="v26-mobile">
