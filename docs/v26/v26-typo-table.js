@@ -37,8 +37,8 @@ const SF={web:{name:"Web sitesi",head:"Web sitesi:"},kreatif:{name:"Kreatif (108
  sunum:{name:"Sunum (16:9, pt)",head:"Sunum (16:9, pt):"},baski:{name:"Baskı ve PDF (pt)",head:"Baskı ve PDF (pt):"}};
 const HEADS=["H1","H2","H3","H4","H5","H6"],SMALL=["Dipnot","Küçük Metin"];
 const PRESET={
- kreatif:[["H1",700,64,72],["H2",600,56,64],["Gövde",400,32,42],["Dipnot",400,24,30],["CTA",600,32,40]],
- sunum:[["H1",700,40,48],["H2",600,28,34],["Gövde",400,20,28],["Dipnot",400,10,14]]};
+ kreatif:[["H1",700,64,72],["H2",600,56,64],["H3",600,56,64],["H4",500,56,64],["H5",500,56,64],["H6",500,56,64],["Gövde",400,32,42],["Dipnot",400,24,30],["CTA",600,32,40]],
+ sunum:[["H1",700,40,48],["H2",600,28,34],["H3",600,24,30],["H4",600,22,28],["H5",500,20,26],["H6",500,20,26],["Gövde",400,20,28],["Dipnot",400,10,14]]};
 const esc=s=>typeof E==="function"?E(s):String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=x=>String(+(+x).toFixed(3));
 let M=[],SEQ=0,MSG="";
