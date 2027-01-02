@@ -1,0 +1,1052 @@
+{
+ "version": "2026-01-02",
+ "gate": {
+  "value": "adsense",
+  "label": "Google AdSense",
+  "explanation": "Sitenizde üçüncü taraf reklam göstererek gelir elde ettiğiniz Google programıdır; reklamverenler Google üzerinden gelir, siz sayfanıza koyduğunuz reklam alanlarından pay alırsınız.",
+  "scenario": "Blog, haber, rehber, forum ya da portal gibi çok ziyaretçi çeken ve ürün satmaktan çok içerik sunan siteler; site sahibi reklam geliriyle kazanmayı planlıyorsa.",
+  "example": "Bir yemek blogu her tarifin altına ve metin arasına reklam alanı koyar; ziyaretçi sayısı arttıkça aylık reklam geliri de artar.",
+  "ruleDetail": "Google AdSense kullanılacak: hesap ve site onayı, reklam birimleri ve yerleşim, rıza ve politika uyumu kararları açılır."
+ },
+ "sections": [
+  {
+   "id": "gg_adsense_acc",
+   "name": "AdSense: Hesap ve Site Onayı",
+   "en": "AdSense: Account and Site Approval",
+   "desc": "AdSense yayıncı kimliğini, hesap sahibini, site onay durumunu, ads.txt yayınını ve başvuru öncesi site hazırlığını belirler",
+   "icon": "▦",
+   "fields": [
+    {
+     "id": "gg_as_pub",
+     "label": "AdSense Yayıncı Kimliği",
+     "en": "AdSense Publisher ID",
+     "type": "text",
+     "explanation": "AdSense hesabınızı tanıtan kimliktir; reklam kodunda ca-pub-… ve ads.txt dosyasında pub-… biçiminde geçer. Gizli bir anahtar değildir, sayfa kaynağında herkese açık görünür.",
+     "scenario": "Hesap açıldıktan sonra AdSense panelinde Hesap bölümünde görünen kimlik girilir. Hesap henüz yoksa boş bırakılır ve site onayından sonra doldurulur.",
+     "example": "pub-1234567890123456 (ads.txt satırında bu biçimde, reklam kodunda ca-pub-1234567890123456 olarak yazılır).",
+     "rule": "AdSense yayıncı kimliği: {value}. Reklam kodunda ca-pub- önekiyle, ads.txt satırında pub- önekiyle kullanılır; kimlik gizli anahtar değildir; reklam koduna ve ads.txt dosyasına açık yazılır.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Google'ın reklam gelirinizi hangi hesaba yazacağını bu kimlikten anlar. Yanlış yazılırsa gelir başka hesaba ya da hiçbir hesaba gitmez.",
+      "u": "AdSense panelinden kimliği kopyalayıp yapıştırın; elle yazmayın. Hesabınız yoksa boş bırakıp onaydan sonra doldurun.",
+      "w": "u"
+     },
+     "placeholder": "pub-1234567890123456",
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_owner",
+     "label": "Hesap Sahibi ve Ödeme Sorumlusu",
+     "en": "Account Owner and Payment Owner",
+     "type": "select",
+     "explanation": "AdSense hesabının kimin adına açılacağını ve gelirin kime ödeneceğini belirler. Hesap bilgileri sonradan değişse de vergi ve banka kayıtlarıyla uyumlu olmalıdır.",
+     "scenario": "Şirketli projede gelir kurumun kayıtlarına girmelidir; kişisel hesap açmak ileride muhasebe ve vergi sorunu çıkarır. Ajans hesabı açarsa hesabın sahibi ajans görünür.",
+     "example": "Bir şirket AdSense hesabını kurumsal e-posta ve şirket adıyla açar; ödeme şirketin banka hesabına yapılır.",
+     "rule": "AdSense hesap sahibi: {label}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Reklam gelirinin kimin adına yazılacağını ve ödemenin kime yapılacağını belirler. Bu bilgi sonradan değişse de vergi kayıtlarınızla tutarlı kalmalıdır.",
+      "u": "“Kurumun kendi adına (önerilen)” seçin. Ajansınız hesabı kendi adına açmasın.",
+      "w": "u"
+     },
+     "options": [
+      {
+       "value": "company",
+       "label": "Kurumun kendi adına (önerilen)",
+       "explanation": "Hesap şirketin ticari unvanı, vergi bilgisi ve banka hesabıyla açılır.",
+       "scenario": "Şirketli projeler, gelir faturalandırılacaksa.",
+       "example": "Ticari unvan ve vergi numarası hesaba girilir; ödeme şirket IBAN'ına yapılır.",
+       "ruleDetail": "AdSense hesabı kurumun ticari unvanı, vergi bilgisi ve banka hesabıyla açılır; hesap sahibi kurumdur."
+      },
+      {
+       "value": "person",
+       "label": "Site sahibi kişi adına",
+       "explanation": "Hesap gerçek kişinin kimlik ve banka bilgileriyle açılır.",
+       "scenario": "Şirketi olmayan kişisel blog ve hobi siteleri.",
+       "example": "Blog sahibi hesabı kendi adına ve kendi IBAN'ıyla açar.",
+       "ruleDetail": "AdSense hesabı site sahibinin kişisel bilgileriyle açılır; gelir vergisi yükümlülüğü kişiye aittir."
+      },
+      {
+       "value": "agency",
+       "label": "Ajans ya da ortak adına (önerilmez)",
+       "explanation": "Hesap üçüncü bir tarafın adına açılır; gelir ve hesap erişimi o tarafın elindedir.",
+       "scenario": "Yalnızca kurumun gelirinin bilinçli olarak ajansa bırakıldığı özel sözleşmeler.",
+       "example": "Ajans hesabı kendi şirketi adına açar ve geliri faturayla yansıtır.",
+       "ruleDetail": "AdSense hesabı ajans ya da ortak adına açılır; hesap erişimi ve gelir devri yazılı sözleşmeyle güvenceye alınır."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_status",
+     "label": "Site Onay Durumu",
+     "en": "Site Approval Status",
+     "type": "select",
+     "explanation": "Sitenin AdSense tarafından reklam göstermeye uygun bulunup bulunmadığını takip eder; reklamlar onaydan önce gösterilmez.",
+     "scenario": "Yeni siteler başvuru ve inceleme sürecinden geçer. Durum, ads.txt, kurulum ve içerik çalışmalarının sırasını belirler.",
+     "example": "Site onaylanınca reklam birimleri oluşturulur; reddedilince eksiklikler giderilip yeniden başvurulur.",
+     "rule": "AdSense site onay durumu: {label}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Sitenizin reklam göstermeye başlayıp başlayamayacağını gösterir.",
+      "u": "Başvurmadıysanız “Henüz başvurulmadı” seçin; önce hazırlık listesini tamamlayın.",
+      "w": "b"
+     },
+     "options": [
+      {
+       "value": "none",
+       "label": "Henüz başvurulmadı",
+       "explanation": "Site henüz AdSense hesabına eklenmemiştir ve başvuru yapılmamıştır.",
+       "scenario": "Site yapım aşamasındadır ya da içerik yetersizdir.",
+       "example": "Önce hazırlık listesi tamamlanır, sonra başvuru yapılır.",
+       "ruleDetail": "AdSense'e site başvurusu henüz yapılmadı; reklam kodu canlıya alınmaz."
+      },
+      {
+       "value": "review",
+       "label": "İncelemede",
+       "explanation": "Başvuru yapılmıştır, Google siteyi değerlendirmektedir.",
+       "scenario": "Başvuru yapıldı, sonuç bekleniyor.",
+       "example": "İnceleme sürerken site ve ads.txt dosyası aynen korunur.",
+       "ruleDetail": "AdSense site başvurusu inceleme aşamasında; inceleme bitene kadar siteye yapısal değişiklik yapılmaz."
+      },
+      {
+       "value": "ready",
+       "label": "Onaylı, reklamlar yayında",
+       "explanation": "Site onaylanmıştır ve reklamlar gösterilebilir.",
+       "scenario": "Sonuç olumlu.",
+       "example": "Otomatik reklamlar açılır, gelir raporları izlenir.",
+       "ruleDetail": "AdSense site onaylıdır; reklamlar politika ve yerleşim kararlarına göre yayındadır."
+      },
+      {
+       "value": "rejected",
+       "label": "Reddedildi ya da uyarı var",
+       "explanation": "Google siteyi uygun bulmamıştır ya da bir düzeltme istemiştir.",
+       "scenario": "Başvuru sonuçsuz kaldı veya politika uyarısı geldi.",
+       "example": "Uyarıdaki madde düzeltilir, yeniden inceleme istenir.",
+       "ruleDetail": "AdSense site başvurusu reddedildi ya da uyarı aldı; nedeni giderilmeden yeniden başvurulmaz."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_adstxt",
+     "label": "ads.txt Yayını",
+     "en": "ads.txt Publishing",
+     "type": "select",
+     "explanation": "ads.txt, sitenizin reklam alanlarını hangi şirketlerin satabileceğini ilan eden dosyadır. Google AdSense için zorunlu değildir ama yüksek öncelikle önerilir; dosya alan adının kök dizininden açılabilmelidir.",
+     "scenario": "Tek alan adında /ads.txt yeterlidir. Alt alan adında başka bir satıcı ya da başka bir yayıncı kimliği kullanılıyorsa ana dosyada alt alan adı ayrıca belirtilir.",
+     "example": "https://ornek.com.tr/ads.txt adresinde google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0 satırı görünür.",
+     "rule": "ads.txt yayını: {label}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Reklam alanlarınızı kimlerin satabileceğini Google'a ve reklam şirketlerine bildiren küçük bir metin dosyasıdır. Dosya yoksa gelir ve reklam doldurma oranı düşebilir.",
+      "u": "“Kök dizinde /ads.txt (önerilen)” seçin. Teknik ekibiniz dosyayı siteye yükler.",
+      "w": "t"
+     },
+     "options": [
+      {
+       "value": "root",
+       "label": "Kök dizinde /ads.txt (önerilen)",
+       "explanation": "Dosya alan adının kökünde yayınlanır ve AdSense satırı yayıncı kimliğiyle eklenir.",
+       "scenario": "Tek alan adıyla çalışan siteler.",
+       "example": "https://ornek.com.tr/ads.txt adresinde dosya açılır.",
+       "ruleDetail": "ads.txt dosyası alan adının kök dizininde yayınlanır; Google satırı google.com, pub-…, DIRECT, f08c47fec0942fa0 biçiminde eklenir; www ve çıplak alan adı aynı dosyaya erişir (ya da yönlendirir)."
+      },
+      {
+       "value": "sub",
+       "label": "Kök dizin + alt alan adları için ayrı satır",
+       "explanation": "Kök dosyaya ek olarak alt alan adlarında ayrı dosya varsa kök dosyada subdomain= satırıyla belirtilir.",
+       "scenario": "blog.ornek.com.tr gibi alt alan adında farklı satıcı ya da yayıncı kimliği kullanan siteler.",
+       "example": "Kök dosyada subdomain=blog.ornek.com.tr satırı bulunur.",
+       "ruleDetail": "Alt alan adında satıcı ya da yayıncı kimliği kökten farklıysa kök ads.txt dosyasına subdomain= satırı eklenir; farklı değilse gerekmez."
+      },
+      {
+       "value": "later",
+       "label": "Onay sonrasına bırakıldı",
+       "explanation": "Dosya site onayı tamamlanınca yayınlanır.",
+       "scenario": "Site henüz incelemede ya da başvurulmamış.",
+       "example": "Onaydan sonra dosya eklenir, AdSense panelinde doğrulanır.",
+       "ruleDetail": "ads.txt dosyası site onayından sonra yayınlanır ve AdSense panelinde doğrulanır."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_ready",
+     "label": "Onay Öncesi Site Hazırlığı",
+     "en": "Pre-Approval Site Readiness",
+     "type": "multiselect",
+     "explanation": "Başvurudan önce sitenin yeterli içerik, gezinme ve bilgilendirme sayfalarına sahip olup olmadığını denetleyen proje içi kontrol listesidir. Bu liste Google'ın tam ölçütü değildir; Google'ın ölçütleri program politikalarındadır.",
+     "scenario": "Başvuru öncesi hazırlık, red riskini azaltır ve ilk başvuruyu hızlandırır.",
+     "example": "Gizlilik politikası, hakkında ve iletişim sayfaları yayında; her bölümde özgün içerik var; gezinme menüsü sade.",
+     "rule": "AdSense başvurusu öncesi hazırlık: {labels}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Başvurmadan önce sitenizde olması gerekenlerin bir kontrol listesidir.",
+      "u": "Tümünü işaretleyin; eksik olanı tamamlamadan başvurmayın.",
+      "w": "u"
+     },
+     "options": [
+      {
+       "value": "privacy",
+       "label": "Gizlilik ve çerez politikası sayfası yayında",
+       "explanation": "Reklam ve çerez kullanımını anlatan gizlilik sayfası yayınlanmıştır.",
+       "scenario": "Her AdSense sitesinde.",
+       "example": "Altbilgide Gizlilik Politikası bağlantısı bulunur.",
+       "ruleDetail": "Gizlilik ve çerez politikası sayfası başvurudan önce yayınlanır."
+      },
+      {
+       "value": "about",
+       "label": "Hakkında ve iletişim sayfaları",
+       "explanation": "Sitenin kim tarafından yayınlandığı ve nasıl ulaşılacağı açıktır.",
+       "scenario": "Kişisel ve kurumsal bütün siteler.",
+       "example": "Hakkımızda sayfasında yayıncı ve iletişim bilgisi yazar.",
+       "ruleDetail": "Hakkında ve iletişim sayfaları başvurudan önce yayınlanır."
+      },
+      {
+       "value": "content",
+       "label": "Yeterli ve özgün içerik",
+       "explanation": "Her ana bölümde kopyalanmamış, ziyaretçiye değer katan içerik vardır.",
+       "scenario": "Yeni açılan siteler.",
+       "example": "Site başvurudan önce düzenli yayınlanmış özgün yazılarla doludur.",
+       "ruleDetail": "Başvurudan önce siteye yeterli sayıda özgün içerik eklenir; kopya ya da otomatik üretilmiş boş sayfalar yayınlanmaz."
+      },
+      {
+       "value": "nav",
+       "label": "Kolay gezinme",
+       "explanation": "Ziyaretçi sitede kolay yol bulabilir; ölü bağlantı ve boş sayfa yoktur.",
+       "scenario": "Bütün siteler.",
+       "example": "Ana menü bölümlere götürür, kırık bağlantı yoktur.",
+       "ruleDetail": "Site gezinmesi kolay tutulur; kırık bağlantı ve boş sayfa bırakılmaz."
+      },
+      {
+       "value": "domain",
+       "label": "Kendi alan adı",
+       "explanation": "Site kendi alan adında yayınlanır; ücretsiz alt alan adı ya da geçici adres kullanılmaz.",
+       "scenario": "Yeni siteler.",
+       "example": "ornek.com.tr adresinde yayınlanır.",
+       "ruleDetail": "Site kendi alan adında yayınlanır."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    }
+   ],
+   "guide": {
+    "purpose": "Google AdSense, sitenizde üçüncü taraf reklam göstererek gelir elde etmenizi sağlar. Bu bölüm hesabın kim adına açılacağını, yayıncı kimliğinin nereye yazılacağını, sitenin onay sürecini ve reklam alanlarını ilan eden ads.txt dosyasını belirler. ads.txt satırı google.com, pub-…, DIRECT, f08c47fec0942fa0 biçimindedir ve alan adının kök dizininden açılmalıdır.",
+    "criteria": [
+     "Hesap kurum adına, vergi ve banka bilgisiyle tutarlı açılmıştır.",
+     "Yayıncı kimliği panelden kopyalanmıştır; reklam kodunda ca-pub-…, ads.txt'de pub-… olarak geçer.",
+     "ads.txt kök dizinden açılır ve AdSense satırını içerir; alt alan adında farklı satıcı ya da kimlik varsa kök dosyada subdomain= satırı bulunur.",
+     "Başvuru öncesi gizlilik, hakkında ve iletişim sayfaları ile özgün içerik hazırdır."
+    ],
+    "pitfalls": [
+     "Hesabı ajans ya da kişi adına açmak: gelir ve erişim devri sonradan zorlaşır.",
+     "ads.txt'yi yalnız www alan adında yayınlayıp çıplak alan adından erişilemez bırakmak.",
+     "Onay gelmeden reklam kodunu canlıya koymak ya da sayfalara ‘reklam alanı’ kutuları yerleştirmek.",
+     "İçeriği az, kopyalanmış ya da otomatik üretilmiş bir siteyle başvurmak."
+    ],
+    "resources": [
+     {
+      "title": "ads.txt dosyası nedir, nasıl eklenir",
+      "url": "https://support.google.com/adsense/answer/7532444?hl=tr",
+      "note": "Satır biçimi, kök dizin ve doğrulama."
+     },
+     {
+      "title": "ads.txt dosyaları sık sorulan sorular",
+      "url": "https://support.google.com/adsense/answer/9785052?hl=tr",
+      "note": "Alt alan adlarında subdomain= kullanımı."
+     },
+     {
+      "title": "ads.txt dosyalarınızın taranabildiğinden emin olun",
+      "url": "https://support.google.com/adsense/answer/7679060?hl=tr",
+      "note": "Kök alan adı yönlendirmesi ve tarama."
+     },
+     {
+      "title": "AdSense yayıncı kimliğinizi bulma",
+      "url": "https://support.google.com/adsense/answer/105516?hl=tr",
+      "note": "pub- ve ca-pub- biçimleri."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gg_adsense_units",
+   "name": "AdSense: Reklam Birimleri ve Yerleşim",
+   "en": "AdSense: Ad Units and Placement",
+   "desc": "AdSense reklamlarının nasıl yerleşeceğini, hangi biçimlerin kullanılacağını, düzen kaymasının nasıl önleneceğini ve hangi sayfalarda reklam gösterilmeyeceğini belirler",
+   "icon": "▧",
+   "fields": [
+    {
+     "id": "gg_as_mode",
+     "label": "Reklam Yerleştirme Yöntemi",
+     "en": "Ad Placement Method",
+     "type": "select",
+     "explanation": "Reklamların sayfalara nasıl yerleşeceğini belirler: Google'ın otomatik yerleştirmesi, elle oluşturulan reklam birimleri ya da ikisinin karışımı.",
+     "scenario": "Hızlı başlamak ve bakım yükünü azaltmak için otomatik reklamlar; düzeni sıkı denetlemek gerekiyorsa elle birimler; bazı alanlarda denetim, diğerlerinde kolaylık için karma kullanılır.",
+     "example": "Bir blog otomatik reklamları açar ama giriş ve ödeme sayfalarını dışarıda bırakır.",
+     "rule": "AdSense reklam yerleştirme yöntemi: {label}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Reklamların sayfada nerede görüneceğini kimin belirleyeceğini seçer.",
+      "u": "Yeni başlıyorsanız “Karma: otomatik + belirli alanlarda elle (önerilen)” seçin; düzeni sıkı denetlemek için.",
+      "w": "b"
+     },
+     "options": [
+      {
+       "value": "auto",
+       "label": "Otomatik reklamlar",
+       "explanation": "Google, sayfa içeriğine göre reklam yerlerini kendisi belirler; tek bir kod yeterlidir.",
+       "scenario": "Az bakım isteyen küçük siteler.",
+       "example": "Tek bir kod sayfalara eklenir, yerleşimi Google seçer.",
+       "ruleDetail": "AdSense otomatik reklamlar açılır; dışarıda bırakılacak sayfa ve alanlar ayrıca tanımlanır."
+      },
+      {
+       "value": "manual",
+       "label": "Elle oluşturulan reklam birimleri",
+       "explanation": "Her reklam alanı AdSense'te ayrı ayrı oluşturulur ve sayfada belirli yere konur.",
+       "scenario": "Düzeni piksel düzeyinde denetlemek isteyen siteler.",
+       "example": "Makale sonuna bir display birimi, kenar çubuğuna bir birim konur.",
+       "ruleDetail": "AdSense reklam birimleri elle oluşturulur ve şablonda belirlenen yerlere yerleştirilir."
+      },
+      {
+       "value": "hybrid",
+       "label": "Karma: otomatik + belirli alanlarda elle (önerilen)",
+       "explanation": "Genel yerleşim otomatiktir; kritik alanlar elle kontrol edilir.",
+       "scenario": "Denetim ve kolaylığı dengelemek isteyen siteler.",
+       "example": "Otomatik reklamlar açıktır; ana sayfa ve ödeme sayfaları otomatikten hariç tutulur.",
+       "ruleDetail": "AdSense otomatik reklamlar ile elle reklam birimleri birlikte kullanılır; hariç tutulan sayfalar şablonda tanımlanır."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_types",
+     "label": "Kullanılacak Reklam Birimi Türleri",
+     "en": "Ad Unit Types",
+     "type": "multiselect",
+     "explanation": "Sitede hangi reklam biçimlerinin kullanılacağını belirler. AdSense panelindeki tür listesinde görüntülü, yerel, akış içi, makale içi ve çoklu (multiplex) reklamlar bulunur.",
+     "scenario": "Türler içerik yapısına göre seçilir: uzun yazıda makale içi, listelerde akış içi, kartlı sayfalarda çoklu reklam.",
+     "example": "Bir rehber sitesi makale içi ve görüntülü birimleri kullanır; bir forum akış içi birimi konu listesine koyar.",
+     "rule": "AdSense reklam birimi türleri: {labels}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Sitede hangi tür reklam kutularının bulunacağını seçer.",
+      "u": "İçeriği uzun metinse “Makale içi” ve “Görüntülü” seçin; gerisini sonraya bırakın.",
+      "w": "b"
+     },
+     "options": [
+      {
+       "value": "display",
+       "label": "Görüntülü (display)",
+       "explanation": "Yatay, dikey ya da kare genel reklam kutusu.",
+       "scenario": "Her sitede.",
+       "example": "Kenar çubuğu ve makale sonunda.",
+       "ruleDetail": "Görüntülü reklam birimi kullanılır."
+      },
+      {
+       "value": "native",
+       "label": "Yerel (native)",
+       "explanation": "Sayfanın görünümüne uyacak biçimde tasarlanan reklam.",
+       "scenario": "Görsel uyumu önemli siteler.",
+       "example": "Kart tasarımlı listeler.",
+       "ruleDetail": "Yerel reklam birimi kullanılır."
+      },
+      {
+       "value": "infeed",
+       "label": "Akış içi (in-feed)",
+       "explanation": "Liste ve akışların aralarına konan reklam.",
+       "scenario": "Forum, haber akışı, ürün listesi.",
+       "example": "Her beş yazıdan sonra bir reklam.",
+       "ruleDetail": "Akış içi reklam birimi kullanılır."
+      },
+      {
+       "value": "inarticle",
+       "label": "Makale içi (in-article)",
+       "explanation": "Uzun yazıların paragrafları arasına giren reklam.",
+       "scenario": "Blog ve rehber içerikleri.",
+       "example": "Üçüncü paragraftan sonra.",
+       "ruleDetail": "Makale içi reklam birimi kullanılır."
+      },
+      {
+       "value": "multiplex",
+       "label": "Çoklu (multiplex)",
+       "explanation": "Birden çok içerik kartını bir arada gösteren reklam.",
+       "scenario": "Kartlı içerik listeleri.",
+       "example": "Makale altında öneri kartları gibi.",
+       "ruleDetail": "Çoklu (multiplex) reklam birimi kullanılır."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_size",
+     "label": "Reklam Boyutu Yaklaşımı",
+     "en": "Ad Size Approach",
+     "type": "select",
+     "explanation": "Reklam alanının boyutunun ekrana göre değişip değişmeyeceğini belirler. Google görüntülü birim oluştururken duyarlı (responsive) boyutun seçili kalmasını önerir; sabit boyutta yer önceden ayrılması daha kolaydır.",
+     "scenario": "Duyarlı boyut ekrana uyum sağlar ama yüksekliği değişebilir; sabit boyut sayfa düzeni kaymasını (CLS) denetlemeyi kolaylaştırır.",
+     "example": "Mobilde 300x250 sabit kutu ayrılır; masaüstünde yan sütunda 300x600.",
+     "rule": "AdSense reklam boyutu yaklaşımı: {label}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Reklam kutusunun her ekranda kendini ayarlayıp ayarlamayacağını belirler.",
+      "u": "“Duyarlı (önerilen)” seçin; sayfa kaymasını ayrıca Düzen Koruması kararıyla önleyin.",
+      "w": "t"
+     },
+     "options": [
+      {
+       "value": "responsive",
+       "label": "Duyarlı (önerilen)",
+       "explanation": "Reklam kutusu ekran genişliğine göre boyut değiştirir.",
+       "scenario": "Çoğu site.",
+       "example": "Telefonda dar, masaüstünde geniş görünür.",
+       "ruleDetail": "Reklam birimleri duyarlı boyutla oluşturulur; yükseklik sapmaları düzen koruması kararıyla yönetilir."
+      },
+      {
+       "value": "fixed",
+       "label": "Sabit boyut",
+       "explanation": "Her reklam alanı belirli piksel ölçüsündedir.",
+       "scenario": "Düzen kaymasını en aza indirmek isteyen siteler.",
+       "example": "300x250 ve 728x90 kutular.",
+       "ruleDetail": "Reklam birimleri sabit ölçüyle oluşturulur; kutu yüksekliği şablonda önceden ayrılır."
+      },
+      {
+       "value": "mixed",
+       "label": "Karışık",
+       "explanation": "Bazı alanlarda sabit, bazılarında duyarlı boyut.",
+       "scenario": "Masaüstü ve mobil düzeni farklı siteler.",
+       "example": "Masaüstünde sabit, mobilde duyarlı.",
+       "ruleDetail": "Reklam birimlerinin boyutu alan bazında belirlenir: kritik alanlarda sabit, diğerlerinde duyarlı."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_cls",
+     "label": "Düzen Kayması ve Hız Koruması",
+     "en": "Layout Shift and Speed Protection",
+     "type": "multiselect",
+     "explanation": "Reklamların sayfa hızını ve düzen kaymasını (CLS) bozmaması için proje olarak alınacak önlemlerdir. Bu maddeler Google belgesinden değil, bu aracın proje ilkesidir; hedefler Performans bölümündeki Core Web Vitals kararlarıyla birlikte okunur.",
+     "scenario": "Reklam içeriği geç yüklenince altındaki metin aşağı kayar; yer ayırma bunu önler.",
+     "example": "Reklam kutusuna en az 250 piksel yer ayrılır; sayfanın üst kısmında içerik aşağı itilmez.",
+     "rule": "AdSense hız ve düzen koruması: {labels}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Reklam geç yüklendiğinde sayfanın kaymasını ve yavaşlamasını önleyen önlemlerdir.",
+      "u": "Tümünü işaretleyin; maliyeti küçük, kazancı büyüktür.",
+      "w": "t"
+     },
+     "options": [
+      {
+       "value": "reserve",
+       "label": "Reklam alanına önceden yer ayır",
+       "explanation": "Reklamdan önce kutunun yüksekliği ayrılır.",
+       "scenario": "Her sitede.",
+       "example": "Reklam kutusuna en az yükseklik verilir.",
+       "ruleDetail": "Reklam alanlarına önceden en az yükseklik (min-height) ayrılır; reklam yüklenince içerik kaymaz."
+      },
+      {
+       "value": "lazy",
+       "label": "Ekran dışındaki reklamı kaydırınca yükle",
+       "explanation": "Sayfanın alt kısmındaki reklamlar görünmeden yüklenmez.",
+       "scenario": "Uzun sayfalar.",
+       "example": "İlk ekran yalnız içerikle açılır.",
+       "ruleDetail": "Ekran dışındaki reklamlar gecikmeli yüklenir."
+      },
+      {
+       "value": "async",
+       "label": "Reklam betiğini eşzamansız yükle",
+       "explanation": "Reklam betiği sayfanın yüklenmesini engellemez.",
+       "scenario": "Her sitede.",
+       "example": "Betik async ile eklenir.",
+       "ruleDetail": "Reklam betiği eşzamansız (async) yüklenir; sayfa çizimini bloklamaz."
+      },
+      {
+       "value": "top",
+       "label": "İlk ekranda içeriği iten reklam koyma",
+       "explanation": "İlk ekranda içeriği aşağı iten reklam kullanılmaz.",
+       "scenario": "Mobil öncelikli siteler.",
+       "example": "Başlığın altında reklam yok.",
+       "ruleDetail": "Sayfanın ilk ekranında içeriği aşağı iten reklam bulunmaz."
+      },
+      {
+       "value": "measure",
+       "label": "Yayından sonra CLS ve LCP ölç",
+       "explanation": "Reklamlar açıldıktan sonra Core Web Vitals yeniden ölçülür.",
+       "scenario": "Yayın sonrası kontrol.",
+       "example": "PageSpeed raporu reklamlı ve reklamsız karşılaştırılır.",
+       "ruleDetail": "Reklam yayına alındıktan sonra CLS ve LCP yeniden ölçülür; hedefler Core Web Vitals kararlarına göre denetlenir."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_block",
+     "label": "Engellenecek Reklam İçeriği",
+     "en": "Ad Content Blocking",
+     "type": "multiselect",
+     "explanation": "Sitede görünmesini istemediğiniz reklam kategorilerini ya da reklamverenleri belirler. Çok fazla engelleme gelirinizi düşürebilir.",
+     "scenario": "Marka imajına zarar verecek kategoriler engellenir; rakip reklamlar kararlıysa eklenir.",
+     "example": "Sağlık sitesi şüpheli diyet ürünlerini engeller; bir eğitim sitesi kumar reklamlarını engeller.",
+     "rule": "AdSense engellenecek reklam içeriği: {labels}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Sitenizde görünmesini istemediğiniz reklamları seçersiniz. Çok fazlası geliri düşürür.",
+      "u": "Yalnızca sitenizin konusuna aykırı kategorileri seçin; hepsini engellemeyin.",
+      "w": "u"
+     },
+     "options": [
+      {
+       "value": "sensitive",
+       "label": "Hassas kategoriler",
+       "explanation": "Alkol, kumar, yetişkin içerik gibi hassas kategoriler engellenir.",
+       "scenario": "Aile, eğitim ve sağlık siteleri.",
+       "example": "Çocuk eğitimi sitesinde kumar reklamı kapatılır.",
+       "ruleDetail": "Hassas reklam kategorileri AdSense'te engellenir."
+      },
+      {
+       "value": "competitor",
+       "label": "Rakip reklamverenler",
+       "explanation": "Rakip firmaların reklamları gösterilmez.",
+       "scenario": "Kendi ürünü olan siteler.",
+       "example": "Bir yazılım firması rakip yazılım reklamlarını engeller.",
+       "ruleDetail": "Rakip reklamverenler engellenir."
+      },
+      {
+       "value": "none",
+       "label": "Engelleme yok",
+       "explanation": "Hiçbir reklam kategorisi ya da reklamveren engellenmez; bütün reklamlar görünebilir.",
+       "scenario": "Yeni siteler, önce gelir ölçmek isteyenler.",
+       "example": "İlk aylarda engelleme yapılmaz; sonra şikâyete göre eklenir.",
+       "ruleDetail": "Reklam kategorisi engellemesi yapılmaz; şikâyet gelirse kategori bazlı engel eklenir."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_pages",
+     "label": "Reklam Gösterilmeyecek Sayfalar",
+     "en": "Pages Without Ads",
+     "type": "multiselect",
+     "explanation": "Reklamın kullanıcı işlemini bozacağı ya da içeriğin olmadığı sayfaları belirler. Bu bir Google kuralı değil, proje ilkesidir.",
+     "scenario": "Ödeme, giriş ve hesap sayfalarında reklam hem güveni hem dönüşümü düşürür.",
+     "example": "Sepet ve ödeme sayfalarında reklam kodu yüklenmez.",
+     "rule": "AdSense reklam gösterilmeyecek sayfalar: {labels}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru/arama-motoru-reklamlari-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Ziyaretçinin işlem yaptığı sayfalarda reklamın bulunmamasını sağlarsınız.",
+      "u": "Giriş, ödeme ve hesap sayfalarını işaretleyin.",
+      "w": "u"
+     },
+     "options": [
+      {
+       "value": "checkout",
+       "label": "Sepet ve ödeme",
+       "explanation": "Sepet, teslimat ve ödeme adımlarında reklam gösterilmez; satın alma akışı temiz kalır.",
+       "scenario": "E-ticaret sayfaları.",
+       "example": "Ödeme sayfası temizdir.",
+       "ruleDetail": "Sepet ve ödeme sayfalarında reklam kodu yüklenmez."
+      },
+      {
+       "value": "account",
+       "label": "Giriş, kayıt ve hesap sayfaları",
+       "explanation": "Giriş, kayıt ve hesap ayarı sayfalarında reklam gösterilmez; üyelik işlemleri temiz kalır.",
+       "scenario": "Üyelikli siteler.",
+       "example": "Giriş formunun çevresinde reklam bulunmaz.",
+       "ruleDetail": "Giriş, kayıt ve hesap sayfalarında reklam kodu yüklenmez."
+      },
+      {
+       "value": "legal",
+       "label": "Yasal metin sayfaları",
+       "explanation": "Gizlilik, KVKK ve sözleşme sayfaları reklamsızdır.",
+       "scenario": "Bütün siteler.",
+       "example": "Gizlilik sayfasında reklam yoktur.",
+       "ruleDetail": "Yasal metin sayfalarında reklam kodu yüklenmez."
+      },
+      {
+       "value": "error",
+       "label": "Hata ve boş sayfalar",
+       "explanation": "404 ve içerik olmayan sayfalar reklamsızdır.",
+       "scenario": "Bütün siteler.",
+       "example": "404 sayfasında reklam yoktur.",
+       "ruleDetail": "Hata (404) ve içeriksiz sayfalarda reklam kodu yüklenmez."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    }
+   ],
+   "guide": {
+    "purpose": "Reklamlar iki yolla gösterilir: otomatik reklamlar ve elle oluşturulan reklam birimleri. Bu bölüm yöntemi, kullanılacak birim türlerini, boyut yaklaşımını ve reklamların sayfa hızını ve düzenini bozmaması için alınacak proje önlemlerini belirler. Görüntülü birim oluştururken Google duyarlı (responsive) boyutu önerir.",
+    "criteria": [
+     "Yerleştirme yöntemi (otomatik, elle, karma) ve dışarıda kalan sayfalar şablonda tanımlıdır.",
+     "Kullanılan birim türleri sitenin içerik yapısına uygundur.",
+     "Reklam alanlarına önceden yer ayrılmıştır; yayın sonrası CLS ve LCP ölçülmüştür.",
+     "Ödeme, giriş, hesap, yasal metin ve hata sayfalarında reklam kodu yüklenmez."
+    ],
+    "pitfalls": [
+     "Otomatik reklamları tüm sitede açıp kritik sayfaları dışarıda bırakmamak.",
+     "Reklamı ilk ekranda içeriği aşağı iten biçimde koymak.",
+     "Reklam betiğini senkron yüklemek ve sayfa çizimini bloklamak.",
+     "Her kategoriyi engelleyip geliri gereksiz düşürmek."
+    ],
+    "resources": [
+     {
+      "title": "Görüntülü reklam birimi oluşturma",
+      "url": "https://support.google.com/adsense/answer/9274025?hl=tr",
+      "note": "Duyarlı ve sabit boyut, birim türleri."
+     },
+     {
+      "title": "Otomatik reklamlar ve reklam birimleri",
+      "url": "https://support.google.com/adsense/answer/7037624?hl=tr",
+      "note": "İki yerleştirme yönteminin farkı."
+     },
+     {
+      "title": "AdSense optimizasyon ipuçları",
+      "url": "https://support.google.com/adsense/answer/10568458?hl=tr",
+      "note": "Kodun her sayfaya konması, aşırı engellemeden kaçınma."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gg_adsense_cons",
+   "name": "AdSense: Rıza, Uyum ve Gelir",
+   "en": "AdSense: Consent, Compliance and Revenue",
+   "desc": "AdSense için Avrupa rıza platformunu, reklam kodunun çerez onayına bağlanmasını, kişiselleştirme ve çocuk içeriği kararını, politika kontrollerini ve gelir ölçümünü belirler",
+   "icon": "▥",
+   "fields": [
+    {
+     "id": "gg_as_cmp",
+     "label": "Avrupa Rıza Platformu (AB, Birleşik Krallık, İsviçre)",
+     "en": "European Consent Platform",
+     "type": "select",
+     "explanation": "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki ziyaretçilere kişiselleştirilmiş reklam göstermek için Google sertifikalı, IAB TCF ile uyumlu bir rıza yönetim platformu (CMP) gerekir. Bu kural AB ve Birleşik Krallık için 16 Ocak 2024'ten, İsviçre için 31 Temmuz 2024'ten itibaren geçerlidir. Google'ın kendi aracı AdSense panelindeki Gizlilik ve mesajlaşma bölümündedir.",
+     "scenario": "Bu bölgelerden ziyaretçi alıyorsanız bu karar zorunlu sayılır; yalnızca Türkiye'den trafik alsanız bile rıza altyapısı KVKK açısından ayrıca gerekir.",
+     "example": "Site AdSense Gizlilik ve mesajlaşma aracındaki Google rıza iletisini açar.",
+     "rule": "AdSense Avrupa rıza platformu: {label}.",
+     "agents": [
+      "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani",
+      "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+     ],
+     "sd": {
+      "s": "Avrupa'dan gelen ziyaretçilere çerez izni sorusunun hangi araçla sorulacağını belirler. Yanlış seçim, o ülkelerde kişiselleştirilmiş reklamın durmasına yol açabilir.",
+      "u": "“Google'ın Gizlilik ve mesajlaşma aracı (önerilen)” seçin; ayrıca çerez aracınız varsa sertifikalı olup olmadığını kontrol edin.",
+      "w": "b"
+     },
+     "options": [
+      {
+       "value": "google",
+       "label": "Google'ın Gizlilik ve mesajlaşma aracı (önerilen)",
+       "explanation": "AdSense panelindeki Gizlilik ve mesajlaşma bölümünden rıza iletisi yayınlanır; Google CMP'si sertifikalıdır.",
+       "scenario": "Ayrı bir rıza aracı kullanmayan siteler.",
+       "example": "Panelden Avrupa düzenleme mesajı oluşturulur ve yayınlanır.",
+       "ruleDetail": "AB, Birleşik Krallık ve İsviçre için rıza iletisi AdSense Gizlilik ve mesajlaşma aracıyla yayınlanır."
+      },
+      {
+       "value": "third",
+       "label": "Google sertifikalı üçüncü taraf CMP",
+       "explanation": "Sitedeki mevcut çerez aracı Google sertifikalı ve IAB TCF uyumludur.",
+       "scenario": "Çerez aracı başka amaçlarla da kullanılan siteler.",
+       "example": "Sertifikalı CMP listesinden bir araç kurulur.",
+       "ruleDetail": "Rıza yönetimi Google sertifikalı ve IAB TCF uyumlu bir üçüncü taraf CMP ile yapılır; sertifika durumu kurulumda ve her yıl doğrulanır."
+      },
+      {
+       "value": "none",
+       "label": "CMP yok (kişiselleştirilmemiş reklam kabul edilir)",
+       "explanation": "Sertifikalı CMP kullanılmaz; bu bölgelerdeki ziyaretçilere yalnız kişiselleştirilmemiş reklam gösterilebilir.",
+       "scenario": "Avrupa trafiği çok az olan siteler.",
+       "example": "Gelir düşüşü kabul edilir.",
+       "ruleDetail": "Sertifikalı CMP kullanılmaz; gelirde düşüş kabul edilir ve bölgelere göre izlenir."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_gate",
+     "label": "Reklam Kodunun Çerez Onayına Bağlanması",
+     "en": "Gating Ad Code on Consent",
+     "type": "select",
+     "explanation": "Reklam kodunun ne zaman yükleneceğini belirler: ziyaretçi izin verince mi, yoksa izin beklenmeden mi. Reklam çerezleri için açık rıza gerekir; KVKK ve GDPR açısından en temkinli yol onay gelene kadar bekletmektir. Bu karar, Google Onay Modu (Consent Mode v2) kararıyla tutarlı olmalıdır.",
+     "scenario": "Onay Modu bölümündeki karar temel moddaysa AdSense de onaya bağlanır; gelişmiş modda kişiselleştirilmemiş reklam onaydan önce gösterilebilir.",
+     "example": "Ziyaretçi çerez iletisini kabul edince reklam kodu çalışır.",
+     "rule": "AdSense reklam kodunun onaya bağlanması: {label}.",
+     "agents": [
+      "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani",
+      "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+     ],
+     "sd": {
+      "s": "Ziyaretçi çerezlere izin vermeden reklamın yüklenip yüklenmeyeceğini belirler. Bu seçim hukuki uyumu doğrudan etkiler.",
+      "u": "“Onaya kadar yüklenmez (önerilen)” seçin.",
+      "w": "b"
+     },
+     "options": [
+      {
+       "value": "wait",
+       "label": "Onaya kadar yüklenmez (önerilen)",
+       "explanation": "Reklam kodu ziyaretçi çerezlere izin verene kadar çalışmaz.",
+       "scenario": "Hukuki riski azaltmak isteyen siteler.",
+       "example": "Kabul edilene kadar reklam görünmez.",
+       "ruleDetail": "AdSense reklam kodu çerez onayı gelene kadar yüklenmez; Onay Modu kararıyla aynı mod kullanılır."
+      },
+      {
+       "value": "limited",
+       "label": "Onaydan önce kişiselleştirilmemiş reklam",
+       "explanation": "Onay gelene kadar çerezsiz ve kişiselleştirilmemiş reklam gösterilir.",
+       "scenario": "Geliri korumak isteyen ve hukuk desteği olan siteler.",
+       "example": "Onay öncesi genel konu reklamı görünür.",
+       "ruleDetail": "Onay gelmeden yalnız kişiselleştirilmemiş reklam gösterilir; hukuki inceleme yazılı olarak alınır."
+      },
+      {
+       "value": "none",
+       "label": "Bağlı değil (önerilmez)",
+       "explanation": "Reklam kodu, ziyaretçinin çerez tercihine bakmadan her zaman yüklenir.",
+       "scenario": "Yalnızca çerez kullanılmadığı doğrulanmış özel durumlarda.",
+       "example": "Çerezsiz reklam yapısı kurulmuştur.",
+       "ruleDetail": "Reklam kodu çerez onayına bağlanmaz; hukuki gerekçe ve risk kararı yazılı olarak kayıt altına alınır."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_audience",
+     "label": "Kişiselleştirme ve Çocuk İçeriği",
+     "en": "Personalization and Child Content",
+     "type": "select",
+     "explanation": "Reklamların kullanıcıya göre kişiselleştirilip kişiselleştirilmeyeceğini ve sitenin çocuklara yönelik olup olmadığını belirler. Çocuklara yönelik içerik için Google'ın ayrı Aileler politikası vardır ve ayrıca okunmalıdır.",
+     "scenario": "Genel kitleye yönelik sitelerde kişiselleştirme varsayılandır; çocuklara yönelik ya da karma kitleli sitelerde ayrı koşullar sorulur.",
+     "example": "Yemek blogu genel kitledir; çocuk oyunları sitesi çocuklara yönelik sayılabilir.",
+     "rule": "AdSense kişiselleştirme ve çocuk içeriği: {label}.",
+     "agents": [
+      "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani",
+      "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+     ],
+     "sd": {
+      "s": "Reklamların kişiye göre seçilmesine izin verilip verilmediğini ve sitenin çocuklara yönelik olup olmadığını belirler.",
+      "u": "Siteniz çocuklara yönelikse hukuk danışmanınıza sorun; değilse “Genel kitle, kişiselleştirme açık (önerilen)” seçin.",
+      "w": "b"
+     },
+     "options": [
+      {
+       "value": "general",
+       "label": "Genel kitle, kişiselleştirme açık (önerilen)",
+       "explanation": "Site yetişkinlere yönelik genel içeriktir; kişiselleştirilmiş reklam kullanılır.",
+       "scenario": "Çoğu siteler.",
+       "example": "Yemek, teknoloji, haber siteleri.",
+       "ruleDetail": "Site genel kitleye yöneliktir; kişiselleştirilmiş reklam, rıza kararlarına bağlı olarak kullanılır."
+      },
+      {
+       "value": "nonpersonal",
+       "label": "Kişiselleştirilmemiş reklam",
+       "explanation": "Reklamlar kullanıcı verisine değil sayfa içeriğine göre seçilir.",
+       "scenario": "Gizlilik öncelikli siteler.",
+       "example": "Reklam yalnızca sayfa konusuna bağlıdır.",
+       "ruleDetail": "Yalnız kişiselleştirilmemiş reklam gösterilir; gelir farkı izlenir."
+      },
+      {
+       "value": "child",
+       "label": "Çocuklara yönelik ya da karma kitle",
+       "explanation": "Site çocuklara yönelik olabilir; Google'ın Aileler politikası ve ilgili mevzuat incelenir.",
+       "scenario": "Çocuk oyunları, eğitim ve oyuncak siteleri.",
+       "example": "Hukuk danışmanı sitenin kitle durumunu değerlendirir.",
+       "ruleDetail": "Site çocuklara yönelik olabileceği için Google Aileler politikası ve ilgili mevzuat hukuk danışmanıyla incelenir; inceleme sonuçlanmadan reklam yayınlanmaz."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_policy",
+     "label": "Program Politikası Uyum Kontrolleri",
+     "en": "Program Policy Compliance Checks",
+     "type": "multiselect",
+     "explanation": "Google AdSense politikalarının yasakladığı davranışları ekip içinde önleyen kontrol listesidir: kendi reklamınıza tıklamak, tıklamaya teşvik etmek, yapay trafik üretmek, reklamları içerikten ayırt edilemez biçimde göstermek.",
+     "scenario": "Politika ihlalleri reklamların kısıtlanmasına ya da hesabın kapatılmasına yol açabilir; ekip ve ajans bu kuralları bilmelidir.",
+     "example": "Ekibe yazılı olarak “reklamlara tıklamayın” bildirilir; sayfadaki hiçbir yerde “reklamlara tıklayın” yazmaz.",
+     "rule": "AdSense politika uyum kontrolleri: {labels}.",
+     "agents": [
+      "poz:uyum-risk:06.06/veri-koruma-uyum-programi/kvkk-uyum-uzmani",
+      "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani"
+     ],
+     "sd": {
+      "s": "Google'ın kurallarını ekip içinde önceden uygulatan kontroller; ihlal hesabın kapanmasına yol açabilir.",
+      "u": "Tümünü işaretleyin ve ekibe yazılı bildirin.",
+      "w": "u"
+     },
+     "options": [
+      {
+       "value": "noself",
+       "label": "Kendi reklamına tıklama yasağı ekibe bildirildi",
+       "explanation": "Site sahibi, ekip ve yakınları kendi reklamlarına tıklamaz.",
+       "scenario": "Her AdSense sitesi.",
+       "example": "Ekip toplantısında duyurulur.",
+       "ruleDetail": "Ekip kendi reklamlarına tıklamaz; kural yazılı olarak bildirilir."
+      },
+      {
+       "value": "noincentive",
+       "label": "Tıklama teşviki yok",
+       "explanation": "“Reklama tıklayın” gibi ifadeler ve ödüllü tıklamalar kullanılmaz.",
+       "scenario": "Her AdSense sitesi.",
+       "example": "Sayfada teşvik cümlesi yoktur.",
+       "ruleDetail": "Ziyaretçiler reklamlara tıklamaya yönlendirilmez; ödüllü tıklama ya da tıklama karşılığı ödeme yapılmaz."
+      },
+      {
+       "value": "notraffic",
+       "label": "Yapay ya da satın alınmış trafik yok",
+       "explanation": "Tıklama ya da gösterim üreten otomatik yöntemler ve ücretli tıklama programları kullanılmaz.",
+       "scenario": "Trafik satın alan siteler.",
+       "example": "Trafik yalnız organik ve gerçek reklamla gelir.",
+       "ruleDetail": "Yapay tıklama ve gösterim üreten yöntemler ya da ücretli tıklama programları kullanılmaz."
+      },
+      {
+       "value": "distinct",
+       "label": "Reklam içerikten ayırt edilebilir, kayan kutu ya da pop-up yok",
+       "explanation": "Reklamlar sayfa içeriğinden ayırt edilebilir; kayan kutu betiği ve pop-up içinde reklam kullanılmaz.",
+       "scenario": "Tasarımı özel siteler.",
+       "example": "Reklam kutusunda küçük “Reklam” etiketi bulunur.",
+       "ruleDetail": "Reklamlar içerikten ayırt edilebilir biçimde gösterilir; kayan kutu betiği ve pop-up içinde reklam kullanılmaz."
+      },
+      {
+       "value": "watch",
+       "label": "Politika uyarıları düzenli izlenir",
+       "explanation": "AdSense panelindeki uyarılar belirli aralıklarla kontrol edilir.",
+       "scenario": "Her AdSense sitesi.",
+       "example": "Her hafta panel kontrol edilir.",
+       "ruleDetail": "AdSense politika uyarıları haftalık kontrol edilir; uyarı gelince en geç bir hafta içinde düzeltilir."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gg_as_measure",
+     "label": "Gelir Ölçümü ve Raporlama",
+     "en": "Revenue Measurement and Reporting",
+     "type": "multiselect",
+     "explanation": "AdSense gelirinin nasıl izleneceğini ve hangi raporlarla değerlendirileceğini belirler. Gelir tek başına yetmez; sayfa başına gelir ve hız birlikte okunur.",
+     "scenario": "Gelir değişimini sayfa, cihaz ve ülke bazında izlemek, yerleşim kararlarını veriye dayandırır.",
+     "example": "Aylık gelir tablosunda sayfa başına gelir ve Core Web Vitals yan yana izlenir.",
+     "rule": "AdSense gelir ölçümü: {labels}.",
+     "agents": [
+      "poz:pazarlama:digital_demand_generation/web-pazarlama-muduru/dijital-olcumleme-uzmani",
+      "poz:pazarlama:digital_demand_generation/performans-pazarlama-muduru"
+     ],
+     "sd": {
+      "s": "Reklamdan ne kadar kazandığınızı ve bunun sayfa hızından etkilenip etkilenmediğini nasıl izleyeceğinizi belirler.",
+      "u": "“AdSense panelindeki gelir raporları” ve “Aylık gelir tablosu” seçeneklerini işaretleyin.",
+      "w": "u"
+     },
+     "options": [
+      {
+       "value": "panel",
+       "label": "AdSense panelindeki gelir raporları",
+       "explanation": "Gelir, gösterim ve tıklama AdSense panelinden izlenir.",
+       "scenario": "Her AdSense sitesi.",
+       "example": "Haftalık rapor panelden okunur.",
+       "ruleDetail": "AdSense gelir raporları panelden haftalık izlenir."
+      },
+      {
+       "value": "ga4",
+       "label": "GA4 ile birlikte okuma",
+       "explanation": "AdSense gelirini GA4'teki sayfa ve kullanıcı davranışıyla birlikte değerlendirmek için ayrıca bağlantı kurulur; kurulum Google'ın güncel belgesine göre teyit edilir.",
+       "scenario": "Sayfa bazlı gelir analizi isteyen siteler.",
+       "example": "Gelir ve oturum süresi yan yana incelenir.",
+       "ruleDetail": "AdSense geliri GA4 verisiyle birlikte değerlendirilir; bağlantı kurulumu güncel Google belgesine göre doğrulanır."
+      },
+      {
+       "value": "sheet",
+       "label": "Aylık gelir tablosu (sayfa başına gelir)",
+       "explanation": "Aylık gelir, sayfa başına gelir ve tıklama oranı bir tabloda toplanır.",
+       "scenario": "Düzenli raporlama isteyen siteler.",
+       "example": "Her ay sonu tablo güncellenir.",
+       "ruleDetail": "Aylık AdSense gelir tablosu tutulur; sayfa başına gelir ve tıklama oranı izlenir."
+      },
+      {
+       "value": "alert",
+       "label": "Ani gelir düşüşü uyarısı",
+       "explanation": "Gelir olağan dışı düşünce ekip bilgilendirilir.",
+       "scenario": "Geliri önemli olan siteler.",
+       "example": "Günlük gelir yüzde 40 düşünce e-posta gelir.",
+       "ruleDetail": "AdSense gelirinde olağan dışı düşüş için uyarı tanımlanır; düşüş önce politika uyarısı, ads.txt ve rıza altyapısı açısından kontrol edilir."
+      }
+     ],
+     "showIf": [
+      {
+       "field": "gg_services",
+       "in": [
+        "adsense"
+       ]
+      }
+     ]
+    }
+   ],
+   "guide": {
+    "purpose": "Kişiselleştirilmiş reklam göstermek için AB, Birleşik Krallık ve İsviçre ziyaretçileri açısından Google sertifikalı, IAB TCF ile uyumlu bir rıza platformu gerekir (AB ve Birleşik Krallık için 16 Ocak 2024, İsviçre için 31 Temmuz 2024'ten beri). Türkiye'de reklam amaçlı çerezler için KVKK kapsamında ayrıca rıza gerekir. Bu bölüm rıza, Onay Modu bağı, politika kontrolleri ve gelir ölçümünü belirler.",
+    "criteria": [
+     "Avrupa trafiği için sertifikalı bir CMP seçilmiştir (Google'ın Gizlilik ve mesajlaşma aracı ya da sertifikalı üçüncü taraf).",
+     "Reklam kodunun yüklenmesi Onay Modu kararıyla tutarlıdır; onay gelmeden kişiselleştirilmiş reklam çalışmaz.",
+     "Kendi reklama tıklama, tıklama teşviki ve yapay trafik yasaklarını ekip bilir.",
+     "Gelir, politika uyarıları ve Core Web Vitals düzenli izlenir."
+    ],
+    "pitfalls": [
+     "CMP'yi yalnız Türkiye'ye göre kurup Avrupa trafiğini unutmak.",
+     "Onay Modu ile AdSense kodunun farklı mod kullanması (biri temel, biri gelişmiş).",
+     "Çocuklara yönelik içerikte Aileler politikasını hiç okumadan reklam yayınlamak.",
+     "Politika uyarısını haftalarca görmemek."
+    ],
+    "resources": [
+     {
+      "title": "Avrupa düzenlemeleri için rıza (CMP) gereksinimi",
+      "url": "https://support.google.com/adsense/answer/13554116?hl=tr",
+      "note": "Sertifikalı CMP ve tarihler."
+     },
+     {
+      "title": "Gizlilik ve mesajlaşma",
+      "url": "https://support.google.com/adsense/answer/7666366?hl=tr",
+      "note": "AdSense'in kendi rıza iletisi aracı."
+     },
+     {
+      "title": "AdSense program politikaları",
+      "url": "https://support.google.com/adsense/answer/48182?hl=tr",
+      "note": "Tıklama, trafik ve yerleşim kuralları."
+     }
+    ]
+   }
+  }
+ ]
+}
