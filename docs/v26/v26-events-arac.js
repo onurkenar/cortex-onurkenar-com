@@ -7,7 +7,9 @@
 if(!FI.ip_events_rec||!window.ETX||!window.ETM)return;
 const DRE=/^\d{4}-\d{2}-\d{2}$/;
 const COPY=["kisaAd","tur","yol","bas","bit","format","ucret","konusmacilar","program","konular","hedefKitle","sunulanlar","notlar","olcum","urun","blog","ozet"];
-const HEAD=["Aktivite kodu","Gün farkı","Tarih","Saat","Aşama","Kanal","Tür","Başlık","Sorumlu","Yapıldı","Süre (dk)","Hukuk durumu","UTM'li bağlantı","WhatsApp bağlantısı","Karakter sınırı aşıldı mı"];
+const HEAD=["Aktivite kodu","Gün farkı","Tarih","Saat","Aşama","Kanal","Tür","Başlık","Sorumlu","Yapıldı","Süre (dk)","Hukuk durumu","UTM'li bağlantı","WhatsApp bağlantısı","Karakter sınırı aşıldı mı","Etkinlik anahtar kelimeleri"];
+/* anahtar kelimeler (etkinlik_csv_kelime_ekle.py) */
+const kwText=L=>(Array.isArray(L)?L:[]).filter(x=>x&&String(x.k||"").trim()).map(x=>{let s=f=>String(x[f]==null?"":x[f]).trim(),a=[x.tur,x.niyet,x.oncelik,x.durum].filter(Boolean).concat([["hacim","Hacim"],["zorluk","KD"],["cpc","TBM"]].filter(([f])=>s(f)).map(([f,l])=>l+" "+s(f)));if(x.guven)a.push("Güven: "+x.guven);return s("k")+(a.length?" — "+a.join(" · "):"")}).join("\n");
 let NOTE=null;
 const live=(id,r)=>window.ET?ET.acts(id,r).filter(a=>!a.x):[];
 const why=(id,r)=>!DRE.test(r.d||"")?"CSV için etkinlik tarihini girin.":live(id,r).length?"":"Plana dahil aktivite yok.";
@@ -20,10 +22,10 @@ const cell=v=>{v=String(v==null?"":v);if(/^[=+\-@\t\r\n]/.test(v))v="'"+v;return
 const days=(a,b)=>Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/864e5);
 const tLab=g=>g===0?"T":g<0?"T"+g:"T+"+g;
 function csv(id){let r=ET.store()[id];if(!r||why(id,r))return null;
- let rows=live(id,r).map(a=>{let o=(r.akt||{})[a.aid]||{},D=ETM.data(id,a.aid),link=i=>{let x=D&&D.links[i]?D.links[i][1]:"";return x==="{link}"?"":x},
+ let K=kwText(r.kw),rows=live(id,r).map(a=>{let o=(r.akt||{})[a.aid]||{},D=ETM.data(id,a.aid),link=i=>{let x=D&&D.links[i]?D.links[i][1]:"";return x==="{link}"?"":x},
   L=D?D.fields.filter(x=>x[2]):[],over=L.map(x=>[x,ETM.clen(x[0],x[1])]).filter(([x,n])=>n>x[2]);
   return [a.aid,tLab(days(r.d,a.d)),a.d,a.t,ET.FAZ[a.faz]||a.faz,ET.KAN[a.kanal]||a.kanal,a.tur,a.baslik,a.sorumlu,o.ok?"Evet":"Hayır",ETX.mins(o.sure)||"",o.hukuk?ETX.label(o.hukuk):"",link(0),link(1),
-   over.length?"Evet: "+over.map(([x,n])=>`${x[0]} ${n}/${x[2]}`).join(", "):L.length?"Hayır":""]});
+   over.length?"Evet: "+over.map(([x,n])=>`${x[0]} ${n}/${x[2]}`).join(", "):L.length?"Hayır":"",K]});
  return {name:`${id}-aktiviteler-${r.d.replace(/-/g,"")}.csv`,text:"\uFEFF"+[HEAD,...rows].map(x=>x.map(cell).join(";")).join("\r\n")+"\r\n"}}
 function save(f){let u=URL.createObjectURL(new Blob([f.text],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 /* ---- kopyalama ---- */
